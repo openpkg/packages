@@ -5,15 +5,20 @@
 
 %config
     amavisd_enable="$openpkg_rc_def"
-    amavisd_config="@l_prefix@/etc/amavisd/amavisd.conf"
+    amavisd_log_prolog="true"
+    amavisd_log_epilog="true"
+    amavisd_log_numfiles="10"
+    amavisd_log_minsize="1M"
+    amavisd_log_complevel="9"
 
 %common
     amavisd_pidfile="@l_prefix@/var/amavisd/amavisd.pid"
+    amavisd_cfgfile="@l_prefix@/etc/amavisd/amavisd.conf"
     amavisd_signal () {
         [ -f $amavisd_pidfile ] && kill -$1 `cat $amavisd_pidfile`
     }
 
-%status -u @l_rusr@ -o
+%status -u @l_susr@ -o
     amavisd_usable="unknown"
     amavisd_active="no"
     rcService amavisd enable yes && \
@@ -22,19 +27,30 @@
     echo "amavisd_usable=\"$amavisd_usable\""
     echo "amavisd_active=\"$amavisd_active\""
 
-%start -u @l_rusr@
+%start -u @l_susr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active yes && exit 0
-    @l_prefix@/sbin/amavisd -c $amavisd_config
+    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile
 
-%stop -u @l_rusr@
+%stop -u @l_susr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
-    @l_prefix@/sbin/amavisd -c $amavisd_config stop
+    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile stop
 
-%restart -u @l_rusr@
+%restart -u @l_susr@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
-    @l_prefix@/sbin/amavisd -c $amavisd_config stop
-    @l_prefix@/sbin/amavisd -c $amavisd_config
+    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile stop
+    @l_prefix@/sbin/amavisd -c $amavisd_cfgfile
+
+%daily -u @l_susr@
+    rcService amavisd enable yes || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n ${amavisd_log_numfiles} -s ${amavisd_log_minsize} -d \
+        -z ${amavisd_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
+        -P "${amavisd_log_prolog}" \
+        -E "${amavisd_log_epilog} && rc amavisd restart" \
+        @l_prefix@/var/amavisd/amavisd.log
 

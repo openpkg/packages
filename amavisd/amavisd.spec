@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20030918
+Release:      20031006
 
 #   package options
 %option       with_milter no
@@ -70,6 +70,28 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n amavisd-new-%{V_major}
+    %{l_shtool} subst \
+        -e "s;'clamscan';%{l_prefix}/bin/clamscan;g" \
+        -e "s;'uvscan';%{l_prefix}/bin/uvscan;g" \
+        -e 's;/var/amavis/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
+        -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
+        -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
+        -e 's;/usr/bin/sendmail;%{l_prefix}/sbin/sendmail;g' \
+        -e 's; -C/etc/sendmail.orig.cf ;;g' \
+        -e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
+        -e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
+        -e 's;/usr/local/bin;%{l_prefix}/bin;g' \
+        -e 's;\(daemon_user *= \)[^;]*;\1q{%{l_rusr}};' \
+        -e 's;\(daemon_group *= \)[^;]*;\1q{%{l_rgrp}};' \
+        -e 's;\(\$DO_SYSLOG *= \)[^;]*;\10;' \
+        -e 's;\(\$LOGFILE *=.*\)amavis.log\([^ \t]*\) \(.*\);\1amavisd.log\2\3;' \
+        -e 's;\(\$path *=.*\)/usr/local/sbin\(.*\);\1%{l_prefix}/sbin:%{l_prefix}/bin:/usr/local/sbin\2;' \
+        amavisd.conf
+    %{l_shtool} subst \
+        -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
+        -e 's;/etc/amavisd.conf;%{l_prefix}/etc/amavisd/amavisd.conf;g' \
+        amavisd
 
 %build
 %if "%{with_milter}" == "yes"
@@ -100,25 +122,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/virusmails
 
     %{l_shtool} install -c -m 755 \
-        -e '1s;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-        -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
-        -e 's;/etc/amavisd.conf;%{l_prefix}/etc/amavisd/amavisd.conf;g' \
         amavisd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     %{l_shtool} install -c -m 644 \
-        -e "s;'clamscan';%{l_prefix}/bin/clamscan;g" \
-        -e "s;'uvscan';%{l_prefix}/bin/uvscan;g" \
-        -e 's;/var/amavis/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
-        -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
-        -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
-        -e 's;/usr/bin/sendmail;%{l_prefix}/sbin/sendmail;g' \
-        -e 's; -C/etc/sendmail.orig.cf ;;g' \
-        -e 's;/usr/bin/exim;%{l_prefix}/bin/exim;g' \
-        -e 's;/usr/local/sbin;%{l_prefix}/sbin;g' \
-        -e 's;/usr/local/bin;%{l_prefix}/bin;g' \
-        -e 's;\(daemon_user *= \)[^;]*;\1q{%{l_rusr}};' \
-        -e 's;\(daemon_group *= \)[^;]*;\1q{%{l_rgrp}};' \
         amavisd.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/
 
@@ -165,5 +172,6 @@ AutoReqProv:  no
     #   before erase, stop service
     [ $1 -eq 0 ] || exit 0
     %{l_rc} amavisd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/amavisd/*.log* >/dev/null 2>&1 || true
     exit 0
 
