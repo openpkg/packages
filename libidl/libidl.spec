@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_major 0.8
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         libidl
@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20030527
+Release:      20040121
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
