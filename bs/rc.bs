@@ -1,0 +1,97 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.bs -- Run-Commands for bs
+##
+
+%config
+    bs_enable="yes"
+
+%start -p 200 -u @l_rusr@
+    opServiceEnabled bs || exit 0
+    if [ -f @l_bsdir@/bin/bsmon -a -f @l_bsdir@/etc/bsmon.cfg ]; then
+       @l_prefix@/bin/perl @l_bsdir@/bin/bsmon -f @l_bsdir@/etc/bsmon.cfg
+
+    fi
+    if [ -f @l_bsdir@/bin/bbd -a -f @l_bsdir@/adm/bb-display.cfg ]; then
+       @l_prefix@/bin/perl @l_bsdir@/bin/bbd -b @l_bsdir@
+    fi
+    for f in @l_bsdir@/adm/uxmon-net*; do
+       set `basename $f`
+            case $1 in
+                *bak|*%)
+                    continue
+                    ;;
+                *)
+                    @l_prefix@/bin/perl @l_bsdir@/uxmon/uxmon -r @l_bsdir@/uxmon/uxmon-rules.pl -b @l_bsdir@ -c $1
+                    ;;
+            esac
+     done
+     ((ps ax 2>/dev/null) || \
+     (ps -e -o pid,comm,args 2>/dev/null) || \
+     (ps -e 2>/dev/null)) \
+     |grep "bsmon"|grep -v "PID"|grep "perl"|awk '{printf("%d ",$1)}' \
+         > @l_prefix@/var/bs/bs.pid
+
+%stop -p 200 -u @l_rusr@
+    opServiceEnabled bs || exit 0
+    if [ -f @l_prefix@/var/bs/bs.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/bs.pid`
+        rm @l_prefix@/var/bs/bs.pid
+    fi
+    if [ -f @l_prefix@/var/bs/bbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/bbd.pid`
+        rm @l_prefix@/var/bs/bbd.pid
+    fi
+    if [ -f @l_prefix@/var/bs/uxmon.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/uxmon.pid`
+        rm @l_prefix@/var/bs/uxmon.pid
+    fi
+
+%restart -u @l_rusr@
+    opServiceEnabled bs || exit 0
+    if [ -f @l_prefix@/var/bs/bs.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/bs.pid`
+        rm @l_prefix@/var/bs/bs.pid
+        sleep 2
+    fi
+    if [ -f @l_prefix@/var/bs/bbd.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/bbd.pid`
+        rm @l_prefix@/var/bs/bbd.pid
+        sleep 2
+    fi
+    if [ -f @l_prefix@/var/bs/uxmon.pid ]; then
+        kill -TERM `cat @l_prefix@/var/bs/uxmon.pid`
+        rm @l_prefix@/var/bs/uxmon.pid
+        sleep 2
+    fi
+    [ -f @l_bsdir@/bin/bsmon -a -f @l_bsdir@/etc/bsmon.cfg ]; then
+        @l_prefix@/bin/perl @l_bsdir@/bin/bsmon -f @l_bsdir@/etc/bsmon.cfg
+    
+    fi
+    if [ -f @l_bsdir@/bin/bbd -a -f @l_bsdir@/adm/bb-display.cfg ]; then
+        @l_prefix@/bin/perl @l_bsdir@/bin/bbd -b @l_bsdir@
+    fi
+    for f in @l_bsdir@/adm/uxmon-net*; do
+        set `basename $f`
+        case $1 in
+             *bak|*%)
+                  continue
+                  ;;
+        *)
+                  @l_prefix@/bin/perl @l_bsdir@/uxmon/uxmon -r @l_bsdir@/uxmon/uxmon-rules.pl -b @l_bsdir@ -c $1
+                  ;;
+        esac
+    done
+    fi
+    ps ax 2>/dev/null| grep -w "bs" 2>/dev/null|grep -v "PID"| grep "perl" | awk '{printf("%d ",$1)}' \
+              > @l_prefix@/var/bs/bs.pid
+
+%reload -u @l_rusr@
+    opServiceEnabled bs || exit 0
+    if [ -f @l_prefix@/var/bs/bbd.pid ]; then
+        kill -HUP `cat @l_prefix@/var/bs/bbd.pid`
+    fi
+    if [ -f @l_prefix@/var/bs/uxmon.pid ]; then
+        kill -HUP `cat @l_prefix@/var/bs/uxmon.pid`
+    fi
+
