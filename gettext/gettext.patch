@@ -55,7 +55,7 @@ diff -Nau gettext-tools/lib/pipe-out.c.orig gettext-tools/lib/pipe-out.c
    posix_spawn_file_actions_t actions;
    bool actions_allocated;
 
-OpenPKG-SA-2004.054-gettext and CAN-2004-0966
+OpenPKG-SA-2004.055-gettext and CAN-2004-0966
 The autopoint and gettextize scripts in GNU gettext 0.14.1
 and older allow local users to overwrite files via a symlink
 attack on temporary files.
