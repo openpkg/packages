@@ -1,0 +1,30 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.spamassassin -- Run-Commands for SpamAssassin
+##
+
+%config
+    spamassassin_enable="yes"
+    spamassassin_iface="127.0.0.1"
+    spamassassin_port="783"
+
+%common
+    spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
+
+%start -p 100 -u @l_susr@
+    if opServiceEnabled spamassassin; then
+        @l_prefix@/bin/spamd \
+            --daemonize \
+            --pidfile="${spamassassin_pidfile}" \
+            --listen-ip="${spamassassin_iface}" \
+            --port="${spamassassin_port}" \
+            --local
+    fi
+
+%stop -p 200 -u @l_susr@
+    if opServiceEnabled spamassassin; then
+        if [ -f "${spamassassin_pidfile}" ] ;then
+            kill -TERM `cat "${spamassassin_pidfile}"`
+        fi
+    fi
+

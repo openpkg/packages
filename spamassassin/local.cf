@@ -1,0 +1,12 @@
+##
+##  @l_prefix@/etc/spamassassin/local.cf -- site-wide defaults for SpamAssassin
+##  (see 'perldoc Mail::SpamAssassin::Conf' for details of what can be tweaked)
+##
+
+#   How many hits before a mail is considered spam.
+required_hits           5
+
+#   Whitelist and blacklist addresses are now file-glob-style patterns, so
+#   "friend@somewhere.com", "*@isp.com", or "*.domain.net" will all work.
+#whitelist_from         someone@somewhere.com
+
