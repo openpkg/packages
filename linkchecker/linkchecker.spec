@@ -38,11 +38,12 @@ Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20050209
+Release:      20050214
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/pydns/pydns-%{V_pydns}.tgz
+Patch0:       linkchecker.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,14 +71,9 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -d linkchecker-%{V_linkchecker} -p0
 
 %build
-    ( cd linkchecker-%{V_linkchecker}
-      %{l_shtool} subst \
-          -e 's;share/linkchecker;etc/linkchecker;' \
-          -e 's;share/man;man;' \
-          `find . -type f -print`
-    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -87,9 +83,11 @@ AutoReqProv:  no
     ( cd linkchecker-%{V_linkchecker}
       %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
     ) || exit $?
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/linkchecker/examples
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/{de,fr}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/linkchecker/*'
 
 %files -f files
 
