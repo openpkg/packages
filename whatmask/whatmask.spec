@@ -32,11 +32,11 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      1.1
-Release:      20020206
+Version:      1.2
+Release:      20031205
 
 #   list of sources
-Source0:      http://downloads.laffeycomputer.com/current_builds/whatmask/whatmask-%{version}.tar.gz
+Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
