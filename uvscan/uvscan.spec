@@ -25,7 +25,7 @@
 #   package versions
 %define       V_engine      4.32
 %define       V_engine_comp 432
-%define       V_datfiles    4459
+%define       V_datfiles    4460
 
 #   package information
 Name:         uvscan
@@ -66,9 +66,10 @@ AutoReqProv:  no
 
 %track
     prog uvscan:datfiles = {
+        comment   = "rse: updates occur partly bi-daily, so track only every tenths version"
         version   = %{V_datfiles}
         url       = ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/
-        regex     = dat-(\d+).tar
+        regex     = dat-(\d\d\d0).tar
     }
 
 %prep
