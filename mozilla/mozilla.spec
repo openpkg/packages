@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      1.4
-Release:      20030817
+Release:      20030903
 
 #   package options
 %option       with_optimize   yes
@@ -185,7 +185,7 @@ AutoReqProv:  no
       rm -rf res/samples
 
       #   workaround run-time startup problems
-      mkdir .autoreg
+      mkdir .autoreg >/dev/null 2>&1 || true
     ) || exit $?
 
     #   generate manual page for startup convinience wrapper
