@@ -63,7 +63,6 @@ AutoReqProv:  no
     %setup0 -q
     %setup1 -q -T -D -a 1
     %patch0 -p0
-	
 
     #   remove CVS sub-directories because they would be
     #   picked up by "make install" later.
@@ -74,6 +73,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/bochsrc;%{l_prefix}/etc/bochs/bochsrc;' \
         main.cc
+
     #   configure the sources
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
