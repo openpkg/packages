@@ -78,8 +78,8 @@
 %define       V_kwiki_theme_hlb             0.01
 %define       V_kwiki_theme_tabnav          0.01
 %define       V_kwiki_foreignlinkglyphs     0.01
-%define       V_kwiki_backlinks             0.02
-%define       V_kwiki_fetchrss              0.04
+%define       V_kwiki_backlinks             0.03
+%define       V_kwiki_fetchrss              0.05
 
 #   package information
 Name:         kwiki
