@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        System
 License:      MIT-style
-Version:      3.8
-Release:      20030113
+Version:      3.9
+Release:      20030525
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
