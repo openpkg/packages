@@ -42,7 +42,7 @@ Distribution: OpenPKG [BASE]
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20031210
+Release:      20031219
 
 #   package options
 %option       with_x11     yes
