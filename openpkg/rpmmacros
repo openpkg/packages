@@ -80,6 +80,20 @@
 %l_mandir                %{l_root_install}/man
 %l_docdir                %{l_root_install}/doc
 
+#   provide killer macro "%{l_value -s|-b|-c (l_xxx ...|-a|-A)}" which
+#   expands to the values of previous l_xxx variables in this file. With
+#   option "-s" it expands into a chain of "-e 's;<name>;<value>;g'"
+#   constructs for used with Stream Editor sed(1), with option "-b" it
+#   expands into a chain of "<name>='<value>';" constructs for use with
+#   Bourne-Shell sh(1), with option "-c" it expands into a chain of "set
+#   <name> = '<value>';" constructs for use with C-Shell csh(1). But
+#   be careful, <value> currently (for expansion speed reasons) is not
+#   escaped, so make sure the values of the above macros do not contain
+#   ";" for "-s" and ";" for "-b" and "-c". You can either specify one
+#   or more names of variables to expand or use "-a" for mostly all
+#   variables and "-A" for really all variables.
+%l_value(sbcaA)          %{expand:%(l=""; for x in `if [ ".%*" != . ]; then echo "%* "; else p=""; if [ ".%{-a:yes}" = .yes ]; then p="^%%l_(prefix|[smrn](usr|grp|uid|gid))"; elif [ ".%{-A:yes}" = .yes ]; then p="^%%l_"; fi; if [ ".$p" != . ]; then egrep "$p" %{l_prefix}/etc/openpkg/rpmmacros | sed -e '/^%%l_value/,$d' -e 's;^%%\\(l_[a-z1-9_]*\\).*;\\1;'; fi; fi`; do e=""; if [ ".%{-s:yes}" = .yes ]; then e="-e 's;@$x@;%%{$x};g'"; elif [ ".%{-b:yes}" = .yes ]; then e="$x='%%{$x}';"; elif [ ".%{-c:yes}" = .yes ]; then e="set $x = '%%{$x}';"; else e="%%{$x}"; fi; if [ ".$l" = . ]; then l="$e"; else l="$l $e"; fi; done; echo "$l")}
+
 #   override the internal RPM hierarchy variables
 %_usr                    %{l_root_rpm}
 %_var                    %{l_root_rpm}

@@ -147,8 +147,7 @@ opServiceEnabled () {
 opTmpDirGen () {
     _tmpdir="@l_prefix@/RPM/TMP/${1}"
     rm -rf ${_tmpdir} >/dev/null 2>&1 || true
-    mkdir ${_tmpdir} >/dev/null 2>&1 || true
-    chmod 700 ${_tmpdir} >/dev/null 2>&1 || true
+    (umask 077; mkdir ${_tmpdir} >/dev/null 2>&1 || true)
 }
 
 #
@@ -160,8 +159,7 @@ opTmpDirGen () {
 opTmpDirFile () {
     _tmpdir="@l_prefix@/RPM/TMP/${1}"
     eval "${3}=\"${_tmpdir}/${2}\""
-    touch "${_tmpdir}/${2}" >/dev/null 2>&1 || true
-    chmod 700 "${_tmpdir}/${2}" >/dev/null 2>&1 || true
+    (umask 077; touch "${_tmpdir}/${2}" >/dev/null 2>&1 || true)
 }
 
 #
