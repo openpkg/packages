@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Terminal
 License:      GPL
-Version:      2.7
-Release:      20030601
+Version:      2.7.1
+Release:      20030602
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -55,7 +55,7 @@ AutoReqProv:  no
     through slow links.
 
 %prep
-    %setup -q
+    %setup -q -n multitail-2.7
 
 %build
     libs="-lncurses"
