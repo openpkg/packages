@@ -35,10 +35,10 @@ Vendor:       Jacques Garrigue
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
-Group:        X11
+Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20040521
+Release:      20040528
 
 #   package options
 %option       with_gtk1  yes

@@ -35,10 +35,10 @@ Vendor:       Peter Zelezny
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Networking
+Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040417
+Release:      20040528
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
