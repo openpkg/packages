@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031024
+Release:      20031031
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.src.tar.gz
@@ -79,6 +79,7 @@ AutoReqProv:  no
     ) || exit $?
     %{l_shtool} subst \
         -e 's;-ltre;-Ltre-%{V_tre}/lib/.libs -ltre;' \
+        -e 's;-static;;' \
         Makefile
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
