@@ -41,8 +41,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/unstable/sources/gdk-pixbuf/gdk-pixb
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20011227, glib, gtk, png, jpeg, tiff
-PreReq:       OpenPKG, openpkg >= 20011227, glib, gtk, png, jpeg, tiff
+BuildPreReq:  OpenPKG, openpkg >= 20011227, X11, glib, gtk, png, jpeg, tiff
+PreReq:       OpenPKG, openpkg >= 20011227, X11, glib, gtk, png, jpeg, tiff
 AutoReq:      no
 AutoReqProv:  no
 
