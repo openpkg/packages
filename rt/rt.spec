@@ -26,6 +26,8 @@
 %define       V_real         2-0-15
 %define       V_here         2.0.15
 %define       V_log_dispatch 2.01
+%define       V_html_mason   1.18
+%define       V_libapreq     1.0
 
 #   package information
 Name:         rt
@@ -37,21 +39,28 @@ Distribution: OpenPKG [JUNK]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030116
+Release:      20030124
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Log/Log-Dispatch-%{V_log_dispatch}.tar.gz
-Source1:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
+Source1:      http://www.cpan.org/modules/by-authors/id/J/JI/JIMW/libapreq-%{V_libapreq}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Mason-%{V_html_mason}.tar.gz
+Source3:      http://www.fsck.com/pub/rt/release/rt-%{V_real}.tar.gz
+Source4:      rc.rt
+Source5:      rtsetup
+Source6:      rtapachectl
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-openpkg
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
-PreReq:       OpenPKG, openpkg >= 20020206, perl, MYSQL, apache
+PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-openpkg,
+PreReq:       MYSQL, apache, apache::with_mod_perl = yes, perl-apache
 PreReq:       perl-sys, perl-util, perl-ds, perl-text
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
+PreReq:       perl-dbi::with_dbd_mysql = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,21 +74,22 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
 
 %build
     rm -rf $RPM_BUILD_ROOT
-    ( cd Log-Dispatch-%{V_log_dispatch}
-    
-      #   perform common prolog operations
-      rt=%{l_prefix}/share/rt
-      %{l_prefix}/bin/perl-openpkg prolog
-      %{l_shtool} mkdir -f -p -m 755 ${RPM_BUILD_ROOT}$rt
-      perl="${RPM_BUILD_DIR}/perl"
-      echo "exec ${l_prefix}/bin/perl \\" >>$perl
-      echo " \"\$@\"" >>$perl
-      chmod a+x $perl
 
-      #   build and install individual modules
+    #   perform common prolog operations
+    rt=%{l_prefix}/libexec/rt
+    %{l_prefix}/bin/perl-openpkg prolog
+    %{l_shtool} mkdir -f -p -m 755 ${RPM_BUILD_ROOT}$rt
+    perl="${RPM_BUILD_DIR}/perl"
+    echo "exec ${l_prefix}/bin/perl \\" >>$perl
+    echo " \"\$@\"" >>$perl
+    chmod a+x $perl
+
+    ( cd Log-Dispatch-%{V_log_dispatch}
       perl_args="INSTALLSITELIB=${RPM_BUILD_ROOT}$rt"
       make=`%{l_prefix}/bin/rpm --eval '%{l_make} %{l_mflags}'`
       make_args="PERL=${perl} FULLPERL=${perl}"
@@ -89,24 +99,51 @@ AutoReqProv:  no
       $perl Makefile.PL ${1+"$@"} $perl_args </dev/null
       $make $make_args pure_all
       $make $make_args pure_install
-
-      #   perform common epilog operations
-      %{l_prefix}/bin/perl-openpkg epilog
     ) || exit $?
 
+    ( cd libapreq-%{V_libapreq}
+      perl_args="INSTALLSITELIB=${RPM_BUILD_ROOT}$rt"
+      make=`%{l_prefix}/bin/rpm --eval '%{l_make} %{l_mflags}'`
+      make_args="PERL=${perl} FULLPERL=${perl}"
+      chmod -R u+rw Makefile.PL
+      cp Makefile.PL Makefile.PL.orig
+      sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
+      $perl Makefile.PL ${1+"$@"} $perl_args </dev/null
+      $make $make_args pure_all
+      $make $make_args pure_install
+    ) || exit $?
+
+    ( cd HTML-Mason-%{V_html_mason}
+      perl_args="INSTALLSITELIB=${RPM_BUILD_ROOT}$rt"
+      make=`%{l_prefix}/bin/rpm --eval '%{l_make} %{l_mflags}'`
+      make_args="PERL=${perl} FULLPERL=${perl}"
+      chmod -R u+rw Makefile.PL
+      cp Makefile.PL Makefile.PL.orig
+      sed -e "s:\$^X:'$perl':g" <Makefile.PL.orig >Makefile.PL
+      $perl Makefile.PL ${1+"$@"} $perl_args </dev/null
+      $make $make_args pure_all
+      $make $make_args pure_install
+    ) || exit $?
+
+    #   perform common epilog operations
+    %{l_prefix}/bin/perl-openpkg epilog
+
     ( cd rt-%{V_real}
+      %{l_shtool} subst \
+          -e 's#^\(package\)#use lib "!!RT_LIB_PATH!!";\1#' \
+          bin/webmux.pl
       %{l_shtool} subst \
           -e 's;^\(PERL[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/bin/perl;g' \
           -e 's;^\(BIN_OWNER[[:blank:]]*=[[:blank:]]*\).*;\1%{l_musr};g' \
           -e 's;^\(RTGROUP[[:blank:]]*=[[:blank:]]*\).*;\1%{l_mgrp};g' \
           -e 's;^\(LIBS_OWNER[[:blank:]]*=[[:blank:]]*\).*;\1%{l_musr};g' \
           -e 's;^\(LIBS_GROUP[[:blank:]]*=[[:blank:]]*\).*;\1%{l_mgrp};g' \
-          -e 's;^\(RT_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/share/rt;g' \
-          -e 's;^\(RT_LIB_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/share/rt;g' \
+          -e 's;^\(RT_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/libexec/rt;g' \
+          -e 's;^\(RT_LIB_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/libexec/rt;g' \
           -e 's;^\(RT_ETC_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/etc/rt;g' \
           -e 's;^\(RT_BIN_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/bin;g' \
           -e 's;^\(RT_MAN_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/man;g' \
-          -e 's;^\(MASON_LOCAL_HTML_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/share/rt/mason;g' \
+          -e 's;^\(MASON_LOCAL_HTML_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/libexec/rt/mason;g' \
           -e 's;^\(MASON_DATA_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/var/rt/mason-data;g' \
           -e 's;^\(MASON_SESSION_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/var/rt/mason-session;g' \
           -e 's;^\(RT_LOG_PATH[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix}/var/rt/log;g' \
@@ -118,7 +155,6 @@ AutoReqProv:  no
           -e 's;^\(DB_PORT[[:blank:]]*=[[:blank:]]*\).*;\1;g' \
           -e 's;^\(DB_HOME[[:blank:]]*=[[:blank:]]*\).*;\1%{l_prefix};g' \
           -e 's;^\(DB_DBA[[:blank:]]*=[[:blank:]]*\).*;\1root;g' \
-          -e 's;^\(DB_DBA_PASSWORD[[:blank:]]*=[[:blank:]]*\).*;\1XXX;g' \
           -e 's;^\(DB_RT_HOST[[:blank:]]*=[[:blank:]]*\).*;\1localhost;g' \
           -e 's;^\(DB_DATABASE[[:blank:]]*=[[:blank:]]*\).*;\1RT;g' \
           -e 's;^\(DB_RT_USER[[:blank:]]*=[[:blank:]]*\).*;\1RT;g' \
@@ -141,13 +177,75 @@ AutoReqProv:  no
       CC=%{l_cc} \
       LDFLAGS=%{l_ldflags} \
       LDDFLAGS=%{l_lddflags} \
-      PERL5LIB=${RPM_BUILD_ROOT}%{l_prefix}/share/rt \
+      PERL5LIB=${RPM_BUILD_ROOT}%{l_prefix}/libexec/rt \
       %{l_make} %{l_mflags} dirs upgrade instruct \
         DESTDIR=$RPM_BUILD_ROOT
+      %{l_shtool} mkdir -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools
+      for f in tools/initdb bin/initacls.*; do
+          %{l_shtool} install -c -m 755 \
+              $f $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
+      done
+      %{l_shtool} mkdir -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/etc
+      for f in etc/acl.* etc/schema.*; do
+          %{l_shtool} install -c -m 755 \
+              $f $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/etc/
+      done
     ) || exit $?
+
+    # setup script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@rt_db_dba@;root;g' \
+        %{SOURCE rtsetup} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    # startup script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_musr@;%{l_rusr};g'     \
+        -e 's;@l_mgrp@;%{l_rgrp};g'     \
+        %{SOURCE rc.rt} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    # apachectl wrapper
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE rtapachectl} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/tools/
+
+    # apache config
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE rtapache.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/rt/
+
+    # apache data
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/rt/run
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/rt/log
+
+    # better places ?
+    mv $RPM_BUILD_ROOT%{l_prefix}/etc/rt/insertdata \
+       $RPM_BUILD_ROOT%{l_prefix}/sbin/rtinsertdata
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%{l_prefix}/share/rt'
+        '%{l_prefix}/libexec/rt' \
+        '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/rt/config.pm' \
+        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/mason-data' \
+        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/mason-session' \
+        '%attr(750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/rt/log'
 
 %files -f files
 
