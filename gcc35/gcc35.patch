@@ -37,7 +37,7 @@
     please modify this string to indicate that, e.g. by putting your
     organization's name in parentheses at the end of the string.  */
  
--const char version_string[] = "3.5.0 20040327 (experimental)";
+-const char version_string[] = "3.5.0 20040502 (experimental)";
 +const char version_string[] = "3.5.0 20040327 (experimental) (@l_openpkg_release@)";
  
  /* This is the location of the online document giving instructions for
