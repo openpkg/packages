@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      Commercial
 Version:      3.9
-Release:      20040328
+Release:      20040502
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
