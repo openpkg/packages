@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, gettext, openssl, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, gettext, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, openssl, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20021218, glib2 >= 2.2.0, openssl
 AutoReq:      no
 AutoReqProv:  no
 
