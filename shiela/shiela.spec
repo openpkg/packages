@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        SCM
 License:      GPL
 Version:      1.0.4
-Release:      20030922
+Release:      20040116
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       shiela.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
-PreReq:       OpenPKG, openpkg >= 20020206, perl, xdelta
+PreReq:       OpenPKG, openpkg >= 20020206, perl, cvs, diffutils, xdelta, sharutils, MTA
 AutoReq:      no
 AutoReqProv:  no
 
