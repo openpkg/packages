@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Mail
 License:      GPL
-Version:      1.1b2
+Version:      1.1.0
 Release:      %{l_branch}.0
 
 #   list of sources
