@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20021213
+Release:      20021216
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
