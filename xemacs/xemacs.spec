@@ -25,7 +25,7 @@
 
 #   package versions
 %define       V_xemacs      21.4.15
-%define       V_sumo        2004-02-02
+%define       V_sumo        2004-05-17
 
 #   package information
 Name:         xemacs
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20040421
+Release:      20040518
 
 #   package options
 %option       with_gtk      yes
