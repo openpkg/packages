@@ -33,7 +33,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.5
+Version:      1.5.5.1
 Release:      20041030
 
 #   list of sources
