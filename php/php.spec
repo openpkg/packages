@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
-Version:      4.3.3
-Release:      20031009
+Version:      4.3.4
+Release:      20031104
 
 #   package options (analog to apache.spec)
 %option       with_calendar      no
