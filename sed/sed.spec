@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      4.0.9
-Release:      20040215
+Version:      4.1
+Release:      20040627
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -55,7 +55,6 @@ AutoReqProv:  no
 
 %track
     prog sed = {
-        comment   = "ms: 4.1 unsets HAVE_LOCALE_H on systems that do have it"
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/sed/
         regex     = sed-(__VER__)\.tar\.gz
@@ -69,11 +68,9 @@ AutoReqProv:  no
     esac
 
 %build
-    echo 'ac_cv_header_locale_h=no' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-nls
     %{l_make} %{l_mflags -O}
@@ -84,7 +81,6 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
