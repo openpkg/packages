@@ -1,10 +1,33 @@
---- src/ssl.h.orig	Wed Jun 26 17:44:58 2002
-+++ src/ssl.h	Sat Jan 11 16:09:42 2003
-@@ -30,7 +30,6 @@
- #include <pthread.h>
+Index: src/hash.c
+--- src/hash.c.orig	2003-07-17 14:57:17.000000000 +0200
++++ src/hash.c	2003-11-27 10:02:14.000000000 +0100
+@@ -60,7 +60,7 @@
+  * hash table. 
+  */
+ HASH 
+-new_hash( ssize_t size )
++new_hash( int size )
+ {
+   HASH this;
  
- #ifdef HAVE_SSL
--# include <openssl/e_os.h>
- # include <openssl/lhash.h>
- # include <openssl/crypto.h>
- # include <openssl/buffer.h>
+@@ -76,7 +76,7 @@
+ }
+ 
+ void
+-hash_reset(HASH this, ssize_t size )
++hash_reset(HASH this, int size )
+ {
+   this->size    = 2;
+   this->entries = 0;
+Index: src/hash.h
+--- src/hash.h.orig	2003-07-17 14:57:21.000000000 +0200
++++ src/hash.h	2003-11-27 10:02:23.000000000 +0100
+@@ -26,7 +26,7 @@
+ 
+ typedef struct HASH_T *HASH;
+ 
+-HASH new_hash(ssize_t size);
++HASH new_hash(int size);
+ 
+ void hash_add(HASH this, char *key, char *value);
+ 
