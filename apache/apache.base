@@ -111,9 +111,8 @@ AddHandler cgi-script .cgi
     IndexIgnore   .??* *~ *# HEADER* README* RCS CVS *,v *,t
     DefaultIcon            /apache-icons/unknown.gif
     AddIcon                /apache-icons/back.gif        ..
-    AddIcon                /apache-icons/folder.gif      ^^DIRECTORY^^
+    AddIcon                /apache-icons/dir.gif         ^^DIRECTORY^^
     AddIcon                /apache-icons/blank.gif       ^^BLANKICON^^
-    AddIcon                /apache-icons/hand.right.gif  README
     AddIcon                /apache-icons/binary.gif      .bin .exe
     AddIcon                /apache-icons/binhex.gif      .hqx
     AddIcon                /apache-icons/tar.gif         .tar
