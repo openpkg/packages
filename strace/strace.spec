@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      4.5.3
-Release:      20040417
+Version:      4.5.4
+Release:      20040604
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
