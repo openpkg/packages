@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      BSD
-Version:      2.1.19
-Release:      20040920
+Version:      2.1.20
+Release:      20041025
 
 #   package options
 %option       with_fsl    yes
