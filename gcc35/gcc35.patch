@@ -9,14 +9,18 @@
  		;;
  	esac
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
---- gcc/config/i386/sol2.h.dist Thu Feb 27 15:00:54 2003
-+++ gcc/config/i386/sol2.h      Thu Feb 27 14:20:50 2003
-@@ -65,3 +65,5 @@
+Index: gcc/config/i386/sol2.h
+--- gcc/config/i386/sol2.h.orig	2004-06-14 19:31:27 +0200
++++ gcc/config/i386/sol2.h	2004-06-21 09:53:21 +0200
+@@ -64,6 +64,8 @@
  
  /* The Solaris assembler does not support .quad.  Do not use it.  */
  #undef ASM_QUAD
 +#undef DEFAULT_PCC_STRUCT_RETURN
 +#define DEFAULT_PCC_STRUCT_RETURN 1
+ 
+ /* The Solaris assembler wants a .local for non-exported aliases.  */
+ #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
 --- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
 +++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
 @@ -315,10 +315,6 @@
