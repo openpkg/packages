@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      BSD-style
-Version:      3.16.2
-Release:      20020820
+Version:      3.17.0
+Release:      20021117
 
 #   list of sources
 Source0:      spread-src-%{version}.tar.gz
@@ -57,35 +57,22 @@ AutoReqProv:  no
     %setup -q -n spread-src-%{version}
 
 %build
-    makefile="Makefile"
-    case "%{l_target}" in
-        *-linux*      ) makefile="LINUX_makefile"    ;;
-        *-freebsd*    ) makefile="FreeBSD_makefile"  ;;
-        *-solaris2.8* ) makefile="SOLARIS8_makefile" ;;
-        *-solaris*    ) makefile="SOLARIS_makefile"  ;;
-    esac
-    %{l_make} -f $makefile %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}"
+    %{l_shtool} subst -e 's;if test ! -d \$piddir;if false;' configure
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/spread \
+        --with-pid-dir=%{l_prefix}/var/spread \
+        --with-mantype=man \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_shtool} install -c -s -m 755 \
-        spflooder spread sptuser spuser \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 \
-        *.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        sp_*.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        docs/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        docs/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/var/spread
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
