@@ -37,7 +37,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Compiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20030115
+Release:      20030408
 
 #   list of sources
 Source0:      ftp://cs.ru.ac.za/pub/coco/cocorc%{V_real}.tgz
@@ -83,7 +83,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/cocor/frames
     %{l_shtool} install -c -m 755 \
         -e 's;@l_prefix@;%{l_prefix};g' \
-        %{SOURCE cocor.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cocor
+        %{SOURCE cocor.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cocor/
     %{l_shtool} install -c -s -m 755 \
         sources/cocor $RPM_BUILD_ROOT%{l_prefix}/libexec/cocor/
     %{l_shtool} install -c -m 644 \
