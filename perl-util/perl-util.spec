@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_alias             2.32
 %define       V_class_loader      2.02
-%define       V_class_makemethods 1.004
+%define       V_class_makemethods 1.005
 %define       V_class_methodmaker 1.06
 
 #   package information
@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020603
-Release:      20020603
+Version:      20020613
+Release:      20020613
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
