@@ -26,7 +26,7 @@
 #   package information
 Name:         cacti
 Summary:      Network Monitoring and Graphing Frontend
-URL:          http://www.raxnet.net/products/cacti/
+URL:          http://www.cacti.net/
 Vendor:       raXnet
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Version:      0.8.6
 Release:      20040914
 
 #   list of sources
-Source0:      http://www.raxnet.net/downloads/cacti/cacti-%{version}.tar.gz
+Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
 Source1:      cacti-setup.sh
 Source2:      cacti-cron.sh
 Source3:      cacti-apache.conf
