@@ -26,17 +26,17 @@
 #   package information
 Name:         netcat
 Summary:      TCP/IP Swiss Army Knife
-URL:          http://199.103.168.8:3529/web1/hak/netcat.html
-Vendor:       Avian Research
+URL:          http://www.atstake.com/research/tools/#network_utilities
+Vendor:       @stake Research
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Net
 License:      no restrictions
 Version:      1.10
-Release:      20020206
+Release:      20020405
 
 #   list of sources
-Source0:      ftp://avian.org/src/hacks/nc110.tgz
+Source0:      http://www.atstake.com/research/tools/nc110.tgz
 Source1:      nc.1
 
 #   build information
