@@ -148,3 +148,20 @@ It is derived from RedHat Linux.
      builtin_error ("no job control");
  }
 
+-----------------------------------------------------------------------------
+
+This adds the OpenPKG packaging brand.
+
+Index: version.c
+--- version.c.orig	2002-04-03 15:49:19.000000000 +0200
++++ version.c	2003-10-06 17:23:18.000000000 +0200
+@@ -63,7 +63,7 @@
+ show_shell_version (extended)
+      int extended;
+ {
+-  printf ("GNU bash, version %s (%s)\n", shell_version_string (), MACHTYPE);
++  printf ("GNU bash, version %s (%s) [@l_openpkg_release@]\n", shell_version_string (), MACHTYPE);
+   if (extended)
+     printf ("Copyright (C) 2002 Free Software Foundation, Inc.\n");
+ }
+

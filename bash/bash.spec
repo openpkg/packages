@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        Shell
 License:      GPL
 Version:      %{V_real}
-Release:      20030725
+Release:      20031006
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_real}.tar.gz
@@ -76,6 +76,9 @@ AutoReqProv:  no
     %patch5 -p0
     %patch6 -p0
     %patch7 -p0
+    %{l_shtool} subst \
+        -e 's;@l_openpkg_release@;%{l_openpkg_release};' \
+        version.c
 
 %build
     #   configure package
