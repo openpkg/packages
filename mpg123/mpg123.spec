@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.59r
-Release:      20040207
+Release:      20040917
 
 #   list of sources
 Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
@@ -61,6 +61,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;-Wall;;g' \
+        -e 's;-m486;;g' \
+        Makefile
 
 %build
     case "%{l_platform -t}" in

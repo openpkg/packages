@@ -43,3 +43,20 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2003-0865
  		result = fgets(string, maxlen, f);
  	} while (!result  && errno == EINTR);
  	if (!result) {
+Index: audio_oss.c
+--- audio_oss.c.orig	1998-01-31 15:14:08 +0100
++++ audio_oss.c	2004-09-17 15:23:49 +0200
+@@ -30,6 +30,13 @@
+ #include <linux/soundcard.h>
+ #elif defined(__bsdi__)
+ #include <sys/soundcard.h>
++#elif defined(__FreeBSD__)
++#include <osreldate.h>
++#if __FreeBSD_version >= 500000
++#include <sys/soundcard.h>
++#else
++#include <machine/soundcard.h>
++#endif
+ #else
+ #include <machine/soundcard.h>
+ #endif
