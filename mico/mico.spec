@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.10
-Release:      20030819
+Release:      20031007
 
 #   package options
 %option       with_ssl      no
@@ -196,7 +196,7 @@ AutoReqProv:  no
 
     #   generate files listing
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mico'
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mico'
 
 %files -f files
 
