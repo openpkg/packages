@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}%{V_minor}
-Release:      20040207
+Release:      20040521
 
 #   list of sources
 Source0:      http://caml.inria.fr/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -95,6 +95,9 @@ AutoReqProv:  no
           mv $opt `echo $opt | sed -e 's;\.opt$;;'` || exit $?
       done
     ) || exit $?
+    ( echo "%{l_prefix}/lib/ocaml/stublibs"
+      echo "%{l_prefix}/lib/ocaml"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/lib/ocaml/ld.conf
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
