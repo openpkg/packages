@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.1.8
-Release:      20040712
+Release:      20050223
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz
@@ -42,7 +42,7 @@ Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
