@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20040207
+Release:      20040621
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz
@@ -43,9 +43,9 @@ Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
-BuildPreReq:  freetype >= 2.1.7, pkgconfig, xrender
+BuildPreReq:  freetype >= 2.1.7, pkgconfig, xrender, expat
 PreReq:       OpenPKG, openpkg >= 20040130, X11, fontconfig >= 2.2.90
-PreReq:       freetype >= 2.1.7, pkgconfig, xrender
+PreReq:       freetype >= 2.1.7, pkgconfig, xrender, expat
 AutoReq:      no
 AutoReqProv:  no
 
