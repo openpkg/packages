@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      PHP
 Version:      4.3.4
-Release:      20031127
+Release:      20040109
 
 #   package options
 %option       with_calendar      no
@@ -104,8 +104,8 @@ BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
 %if "%{with_gd}" == "yes"
-BuildPreReq:  gd, jpeg, png
-PreReq:       gd, jpeg, png
+BuildPreReq:  gd >= 2.0.20, jpeg, png
+PreReq:       gd >= 2.0.20, jpeg, png
 %endif
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
