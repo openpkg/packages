@@ -34,10 +34,10 @@ URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        XWindows
+Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20031117
+Release:      20031128
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/render-%{V_render}.tar.gz

@@ -30,10 +30,10 @@ URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        XWindows
+Group:        XWindow
 License:      GPL
 Version:      2.1.2
-Release:      20031116
+Release:      20031128
 
 #   list of sources
 Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}.tar.gz

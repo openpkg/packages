@@ -30,10 +30,10 @@ URL:          http://www.jwz.org/xscreensaver/
 Vendor:       Jamie Zawinski
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
-Group:        XWindows
+Group:        XWindow
 License:      GPL
 Version:      4.14
-Release:      20031117
+Release:      20031128
 
 #   package options
 %option       with_pam  no
