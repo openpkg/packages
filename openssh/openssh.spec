@@ -110,6 +110,13 @@ AutoReqProv:  no
     %{l_patch} -p1 <%{SOURCE osshChroot-%{V_chroot}.diff}
 %endif
 
+    #   enforce "openssh" and the PAM identification string
+%if "%{with_pam}" == "yes"
+    %{l_shtool} subst \
+        -e 's;\(define *SSHD_PAM_SERVICE\).*;\1 "openssh";' \
+        auth-pam.h
+%endif
+
     #   prevent in advance "make install" from running sshd
     %{l_shtool} subst \
         -e 's;^\(install:.*\)check-config\(.*\)$;\1 \2;' \
