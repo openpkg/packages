@@ -1,0 +1,17 @@
+##
+##  fsl.sasl -- OSSP fsl configuration for Cyrus SASL
+##
+
+ident (whosond)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: ",
+        timezone=local
+    ) 
+    -> {
+        debug: file(
+            path="@l_prefix@/var/whoson/log/whosond.log", 
+            append=1, perm=0600
+        );
+    }
+};
+

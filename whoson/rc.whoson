@@ -1,0 +1,29 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.whoson -- Whoson Administration Run-Commands
+##
+
+%config
+	whoson_enable="yes"
+
+%common
+	whoson_pidfile="@l_prefix@/var/whoson/whoson.pid"
+
+%start -p 200 -u @l_susr@
+	opServiceEnabled whoson || exit 0
+	@l_prefix@/sbin/whosond >$whoson_pidfile
+	exit 0
+
+%stop -p 200 -u @l_susr@
+	opServiceEnabled whoson || exit 0
+    kill -TERM `cat $whoson_pidfile`
+    rm -f $whoson_pidfile
+	exit 0
+
+%restart -u @l_susr@
+	opServiceEnabled whoson || exit 0
+    kill -TERM `cat $whoson_pidfile`
+    sleep 2
+    rm -f $whoson_pidfile
+	@l_prefix@/sbin/whosond
+
