@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20041224
+Release:      20041225
 
 #   package options
 %option       with_fsl   yes
@@ -117,6 +117,9 @@ AutoReqProv:  no
 %build
     #   build flow-tools
     ( cd flow-tools-%{V_flowtools}
+      %{l_shtool} subst \
+          -e 's;-g -Wall;;' \
+          Makefile.in */Makefile.in
       export CC="%{l_cc}"
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS="%{l_cppflags}"
