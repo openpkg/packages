@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Graphics
 License:      X11
 Version:      3.4k
-Release:      20030305
+Release:      20030707
 
 #   list of sources
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
@@ -56,8 +56,6 @@ AutoReqProv:  no
     four other: XpmCreateImageFromData, XpmCreateDataFromImage,
     XpmReadFileToImage and XpmWriteFileFromImage for working with images
     instead of pixmaps.
-
-    %options
 
 %prep
     %setup -q

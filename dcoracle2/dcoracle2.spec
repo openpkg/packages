@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      Open Source
 Version:      1.2
-Release:      20030220
+Release:      20030707
 
 #   list of sources
 Source0:      http://www.zope.org/Members/matt/dco2/DCOracle2-%{version}.tgz
@@ -50,8 +50,6 @@ AutoReqProv:  no
     DCOracle2 is a Python DB API 2.0 adapter for Oracle 8. Based on the Oracle
     8 OCI, DCOracle2 overcomes limitations of DCOracle which prevent new OCI 8
     features from functioning (LOBs).
-
-    %options
 
 %prep
     %setup -q -n DCOracle2
