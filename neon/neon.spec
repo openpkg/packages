@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Web
 License:      LGPL
-Version:      0.21.1
-Release:      20020604
+Version:      0.21.2
+Release:      20020613
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
