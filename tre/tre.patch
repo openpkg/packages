@@ -1,0 +1,19 @@
+Index: lib/tre-match-backtrack.c
+--- lib/tre-match-backtrack.c.orig	2003-11-23 20:33:43.000000000 +0100
++++ lib/tre-match-backtrack.c	2003-11-27 18:26:05.000000000 +0100
+@@ -207,6 +207,7 @@
+ #endif /* TRE_MULTIBYTE */
+ #ifdef TRE_WCHAR
+   const wchar_t *str_wide = string;
++#endif /* TRE_WCHAR */
+ #ifdef TRE_MBSTATE
+   mbstate_t mbstate;
+ #endif /* TRE_MBSTATE */
+@@ -250,7 +251,6 @@
+ #ifdef TRE_MBSTATE
+   memset(&mbstate, '\0', sizeof(mbstate));
+ #endif /* TRE_MBSTATE */
+-#endif /* TRE_WCHAR */
+ 
+   if (!mem)
+     return REG_ESPACE;
