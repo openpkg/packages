@@ -26,7 +26,8 @@
 %define       V_base    5.3
 %define       V_patch1  20021019
 %define       V_patch2  20021026
-%define       V_patchL  %{V_patch2}
+%define       V_patch3  20021102
+%define       V_patchL  %{V_patch3}
 
 #   package information
 Name:         ncurses
@@ -38,12 +39,13 @@ Distribution: OpenPKG [BASE]
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20021020
+Release:      20021103
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
 Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
+Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +68,7 @@ AutoReqProv:  no
     #      patchbase.sh
     #  sh patchbase.sh
     #)
-    for patch in %{PATCH1} %{PATCH2}; do
+    for patch in %{PATCH1} %{PATCH2} %{PATCH3}; do
         %{l_gzip} -d -c $patch | %{l_patch} -p1 || true
     done
 
