@@ -57,7 +57,7 @@
     if [ ".$mimedefang_syslog_stats" = .yes ] ; then
         cmd="$cmd -l -S $mimedefang_syslog_facility"
     fi
-    cmd="$cmd -f $mimedefang_filter"
+    cmd="$cmd -F $mimedefang_filter"
     cmd="$cmd -m $mimedefang_mx_min"
     cmd="$cmd -x $mimedefang_max_requests"
     cmd="$cmd -s $mimedefang_mx_socket"
@@ -84,7 +84,7 @@
 
 %daily -u @l_rusr@
     rcService mimedefang enable yes || exit 0
-    [ -n $mimedefang_log_file ] || exit 0
+    [ ".$mimedefang_log_file" = . ] && exit 0
     shtool rotate -f \
         -n ${mimedefang_log_numfiles} -s ${mimedefang_log_minsize} -d \
         -z ${mimedefang_log_complevel} -o @l_rusr@ -g @l_rusr@ -m 644 \

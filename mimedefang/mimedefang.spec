@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20040923
+Release:      20041003
 
 #   package options
 %option       with_clamav    no
