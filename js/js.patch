@@ -1,0 +1,24 @@
+Index: perlconnect/JS.xs
+--- perlconnect/JS.xs.orig	2002-03-19 05:28:56 +0100
++++ perlconnect/JS.xs	2004-06-27 13:53:22 +0200
+@@ -56,7 +56,7 @@
+ 
+ #include <jsapi.h>
+ #include "jsperlpvt.h"
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ /* __REMOVE__ */
+ /* #include <stdio.h>  */
+Index: rules.mk
+--- rules.mk.orig	2003-11-15 01:11:04 +0100
++++ rules.mk	2004-06-27 13:54:04 +0200
+@@ -58,7 +58,7 @@
+ # TARGETS = $(LIBRARY)   # $(PROGRAM) not supported for MSVC yet
+ TARGETS += $(SHARED_LIBRARY) $(PROGRAM)  # it is now
+ else
+-TARGETS += $(LIBRARY) $(SHARED_LIBRARY) $(PROGRAM) 
++TARGETS += $(LIBRARY) $(PROGRAM) 
+ endif
+ 
+ all:

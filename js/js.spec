@@ -40,15 +40,23 @@ License:      MPL/GPL/LGPL
 Version:      %{V_major}%{V_minor}
 Release:      20040627
 
+#   package options
+%option       with_perl  no
+
 #   list of sources
 Source0:      http://ftp.mozilla.org/pub/mozilla.org/js/js-%{V_major}-%{V_minor}.tar.gz
 Source1:      js.pc
+Patch0:       js.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0 -d js/src
 
 %build
     ( cd js/src
@@ -77,9 +86,6 @@ AutoReqProv:  no
       case "%{l_platform -t}" in
           *-freebsd* ) cp config/Linux_All.mk config/`uname -s``uname -r`.mk ;;
       esac
-      %{l_shtool} subst \
-          -e 's;^\(TARGETS.*\)$(SHARED_LIBRARY)\(.*\)$;\1\2;' \
-          rules.mk
 
       #   build components
       %{l_make} %{l_mflags} \
@@ -88,6 +94,16 @@ AutoReqProv:  no
           XLDFLAGS="%{l_ldflags}" \
           BUILD_OPT=1 \
           JS_EDITLINE=1
+%if "%{with_perl}" == "yes"
+      objdir="`echo *.OBJ`"
+      %{l_shtool} subst \
+          -e "s:\\(\$inc.=.\"\\).*\\(\";\\):\\1-I../$objdir -I..\\2:g" \
+          -e "s:\\(\$libpath.=.\"\\).*\\(\";\\):\\1-L../$objdir\\2:g" \
+          perlconnect/Makefile.PL
+      %{l_prefix}/bin/perl-openpkg prepare
+      %{l_prefix}/bin/perl-openpkg -d perlconnect -A "-c" configure
+      %{l_prefix}/bin/perl-openpkg -d perlconnect build
+%endif
     ) || exit $?
 
 %install
@@ -114,7 +130,15 @@ AutoReqProv:  no
           fdlibm/*.OBJ/libfdm.a $RPM_BUILD_ROOT%{l_prefix}/lib/libjsfdlibm.a
       %{l_shtool} install -c -m 644 \
           fdlibm/fdlibm.h $RPM_BUILD_ROOT%{l_prefix}/include/js/
+%if "%{with_perl}" == "yes"
+      %{l_prefix}/bin/perl-openpkg -d perlconnect install
+%endif
     ) || exit $?
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
 
     #   install pkgconfig(1) file
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -123,7 +147,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
