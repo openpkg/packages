@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      -
-Version:      20030919
-Release:      20030919
+Version:      20031103
+Release:      20031103
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,16 +70,15 @@ AutoReqProv:  no
 
 %description
     This is the OpenPKG Meta Package for all CORE class packages.
-    It references the following particular packages:
-
-        autoconf, bash, binutils, bison, bzip2, cvs, flex, fsl, gcc,
-        gzip, libtool, m4, make, ntp, openpkg, openssh, openssl, patch,
-        perl, rsync, screen, shtool, tar, vim, zlib.
-
     Installing this and its referenced packages ensures that all CORE
     class packages can be built on a particular platform. Additionally,
     the CORE class packages amount to a reasonable package set which
-    most machines should have.
+    most machines should have. It references the following particular
+    packages:
+
+    autoconf, bash, binutils, bison, bzip2, cvs, flex, fsl, gcc, gzip,
+    libtool, m4, make, ntp, openpkg, openssh, openssl, patch, perl,
+    rsync, screen, shtool, tar, vim, zlib.
 
 %prep
 
