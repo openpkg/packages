@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20021206
+Release:      20021211
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
         sample.cf
     %{l_shtool} subst \
         -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;g' \
+        -e 's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;g' \
         `find . -type f -print`
     %{l_make} %{l_mflags -O} wrapper
 
