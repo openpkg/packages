@@ -10,7 +10,7 @@
     JDK_home=$j2se14_home
 
 %env
-    opService j2se14 enable yes || exit 0
+    rcService j2se14 enable yes || exit 0
     JAVA_HOME="$JDK_home"
     export JAVA_HOME
 

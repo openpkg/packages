@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Utility
 License:      GPL
 Version:      4.1.20
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.findutils
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
 

@@ -37,7 +37,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Network
 License:      GNU
 Version:      %{V_major}%{V_patch}
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -48,8 +48,8 @@ Source3:      bsapachectl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl
-PreReq:       OpenPKG, openpkg >= 20030717, perl, apache
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl
+PreReq:       OpenPKG, openpkg >= 20030718, perl, apache
 AutoReq:      no
 AutoReqProv:  no
 

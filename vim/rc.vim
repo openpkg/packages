@@ -7,7 +7,7 @@
     vim_enable="$openpkg_rc_def"
 
 %env
-    opService vim enable yes || exit 0
+    rcService vim enable yes || exit 0
     EDITOR="@l_prefix@/bin/vim"
     export EDITOR
     VISUAL="@l_prefix@/bin/vim"

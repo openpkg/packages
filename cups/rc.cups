@@ -7,11 +7,11 @@
     cups_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
-    opService cups enable yes || exit 0
+    rcService cups enable yes || exit 0
     @l_prefix@/libexec/cups/cupsd
 
 %stop -p 200 -u @l_susr@
-    opService cups enable yes || exit 0
+    rcService cups enable yes || exit 0
     if [ -f @l_prefix@/var/cups/cupsd.pid ]; then
         kill -TERM `cat @l_prefix@/var/cups/cupsd.pid`
         rm -f @l_prefix@/var/cups/cupsd.pid >/dev/null 2>&1 || true

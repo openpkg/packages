@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      1.4
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Source4:      fsl.pound
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  pcre, openssl, openssl::with_threads = yes
 PreReq:       pcre, openssl, openssl::with_threads = yes
 BuildPreReq:  pth, pth::with_pthread = yes

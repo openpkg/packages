@@ -35,7 +35,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Language
 License:      BSD License
 Version:      0.6
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ Patch0:       honeyd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  libdnet, libpcap, libevent
 PreReq:       libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"

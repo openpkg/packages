@@ -39,32 +39,32 @@
 %status -p 200 -u @l_susr@ -o
     proftpd_usable="unknown"
     proftpd_active="no"
-    opService proftpd enable yes && \
+    rcService proftpd enable yes && \
         proftpd_signal 0 && proftpd_active="yes"
     echo "proftpd_enable=\"$proftpd_enable\""
     echo "proftpd_usable=\"$proftpd_usable\""
     echo "proftpd_active=\"$proftpd_active\""
 
 %start -p 200 -u @l_susr@
-    opService proftpd enable yes || exit 0
+    rcService proftpd enable yes || exit 0
     @l_prefix@/sbin/proftpd
 
 %stop -p 200 -u @l_susr@
-    opService proftpd enable yes || exit 0
+    rcService proftpd enable yes || exit 0
     proftpd_signal TERM
 
 %restart -u @l_susr@
-    opService proftpd enable yes || exit 0
+    rcService proftpd enable yes || exit 0
     proftpd_signal TERM
     sleep 2
     @l_prefix@/sbin/proftpd
 
 %reload -u @l_susr@
-    opService proftpd enable yes || exit 0
+    rcService proftpd enable yes || exit 0
     proftpd_signal HUP
 
 %daily -u @l_susr@
-    opService proftpd enable yes || exit 0
+    rcService proftpd enable yes || exit 0
     shtool rotate -f \
         -n${proftpd_acc_numfiles} -s${proftpd_acc_minsize} -d \
         -z${proftpd_acc_complevel} -o@l_susr@ -g@l_sgrp@ -m600 \

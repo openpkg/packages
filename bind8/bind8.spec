@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        DNS
 License:      GPL
 Version:      8.4.1
-Release:      20030718
+Release:      20030719
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind/src/%{version}/bind-src.tar.gz
@@ -49,8 +49,8 @@ Patch0:       bind8.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, make, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718, make, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    bind

@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Text
 License:      GPL
 Version:      381
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       less.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, ncurses
-PreReq:       OpenPKG, openpkg >= 20030717, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20030718, ncurses
+PreReq:       OpenPKG, openpkg >= 20030718, ncurses
 AutoReq:      no
 AutoReqProv:  no
 

@@ -22,24 +22,24 @@
 %status -p 200 -u @l_susr@ -o
     imapd_usable="unknown"
     imapd_active="no"
-    opService imapd enable yes && \
+    rcService imapd enable yes && \
         imapd_signal 0 && imapd_active="yes"
     echo "imapd_enable=\"$imapd_enable\""
     echo "imapd_usable=\"$imapd_usable\""
     echo "imapd_active=\"$imapd_active\""
 
 %start -p 200 -u @l_susr@
-    opService imapd enable yes || exit 0
+    rcService imapd enable yes || exit 0
     @l_prefix@/bin/cyrmaster &
     echo $! >$imapd_pidfile
 
 %stop -p 200 -u @l_susr@
-    opService imapd enable yes || exit 0
+    rcService imapd enable yes || exit 0
     imapd_signal TERM
     rm $imapd_pidfile
 
 %restart -u @l_susr@
-    opService imapd enable yes || exit 0
+    rcService imapd enable yes || exit 0
     imapd_signal TERM
     rm $imapd_pidfile
     sleep 2
@@ -47,11 +47,11 @@
     echo $! >$imapd_pidfile
 
 %reload -u @l_susr@
-    opService imapd enable yes || exit 0
+    rcService imapd enable yes || exit 0
     imapd_signal HUP
 
 %daily -u @l_rusr@
-    opService imapd enable yes || exit 0
+    rcService imapd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

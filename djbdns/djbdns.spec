@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Misc
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -51,8 +51,8 @@ Patch0:       djbdns.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
 

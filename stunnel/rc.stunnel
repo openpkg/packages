@@ -12,7 +12,7 @@
     stunnel_log_complevel="9"
 
 %daily -u @l_susr@
-    opService stunnel enable yes || exit 0
+    rcService stunnel enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

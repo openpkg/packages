@@ -12,17 +12,17 @@
     samhain_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService samhain enable yes || exit 0
+    rcService samhain enable yes || exit 0
     @l_prefix@/sbin/samhain -t check -D
 
 %stop -p 200 -u @l_susr@
-    opService samhain enable yes || exit 0
+    rcService samhain enable yes || exit 0
     if [ -f @l_prefix@/var/samhain/samhain.pid ]; then
         kill -TERM `cat @l_prefix@/var/samhain/samhain.pid`
     fi
 
 %daily -u @l_susr@
-    opService samhain enable yes || exit 0
+    rcService samhain enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

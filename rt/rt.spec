@@ -49,7 +49,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      %{V_here}
-Release:      20030718
+Release:      20030719
 
 #   package options
 %option       with_color_primary   336699
@@ -93,11 +93,11 @@ Patch0:       rt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg >= 20030718
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www
 BuildPreReq:  apache, apache::with_mod_perl = yes
-PreReq:       OpenPKG, openpkg >= 20030717, perl
+PreReq:       OpenPKG, openpkg >= 20030718, perl
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www
 PreReq:       apache, apache::with_mod_perl = yes

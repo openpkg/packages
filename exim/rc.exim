@@ -16,18 +16,18 @@
     exim_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService exim enable yes || exit 0
+    rcService exim enable yes || exit 0
     @l_prefix@/sbin/exim ${exim_flags}
 
 %stop -p 200 -u @l_susr@
-    opService exim enable yes || exit 0
+    rcService exim enable yes || exit 0
     for pidfile in @l_prefix@/var/exim/run/*.pid; do
         [ ".$pidfile" = ".@l_prefix@/var/exim/run/*.pid" ] && break
         kill -TERM `cat $pidfile`
     done
 
 %restart -u @l_susr@
-    opService exim enable yes || exit 0
+    rcService exim enable yes || exit 0
     for pidfile in @l_prefix@/var/exim/run/*.pid; do
         [ ".$pidfile" = ".@l_prefix@/var/exim/run/*.pid" ] && break
         kill -TERM `cat $pidfile`
@@ -36,14 +36,14 @@
     @l_prefix@/sbin/exim ${exim_flags}
 
 %reload -u @l_susr@
-    opService exim enable yes || exit 0
+    rcService exim enable yes || exit 0
     for pidfile in @l_prefix@/var/exim/run/*.pid; do
         [ ".$pidfile" = ".@l_prefix@/var/exim/run/*.pid" ] && break
         kill -HUP `cat $pidfile`
     done
 
 %daily -u @l_susr@
-    opService exim enable yes || exit 0
+    rcService exim enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

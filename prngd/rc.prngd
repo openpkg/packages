@@ -21,22 +21,22 @@
 %status -p 200 -u @l_susr@ -o
     prngd_usable="unknown"
     prngd_active="no"
-    opService prngd enable yes && \
+    rcService prngd enable yes && \
         prngd_signal 0 && prngd_active="yes"
     echo "prngd_enable=\"$prngd_enable\""
     echo "prngd_usable=\"$prngd_usable\""
     echo "prngd_active=\"$prngd_active\""
 
 %start -p 200 -u @l_susr@
-    opService prngd enable yes || exit 0
+    rcService prngd enable yes || exit 0
     @l_prefix@/sbin/prngd -p $prngd_pidfile -m 660 $prngd_socket
 
 %stop -p 200 -u @l_susr@
-    opService prngd enable yes || exit 0
+    rcService prngd enable yes || exit 0
     @l_prefix@/sbin/prngd -k -p $prngd_pidfile -m 660 $prngd_socket
 
 %daily -u @l_susr@
-    opService prngd enable yes || exit 0
+    rcService prngd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

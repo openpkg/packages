@@ -12,15 +12,15 @@
     dhcp_agent_log_complevel="9"
 
 %start
-    opService dhcp_agent enable yes || exit 0
+    rcService dhcp_agent enable yes || exit 0
     #   FIXME: missing operation
 
 %stop
-    opService dhcp_agent enable yes || exit 0
+    rcService dhcp_agent enable yes || exit 0
     #   FIXME: missing operation
 
 %daily -u @l_susr@
-    opService dhcp_agent enable yes || exit 0
+    rcService dhcp_agent enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Mail
 License:      GPL
 Version:      1.4
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~dws/software/mailgraph/pub/mailgraph-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       postfix-mailgraph.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717, perl, perl-sys, rrdtool, postfix
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718, perl, perl-sys, rrdtool, postfix
 AutoReq:      no
 AutoReqProv:  no
 

@@ -13,15 +13,15 @@
     portfwd_log_complevel="9"
 
 %start -p 100 -u @l_susr@
-    opService portfwd enable yes || exit 0
+    rcService portfwd enable yes || exit 0
     @l_prefix@/sbin/portfwd $portfwd_flags
 
 %stop -p 200 -u @l_susr@
-    opService portfwd enable yes || exit 0
+    rcService portfwd enable yes || exit 0
     rpmtool signal -d 1 -m @l_prefix@/sbin/portfwd TERM KILL >/dev/null 2>&1 || true
 
 %daily -u @l_susr@
-    opService portfwd enable yes || exit 0
+    rcService portfwd enable yes || exit 0
     shtool rotate -f \
         -n${portfwd_log_numfiles} -s${portfwd_log_minsize} -d \
         -z${portfwd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

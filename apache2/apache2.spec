@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      ASF
 Version:      2.0.47
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       apache2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, make, expat
-PreReq:       OpenPKG, openpkg >= 20030717, perl
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, make, expat
+PreReq:       OpenPKG, openpkg >= 20030718, perl
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    apache

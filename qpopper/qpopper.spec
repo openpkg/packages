@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Mail
 License:      GPL
 Version:      4.0.5
-Release:      20030718
+Release:      20030719
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       qpopper.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, MTA, openssl
-PreReq:       OpenPKG, openpkg >= 20030717, MTA, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20030718, MTA, openssl
+PreReq:       OpenPKG, openpkg >= 20030718, MTA, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

@@ -12,7 +12,7 @@
     kerberos_log_complevel="9"
 
 %daily -u @l_susr@
-    opService kerberos enable yes || exit 0
+    rcService kerberos enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

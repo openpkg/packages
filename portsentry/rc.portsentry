@@ -24,30 +24,30 @@
 %status -p 200 -u @l_susr@ -o
     portsentry_usable="unknown"
     portsentry_active="no"
-    opService portsentry enable yes && \
+    rcService portsentry enable yes && \
         portsentry_signal 0 && portsentry_active="yes"
     echo "portsentry_enable=\"$portsentry_enable\""
     echo "portsentry_usable=\"$portsentry_usable\""
     echo "portsentry_active=\"$portsentry_active\""
 
 %start -p 200 -u @l_susr@
-    opService portsentry enable yes || exit 0
+    rcService portsentry enable yes || exit 0
     @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
     @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
 %stop -p 200 -u @l_susr@
-    opService portsentry enable yes || exit 0
+    rcService portsentry enable yes || exit 0
     portsentry_signal TERM
 
 %restart -u @l_susr@
-    opService portsentry enable yes || exit 0
+    rcService portsentry enable yes || exit 0
     portsentry_signal TERM
     sleep 2
     @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
     @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
 %daily -u @l_susr@
-    opService portsentry enable yes || exit 0
+    rcService portsentry enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

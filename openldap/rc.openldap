@@ -20,28 +20,28 @@
 %status -p 200 -u @l_susr@ -o
     openldap_usable="unknown"
     openldap_active="no"
-    opService openldap enable yes && \
+    rcService openldap enable yes && \
         openldap_signal 0 && openldap_active="yes"
     echo "openldap_enable=\"$openldap_enable\""
     echo "openldap_usable=\"$openldap_usable\""
     echo "openldap_active=\"$openldap_active\""
 
 %start -p 200 -u @l_susr@
-    opService openldap enable yes || exit 0
+    rcService openldap enable yes || exit 0
     @l_prefix@/libexec/openldap/slapd
 
 %stop -p 200 -u @l_susr@
-    opService openldap enable yes || exit 0
+    rcService openldap enable yes || exit 0
     openldap_signal INT
 
 %restart -u @l_susr@
-    opService openldap enable yes || exit 0
+    rcService openldap enable yes || exit 0
     openldap_signal INT
     sleep 2
     @l_prefix@/libexec/openldap/slapd
 
 %daily -u @l_susr@
-    opService openldap enable yes || exit 0
+    rcService openldap enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

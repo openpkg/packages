@@ -11,7 +11,7 @@
     djbdns_progs="dnscache tinydns"
 
 %start -p 200 -u @l_susr@
-    opService djbdns enable yes || exit 0
+    rcService djbdns enable yes || exit 0
     for s in $djbdns_progs ; do
         if [ -d $djbdns_var/$s ]; then
             $djbdns_runsvc \
@@ -22,7 +22,7 @@
     done
 
 %stop -p 200 -u @l_susr@
-    opService djbdns enable yes || exit 0
+    rcService djbdns enable yes || exit 0
     for s in $djbdns_progs ; do
         if [ -f $djbdns_var/$s.pid ]; then
             pid=`cat $djbdns_var/$s.pid`

@@ -12,19 +12,19 @@
     powerdns_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService powerdns enable yes || exit 0
+    rcService powerdns enable yes || exit 0
     @l_prefix@/sbin/pdns_server --daemon=yes
 
 %stop -p 200 -u @l_susr@
-    opService powerdns enable yes || exit 0
+    rcService powerdns enable yes || exit 0
     @l_prefix@/bin/pdns_control quit
 
 %restart -u @l_susr@
-    opService powerdns enable yes || exit 0
+    rcService powerdns enable yes || exit 0
     @l_prefix@/bin/pdns_control cycle
 
 %daily -u @l_susr@
-    opService powerdns enable yes || exit 0
+    rcService powerdns enable yes || exit 0
     shtool rotate -f \
         -n${powerdns_log_numfiles} -s${powerdns_log_minsize} -d \
         -z${powerdns_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Meta
 License:      PD
 Version:      20030408
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_oracle_owner   none
@@ -48,8 +48,8 @@ Source0:      rc.oracle
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718
+PreReq:       OpenPKG, openpkg >= 20030718
 AutoReq:      no
 AutoReqProv:  no
 Provides:     ORACLE

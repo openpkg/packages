@@ -12,7 +12,7 @@
     sudo_log_complevel="9"
 
 %daily -u @l_susr@
-    opService sudo enable yes || exit 0
+    rcService sudo enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -7,6 +7,6 @@
     findutils_enable="$openpkg_rc_def"
 
 %daily -u @l_susr@
-    opService findutils enable yes || exit 0
+    rcService findutils enable yes || exit 0
     @l_prefix@/bin/updatedb 2>&1 >/dev/null
 

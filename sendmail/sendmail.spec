@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.9
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_fsl      yes
@@ -54,8 +54,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20030717, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20030718, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20030718, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"

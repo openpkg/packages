@@ -16,28 +16,28 @@
     echo "inn_active=\"$inn_active\""
 
 %start -p 200 -u @l_rusr@
-    opService inn enable yes || exit 0
+    rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news
 
 %stop -p 200 -u @l_rusr@
-    opService inn enable yes || exit 0
+    rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news stop
 
 %restart -u @l_rusr@
-    opService inn enable yes || exit 0
+    rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/rc.news stop
     sleep 2
     @l_prefix@/libexec/inn/rc.news
 
 %reload -u @l_rusr@
-    opService inn enable yes || exit 0
+    rcService inn enable yes || exit 0
     @l_prefix@/bin/ctlinnd reload all rc.inn:reload
 
 %quarterly -u @l_rusr@
-    opService inn enable yes || exit 0
-    opService inn_nntpsend enable yes && @l_prefix@/bin/nntpsend || true
+    rcService inn enable yes || exit 0
+    rcService inn_nntpsend enable yes && @l_prefix@/bin/nntpsend || true
 
 %daily -u @l_rusr@
-    opService inn enable yes || exit 0
+    rcService inn enable yes || exit 0
     @l_prefix@/libexec/inn/news.daily expireover lowmark delayrm
 

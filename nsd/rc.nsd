@@ -20,19 +20,19 @@
     echo "nsd_active=\"$nsd_active\""
 
 %start -p 100 -u @l_susr@
-    opService nsd enable yes || exit 0
+    rcService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc start
 
 %stop -p 100 -u @l_susr@
-    opService nsd enable yes || exit 0
+    rcService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc stop
 
 %reload -p 100 -u @l_susr@
-    opService nsd enable yes || exit 0
+    rcService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc reload
 
 %daily -u @l_rusr@
-    opService nsd enable yes || exit 0
+    rcService nsd enable yes || exit 0
     shtool rotate -f \
         -n${nsd_log_numfiles} -s${nsd_log_minsize} -d \
         -z${nsd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

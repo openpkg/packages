@@ -23,30 +23,30 @@
 %status -p 200 -u @l_susr@ -o
     qpopper_usable="unknown"
     qpopper_active="no"
-    opService qpopper enable yes && \
+    rcService qpopper enable yes && \
         qpopper_signal 0 && qpopper_active="yes"
     echo "qpopper_enable=\"$qpopper_enable\""
     echo "qpopper_usable=\"$qpopper_usable\""
     echo "qpopper_active=\"$qpopper_active\""
 
 %start -p 200 -u @l_susr@
-    opService qpopper enable yes || exit 0
+    rcService qpopper enable yes || exit 0
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %stop -p 200 -u @l_susr@
-    opService qpopper enable yes || exit 0
+    rcService qpopper enable yes || exit 0
     qpopper_signal TERM
     rm -f $qpopper_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_susr@
-    opService qpopper enable yes || exit 0
+    rcService qpopper enable yes || exit 0
     qopper_signal TERM
     rm -f $qpopper_pidfile >/dev/null 2>&1 || true
     sleep 2
     @l_prefix@/sbin/qpopper ${qpopper_bind} -S -f @l_prefix@/etc/qpopper/qpopper.config
 
 %daily -u @l_susr@
-    opService qpopper enable yes || exit 0
+    rcService qpopper enable yes || exit 0
     shtool rotate -f \
         -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
         -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

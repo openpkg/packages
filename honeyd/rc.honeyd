@@ -12,20 +12,20 @@
     honeyd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService honeyd enable yes || exit 0
+    rcService honeyd enable yes || exit 0
     cd @l_prefix@/share/honeyd
     @l_prefix@/sbin/honeyd \
         -f @l_prefix@/etc/honeyd/honeyd.conf \
         >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
-    opService honeyd enable yes || exit 0
+    rcService honeyd enable yes || exit 0
     if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
         kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
     fi
 
 %restart -u @l_susr@
-    opService honeyd enable yes || exit 0
+    rcService honeyd enable yes || exit 0
     if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
         kill -TERM `cat @l_prefix@/var/honeyd/honeyd.pid`
         sleep 2
@@ -35,13 +35,13 @@
         >/dev/null 2>&1
 
 %reload -u @l_susr@
-    opService honeyd enable yes || exit 0
+    rcService honeyd enable yes || exit 0
     if [ -f @l_prefix@/var/honeyd/honeyd.pid ]; then
         kill -HUP `cat @l_prefix@/var/honeyd/honeyd.pid`
     fi
 
 %daily -u @l_susr@
-    opService honeyd enable yes || exit 0
+    rcService honeyd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

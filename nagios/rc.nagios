@@ -13,17 +13,17 @@
     nagios_log_complevel="9"
 
 %start -p 200
-    opService nagios enable yes || exit 0
+    rcService nagios enable yes || exit 0
     @l_prefix@/sbin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
 %stop -p 200
-    opService nagios enable yes || exit 0
+    rcService nagios enable yes || exit 0
     if [ -f @l_prefix@/var/nagios/nagios.pid ]; then
         kill -TERM `cat @l_prefix@/var/nagios/nagios.lock`
     fi
 
 %restart
-    opService nagios enable yes || exit 0
+    rcService nagios enable yes || exit 0
     if [ -f @l_prefix@/var/nagios/nagios.pid ]; then
         kill -TERM `cat @l_prefix@/var/nagios/nagios.lock`
         sleep 2
@@ -31,13 +31,13 @@
     @l_prefix@/bin/nagios -d @l_prefix@/etc/nagios/$nagios_cfg >/dev/null 2>&1
 
 %reload -u @l_susr@
-    opService nagios enable yes || exit 0
+    rcService nagios enable yes || exit 0
     if [ -f @l_prefix@/var/nagios/nagios.pid ]; then
         kill -HUP `cat @l_prefix@/var/nagios/nagios.lock`
     fi
 
 %daily -u @l_susr@
-    opService nagios enable yes || exit 0
+    rcService nagios enable yes || exit 0
     shtool rotate -f \
         -n${nagios_log_numfiles} -s${nagios_log_minsize} -d \
         -z${nagios_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

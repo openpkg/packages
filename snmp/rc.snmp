@@ -19,17 +19,17 @@
     }
 
 %start -p 200 -u @l_susr@
-    opService snmp enable yes || exit 0
+    rcService snmp enable yes || exit 0
     if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
         @l_prefix@/sbin/snmpd -s -P @l_prefix@/var/snmp/snmpd.pid
     fi
 
 %stop -p 200 -u @l_susr@
-    opService snmp enable yes || exit 0
+    rcService snmp enable yes || exit 0
     snmp_signal TERM
 
 %restart -u @l_susr@
-    opService snmp enable yes || exit 0
+    rcService snmp enable yes || exit 0
     snmp_signal TERM
     sleep 2
     if [ -f @l_prefix@/etc/snmp/snmpd.conf ]; then
@@ -37,7 +37,7 @@
     fi
 
 %daily -u @l_susr@
-    opService snmp enable yes || exit 0
+    rcService snmp enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

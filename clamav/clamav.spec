@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      GPL
 Version:      0.60
-Release:      20030717
+Release:      20030719
 
 #   list of sources
 Source0:      http://www.clamav.org/stable/clamav-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       clamav.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, gcc, bzip2
-PreReq:       OpenPKG, openpkg >= 20030717
+BuildPreReq:  OpenPKG, openpkg >= 20030718, gcc, bzip2
+PreReq:       OpenPKG, openpkg >= 20030718
 BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no

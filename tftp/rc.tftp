@@ -15,7 +15,7 @@
     tftp_log_complevel="9"
 
 %start -p 100 -u @l_susr@
-    opService tftp enable yes || exit 0
+    rcService tftp enable yes || exit 0
     opts="-l -u @l_nusr@ -m @l_prefix@/etc/tftp/tftpd.remap"
     if [ ".$tftp_listen" != . ]; then
         opts="$opts -a $tftp_listen"
@@ -26,14 +26,14 @@
     @l_prefix@/sbin/tftpd $opts -s $tftp_rootdir
 
 %stop -p 200 -u @l_susr@
-    opService tftp enable yes || exit 0
+    rcService tftp enable yes || exit 0
     if [ -f @l_prefix@/var/tftp/tftpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/tftp/tftpd.pid`
         rm -f @l_prefix@/var/tftp/tftpd.pid >/dev/null 2>&1 || true
     fi
 
 %daily -u @l_susr@
-    opService tftp enable yes || exit 0
+    rcService tftp enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -20,32 +20,32 @@
 %status -p 200 -u @l_susr@ -o
     openssh_usable="unknown"
     openssh_active="no"
-    opService openssh enable yes && \
+    rcService openssh enable yes && \
         openssh_signal 0 && openssh_active="yes"
     echo "openssh_enable=\"$openssh_enable\""
     echo "openssh_usable=\"$openssh_usable\""
     echo "openssh_active=\"$openssh_active\""
 
 %start -p 200 -u @l_susr@
-    opService openssh enable yes || exit 0
+    rcService openssh enable yes || exit 0
     @l_prefix@/bin/sshd
 
 %stop -p 200 -u @l_susr@
-    opService openssh enable yes || exit 0
+    rcService openssh enable yes || exit 0
     openssh_signal TERM
     #   sshd removes the pidfile itself
     #   rm -f $openssh_pidfile 2>/dev/null || true
 
 %restart -u @l_susr@
-    opService openssh enable yes || exit 0
+    rcService openssh enable yes || exit 0
     openssh_signal TERM
     sleep 2
     @l_prefix@/bin/sshd
 
 %daily -u @l_susr@
-    opService openssh enable yes || exit 0
-    opTmpDirGen openssh
-    opTmpDirFile openssh hint hintfile
+    rcService openssh enable yes || exit 0
+    rcTmp -i -p openssh
+    hintfile=`rcTmp -f -n hint`
     prolog="true"
     if [ ".$openssh_log_prolog" != . ]; then
         prolog="$prolog; $openssh_log_prolog"
@@ -65,5 +65,5 @@
         sleep 2
         @l_prefix@/bin/sshd
     fi
-    opTmpDirDel openssh
+    rcTmp -k
 

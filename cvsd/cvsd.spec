@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SCM
 License:      GPL
 Version:      0.9.19
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       cvsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, cvs, gcc
-PreReq:       OpenPKG, openpkg >= 20030717, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20030718, cvs, gcc
+PreReq:       OpenPKG, openpkg >= 20030718, cvs
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

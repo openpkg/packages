@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      2.1.14
-Release:      20030718
+Release:      20030719
 
 #   package options
 %option       with_fsl         yes
@@ -51,8 +51,8 @@ Patch1:       vhosthack.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, perl, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20030717, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030718, perl, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20030718, perl, MTA
 BuildPreReq:  sasl, db >= 4.1.24, openssl
 PreReq:       sasl, db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"

@@ -23,7 +23,7 @@
 
 %common
     sendmail_start () {
-        if opService sendmail enable yes; then
+        if rcService sendmail enable yes; then
             @l_prefix@/sbin/sendmail $sendmail_flags_in $sendmail_flags \
                 -OPidFile=$sendmail_pidfile_in
             @l_prefix@/sbin/sendmail $sendmail_flags_out $sendmail_flags \
@@ -33,7 +33,7 @@
         fi
     }
     sendmail_signal () {
-        if opService sendmail enable yes; then
+        if rcService sendmail enable yes; then
             if [ -f $sendmail_pidfile_in ]; then
                 rpmtool signal -c -d2 \
                     -p `head -1 $sendmail_pidfile_in` "$@"
@@ -53,21 +53,21 @@
     }
 
 %start -p 200 -u @l_susr@
-    opService sendmail enable yes || exit 0
+    rcService sendmail enable yes || exit 0
     sendmail_start
 
 %stop -p 200 -u @l_susr@
-    opService sendmail enable yes || exit 0
+    rcService sendmail enable yes || exit 0
     sendmail_signal TERM KILL
 
 %restart -u @l_susr@
-    opService sendmail enable yes || exit 0
+    rcService sendmail enable yes || exit 0
     sendmail_signal TERM KILL
     sleep 2
     sendmail_start
 
 %reload -u @l_susr@
-    opService sendmail enable yes || exit 0
+    rcService sendmail enable yes || exit 0
     #   sendmail does not like SIGHUP on queue-only processes,
     #   so we have to perform actually a restart...
     sendmail_signal TERM KILL
@@ -75,9 +75,9 @@
     sendmail_start
 
 %daily -u @l_susr@
-    opService sendmail enable yes || exit 0
-    opTmpDirGen sendmail
-    opTmpDirFile sendmail hint hintfile
+    rcService sendmail enable yes || exit 0
+    rcTmp -i -p sendmail
+    hintfile=`rcTmp -f -n hint`
     prolog="true"
     if [ ".$sendmail_log_prolog" != . ]; then
         prolog="$prolog; $sendmail_log_prolog"
@@ -98,5 +98,5 @@
         sleep 2
         sendmail_start
     fi
-    opTmpDirDel sendmail
+    rcTmp -k
 

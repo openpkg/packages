@@ -14,18 +14,18 @@
     POP_logfile="@l_prefix@/var/teapop/teapop.log"
 
 %start -p 200 -u @l_susr@
-    opService teapop enable yes || exit 0
+    rcService teapop enable yes || exit 0
     @l_prefix@/sbin/teapop -s
 
 %stop -p 200 -u @l_susr@
-    opService teapop enable yes || exit 0
+    rcService teapop enable yes || exit 0
     if [ -f @l_prefix@/var/teapop/teapop.pid ]; then
         kill -TERM `cat @l_prefix@/var/teapop/teapop.pid`
         rm -f @l_prefix@/var/teapop/teapop.pid >/dev/null 2>&1 || true
     fi
 
 %restart -u @l_susr@
-    opService teapop enable yes || exit 0
+    rcService teapop enable yes || exit 0
     if [ -f @l_prefix@/var/teapop/teapop.pid ]; then
         kill -TERM `cat @l_prefix@/var/teapop/teapop.pid`
         rm -f @l_prefix@/var/teapop/teapop.pid >/dev/null 2>&1 || true
@@ -34,7 +34,7 @@
     @l_prefix@/sbin/teapop -s
 
 %daily -u @l_rusr@
-    opService teapop enable yes || exit 0
+    rcService teapop enable yes || exit 0
     prolog="$teapop_log_prolog"
     epilog="$teapop_log_epilog && @l_prefix@/etc/rc teapop restart || true"
     shtool rotate -f \

@@ -14,7 +14,7 @@
     arpd_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService arpd enable yes || exit 0
+    rcService arpd enable yes || exit 0
     opts=""
     if [ ".$arpd_interface" != . ]; then
         opts="$opts -i $arpd_interface"
@@ -24,19 +24,19 @@
     @l_prefix@/sbin/arpd $opts >/dev/null 2>&1
 
 %stop -p 200 -u @l_susr@
-    opService arpd enable yes || exit 0
+    rcService arpd enable yes || exit 0
     if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
         kill -TERM `cat @l_prefix@/var/arpd/arpd.pid`
     fi
 
 %reload -u @l_susr@
-    opService arpd enable yes || exit 0
+    rcService arpd enable yes || exit 0
     if [ -f @l_prefix@/var/arpd/arpd.pid ]; then
         kill -HUP `cat @l_prefix@/var/arpd/arpd.pid`
     fi
 
 %daily -u @l_susr@
-    opService arpd enable yes || exit 0
+    rcService arpd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

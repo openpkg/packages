@@ -8,7 +8,7 @@
     bs_apachectl="@l_prefix@/libexec/bs/tools/bsapachectl"
 
 %start -p 200 -u @l_rusr@
-    opService bs enable yes || exit 0
+    rcService bs enable yes || exit 0
     if [ -f @l_bsdir@/bin/bsmon -a -f @l_bsdir@/etc/bsmon.cfg ]; then
         @l_prefix@/bin/perl @l_bsdir@/bin/bsmon -f @l_bsdir@/etc/bsmon.cfg
     fi
@@ -34,7 +34,7 @@
      ${bs_apachectl} start
 
 %stop -p 200 -u @l_rusr@
-    opService bs enable yes || exit 0
+    rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bs.pid`
         rm @l_prefix@/var/bs/bs.pid
@@ -53,7 +53,7 @@
     fi
 
 %restart -u @l_rusr@
-    opService bs enable yes || exit 0
+    rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -TERM `cat @l_prefix@/var/bs/bs.pid`
         rm @l_prefix@/var/bs/bs.pid
@@ -92,7 +92,7 @@
     ${bs_apachectl} start
 
 %reload -u @l_rusr@
-    opService bs enable yes || exit 0
+    rcService bs enable yes || exit 0
     if [ -f @l_prefix@/var/bs/bs.pid ]; then
         kill -HUP `cat @l_prefix@/var/bs/bs.pid`
     fi

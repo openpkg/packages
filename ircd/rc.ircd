@@ -20,32 +20,32 @@
 %status -p 200 -u @l_susr@ -o
     ircd_usable="unknown"
     ircd_active="no"
-    opService ircd enable yes && \
+    rcService ircd enable yes && \
         ircd_signal 0 && ircd_active="yes"
     echo "ircd_enable=\"$ircd_enable\""
     echo "ircd_usable=\"$ircd_usable\""
     echo "ircd_active=\"$ircd_active\""
 
 %start -p 200 -u @l_susr@
-    opService ircd enable yes || exit 0
+    rcService ircd enable yes || exit 0
     @l_prefix@/sbin/ircd
 
 %stop -p 200 -u @l_susr@
-    opService ircd enable yes || exit 0
+    rcService ircd enable yes || exit 0
     ircd_signal TERM
 
 %restart -u @l_susr@
-    opService ircd enable yes || exit 0
+    rcService ircd enable yes || exit 0
     ircd_signal TERM
     sleep 2
     @l_prefix@/sbin/ircd
 
 %reload -u @l_susr@
-    opService ircd enable yes || exit 0
+    rcService ircd enable yes || exit 0
     ircd_signal HUP
 
 %daily -u @l_susr@
-    opService ircd enable yes || exit 0
+    rcService ircd enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

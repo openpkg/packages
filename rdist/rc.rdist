@@ -12,7 +12,7 @@
     rdist_log_complevel="9"
 
 %daily -u @l_susr@
-    opService rdist enable yes || exit 0
+    rcService rdist enable yes || exit 0
 
     #   rotate logfile
     shtool rotate -f \

@@ -21,15 +21,15 @@
 %status -p 200 -u @l_susr@ -o
     ntp_usable="unknown"
     ntp_active="no"
-    opService ntp enable yes && \
-    opVarIsYes ntp_daemon && \
+    rcService ntp enable yes && \
+    rcVarIsYes ntp_daemon && \
         ntp_signal 0 && ntp_active="yes"
     echo "ntp_enable=\"$ntp_enable\""
     echo "ntp_usable=\"$ntp_usable\""
     echo "ntp_active=\"$ntp_active\""
 
 %start -p 200 -u @l_susr@
-    opService ntp enable yes || exit 0
+    rcService ntp enable yes || exit 0
 
     #   synchronize local machine once at startup
     #   because ntpd does not skip large time offsets
@@ -38,7 +38,7 @@
          awk '{ printf(" %s", $2); }'`
 
     #   run the NTP daemon for continued synchronization
-    if opVarIsYes ntp_daemon; then
+    if rcVarIsYes ntp_daemon; then
         @l_prefix@/bin/ntpd \
             -p @l_prefix@/var/ntp/ntpd.pid \
             -f @l_prefix@/var/ntp/ntpd.drift \
@@ -46,15 +46,15 @@
     fi
 
 %stop -p 200 -u @l_susr@
-    opService ntp enable yes || exit 0
-    if opVarIsYes ntp_daemon; then
+    rcService ntp enable yes || exit 0
+    if rcVarIsYes ntp_daemon; then
         ntp_signal TERM
         rm -f $ntp_pidfile 2>/dev/null || true
     fi
 
 %restart -u @l_susr@
-    opService ntp enable yes || exit 0
-    if opVarIsYes ntp_daemon; then
+    rcService ntp enable yes || exit 0
+    if rcVarIsYes ntp_daemon; then
         ntp_signal TERM
         sleep 2
         @l_prefix@/bin/ntpd \
@@ -64,8 +64,8 @@
     fi
 
 %hourly -u @l_susr@
-    opService ntp enable yes || exit 0
-    if ! opVarIsYes ntp_daemon; then
+    rcService ntp enable yes || exit 0
+    if ! rcVarIsYes ntp_daemon; then
         ( sleep 30
           @l_prefix@/bin/ntpdate \
               `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
@@ -74,10 +74,10 @@
     fi
 
 %daily -u @l_susr@
-    opService ntp enable yes || exit 0
-    if opVarIsYes ntp_daemon; then
-        opTmpDirGen ntp
-        opTmpDirFile ntp hint hintfile
+    rcService ntp enable yes || exit 0
+    if rcVarIsYes ntp_daemon; then
+        rcTmp -i -p ntp
+        hintfile=`rcTmp -f -n hint`
         prolog="true"
         if [ ".$ntp_log_prolog" != . ]; then
             prolog="$prolog; $ntp_log_prolog"
@@ -101,6 +101,6 @@
                 -f @l_prefix@/var/ntp/ntpd.drift \
                 -s @l_prefix@/var/ntp/ntpd.stat/
         fi
-        opTmpDirDel ntp
+        rcTmp -k
     fi
 

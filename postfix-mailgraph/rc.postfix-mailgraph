@@ -7,11 +7,11 @@
     postfix_mailgraph_enable="$openpkg_rc_def"
 
 %start -p 100 -u @l_susr@
-    opService postfix_mailgraph enable yes || exit 0
+    rcService postfix_mailgraph enable yes || exit 0
     @l_prefix@/sbin/mailgraph --daemon
 
 %stop -p 200 -u @l_susr@
-    opService postfix_mailgraph enable yes || exit 0
+    rcService postfix_mailgraph enable yes || exit 0
     if [ -f @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid ]; then
         kill -TERM `cat @l_prefix@/var/postfix-mailgraph/run/mailgraph.pid` >/dev/null 2>&1 || true
         sleep 2

@@ -8,15 +8,15 @@
     amavisd_config="@l_prefix@/etc/amavisd/amavisd.conf"
 
 %start -p 200 -u @l_rusr@
-    opService amavisd enable yes || exit 0
+    rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config
 
 %stop -p 200 -u @l_rusr@
-    opService amavisd enable yes || exit 0
+    rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config stop
 
 %restart -u @l_rusr@
-    opService amavisd enable yes || exit 0
+    rcService amavisd enable yes || exit 0
     @l_prefix@/sbin/amavisd -c $amavisd_config stop
     @l_prefix@/sbin/amavisd -c $amavisd_config
 

@@ -7,12 +7,12 @@
     dcron_enable="$openpkg_rc_def"
 
 %start -p 200 -u @l_susr@
-    opService dcron enable yes || exit 0
+    rcService dcron enable yes || exit 0
     rm -f @l_prefix@/var/dcron/dcron.pid
     @l_prefix@/sbin/crond
 
 %stop -p 200 -u @l_susr@
-    opService dcron enable yes || exit 0
+    rcService dcron enable yes || exit 0
     if [ -f @l_prefix@/var/dcron/dcron.pid ]; then
         kill -TERM `cat @l_prefix@/var/dcron/dcron.pid`
         rm -f @l_prefix@/var/dcron/dcron.pid

@@ -25,29 +25,29 @@
     echo "postfix_active=\"$postfix_active\""
 
 %start -p 200 -u @l_susr@
-    opService postfix enable yes || exit 0
-    opService postfix active yes && exit 0
+    rcService postfix enable yes || exit 0
+    rcService postfix active yes && exit 0
     @l_prefix@/sbin/postfix start
 
 %stop -p 200 -u @l_susr@
-    opService postfix enable yes || exit 0
-    opService postfix active no  && exit 0
+    rcService postfix enable yes || exit 0
+    rcService postfix active no  && exit 0
     @l_prefix@/sbin/postfix stop
 
 %restart -p 200 -u @l_susr@
-    opService postfix enable yes || exit 0
-    opService postfix active no  && exit 0
+    rcService postfix enable yes || exit 0
+    rcService postfix active no  && exit 0
     rc postfix stop
     sleep 2
     rc postfix start
 
 %reload -u @l_susr@
-    opService postfix enable yes || exit 0
-    opService postfix active no  && exit 0
+    rcService postfix enable yes || exit 0
+    rcService postfix active no  && exit 0
     @l_prefix@/sbin/postfix reload
 
 %daily -u @l_susr@
-    opService postfix enable yes || exit 0
+    rcService postfix enable yes || exit 0
 
     #   rotate summary logfile
     shtool rotate -f \

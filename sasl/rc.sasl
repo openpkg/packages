@@ -14,17 +14,17 @@
     sasl_log_complevel="9"
 
 %start -p 200 -u @l_susr@
-    opService sasl enable yes || exit 0
+    rcService sasl enable yes || exit 0
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
 %stop -p 200 -u @l_susr@
-    opService sasl enable yes || exit 0
+    rcService sasl enable yes || exit 0
     if [ -f @l_prefix@/var/sasl/saslauthd/saslauthd.pid ]; then
         kill -TERM `cat @l_prefix@/var/sasl/saslauthd/saslauthd.pid`
     fi
 
 %restart -p 200 -u @l_susr@
-    opService sasl enable yes || exit 0
+    rcService sasl enable yes || exit 0
     if [ -f @l_prefix@/var/sasl/saslauthd/saslauthd.pid ]; then
         kill -TERM `cat @l_prefix@/var/sasl/saslauthd/saslauthd.pid`
     fi
@@ -32,7 +32,7 @@
     @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
 
 %daily -u @l_susr@
-    opService sasl enable yes || exit 0
+    rcService sasl enable yes || exit 0
     shtool rotate -f \
         -n${sasl_log_numfiles} -s${sasl_log_minsize} -d \
         -z${sasl_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \

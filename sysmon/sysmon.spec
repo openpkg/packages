@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      0.91.19
-Release:      20030717
+Release:      20030719
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      fsl.sysmon
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030717, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20030717, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20030718, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20030718, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_fsl}" == "yes"

@@ -14,32 +14,32 @@
 %status -p 200 -u @l_susr@ -o
     squid_usable="unknown"
     squid_active="no"
-    opService squid enable yes && \
+    rcService squid enable yes && \
         @l_prefix@/sbin/squid -k check 2>/dev/null && squid_active="yes"
     echo "squid_enable=\"$squid_enable\""
     echo "squid_usable=\"$squid_usable\""
     echo "squid_active=\"$squid_active\""
 
 %start -p 200 -u @l_susr@
-    opService squid enable yes || exit 0
+    rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -D -s
 
 %stop -p 200 -u @l_susr@
-    opService squid enable yes || exit 0
+    rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k shutdown
 
 %restart -u @l_susr@
-    opService squid enable yes || exit 0
+    rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k shutdown
     sleep 1
     @l_prefix@/sbin/squid -D -s
 
 %reload -u @l_susr@
-    opService squid enable yes || exit 0
+    rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k reconfigure
 
 %daily -u @l_susr@
-    opService squid enable yes || exit 0
+    rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k rotate
     shtool rotate -f \
         -n${squid_log_numfiles} -s${squid_log_minsize} -d \
