@@ -23,7 +23,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: JUNK due to video drivers/plugins failures (xine-ui instead?)
+#   FIXME: ms: still slightly broken due to video drivers/plugins failures?!
 
 #   package version
 %define       V_dist   1-rc1
@@ -35,11 +35,11 @@ Summary:      Media Player Library
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL
 Version:      %{V_opkg}
-Release:      20031006
+Release:      20031016
 
 #   list of sources
 Source0:      http://download.sourceforge.net/xine/xine-lib-%{V_dist}.tar.gz
