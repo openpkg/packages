@@ -60,6 +60,8 @@ B<build>
 [B<-s>]
 [B<-S>]
 [B<-M>]
+[B<-L>]
+[B<-W>]
 [B<-X>]
 [B<-P> I<priv-cmd>]
 [B<-N> I<non-priv-cmd>]
@@ -254,6 +256,19 @@ The package exists in the repository but isn't required yet.
 =item B<-M>
 
 Similar to B<-s> but print a short dependency map.
+
+=item B<-L>
+
+Print a list of packages in the repository that depend on the target.
+
+=item B<-W>
+
+Include all conditional dependencies as if all possible configuration
+options had been switched on. This has little use except for generating
+an all-inclusive list with the B<-L> option.
+I<ATTENTION: Even mutually exclusive options are evaluated to be 'on',
+building packages with B<-W> therefore might fail or cause unusuable
+results!>
 
 =item B<-X>
 
