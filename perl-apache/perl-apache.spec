@@ -33,7 +33,7 @@
 %define       V_apache_proxyrewrite      0.17
 %define       V_apache_ssi               2.17
 %define       V_apache_session           1.54
-%define       V_apache_session_lazy      0.04
+%define       V_apache_session_lazy      0.05
 %define       V_apache_session_sqlite    0.21
 %define       V_apache_session_sharedmem 0.41
 %define       V_apache_tempfile          0.05
@@ -47,8 +47,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20030201
-Release:      20030201
+Version:      20030204
+Release:      20030204
 
 #   package options
 #   FIMXE: alternative *brain-dead* behavior in Apache-AuthCookie's login
