@@ -29,7 +29,7 @@
 Name:         squid
 Summary:      Character Set Conversion Tool
 URL:          http://www.squid-cache.org/
-Vendor:       Francois Pinard
+Vendor:       The Squid Project
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Web

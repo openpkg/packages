@@ -29,7 +29,7 @@
 Name:         c2man
 Summary:      C Source Manual Page Extraction Tool
 URL:          ftp://ftp.research.canon.com.au/pub/misc/c2man/
-Vendor:       Francois Pinard
+Vendor:       Graham Stoney
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter

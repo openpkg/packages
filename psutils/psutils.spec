@@ -29,7 +29,7 @@
 Name:         psutils
 Summary:      Postscript Utilities
 URL:          http://www.dcs.ed.ac.uk/home/ajcd/psutils/
-Vendor:       Francois Pinard
+Vendor:       Angus Duggan
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Converter
