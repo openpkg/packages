@@ -13,13 +13,13 @@
 
 %stop -p 200 -u root
     opServiceEnabled samba || exit 0
-    kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid` 
-    kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid` 
+    kill -TERM `cat @l_prefix@/var/samba/run/locks/smbd.pid` 
+    kill -TERM `cat @l_prefix@/var/samba/run/locks/nmbd.pid` 
 
 %restart -u root
     opServiceEnabled samba || exit 0
-    kill -TERM `cat @l_prefix@/var/samba/run/smbd.pid` 
-    kill -TERM `cat @l_prefix@/var/samba/run/nmbd.pid` 
+    kill -TERM `cat @l_prefix@/var/samba/run/locks/smbd.pid` 
+    kill -TERM `cat @l_prefix@/var/samba/run/locks/nmbd.pid` 
     sleep 2
     @l_prefix@/sbin/smbd -D
     @l_prefix@/sbin/nmbd -D

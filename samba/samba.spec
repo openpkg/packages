@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.7a
-Release:      20030103
+Release:      20030207
 
 #   package options
 %option       with_pam  no
