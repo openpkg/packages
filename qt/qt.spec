@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      3.3.2
-Release:      20040804
+Version:      3.3.3
+Release:      20040811
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -92,9 +92,7 @@ AutoReqProv:  no
     #   avoid dependencies external to OpenPKG instance
     cp -rp mkspecs mkspecs.fresh
     %{l_shtool} subst \
-        -e 's;[ \t]*-I/usr/local/include;;g' \
         -e 's;[ \t]*/usr/local/include;;g' \
-        -e 's;[ \t]*-L/usr/local/lib;;g' \
         -e 's;[ \t]*/usr/local/lib;;g' \
         mkspecs/darwin-g++/qmake.conf \
         mkspecs/freebsd-g++/qmake.conf \
@@ -104,12 +102,14 @@ AutoReqProv:  no
 
     #   correctly detect OpenPKG xrender and xft installations
     %{l_shtool} subst \
-        -e 's;INCDIRS=";INCDIRS="%{l_prefix}/include ;g' \
-        -e 's;LIBDIRS=";LIBDIRS="%{l_prefix}/lib ;g' \
-        -e 's;freetype2/freetype/;freetype/;g' \
-        -e 's;freetype2;freetype;g' \
+        -e 's;[^A-Za-z_]\(INCDIRS="\);\1%{l_prefix}/include ;g' \
+        -e 's;[^A-Za-z_]\(LIBDIRS="\);\1%{l_prefix}/lib ;g' \
         config.tests/x11/xfreetype.test \
         config.tests/x11/xrender.test
+    %{l_shtool} subst \
+        -e 's;freetype2/freetype/;freetype/;g' \
+        -e 's;freetype2;freetype;g' \
+        config.tests/x11/xfreetype.test
 
     #   repair nonstandard posix thread test macro usage
     %{l_shtool} subst \
