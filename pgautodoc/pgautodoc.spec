@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Misc
 License:      BSD
-Version:      1.01
-Release:      20030117
+Version:      1.10
+Release:      20030519
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/postgresql_autodoc-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     work.
 
 %prep
-    %setup -q -c
+    %setup -q -n postgresql_autodoc
 
 %build
 
