@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
-Version:      2.0.4
-Release:      20031117
+Version:      2.0.5
+Release:      20031121
 
 #   package options
 %option       with_mysql  no
