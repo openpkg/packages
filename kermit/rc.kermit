@@ -1,0 +1,23 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.kermit -- Run-Commands
+##
+
+%config
+    kermit_enable="yes"
+    kermit_log_prolog="true"
+    kermit_log_epilog="true"
+    kermit_log_numfiles="10"
+    kermit_log_minsize="1M"
+    kermit_log_complevel="9"
+
+%daily -u @l_susr@
+    opServiceEnabled kermit || exit 0
+
+    #   rotate logfile
+    shtool rotate -f \
+        -n${kermit_log_numfiles} -s${kermit_log_minsize} -d \
+        -z${kermit_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -P "${kermit_log_prolog}" \
+        -E "${kermit_log_epilog}" \
+        @l_prefix@/var/kermit/kermit.log
