@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      Open Source
 Version:      1.1
-Release:      20030717
+Release:      20030718
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Release:      20030717
 Source0:      http://www.psionic.com/downloads/portsentry-%{version}.tar.gz
 Source1:      rc.portsentry
 Source2:      fsl.portsentry
+Patch0:       portsentry.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;portsentry_util.c$;portsentry_util.c $(LIBS);' \
         Makefile

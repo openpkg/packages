@@ -1,0 +1,98 @@
+--- portsentry.c.dist	2003-07-18 12:06:57.000000000 +0200
++++ portsentry.c	2003-07-18 12:14:26.000000000 +0200
+@@ -50,7 +50,7 @@
+ int
+ main (int argc, char *argv[])
+ {
+-  if (argc != 2)
++  if (argc != 2 && argc != 3)
+     {
+       Usage ();
+       Exit (ERROR);
+@@ -100,7 +100,7 @@
+ 	  Exit (ERROR);
+ 	}
+ #ifndef NODAEMON
+-      else if (DaemonSeed () == ERROR)
++      else if (DaemonSeed (argc > 2 ? argv[2] : NULL) == ERROR)
+ 	{
+ 	  Log ("adminalert: ERROR: could not go into daemon mode. Shutting down.\n");
+ 	  printf ("ERROR: could not go into daemon mode. Shutting down.\n");
+@@ -1594,10 +1594,10 @@
+   printf ("Licensing restrictions apply. Please see documentation\n");
+   printf ("Version: %s\n\n", VERSION);
+ #ifdef SUPPORT_STEALTH
+-  printf ("usage: portsentry [-tcp -udp -stcp -atcp -sudp -audp]\n\n");
++  printf ("usage: portsentry [-tcp -udp -stcp -atcp -sudp -audp] [pidfile]\n\n");
+ #else
+   printf ("Stealth scan detection not supported on this platform\n");
+-  printf ("usage: portsentry [-tcp -udp]\n\n");
++  printf ("usage: portsentry [-tcp -udp] [pidfile]\n\n");
+ #endif
+   printf ("*** PLEASE READ THE DOCS BEFORE USING *** \n\n");
+ }
+--- portsentry_io.h.dist	2003-07-18 12:07:02.000000000 +0200
++++ portsentry_io.h	2003-07-18 12:14:38.000000000 +0200
+@@ -31,7 +31,7 @@
+ void Log (char *,...);
+ void Exit (int);
+ void Start (void);
+-int DaemonSeed (void);
++int DaemonSeed (char *pidfile);
+ int NeverBlock (char *, char *);
+ int CheckConfig (void);
+ int OpenTCPSocket (void);
+--- portsentry_io.c.dist	2003-07-18 12:07:11.000000000 +0200
++++ portsentry_io.c	2003-07-18 12:32:39.000000000 +0200
+@@ -30,6 +30,8 @@
+ #include "portsentry_io.h"
+ #include "portsentry_util.h"
+ 
++static char *rmpidfile;
++
+ /* Main logging function to surrogate syslog */
+ void 
+ Log (char *logentry, ...)
+@@ -54,6 +56,14 @@
+ {
+   Log ("securityalert: Psionic PortSentry is shutting down\n");
+   Log ("adminalert: Psionic PortSentry is shutting down\n");
++
++  if (rmpidfile) {
++    Log ("adminalert: Psionic PortSentry removes '%s'\n", rmpidfile);
++    if (unlink(rmpidfile))
++      Log ("adminalert: Psionic PortSentry cannot remove pidfile (%s)\n",
++           strerror(errno));
++  }
++
+   exit (status);
+ }
+ 
+@@ -72,9 +82,10 @@
+ /* The daemonizing code copied from Advanced Programming */
+ /* in the UNIX Environment by W. Richard Stevens with minor changes */
+ int 
+-DaemonSeed (void)
++DaemonSeed (char *pidfile)
+ {
+   int childpid;
++  FILE *f;
+ 
+   signal (SIGALRM, SIG_IGN);
+   signal (SIGHUP, SIG_IGN);
+@@ -89,6 +100,15 @@
+   else if (childpid > 0)
+     exit (0);
+ 
++  if (pidfile != NULL) {
++    f = fopen(pidfile,"w");
++    if (f != NULL) {
++      fprintf(f,"%d",getpid());
++      fclose(f);
++      rmpidfile = pidfile;
++    }
++  }
++
+   setsid ();
+   chdir ("/");
+   umask (077);

@@ -11,21 +11,40 @@
     portsentry_log_minsize="1M"
     portsentry_log_complevel="9"
 
+%common
+    portsentry_tcp_pidfile="@l_prefix@/var/portsentry/tcp.pid"
+    portsentry_udp_pidfile="@l_prefix@/var/portsentry/udp.pid"
+    portsentry_signal () {
+        [ -f $portsentry_tcp_pidfile ] \
+        && kill -$1 `cat $portsentry_tcp_pidfile` \
+        && [ -f $portsentry_udp_pidfile ] \
+        && kill -$1 `cat $portsentry_udp_pidfile`
+    }
+
+%status -p 200 -u @l_susr@ -o
+    portsentry_usable="unknown"
+    portsentry_active="no"
+    opService portsentry enable yes && \
+        portsentry_signal 0 && portsentry_active="yes"
+    echo "portsentry_enable=\"$portsentry_enable\""
+    echo "portsentry_usable=\"$portsentry_usable\""
+    echo "portsentry_active=\"$portsentry_active\""
+
 %start -p 200 -u @l_susr@
     opService portsentry enable yes || exit 0
-    @l_prefix@/sbin/portsentry -tcp
-    @l_prefix@/sbin/portsentry -udp
+    @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
+    @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
 %stop -p 200 -u @l_susr@
     opService portsentry enable yes || exit 0
-    rpmtool signal TERM portsentry
+    portsentry_signal TERM
 
 %restart -u @l_susr@
     opService portsentry enable yes || exit 0
-    rpmtool signal TERM portsentry
+    portsentry_signal TERM
     sleep 2
-    @l_prefix@/sbin/portsentry -tcp
-    @l_prefix@/sbin/portsentry -udp
+    @l_prefix@/sbin/portsentry -tcp $portsentry_tcp_pidfile
+    @l_prefix@/sbin/portsentry -udp $portsentry_udp_pidfile
 
 %daily -u @l_susr@
     opService portsentry enable yes || exit 0
