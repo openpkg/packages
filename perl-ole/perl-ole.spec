@@ -24,11 +24,12 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                   5.8.5
-%define       V_ole_storage            0.386
-%define       V_ole_storage_light      0.13
-%define       V_spreadsheet_writeexcel 2.03
-%define       V_spreadsheet_parseexcel 0.2603
+%define       V_perl                          5.8.5
+%define       V_ole_storage                   0.386
+%define       V_ole_storage_light             0.13
+%define       V_spreadsheet_writeexcel        2.03
+%define       V_spreadsheet_parseexcel        0.2603
+%define       V_spreadsheet_parseexcel_simple 1.01
 
 #   package information
 Name:         perl-ole
@@ -41,13 +42,14 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040801
+Release:      20040811
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage_Lite-%{V_ole_storage_light}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-%{V_spreadsheet_writeexcel}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ParseExcel-%{V_spreadsheet_parseexcel}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ParseExcel-Simple-%{V_spreadsheet_parseexcel_simple}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +67,7 @@ AutoReqProv:  no
     - OLE::Storage::Light (%{V_ole_storage_light})
     - Spreadsheet::WriteExcel (%{V_spreadsheet_writeexcel})
     - Spreadsheet::ParseExcel (%{V_spreadsheet_parseexcel})
+    - Spreadsheet::ParseExcel::Simple (%{V_spreadsheet_parseexcel_simple})
 
 %track
     prog perl-ole:OLE-Storage = {
@@ -82,6 +85,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
         regex     = Spreadsheet-ParseExcel-(__VER__)\.tar\.gz
     }
+    prog perl-ole:Spreadsheet-ParseExcel-Simple = {
+        version   = %{V_spreadsheet_parseexcel_simple}
+        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        regex     = Spreadsheet-ParseExcel-Simple-(__VER__)\.tar\.gz
+    }
     prog perl-ole:Spreadsheet-WriteExcel = {
         version   = %{V_spreadsheet_writeexcel}
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
@@ -93,6 +101,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -103,6 +112,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
