@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_sl_major 1.6
-%define       V_sl_minor 2
+%define       V_sl_minor 3
 %define       V_ol_major 0.3
 %define       V_ol_minor 13
 
@@ -40,13 +40,14 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20040311
+Release:      20040506
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
 Source1:      http://www.balabit.com/downloads/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
 Source2:      rc.syslog-ng
 Source3:      syslog-ng.conf
+Patch0:       syslog-ng.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,6 +85,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure and build libol
