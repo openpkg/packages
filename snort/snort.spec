@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Network
 License:      GPL
 Version:      2.1.0
-Release:      20031219
+Release:      20040124
 
 #   package options
 %option       with_mysql  no
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030103, make
 PreReq:       OpenPKG, openpkg >= 20030103
-BuildPreReq:  libpcap, libnet
-PreReq:       libpcap, libnet
+BuildPreReq:  libpcap, libnet, pcre
+PreReq:       libpcap, libnet, pcre
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
