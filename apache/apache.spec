@@ -36,7 +36,7 @@
 %define       V_apache             1.3.28
 %define       V_mod_ssl            2.8.15-1.3.28
 %define       V_mod_perl           1.28
-%define       V_mod_php            4.3.2
+%define       V_mod_php            4.3.3
 %define       V_mod_php3           3.0.18
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2
@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030812
+Release:      20030828
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -193,7 +193,6 @@ Source22:     apache.vhost
 Source23:     apache.pl
 Source24:     rc.apache
 Patch0:       apache.patch
-Patch1:       apache.patch.php
 
 #   build information
 Prefix:       %{l_prefix}
@@ -365,7 +364,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php}" == "yes"
     %setup3 -q -T -D -a 3
-    %patch1 -p0
 %endif
 %if "%{with_mod_dav}" == "yes"
     %setup4 -q -T -D -a 4
