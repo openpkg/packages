@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Filesystem
 License:      GPL
 Version:      0.60
-Release:      20030810
+Release:      20030813
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -129,4 +129,26 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%pre
+    #   before upgrade, save status and stop service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} clamav status 2>/dev/null | tee %{l_tmpfile}`
+    %{l_rc} clamav stop 2>/dev/null
+    exit 0
+
+%post
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restore status
+        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+        [ ".$clamav_active" = .yes ] && %{l_rc} clamav start
+    fi
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} clamav stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/clamav/*.log* >/dev/null 2>&1 || true
+    exit 0
 

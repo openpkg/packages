@@ -5,6 +5,11 @@
 
 %config
     clamav_enable="$openpkg_rc_def"
+    clamav_log_prolog="true"
+    clamav_log_epilog="true"
+    clamav_log_numfiles="10"
+    clamav_log_minsize="1M"
+    clamav_log_complevel="9"
 
 %common
     clamav_cfgfile="@l_prefix@/etc/clamav/clamav.conf"
@@ -24,20 +29,33 @@
 
 %start -u @l_rusr@
     rcService clamav enable yes || exit 0
+    rcService clamav active yes && exit 0
     @l_prefix@/sbin/clamd --config-file=$clamav_cfgfile
 
 %stop -u @l_rusr@
     rcService clamav enable yes || exit 0
+    rcService clamav active no && exit 0
     clamav_signal TERM
     rm -f $clamav_pidfile 2>/dev/null || true
 
 %restart -u @l_rusr@
     rcService clamav enable yes || exit 0
+    rcService clamav active no && exit 0
     rc clamav stop
     sleep 2
     rc clamav start
 
 %daily -u @l_rusr@
     rcService clamav enable yes || exit 0
+
+    #   update virus database
     @l_prefix@/bin/freshclam
+
+    #   rotate logfiles
+    shtool rotate -f \
+        -n ${clamav_log_numfiles} -s ${clamav_log_minsize} -d \
+        -z ${clamav_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
+        -P "${clamav_log_prolog}" \
+        -E "${clamav_log_epilog} && rc clamav restart" \
+        @l_prefix@/var/clamav/clamd.log
 
