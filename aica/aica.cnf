@@ -1,0 +1,25 @@
+# AiCA configure file.
+
+# default certificate store directory
+[general info]
+store_dir =@l_prefix@/var/aica/certs
+[general info end]
+
+# "aica" configure
+# default CA directory.
+[default CA]
+ca_dir  =.
+[default CA end]
+
+# "certreq" configure
+# default subject DIR
+[subject DN]
+C      =country
+ST     =state
+L      =location
+O      =organization
+OU     =unit
+CN     =test
+EMAIL  =test@localhost
+[subject DN end]
+

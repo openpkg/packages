@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20030204
+Release:      20030205
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
+Source1:      aica.cnf
 %NoSource     0
 
 #   build information
@@ -58,14 +59,37 @@ AutoReqProv:  no
     %setup -q -n AiCA
 
 %build
+    # change path to templates and vendor certs
     %{l_shtool} subst \
-        -e 's;/store;/etc/aica/certs;g' \
-        lib/aica.cnf.in
+        -e 's;strncpy(buf,PREFIX;strncpy(buf,"%{l_prefix}/lib/aica";' \
+        aica/aica_conf.c
+
+    # change path to config file
     for f in */Makefile.in; do
         %{l_shtool} subst \
             -e 's;/lib/aica.cnf;/etc/aica/aica.cnf;g' \
             $f
     done
+
+    # change default path to certificates
+    %{l_shtool} subst \
+        -e 's;"%s/certs",PREFIX;"%s/certs","%{l_prefix}/lib/aica";' \
+        aicrypto/ssl/ssl_vfy.c
+
+    # mangle dangerous filenames that contain whitespace
+    for f in templates/*; do
+        mv "$f" `echo "$f" | sed -e 's/ /_/g'`
+    done
+    # patch source to reference mangled filenames
+    %{l_shtool} subst \
+        -e 's;"ARL Profile template";"ARL_Profile_template";g' \
+        -e 's;"CRL Profile template";"CRL_Profile_template";g' \
+        -e 's;"CRL-All Profile template";"CRL-All_Profile_template";g' \
+        -e 's;"Sub-CA Profile template";"Sub-CA_Profile_template";g' \
+        -e 's;"SMIME user Profile template";"SMIME_user_Profile_template";g' \
+        -e 's;"Cross Cert Profile template";"Cross_Cert_Profile_template";g' \
+        aica/aica_new.c \
+        ca/ca_asn1.c
 
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -81,10 +105,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/etc/aica \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/aica/certs \
         $RPM_BUILD_ROOT%{l_prefix}/include/aica \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/certs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/templates \
+        $RPM_BUILD_ROOT%{l_prefix}/var/aica/certs \
         $RPM_BUILD_ROOT%{l_prefix}/share/aica
     %{l_shtool} install -c -s -m 755 \
         aica/aica \
@@ -102,7 +126,8 @@ AutoReqProv:  no
         lib/lib*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        lib/aica.cnf \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE aica.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/aica/
     %{l_shtool} install -c -m 644 \
         aicrypto/include/* \
@@ -111,10 +136,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         certs/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/certs/
-    # DANGER: templates/* expands to filenames with whitespace
-    for f in templates/*; do
-        mv "$f" `echo "$f" | sed -e 's/ /_/g'`
-    done
     %{l_shtool} install -c -m 644 \
         templates/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/aica/templates/
@@ -122,7 +143,10 @@ AutoReqProv:  no
         COPYRIGHT \
         README \
         $RPM_BUILD_ROOT%{l_prefix}/share/aica/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/aica/aica.cnf' \
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/aica'
 
 %files -f files
 
