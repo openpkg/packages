@@ -38,7 +38,7 @@ Distribution: OpenPKG [BASE]
 Group:        Filesystem
 License:      GPL
 Version:      2.2.7
-Release:      20021120
+Release:      20021126
 
 #   list of sources
 Source0:      http://download.samba.org/samba/ftp/samba-%{version}.tar.bz2
@@ -91,6 +91,7 @@ AutoReqProv:  no
           --with-swatdir=%{l_prefix}/share/samba \
           --with-codepagedir=%{l_prefix}/share/samba \
           --with-ssl --with-sslinc=%{l_prefix}/include \
+          --with-included-popt \
 %if "%{with_pam}" == "yes"
           --with-pam \
 %endif
