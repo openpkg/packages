@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      1.3.9
-Release:      20041006
+Version:      1.4.0
+Release:      20050101
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix %{l_prefix} \
         --perl %{l_prefix}/bin/perl \
         --make %{l_prefix}/bin/make \
