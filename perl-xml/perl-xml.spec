@@ -35,7 +35,7 @@
 %define       V_xml_dtdparser           1.7
 %define       V_xml_easyobj             1.12
 %define       V_xml_gdome               0.85
-%define       V_xml_libxml              1.56
+%define       V_xml_libxml              1.57
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.00
 %define       V_xml_libxml_perl         0.07
@@ -50,7 +50,7 @@
 %define       V_xml_sax                 0.12
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.37
-%define       V_xml_simple              2.09
+%define       V_xml_simple              2.10
 %define       V_xml_twig                3.13
 %define       V_xml_writer              0.4
 %define       V_xml_writer_string       0.1
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040220
+Release:      20040301
 
 #   package options
 %option       with_libxml            no
@@ -115,8 +115,8 @@ Source22:     http://www.cpan.org/modules/by-module/HTML/HTML-Tree-%{V_html_tree
 Source23:     http://www.cpan.org/modules/by-module/HTML/HTML-Table-%{V_html_table}.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/HTML/HTML-TagReader-%{V_html_tagreader}.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/HTML/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
-Source26:     http://www.cpan.org/authors/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
-Source27:     http://www.cpan.org/authors/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-XPathContext-%{V_xml_libxml_xpathcontext}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
