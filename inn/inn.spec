@@ -137,7 +137,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
     for bin in controlbatch controlchan news2mail startinnfeed overchan \
         archive innmail innconfval ctlinnd inews rnews nntpsend; do
-        ln -s %{l_prefix}/libexec/inn/$bin \
+        ln $RPM_BUILD_ROOT%{l_prefix}/libexec/inn/$bin \
            $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
     done
 
@@ -159,8 +159,8 @@ AutoReqProv:  no
     ( echo ''
       echo '# use the traditional spool area for storage'
       echo 'method tradspool {'
-      echo '       newsgroups: *'
-      echo '       class: 1'
+      echo '    newsgroups: *'
+      echo '    class: 1'
       echo '}'
     ) >>$RPM_BUILD_ROOT%{l_prefix}/etc/inn/storage.conf
 
@@ -169,9 +169,6 @@ AutoReqProv:  no
 
     #   adjust permissions
     chmod 664 $RPM_BUILD_ROOT%{l_prefix}/var/inn/db/active
-
-    #   create empty logfiles
-    touch $RPM_BUILD_ROOT%{l_prefix}/var/inn/log/news.log
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -203,7 +200,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/fsl/fsl.inn' \
-        '%config %attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/inn/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/inn/*' \
         '%attr(6550,%{l_rusr},%{l_rgrp}) %{l_prefix}/libexec/inn/rnews' \
         '%attr(6750,%{l_susr},%{l_rgrp}) %{l_prefix}/libexec/inn/inndstart' \
         '%attr(6750,%{l_susr},%{l_rgrp}) %{l_prefix}/libexec/inn/startinnfeed' \
@@ -234,11 +231,12 @@ AutoReqProv:  no
         '%attr(750,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/inn/tally.control' \
         '%attr(750,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/inn/tdx-util' \
         '%attr(750,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/inn/writelog' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/db' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/log' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/run' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/spool' \
-        '%attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/var/inn/tmp'
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/db' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/log' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/run' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/spool' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/spool/*' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/inn/tmp'
 
 %files -f files
 
