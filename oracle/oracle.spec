@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040413
+Release:      20040911
 
 #   package options
 %option       with_oracle_owner   none
@@ -64,7 +64,7 @@ Provides:     ORACLE
         comment   = "just a meta package without external sources"
         version   = 0
         url       = http://www.example.com/
-        regex     = oracle.tar.gz
+        regex     = .*
     }
 
 %prep
