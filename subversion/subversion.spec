@@ -24,8 +24,8 @@
 ##
 
 #   package version
-%define       V_release 0.21.0
-%define       V_subdir  15/3712
+%define       V_release 0.22.0
+%define       V_subdir  15/4016
 
 #   package information
 Name:         subversion
