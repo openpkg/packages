@@ -172,6 +172,11 @@ AutoReqProv:  no
           mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\131\2;'`
       done
     )
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/info
+      for file in *; do
+          mv ${file} `echo ${file} | sed -e 's;^\([^.]*\)\(\..*\)$;\131\2;'`
+      done
+    )
 
     #   create file list
     %{l_rpmtool} files -v -o$RPM_BUILD_DIR/gcc-%{V_file}/files -r$RPM_BUILD_ROOT %{l_files_std}
