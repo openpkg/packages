@@ -34,7 +34,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.2.10rc1
-Release:      20040429
+Release:      20040526
 
 #   package options
 %option       with_ifsession  no
@@ -172,8 +172,8 @@ AutoReqProv:  no
 %else
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
 %endif
+    LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/proftpd \
