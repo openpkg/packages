@@ -44,6 +44,9 @@ Source0:      ftp://ftp.ripe.net/ripe/dbase/software/ripe-dbase-%{version}.tar.g
 Source1:      ripe-dbase-setup.sh
 Source2:      ripe-dbase-modify.sh
 Source3:      rc.ripe-dbase
+Source4:      rc.ripe-dbase.extobjs
+Source5:      whois_filt.pl
+Source6:      whois_filt.conf
 Patch0:       ripe-dbase.patch
 Patch1:       ripe-dbase.patch.extobjs
 
@@ -143,6 +146,16 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE ripe-dbase-modify.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/ripe-dbase-modify
+    l_hostname=`%{l_shtool} echo -e %h%d`
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@l_hostname@;$l_hostname;g" \
+        %{SOURCE whois_filt.pl} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/whois_filt
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE whois_filt.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ripe-dbase/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.ripe-dbase.extobjs} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
