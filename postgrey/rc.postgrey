@@ -1,0 +1,65 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.postgrey -- Run-Commands
+##
+
+%config
+    postgrey_enable="$openpkg_rc_def"
+    postgrey_delay="600"
+    postgrey_maxage="14"
+    postgrey_log_prolog="true"
+    postgrey_log_epilog="true"
+    postgrey_log_numfiles="10"
+    postgrey_log_minsize="1M"
+    postgrey_log_complevel="9"
+
+%common
+    postgrey_logfile="@l_prefix@/var/postgrey/postgrey.pid"
+    postgrey_pidfile="@l_prefix@/var/postgrey/postgrey.pid"
+    postgrey_socket="@l_prefix@/var/postgrey/postgrey.socket"
+    postgrey_dbdir="@l_prefix@/var/postgrey"
+    postgrey_signal () {
+        [ -f $postgrey_pidfile ] && kill -$1 `cat $postgrey_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    postgrey_usable="unknown"
+    postgrey_active="no"
+    echo "postgrey_enable=\"$postgrey_enable\""
+    echo "postgrey_usable=\"$postgrey_usable\""
+    echo "postgrey_active=\"$postgrey_active\""
+
+%start -u @l_susr@
+    rcService postgrey enable yes || exit 0
+    rcService postgrey active yes && exit 0
+    @l_prefix@/sbin/postgrey \
+        --daemonize \
+        --user=@l_rusr@ \
+        --pidfile=$postgrey_pidfile \
+        --unix=$postgrey_socket \
+        --dbdir=$postgrey_dbdir \
+        --delay=$postgrey_delay \
+        --max-age=$postgrey_maxage
+
+%stop -u @l_susr@
+    rcService postgrey enable yes || exit 0
+    rcService postgrey active no && exit 0
+    postgrey_signal TERM
+    rm -f $postgrey_pidfile 2>/dev/null || true
+
+%restart -u @l_susr@
+    rcService postgrey enable yes || exit 0
+    rcService postgrey active no && exit 0
+    rc postgrey stop
+    sleep 2
+    rc postgrey start
+
+%daily -u @l_susr@
+    rcService postgrey enable yes || exit 0
+    shtool rotate -f \
+        -n ${postgrey_log_numfiles} -s ${postgrey_log_minsize} -d \
+        -z ${postgrey_log_complevel} -o @l_rusr@ -g @l_mgrp@ -m 644 \
+        -P "${postgrey_log_prolog}" \
+        -E "${postgrey_log_epilog} && rc postgrey restart" \
+        $postgrey_logfile
+
