@@ -33,10 +33,11 @@ Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      LGPL
 Version:      3.1.0
-Release:      20030822
+Release:      20030909
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
+Patch0:       beecrypt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,6 +58,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
