@@ -140,8 +140,10 @@ AutoReqProv:  no
           --with-pgsql=%{l_prefix} \
 %endif
           --prefix=%{l_prefix} \
+          --sysconfdir=%{l_prefix}/etc/flowtools \
           --includedir=%{l_prefix}/include/flowtools \
-          --localstatedir=%{l_prefix}/var/flowtools
+          --localstatedir=%{l_prefix}/var/flowtools \
+          --datadir=%{l_prefix}/share/flowtools
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
@@ -223,6 +225,7 @@ AutoReqProv:  no
         %{l_files_std} `cat perl-openpkg-files` \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.flowtools' \
+        '%config %{l_prefix}/etc/flowtools/*.cfg' \
         '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools/db' \
         '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowtools'
 

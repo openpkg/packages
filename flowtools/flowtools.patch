@@ -1,3 +1,51 @@
+Index: flow-tools-0.67/configs/Makefile.in
+--- flow-tools-0.67/configs/Makefile.in.orig	2004-12-25 10:38:17 +0100
++++ flow-tools-0.67/configs/Makefile.in	2004-12-25 10:40:33 +0100
+@@ -117,10 +117,10 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-ftsymdir = $(localstatedir)/sym
++ftsymdir = $(datadir)
+ ftsym_DATA = ip-prot.sym ip-type.sym tcp-port.sym asn.sym tag.sym
+ 
+-ftcfgdir = $(localstatedir)/cfg
++ftcfgdir = $(sysconfdir)
+ ftcfg_DATA = map.cfg tag.cfg filter.cfg stat.cfg mask.cfg xlate.cfg
+ subdir = configs
+ mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
+Index: flow-tools-0.67/lib/ftpaths.h.in
+--- flow-tools-0.67/lib/ftpaths.h.in.orig	2003-11-11 17:49:14 +0100
++++ flow-tools-0.67/lib/ftpaths.h.in	2004-12-25 10:35:31 +0100
+@@ -29,17 +29,17 @@
+ #ifndef FTPATHS_H
+ #define FTPATHS_H
+ 
+-#define FT_PATH_CFG_MAP             "@localstatedir@/cfg/map.cfg"
+-#define FT_PATH_CFG_TAG             "@localstatedir@/cfg/tag.cfg"
+-#define FT_PATH_CFG_FILTER          "@localstatedir@/cfg/filter.cfg"
+-#define FT_PATH_CFG_STAT            "@localstatedir@/cfg/stat.cfg"
+-#define FT_PATH_CFG_MASK            "@localstatedir@/cfg/mask.cfg"
+-#define FT_PATH_CFG_XLATE           "@localstatedir@/cfg/xlate.cfg"
++#define FT_PATH_CFG_MAP             "@sysconfdir@/map.cfg"
++#define FT_PATH_CFG_TAG             "@sysconfdir@/tag.cfg"
++#define FT_PATH_CFG_FILTER          "@sysconfdir@/filter.cfg"
++#define FT_PATH_CFG_STAT            "@sysconfdir@/stat.cfg"
++#define FT_PATH_CFG_MASK            "@sysconfdir@/mask.cfg"
++#define FT_PATH_CFG_XLATE           "@sysconfdir@/xlate.cfg"
+ 
+-#define FT_PATH_SYM_IP_PROT         "@localstatedir@/sym/ip-prot.sym"
+-#define FT_PATH_SYM_IP_TYPE         "@localstatedir@/sym/ip-type.sym"
+-#define FT_PATH_SYM_TCP_PORT        "@localstatedir@/sym/tcp-port.sym"
+-#define FT_PATH_SYM_ASN             "@localstatedir@/sym/asn.sym"
+-#define FT_PATH_SYM_TAG             "@localstatedir@/sym/tag.sym"
++#define FT_PATH_SYM_IP_PROT         "@datadir@/ip-prot.sym"
++#define FT_PATH_SYM_IP_TYPE         "@datadir@/ip-type.sym"
++#define FT_PATH_SYM_TCP_PORT        "@datadir@/tcp-port.sym"
++#define FT_PATH_SYM_ASN             "@datadir@/asn.sym"
++#define FT_PATH_SYM_TAG             "@datadir@/tag.sym"
+ 
+ #endif /* FTPATHS_H */
 Index: flow-tools-0.67/configure
 --- flow-tools-0.67/configure.orig	2003-12-04 07:19:41 +0100
 +++ flow-tools-0.67/configure	2004-12-24 21:23:56 +0100
