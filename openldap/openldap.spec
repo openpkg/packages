@@ -91,7 +91,6 @@ AutoReqProv:  no
 %else
         --without-cyrus-sasl \
         --disable-spasswd \
-%else
 %endif
         --enable-slurpd \
         --disable-shared
