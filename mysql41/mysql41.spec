@@ -39,7 +39,7 @@ Distribution: OpenPKG [BASE]
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040105
+Release:      20040112
 
 #   package options
 %option       with_berkeleydb  yes
@@ -77,7 +77,6 @@ Provides:     mysql = %{version}-%{release}
 
 %prep
     %setup -q -n mysql-%{V_mysql}
-    exit 0
     %patch -p0
 
 %build
