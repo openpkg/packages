@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.6.2
-Release:      20040520
+Release:      20040521
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, glib
-PreReq:       ncurses, glib
+BuildPreReq:  ncurses, glib2
+PreReq:       ncurses, glib2
 AutoReq:      no
 AutoReqProv:  no
 
