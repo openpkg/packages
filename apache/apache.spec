@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20031125
+Release:      20031126
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -656,10 +656,11 @@ AutoReqProv:  no
 %if "%{with_mod_php_snmp}" == "yes"
           --with-snmp=%{l_prefix} \
 %endif
-          --disable-cli \
 %if "%{with_mod_php_pear}" == "yes"
+          --enable-cli \
           --with-pear \
 %else
+          --disable-cli \
           --without-pear \
 %endif
           --disable-shared \
