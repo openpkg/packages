@@ -1,0 +1,17 @@
+##
+##  flowscan.cf -- flowscan(1) configuration
+##
+
+#   global options
+WaitSeconds 30
+Verbose     1
+
+#   raw flow files to be processed
+#   (uses "flowtools" files by default)
+FlowFileGlob @l_prefix@/var/flowscan/queue/*
+
+#   list of FlowScan report classes
+ReportClasses CUFlow
+#ReportClasses CampusIO
+#ReportClasses SubNetIO
+
