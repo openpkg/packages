@@ -35,7 +35,7 @@ use vars qw/$opt_r $opt_p $opt_C $opt_o $opt_c $opt_i/;
 use FileHandle;
 use DirHandle;
 
-my $l_prefix = "@l_prefix@";
+my $l_prefix = '@l_prefix@';
 my $RPM = "$l_prefix/bin/rpm";
 my $R2C = "$l_prefix/bin/rpm2cpio";
 my $BZ  = "$l_prefix/lib/openpkg/bzip2 -9";
@@ -76,6 +76,14 @@ sub commasep ($$) {
     }
 
     return $v;
+}
+
+sub optesc ($) {
+    my($s) = @_;
+
+    $s =~ s/([\x00-\x1f\x80-\xbf\s\%])/sprintf("%%%02x",ord($1))/eg;
+
+    return $s;
 }
 
 sub vsub ($$) {
@@ -136,36 +144,6 @@ sub find_options ($) {
 }
 
 #
-# clean up %options macro from description
-#
-sub clean_options ($$) {
-    my($descr,$evar) = @_;
-    my($p);
-
-    $descr =~ s/\s*\%options.*\n//;
-    $descr =~ s/\n*$/\n/s;
-
-    if (%$evar) {
-
-        $p = 0;
-        foreach (keys %$evar) {
-            $p = length($_) if length($_) > $p;
-        }
-
-        $descr .= "\n" . join '', map {
-            sprintf(
-                "    %%option  %s  %s\n",
-                $_.' 'x($p-length($_)),
-                $evar->{$_}
-            )
-        } sort keys %$evar;
-
-    }
-
-    return $descr;
-}
-
-#
 # translate default section from spec-file
 # into a hash
 # %if/%ifdef/%define... are translated to #if/#ifdef/#define
@@ -198,7 +176,7 @@ sub package2data ($$) {
     #
     # map option macro
     #
-    $s =~ s/^#option\s+(\S+)\s*(.*?)\s*$/#ifndef $1\n#define $1 $2\n#endif/mg;
+    $s =~ s/^#option\s+(\S+)\s*(.*?)\s*$/#ifndef $1\n#define $1 $2\n#endif\n#provides $1 $2/mg;
 
     #
     # use option variables for interpolation
@@ -306,6 +284,17 @@ sub package2data ($$) {
             } else {
                 $var{$1} = $2;
             }
+        } elsif ($v =~ /^\#(?:provides)\s*(\S+)\s*(.*?)\s*$/) {
+            #
+            # store option for current condition
+            #
+            if (exists $attr{'Name'}->{''}) {
+                push @{$attr{'Provides'}->{$cond}},
+                    $attr{'Name'}->{''}->[0].'::'.$1.' = '.optesc($2);
+            } else {
+                warn "ERROR: no package name set for option $1 = $2\n";
+            }
+
         } elsif ($v =~ /^\s*([^\#]\S*)\s*:\s*(.*?)\s*$/) {
 
             #
@@ -351,14 +340,8 @@ sub spec2data ($) {
 
     if (exists $map{'description'}) {
         $o = find_options($map{'description'});
-
         $a = package2data($map{'*'}, $o );
-
-        $a->{'Options'} = { '' => $o };
-
-        $a->{'Description'} = { '' => [
-            clean_options($map{'description'}, $o)
-        ] };
+        $a->{'Description'} = { '' => [ $map{'description'} ] };
     } else {
         $a = package2data($map{'*'}, {});
     }
@@ -477,48 +460,6 @@ sub xml_bag ($$$;$) {
 }
 
 #
-# send out @{$a->{$k}} as a rdf:bag
-# $k is the name of the outer tag unless overriden by $tag
-# $i denotes the depth of indentation, inner tags are indented
-# 2 or 4 more character positions.
-#
-# each element of the bag is a name value pair
-#
-sub xml_vals ($$$$$) {
-    my($i,$a,$k,$tags,$tag) = @_;
-    my($out,$cond,$upn,$map);
-    return "" unless exists $a->{$k};
-    $out = '';
-    $i = ' ' x $i;
-
-    foreach $cond (sort keys %{$a->{$k}}) {
-        $map = $a->{$k}->{$cond};
-        next unless %$map;
-        $upn = e(upn($cond));
-        $out .= $i.
-                ($cond ne '' ? "<$tags cond=\"$upn\">\n" : "<$tags>\n").
-                "$i  <rdf:bag>\n".
-                join('',
-                     map {
-                         "$i    <rdf:li>".
-                         ( ( $map->{$_} =~ /^\%\{/ )
-                            ? "<$tag ID=\"".e($_)."\"/>"
-                            : "<$tag ID=\"".e($_)."\">".
-                              e($map->{$_}).
-                              "</$tag>"
-                         ).
-                         "</rdf:li>\n"
-                     }
-                     keys %$map
-                ).
-                "$i  </rdf:bag>\n".
-                "$i</$tags>\n";
-    }
-
-    return $out;
-}
-
-#
 # send out reference to another RDF
 #
 sub xml_reference ($$$) {
@@ -622,7 +563,6 @@ EOFEOF
         xml_tag(6, $a, 'SigMD5'),
         xml_tag(6, $a, 'SigPGP'),
         xml_tag(6, $a, 'SigGPG'),
-        xml_vals(6, $a, 'Options', 'Options', 'Option'),
         xml_bag(6, $a, 'BuildPreReq'),
         xml_bag(6, $a, 'PreReq'),
         xml_bag(6, $a, 'Provides'),
