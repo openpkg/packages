@@ -52,7 +52,7 @@
         --pid-file="$mysql3_pid_file" \
         --err-log="$mysql3_log_err" &
 
-%stop -p 400 -u @l_rusr@
+%stop -p 400 -u @l_susr@
     rcService mysql3 enable yes || exit 0
     rcService mysql3 active no  && exit 0
     @l_prefix@/bin/mysqladmin \
