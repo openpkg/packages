@@ -50,3 +50,10 @@
     #   cleanup
     unset opt_prepend
 
+%status -u @l_susr@ -o
+    openpkg_usable="unknown"
+    openpkg_active="unknown"
+    echo "openpkg_enable=\"$openpkg_enable\""
+    echo "openpkg_usable=\"$openpkg_usable\""
+    echo "openpkg_active=\"$openpkg_active\""
+

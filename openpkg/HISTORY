@@ -2,6 +2,7 @@
 2004
 ====
 
+20040113 add %status to rc.openpkg; this prevents warnings when no package provides a status
 20040112 settings from [smrn]gid options get lost; fix by introducing a temporary variable
 20040112 fix RPM internal handling of %_excludedocs macro
 20040107 fix config.cache file handling in building of GNU tar and GNU patch
