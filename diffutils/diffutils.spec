@@ -30,7 +30,7 @@ URL:          http://www.gnu.org/software/diffutils/
 Vendor:       Free Software Foundation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
-Group:        CVS
+Group:        GNU
 License:      GPL
 Version:      2.8.1
 Release:      20020406
