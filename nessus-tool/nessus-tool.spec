@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.1.1
-Release:      20040722
+Version:      2.1.2
+Release:      20040825
 
 #   package options
 %option       with_fsl  yes
@@ -110,13 +110,13 @@ AutoReqProv:  no
           --enable-save-sessions \
           --enable-save-kb \
           --enable-release
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
     #   temporarily install nessus-core for nessus-plugins building
     nessus_core=`pwd`/nessus-core
     ( cd nessus-core
-      %{l_make} %{l_mflags -O} \
+      %{l_make} %{l_mflags} \
           install DESTDIR=${nessus_core}/tmp
     ) || exit $?
 
@@ -139,7 +139,7 @@ AutoReqProv:  no
           -e 's;get_random_bytes;local_get_random_bytes;g' \
           -e 's;getsourceip;local_getsourceip;g' \
           plugins/nmap_osfingerprint/*.[ch]
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
