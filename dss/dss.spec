@@ -60,8 +60,10 @@ AutoReqProv:  no
     the same code as Apple's QuickTime Streaming Server.
 
 %prep
+    %integrity
     %setup -q -n DSS-%{V_dss}.src
     %patch -p1
+
     l_hostname=`%{l_shtool} echo -e %h%d`
     %{l_shtool} subst \
         -e 's;/etc/streaming/;%{l_prefix}/etc/dss/;g' \
