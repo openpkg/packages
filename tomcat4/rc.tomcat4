@@ -7,14 +7,14 @@
     tomcat4_enable="yes"
     tomcat4_home="@l_prefix@/libexec/tomcat"
 
-%start -p 100
+%start -p 200 -u @l_rusr@
     if opServiceEnabled tomcat4; then
         JAVA_HOME="$j2se_home"; export JAVA_HOME
         CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
         $CATALINA_HOME/bin/startup.sh
     fi
 
-%stop -p 100
+%stop -p 200 -u @l_rusr@
     if opServiceEnabled tomcat4; then
         JAVA_HOME="$j2se_home"; export JAVA_HOME
         CATALINA_HOME="$tomcat4_home"; export CATALINA_HOME
