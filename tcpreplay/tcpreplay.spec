@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog tcpreplay = {
+        comment   = "rse: 1.4.6-2.0.1: FreeBSD: collect2: ld terminated with signal 11"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/tcpreplay/
         regex     = tcpreplay-(\d+\.\d+\.\d+)\.tar\.gz

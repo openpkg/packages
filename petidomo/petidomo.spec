@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %track
     prog petidomo = {
+        comment   = "rse: 4.0b3 is broken"
         version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/petidomo/
         regex     = petidomo-(__VER__)\.tar\.gz
