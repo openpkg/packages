@@ -24,7 +24,7 @@
 ##
 
 #   package versions
-%define       V_src     2.99.11.20050131
+%define       V_src     2.99.11.20050131b
 %define       V_texmf   2.99.11.20050131
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050131
+Release:      20050201
 
 #   package options
 %option       with_x11  no
