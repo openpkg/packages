@@ -95,7 +95,18 @@
 +    APR_LIB=apr
 +    CPP=$prefix/bin/cc -E
 +    SHELL=/bin/sh
-+    LIBTOOL=$prefix/bin/libtool
++    LIBTOOL=$prefix/bin/libtool --tag C
  else
  
      dnl ----------------------------------------------------------------------
+--- webapp/apache-1.3/Makefile.in.dist	2003-07-09 11:06:30.000000000 +0200
++++ webapp/apache-1.3/Makefile.in	2003-07-09 11:06:38.000000000 +0200
+@@ -86,7 +86,7 @@
+ 	  -Wc,"$(CPPFLAGS) $(CFLAGS)" \
+ 	  -Wl,"$(LDFLAGS) $(LIBS)" \
+ 	  -L$(LIB_DIR) -l$(APR_LIB) \
+-	  $(OBJ_DIR)/*.o $<
++	  $(OBJ_DIR)/*.lo $<
+ 
+ # +++ EXPERIMENTAL +++ LIBTOOL COMPILE, APXS LINK +++
+ # SOURCE = mod_webapp.c

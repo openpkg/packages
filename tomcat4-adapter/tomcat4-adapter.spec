@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      4.1.24
-Release:      20030408
+Release:      20030709
 
 #   list of sources
 Source0:      http://jakarta.apache.org/builds/jakarta-tomcat-4.0/release/v%{version}/src/jakarta-tomcat-connectors-%{version}-src.tar.gz
@@ -43,8 +43,10 @@ Patch0:       tomcat4-adapter.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, apache, apr, autoconf, libtool, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, apache, perl, autoconf, libtool, gcc
 PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  apr
+PreReq:       apr
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,7 +68,7 @@ AutoReqProv:  no
         --disable-java \
         --without-ant \
         --with-apr=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
