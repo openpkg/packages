@@ -5,14 +5,6 @@
 
 %config
     zope_enable="$openpkg_rc_def"
-    zope_instance_name="default"
-    zope_http_port="8080"
-    zope_ftp_port="8021"
-    zope_webdav_port="9800"
-    zope_dns_host="''"
-    zope_listen_host="127.0.0.1"
-    zope_application_threads="4"
-    zope_python_interp_check_interval="120"
     zope_access_prolog="true"
     zope_access_epilog="true"
     zope_access_numfiles="10"
@@ -24,67 +16,17 @@
     zope_event_numfiles="10"
     zope_event_minsize="1M"
     zope_event_complevel="9"
-    zope_trace_enable="true"
     zope_trace_prolog="true"
     zope_trace_epilog="true"
     zope_trace_numfiles="10"
     zope_trace_minsize="1M"
     zope_trace_complevel="9"
 
-%common
-    zope_software_home="@l_prefix@/lib/zope"
-    zope_instance_home="@l_prefix@/var/zope/$zope_instance_name"
-    zope_access_log_file="$zope_instance_home/var/access.log"
-    zope_event_log_file="$zope_instance_home/var/event.log"
-    zope_trace_log_file="$zope_instance_home/var/trace.log"
-    zope_pidfile="$zope_instance_home/var/Z2.pid"
-    zope_servers="-X"
-    if [ -n $zope_http_port ]; then
-        zope_servers="$zope_servers -w $zope_http_port"
-    fi
-    if [ -n $zope_ftp_port ]; then
-        zope_servers="$zope_servers -f $zope_ftp_port"
-    fi
-    if [ -n $zope_webdav_port ]; then
-        zope_servers="$zope_servers -w $zope_webdav_port"
-    fi
-    zope_opts="-d $zope_dns_host"
-    if [ -n $zope_listen_host ]; then
-        zope_opts="$zope_opts -a $zope_listen_host"
-    else
-        zope_opts="$zope_opts -a ''"
-    fi
-    zope_opts="$zope_opts -t $zope_application_threads"
-    zope_opts="$zope_opts -i $zope_python_interp_check_interval"
-    zope_opts="$zope_opts -l $zope_access_log_file"
-    if [ "$zope_trace_enable" == "true" ]; then
-        zope_opts="$zope_opts -M $zope_trace_log_file"
-    fi
-    zope_env=""
-    if [ -n $zope_event_log_level ]; then
-        zope_env="$zope_env EVENT_LOG_FILE=$zope_event_log_file"
-        zope_env="$zope_env EVENT_LOG_LEVEL=$zope_event_log_level"
-    fi
-    zope_args="$zope_servers $zope_opts $zope_env"
-    zope_signal () {
-        if [ -f ${zope_pidfile} ]; then
-            kill -$1 `cat ${zope_pidfile}`
-            return $?
-        else
-            return 1
-        fi
-    }
-
 %status -u @l_rusr@ -o
     zope_usable="unknown"
     zope_active="no"
     rcService zope enable yes && \
-        if [ -f ${zope_pidfile} ]; then
-            zope_signal 0
-            if [ $? -eq 0 ]; then
-                zope_active="yes"
-            fi
-        fi
+        @l_prefix@/bin/zopectl status | grep -q "pid=" && zope_active="yes"
     echo "zope_enable=\"$zope_enable\""
     echo "zope_usable=\"$zope_usable\""
     echo "zope_active=\"$zope_active\""
@@ -92,25 +34,21 @@
 %start -p 400 -u @l_rusr@
     rcService zope enable yes || exit 0
     rcService zope active yes && exit 0
-    export SOFTWARE_HOME=$zope_software_home
-    export INSTANCE_HOME=$zope_instance_home
-    export PYTHONPATH=$SOFTWARE_HOME
-    @l_prefix@/bin/python @l_prefix@/libexec/zope/z2.py $zope_args
+    @l_prefix@/bin/zopectl start
 
 %stop -p 400 -u @l_rusr@
     rcService zope enable yes || exit 0
     rcService zope active no  && exit 0
-    zope_signal TERM
+    @l_prefix@/bin/zopectl stop
 
 %restart -p 400 -u @l_rusr@
     rcService zope enable yes || exit 0
-    rc zope stop
-    rc zope start
+    @l_prefix@/bin/zopectl restart
 
 %reload -p 400 -u @l_rusr@
     rcService zope enable yes || exit 0
     rcService zope active no  && exit 0
-    zope_signal HUP
+    @l_prefix@/bin/zopectl logrotate
 
 %daily -u @l_rusr@
     rcService zope enable yes || exit 0

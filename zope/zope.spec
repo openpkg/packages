@@ -26,27 +26,30 @@
 #   package information
 Name:         zope
 Summary:      Content Management System and Application Server
-URL:          http://www.zope.org/
+URL:          http://zope.org/
 Vendor:       Zope Corporation
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Zope Public License
-Version:      2.6.4
-Release:      20040212
+Version:      2.7.0
+Release:      20040314
 
 #   list of sources
-Source0:      http://www.zope.org/Products/Zope/%{version}/Zope-%{version}-src.tgz
+Source0:      http://zope.org/Products/Zope/%{version}/Zope-%{version}.tgz
 Source1:      rc.zope
+Source2:      zoperun
+Source3:      zopectl
+Source4:      zope.conf
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  python >= 2.2.3
-PreReq:       python >= 2.2.3
+BuildPreReq:  python >= 2.3.3
+PreReq:       python >= 2.3.3
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,63 +63,75 @@ AutoReqProv:  no
 %track
     prog zope = {
         version   = %{version}
-        url       = http://www.zope.org/Products/Zope/
-        regex     = Zope-(\d+\.\d+\.\d+)-src\.tgz
+        url       = http://zope.org/Products/Zope/
+        regex     = Zope-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
-    %setup -q -n Zope-%{version}-src
+    %setup -q -n Zope-%{version}
 
 %build
     #   build package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    %{l_prefix}/bin/python setup.py build_ext \
-        --force
+    ./configure \
+        --with-python=%{l_prefix}/bin/python
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
     #   install package
-    %{l_prefix}/bin/python setup.py install \
-        --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix} \
-        --install-purelib=%{l_prefix}/lib/zope \
-        --install-platlib=%{l_prefix}/lib/zope \
-        --install-headers=%{l_prefix}/include \
-        --install-scripts=%{l_prefix}/bin \
-        --no-compile
+    INSTALL_FLAGS="--install-purelib=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
+    INSTALL_FLAGS="$INSTALL_FLAGS --install-platlib=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
+    INSTALL_FLAGS="$INSTALL_FLAGS --install-data=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
+    INSTALL_FLAGS="$INSTALL_FLAGS --install-headers=$RPM_BUILD_ROOT%{l_prefix}/include"
+    INSTALL_FLAGS="$INSTALL_FLAGS --install-scripts=$RPM_BUILD_ROOT%{l_prefix}/libexec/zope"
+    INSTALL_FLAGS="$INSTALL_FLAGS --no-compile"
+    %{l_make} %{l_mflags} install \
+        PREFIX=%{l_prefix} \
+        INSTALL_FLAGS="$INSTALL_FLAGS"
 
-    #   strip down installation
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/zope/import
-
-    #   install additional scripts
+    #   install addon utilities
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/zope \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 \
-        z2.py inst/compilezpy.py \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/zope/
-    %{l_shtool} install -c -m 755 \
-        -e 's;/usr/bin/env python;%{l_prefix}/bin/python;' \
-        zpasswd.py \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/zpasswd
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE zopectl} $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE zoperun} $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/zope
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE zope.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/zope/
 
     #   create Zope instance home
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/zope/default/var
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope \
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope/import \
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope/var \
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope/Products \
+        $RPM_BUILD_ROOT%{l_prefix}/var/zope/Extensions
+
+    #   strip down installation
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/README.txt
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/import
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/skel
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.zope} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.zope} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/default/var'
+        '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/log' \
+        '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/zope/var'
 
 %files -f files
 
@@ -133,6 +148,21 @@ AutoReqProv:  no
           $RPM_INSTALL_PREFIX/libexec/zope/compilezpy.py
     ) >/dev/null 2>&1 || true
 
+    #   give information about next steps
+    if [ $1 -eq 1 ]; then
+        ( echo "You have successfully installed Zope. In order to use it, you first"
+          echo "have to create a management user by running the following command"
+          echo "(before starting up Zope):"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/zopectl adduser <user> <password>"
+          echo "After this you can startup Zope with"
+          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc zope start"
+          echo "and connect to it through the URL:"
+          echo "    http://localhost:8080/"
+          echo "Use the created <user> and <password> to login to its management"
+          echo "interface in order to configure Zope to your particular needs."
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+
 %preun
     [ $1 -eq 0 ] || exit 0
 
@@ -145,6 +175,7 @@ AutoReqProv:  no
     ) || true
 
     #   remove log files
-    rm -rf $RPM_INSTALL_PREFIX/var/zope/default/var/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/zope/var/* >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/zope/log/* >/dev/null 2>&1 || true
     exit 0
 
