@@ -33,18 +33,19 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      MPL
 Version:      1.2
-Release:      20021201
+Release:      20021203
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla/releases/mozilla%{version}/src/mozilla-source-%{version}.tar.bz2
 Source1:      mozilla.sh
+Source2:      mozilla.pod
 Patch0:       mozilla.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, make, gcc
-PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20020206, X11, glib, gtk, orbit, infozip, xsel
 AutoReq:      no
 AutoReqProv:  no
 
@@ -87,7 +88,9 @@ AutoReqProv:  no
         --enable-xinerama \
         --enable-chrome-format=jar \
         --enable-static \
+        --enable-strip \
         --disable-shared \
+        --disable-tests \
         --disable-mailnews \
         --disable-composer \
         --disable-svg \
@@ -104,8 +107,6 @@ AutoReqProv:  no
         --disable-optimize \
         --disable-xterm-updates \
         --with-pthreads
-        #FIXME# --enable-strip
-        #FIXME# --disable-tests
     %{l_make} %{l_mflags}
     ( cd dist/bin
       LD_LIBRARY_PATH=.; export LD_LIBRARY_PATH
@@ -113,11 +114,16 @@ AutoReqProv:  no
       ./regxpcom || true
       ./regchrome || true
       touch chrome/user-skins.rdf chrome/user-locales.rdf
-      #FIXME# find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
+      #find . -type d -depth -print | xargs rmdir >/dev/null 2>&1 || true
       %{l_shtool} subst \
           -e "s;`pwd`;%{l_prefix}/lib/mozilla;" \
           components/xpti.dat components/compreg.dat
+      mkdir .autoreg
     )
+    %{l_prefix}/bin/pod2man \
+        --section=1 --quotes=none \
+        --release="Mozilla %{version}" --center="%{packager}" \
+        %{SOURCE mozilla.pod} >mozilla.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -128,6 +134,8 @@ AutoReqProv:  no
 	    (cd $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla && %{l_tar} -xf -)
     %{l_shtool} install -c -m 755 -e 's;@l_prefix@;%{l_prefix};g' \
         %{SOURCE mozilla.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/mozilla
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE mozilla.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
