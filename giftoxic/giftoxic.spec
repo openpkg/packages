@@ -30,11 +30,11 @@ URL:          http://giftoxic.sourceforge.net/
 Vendor:       T. Sauerbeck & F. Catrin L.
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.0.10
-Release:      20041006
+Release:      20041011
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/giftoxic/giFToxic-%{version}.tar.gz
