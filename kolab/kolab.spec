@@ -24,24 +24,30 @@
 ##
 
 #   package version
-%define       V_major 1.0
-%define       V_minor 14
+%define       V_ei_bra 1.0
+%define       V_ei_eng 1.0
+%define       V_ei_adm 1.0.14
+%define       V_cf     1.0.2
 
 #   package information
 Name:         kolab
 Summary:      Kolab Groupware Server
-URL:          http://www.kolab.org/
-Vendor:       Erfrakon
+URL:          http://kolab.kde.org/
+Vendor:       Erfrakon, Intevation, Code Fusion
 Packager:     The OpenPKG Project
 Distribution: OpenPKG [PLUS]
 Group:        KDE
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20040121
+Version:      20040129
+Release:      20040129
+
+#   package options
+%option       with_cf   no
 
 #   list of sources
-Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-1.0/src/kolab-%{V_major}-%{version}.src.rpm
-Source1:      rc.kolab
+Source0:      http://www.erfrakon.de/projects/kolab/download/kolab-server-%{V_ei_bra}/src/kolab-%{V_ei_eng}-%{V_ei_adm}.src.rpm
+Source1:      ftp://ftp.zfos.org/brew/kolab/DST/cfkolab-%{V_cf}.tar.bz2
+Source2:      rc.kolab
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,21 +60,30 @@ PreReq:       gdbm >= 1.8.3-20030213, gdbm::with_ndbm = yes
 PreReq:       postfix >= 2.0.16-20031028, postfix::with_ldap = yes, postfix::with_sasl = yes, postfix::with_ssl = yes
 PreReq:       imapd >= 2.1.16-20031120, imapd::with_group = yes, imapd::with_vhost = yes
 PreReq:       apache >= 1.3.29-20031124, apache::with_gdbm_ndbm = yes, apache::with_mod_auth_ldap = yes, apache::with_mod_dav = yes, apache::with_mod_php = yes, apache::with_mod_php_gdbm = yes, apache::with_mod_php_gettext = yes, apache::with_mod_php_imap = yes, apache::with_mod_php_openldap = yes, apache::with_mod_php_xml = yes, apache::with_mod_php_pear = yes, apache::with_mod_ssl = yes
+%if "%{with_cf}" == "yes"
+PreReq:       perl-kolab
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Kolab is the KDE Groupware Server that provides full groupware
     features to either KDE kolab clients or Microsoft Outlook[tm]
-    clients with the Bynari Insight Connector http://www.bynari.net. In
-    addition it is a robust and flexible general IMAP mail server with
-    LDAP addressbook and nice web GUI.
+    clients using third party plugins. In addition it is a robust
+    and flexible general IMAP mail server with LDAP addressbooks.
+
+    The Code Fusion fork adds functionality such as integration with
+    Active Directory, a more modularised backend, separation of the
+    daemon and the configuration generator and more.
 
 %prep
     %setup -q -c -T
-    echo %{SOURCE0}; pwd
-    rpm2cpio <%{SOURCE0} | cpio -iv kolab-%{V_major}.tar.gz
-    %{l_gzip} -c -d kolab-%{V_major}.tar.gz | %{l_tar} xf -
+    %{l_bzip2} -c -d %{SOURCE1} | %{l_tar} xf -
+    rpm2cpio <%{SOURCE0} | cpio -iv kolab-%{V_ei_bra}.tar.gz
+    %{l_gzip} -c -d kolab-%{V_ei_bra}.tar.gz | %{l_tar} xf -
+%if "%{with_cf}" == "yes"
+    mv cfkolab-%{V_cf}/* .
+%else
     awk <slapd.conf.template \
         '// { if ($1 == "pidfile") { print $0"\nreplica-pidfile @@@kolab_prefix@@@/var/openldap/slurpd.pid" } else print }' \
         >slapd.conf.template.NEW && mv slapd.conf.template.NEW slapd.conf.template
@@ -92,6 +107,7 @@ AutoReqProv:  no
         -e 's;killall -INT slapd >/dev/null 2>&1;$kolab_prefix/etc/rc openldap stop;' \
         -e 's;\(system("killall -9 slapd >/dev/null 2>&1")\);#\1;' \
         kolab_bootstrap
+%endif
 
 %build
 
@@ -113,8 +129,30 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/kolab/
 
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        kolab.conf kolab.schema *.template \
+        kolab.conf *.template \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kolab/
+
+%if "%{with_cf}" == "yes"
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/schema \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+
+    %{l_shtool} install -c -m 744 %{l_value -s -a} \
+        kolabd kolabconf \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        kolab.globals \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/kolab/
+
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        kolab.schema kolab-cf.schema \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/schema/
+%else
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        kolab.schema \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/kolab/
+%endif
 
     cp -r admin/* $RPM_BUILD_ROOT%{l_prefix}/var/kolab/www/admin/
 
