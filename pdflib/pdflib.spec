@@ -60,7 +60,6 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-php \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
