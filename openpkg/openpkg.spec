@@ -521,24 +521,17 @@ Provides:     OpenPKG
            $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/$dst
     done
 
-    #   install additional RPM tools (rpmtool, lsync)
-    sed -e "s:@l_prefix@:%{l_prefix}:g" \
-        <`SOURCE rpmtool` \
-        >$RPM_BUILD_ROOT%{l_prefix}/sbin/rpmtool
+    #   install lsync tool
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE lsync` \
         >$RPM_BUILD_ROOT%{l_prefix}/sbin/lsync
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/sbin/lsync
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE dot.lsyncrc` \
         >$RPM_BUILD_ROOT%{l_prefix}/local/.lsyncrc
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
-        <`SOURCE rpmtool.8` \
-        >$RPM_BUILD_ROOT%{l_prefix}/man/man8/rpmtool.8
-    sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE lsync.8` \
         >$RPM_BUILD_ROOT%{l_prefix}/man/man8/lsync.8
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/sbin/rpmtool
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/sbin/lsync
 
     #   install RPM extension
     ( cd curl-%{V_curl}
@@ -574,6 +567,9 @@ Provides:     OpenPKG
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE mkproxyrpm.pl` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/mkproxyrpm.pl
+    sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        <`SOURCE rpmtool` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
 
     #   install an own copy of shtool
     cp $shtool $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/shtool
@@ -690,30 +686,31 @@ Provides:     OpenPKG
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
+    %{l_prefix}/lib/openpkg/bash
+    %{l_prefix}/lib/openpkg/bzip2
+    %{l_prefix}/lib/openpkg/curl
+    %{l_prefix}/lib/openpkg/find-provides
+    %{l_prefix}/lib/openpkg/find-requires
+    %{l_prefix}/lib/openpkg/gzip
+    %{l_prefix}/lib/openpkg/macros
+    %{l_prefix}/lib/openpkg/mkproxyrpm.pl
+    %{l_prefix}/lib/openpkg/patch
     %{l_prefix}/lib/openpkg/rpm
     %{l_prefix}/lib/openpkg/rpmb
     %{l_prefix}/lib/openpkg/rpmdb
+    %{l_prefix}/lib/openpkg/rpme
     %{l_prefix}/lib/openpkg/rpmi
     %{l_prefix}/lib/openpkg/rpmk
-    %{l_prefix}/lib/openpkg/rpmq
-    %{l_prefix}/lib/openpkg/find-provides
-    %{l_prefix}/lib/openpkg/find-requires
     %{l_prefix}/lib/openpkg/rpmpopt-%{V_rpm}
-    %{l_prefix}/lib/openpkg/macros
+    %{l_prefix}/lib/openpkg/rpmq
     %{l_prefix}/lib/openpkg/rpmt
-    %{l_prefix}/lib/openpkg/rpme
+    %{l_prefix}/lib/openpkg/rpmtool
     %{l_prefix}/lib/openpkg/rpmu
     %{l_prefix}/lib/openpkg/rpmv
-    %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/rpmx.pl
-    %{l_prefix}/lib/openpkg/mkproxyrpm.pl
-    %{l_prefix}/lib/openpkg/curl
-    %{l_prefix}/lib/openpkg/gzip
-    %{l_prefix}/lib/openpkg/bzip2
+    %{l_prefix}/lib/openpkg/rpmx.sh
     %{l_prefix}/lib/openpkg/shtool
-    %{l_prefix}/lib/openpkg/patch
     %{l_prefix}/lib/openpkg/tar
-    %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/librpmpopt.a
     %{l_prefix}/lib/librpm.a
     %{l_prefix}/lib/librpmbuild.a
@@ -740,13 +737,11 @@ Provides:     OpenPKG
     %dir %{l_prefix}/man/cat9
     %{l_prefix}/man/man8/rpm.8
     %{l_prefix}/man/man8/rpm2cpio.8
-    %{l_prefix}/man/man8/rpmtool.8
     %{l_prefix}/man/man8/lsync.8
     %dir %{l_prefix}/sbin
     %dir %{l_prefix}/pub
     %dir %{l_prefix}/share
     %dir %{l_prefix}/var
-    %{l_prefix}/sbin/rpmtool
     %{l_prefix}/sbin/lsync
     %dir %{l_prefix}/local
     %{l_prefix}/local/README

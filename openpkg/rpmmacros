@@ -133,7 +133,7 @@
 %_tarbin                 %{l_prefix}/lib/openpkg/tar
 
 #   provide fixed paths to tools (additional)
-%l_rpmtool               %{l_prefix}/sbin/rpmtool
+%l_rpmtool               %{l_prefix}/lib/openpkg/rpmtool
 %l_shtool                %{l_prefix}/lib/openpkg/shtool
 %l_curl                  %{l_prefix}/lib/openpkg/curl
 %l_bash                  %{l_prefix}/lib/openpkg/bash
