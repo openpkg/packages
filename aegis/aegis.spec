@@ -30,11 +30,11 @@ URL:          http://aegis.sourceforge.net/
 Vendor:       Peter Miller
 Packager:     The OpenPKG Project
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.19
-Release:      20041008
+Release:      20041011
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
