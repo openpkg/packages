@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.2.5
-Release:      20040207
+Release:      20050124
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       fetchmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, config
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -68,6 +68,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+
+    #   upgrade config scripts for better platform support
+    %{l_prefix}/bin/config install
 
     #   don't outguess configure parameters
     %{l_shtool} subst \
