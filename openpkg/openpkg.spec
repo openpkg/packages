@@ -39,8 +39,8 @@
 #   o any cc(1)
 
 #   the package version and release
-%define       V_openpkg 20021011
-%define       R_openpkg 20021011
+%define       V_openpkg 20021023
+%define       R_openpkg 20021023
 
 #   the used software versions
 %define       V_rpm     4.0.2
@@ -384,7 +384,8 @@ Provides:     OpenPKG
           --without-ssl \
           --disable-shared \
           --disable-thread \
-          --disable-ipv6
+          --disable-ipv6 \
+          --without-zlib
       ${l_make} || exit $?
       (mv src/curl ..; ${l_make} clean || true; mv ../curl ./src)
     )
