@@ -41,8 +41,8 @@ Source0:      http://freedesktop.org/software/fontconfig/releases/xft-%{version}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90, freetype >= 2.1.7
-PreReq:       OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90, freetype >= 2.1.7
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender
+PreReq:       OpenPKG, openpkg >= 20030103, X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,10 +57,13 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags} -I`%{l_prefix}/etc/rc --query x11_incdir`" \
+    LDFLAGS="%{l_ldflags} -I`%{l_prefix}/etc/rc --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-x \
+        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
