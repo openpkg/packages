@@ -37,6 +37,7 @@ Release:      20050405
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
+Patch0:       netpbm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,10 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;#define _XOPEN_SOURCE;#define _PATCHED_XOPEN_SOURCE;' \
-        converter/other/jpeg2000/jpeg2ktopam.c \
-        converter/other/jpeg2000/pamtojpeg2k.c
+    %patch -p0
 
 %build
     ( cat Makefile.config.in
