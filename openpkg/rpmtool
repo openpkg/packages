@@ -46,7 +46,10 @@ if [ ".$1" = ".-h" -o ".$1" = ".--help" ]; then
     echo ''
     echo 'Available <cmd-name> [<cmd-options>] [<cmd-args>]:'
     echo '  platform' 
-    echo '  flags  [-m] [-c] [-O] <tool>'
+    echo '  mflags [-O] <tool>'
+    echo '  cflags [-O] <tool>'
+    echo '  cppflags [-p <prefix>] -- [[+-]<subdir> ...]'
+    echo '  ldflags  [-p <prefix>] -- [[+-]<subdir> ...]'
     echo '  files  [-v] [-o <outfile>] [-r <buildroot>] [<filelist>]'
     echo '  user   [-c] [-d] [-p <passwd>] [-n <realname>] [-d <homedir>]'
     echo '         [-s <shell>] [-u <min-uid>] <username>'
@@ -79,13 +82,29 @@ case $tool in
         arg_spec="0="
         opt_spec=""
         ;;
-    flags )
-        str_usage="[-m] [-c] [-O] <tool>"
+    mflags )
+        str_usage="[-O] <tool>"
         arg_spec="1="
-        opt_spec="m.c.O."
-        opt_m=no
-        opt_c=no
+        opt_spec="O."
         opt_O=no
+        ;;
+    cflags )
+        str_usage="[-O] <tool>"
+        arg_spec="1="
+        opt_spec="O."
+        opt_O=no
+        ;;
+    cppflags )
+        str_usage="[<subdir> ...]"
+        arg_spec="0+"
+        opt_spec="p:"
+        opt_p="/"
+        ;;
+    ldflags )
+        str_usage="[<subdir> ...]"
+        arg_spec="0+"
+        opt_spec="p:"
+        opt_p="/"
         ;;
     files )
         gen_tmpfile=yes
@@ -318,107 +337,144 @@ case $tool in
         echo "${m}-${s}${r}"
         ;;
 
-    flags )
+    mflags )
         tool="$1"
-        if [ ".$opt_m" = .yes ]; then
-            isgmake=no
-            if [ ".`$tool -v -f /dev/null 2>/dev/null | grep 'GNU Make'`" != . ]; then
-                isgmake=yes
-            fi
-            mflags=''
-            if [ ".$isgmake" = .yes ]; then
-                mflags="--no-print-directory"
-            fi
-            if [ ".$opt_O" = .yes ]; then
-                case $platform in
-                    *:SunOS:5.*:* | *:OSF1:*:* )
-                        if [ ".$isgmake" = .yes ]; then
-                            n=`(/bin/uname -X) 2>/dev/null | grep -i NumCPU | awk '{ print $3; }'`
-                            if [ ".$n" != . ]; then
-                                if [ $n -gt 1 ]; then
-                                    n=`expr $n \* 2`
-                                    mflags="$mflags -j$n"
-                                fi
-                            fi
-                        fi
-                        ;;
-                    *:FreeBSD:4.*:* )
-                        n=`/sbin/sysctl hw.ncpu | awk '{ print $2; }'`
-                        if [ ".$n" != . ]; then
-                            if [ $n -gt 1 ]; then
-                                n=`expr $n \* 2`
-                                mflags="$mflags -j$n"
-                                if [ ".$isgmake" = .no ]; then
-                                    mflags="$mflags -B"
-                                fi
-                            fi
-                        fi
-                        ;;
-                    *:NetBSD:1.5*:* )
-                        n=`/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
-                        if [ ".$n" != . ]; then
-                            if [ $n -gt 1 ]; then
-                                n=`expr $n \* 2`
-                                mflags="$mflags -j$n"
-                                if [ ".$isgmake" = .no ]; then
-                                    mflags="$mflags -B"
-                                fi
-                            fi
-                        fi
-                        ;;
-                    *:Linux:*:* )
-                        n=`cat /proc/cpuinfo | grep processor | wc -l | awk '{ print $1; }'`
-                        if [ ".$n" != . ]; then
-                            if [ $n -gt 1 ]; then
-                                n=`expr $n \* 2`
-                                mflags="$mflags -j$n"
-                            fi
-                        fi
-                        ;;
-                    *:HP-UX:*:* )
-                        n=1 # FIXME
-                        ;;
-                    *:IRIX64:6.*:* )
-                        if [ ".$isgmake" = .yes ]; then
-                            n=`/usr/sbin/sysconf | awk '/NUM_PROCESSORS/ { print $2; }'`
-                            if [ ".$n" != . ]; then
-                                if [ $n -gt 1 ]; then
-                                    n=`expr $n \* 2`
-                                    mflags="$mflags -j$n"
-                                fi
-                            fi
-                        fi
-                        ;;
-                    *:Darwin:*:* )
-                        n=`/usr/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
-                        if [ ".$n" != . ]; then
-                            if [ $n -gt 1 ]; then
-                                n=`expr $n \* 2`
-                                mflags="$mflags -j$n"
-                                if [ ".$isgmake" = .no ]; then
-                                    mflags="$mflags -B"
-                                fi
-                            fi
-                        fi
-                        ;;
-                esac
-            fi
-            echo "$mflags"
-        elif [ ".$opt_c" = .yes ]; then
-            isgcc=no
-            if [ ".`$tool --version 2>/dev/null | egrep '(2.[7-9]|3.[0-3])'`" != . ]; then
-                isgcc=yes
-            fi
-            cflags=''
-            if [ ".$opt_O" = .yes ]; then
-                if [ ".$isgcc" = .yes ]; then
-                    cflags="-O2 -pipe"
-                else
-                    cflags="-O"
-                fi
-            fi
-            echo "$cflags"
+        isgmake=no
+        if [ ".`$tool -v -f /dev/null 2>/dev/null | grep 'GNU Make'`" != . ]; then
+            isgmake=yes
         fi
+        mflags=''
+        if [ ".$isgmake" = .yes ]; then
+            mflags="--no-print-directory"
+        fi
+        if [ ".$opt_O" = .yes ]; then
+            case $platform in
+                *:SunOS:5.*:* | *:OSF1:*:* )
+                    if [ ".$isgmake" = .yes ]; then
+                        n=`(/bin/uname -X) 2>/dev/null | grep -i NumCPU | awk '{ print $3; }'`
+                        if [ ".$n" != . ]; then
+                            if [ $n -gt 1 ]; then
+                                n=`expr $n \* 2`
+                                mflags="$mflags -j$n"
+                            fi
+                        fi
+                    fi
+                    ;;
+                *:FreeBSD:4.*:* )
+                    n=`/sbin/sysctl hw.ncpu | awk '{ print $2; }'`
+                    if [ ".$n" != . ]; then
+                        if [ $n -gt 1 ]; then
+                            n=`expr $n \* 2`
+                            mflags="$mflags -j$n"
+                            if [ ".$isgmake" = .no ]; then
+                                mflags="$mflags -B"
+                            fi
+                        fi
+                    fi
+                    ;;
+                *:NetBSD:1.5*:* )
+                    n=`/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
+                    if [ ".$n" != . ]; then
+                        if [ $n -gt 1 ]; then
+                            n=`expr $n \* 2`
+                            mflags="$mflags -j$n"
+                            if [ ".$isgmake" = .no ]; then
+                                mflags="$mflags -B"
+                            fi
+                        fi
+                    fi
+                    ;;
+                *:Linux:*:* )
+                    n=`cat /proc/cpuinfo | grep processor | wc -l | awk '{ print $1; }'`
+                    if [ ".$n" != . ]; then
+                        if [ $n -gt 1 ]; then
+                            n=`expr $n \* 2`
+                            mflags="$mflags -j$n"
+                        fi
+                    fi
+                    ;;
+                *:HP-UX:*:* )
+                    n=1 # FIXME
+                    ;;
+                *:IRIX64:6.*:* )
+                    if [ ".$isgmake" = .yes ]; then
+                        n=`/usr/sbin/sysconf | awk '/NUM_PROCESSORS/ { print $2; }'`
+                        if [ ".$n" != . ]; then
+                            if [ $n -gt 1 ]; then
+                                n=`expr $n \* 2`
+                                mflags="$mflags -j$n"
+                            fi
+                        fi
+                    fi
+                    ;;
+                *:Darwin:*:* )
+                    n=`/usr/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
+                    if [ ".$n" != . ]; then
+                        if [ $n -gt 1 ]; then
+                            n=`expr $n \* 2`
+                            mflags="$mflags -j$n"
+                            if [ ".$isgmake" = .no ]; then
+                                mflags="$mflags -B"
+                            fi
+                        fi
+                    fi
+                    ;;
+            esac
+        fi
+        echo "x$mflags" | sed -e 's;^x;;'
+        ;;
+
+    cflags )
+        tool="$1"
+        isgcc=no
+        if [ ".`$tool --version 2>/dev/null | egrep '(2.[7-9]|3.[0-3])'`" != . ]; then
+            isgcc=yes
+        fi
+        cflags=''
+        if [ ".$opt_O" = .yes ]; then
+            if [ ".$isgcc" = .yes ]; then
+                cflags="-O2 -pipe"
+            else
+                cflags="-O"
+            fi
+        fi
+        echo "x$cflags" | sed -e 's;^x;;'
+        ;;
+
+     cppflags )
+        cppflags="-I${opt_p}/include"
+        for pkg in . $*; do
+            [ ".$pkg" = .. ] && continue
+            pos="+"
+            eval `echo "x$pkg" |\
+                  sed -e 's/^x//' \
+                      -e 's/^\([^+-]\)/+\1/' \
+                      -e 's/^\([+-]\)\(.*\)$/pos="\1"; pkg="\2";/'`
+            if [ ".$pos" = ".-" ]; then
+                cppflags="-I${opt_p}/include/$pkg $cppflags"
+            else
+                cppflags="$cppflags -I${opt_p}/include/$pkg"
+            fi
+        done
+        echo "x$cppflags" | sed -e 's;^x;;'
+        ;;
+
+     ldflags )
+        ldflags="-L${opt_p}/lib"
+        for pkg in . $*; do
+            [ ".$pkg" = .. ] && continue
+            pos="+"
+            eval `echo "x$pkg" |\
+                  sed -e 's/^x//' \
+                      -e 's/^\([^+-]\)/+\1/' \
+                      -e 's/^\([+-]\)\(.*\)$/pos="\1"; pkg="\2";/'`
+            if [ ".$pos" = ".-" ]; then
+                ldflags="-L${opt_p}/lib/$pkg $ldflags"
+            else
+                ldflags="$ldflags -L${opt_p}/lib/$pkg"
+            fi
+        done
+        echo "x$ldflags" | sed -e 's;^x;;'
         ;;
  
      files )

@@ -59,20 +59,52 @@ Example:
      *-linux2.[24].* ) ... ;;
  esac
 
-=item B<flags> [B<-m>] [B<-c>] [B<-O>] I<tool>
+=item B<mflags> [B<-O>] I<tool>
 
-This command outputs additional flags for make (B<-m>) or compiler (B<-c>) for
-use with the program I<tool>. For B<-m> it provides only standard flags which
+This command outputs additional flags for make(1) for
+use with the program I<tool>. It provides only standard flags which
 always can be used. In conjunction with B<-O> (optimization), it also provides
 reasonable job control for use on multi-processor platforms (for instance it
 outputs "-j4" on an SMP system with 2 CPUs if GNU make or BSD pmake is used).
-For B<-c> it provides only standard flags which always can be used. In
-conjunction with B<-O> it provides also optimization flags (for instance it
-outputs "-O2 -pipe" for GNU C/C++ compiler).
 
 Example:
 
- CC="$CC" CFLAGS=`rpmtool -c -O $CC` ./configure ...
+ make `rpmtool mflags -O make`
+
+=item B<cflags> [B<-O>] I<tool>
+
+This command outputs additional flags for cc(1) for use with the program
+I<tool>. It provides only standard flags which always can be used.
+conjunction with B<-O> it provides also optimization flags (for instance
+it outputs "-O2 -pipe" for GNU C/C++ compiler).
+
+Example:
+
+ CC="$CC" CFLAGS=`rpmtool mflags -O $CC` ./configure ...
+
+=item B<cppflags> [B<-p> I<prefix>] [[C<+|->I<subdir> ...]
+
+This command output cpp(1) C<-I> options for the OpenPKG instance
+I<prefix>. It optionally can prefix or suffix with one or more I<subdir>
+related options, too. If I<subdir> is prefixed with C<+> (or not
+prefixed at all), the generated option is appended. If I<subdir> is
+prefixed with C<-> the generated option is prepended.
+
+Example:
+
+ rpmtool cppflags -p /foo bar -baz +quux
+
+=item B<ldflags> [B<-p> I<prefix>] [[C<+|->I<subdir> ...]
+
+This command output ld(1) C<-L> options for the OpenPKG instance
+I<prefix>. It optionally can prefix or suffix with one or more I<subdir>
+related options, too. If I<subdir> is prefixed with C<+> (or not
+prefixed at all), the generated option is appended. If I<subdir> is
+prefixed with C<-> the generated option is prepended.
+
+Example:
+
+ rpmtool ldflags -p /foo bar -baz +quux
 
 =item B<files> [B<-v>] [B<-o> I<outfile>] [B<-r> I<build-root>] [I<entry> ...]
 
