@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.10a
-Release:      20040207
+Version:      1.11a
+Release:      20040917
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       magicpoint.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, flex, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, flex, bison, make, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20040130, X11, perl, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,6 +73,7 @@ AutoReqProv:  no
         USAGE
     %{l_shtool} subst \
         -e 's;\$(LIBDIR)/mgp;%{l_prefix}/share/mgp;g' \
+        -e '/^SYS_LIBRARIES=/s;$; -lz;g' \
         Imakefile.in
 
     echo 'ac_cv_path_mgp_cv_path_perl="%{l_prefix}/bin/perl"' >config.cache

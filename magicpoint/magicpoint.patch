@@ -19,14 +19,18 @@
  
  /* SUPPRESS 530 */
  /* SUPPRESS 560 */
---- image/new.c.orig	Mon Dec 28 09:23:13 1998
-+++ image/new.c	Wed Jul  2 20:02:06 2003
-@@ -11,7 +11,7 @@
+Index: image/new.c
+--- image/new.c.orig	2004-09-01 05:50:32 +0200
++++ image/new.c	2004-09-16 11:10:05 +0200
+@@ -11,11 +11,7 @@
  #include "copyright.h"
  #include "image.h"
  
+-#ifdef __APPLE__
+ #include <stdlib.h>
+-#else
 -#include <malloc.h>
-+#include <stdlib.h>
+-#endif
  
  extern int _Xdebug;
  extern void memoryExhausted(void);
