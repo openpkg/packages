@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20040618
+Release:      20040625
 
 #   package options
 %option       with_crack   no
@@ -93,7 +93,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/cpu \
 %if "%{with_crack}" == "yes"
-          --with-libcrack=%{l_prefix} \
+        --with-libcrack=%{l_prefix} \
 %endif
         --disable-shared
     %{l_make} %{l_mflags}
