@@ -23,19 +23,17 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv: JUNK because know to be of little value
-
 #   package information
 Name:         poweradmin
 Summary:      Web-based front-end for the PowerDNS
 URL:          http://www.poweradmin.org/
 Vendor:       The PowerAdmin Team
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [JUNK]
+Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      QPL
 Version:      1.2.7
-Release:      20030515
+Release:      20030815
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
