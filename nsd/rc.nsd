@@ -11,15 +11,23 @@
     nsd_log_minsize="1M"
     nsd_log_complevel="9"
 
+%status -p 100 -u @l_susr@ -o
+    nsd_usable="unknown"
+    nsd_active="no"
+    @l_prefix@/sbin/nsdc running >/dev/null && nsd_active="yes"
+    echo "nsd_enable=\"$nsd_enable\""
+    echo "nsd_usable=\"$nsd_usable\""
+    echo "nsd_active=\"$nsd_active\""
+
 %start -p 100 -u @l_susr@
     opService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc start
 
-%stop -p 200 -u @l_susr@
+%stop -p 100 -u @l_susr@
     opService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc stop
 
-%reload -p 200 -u @l_susr@
+%reload -p 100 -u @l_susr@
     opService nsd enable yes || exit 0
     @l_prefix@/sbin/nsdc reload
 
