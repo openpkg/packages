@@ -34,10 +34,11 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.29.0
-Release:      20040912
+Release:      20041031
 
 #   list of sources
 Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
+Patch0:       atool.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;install -d;%{l_shtool} install -d;' \
         -e 's;install -m;%{l_shtool} install -c -m;' \

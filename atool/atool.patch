@@ -1,0 +1,14 @@
+Index: atool.in
+--- atool.in.orig	2004-07-02 11:06:09 +0200
++++ atool.in	2004-10-31 10:01:12 +0100
+@@ -83,8 +83,8 @@
+ $::cfg_path_nomarch         = 'nomarch';          # nomarch program
+ $::cfg_path_pager           = 'pager';            # pager program
+ $::cfg_path_rar             = 'rar';              # rar program
+-$::cfg_path_rpm             = 'rpm';              # rpm program
+-$::cfg_path_rpm2cpio        = 'rpm2cpio';         # rpm2cpio program
++$::cfg_path_rpm             = 'openpkg rpm';      # rpm program
++$::cfg_path_rpm2cpio        = 'openpkg rpm2cpio'; # rpm2cpio program
+ $::cfg_path_syscfg          = '/etc/@PACKAGE_NAME@.conf';  # system-wide configuration file
+ $::cfg_path_tar             = 'tar';              # tar program
+ $::cfg_path_unace           = 'unace';            # unace program
