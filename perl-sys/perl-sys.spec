@@ -53,7 +53,7 @@ Source4:      http://www.cpan.org/modules/by-module/File/File-Tail-%{V_tail}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no

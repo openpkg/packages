@@ -86,7 +86,7 @@ Source20:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CBC-%{V_crypt_cb
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-util, gcc, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, perl-util
 PreReq:       OpenPKG, openpkg >= 20020206, perl, perl-util
 AutoReq:      no
 AutoReqProv:  no

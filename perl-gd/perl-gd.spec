@@ -45,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020227
-Release:      20020227
+Version:      20020515
+Release:      20020515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
@@ -64,7 +64,7 @@ Source10:     http://www.cpan.org/modules/by-module/Image/Image-Timeline-%{V_ima
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gd, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gd
 PreReq:       OpenPKG, openpkg >= 20020206, perl, gd
 AutoReq:      no
 AutoReqProv:  no

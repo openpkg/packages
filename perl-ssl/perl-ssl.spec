@@ -36,8 +36,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020514
-Release:      20020514
+Version:      20020515
+Release:      20020515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net}.tar.gz
@@ -46,7 +46,7 @@ Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, openssl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, openssl
 PreReq:       OpenPKG, openpkg >= 20020206, perl, openssl
 AutoReq:      no
 AutoReqProv:  no

@@ -48,7 +48,7 @@ Source2:      http://www.cpan.org/modules/by-module/DB_File/DB_File-Lock-%{V_db_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, db, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, db
 PreReq:       OpenPKG, openpkg >= 20020206, perl, db
 AutoReq:      no
 AutoReqProv:  no
