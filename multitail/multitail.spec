@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      3.4.4
-Release:      20050117
+Version:      3.4.5
+Release:      20050127
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -68,7 +68,15 @@ AutoReqProv:  no
 %build
     libs="-lncurses -lm"
     case "%{l_platform -t}" in
-        *-freebsd* | *-linux* ) libs="$libs -lutil" ;;
+        *-freebsd* )
+                   libs="$libs -lutil"
+                   %{l_shtool} subst \
+                       -e 's;off64_t;off_t;g' \
+                       -e 's;stat64;stat;g' \
+                       -e 's;open64;open;g' \
+                       utils.c utils.h mt.c
+                   ;;
+        *-linux* ) libs="$libs -lutil" ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
