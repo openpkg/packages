@@ -33,10 +33,10 @@ Distribution: OpenPKG [EVAL]
 Group:        Language
 License:      GPL
 Version:      2.95.3
-Release:      20030114
+Release:      20030317
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/releases/%{version}/gcc-%{version}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
 Patch0:       gcc-2.95.3.patch-osf
 Patch1:       gcc-2.95.3.patch-freebsd
 
