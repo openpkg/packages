@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      5.0.2
-Release:      20041118
+Release:      20041130
 
 #   package options
 %option       with_calendar      no
@@ -94,6 +94,7 @@ Release:      20041118
 
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.gz
+Source1:      php.ini
 
 #   build information
 Prefix:       %{l_prefix}
@@ -448,8 +449,8 @@ AutoReqProv:  no
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php5
-    %{l_shtool} install -c -m 644 /dev/null \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/php5/php.ini
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/php5/
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
