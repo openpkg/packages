@@ -29,11 +29,11 @@ Summary:      Information Resource for X11
 URL:          -
 Vendor:       The OpenPKG Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [BASE]
 Group:        Meta
 License:      PD
-Version:      20020311
-Release:      20020311
+Version:      20020826
+Release:      20020826
 
 #   list of sources
 Source0:      rc.x11
