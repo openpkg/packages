@@ -23,9 +23,9 @@
 ##  SUCH DAMAGE. 
 ##  
 
-%define       V_build    stable
-%define       V_release  2.3.2
-%define       V_stable   20020306
+#   package versions
+%define       V_base    2.3.2
+%define       V_snap    20020323
 
 #   package information
 Name:         inn
@@ -36,18 +36,13 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [REL]
 Group:        News
 License:      ISC
-%if "%{V_build}" == "release"
-Version:      %{V_release}
-%else
-Version:      %{V_release}.%{V_stable}
-%endif
-Release:      20020306
+Version:      %{V_base}.%{V_snap}
+Release:      20020324
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
-Source1:      ftp://ftp.isc.org/isc/inn/inn-%{V_release}.tar.gz
-Source2:      ftp://ftp.isc.org/isc/inn/snapshots/inn-STABLE-%{V_stable}.tar.gz
-Source3:      rc.inn
+Source0:      ftp://ftp.isc.org/isc/inn/snapshots/inn-STABLE-%{V_snap}.tar.gz
+Source1:      ftp://ftp.openpkg.org/DST/inn/fakesyslog.tar.gz
+Source2:      rc.inn
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,15 +55,14 @@ AutoReqProv:  no
 %description
     InterNetNews (INN) is a complete Usenet system. It includes innd, an
     NNTP server, and nnrpd, a newsreading server. INN separates hosts
-    that feed you news from those that have users reading news.
+    that feed you news from those that have users reading news. This
+    version of INN is a snapshot version taken at %{V_snap} from the
+    STABLE branch of INN. It consists of version %{V_base} with all
+    latest bugfixes applied.
 
 %prep
     %setup0 -q -c
-%if "%{V_build}" == "release"
     %setup1 -q -T -D -a 1
-%else
-    %setup2 -q -T -D -a 2
-%endif
 
 %build
     #   make sure INN finds our own files
@@ -85,11 +79,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} 
     )
 
-%if "%{V_build}" == "release"
-    cd inn-%{V_release}
-%else
-    cd inn-STABLE-%{V_stable}
-%endif
+    cd inn-STABLE-%{V_snap}
 
     #   adjust some too strange INN paths
     %{l_shtool} subst \
@@ -135,11 +125,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
 
-%if "%{V_build}" == "release"
-    cd inn-%{V_release}
-%else
-    cd inn-STABLE-%{V_stable}
-%endif
+    cd inn-STABLE-%{V_snap}
 
     #   determine current user and group
     thisuser=`(id -un) 2>/dev/null ||\
