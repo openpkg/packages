@@ -462,6 +462,18 @@ case $tool in
                 cflags="-O"
             fi
         fi
+        case "$platform" in
+            amd64:FreeBSD:*:* | ia64:FreeBSD:*:* )
+                #   at least under FreeBSD on amd64 and ia64 the GNU
+                #   binutils strictly require Position Independent
+                #   Code (PIC) when Dynamic Shared Objects (DSO) are
+                #   involved. As an ugly workaround we build everything
+                #   with PIC there, although this is more than required.
+                #   We also can assume that the C compiler is always
+                #   GCC, either the OpenPKG one or the FreeBSD one.
+                cflags="-fPIC"
+                ;;
+        esac
         echo "x$cflags" | sed -e 's;^x;;'
         ;;
 

@@ -2,6 +2,7 @@
 2005
 ====
 
+20050209 workaround PIC/DSO related problems under FreeBSD on amd64/ia64 by enforcing -fPIC (excluded in 2.2.3)
 20050203 fix the basename(3) issues the correct way by including <libgen.h>
 20050202 fix DESTDIR not being passed to subdir make
 20050202 update platform support to match current state of buildfarm
