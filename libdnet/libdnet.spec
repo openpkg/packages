@@ -22,6 +22,11 @@
 ##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
 ##  SUCH DAMAGE.
 ##
+# FIXME thl differences between FreeBSD4.7 and FreeBSD5
+# FIXME thl checking for netinet/ip_compat.h... yes vs.  no
+# FIXME thl checking for netinet/ip_fil.h...    yes vs.  no
+# FIXME thl checking for stdint.h...            no  vs. yes
+# FIXME thl lots of defines missing i.e. IP_FW_SETNSRCP, IP_FW_GETNSRCP, IFNAMSIZ
 
 #   package information
 Name:         libdnet
