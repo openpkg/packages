@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      4.8.0
-Release:      20041216
+Release:      20050107
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tgz
@@ -42,7 +42,7 @@ Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
