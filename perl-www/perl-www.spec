@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_libwww_perl          5.69
 %define       V_uri                  1.23
-%define       V_cgi                  2.92
+%define       V_cgi                  2.93
 %define       V_cgi_application      3.0
 %define       V_cgi_formbuilder      2.07
 %define       V_cgi_formmagick       0.89
