@@ -528,7 +528,7 @@ The following command-line options set various filesystem paths.
 
 Filesystem path to OpenPKG instance. Default is C<@l_prefix@>.
 
-=item B<-D>, B<--libdir> I<dir-path>
+=item B<-l>, B<--libdir> I<dir-path>
 
 Filesystem path to Perl lib directory. Default is
 "I<prefix>C</lib/perl>".
@@ -628,7 +628,7 @@ The following command-line options trigger various stand-alone operations.
 
 =over 4
 
-=item B<-v>, B<--version>
+=item B<-V>, B<--version>
 
 Print program version only.
 

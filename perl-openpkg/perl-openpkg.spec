@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      PD
-Version:      20040203
-Release:      20040203
+Version:      20040213
+Release:      20040213
 
 #   list of sources
 Source0:      perl-openpkg.pl
