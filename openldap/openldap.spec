@@ -29,11 +29,11 @@ Summary:      Lightweight Directory Access Protocol (LDAP) Toolkit
 URL:          http://www.openldap.org/
 Vendor:       OpenLDAP Project
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [BASE]
+Distribution: OpenPKG [PLUS]
 Group:        Database
 License:      GPL
 Version:      2.1.3
-Release:      20020819
+Release:      20020822
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
