@@ -29,7 +29,7 @@ Summary:      Automated System Administration Tool
 URL:          http://www.cfengine.org/
 Vendor:       Oslo University College, Norway
 Packager:     The OpenPKG Project
-Distribution: OpenPKG [PLUS]
+Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      2.0.5pre2
