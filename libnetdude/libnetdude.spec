@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Network
 License:      MIT-style
-Version:      0.1
-Release:      20030920
+Version:      0.2
+Release:      20031016
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
