@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Text
 License:      GPL
 Version:      3.25
-Release:      20020323
+Release:      20020820
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
@@ -75,7 +75,7 @@ AutoReqProv:  no
         ZLIB_PATH="-I%{l_prefix}/include" \
         CHARIN=1 CHAROUT=1 \
         CC="%{l_cc}" \
-        COPTS="%{l_cflags -O}"
+        COPTS="%{l_cflags -O} -I%{l_prefix}/include"
 
 %install
     rm -rf $RPM_BUILD_ROOT
