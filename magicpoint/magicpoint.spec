@@ -33,16 +33,17 @@ Distribution: OpenPKG [EVAL]
 Group:        Graphics
 License:      GPL
 Version:      1.09a
-Release:      20020810
+Release:      20030115
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
 Source1:      ftp://ftp.mew.org/pub/mgp/ttf.tar.gz
+Patch0:       magicpoint.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, flex, bison, make
+BuildPreReq:  OpenPKG, openpkg >= 20020206, X11, flex, bison, make, gcc
 PreReq:       OpenPKG, openpkg >= 20020206, X11
 AutoReq:      no
 AutoReqProv:  no
@@ -54,6 +55,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup1 -q -T -D -a 1
+    %patch0 -p0
 
 %build
     CC="%{l_cc}" \
@@ -66,8 +68,12 @@ AutoReqProv:  no
         --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
         --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir`
     PATH="`%{l_prefix}/etc/rc --query x11_bindir`:$PATH"
-    xmkmf -a
-    %{l_make} %{l_mflags}
+    x11config=`%{l_prefix}/etc/rc --query x11_libdir`/X11/config
+    imake -DHasGcc2 -UHasSunC -DUseInstalled -I$x11config
+    %{l_make} Makefiles IMAKE_DEFINES="-DHasGcc2 -UHasSunC"
+    %{l_make} includes
+
+    %{l_make}
 
 %install
     rm -rf $RPM_BUILD_ROOT
