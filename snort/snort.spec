@@ -33,15 +33,15 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      2.3.0
-Release:      20050126
+Version:      2.3.1
+Release:      20050310
 
 #   package options
 %option       with_mysql  no
 %option       with_pgsql  no
 
 #   list of sources
-Source0:      http://www.snort.org/dl/snort-%{version}.tar.gz
+Source0:      http://www.snort.org/dl/current/snort-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
