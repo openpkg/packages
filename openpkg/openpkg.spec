@@ -983,6 +983,7 @@ Provides:     openpkg = 1.3.1-1.3.1
         <`SOURCE rpmrc` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmrc
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        -e "s:@l_prefix_static@:%{l_prefix}:g" \
         -e "s;@l_build_path@;$l_build_path;g" \
         -e "s;@l_build_ldlp@;$l_build_ldlp;g" \
         -e "s;@l_build_ulim@;$l_build_ulim;g" \

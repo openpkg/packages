@@ -440,6 +440,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;@NGRP@;$ngrp;" \
     -e "s;@TAG@;$tag;" \
     -e "s;\\(%{l_prefix}/lib/openpkg/rpmtool\\);%{l_bash} \\1;g" \
+    -e "s;@l_prefix_static@;$prefix;g" \
     -e "s;@l_prefix@;$RPM_BUILD_ROOT$prefix;g" \
     -e "s;%l_prefix;%l_prefix_INTERNAL;g" \
     -e "s;%{l_prefix};%{l_prefix_INTERNAL};g" \
