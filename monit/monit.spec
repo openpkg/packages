@@ -154,7 +154,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.monit' \
-        '%config %attr(0600,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/monit/*'
+        '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/monit/*'
 
 %files -f files
 
