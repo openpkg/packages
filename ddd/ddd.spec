@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Development
 License:      GPL
 Version:      3.3.1
-Release:      20030131
+Release:      20030224
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       ddd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, x11, gcc, lesstif, xpm, readline
+BuildPreReq:  OpenPKG, openpkg >= 20030103, x11, gcc, MOTIF, xpm, readline, ncurses
 PreReq:       OpenPKG, openpkg >= 20030103, x11, xterm
 AutoReq:      no
 AutoReqProv:  no
@@ -68,7 +68,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
@@ -78,6 +78,7 @@ AutoReqProv:  no
         --with-xpm-includes=%{l_prefix} \
         --with-motif-includes=%{l_prefix} \
         --with-motif-libraries=%{l_prefix} \
+        --with-ncurses-libraries=%{l_prefix} \
         --with-readline-libraries=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
