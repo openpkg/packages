@@ -22,8 +22,8 @@
 %daily -u @l_susr@
     rcService vrrpd enable yes || exit 0
     shtool rotate -f \
-        -n${vrrpd_log_numfiles} -s${vrrpd_log_minsize} -d \
-        -z${vrrpd_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${vrrpd_log_numfiles} -s ${vrrpd_log_minsize} -d \
+        -z ${vrrpd_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${vrrpd_log_prolog}" \
         -E "${vrrpd_log_epilog}" \
         @l_prefix@/var/vrrpd/vrrpd.log

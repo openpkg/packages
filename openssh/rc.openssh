@@ -55,8 +55,8 @@
         epilog="$epilog; $openssh_log_epilog"
     fi
     shtool rotate -f \
-        -n${openssh_log_numfiles} -s${openssh_log_minsize} -d \
-        -z${openssh_log_complevel} -o@l_susr@ -g@l_sgrp@ -m644 \
+        -n ${openssh_log_numfiles} -s ${openssh_log_minsize} -d \
+        -z ${openssh_log_complevel} -o @l_susr@ -g @l_sgrp@ -m 644 \
         -P "${openssh_log_prolog}" \
         -E "${openssh_log_epilog}" \
         @l_prefix@/var/openssh/openssh.log

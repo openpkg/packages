@@ -37,8 +37,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${tftp_log_numfiles} -s${tftp_log_minsize} -d \
-        -z${tftp_log_complevel} -o@l_nusr@ -g@l_ngrp@ -m644 \
+        -n ${tftp_log_numfiles} -s ${tftp_log_minsize} -d \
+        -z ${tftp_log_complevel} -o @l_nusr@ -g @l_ngrp@ -m 644 \
         -P "${tftp_log_prolog}" \
         -E "${tftp_log_epilog}" \
         @l_prefix@/var/tftp/tftp.log

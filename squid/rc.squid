@@ -42,8 +42,8 @@
     rcService squid enable yes || exit 0
     @l_prefix@/sbin/squid -k rotate
     shtool rotate -f \
-        -n${squid_log_numfiles} -s${squid_log_minsize} -d \
-        -z${squid_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${squid_log_numfiles} -s ${squid_log_minsize} -d \
+        -z ${squid_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${squid_log_prolog}" \
         -E "${squid_log_epilog}" \
         @l_prefix@/var/squid/logs/squid.log

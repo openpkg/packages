@@ -38,8 +38,8 @@
     prolog="$teapop_log_prolog"
     epilog="$teapop_log_epilog && @l_prefix@/etc/rc teapop restart || true"
     shtool rotate -f \
-        -n${teapop_log_numfiles} -s${teapop_log_minsize} -d \
-        -z${teapop_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${teapop_log_numfiles} -s ${teapop_log_minsize} -d \
+        -z ${teapop_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${prolog}" \
         -E "${epilog}" \
         @l_prefix@/var/teapop/teapop.log

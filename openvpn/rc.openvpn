@@ -16,8 +16,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${openvpn_log_numfiles} -s${openvpn_log_minsize} -d \
-        -z${openvpn_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${openvpn_log_numfiles} -s ${openvpn_log_minsize} -d \
+        -z ${openvpn_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${openvpn_log_prolog}" \
         -E "${openvpn_log_epilog}" \
         @l_prefix@/var/openvpn/openvpn.log

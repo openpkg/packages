@@ -16,8 +16,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${scponly_log_numfiles} -s${scponly_log_minsize} -d \
-        -z${scponly_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${scponly_log_numfiles} -s ${scponly_log_minsize} -d \
+        -z ${scponly_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${scponly_log_prolog}" \
         -E "${scponly_log_epilog}" \
         @l_prefix@/var/scponly/scponly.log

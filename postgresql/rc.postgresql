@@ -49,8 +49,8 @@
 %daily -u @l_rusr@
     rcService postgresql enable yes || exit 0
     shtool rotate -f \
-        -n${postgresql_log_numfiles} -s${postgresql_log_minsize} -d \
-        -z${postgresql_log_complevel} -m644 \
+        -n ${postgresql_log_numfiles} -s ${postgresql_log_minsize} -d \
+        -z ${postgresql_log_complevel} -m 644 \
         -P "$postgresql_log_prolog" \
         -E "@l_prefix@/bin/pg_ctl reload -D $postgresql_datadir; $postgresql_log_epilog" \
         $postgresql_log_file

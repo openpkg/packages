@@ -87,9 +87,9 @@
             epilog="$epilog; $ntp_log_epilog"
         fi
         shtool rotate -f \
-            -n${ntp_log_numfiles} -s${ntp_log_minsize} \
-            -d -z${ntp_log_complevel} \
-            -o@l_musr@ -g@l_mgrp@ -m644 \
+            -n ${ntp_log_numfiles} -s ${ntp_log_minsize} \
+            -d -z ${ntp_log_complevel} \
+            -o @l_musr@ -g @l_mgrp@ -m 644 \
             -P "$prolog" \
             -E "$epilog" \
             @l_prefix@/var/ntp/ntp.log

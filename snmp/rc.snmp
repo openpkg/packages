@@ -41,8 +41,8 @@
 
     #   rotate logfile
     shtool rotate -f \
-        -n${snmp_log_numfiles} -s${snmp_log_minsize} -d \
-        -z${snmp_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${snmp_log_numfiles} -s ${snmp_log_minsize} -d \
+        -z ${snmp_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${snmp_log_prolog}" \
         -E "${snmp_log_epilog}" \
         @l_prefix@/var/snmp/snmp.log

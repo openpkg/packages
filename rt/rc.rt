@@ -43,16 +43,16 @@
     rcService rt enable yes || exit 0
     if [ ".$rt_log_files" != . ]; then
         shtool rotate -f \
-            -n${rt_log_rotsteps} -s${rt_log_rotminsize} -d \
-            -z${rt_log_rotcomplevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+            -n ${rt_log_rotsteps} -s ${rt_log_rotminsize} -d \
+            -z ${rt_log_rotcomplevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
             -P "$rt_log_rotprolog" \
             -E "${rt_apachectl} restart; $rt_log_rotepilog" \
             $rt_log_files
     fi
     if [ ".$rt_err_files" != . ]; then
         shtool rotate -f \
-            -n${rt_err_rotsteps} -s${rt_err_rotminsize} -d \
-            -z${rt_err_rotcomplevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+            -n ${rt_err_rotsteps} -s ${rt_err_rotminsize} -d \
+            -z ${rt_err_rotcomplevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
             -P "$rt_err_rotprolog" \
             -E "${rt_apachectl} restart; $rt_err_rotepilog" \
             $rt_err_files

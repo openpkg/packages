@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        FTP
 License:      GPL
 Version:      1.2.8
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_mysql  no

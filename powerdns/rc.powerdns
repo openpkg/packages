@@ -26,8 +26,8 @@
 %daily -u @l_susr@
     rcService powerdns enable yes || exit 0
     shtool rotate -f \
-        -n${powerdns_log_numfiles} -s${powerdns_log_minsize} -d \
-        -z${powerdns_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${powerdns_log_numfiles} -s ${powerdns_log_minsize} -d \
+        -z ${powerdns_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${powerdns_log_prolog}" \
         -E "${powerdns_log_epilog}" \
         @l_prefix@/var/powerdns/powerdns.log

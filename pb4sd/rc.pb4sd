@@ -39,8 +39,8 @@
 %daily -u @l_susr@
     rcService pb4sd enable yes || exit 0
     shtool rotate -f \
-        -n${pb4sd_log_numfiles} -s${pb4sd_log_minsize} -d \
-        -z${pb4sd_log_complevel} -o@l_musr@ -g@l_mgrp@ -m644 \
+        -n ${pb4sd_log_numfiles} -s ${pb4sd_log_minsize} -d \
+        -z ${pb4sd_log_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \
         -P "${pb4sd_log_prolog}" \
         -E "${pb4sd_log_epilog}" \
         ${pb4sd_logfile}

@@ -40,7 +40,7 @@ Distribution: OpenPKG [JUNK]
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_fsl  yes

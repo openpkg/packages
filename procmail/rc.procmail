@@ -17,8 +17,8 @@
     prolog="$procmail_log_prolog"
     epilog="$procmail_log_epilog"
     shtool rotate -f \
-        -n${procmail_log_numfiles} -s${procmail_log_minsize} -d \
-        -z${procmail_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${procmail_log_numfiles} -s ${procmail_log_minsize} -d \
+        -z ${procmail_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${prolog}" \
         -E "${epilog}" \
         @l_prefix@/var/procmail/procmail.log

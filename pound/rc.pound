@@ -23,8 +23,8 @@
 %daily -u @l_susr@
     rcService pound enable yes || exit 0
     shtool rotate -f \
-        -n${pound_log_numfiles} -s${pound_log_minsize} -d \
-        -z${pound_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${pound_log_numfiles} -s ${pound_log_minsize} -d \
+        -z ${pound_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${pound_log_prolog}" \
         -E "${pound_log_epilog}" \
         @l_prefix@/var/pound/pound.log

@@ -48,8 +48,8 @@
 %daily -u @l_susr@
     rcService qpopper enable yes || exit 0
     shtool rotate -f \
-        -n${qpopper_log_numfiles} -s${qpopper_log_minsize} -d \
-        -z${qpopper_log_complevel} -o@l_rusr@ -g@l_rgrp@ -m644 \
+        -n ${qpopper_log_numfiles} -s ${qpopper_log_minsize} -d \
+        -z ${qpopper_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${qpopper_log_prolog}" \
         -E "${qpopper_log_epilog}" \
         $POP_logfile

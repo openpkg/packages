@@ -41,7 +41,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20030719
+Release:      20030721
 
 #   package options
 %option       with_fsl  yes
