@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      1.9.4
-Release:      20041219
+Release:      20050205
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       automake.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, grep, autoconf >= 2.58
 PreReq:       OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58
 AutoReq:      no
 AutoReqProv:  no
