@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Editor
 License:      GPL
 Version:      21.2
-Release:      20030103
+Release:      20030113
 
 #   package options
 %option       with_x11       %{l_test -p x11}
@@ -48,6 +48,8 @@ Release:      20030103
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{version}.tar.gz
+Source1:      sol2-8.h
+Patch0:       emacs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,8 +74,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+	%patch0 -p0
 
 %build
+    %{l_shtool} install -c -m 755 \
+       %{SOURCE sol2-8.h} ${RPM_BUILD_DIR}emacs-%{version}/src/s/sol2-8.h
     %{l_shtool} subst \
         -e 's;/${version}/;/;g' \
         -e 's;/${version};;g' \
