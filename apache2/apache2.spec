@@ -112,6 +112,6 @@ Conflicts:    apache, apr
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} apache2 stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/apache2/log/*_log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/apache2/log/* >/dev/null 2>&1 || true
     exit 0
 
