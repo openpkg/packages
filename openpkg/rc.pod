@@ -288,7 +288,7 @@ C<INFOPATH>, C<LD_LIBRARY_PATH> and similar variables.
 
 =item B<rcTmp> [B<-i>] [B<-f>] [B<-n> I<name>] [B<-k>]
 
-Convinience interface to secure temporary file handling. Option B<-i>
+Convenience interface to secure temporary file handling. Option B<-i>
 first has to be used to initialize a secure temporary directory (option
 B<-k> later will kill this again). Under option B<-f> you then can get
 reasonable temporary filenames under the created temporary directory. By
@@ -297,18 +297,18 @@ with option B<-n> to be I<name>.
 
 =item B<rcService> I<package> I<status> I<value>
 
-Convinience interface to checking the C<%status> variables
+Convenience interface to checking the C<%status> variables
 I<package>C<_>I<status> which have to be provided by the C<%config> (if
 I<status> is "C<enable>" this is enough) and C<%status> (if I<status> is
 "C<enable>", "C<usable>" and "C<active>"). The B<rcService> especially
 caches the resolving of the variable values. Returns 0 if the resolved
-value is I<value>, else return 1.
+value is I<value>, else returns 1.
 
 =item B<rcVarIsYes> I<name>
 
 Checks whether variable I<name> has a value of "C<yes>", "C<true>",
 "C<on>", or "C<1>" (with arbitrary lower or upper case letters). Returns
-0 if value is one of these positive ones, else returns 0.
+0 if value is one of these positive ones, else returns 1.
 
 =back
 

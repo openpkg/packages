@@ -373,7 +373,7 @@ Use this function for conveniently manipulating \f(CW\*(C`PATH\*(C'\fR, \f(CW\*(
 \&\f(CW\*(C`INFOPATH\*(C'\fR, \f(CW\*(C`LD_LIBRARY_PATH\*(C'\fR and similar variables.
 .IP "\fBrcTmp\fR [\fB\-i\fR] [\fB\-f\fR] [\fB\-n\fR \fIname\fR] [\fB\-k\fR]" 4
 .IX Item "rcTmp [-i] [-f] [-n name] [-k]"
-Convinience interface to secure temporary file handling. Option \fB\-i\fR
+Convenience interface to secure temporary file handling. Option \fB\-i\fR
 first has to be used to initialize a secure temporary directory (option
 \&\fB\-k\fR later will kill this again). Under option \fB\-f\fR you then can get
 reasonable temporary filenames under the created temporary directory. By
@@ -381,17 +381,17 @@ default, the temporary filename is just "\f(CW\*(C`tmp\*(C'\fR", but can be spec
 with option \fB\-n\fR to be \fIname\fR.
 .IP "\fBrcService\fR \fIpackage\fR \fIstatus\fR \fIvalue\fR" 4
 .IX Item "rcService package status value"
-Convinience interface to checking the \f(CW%status\fR variables
+Convenience interface to checking the \f(CW%status\fR variables
 \&\fIpackage\fR\f(CW\*(C`_\*(C'\fR\fIstatus\fR which have to be provided by the \f(CW%config\fR (if
 \&\fIstatus\fR is "\f(CW\*(C`enable\*(C'\fR" this is enough) and \f(CW%status\fR (if \fIstatus\fR is
 "\f(CW\*(C`enable\*(C'\fR\*(L", \*(R"\f(CW\*(C`usable\*(C'\fR\*(L" and \*(R"\f(CW\*(C`active\*(C'\fR"). The \fBrcService\fR especially
 caches the resolving of the variable values. Returns 0 if the resolved
-value is \fIvalue\fR, else return 1.
+value is \fIvalue\fR, else returns 1.
 .IP "\fBrcVarIsYes\fR \fIname\fR" 4
 .IX Item "rcVarIsYes name"
 Checks whether variable \fIname\fR has a value of "\f(CW\*(C`yes\*(C'\fR\*(L", \*(R"\f(CW\*(C`true\*(C'\fR\*(L",
 \&\*(R"\f(CW\*(C`on\*(C'\fR\*(L", or \*(R"\f(CW1\fR" (with arbitrary lower or upper case letters). Returns
-0 if value is one of these positive ones, else returns 0.
+0 if value is one of these positive ones, else returns 1.
 .SH "EXAMPLES"
 .IX Header "EXAMPLES"
 First, an example run-command script \f(CW\*(C`@l_prefix@/etc/rc.d/rc.foo\*(C'\fR for a

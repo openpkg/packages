@@ -2,7 +2,8 @@
 2004
 ====
 
-20040724 remove useless "Provides" for the corresponding RELEASE version
+20040725 fix a few typos in rc(8) manual page 
+20040725 remove useless "Provides" for the corresponding RELEASE version
 20040721 disable special RedHat NPTL handling for portability reasons
 20040721 fixed paths in manual pages
 20040716 upgrade to OSSP uuid 1.0.1
