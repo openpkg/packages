@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      IBMPL
-Version:      1.19
-Release:      20040207
+Version:      1.20
+Release:      20040419
 
 #   list of sources
 Source0:      http://oss.software.ibm.com/pub/jikes/%{version}/jikes-%{version}.tar.bz2
