@@ -78,7 +78,7 @@ AutoReqProv:  no
     #   build smtpfeed daemon
     ( cd smtpfeedd
       CC="%{l_cc}" \
-      CFLAGS="`%{l_prefix}/bin/fsl-config --all --cflags`" \
+      CFLAGS="`%{l_prefix}/bin/fsl-config --cflags`" \
       LDFLAGS="`%{l_prefix}/bin/fsl-config --all --ldflags`" \
       LIBS="`%{l_prefix}/bin/fsl-config --all --libs`" \
       ./configure
