@@ -70,8 +70,8 @@ AutoReqProv:  no
 
 %track
     prog sec = {
-        version   = %{version}
-        url       = http://prdownloads.sourceforge.net/simle-evcorr/
+        version   = %{V_dist}
+        url       = http://prdownloads.sourceforge.net/simple-evcorr/
         regex     = sec-(__VER__)\.tar\.gz
     }
 
