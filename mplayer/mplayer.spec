@@ -24,9 +24,9 @@
 ##
 
 #   package versions
-%define       V_mplayer     0.91
+%define       V_mplayer     1.0pre1
 %define       V_blue        1.0
-%define       V_live        2003.08.07
+%define       V_live        2003.09.01
 
 #   package information
 Name:         mplayer
@@ -38,7 +38,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20030830
+Release:      20030902
 
 #   build options
 %option       with_gui    no
@@ -75,8 +75,8 @@ AutoReqProv:  no
     status display (OSD), which is also used for displaying subtitles.
 
 %prep
-    %setup0 -q -n MPlayer-%{V_mplayer}
-    %setup5 -q -n MPlayer-%{V_mplayer} -T -D -a 5
+    %setup0 -q -n mplayer-%{V_mplayer}
+    %setup5 -q -n mplayer-%{V_mplayer} -T -D -a 5
     %patch0 -p0
     %{l_shtool} subst \
         -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
@@ -101,7 +101,7 @@ AutoReqProv:  no
     #   build live streaming libs first
     ( cd live
       ./genMakefiles $host
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
     #   configure programs
@@ -130,7 +130,6 @@ AutoReqProv:  no
         --disable-win32 \
 %endif
         --enable-largefiles \
-        --enable-streaming \
         --enable-live \
         --with-livelibdir=`pwd`/live \
         --enable-xvid \
@@ -192,7 +191,7 @@ AutoReqProv:  no
 
     #   install manpages
     %{l_shtool} install -c -m 644 \
-        DOCS/mplayer.1 \
+        DOCS/en/mplayer.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} mkln -s -f \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mplayer.1 \
