@@ -34,7 +34,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.4.0
-Release:      20040207
+Release:      20040310
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -73,7 +73,11 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst -e 's;^\(all: .*\) pcre_test *$;\1;' lib_pcre/Makefile.in
     %{l_shtool} subst \
-        -e 's;pcre;fsl_pcre;g' \
+        -e 's;\(pcre\);fsl_\1;g' \
+        -e 's;\(regcomp\);fsl_\1;g' \
+        -e 's;\(regerror\);fsl_\1;g' \
+        -e 's;\(regexec\);fsl_\1;g' \
+        -e 's;\(regfree\);fsl_\1;g' \
         -e '/#include/s;fsl_pcre;pcre;g' \
         *.[ch] \
         lib_pcre/*.[ch]
