@@ -23,9 +23,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: with_spf/with_srs/with_whoson options broken after upgrade to Postfix 2.2
+
 #   package versions
-%define       V_postfix      2.1.5
-%define       V_tls          0.8.18-2.1.3-0.9.7d
+%define       V_postfix      2.2.0
 %define       V_spf          2.1.5-5
 %define       V_srs          2.1.4-1
 %define       V_pflogsumm    1.1.0
@@ -42,7 +43,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20050206
+Release:      20050311
 
 #   package options
 %option       with_fsl       yes
@@ -57,11 +58,10 @@ Release:      20050206
 
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
-Source1:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/pfixtls-%{V_tls}.tar.gz
-Source2:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.tar.gz
-Source3:      etc.tar
-Source4:      fsl.postfix
-Source5:      rc.postfix
+Source1:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.tar.gz
+Source2:      etc.tar
+Source3:      fsl.postfix
+Source4:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
 Patch2:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
@@ -133,11 +133,6 @@ Conflicts:    exim, sendmail, ssmtp
         url       = ftp://ftp.porcupine.org/mirrors/postfix-release/official/
         regex     = postfix-(\d+\.\d+\.\d+)\.tar\.gz
     }
-    prog postfix:pfixtls = {
-        version   = %{V_tls}
-        url       = ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/
-        regex     = pfixtls-([^-]+-[^-]+-[^-]+)\.tar\.gz
-    }
     prog postfix:spf = {
         version   = %{V_spf}
         url       = http://www.ipnet6.org/postfix/spf/
@@ -162,16 +157,8 @@ Conflicts:    exim, sendmail, ssmtp
 %prep
     #   unpack distribution files
     %setup -q
-%if "%{with_ssl}" == "yes"
     %setup -q -T -D -a 1
-%endif
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
-
-    #   apply vendor SSL/TLS patch
-%if "%{with_ssl}" == "yes"
-    %{l_patch} -p1 <pfixtls-%{V_tls}/pfixtls.diff
-%endif
 
     #   apply vendor SPF/SRS patches
 %if "%{with_spf}" == "yes"
@@ -233,7 +220,7 @@ Conflicts:    exim, sendmail, ssmtp
     fi
 %endif
 %if "%{with_ssl}" == "yes"
-    CCARGS="$CCARGS -DHAS_SSL"
+    CCARGS="$CCARGS -DHAS_TLS"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
 %endif
 %if "%{with_spf}" == "yes"
@@ -306,7 +293,7 @@ Conflicts:    exim, sendmail, ssmtp
         -e "s;^\\(mail_owner[^=]*=\\).*;\\1 %{l_musr};" \
         $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/main.cf
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/*.orig
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/LICENSE
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/*LICENSE
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script*
