@@ -23,7 +23,7 @@
 ##  
 
 #   version
-%define       V_mutt      1.3.23
+%define       V_mutt      1.3.23.1
 
 #   build options
 %define       with_comp   yes
