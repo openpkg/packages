@@ -103,11 +103,11 @@ pam_cfgloc=`$l_prefix/etc/rc --query pam_cfgloc`
 pam_modpfx=`$l_prefix/etc/rc --query pam_modpfx`
 
 #   perform operation
-if [ ! -f "$l_prefix/sbin/rpmtool" ]; then
+if [ ! -f "$l_prefix/lib/openpkg/rpmtool" ]; then
     echo "$progname:$ERROR: OpenPKG rpmtool not found under $l_prefix/sbin/" 1>&2
     exit 1
 fi
-rpmtool_config="$l_prefix/sbin/rpmtool config"
+rpmtool_config="$l_prefix/lib/openpkg/rpmtool config"
 if [ ".$smart" = .yes ]; then
     $rpmtool_config="$rpmtool_config -s"
 fi
