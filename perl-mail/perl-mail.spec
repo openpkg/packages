@@ -27,7 +27,7 @@
 %define       V_mime_tools        5.411
 %define       V_mime_lite         2.117
 %define       V_mime_base64       2.16
-%define       V_mime_explode      0.17
+%define       V_mime_explode      0.18
 %define       V_mime_types        1.005
 %define       V_mailtools         1.58
 %define       V_mail_box          2.037
