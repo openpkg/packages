@@ -1,0 +1,24 @@
+Index: gtk/Makefile.in
+--- gtk/Makefile.in.orig	2003-11-16 14:28:09.000000000 +0100
++++ gtk/Makefile.in	2003-11-28 15:11:00.000000000 +0100
+@@ -165,7 +165,7 @@
+ 	${top_builddir}/common/libsynaptic.a\
+ 	-lapt-pkg @RPM_LIBS@ @DEB_LIBS@ \
+ 	@PACKAGE_LIBS@ @ZVT_LIBS@ \
+-	-lpthread $(LIBTAGCOLL_LIBS) 
++	$(LIBTAGCOLL_LIBS) 
+ 
+ 
+ glade_DATA = \
+Index: wings/Makefile.in
+--- wings/Makefile.in.orig	2003-11-16 14:28:11.000000000 +0100
++++ wings/Makefile.in	2003-11-28 15:11:20.000000000 +0100
+@@ -156,7 +156,7 @@
+ wsynaptic_LDADD = -lExtraWINGs @WINGS_LIBS@ \
+ 	${top_builddir}/common/libsynaptic.a\
+ 	-lapt-pkg @RPM_LIBS@ @DEB_LIBS@\
+-	-lpthread -L/usr/X11R6/lib $(LIBTAGCOLL_LIBS)
++	-L/usr/X11R6/lib $(LIBTAGCOLL_LIBS)
+ 
+ 
+ wsynaptic_SOURCES = \
