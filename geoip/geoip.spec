@@ -32,8 +32,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Network
 License:      GPL
-Version:      0.2.7
-Release:      20020727
+Version:      0.2.8
+Release:      20020731
 
 #   list of sources
 Source0:      http://maxmind.com/download/geoip/api/c/GeoIP-%{version}.tar.gz
@@ -65,11 +65,15 @@ AutoReqProv:  no
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix} \
+        $RPM_BUILD_ROOT%{l_prefix}/man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
