@@ -59,7 +59,7 @@ AutoReqProv:  no
     %{l_rpmtool} subst \
         "s;/usr/bin/;%{l_prefix}/bin;g" \
         "s;/usr/local/bin/;%{l_prefix}/bin;g" \
-        -- rwconf.c
+        -- src/rwconf.c
     cd src
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
