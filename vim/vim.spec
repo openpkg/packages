@@ -24,7 +24,7 @@
 
 %define       V_vl  6.0
 %define       V_vs  60
-%define       V_pl  ax
+%define       V_pl  3
 
 #   package information
 Name:         vim
@@ -35,15 +35,18 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Editor
 License:      Charityware
-Version:      %{V_vl}%{V_pl}
-Release:      4
+Version:      %{V_vl}.%{V_pl}
+Release:      0
 
 #   list of sources
-Source0:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src1.tar.gz
-Source1:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-src2.tar.gz
-Source2:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-rt1.tar.gz
-Source3:      ftp://ftp.vim.org/pub/vim/unreleased/unix/vim-%{V_vl}%{V_pl}-rt2.tar.gz
+Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src1.tar.gz
+Source1:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-src2.tar.gz
+Source2:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt1.tar.gz
+Source3:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}-rt2.tar.gz
 Source4:      rc.vim
+Patch0:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.001
+Patch1:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.002
+Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.003
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,9 +69,13 @@ AutoReqProv:  no
     %setup1 -q -T -D -a 1
     %setup2 -q -T -D -a 2
     %setup3 -q -T -D -a 3
+    cd vim%{V_vs}
+    %patch0 -p0
+    %patch1 -p0
+    %patch2 -p0
 
 %build
-    ( cd vim%{V_vs}%{V_pl}/src
+    ( cd vim%{V_vs}/src
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -81,7 +88,7 @@ AutoReqProv:  no
     )
 
 %install
-    ( cd vim%{V_vs}%{V_pl}/src
+    ( cd vim%{V_vs}/src
       rm -rf $RPM_BUILD_ROOT
       %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     )
