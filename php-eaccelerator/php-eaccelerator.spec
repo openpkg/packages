@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"
-PreReq:       apache
+PreReq:       apache, apache::with_mod_php = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -106,7 +106,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/php-eaccelerator \
+        $RPM_BUILD_ROOT%{l_prefix}/share/php-eaccelerator \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/php-eaccelerator \
         $RPM_BUILD_ROOT%{l_prefix}/var/php-eaccelerator
 
@@ -118,7 +118,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;^\(zend_extension="\)\(eaccelerator\.so.*\)$;\1%{l_prefix}/libexec/php-''eaccelerator/\2;' \
         -e 's;/tmp/eaccelerator;%{l_prefix}/var/php-''eaccelerator;' \
-        eaccelerator.ini $RPM_BUILD_ROOT%{l_prefix}/etc/php-eaccelerator/
+        eaccelerator.ini $RPM_BUILD_ROOT%{l_prefix}/share/php-eaccelerator/
 
     #   install encoder utility
     ( echo "#!/bin/sh"
@@ -144,17 +144,17 @@ AutoReqProv:  no
         #   add hook to PHP configuration
         phpini="$RPM_INSTALL_PREFIX/etc/php/php.ini"
         if [ -f $phpini ]; then
-            cat $RPM_INSTALL_PREFIX/etc/php-eaccelerator/eaccelerator.ini |\
+            cat $RPM_INSTALL_PREFIX/share/php-eaccelerator/eaccelerator.ini |\
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
-                    -a -i "$RPM_INSTALL_PREFIX:php-eaccelerator" -p ";" $phpini
+                -a -i "$RPM_INSTALL_PREFIX:php-eaccelerator" -p ";" $phpini
         fi
 %if "%{with_apache}" == "yes"
         #   add hook to Apache/PHP configuration
         phpini="$RPM_INSTALL_PREFIX/etc/apache/php.ini"
         if [ -f $phpini ]; then
-            cat $RPM_INSTALL_PREFIX/etc/php-eaccelerator/eaccelerator.ini |\
+            cat $RPM_INSTALL_PREFIX/share/php-eaccelerator/eaccelerator.ini |\
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
-                    -a -i "$RPM_INSTALL_PREFIX:php-eaccelerator" -p ";" $phpini
+                -a -i "$RPM_INSTALL_PREFIX:php-eaccelerator" -p ";" $phpini
         fi
 %endif
     fi
