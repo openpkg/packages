@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        SGML
 License:      Open Source
 Version:      1.25
-Release:      20040816
+Release:      20040923
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{version}.tgz
