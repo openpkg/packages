@@ -17,9 +17,9 @@ auto_failback on
 udpport	      694
 ucast eth0    192.168.1.2
 #
-node          hostname1 hostname2
+node          @l_hostname@ my-peer-hostname
 #
-#ping         10.10.10.254
+#ping         192.168.1.254
 #deadping     30
 #respawn      hacluster @l_prefix@/sbin/ipfail
 #apiauth      ipfail    gid=haclient uid=hacluster
