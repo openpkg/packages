@@ -32,7 +32,7 @@
 %define       V_net_ftp_common        2.9
 %define       V_net_snmp              4.0.3
 %define       V_net_services          1.3
-%define       V_net_tftp              0.15
+%define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
 
@@ -45,8 +45,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020909
-Release:      20020909
+Version:      20020923
+Release:      20020923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-Daemon-%{V_net_daemon}.tar.gz
