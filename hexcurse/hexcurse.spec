@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.55
-Release:      20040207
+Release:      20040621
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;char \*alloca;void *alloca;' \
+        src/getopt.c
 
 %build
     CC="%{l_cc}" \
