@@ -31,7 +31,7 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      LGPL
-Version:      2.4.9
+Version:      2.4.10
 Release:      %{l_branch}.0
 
 #   list of sources
