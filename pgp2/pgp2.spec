@@ -38,7 +38,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20030918
+Release:      20030926
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
     CFLAGS="$CFLAGS -DUNIX -DPORTABLE"
     case "%{l_platform -t}" in
         sparc*     ) CFLAGS="$CFLAGS -DHIGHFIRST" ;;
-        *[3456x]86*) CFLAGS="$CFLAGS -DIDEA32"    ;;
+        i?86*      ) CFLAGS="$CFLAGS -DIDEA32"    ;;
     esac
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DMAX_NAMELEN=255" ;;
