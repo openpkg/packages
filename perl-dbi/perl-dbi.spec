@@ -26,7 +26,7 @@
 #   versions of individual parts
 %define       V_perl           5.8.3
 %define       V_dbi            1.42
-%define       V_sql_statement  1.06
+%define       V_sql_statement  1.08
 %define       V_dbd_anydata    0.08
 %define       V_dbd_sprite     0.50
 %define       V_dbd_sqlite     0.31
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20040419
+Release:      20040421
 
 #   package options
 %option       with_dbd_mysql   no
