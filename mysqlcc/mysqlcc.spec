@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Database
 License:      GPL
 Version:      0.9.2
-Release:      20030611
+Release:      20030709
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/mysqlcc-%{version}-src.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQLCC/m
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc, mysql, qt
+BuildPreReq:  OpenPKG, openpkg >= 20030103, X11, make, gcc
+BuildPreReq:  MYSQL, qt
 PreReq:       OpenPKG, openpkg >= 20030103, X11
+PreReq:       MYSQL, qt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,7 +69,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags qt}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags mysql}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-mysql-include=%{l_prefix}/include/mysql \
