@@ -33,8 +33,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      MIT-style
-Version:      0.9.4
-Release:      20041031
+Version:      0.9.5
+Release:      20041127
+
+#   package options
+%option       with_perl no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
@@ -44,6 +47,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,11 +86,22 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d perl configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d perl install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
