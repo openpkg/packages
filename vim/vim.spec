@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.2
 %define       V_vs  62
-%define       V_pl  140
+%define       V_pl  144
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20031029
+Release:      20031102
 
 #   package options
 %option       with_x11        no
@@ -194,6 +194,10 @@ Patch137:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.137
 Patch138:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.138
 Patch139:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.139
 Patch140:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.140
+Patch141:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.141
+Patch142:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.142
+Patch143:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.143
+Patch144:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.144
 
 #   build information
 Prefix:       %{l_prefix}
