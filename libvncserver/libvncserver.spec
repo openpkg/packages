@@ -33,19 +33,20 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        X11
 License:      GPL
-Version:      0.6
-Release:      20040920
+Version:      0.7
+Release:      20050107
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
+Source1:      http://www.karlrunge.com/x11vnc/tkx11vnc.h
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, zlib, jpeg
-PreReq:       X11, zlib, jpeg
+BuildPreReq:  X11, zlib, jpeg, tcl, tcl::with_x11 = yes
+PreReq:       X11, zlib, jpeg, tcl, tcl::with_x11 = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n LibVNCServer-%{version}
+    cp %{SOURCE tkx11vnc.h} x11vnc/
 
 %build
     CC="%{l_cc}" \
