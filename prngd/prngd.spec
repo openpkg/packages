@@ -33,10 +33,12 @@ Distribution: OpenPKG [BASE]
 Group:        Security
 License:      PD
 Version:      0.9.27
-Release:      20021220
+Release:      20030702
 
 #   list of sources
 Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz
+Source1:      prngd.conf
+Source2:      rc.prngd
 Patch0:       prngd.patch
 
 #   build information
@@ -56,7 +58,7 @@ AutoReqProv:  no
     bits that can be called from other software. Rather more it feeds
     the bits gathered into the OpenSSL PRNG from which the "random
     bits" are obtained when requested. This way, PRNGD is never drained
-    and can * never block (unlike EGD), so it is also suitable to seed
+    and can never block (unlike EGD), so it is also suitable to seed
     inetd-started programs. It also features a seed-save file, so that
     it is immediately usable after system start.
 
@@ -68,7 +70,7 @@ AutoReqProv:  no
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     LIBS=""
-    DEFS="-DRANDSAVENAME=\\\"%{l_prefix}/var/prndg/prngd.seed\\\""
+    DEFS="-DRANDSAVENAME=\\\"%{l_prefix}/var/prngd/prngd.seed\\\""
     DEFS="$DEFS -DCONFIGFILE=\\\"%{l_prefix}/etc/prngd/prngd.conf\\\""
     case "%{l_target}" in
        *-freebsd* ) ;;
@@ -81,8 +83,36 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/%{name} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/prngd \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -s -m 755 \
+        prngd $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 644 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        %{SOURCE prngd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/prngd/
+    %{l_shtool} install -c -m 644 \
+        -e 's;/usr/local/bin;%{l_prefix};g' \
+        prngd.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/prngd.1
+    touch $RPM_BUILD_ROOT%{l_prefix}/var/prngd/prngd.seed
+
+    #   Creating run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 \
+        -e 's;@l_prefix@;%{l_prefix};g' \
+        -e 's;@l_susr@;%{l_susr};g' \
+        -e 's;@l_rusr@;%{l_rusr};g' \
+        -e 's;@l_rgrp@;%{l_rgrp};g' \
+        %{SOURCE rc.%{name}} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/prngd/prngd.conf'
 
 %files -f files
 
