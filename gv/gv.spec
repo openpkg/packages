@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.6.1
-Release:      20050120
+Release:      20050216
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
@@ -44,7 +44,7 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt
 AutoReq:      no
 AutoReqProv:  no
