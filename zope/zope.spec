@@ -34,7 +34,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      2.7.0
-Release:      20040511
+Release:      20040616
 
 #   list of sources
 Source0:      http://zope.org/Products/Zope/%{version}/Zope-%{version}.tgz
@@ -50,6 +50,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  python >= 2.3.3
 PreReq:       python >= 2.3.3
+BuildPreReq:  make
 AutoReq:      no
 AutoReqProv:  no
 
