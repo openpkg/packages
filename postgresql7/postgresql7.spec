@@ -30,7 +30,7 @@
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        07.03.0200
 %define       V_slony1          1.0.5
-%define       V_pgpool          2.5
+%define       V_pgpool          2.5.1
 
 #   package information
 Name:         postgresql7
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050208
+Release:      20050220
 
 #   package options
 %option       with_server   yes
