@@ -33,8 +33,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.28
-Release:      20050124
+Version:      0.8.29
+Release:      20050218
 
 #   package options
 %option       with_bf        no
@@ -48,7 +48,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040409
 PreReq:       OpenPKG, openpkg >= 20040409, perl
 %if "%{with_bf}" == "yes"
-PreReq:       apache, make, openssh, ossp-cfg, perl-dbi::with_sqlite = yes, rsync, screen
+PreReq:       apache, grep, make, openssh, cfg, perl-dbi::with_dbd_sqlite = yes, rsync, screen
 %endif
 AutoReq:      no
 AutoReqProv:  no
