@@ -37,6 +37,7 @@ Release:      20030702
 
 #   list of sources
 Source0:      http://www.clamav.org/stable/clamav-%{version}.tar.gz
+Source1:      rc.clamav
 
 #   build information
 Prefix:       %{l_prefix}
