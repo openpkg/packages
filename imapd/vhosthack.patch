@@ -1,6 +1,7 @@
---- imap/lmtpengine.c.dist	Wed Jun  5 20:32:15 2002
-+++ imap/lmtpengine.c	Sun Jun 23 02:15:51 2002
-@@ -440,7 +440,7 @@
+diff -Naur cyrus-imapd-2.1.14.orig/imap/lmtpengine.c cyrus-imapd-2.1.14/imap/lmtpengine.c
+--- cyrus-imapd-2.1.14.orig/imap/lmtpengine.c	Wed Jun 25 05:34:01 2003
++++ cyrus-imapd-2.1.14/imap/lmtpengine.c	Fri Jul  4 11:42:39 2003
+@@ -536,7 +536,7 @@
  	if (!*p++) return 0;
      }
      else {
@@ -9,7 +10,7 @@
  	    if (*p == '\\') {
  		if (!*++p) return 0;
  	    }
-@@ -461,7 +461,7 @@
+@@ -557,7 +557,7 @@
  	    if (*p++ != ']') return 0;
  	}
  	else {
@@ -18,10 +19,10 @@
  	}
      }
      
-@@ -942,7 +942,7 @@
+@@ -1160,7 +1160,7 @@
  	}
-     }
-     else {
+ 
+ 	/* Now finish the remainder of the localpart */
 -	while (*addr != '@' && *addr != '>') {
 +	while (/* *addr != '@' && */ *addr != '>') {
  	    if (*addr == '\\') addr++;
