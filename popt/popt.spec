@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Converter
 License:      GPL
 Version:      1.6.4
-Release:      20020408
+Release:      20020820
 
 #   list of sources
 Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.0.x/popt-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.0.x/popt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gettext
+PreReq:       OpenPKG, openpkg >= 20020206, gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +59,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="-I%{l_prefix}/include" \
+    LDFLAGS="-L%{l_prefix}/lib" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
