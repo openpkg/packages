@@ -38,14 +38,15 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20040403
+Release:      20040422
 
 #   package options
 %option       with_milter no
 
 #   list of sources
 Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{V_major}-%{V_minor}.tar.gz
-Source1:      rc.amavisd
+Source1:      http://homepages.hs-bremen.de/~renegat/amavislogsumm
+Source2:      rc.amavisd
 
 #   build information
 Prefix:       %{l_prefix}
@@ -124,8 +125,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages \
-        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES \
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/tests \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/virusmails
 
@@ -139,17 +139,19 @@ AutoReqProv:  no
 
     %{l_shtool} install -c -m 644 \
         test-messages/* \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd/test-messages/
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/tests/
     %{l_shtool} install -c -m 644 \
-        README_FILES/* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/README_FILES/
-    %{l_shtool} install -c -m 644 \
-        RELEASE_NOTES \
+        RELEASE_NOTES README_FILES/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/
 
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.amavisd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    %{l_shtool} install -c -m 755 \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
+        %{SOURCE amavislogsumm} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \

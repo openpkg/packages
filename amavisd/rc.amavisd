@@ -10,6 +10,7 @@
     amavisd_log_numfiles="10"
     amavisd_log_minsize="1M"
     amavisd_log_complevel="9"
+    amavisd_sum_flags=""
 
 %common
     amavisd_pidfile="@l_prefix@/var/amavisd/amavisd.pid"
@@ -53,4 +54,19 @@
         -P "${amavisd_log_prolog}" \
         -E "${amavisd_log_epilog} && rc amavisd restart" \
         @l_prefix@/var/amavisd/amavisd.log
+
+    #   rotate summary logfile
+    shtool rotate -f \
+        -n ${amavisd_log_numfiles} -s 0 \
+        -z ${amavisd_log_complevel} -m 644 -o @l_muser@ -g @l_mgrp@ \
+        @l_prefix@/var/amavisd/log/amavisd.sum
+
+    #   generate summary logfile
+    logfiles="@l_prefix@/var/amavisd/log/amavisd.log"
+    if [ -f "@l_prefix@/var/amavisd/log/amavisd.log.0" ]; then
+        logfiles="$logfiles @l_prefix@/var/amavisd/log/amavisd.log.0"
+    fi
+    cat ${logfiles} | @l_prefix@/sbin/amavislogsumm \
+        -d yesterday -R -B ${amavisd_sum_flags} \
+        >@l_prefix@/var/amavisd/amavisd.sum 2>/dev/null
 
