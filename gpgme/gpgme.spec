@@ -32,18 +32,17 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EVAL]
 Group:        Cryptography
 License:      GPL
-Version:      0.3.16
-Release:      20040103
+Version:      0.4.3
+Release:      20040104
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz
-Patch0:       gpgme.patch
+Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpgme/gpgme-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103
-PreReq:       OpenPKG, openpkg >= 20030103
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gnupg, gpg-error
+PreReq:       OpenPKG, openpkg >= 20030103, gnupg, gpg-error
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,16 +55,24 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;$gpg_error_config_args --version;--version;' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-gpg-error-prefix=%{l_prefix} \
+        --without-pth \
+        --with-gpg=%{l_prefix}/bin/gpg \
         --disable-shared
+    %{l_shtool} subst \
+        -e 's;tests = tests;tests =;' \
+        Makefile
     %{l_make} %{l_mflags -O}
 
 %install
