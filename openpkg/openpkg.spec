@@ -52,7 +52,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.13.25
 %define       V_bash     2.05b
-%define       V_uuid     0.9.4
+%define       V_uuid     0.9.5
 
 #   package information
 Name:         openpkg
@@ -156,53 +156,53 @@ Provides:     openpkg = 1.3.1-1.3.1
 
 %track
     prog openpkg:bash = {
-        version   = 2.05b
+        version   = %{V_bash}
         url       = ftp://ftp.gnu.org/gnu/bash/
         regex     = bash-(__VER__)\.tar\.gz
     }
     prog openpkg:bzip2 = {
-        version   = 1.0.2
+        version   = %{V_bzip2}
         url       = ftp://sources.redhat.com/pub/bzip2/
         regex     = v(\d+)
         url       = ftp://sources.redhat.com/pub/bzip2/v__NEWVER__/
         regex     = bzip2-(__VER__)\.tar\.gz
     }
     prog openpkg:curl = {
-        version   = 7.11.0
+        version   = %{V_curl}
         url       = http://curl.haxx.se/download/
         regex     = curl-(__VER__)\.tar\.gz
     }
     prog openpkg:gzip = {
-        version   = 1.3.5
+        version   = %{V_gzip}
         url       = ftp://alpha.gnu.org/gnu/gzip/
         regex     = gzip-(__VER__)\.tar(\.gz)?
     }
     prog openpkg:make = {
-        version   = 3.80
+        version   = %{V_make}
         url       = ftp://ftp.gnu.org/gnu/make/
         regex     = make-(__VER__)\.tar\.gz
     }
     prog openpkg:patch = {
         disabled
         comment   = "rse: directory missing after GNU.org security issues"
-        version   = 2.5.9
+        version   = %{V_patch}
         url       = ftp://alpha.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
     }
     prog openpkg:rpm = {
         disabled
         comment   = "rse: we have a .src.rpm extracted .tar.gz, because there is still no tarball for 4.2.1"
-        version   = 4.2.1
+        version   = %{V_rpm}
         url       = ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.2.x/
         regex     = rpm-(4\.2\.\d+)\.tar\.gz
     }
     prog openpkg:tar = {
-        version   = 1.13.25
+        version   = %{V_tar}
         url       = ftp://alpha.gnu.org/gnu/tar/
         regex     = tar-(\d+\.\d+\d.(2\d|9[3-9]))\.tar\.gz
     }
     prog openpkg:zlib = {
-        version   = 1.2.1
+        version   = %{V_zlib}
         url       = http://www.gzip.org/zlib/
         regex     = zlib-(__VER__)\.tar\.gz
     }

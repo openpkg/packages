@@ -2,6 +2,7 @@
 2004
 ====
 
+20040206 upgraded to OSSP uuid 0.9.5
 20040206 disable %prep checks under --track-dump and cleanup its output
 20040205 activate only the %env of "openpkg" in the "musr" run-time environment
 20040205 add --tack-dump and make sure --track/-bt do not require dependencies and sources
