@@ -38,8 +38,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [BASE]
 Group:        Archiver
 License:      BSD
-Version:      20030918
-Release:      20030918
+Version:      20031030
+Release:      20031030
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -49,7 +49,7 @@ Patch0:       infozip.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030909
+BuildPreReq:  OpenPKG, openpkg >= 20030909, gcc
 PreReq:       OpenPKG, openpkg >= 20030909
 AutoReq:      no
 AutoReqProv:  no
@@ -63,6 +63,9 @@ AutoReqProv:  no
     %setup0 -q -c
     %setup1 -q -T -D -a 1
     %patch0 -p0
+    %{l_shtool} subst \
+        -e 's;@l_cpp@;%{l_cc} -E;' \
+        zip-%{V_zip_here}/unix/configure
 
 %build
     ( cd zip-%{V_zip_here}
