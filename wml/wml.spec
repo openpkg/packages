@@ -33,7 +33,7 @@ Distribution: OpenPKG [BASE]
 Group:        Language
 License:      GPL
 Version:      2.0.8
-Release:      20020627
+Release:      20020822
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc, png, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20020206, perl, gcc, png, zlib, db
 PreReq:       OpenPKG, openpkg >= 20020206, perl
 AutoReq:      no
 AutoReqProv:  no
