@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        Mail
 License:      BSD
 Version:      8.12.10
-Release:      20030918
+Release:      20030919
 
 #   package options
 %option       with_fsl      yes
@@ -120,12 +120,17 @@ Conflicts:    exim, postfix, ssmtp
 
     #   override platform-specific definitions
     ( cd sendmail-%{version}
+      ( echo "#ifdef _PATH_SENDMAIL"
+        echo "#undef _PATH_SENDMAIL"
+        echo "#endif"
+      ) >sed.include
       %{l_shtool} subst \
         -e 's;\(define *SMRSH_CMDDIR *\).*;\1 "%{l_prefix}/var/sendmail/sm.bin";g' \
         -e 's;\(define *_PATH_SENDMAIL *\).*;\1 "%{l_prefix}/sbin/sendmail";g' \
-        -e 's;\(include *<paths.h>.*\);\1\n#ifdef _PATH_SENDMAIL\n#undef _PATH_SENDMAIL\n#endif;g' \
+        -e '/# *include *<paths.h>.*/r sed.include' \
         -e '/undef *_PATH_SENDMAILPID/d' \
         include/sendmail/pathnames.h include/sm/conf.h
+      rm -f sed.include
     ) || exit $?
 
 %build
