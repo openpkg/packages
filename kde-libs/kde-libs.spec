@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20030830
+Release:      20030831
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -72,6 +72,11 @@ AutoReqProv:  no
     %{l_shtool} subst -s \
         -e 's;${prefix}/share/;${datadir};' \
         `find . -name Makefile.in -type f -print`
+
+    #   make sure KDE does search for binaries inside OpenPKG first
+    %{l_shtool} subst -s \
+        -e 's;\(kde_default_bindirs\)="[^"]*";\1="%{l_prefix}/libexec/kde %{l_prefix}/bin /bin /sbin /usr/bin /usr/sbin";' \
+        configure
 
 %build
     #   set standard KDE/Qt build environment
