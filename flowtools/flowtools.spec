@@ -120,6 +120,10 @@ AutoReqProv:  no
       %{l_shtool} subst \
           -e 's;-g -Wall;;' \
           Makefile.in */Makefile.in
+      %{l_shtool} subst \
+          -e 's|@localstatedir@/sym/|%{l_prefix}/share/flowtools/|' \
+          -e 's|@localstatedir@/cfg/|%{l_prefix}/etc/flowtools/|' \
+          docs/flow-*.1.in
       export CC="%{l_cc}"
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS="%{l_cppflags}"
