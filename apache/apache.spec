@@ -39,7 +39,7 @@
 %define       V_mod_php            4.3.3
 %define       V_mod_php3           3.0.18
 %define       V_mod_dav            1.0.3-1.3.6
-%define       V_mod_layout         3.2
+%define       V_mod_layout         3.2.1
 %define       V_mod_macro          1.1.2
 %define       V_mod_auth_pam       1.1.1
 %define       V_mod_auth_ldap      2.4.1
@@ -60,7 +60,7 @@ Distribution: OpenPKG [BASE]
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20030828
+Release:      20030830
 
 #   package options (suexec related)
 %option       with_suexec               yes
