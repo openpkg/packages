@@ -34,7 +34,7 @@ Class:        BASE
 Group:        Bootstrapping
 License:      MIT
 Version:      0.8.15
-Release:      20040709
+Release:      20040721
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
@@ -43,7 +43,7 @@ Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{ve
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040409
-PreReq:       OpenPKG, openpkg >= 20040409
+PreReq:       OpenPKG, openpkg >= 20040409, perl
 AutoReq:      no
 AutoReqProv:  no
 
