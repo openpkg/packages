@@ -27,7 +27,7 @@
         nntpcache_signal TERM
     }
 
-%status -u root -o
+%status -u @l_susr@ -o
     nntpcache_usable="unknown"
     nntpcache_active="no"
     rcService nntpcache enable yes && \

@@ -37,7 +37,7 @@ Distribution: OpenPKG [CORE]
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20030828
+Release:      20030829
 
 #   package options
 %option       with_fsl         yes

@@ -20,7 +20,7 @@
         [ -f $cvs_pserverd_pidfile ] && kill -$1 `cat $cvs_pserverd_pidfile`
     }
 
-%status -u root -o
+%status -u @l_susr@ -o
     cvs_usable="unknown"
     cvs_active="no"
     rcService cvs enable yes && \
