@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Network
 License:      RIPE NCC
 Version:      %{V_asused}
-Release:      20040326
+Release:      20041022
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{V_asused}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
     }
     prog ripe-asused:netwhois = {
         version   = %{V_netwhois}
-        url       = ftp://ftp.ripe.net/tools/
+        url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Whois-RIPE-(__VER__)\.tar\.gz
     }
 
