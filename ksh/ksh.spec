@@ -37,7 +37,7 @@ Distribution: OpenPKG [BASE]
 Group:        Shell
 License:      AT&T
 Version:      %{V_pkg}
-Release:      20021224
+Release:      20030117
 
 #   list of sources
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
@@ -50,6 +50,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20020416
 PreReq:       OpenPKG, openpkg >= 20020416
 AutoReq:      no
 AutoReqProv:  no
+Provides:     KSH
+Conflicts:    pdksh
 
 %description
     The KornShell language was designed and developed by David G. Korn
