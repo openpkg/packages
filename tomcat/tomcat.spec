@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      Apache Software License 1.1
 Version:      3.3.1a
-Release:      20030908
+Release:      20031126
 
 #   list of sources
 Source0:      http://www.apache.org/dist/jakarta/tomcat-3/src/jakarta-tomcat-%{version}.tar.gz
@@ -131,9 +131,18 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    #   after upgrade, restart service
+    if [ $1 -eq 2 ]; then
+        eval `%{l_rc} tomcat status 2>/dev/null`
+        [ ".$tomcat_active" = .yes ] && %{l_rc} tomcat restart
+    fi
+    exit 0
+
 %preun
     if [ $1 -eq 0 ]; then
-        #   remove log files
+        #   before erase, stop service and remove log files
+        %{l_rc} tomcat stop 2>/dev/null
         rm -f  $RPM_INSTALL_PREFIX/var/tomcat/log/*
         rm -rf $RPM_INSTALL_PREFIX/var/tomcat/work/*
         rm -rf $RPM_INSTALL_PREFIX/var/tomcat/conf/*.id
@@ -144,4 +153,5 @@ AutoReqProv:  no
             fi
         done
     fi
+    exit 0
 
