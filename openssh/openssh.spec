@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20040819
+Release:      20040830
 
 #   package options
 %option       with_fsl          yes

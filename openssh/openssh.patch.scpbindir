@@ -14,7 +14,7 @@ Index: session.c
  #endif
  
 +#ifndef SCPBINDIR
-+#define SCPBINDIR "/openpkg-dev/bin"
++#define SCPBINDIR "@l_prefix@/bin"
 +#endif
 +
  /* func */
