@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Web
 License:      GPL
 Version:      3.2.0b3
-Release:      20021204
+Release:      20021213
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -63,8 +63,10 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-deprecated" \
+    CPPFLAGS="%{l_cppflags} -Wno-deprecated" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-config-dir=%{l_prefix}/etc/htdig \
