@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20030831
+Release:      20030905
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -45,7 +45,7 @@ Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20030103, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20030103
 BuildPreReq:  X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
 PreReq:       X11, kde-qt, kde-arts, pcre, openssl, libxml, libxslt, gettext
