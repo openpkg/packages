@@ -53,6 +53,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xmlrpc++%{version}
+    %{l_shtool} subst \
+        -e 's;\(params[0][params[0].size\);(std::string)\1;' \
+        tests/Validator.cpp
 
 %build
     %{l_make} %{l_mflags -O} libXmlRpc.a
