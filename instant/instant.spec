@@ -33,10 +33,10 @@ Distribution: OpenPKG [EXP]
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20020206
+Release:      20020315
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/DST/instant/instant-%{version}.tar.gz
+Source0:      instant-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
