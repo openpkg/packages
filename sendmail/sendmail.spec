@@ -25,15 +25,7 @@
 
 # TODO:
 # 1 User, group ids in %files must be reviewed
-# 2 Test alot (also with smtpfeed)
-#
-# Bugs:
-# 1 All mitgelieferte config files use 8.11.6 options
-# 2 Waehrend den %install kommt:
-# NOTE: This version of mail.local is not suited for some operating
-#       systems such as HP-UX and Solaris.  Please consult the
-#       README file in the mail.local directory.  You can force
-#       the install using 'Build force-install'.
+# 2 default config files use 8.11.6 options
 
 #   package information
 Name:         sendmail
