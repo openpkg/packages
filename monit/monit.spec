@@ -33,7 +33,7 @@ Distribution: OpenPKG [EVAL]
 Group:        System
 License:      GPL
 Version:      3.2
-Release:      20030628
+Release:      20030701
 
 #   package options
 %option       with_fsl   yes
@@ -43,6 +43,7 @@ Release:      20030628
 Source0:      http://www.tildeslash.com/monit/dist/monit-%{version}.tar.gz
 Source1:      rc.monit
 Source2:      fsl.monit
+Source3:      monitrc
 Patch0:       monit.patch
 
 #   build information
