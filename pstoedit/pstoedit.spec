@@ -33,12 +33,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      3.33
-Release:      20040624
+Version:      3.40
+Release:      20050107
 
 #   list of sources
 Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
-Patch0:       pstoedit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,8 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst -e 's;-Wstrict-prototypes;;' configure
 
 %build
     CC="%{l_cc}" \
