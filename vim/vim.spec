@@ -26,7 +26,7 @@
 #   package versions
 %define       V_vl  6.1
 %define       V_vs  61
-%define       V_pl  289
+%define       V_pl  290
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Distribution: OpenPKG [CORE]
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20030114
+Release:      20030117
 
 #   package options
 %option       with_x11  no
@@ -140,6 +140,7 @@ Patch286:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.286
 Patch287:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.287
 Patch288:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.288
 Patch289:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.289
+Patch290:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}.290
 
 #   build information
 Prefix:       %{l_prefix}
@@ -194,11 +195,12 @@ AutoReqProv:  no
           --enable-gui=gtk \
           --with-gtk-prefix=%{l_prefix} \
           --disable-gtktest \
-          --without-gnome
+          --without-gnome \
 %else
           --without-x \
-          --disable-gui
+          --disable-gui \
 %endif
+          --disable-nls
       %{l_make} %{l_mflags -O}
     )
 
