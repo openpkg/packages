@@ -37,7 +37,7 @@ Distribution: OpenPKG [EVAL]
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib}
-Release:      20030112
+Release:      20030116
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/glib-%{V_glib}.tar.gz
@@ -79,6 +79,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal' \

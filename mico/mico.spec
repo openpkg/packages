@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.7
-Release:      20030114
+Release:      20030116
 
 #   package options
 %option       with_ssl      no
@@ -127,6 +127,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/ministl
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/mico-setup.*
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib
       for name in mico micoaux micocoss micoir micox; do
           mv lib${name}%{version}.a lib${name}.a
