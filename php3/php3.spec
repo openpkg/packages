@@ -42,6 +42,7 @@ Release:      20031127
 %option       with_db            no
 %option       with_zlib          no
 %option       with_openssl       no
+%option       with_ftp           no
 
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes"
@@ -55,12 +56,15 @@ Release:      20031127
 
 #   list of sources
 Source0:      http://www.php.net/distributions/php-%{version}.tar.gz
+Patch0:       http://static.php.net/www.php.net/distributions/mime.c.diff-3.0.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20030708, gcc, sed, flex, bison
 PreReq:       OpenPKG, openpkg >= 20030708, MTA
+BuildPreReq:  gdbm
+PreReq:       gdbm
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -103,12 +107,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n php-%{version}
+    cd functions
+    %patch -p0
 
 %build
     #   configure package
-    cflags="%{l_cflags -O} %{l_cppflags}"
+    cflags="%{l_cflags -O}"
+    cppflags="%{l_cppflags}"
     ldflags="%{l_ldflags}"
-    libs=""
+    libs="-lgdbm"
 %if "%{with_gd}" == "yes"
     libs="$libs -lpng -lz"
 %endif
@@ -118,6 +125,7 @@ AutoReqProv:  no
 
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
+    CPPFLAGS="$cppflags" \
     LDFLAGS="$ldflags" \
     LIBS="$libs" \
     PROG_SENDMAIL="%{l_prefix}/sbin/sendmail" \
@@ -150,12 +158,19 @@ AutoReqProv:  no
 %if "%{with_openssl}" == "yes"
         --with-openssl=%{l_prefix} \
 %endif
+%if "%{with_ftp}" == "yes"
+        --enable-ftp \
+%else
+        --disable-ftp \
+%endif
+        --without-apache \
         --enable-force-cgi-redirect \
         --enable-discard-path \
-        --enable-track-vars
+        --enable-track-vars \
+        --enable-memory-limit
 
     #   build package
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     #   install package
