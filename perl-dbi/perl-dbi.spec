@@ -53,8 +53,8 @@ Packager:     The OpenPKG Project
 Distribution: OpenPKG [EXP]
 Group:        Language
 License:      GPL/Artistic
-Version:      20020526
-Release:      20020526
+Version:      20020528
+Release:      20020528
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -133,6 +133,9 @@ AutoReqProv:  no
     perlargs="PREFIX=$RPM_BUILD_ROOT%{l_prefix} PERL=$perl FULLPERL=$perl"
     make="%{l_make} %{l_mflags}"
     makeargs="PERL=$perl FULLPERL=$perl"
+
+    #   ensure we can write where we want to
+    find . -exec chmod ug+w {} \;
 
     #   make sure our Perl is used
     %{l_shtool} subst \
