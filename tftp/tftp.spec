@@ -33,10 +33,12 @@ Distribution: OpenPKG [EVAL]
 Group:        Networtk
 License:      GPL
 Version:      0.32
-Release:      20021108
+Release:      20030111
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/network/tftp/tftp-hpa-%{version}.tar.gz
+Source1:      tftpd.remap
+Source2:      rc.tftp
 
 #   build information
 Prefix:       %{l_prefix}
