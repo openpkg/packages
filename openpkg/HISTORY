@@ -2,6 +2,7 @@
 2004
 ====
 
+20041104 apply GNU bash patch for brain-dead Linux platforms with broken WCONTINUE
 20041103 upgrade to OSSP uuid 1.1.0
 20041024 synchronize GNU bash patches with OpenPKG "bash" package
 20041018 upgrade to cURL 1.12.2
