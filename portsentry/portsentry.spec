@@ -90,7 +90,7 @@ AutoReqProv:  no
         *-freebsd* ) os="freebsd" ;;
         *-sunos*   ) os="solaris" ;;
         *-linux*   ) os="linux"   ;;
-        *-netbsd*   ) os="netbsd"   ;;
+        *-netbsd*  ) os="netbsd"  ;;
     esac
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \

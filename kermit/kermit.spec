@@ -90,8 +90,8 @@ AutoReqProv:  no
         *-sunos5.8*   ) os="solaris8g"  ;;
         *-sunos*      ) os="solaris2xg" ;;
         *-linux*      ) os="linux"      ;;
-        *-netbsd1.5*      ) os="netbsd15"      ;;
-        *-netbsd1.6*      ) os="netbsd16"      ;;
+        *-netbsd1.5*  ) os="netbsd15"   ;;
+        *-netbsd1.6*  ) os="netbsd16"   ;;
     esac
     %{l_make} %{l_mflags} -f makefile \
         CC="%{l_cc}" \

@@ -583,7 +583,7 @@
  #if PGP_UNIX_LINUX || PGP_UNIX_HPUX || PGP_UNIX_AIX
  int gethostname (char * name, size_t namelen);
  #else
-+#if !defined(__FreeBSD__)  && !defined ( __NetBSD__ )
++#if !defined(__FreeBSD__) && !defined(__NetBSD__)
  int gethostname (char * name, int namelen);
 +#endif
  #endif /* PGP_UNIX_LINUX */
