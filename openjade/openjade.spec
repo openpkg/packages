@@ -33,7 +33,7 @@ Distribution: OpenPKG [PLUS]
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20030723
+Release:      20030731
 
 #   list of sources
 Source0:      http://download.sourceforge.net/openjade/openjade-%{version}.tar.gz
@@ -55,6 +55,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's; config \($srcdir/config\); \1;' \
+        configure
 
 %build
     CC="%{l_cc}" \
@@ -64,6 +67,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --srcdir=$RPM_BUILD_DIR/openjade-%{version} \
         --datadir=%{l_prefix}/share/sgml/openjade \
         --enable-default-catalog=%{l_prefix}/share/sgml/catalog \
         --enable-default-search-path=%{l_prefix}/share/sgml \
