@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT/X11-style
 Version:      1.2.0
-Release:      20050123
+Release:      20050407
 
 #   package options
 %option       with_dce  no
@@ -48,7 +48,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 AutoReq:      no
