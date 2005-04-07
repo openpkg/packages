@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050406
+Release:      20050407
 
 #   package options
 %option       with_server    yes
@@ -219,7 +219,23 @@ AutoReqProv:  no
 
     #   optional client-only installation
 %if "%{with_server}" != "yes"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for bin in *; do
+          case "$bin" in
+              mysql | mysql_config ) ;;
+              * ) rm -f $bin ;;
+          esac
+      done
+    ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
+      for man in *; do
+          case "$man" in
+              mysql.1 | mysql_config.1 ) ;;
+              * ) rm -f $man ;;
+          esac
+      done
+    ) || exit $?
 %endif
 
     #   determine the package files
