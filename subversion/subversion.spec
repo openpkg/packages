@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist   1.1.3
-%define       V_opkg   1.1.3
+%define       V_dist   1.1.4
+%define       V_opkg   1.1.4
 %define       V_tools  20050305
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050308
+Release:      20050407
 
 #   package options
 %option       with_cvs2svn  no
@@ -146,7 +146,7 @@ AutoReqProv:  no
         --with-zlib \
         --enable-static \
 %if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
-        --with-swig=%{l_prefix}/bin/swig-old \
+        --with-swig=%{l_prefix}/bin/swig \
         --enable-swig-bindings="$bindings" \
 %endif
         --disable-nls \
