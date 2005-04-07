@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_new  1.3.24
-%define       V_old  1.3.21
-
 #   package information
 Name:         swig
 Summary:      Scripting Language Interface Compiler for C/C++
@@ -36,13 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      BSD-style
-Version:      %{V_new}
-Release:      20050306
+Version:      1.3.24
+Release:      20050407
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{V_new}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{V_old}.tar.gz
-Patch0:       swig.patch
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,51 +62,24 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
-    %setup -q -D -T -a 1
-    %patch -p0
+    %setup -q -n SWIG-%{version}
 
 %build
-    ( cd SWIG-%{V_old}
-      CC="%{l_cc}" \
-      CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --with-swiglibdir=%{l_prefix}/libexec/swig/old \
-          --disable-shared \
-          --without-x
-      mv libtool libtool.orig
-      ln -s %{l_prefix}/bin/libtool .
-      echo "**** EXPECT VARIOUS BUILD FAILURES INSIDE SWIG EXAMPLES! IT IS OK! ****"
-      %{l_make} %{l_mflags}
-      %{l_make} %{l_mflags} runtime
-    ) || exit $?
-    ( cd SWIG-%{V_new}
-      CC="%{l_cc}" \
-      CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --with-swiglibdir=%{l_prefix}/libexec/swig \
-          --disable-shared \
-          --without-x
-      echo "**** EXPECT VARIOUS BUILD FAILURES INSIDE SWIG EXAMPLES! IT IS OK! ****"
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-swiglibdir=%{l_prefix}/libexec/swig \
+        --disable-shared \
+        --without-x
+    echo "**** EXPECT VARIOUS BUILD FAILURES INSIDE SWIG EXAMPLES! IT IS OK! ****"
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd SWIG-%{V_old}
-      %{l_make} %{l_mflags} install install-runtime DESTDIR=$RPM_BUILD_ROOT
-      mv $RPM_BUILD_ROOT%{l_prefix}/bin/swig \
-         $RPM_BUILD_ROOT%{l_prefix}/bin/swig-old
-    ) || exit $?
-    ( cd SWIG-%{V_new}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
