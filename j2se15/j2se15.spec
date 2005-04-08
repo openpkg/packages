@@ -106,12 +106,12 @@ Conflicts:    j2se
             pkgfile="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="jdk%{V_filesys}"
             ;;
-        sun4u-sunos5.[6-9]* )
+        sun4u-sunos5.[6-9]* | | sun4u-sunos5.10 )
             pkgfile="%{SOURCE jdk-%{V_sunjava}-solaris-sparc.sh}"
             pkgfile2="%{SOURCE jdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="jdk%{V_filesys}"
             ;;
-        i?86-sunos5.[6-9]* )
+        i?86-sunos5.[6-9]* | i?86-sunos5.10 )
             pkgfile="%{SOURCE jdk-%{V_sunjava}-solaris-i586.sh}"
             pkgdir="jdk%{V_filesys}"
             ;;
@@ -137,14 +137,18 @@ Conflicts:    j2se
             i?86-linux2.[2-6]* | i?86-freebsd[45]* )
                 echo "yes" | sh $pkgfile  >COPYING.32
                 ;;
-            sun4u-sunos5.[6-9]* )
+            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
                 echo "yes" | sh $pkgfile  >COPYING.32
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
-            i?86-sunos5.[6-9]* )
+            i?86-sunos5.[6-9]* | i?86-sunos5.10 )
                 echo "yes" | sh $pkgfile  >COPYING.32
                 ;;
         esac
+        if [ $? != 0 ]; then
+            echo "ERROR: unpacking failed" 1>&2
+            exit 1
+        fi
         mv $pkgdir/* j2se15/
         mv COPYING.* j2se15/
         rmdir $pkgdir
@@ -156,7 +160,7 @@ Conflicts:    j2se
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/jre/bin
         find . -type f -print | xargs chmod u+w
         case "%{l_platform -t}" in
-            sun4u-sunos5.[6-9]* )
+            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/bin/sparcv9
                 find . -type f -print | xargs chmod u+w
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/jre/bin/sparcv9
