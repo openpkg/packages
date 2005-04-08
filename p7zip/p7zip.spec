@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      LGPL
-Version:      4.14.01
-Release:      20050124
+Version:      4.16
+Release:      20050408
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/p7zip/p7zip_%{version}_src.tar.bz2
@@ -66,11 +66,11 @@ AutoReqProv:  no
 %build
     machine=""
     case "%{l_platform -t}" in
-        *-freebsd*    ) machine="freebsd_x86"   ;;
-        i?86-linux*   ) machine="linux_x86"     ;;
-        amd64-linux*  ) machine="linux_amd64"   ;;
-        sun*-solaris* ) machine="solaris_sparc" ;;
-        i?86-solaris* ) machine="solaris_x86"   ;;
+        *-freebsd*    ) machine="freebsd"              ;;
+        i?86-linux*   ) machine="linux_x86_ppc_alpha"  ;;
+        amd64-linux*  ) machine="linux_amd64"          ;;
+        sun*-solaris* ) machine="solaris_sparc"        ;;
+        i?86-solaris* ) machine="solaris_x86"          ;;
     esac
     if [ ".$machine" != . ]; then
         cp makefile.$machine makefile.machine
