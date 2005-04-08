@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.0.24
-Release:      20050125
+Version:      1.2.1
+Release:      20050408
 
 #   list of sources
-Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.gz
+Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.bz2
 Patch0:       gnutls.patch
 
 #   build information
