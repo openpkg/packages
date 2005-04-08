@@ -100,13 +100,13 @@ Conflicts:    j2se
     pkgfile2=""
     docsfile="%{SOURCE jdk-%{V_sunsupp}-doc.zip}"
     cryptfile="%{SOURCE jce_policy-%{V_sunsupp}.zip}"
-    pkgdir=%{V_filesys}
+    pkgdir="%{V_filesys}"
     case "%{l_platform -t}" in
         i?86-linux2.[2-6]* | i?86-freebsd[45]* )
             pkgfile="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="jdk%{V_filesys}"
             ;;
-        sun4u-sunos5.[6-9]* | | sun4u-sunos5.10 )
+        sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
             pkgfile="%{SOURCE jdk-%{V_sunjava}-solaris-sparc.sh}"
             pkgfile2="%{SOURCE jdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="jdk%{V_filesys}"
@@ -203,14 +203,14 @@ Conflicts:    j2se
 
     #   unpack docs if wanted
 %if "%{with_docs}" == "yes"
-    unzip $docsfile
+    unzip -q $docsfile
     mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/
 %endif
 
     #   install Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy
     #   under confirmation of the US Export Administration Regulations (EAR)
 %if "%{with_jce}" == "yes"
-    unzip $cryptfile
+    unzip -q $cryptfile
     cp jce/COPYRIGHT.html $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/JCE_COPYRIGHT.html
     cp jce/README.txt $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/JCE_README.txt
     cp -f jce/US_export_policy.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se15/jre/lib/security/
