@@ -115,6 +115,8 @@ Conflicts:    j2se
             pkgfile="%{SOURCE jdk-%{V_sunjava}-solaris-i586.sh}"
             pkgdir="jdk%{V_filesys}"
             ;;
+        *) false
+            ;;
     esac
     if [ ".$pkgfile" = . ]; then
         echo "Sorry, unsupported architecture '%{l_platform -t}'" 1>&2
@@ -138,7 +140,7 @@ Conflicts:    j2se
                 echo "yes" | sh $pkgfile  >COPYING.32
                 ;;
             sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
-                echo "yes" | sh $pkgfile  >COPYING.32
+                echo "yes" | sh $pkgfile  >COPYING.32 && \
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
             i?86-sunos5.[6-9]* | i?86-sunos5.10 )
