@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   4.0
-%define       V_minor   23a
+%define       V_minor   24
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050324
+Release:      20050408
 
 #   package options
 %option       with_server    yes
@@ -83,7 +83,6 @@ Provides:     mysql = %{version}-%{release}
 
 %track
     prog mysql40 = {
-        comment   = "rse: 4.0.24 fails to build .texi files"
         version   = %{V_mysql}
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(4\.0\.\d+)\.tar\.gz
@@ -112,6 +111,7 @@ Provides:     mysql = %{version}-%{release}
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="-L`pwd`/bdb/build_unix -L`pwd`/libmysql %{l_ldflags}" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
