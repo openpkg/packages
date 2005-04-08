@@ -23,7 +23,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.12.9
+%define       V_cvs       1.12.11
 %define       V_cvslock   0.2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050213
+Release:      20050408
 
 #   package options
 %option       with_fsl         yes
@@ -45,7 +45,7 @@ Release:      20050213
 %option       with_rse_cvsuser cvs
 
 #   list of sources
-Source0:      https://ccvs.cvshome.org/files/documents/19/201/cvs-%{V_cvs}.tar.gz
+Source0:      https://ccvs.cvshome.org/files/documents/19/610/cvs-%{V_cvs}.tar.bz2
 Source1:      ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/cvslock-%{V_cvslock}.tar.gz
 Source2:      rc.cvs
 Source3:      fsl.cvs

@@ -1,17 +1,17 @@
 --- src/main.c.orig	Tue May 20 00:52:58 2003
 +++ src/main.c	Thu Jun 26 15:42:16 2003
-@@ -14,6 +14,10 @@
- 
- #include <assert.h>
+@@ -16,6 +16,10 @@
  #include "cvs.h"
+ #include "xgethostname.h"
+ #include "strftime.h"
 +#if defined(SERVER_SUPPORT) && defined(HAVE_SYSLOG_H)
 +#include <syslog.h>
 +#include <stdarg.h>
 +#endif
  
- #ifdef HAVE_WINSOCK_H
- #include <winsock.h>
-@@ -424,6 +428,11 @@
+ const char *program_name;
+ const char *program_path;
+@@ -557,6 +561,11 @@
      /* `getopt_long' stores the option index here, but right now we
          don't use it. */
      int option_index = 0;
