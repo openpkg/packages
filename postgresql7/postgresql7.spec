@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050321
+Release:      20050408
 
 #   package options
 %option       with_server   yes
@@ -75,7 +75,7 @@ BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
-PreReq:       perl, perl-openpkg >= 5.8.3-20040126
+PreReq:       perl
 %endif
 %if "%{with_odbc}" == "yes"
 BuildPreReq:  unixodbc
