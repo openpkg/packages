@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20040216
+Release:      20050409
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
@@ -90,7 +90,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.heise} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/heise/heise.conf'
 
 %files -f files
 
