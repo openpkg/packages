@@ -60,7 +60,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_drupal_major}
-Release:      20050401
+Release:      20050410
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -343,7 +343,7 @@ AutoReqProv:  no
 
     #   install Cron job script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE drupal-cron.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/cacti-cron
+        %{SOURCE drupal-cron.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/drupal-cron
 
     #   install custom Apache configuration
     l_hostname=`%{l_shtool} echo -e %h`
