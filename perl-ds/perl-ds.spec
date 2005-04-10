@@ -38,8 +38,8 @@
 %define       V_array_each        0.02
 %define       V_scalar_list_utils 1.14
 %define       V_heap              0.71
-%define       V_graph             0.61
-%define       V_graph_simple      0.12
+%define       V_graph             0.62
+%define       V_graph_simple      0.14
 
 #   package information
 Name:         perl-ds
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050328
+Release:      20050410
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -148,6 +148,7 @@ AutoReqProv:  no
         regex     = Tree-Trie-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-BPTree = {
+        disabled
         comment   = "rse: 1.07: requires Module::Build, no Makefile.PL provided"
         version   = %{V_tree_bptree}
         url       = http://www.cpan.org/modules/by-module/Tree/
