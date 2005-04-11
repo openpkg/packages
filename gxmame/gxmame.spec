@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  0.35beta1
-%define       V_opkg  0.35b1
+%define       V_dist  0.35beta2
+%define       V_opkg  0.35b2
 
 #   package information
 Name:         gxmame
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050210
+Release:      20050411
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz
