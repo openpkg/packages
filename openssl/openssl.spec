@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.7f
-Release:      20050322
+Version:      0.9.7g
+Release:      20050411
 
 #   package options
 %option       with_zlib     no
