@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.8.3
-Release:      20050316
+Release:      20050411
 
 #   package options
 %option       with_fsl  yes
@@ -98,7 +98,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} echo \
         'Welcome to ngIRCd (%{l_openpkg_release -F "OpenPKG-%s"})' \
-        >$RPM_BUILD_ROOT%{l_prefix}/etc/ngircd/nircd.motd
+        >$RPM_BUILD_ROOT%{l_prefix}/etc/ngircd/ngircd.motd
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   add startup script
@@ -107,7 +107,7 @@ AutoReqProv:  no
         -e 's|;\(Listen = \).*$|\1 127.0.0.1|' \
         -e 's|;\(ServerUID = \).*$|\1 %{l_ruid}|' \
         -e 's|;\(ServerGID = \).*$|\1 %{l_rgid}|' \
-        -e 's|;\(MotdFile = \).*$|\1 %{l_prefix}/etc/ngircd/nircd.motd|' \
+        -e 's|;\(MotdFile = \).*$|\1 %{l_prefix}/etc/ngircd/ngircd.motd|' \
         ngircd.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ngircd/
 
