@@ -67,8 +67,6 @@
 
 %daily -u @l_susr@
     rcService proftpd enable yes || exit 0
-
-    #   rotate logfile
     rcTmp -i
     hintfile=`rcTmp -f -n hint`
     shtool rotate -f \

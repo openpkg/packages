@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      1.2.10
-Release:      20050406
+Version:      1.3.0rc1
+Release:      20050411
 
 #   package options
 %option       with_ifsession  no
@@ -53,7 +53,6 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
-Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -107,7 +106,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
     #   utils also require link with getopt
     %{l_shtool} subst \
@@ -140,12 +138,12 @@ AutoReqProv:  no
         -e 's;^\(rundir=@localstatedir@\)/proftpd;\1;' \
         Make.rules.in
     %{l_shtool} subst \
-        -e 's;^\(#define RUN_DIR "`eval echo "${localstatedir}\)/proftpd;\1;' \
+        -e 's;^\(#define PR_RUN_DIR "`eval echo "${localstatedir}\)/proftpd;\1;' \
         configure
 
     #   write shutdown message file to OpenPKG instance, not outside
     %{l_shtool} subst \
-        -e 's;\(#define SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2proftpd/\3";' \
+        -e 's;\(#define PR_SHUTMSG_PATH.*"\)\(/etc/\)\(shutmsg\)";\1%{l_prefix}\2proftpd/\3";' \
         include/default_paths.h
 
     #   configure the ProFTPd source tree
@@ -204,7 +202,7 @@ AutoReqProv:  no
     %{l_shtool} subst -v \
         -e 's;-o $(INSTALL_USER) -g $(INSTALL_GROUP);;g' \
         -e 's;chown;true;g' \
-        Makefile
+        Makefile Make.rules
 
     #   perform the "install" procedure while redirecting
     #   it to the temporarily install area
@@ -252,7 +250,8 @@ AutoReqProv:  no
     #   determine the package ingredients
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %attr(0600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/proftpd/proftpd.conf'
+        '%config %attr(0600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/proftpd/proftpd.conf' \
+        '%config %{l_prefix}/etc/proftpd/proftpd.msg.*'
 
 %files -f files
 
