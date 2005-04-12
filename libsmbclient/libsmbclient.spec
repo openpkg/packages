@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.0.13
-Release:      20050324
+Version:      3.0.14
+Release:      20050412
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
