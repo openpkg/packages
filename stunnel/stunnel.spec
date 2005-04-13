@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.08
-Release:      20050228
+Release:      20050413
 
 #   package options
 %option       with_fsl  yes
@@ -125,6 +125,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/stunnel/stunnel.*' \
         '%config %{l_prefix}/etc/fsl/fsl.stunnel'
 
 %files -f files
