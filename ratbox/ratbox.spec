@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.0.8
-%define       V_services 1.0beta1
+%define       V_services 1.0snap20050413
 
 #   package information
 Name:         ratbox
@@ -41,12 +41,11 @@ Release:      20050413
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
-Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
+Source1:      ftp://ftp.openpkg.org/sources/CPY/ratbox/ratbox-services-%{V_services}.tar.gz
 Source2:      rc.ratbox
 Source3:      ratbox-server.conf
 Source4:      ratbox-services.conf
-Patch0:       ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}+unxr.diff
-Patch1:       ratbox.patch
+Patch0:       ratbox.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,8 +78,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %patch -p0 -d ircd-ratbox-%{V_server}
-    %patch -p0 -P 1
+    %patch -p0
 
 %build
     #   build IRC server
@@ -109,7 +107,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   build IRC services
-    ( cd ratbox-services-%{V_services}
+    ( cd ratbox-services
       %{l_shtool} subst \
           -e 's;PREFIX "/services.conf";"%{l_prefix}/etc/ratbox/services.conf";' \
           -e 's;PREFIX "/services.pid";"%{l_prefix}/var/ratbox/services.pid";' \
@@ -155,7 +153,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install IRC services
-    ( cd ratbox-services-%{V_services}
+    ( cd ratbox-services
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services
       mv  $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/ratbox-services \
           $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-services
