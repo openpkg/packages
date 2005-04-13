@@ -38,6 +38,7 @@
     rcService ratbox enable yes || exit 0
     rcService ratbox active yes && exit 0
     @l_prefix@/bin/ratbox-ircd ${ratbox_server_flags}
+    sleep 2
     @l_prefix@/bin/ratbox-services ${ratbox_services_flags}
 
 %stop -u @l_rusr@
