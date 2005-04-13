@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      4.0
-Release:      20050212
+Version:      4.1
+Release:      20050413
 
 #   package options
 %option       with_fsl     yes
@@ -134,7 +134,8 @@ AutoReqProv:  no
 %endif
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.scponly' \
-        '%config %{l_prefix}/etc/scponly/*'
+        '%config %{l_prefix}/etc/scponly/*' \
+        '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/scponly'
 
 %files -f files
 
