@@ -25,7 +25,7 @@
 #   package versions
 %define       V_mplayer     1.0pre6a
 %define       V_blue        1.4
-%define       V_live        2005.04.07
+%define       V_live        2005.04.13
 
 #   package information
 Name:         mplayer
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20050408
+Release:      20050413
 
 #   build options
 %option       with_gui    yes
