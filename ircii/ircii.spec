@@ -33,16 +33,17 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20040820
+Release:      20050413
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
+Source1:      ircii.pl
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,12 +76,16 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm $RPM_BUILD_ROOT%{l_prefix}/bin/irc
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version} \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/irc
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    rm  $RPM_BUILD_ROOT%{l_prefix}/bin/irc
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii/irc
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii/irc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ircii.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/irc
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/!"
     rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/:"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
