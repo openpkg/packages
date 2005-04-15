@@ -25,7 +25,7 @@
 #   package information
 Name:         ircii
 Summary:      Internet Relay Chat (IRC) Client
-URL:          http://www.irchelp.org/irchelp/ircii/
+URL:          http://www.eterna.com.au/ircii/
 Vendor:       Michael Sandrof, Matthew Green
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20050413
+Release:      20050415
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
