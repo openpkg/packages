@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      4.08
-Release:      20050413
+Version:      4.09
+Release:      20050415
 
 #   package options
 %option       with_fsl  yes
@@ -94,20 +94,21 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
         --disable-shared
-    cp %{SOURCE stunnel.pem} tools/
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/stunnel
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} </dev/null
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/stunnel.*.8
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf-sample
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE stunnel.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/
+    %{l_shtool} install -c -m 600 \
+        %{SOURCE stunnel.pem} $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script
