@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050415
+Release:      20050416
 
 #   package options
 %option       with_perl  yes
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, gc, openssl, ncurses
 PreReq:       glib2, gc, openssl, ncurses
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 AutoReq:      no
@@ -104,8 +104,13 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/irssi/*.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%config %{l_prefix}/etc/irssi/*'
 
 %files -f files
