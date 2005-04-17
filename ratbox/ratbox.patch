@@ -110,3 +110,38 @@ Index: ratbox-services/src/s_userserv.c
  	password = get_crypt(parv[1], reg_p->password);
  
  	if(strcmp(password, reg_p->password))
+Index: ratbox-services/src/s_nickserv.c
+--- ratbox-services/src/s_nickserv.c.orig	2005-04-07 19:26:29 +0200
++++ ratbox-services/src/s_nickserv.c	2005-04-17 13:27:40 +0200
+@@ -91,9 +91,12 @@
+ }
+ 
+ static void
+-add_nick_reg(struct nick_reg *nreg_p)
++add_nick_reg(struct nick_reg *nreg_p, struct user_reg *ureg_p)
+ {
+ 	unsigned int hashv = hash_name(nreg_p->name);
++	loc_sqlite_exec(NULL, "INSERT INTO nicks (nickname, username, reg_time, last_time, flags) "
++		"VALUES(%Q, %Q, %lu, %lu, %u)",
++		nreg_p->name, ureg_p->name, nreg_p->reg_time, nreg_p->last_time, nreg_p->flags);
+ 	dlink_add(nreg_p, &nreg_p->node, &nick_reg_table[hashv]);
+ }
+ 
+@@ -152,7 +155,7 @@
+ 	nreg_p->last_time = atol(argv[3]);
+ 	nreg_p->flags = atol(argv[4]);
+ 
+-	add_nick_reg(nreg_p);
++	add_nick_reg(nreg_p, ureg_p);
+ 	dlink_add(nreg_p, &nreg_p->usernode, &ureg_p->nicks);
+ 	nreg_p->user_reg = ureg_p;
+ 
+@@ -211,7 +214,7 @@
+ 	strlcpy(nreg_p->name, client_p->name, sizeof(nreg_p->name));
+ 	nreg_p->reg_time = nreg_p->last_time = CURRENT_TIME;
+ 
+-	add_nick_reg(nreg_p);
++	add_nick_reg(nreg_p, ureg_p);
+ 	dlink_add(nreg_p, &nreg_p->usernode, &ureg_p->nicks);
+ 	nreg_p->user_reg = ureg_p;
+ 
