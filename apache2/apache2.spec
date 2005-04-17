@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_apache       2.0.54
-%define       V_mod_perl     2.0.0-RC4
+%define       V_mod_perl     2.0.0-RC5
 
 #   package information
 Name:         apache2
@@ -141,7 +141,6 @@ Conflicts:    apache
       chmod a+x $perl
       $perl Makefile.PL \
           MP_AP_PREFIX="`pwd`/../httpd-%{V_apache}" \
-          MP_AP_BUILD=0 \
           MP_CCOPTS="%{l_cflags -O}" \
           MP_INST_APACHE2=1 \
           MP_USE_DSO=0 \
