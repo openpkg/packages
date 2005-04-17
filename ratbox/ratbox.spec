@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.0.8
-%define       V_services 1.0snap20050413
+%define       V_services 1.0snap20050417
 
 #   package information
 Name:         ratbox
