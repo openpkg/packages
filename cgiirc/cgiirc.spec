@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      0.5.6
-Release:      20050416
+Release:      20050417
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
