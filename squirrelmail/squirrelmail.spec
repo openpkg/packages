@@ -35,7 +35,7 @@
 %define       V_plugin_gnupg        2.0.1-1.4.2
 %define       V_plugin_ldif         1.4-1.2.x
 %define       V_plugin_update       0.7-1.4.2
-%define       V_plugin_userip       3.2-1.2.2
+%define       V_plugin_userip       3.3-1.2.2
 %define       V_plugin_smallcal     0.8-1.2.3
 %define       V_plugin_vkeyboard    0.8
 
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20050323
+Release:      20050418
 
 #   package options
 %option       with_plugins  no
