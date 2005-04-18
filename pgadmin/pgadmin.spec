@@ -33,18 +33,19 @@ Class:        EVAL
 Group:        Database
 License:      Artistic
 Version:      1.2.1
-Release:      20050408
+Release:      20050418
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
+Patch0:       pgadmin.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, wx >= 2.5.5-20050408, postgresql, openssl
-PreReq:       X11, wx >= 2.5.5-20050408, postgresql, openssl
+BuildPreReq:  X11, wx >= 2.6.0, postgresql, openssl
+PreReq:       X11, wx >= 2.6.0, postgresql, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pgadmin3-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
