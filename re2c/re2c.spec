@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.9.6
-Release:      20050415
+Release:      20050418
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog re2c = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/re2c/
-        regex     = re2c-(__VER__)\.tar\.gz
+        regex     = re2c-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
