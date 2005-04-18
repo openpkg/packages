@@ -33,11 +33,13 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20050415
+Release:      20050418
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
 Source1:      ircii.pl
+Source2:      openpkg.rc
+Source3:      rse.rc
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +63,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   configure program
     libs=""
     case "%{l_platform -t}" in
         *-sunos* ) libs="-lsocket -lnsl" ;;
@@ -68,26 +71,44 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LIBS="$libs" \
+    IRCLIB="\${datadir}/ircii" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-ipv6
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm  $RPM_BUILD_ROOT%{l_prefix}/bin/irc
+
+    #   post-adjust installation installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/irc
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ircbug
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircbug.1
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/ircii/help/!"
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irci/help/:"
+
+    #   install program wrapper script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii/irc
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/ircii/irc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE ircii.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/irc
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/!"
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/share/irc/help/:"
+
+    #   install additional run-command scripts
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE openpkg.rc} $RPM_BUILD_ROOT%{l_prefix}/share/ircii/script/openpkg
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE rse.rc} $RPM_BUILD_ROOT%{l_prefix}/share/ircii/script/rse
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
