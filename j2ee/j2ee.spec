@@ -1,5 +1,5 @@
 ##
-##  j2ee14.spec -- OpenPKG RPM Package Specification
+##  j2ee.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
@@ -30,7 +30,7 @@
 %define       V_basever 1.4
 
 #   package information
-Name:         j2ee14
+Name:         j2ee
 Summary:      Java 2 Platform, Enterprise Edition (J2EE)
 URL:          http://java.sun.com/j2ee/
 Vendor:       Sun Microsystems, Inc.
@@ -52,8 +52,8 @@ Source1:      http://java.sun.com/j2ee/::/sjsas_pe-%{V_sunjava}-solaris-i586.bin
 Source2:      http://java.sun.com/j2ee/::/sjsas_pe-%{V_sunjava}-linux.bin
 Source3:      http://java.sun.com/j2ee/::/j2eeri-%{V_sundocs}-doc-api.zip
 Source4:      http://java.sun.com/j2ee/::/j2eesdk-%{V_sunsamp}-samples.zip
-Source3:      j2ee14.state
-Source4:      rc.j2ee14
+Source3:      j2ee.state
+Source4:      rc.j2ee
 %NoSource     0
 %NoSource     1
 %NoSource     2
@@ -87,7 +87,7 @@ AutoReqProv:  no
     distribution.
 
 %track
-    prog j2ee14 = {
+    prog j2ee = {
         version   = %{V_sunjava}
         url       = http://java.sun.com/j2ee/%{V_basever}/download.html
         regex     = sjsas_pe-%{V_sunjava}-
@@ -115,14 +115,14 @@ AutoReqProv:  no
         -e 's;@rpmbldroot@;%{l_buildroot};g' \
         -e 's;@sampdomain@;TRUE;g' \
         -e "s;@jdkhome@;`echo $JAVA_HOME`;g" \
-        %{SOURCE j2ee14.state} \
+        %{SOURCE j2ee.state} \
         $RPM_BUILD_ROOT
 %else
     %{l_shtool} install -c %{l_value -s -a} \
         -e 's;@rpmbldroot@;%{l_buildroot};g' \
         -e 's;@sampdomain@;FALSE;g' \
         -e "s;@jdkhome@;`echo $JAVA_HOME`;g" \
-        %{SOURCE j2ee14.state} \
+        %{SOURCE j2ee.state} \
         $RPM_BUILD_ROOT
 %endif
 
@@ -192,7 +192,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   remove leftover installation state file
-    rm -f $RPM_BUILD_ROOT/j2ee14.state
+    rm -f $RPM_BUILD_ROOT/j2ee.state
 
     #   activate binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -218,7 +218,7 @@ AutoReqProv:  no
 
     #   install runcommand script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE rc.j2ee14} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+        %{SOURCE rc.j2ee} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
