@@ -1,22 +1,31 @@
 #
-# Wizard Statefile created: Thu Mar 25 17:57:32 CET 2004
-#              Wizard path: /tmp/j2eesAAA3YaG3P/appserv.class
+# Wizard Statefile created: Thu Mar 10 15:56:06 CET 2005
+#              Wizard path: /tmp/sjsasAAAXTa4gY/appserv.class
 #
 
 #
-# Install Wizard Statefile section for J2EE 1.4 SDK
+# Install Wizard Statefile section for Sun Java System Application Server
 #
 #
-[STATE_BEGIN J2EE 1.4 SDK @platformid@]
+[STATE_BEGIN Sun Java System Application Server @platformid@]
 defaultInstallDirectory = /home/user/SUNWappserver
 currentInstallDirectory = @rpmbldroot@@l_prefix@/libexec/j2ee14
+JDK_LOCATION = @jdkhome@
 INST_ASADMIN_USERNAME = admin
-INST_ASADMIN_PASSWORD = araidcefdobofvulinhovlghabargehr2
+INST_ASADMIN_PASSWORD = cgavudbjiddgldmgfiikjbeuqmnnffjbeq
+INST_MASTER_PASSWORD = pfqvycktptyscxdrshenunatrvg
 INST_ASADMIN_PORT = 4848
 INST_ASWEB_PORT = 8080
-INST_HTTPS_PORT = 1043
+INST_HTTPS_PORT = 8181
 STORE_ADMIN_AUTH = TRUE
 ADMIN_PASSWORD_ENCRYPTED = TRUE
+INST_JMS_PORT = 7676
+INST_ORB_PORT = 3700
+INST_ORB_SSL_PORT = 3820
+INST_ORB_MUTUALAUTH_PORT = 3920
+INST_JMX_PORT = 8686
+INST_POINTBASE_PORT = 9092
 CREATE_SAMPLES_DOMAIN = @sampdomain@
 CREATE_DESKTOP_SHORTCUT = FALSE
-[STATE_DONE J2EE 1.4 SDK @platformid@]
+UPDATE_PATH = FALSE
+[STATE_DONE Sun Java System Application Server @platformid@]

@@ -9,6 +9,6 @@
 
 %env
     rcService j2ee14 enable yes || exit 0
-    J2EE_HOME="$j2ee_home"
+    J2EE_HOME="$j2ee14_home"
     export J2EE_HOME
 
