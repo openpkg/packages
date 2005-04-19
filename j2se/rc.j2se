@@ -5,7 +5,7 @@
 
 %config
     j2se_enable="$openpkg_rc_def"
-    j2se_home="@l_prefix@/libexec/j2se"
+    j2se_home="@l_prefix@/libexec/j2se/@javer@"
     JRE_home=$j2se_home
     JDK_home=$j2se_home
 
