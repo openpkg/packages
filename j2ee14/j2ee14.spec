@@ -63,8 +63,8 @@ Source4:      rc.j2ee14
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040122, j2se14 >= 1.4.2.04
-PreReq:       OpenPKG, openpkg >= 20040122, j2se14 >= 1.4.2.04
+BuildPreReq:  OpenPKG, openpkg >= 20040122, j2se >= 1.4.2.04
+PreReq:       OpenPKG, openpkg >= 20040122, j2se >= 1.4.2.04
 %if "%{with_docs}" == "yes" || "%{with_samples}" == "yes"
 BuildPreReq:  infozip
 %endif
