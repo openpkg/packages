@@ -52,8 +52,8 @@ Source1:      http://java.sun.com/j2ee/::/sjsas_pe-%{V_sunjava}-solaris-i586.bin
 Source2:      http://java.sun.com/j2ee/::/sjsas_pe-%{V_sunjava}-linux.bin
 Source3:      http://java.sun.com/j2ee/::/j2eeri-%{V_sundocs}-doc-api.zip
 Source4:      http://java.sun.com/j2ee/::/j2eesdk-%{V_sunsamp}-samples.zip
-Source3:      j2ee.state
-Source4:      rc.j2ee
+Source5:      j2ee.state
+Source6:      rc.j2ee
 %NoSource     0
 %NoSource     1
 %NoSource     2
