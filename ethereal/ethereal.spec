@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.10.10
-Release:      20050312
+Release:      20050419
 
 #   package options
 %option       with_zlib    yes
@@ -97,6 +97,9 @@ AutoReqProv:  no
         -e 's;-all-static *;;g' \
         -e 's;-static *;;g' \
         Makefile.in
+    %{l_shtool} subst \
+        -e 's;\(PKG_CONFIG --libs\);\1 --static;g' \
+        configure
 
 %build
     CC="%{l_cc}" \
