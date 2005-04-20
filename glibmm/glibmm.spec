@@ -1,7 +1,8 @@
 ##
-##  glibmm.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
+##  glibmm.spec -- OpenPKG RPM Specification
+##  Copyright (c) 2000-2005 The OpenPKG Project <http://www.openpkg.org/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2000-2005 Cable & Wireless <http://www.cw.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -33,13 +34,13 @@ Name:         glibmm
 Summary:      C++ interface for glib
 URL:          http://www.gtkmm.org/
 Vendor:       Daniel Elstner
-Packager:     OpenPKG
+Packager:     The OpenPKG Project
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20050309
+Release:      20050420
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
@@ -65,6 +66,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;\(PKG_CONFIG.*--libs\);\1 --static;' \
+        configure
 
 %build
     CC="%{l_cc}" \
