@@ -239,7 +239,7 @@ Conflicts:    j2se14
           jconsole jdb jinfo jmap jps jsadebugd jstack jstat jstatd \
           keytool native2ascii orbd pack200 policytool rmic rmid \
           rmiregistry serialver servertool tnameserv unpack200; do
-          ln -s ../libexec/j2se/jdk%{V_filesys}/bin/$bin .
+          ln -s %{l_prefix}/libexec/j2se/bin/$bin .
       done
     ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/cgi
