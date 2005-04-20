@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.0.6
-Release:      20050218
+Release:      20050420
 
 #   list of sources
 Source0:      http://www.go-mono.com/archive/%{version}/mono-%{version}.tar.gz
@@ -62,7 +62,7 @@ Conflicts:    pnet
     prog mono = {
         version   = %{version}
         url       = http://www.go-mono.com/download.html
-        regex     = mono-(\d+\.[02468](\.\d+)*)\.tar\.gz
+        regex     = /mono-(\d+\.[02468](\.\d+)*)\.tar\.gz
     }
 
 %prep
