@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
     case "%{l_platform -t}" in
