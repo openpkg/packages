@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_real  7.54
-%define       V_comp  754u2
-%define       V_date  20050131.1
+%define       V_real  8.0
+%define       V_comp  800
+%define       V_date  20050415.1
 
 #   package information
 Name:         opera
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_real}
-Release:      20050205
+Release:      20050420
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_comp}/final/en/static/opera-%{V_real}-%{V_date}-static-qt.i386.freebsd-en.tar.bz2
