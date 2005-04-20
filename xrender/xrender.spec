@@ -70,10 +70,8 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %{l_shtool} subst \
-        -e 's;\(PKG_CONFIG.*--libs\);\1 --static;g' \
         -e 's;echo \$RENDER_PKG_ERRORS;succeeded=yes;g' \
-        libXrender-%{V_xrender}/configure \
-        renderext-%{V_render}/configure
+        libXrender-%{V_xrender}/configure
 
 %build
     ( cd renderext-%{V_render}

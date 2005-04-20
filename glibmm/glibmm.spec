@@ -65,9 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;\(PKG_CONFIG.*--libs\);\1 --static;' \
-        configure
 
 %build
     CC="%{l_cc}" \

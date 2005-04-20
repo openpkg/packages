@@ -73,9 +73,6 @@ AutoReqProv:  no
         -e 's;^\(SUBDIRS.*\)examples *;\1;g' \
         -e 's;^\(SUBDIRS.*\)tests *;\1;g' \
         Makefile.in
-    %{l_shtool} subst \
-        -e 's;\(PKG_CONFIG.*--libs\);\1 --static;' \
-        configure
 
 %build
     CC="%{l_cc}" \

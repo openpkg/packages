@@ -70,9 +70,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;\(PKG_CONFIG.*--libs\);\1 --static;g' \
-        configure
 
 %build
     #   configure program
