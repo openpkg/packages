@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050419
+Release:      20050420
 
 #   package options
 %option       with_demo     no
@@ -186,6 +186,17 @@ Conflicts:    j2se14
             ;;
     esac
 
+    #   remove nonenglish man pages
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/ja*
+
+    #   move man pages conflicting with Kerberos
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/kinit.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/j2se-kinit.1
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/klist.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/j2se-klist.1
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/ktab.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/j2se-ktab.1
+
     #   move man pages to a canonical location
     if [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/man1 ]; then
         mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/man1/* \
@@ -195,14 +206,6 @@ Conflicts:    j2se14
            $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     fi
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man 2>/dev/null || true
-
-    #   move man pages conflicting with Kerberos
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/kinit.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/j2se-kinit.1
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/klist.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/j2se-klist.1
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ktab.1 \
-       $RPM_BUILD_ROOT%{l_prefix}/man/man1/j2se-ktab.1
 
     #   remove GNOME and other irrelevant files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/.gnome
