@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.17.2
-Release:      20050419
+Release:      20050420
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkgconfig-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
+        --enable-indirect-deps=yes \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
