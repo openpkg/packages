@@ -1,0 +1,24 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2005-04-08 12:53:55 +0200
++++ src/Makefile.in	2005-04-20 16:44:41 +0200
+@@ -223,7 +223,7 @@
+ target_cpu = @target_cpu@
+ target_os = @target_os@
+ target_vendor = @target_vendor@
+-SUBDIRS = libs tools media test
++SUBDIRS = libs tools media
+ all: all-recursive
+ 
+ .SUFFIXES:
+Index: src/tools/hbcixml/Makefile.in
+--- src/tools/hbcixml/Makefile.in.orig	2005-04-08 12:54:01 +0200
++++ src/tools/hbcixml/Makefile.in	2005-04-20 16:52:34 +0200
+@@ -244,7 +244,7 @@
+ INCLUDES = $(all_includes) -I$(top_srcdir)/src/libs -I$(top_srcdir)
+ noinst_HEADERS = loganalyzer.h error.h pointer.h
+ hbcixml2_SOURCES = hbcixml.cpp loganalyzer.cpp error.cpp
+-hbcixml2_LDADD = -L$(top_builddir)/src/libs -laqhbci 
++hbcixml2_LDADD = -L$(top_builddir)/src/libs -laqhbci -static
+ all: all-am
+ 
+ .SUFFIXES:
