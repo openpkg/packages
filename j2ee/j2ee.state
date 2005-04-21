@@ -8,11 +8,11 @@
 #
 #
 [STATE_BEGIN Sun Java System Application Server @platformid@]
-defaultInstallDirectory = /home/user/SUNWappserver
+defaultInstallDirectory = @rpmbldroot@@l_prefix@/libexec/j2ee
 currentInstallDirectory = @rpmbldroot@@l_prefix@/libexec/j2ee
 JDK_LOCATION = @jdkhome@
 INST_ASADMIN_USERNAME = admin
-INST_ASADMIN_PASSWORD = cgavudbjiddgldmgfiikjbeuqmnnffjbeq
+INST_ASADMIN_PASSWORD = bibrntuopjrttkrwybdmreusctcracxtnqzva
 INST_MASTER_PASSWORD = pfqvycktptyscxdrshenunatrvg
 INST_ASADMIN_PORT = 4848
 INST_ASWEB_PORT = 8080
