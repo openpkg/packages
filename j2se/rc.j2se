@@ -5,9 +5,9 @@
 
 %config
     j2se_enable="$openpkg_rc_def"
-    j2se_home="@l_prefix@/libexec/j2se/@javer@"
-    JRE_home=$j2se_home
-    JDK_home=$j2se_home
+    j2se_home="@l_prefix@/libexec/j2se"
+    JRE_home="${j2se_home}/jre"
+    JDK_home="$j2se_home"
 
 %status -u root -o
     j2se_usable="unknown"
@@ -19,6 +19,6 @@
 
 %env
     rcService j2se enable yes || exit 0
-    JAVA_HOME="$JDK_home"
+    JAVA_HOME="$JRE_home"
     export JAVA_HOME
 
