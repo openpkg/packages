@@ -1,0 +1,50 @@
+Index: gcc/config/i386/sol2.h
+--- gcc/config/i386/sol2.h.orig	2004-11-24 15:40:50 +0100
++++ gcc/config/i386/sol2.h	2005-04-21 20:43:18 +0200
+@@ -78,6 +78,9 @@
+ #undef ASM_QUAD
+ #endif
+ 
++#undef DEFAULT_PCC_STRUCT_RETURN
++#define DEFAULT_PCC_STRUCT_RETURN 1
++
+ /* The Solaris assembler wants a .local for non-exported aliases.  */
+ #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
+   do {							\
+Index: gcc/system.h
+--- gcc/system.h.orig	2005-04-13 11:13:27 +0200
++++ gcc/system.h	2005-04-21 20:43:18 +0200
+@@ -387,10 +387,6 @@
+ extern char *strstr (const char *, const char *);
+ #endif
+ 
+-#ifdef HAVE_MALLOC_H
+-#include <malloc.h>
+-#endif
+-
+ #if defined (HAVE_DECL_MALLOC) && !HAVE_DECL_MALLOC
+ extern void *malloc (size_t);
+ #endif
+Index: gcc/config/alpha/osf.h
+--- gcc/config/alpha/osf.h.orig	2004-07-17 23:09:11 +0200
++++ gcc/config/alpha/osf.h	2005-04-21 20:43:18 +0200
+@@ -78,7 +78,7 @@
+    constructor and call-frame data structures are not accidentally
+    overridden.  */
+ #define LINK_SPEC  \
+-  "-G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
++  "-oldstyle_liblookup %{!o:-o a.out} -G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
+    %{!static:%{shared:-shared -hidden_symbol _GLOBAL_*} \
+    %{!shared:-call_shared}} %{pg} %{taso} %{rpath*}"
+ 
+Index: libcpp/internal.h
+--- libcpp/internal.h.orig	2005-03-15 01:36:32 +0100
++++ libcpp/internal.h	2005-04-21 20:43:18 +0200
+@@ -33,6 +33,7 @@
+ #if HAVE_ICONV
+ #include <iconv.h>
+ #else
++#undef  HAVE_ICONV
+ #define HAVE_ICONV 0
+ typedef int iconv_t;  /* dummy */
+ #endif
