@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_aqmoney     1.9.3
+%define       V_ktoblzcheck 1.4
+
 #   package information
 Name:         aqmoney
 Summary:      Homebanking Command Line Interface
@@ -32,11 +36,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Finance
 License:      GPL
-Version:      1.9.3
+Version:      %{V_aqmoney}
 Release:      20050421
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/aqmoney/aqmoney2-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/ktoblzcheck/ktoblzcheck-%{V_ktoblzcheck}.tar.gz
 Patch0:       aqmoney.patch
 
 #   build information
@@ -56,36 +61,63 @@ AutoReqProv:  no
 
 %track
     prog aqmoney = {
-        version   = %{version}
+        version   = %{V_aqmoney}
         url       = http://prdownloads.sourceforge.net/aqmoney/
-        regex     = aqmoney-(__VER__)\.tar\.gz
+        regex     = aqmoney2-(__VER__)\.tar\.gz
+    }
+    prog aqmoney:ktoblzcheck = {
+        version   = %{V_ktoblzcheck}
+        url       = http://prdownloads.sourceforge.net/ktoblzcheck/
+        regex     = ktoblzcheck-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n aqmoney2-%{version}
-    %patch -p0
+    %setup -q -c
+    %setup -q -D -T -a 1
+    %patch -p0 -d aqmoney2-%{V_aqmoney}
 
 %build
-    #   configure program
-    CC="%{l_cxx}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-openhbci-prefix=%{l_prefix} \
-        --disable-shared \
-        --disable-nls
+    #   build KtoBlzCheck library
+    ( cd ktoblzcheck-%{V_ktoblzcheck}
+      CC="%{l_cc}" \
+      CXX="%{l_cxx}" \
+      CFLAGS="%{l_cflags -O}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
-    #   build program
-    %{l_make} %{l_mflags -O}
+    #   configure and build program
+    ( cd aqmoney2-%{version}
+      CC="%{l_cxx}" \
+      CXX="%{l_cxx}" \
+      CFLAGS="%{l_cflags -O}" \
+      CXXFLAGS="%{l_cxxflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags} -L`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/lib/.libs" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-openhbci-prefix=%{l_prefix} \
+          --with-ktoblzcheck-includes=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/include \
+          --with-ktoblzcheck-libs=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/lib \
+          --disable-shared \
+          --disable-nls
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
-    #   install program
+    #   install programs
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ( cd ktoblzcheck-%{V_ktoblzcheck}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    ( cd aqmoney2-%{version}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
 
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
