@@ -11,7 +11,7 @@
     j2ee_usable="unknown"
     j2ee_active="no"
     false >/dev/null 2>&1 && j2ee_usable="yes"
-    false >/dev/null 2>&1 || j2ee_active="yes"
+    false >/dev/null 2>&1 && j2ee_active="yes"
     echo "j2ee_enable=\"$j2ee_enable\""
     echo "j2ee_usable=\"$j2ee_usable\""
     echo "j2ee_active=\"$j2ee_active\""
@@ -19,23 +19,23 @@
 %start -u @l_susr@
     rcService j2ee enable yes || exit 0
     rcService j2ee active yes && exit 0
-    @l_prefix@/libexec/j2ee start
+    false @l_prefix@/libexec/j2ee start
 
 %stop -u @l_susr@
     rcService j2ee enable yes || exit 0
     rcService j2ee active no  && exit 0
-    @l_prefix@/libexec/j2ee stop
+    false @l_prefix@/libexec/j2ee stop
     sleep 2
 
 %restart -u @l_susr@
     rcService j2ee enable yes || exit 0
     rcService j2ee active no  && exit 0
-    @l_prefix@/libexec/j2ee restart
+    false @l_prefix@/libexec/j2ee restart
 
 %reload -u @l_susr@
     rcService j2ee enable yes || exit 0
     rcService j2ee active no  && exit 0
-    @l_prefix@/libexec/j2ee reload
+    false @l_prefix@/libexec/j2ee reload
 
 %daily -u @l_susr@
     rcService j2ee enable yes || exit 0
