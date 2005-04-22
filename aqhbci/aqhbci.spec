@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqhbci}
-Release:      20050421
+Release:      20050422
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqhbci/aqhbci-%{V_aqhbci}.tar.gz
@@ -160,15 +160,19 @@ AutoReqProv:  no
     #   install OpenHBCI v1
     ( cd openhbci-%{V_openhbci1}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+      strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
       rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openhbci/plugins/*/*/*.a
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+      mv $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* \
+         $RPM_BUILD_ROOT%{l_prefix}/lib/openhbci/
     ) || exit $?
 
     #   install OpenHBCI v2
     ( cd openhbci2-%{V_openhbci2}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+      strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
       rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/openhbci2/plugins/*/*/*.a
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
+      mv $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* \
+         $RPM_BUILD_ROOT%{l_prefix}/lib/openhbci2/
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/hbcixml \
          $RPM_BUILD_ROOT%{l_prefix}/bin/openhbci2-hbcixml
     ) || exit $?
@@ -177,9 +181,12 @@ AutoReqProv:  no
     ( cd aqhbci-%{V_aqhbci}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libaqhbci.so*
       rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/aqhbci/plugins/2/media/*.a
       rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/aqbanking/plugins/0/providers/*.a
+      mv $RPM_BUILD_ROOT%{l_prefix}/lib/*.so* \
+         $RPM_BUILD_ROOT%{l_prefix}/lib/aqhbci/
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/hbcixml2 \
+         $RPM_BUILD_ROOT%{l_prefix}/bin/aqhbci-hbcixml
     ) || exit $?
 
     #   post-adjust installation
