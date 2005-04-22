@@ -5,7 +5,7 @@
 
 #   Banner
 ^set display off
-echo *** Loading ircII configuration: openkg (OpenPKG Foundation)
+echo *** Loading ircII configuration: openpkg (OpenPKG Foundation)
 
 #   Convenience Ratbox Services Login
 #   Usage: /login [[[<nickname>] <username>] <password>]
