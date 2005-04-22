@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p8
-Release:      20050331
+Release:      20050422
 
 #   package options
 %option       with_fsl    yes
@@ -98,6 +98,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/sudo \
+        --with-noexec=%{l_prefix}/libexec/sudo \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
         --with-timedir=%{l_prefix}/var/sudo \
 %if "%{with_fsl}" == "yes"
@@ -131,7 +132,7 @@ AutoReqProv:  no
         Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        noexecdir=$RPM_BUILD_ROOT%{l_prefix}/libexec/sudo \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo
 
     #   install run-command script
