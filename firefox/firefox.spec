@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      1.0.2
-Release:      20050324
+Release:      20050422
 
 #   package options
 %option       with_optimize   yes
@@ -131,7 +131,7 @@ AutoReqProv:  no
         --with-system-zlib=%{l_prefix} \
         --with-ft-prefix=%{l_prefix} \
         --with-user-appdir=.firefox \
-        --enable-extensions=default \
+        --enable-extensions="cookie,wallet,content-packs,xml-rpc,xmlextras,help,p3p,pref,transformiix,venkman,inspector,irc,universalchardet,webservices,spellcheck,gnomevfs,negotiateauth" \
         --enable-jsd \
         --enable-crypto \
         --enable-chrome-format=jar \
