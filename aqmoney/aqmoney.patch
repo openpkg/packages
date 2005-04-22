@@ -49,3 +49,15 @@ Index: src/libaqmoney/converter/oldconf.c
  			np,
  			mode|CONFIGOLDMODE_VARIABLE);
    else {
+Index: configure
+--- configure.orig	2004-05-27 23:29:51 +0200
++++ configure	2005-04-22 11:16:30 +0200
+@@ -21333,7 +21333,7 @@
+ 
+   if test -n "$found_file" ; then
+      ktoblzcheck_libraries="-L$d"
+-     ktoblzcheck_lib="-l`echo $found_file | sed 's/lib//;s/\.so*//;s/\.a//'`"
++     ktoblzcheck_lib="-l`echo $found_file | sed 's/lib//;s/\.so*//;s/\.a//;s/\\.la//'`"
+      break
+   fi
+ done
