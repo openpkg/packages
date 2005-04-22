@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050323
+Release:      20050422
 
 #   package options
 %option       with_cxx       yes
@@ -77,7 +77,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc = {
         version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = ((\d+\.)+\d+)
+        regex     = (3(\.\d+)+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
