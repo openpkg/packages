@@ -89,6 +89,9 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --disable-shared
       %{l_make} %{l_mflags -O}
+
+      #   pre-install it and adjust for temporary usage by AqMoney build (below)
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
 
     #   configure and build program
@@ -98,13 +101,12 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       CXXFLAGS="%{l_cxxflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} -L`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/lib/.libs" \
+      LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
           --with-openhbci-prefix=%{l_prefix} \
-          --with-ktoblzcheck-includes=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/include \
-          --with-ktoblzcheck-libs=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/lib \
-          --with-ktoblzcheck-libname="libktoblzcheck.la" \
+          --with-ktoblzcheck-includes=$RPM_BUILD_ROOT%{l_prefix}/include \
+          --with-ktoblzcheck-libs=$RPM_BUILD_ROOT%{l_prefix}/lib \
           --disable-shared \
           --disable-nls
       %{l_make} %{l_mflags -O}
