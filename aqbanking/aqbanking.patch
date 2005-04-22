@@ -1,0 +1,12 @@
+Index: src/libs/aqbanking/Makefile.in
+--- src/libs/aqbanking/Makefile.in.orig	2005-04-08 02:18:00 +0200
++++ src/libs/aqbanking/Makefile.in	2005-04-22 10:20:28 +0200
+@@ -320,7 +320,7 @@
+  provider.c \
+  wcb.c
+ 
+-libaqbanking_la_LIBADD = @gwenhywfar_libs@ \
++libaqbanking_la_LIBADD = \
+  jobs/libjobs.la \
+  types/libtypes.la
+ 
