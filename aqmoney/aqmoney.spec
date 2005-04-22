@@ -126,10 +126,20 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
 
+    #   workaround problems with AqHBCI plugin run-time
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/aqmoney
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/aqmoney2 \
+       $RPM_BUILD_ROOT%{l_prefix}/libexec/aqmoney/aqmoney
+    ( echo "#!/bin/sh"
+      echo "LD_LIBRARY_PATH=\"%{l_prefix}/lib/openhbci2:/lib:/usr/lib\""
+      echo "export LD_LIBRARY_PATH"
+      echo "exec %{l_prefix}/libexec/aqmoney/aqmoney \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/aqmoney
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/aqmoney
+
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv $RPM_BUILD_ROOT%{l_prefix}/bin/aqmoney2 \
-       $RPM_BUILD_ROOT%{l_prefix}/bin/aqmoney
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/aqmoney2.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/aqmoney.1
     mv $RPM_BUILD_ROOT%{l_prefix}/include/aqmoney2 \
