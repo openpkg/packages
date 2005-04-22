@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqmoney}
-Release:      20050421
+Release:      20050422
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
@@ -104,6 +104,7 @@ AutoReqProv:  no
           --with-openhbci-prefix=%{l_prefix} \
           --with-ktoblzcheck-includes=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/include \
           --with-ktoblzcheck-libs=`pwd`/../ktoblzcheck-%{V_ktoblzcheck}/src/lib \
+          --with-ktoblzcheck-libname="libktoblzcheck.la" \
           --disable-shared \
           --disable-nls
       %{l_make} %{l_mflags -O}
