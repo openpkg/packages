@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.7.1
-Release:      20050106
+Version:      1.7.2
+Release:      20050423
 
 #   list of sources
-Source0:      http://mozdev.mirrors.nyphp.org/mozplugger/mozplugger-%{version}.tar.gz
+Source0:      http://mozplugger.mozdev.org/files/mozplugger-%{version}.tar.gz
 Source1:      mozpluggerrc
 Patch0:       mozilla-plugger.patch
 
