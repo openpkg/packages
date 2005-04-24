@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Zope Public License
-Version:      1.5.0
-Release:      20041029
+Version:      1.5.1
+Release:      20050424
 
 #   list of sources
-Source0:      http://zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz
+Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog zope-cmf = {
         version   = %{version}
-        url       = http://zope.org/Products/CMF/
+        url       = http://www.zope.org/Products/CMF/
         regex     = CMF-(\d+\.\d+\.\d+)/
     }
 
