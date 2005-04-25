@@ -22,17 +22,19 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: still some plugins are broken because they need porting to Kwiki 0.38!!
+
 #   package versions
 %define       V_perl                        5.8.6
-%define       V_spoon                       0.21
-%define       V_kwiki                       0.37
+%define       V_spoon                       0.23
+%define       V_kwiki                       0.38
 %define       V_kwiki_modperl               0.06
-%define       V_kwiki_anchorlink            0.02
-%define       V_kwiki_archive_rcs           0.14
+%define       V_kwiki_anchorlink            0.03
+%define       V_kwiki_archive_rcs           0.15
 %define       V_kwiki_archive_cvs           0.102
 %define       V_kwiki_autoformat            0.02
 %define       V_kwiki_cache                 0.11
-%define       V_kwiki_revisions             0.14
+%define       V_kwiki_revisions             0.15
 %define       V_kwiki_diff                  0.02
 %define       V_kwiki_recentchanges         0.13
 %define       V_kwiki_recentchangesrss      0.06
@@ -45,7 +47,7 @@
 %define       V_kwiki_mindmap               0.09
 %define       V_kwiki_newpage               0.12
 %define       V_kwiki_notify_mail           0.03
-%define       V_kwiki_pageinclude           0.01
+%define       V_kwiki_pageinclude           0.02
 %define       V_kwiki_paragraphblocks       0.12
 %define       V_kwiki_preformattedblocks    0.11
 %define       V_kwiki_shellblocks           0.02
@@ -61,7 +63,7 @@
 %define       V_kwiki_favorites             0.13
 %define       V_kwiki_guestbook             0.13
 %define       V_kwiki_htmlblocks            0.11
-%define       V_kwiki_livesearch            0.06
+%define       V_kwiki_livesearch            0.07
 %define       V_kwiki_pagetemplate          0.04
 %define       V_kwiki_email                 0.02
 %define       V_kwiki_formatter_pod         0.11
@@ -73,11 +75,12 @@
 %define       V_kwiki_pageprivacy           0.10
 %define       V_kwiki_navigationtoolbar     0.02
 %define       V_kwiki_configblocks          0.01
-%define       V_kwiki_infobox               0.02
+%define       V_kwiki_infobox               0.03
 %define       V_kwiki_theme_columnlayout    0.08
 %define       V_kwiki_theme_hlb             0.01
 %define       V_kwiki_theme_tabnav          0.01
 %define       V_kwiki_theme_bluepole        1.00
+%define       V_kwiki_theme_greenhouse      0.03
 %define       V_kwiki_foreignlinkglyphs     0.01
 %define       V_kwiki_backlinks             0.08
 %define       V_kwiki_fetchrss              0.07
@@ -87,10 +90,10 @@
 %define       V_kwiki_pagestats             0.01
 %define       V_kwiki_purple                0.02
 %define       V_kwiki_test                  0.03
-%define       V_kwiki_attachments           0.12
+%define       V_kwiki_attachments           0.15
 %define       V_kwiki_opensearch            0.02
 %define       V_kwiki_urlblock              0.05
-%define       V_kwiki_cacheddisplay         0.01
+%define       V_kwiki_cacheddisplay         0.02
 %define       V_kwiki_footnote              0.01
 %define       V_kwiki_raw                   0.01
 %define       V_kwiki_trackback             0.01
@@ -107,7 +110,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050406
+Release:      20050425
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -181,6 +184,7 @@ Source67:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Footnote-%{V_kwi
 Source68:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Raw-%{V_kwiki_raw}.tar.gz
 Source69:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Trackback-%{V_kwiki_trackback}.tar.gz
 Source70:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-TypeKey-%{V_kwiki_typekey}.tar.gz
+Source71:     http://www.cpan.org/modules/by-module/Kwiki/Kwiki-Theme-GreenHouse-%{V_kwiki_theme_greenhouse}.tar.gz
 Source100:    kwiki-apache.conf
 Source101:    kwiki-plugins.txt
 Source102:    kwiki-rules.wiki
@@ -494,6 +498,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-Theme-Bluepole-(__VER__)\.tar\.gz
     }
+    prog kwiki:Kwiki-Theme-GreenHouse = {
+        version   = %{V_kwiki_theme_greenhouse}
+        url       = http://www.cpan.org/modules/by-module/Kwiki/
+        regex     = Kwiki-Theme-GreenHouse-(__VER__)\.tar\.gz
+    }
     prog kwiki:Kwiki-CoolURI = {
         version   = %{V_kwiki_cooluri}
         url       = http://www.cpan.org/modules/by-module/Kwiki/
@@ -637,6 +646,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 68
     %setup -q -T -D -a 69
     %setup -q -T -D -a 70
+    %setup -q -T -D -a 71
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -718,6 +728,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE71} configure build install
 
     #   manually install OpenPKG Kwiki theme
     mkdir Kwiki-Theme-OpenPKG
