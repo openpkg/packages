@@ -135,7 +135,7 @@ alias away {
             ^assign alias.away no
         }
     } {
-        //^away $0
+        //^away $*
         ^assign alias.away yes
     }
 }
