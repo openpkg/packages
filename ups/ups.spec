@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Development
 License:      GPL
 Version:      3.37
-Release:      20041022
+Release:      20050425
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/ups/ups-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
         comment   = "rse: broken on FreeBSD >= 4.5-STABLE because ptrace' PT_READ_U missing"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ups/
-        regex     = ups-(__VER__)\.tar\.gz
+        regex     = ups-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
