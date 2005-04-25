@@ -33,18 +33,19 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.22.2
-Release:      20040519
+Release:      20050425
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
+Patch0:       cadaver.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt
 PreReq:       OpenPKG, openpkg >= 20040130
-PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt
+BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
+PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,14 +64,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     echo 'ac_cv_func_getopt_long=yes' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
+    LDFLAGS="-Llibneon %{l_ldflags}" \
+    LIBS="-lgetopt -lssl -lcrypto" \
     XML2_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
         --cache-file=./config.cache \

@@ -1,0 +1,21 @@
+Index: Makefile.in
+--- Makefile.in.orig	2004-04-13 21:35:26 +0200
++++ Makefile.in	2005-04-25 09:31:02 +0200
+@@ -31,7 +31,7 @@
+ CPPFLAGS = @DEFS@ @CPPFLAGS@ -I$(top_srcdir)/src
+ CFLAGS = @CFLAGS@ @SDEFS@ 
+ LDFLAGS = @LDFLAGS@
+-LIBS = @LIBS@ @NEON_LIBS@
++LIBS = @NEON_LIBS@ @LIBS@
+ 
+ TARGET = $(PACKAGE)
+ SUBDIRS = libneon @SUBDIRS@
+@@ -53,7 +53,7 @@
+ .PHONY: subdirs install again clean
+ 
+ $(TARGET): $(ALLOBJS) subdirs
+-	$(CC) $(LDFLAGS) -o $(TARGET) $(ALLOBJS) $(LIBS)
++	$(CC) -o $(TARGET) $(ALLOBJS) $(LDFLAGS) $(LIBS)
+ 
+ .c.o:
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ -c $<
