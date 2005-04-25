@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      0.15.0
-Release:      20050305
+Version:      0.15.1
+Release:      20050425
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz
