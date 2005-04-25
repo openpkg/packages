@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050421
+Release:      20050425
 
 #   package options
 %option       with_docs     no
@@ -185,10 +185,15 @@ AutoReqProv:  no
       fi
     ) || exit $?
 
-    #   remove leftover installation state file
+    #   move and remove leftover residue
     rm -f $RPM_BUILD_ROOT/j2ee.state
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/*.txt
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/setup
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/package
+    mv $RPM_BUILD_ROOT%{l_prefix}/libexec/appserv.class \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/j2ee
 
-    #   activate and correct hardcoded configure paths in binaries
+    #   activate and correct hard coded configure paths in binaries
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for bin in appclient asadmin asant asupgrade capture-schema deploytool \
                  jspc package-appclient uninstall verifier wscompile wsdeploy; do
@@ -198,7 +203,7 @@ AutoReqProv:  no
       done
     ) || exit $?
 
-    #   correct hardcoded configure paths in config file
+    #   correct hard coded configure paths in config file
     %{l_shtool} subst \
         -e "s;$RPM_BUILD_ROOT;;" \
         -e "s;\(AS_PERL=\"\).*$;\1%{l_prefix}/bin/perl/nodependency\";" \
@@ -218,7 +223,7 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
-    #   install runcommand script
+    #   install run command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.j2ee} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
