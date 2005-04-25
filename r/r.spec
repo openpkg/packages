@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.0.1
-Release:      20041115
+Release:      20050425
 
 #   package options
 %option       with_x11  yes
@@ -72,6 +72,7 @@ AutoReqProv:  no
 
 %track
     prog r = {
+        comment   = "rse: 2.1.0: problems with internal __builtin_alloca"
         version   = %{version}
         url       = http://cran.r-project.org/src/base/R-2/
         regex     = R-(__VER__)\.tar\.gz
@@ -90,6 +91,7 @@ AutoReqProv:  no
         --with-recommended-packages \
         --with-readline \
         --without-gnome \
+        --disable-nls \
         --with-libpng \
         --with-jpeglib \
         --with-zlib \
