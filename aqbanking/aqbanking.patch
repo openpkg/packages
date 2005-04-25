@@ -10,3 +10,15 @@ Index: src/libs/aqbanking/Makefile.in
   jobs/libjobs.la \
   types/libtypes.la
  
+Index: src/plugins/bankinfo/generic/Makefile.in
+--- src/plugins/bankinfo/generic/Makefile.in.orig	2005-04-21 09:48:23 +0200
++++ src/plugins/bankinfo/generic/Makefile.in	2005-04-25 08:47:41 +0200
+@@ -269,7 +269,7 @@
+ libbankinfo_la_SOURCES = \
+  generic.c
+ 
+-libbankinfo_la_LIBADD = -L$(top_builddir)/src/libs/aqbanking -laqbanking $(gwenhywfar_libs)
++libbankinfo_la_LIBADD = 
+ libbankinfo_la_LDFLAGS = $(STRIPALL)
+ at_files = at/blz.idx at/bic.idx at/namloc.idx at/banks.data
+ de_files = de/blz.idx de/bic.idx de/namloc.idx de/banks.data
