@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050421
+Release:      20050425
 
 #   package options
 %option       with_demo     no
@@ -186,23 +186,23 @@ Conflicts:    j2se14
             ;;
     esac
 
-    #   rename conflicting man pages, and move man pages to a canonical location
-    if [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/man1 ]; then
-        for manpage in kinit.1 klist.1 ktab.1; do
-            mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/$manpage \
-               $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/j2se-$manpage
-        done
-        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/man1/* \
+    #   move man pages to a canonical location
+    if [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1 ]; then
+        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/man1/* \
            $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    elif [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/sman1 ]; then
-        for manpage in kinit.1 klist.1 ktab.1; do
-            mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/sman1/$manpage \
-               $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/sman1/j2se-$manpage
-        done
-        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man/sman1/* \
+    elif [ -d $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/sman1 ]; then
+        mv $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man/sman1/* \
            $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     fi
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/man 2>/dev/null || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/man 2>/dev/null || true
+
+    #   conditionally rename conflicting man pages
+    for manpage in kinit.1 klist.1 ktab.1; do
+        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$manpage ]; then
+        mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/$manpage \
+           $RPM_BUILD_ROOT%{l_prefix}/man/man1/j2se-$manpage
+        fi
+    done
 
     #   remove GNOME and other irrelevant files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/.gnome
@@ -210,13 +210,13 @@ Conflicts:    j2se14
 
     #   conditionally remove demo
 %if "%{with_demo}" == "no"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/demo 2>/dev/null || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/demo 2>/dev/null || true
 %endif
 
     #   conditionally install docs
 %if "%{with_docs}" == "yes"
     unzip -q $docsfile
-    mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jdk%{V_filesys}/
+    mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/
 %endif
 
     #   install Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy
@@ -243,7 +243,7 @@ Conflicts:    j2se14
       ln -s ../libexec/j2se/jdk%{V_filesys}/bin/java-rmi.cgi java-rmi.cgi
     ) || exit $?
 
-    #   install run-command script
+    #   install run command script
     %{l_shtool} install \
         -c -m 755 %{l_value -s -a} \
         -e 's;@javer@;jdk%{V_filesys};' \
