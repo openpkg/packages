@@ -117,3 +117,14 @@ Index: layout/svg/renderer/src/cairo/nsSVGCairoGlyphMetrics.cpp
  #include <cairo.h>
  
  /**
+Index: config/make-jars.pl
+--- config/make-jars.pl.orig	2004-07-21 20:33:37 +0200
++++ config/make-jars.pl	2005-04-22 20:34:14 +0200
+@@ -40,6 +40,7 @@
+   last if ($arg eq "--");
+ }
+ my $defines = join(' ', @ARGV[ $ddindex .. $#ARGV ]);
++splice @ARGV, $ddindex, $#ARGV;
+ 
+ getopts("d:s:t:f:avlD:o:p:xz:");
+ 
