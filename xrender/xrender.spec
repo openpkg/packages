@@ -37,11 +37,12 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20050420
+Release:      20050426
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2
 Source1:      http://freedesktop.org/~ajax/xlibs-release/libXrender-%{V_xrender}.tar.bz2
+Patch0:       xrender.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0
     %{l_shtool} subst \
         -e 's;echo \$RENDER_PKG_ERRORS;succeeded=yes;g' \
         libXrender-%{V_xrender}/configure
