@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Development
 License:      GPL
-Version:      1.5.14
-Release:      20050308
+Version:      1.5.16
+Release:      20050426
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -85,6 +85,10 @@ AutoReqProv:  no
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.so*
+    %{l_shtool} subst \
+        -e 's;^\(library_names\)=.*$;\1="";' \
+        -e 's;^\(dlname\)=.*$;\1="";' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.la
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
