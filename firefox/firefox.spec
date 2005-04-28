@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MPL
-Version:      1.0.2
-Release:      20050426
+Version:      1.0.3
+Release:      20050428
 
 #   package options
 %option       with_optimize   yes
@@ -100,7 +100,7 @@ AutoReqProv:  no
     CC="%{l_cc}"
     CXX="%{l_cxx}"
     CFLAGS="%{l_cflags} %{l_cppflags} -I${x11_incdir}"
-    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}"
+    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags} -I${x11_incdir}"
     CPPFLAGS="%{l_cppflags glib} -I${x11_incdir}"
     LDFLAGS="-L`pwd`/dist/bin -L`pwd`/dist/lib -L`pwd`/dist/lib/components"
     LDFLAGS="$LDFLAGS %{l_ldflags} -L${x11_libdir}"
@@ -116,6 +116,29 @@ AutoReqProv:  no
     export MOZILLA_OFFICIAL BUILD_OFFICIAL
     export MOZ_PHOENIX
 
+    #   binutils ld(1) doesn't properly link with Solaris dynamic libc(3)
+    touch config.cache
+    case "%{l_platform -t}" in
+        *-sunos* )
+            #   force to use the system link editor
+            echo "ac_cv_prog_LD=/usr/ccs/bin/ld" >config.cache
+            LD=/usr/ccs/bin/ld
+            export LD
+            #   correct hard coded LD variables
+            %{l_shtool} subst \
+                -e 's;^\(LD[^=]*\)= *$(CC);\1=/usr/ccs/bin/ld;' \
+                config/config.mk
+            #   final link of firefox-bin(1) needs explicit libgcc
+            libgccpath=`gcc -print-search-dirs \
+                        | grep '^install' \
+                        | %{l_shtool} subst -e 's;^install: \(.*\)$;\1;'`
+            %{l_shtool} subst \
+                -e "s;\(LDFLAGS += -L\)@l_gccinst@;\1$libgccpath;" \
+                embedding/browser/gtk/tests/Makefile.in \
+                browser/app/Makefile.in
+        ;;
+    esac
+
     #   specify custom extensions, leaving out the broken 'typeaheadfind'
     custext="cookie,wallet,content-packs,xml-rpc,xmlextras,help,p3p,pref"
     custext="${custext},transformiix,venkman,inspector,irc,universalchardet"
@@ -124,6 +147,7 @@ AutoReqProv:  no
 
     #   configure source
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/firefox \
         --with-default-mozilla-five-home=%{l_prefix}/lib/firefox \
