@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20050323
+Release:      20050429
 
 #   package options
 %option       with_ssl      yes
@@ -144,9 +144,9 @@ Conflicts:    imaputils
         src/tmail/tmail.1 src/dmail/dmail.1 src/mailutil/mailutil.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
-        src/imapd/imapd.8c $RPM_BUILD_ROOT%{l_prefix}/man/man8/imapd.8
+        src/imapd/imapd.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/imapd.8
     %{l_shtool} install -c -m 644 \
-        src/ipopd/ipopd.8c $RPM_BUILD_ROOT%{l_prefix}/man/man8/ipopd.8
+        src/ipopd/ipopd.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/ipopd.8
 %endif
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
