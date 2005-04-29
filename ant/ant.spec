@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real  1.6.2
-%define       V_opkg  1.6.2
+%define       V_real  1.6.3
+%define       V_opkg  1.6.3
 
 #   package information
 Name:         ant
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20050404
+Release:      20050429
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
