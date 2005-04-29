@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_openpkg 1.5.0.02
-%define       V_sunjava 1_5_0_02
-%define       V_filesys 1.5.0_02
+%define       V_openpkg 1.5.0.03
+%define       V_sunjava 1_5_0_03
+%define       V_filesys 1.5.0_03
 %define       V_sunsupp 1_5_0
 %define       V_basever 1.5.0
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050425
+Release:      20050429
 
 #   package options
 %option       with_demo     no
@@ -138,14 +138,14 @@ Conflicts:    j2se14
         HOME=$RPM_BUILD_ROOT%{l_prefix}/libexec/j2se
         case "%{l_platform -t}" in
             i?86-linux2.[2-6]* | i?86-freebsd[45]* )
-                echo "yes" | sh $pkgfile1  >COPYING.32
+                echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
             sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
-                echo "yes" | sh $pkgfile1  >COPYING.32 && \
+                echo "yes" | sh $pkgfile1 >COPYING.32 && \
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
             i?86-sunos5.[6-9]* | i?86-sunos5.10 )
-                echo "yes" | sh $pkgfile1  >COPYING.32
+                echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
             * ) false
                 ;;
