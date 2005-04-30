@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl, lzo >= 1.08-20021122
-PreReq:       openssl, lzo >= 1.08-20021122
+BuildPreReq:  openssl, lzo >= 1.08
+PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
