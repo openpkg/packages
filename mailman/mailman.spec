@@ -38,10 +38,9 @@ Release:      20050430
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/mailman/mailman-%{version}.tgz
 Source1:      manpages.tar.gz
-Source3:      mailman-sendmail.pl
 Source2:      mailman-sendmail.m4
-Source4:      mailman-apache.conf
-Source5:      rc.mailman
+Source3:      mailman-apache.conf
+Source4:      rc.mailman
 Patch0:       mailman.patch
 
 #   build information
@@ -108,16 +107,14 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/mailman \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
 
-    #   install Sendmail mailer command
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE mailman-sendmail.pl} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/mailman/mail/
-
-    #   install icons
-    %{l_shtool} install -c -m 644 \
-        misc/PythonPowered.png misc/mailman.jpg \
-        misc/mm-icon.png misc/mailman-large.jpg \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/mailman/icons/
+    #   install Sendmail mailer handler
+    %{l_shtool} install -c -m 755 \
+        -e 's;#!/usr/local/bin/perl;#!%{l_prefix}/bin/perl;' \
+        -e 's;/home/mailman/mail/mailman;%{l_prefix}/libexec/mailman/mail/mailman;' \
+        -e 's;/home/mailman/lists;%{l_prefix}/var/mailman/lists;' \
+        -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
+        contrib/mm-handler \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/mailman/mail/mailman-sendmail
 
     #   install Apache and Sendmail configurations
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -134,13 +131,17 @@ AutoReqProv:  no
     ln -s %{l_prefix}/etc/mailman/mailman.cfg \
        $RPM_BUILD_ROOT%{l_prefix}/libexec/mailman/Mailman/mm_cfg.py
     ( echo ""
-      echo "DEFAULT_EMAIL_HOST       = 'host.example.com'"
-      echo "DEFAULT_URL_HOST         = 'host.example.com'"
-      echo "IMAGE_LOGOS              = '/mailman/icons/'"
-      echo "PUBLIC_ARCHIVE_URL       = '/mailman/pipermail/%%(listname)s'"
-      echo "MAILMAN_USER             = '%{l_nusr}'"
-      echo "MAILMAN_GROUP            = '%{l_mgrp}'"
-      echo "DEFAULT_SERVER_LANGUAGE  = 'en'"
+      echo "DEFAULT_EMAIL_HOST           = 'host.example.com'"
+      echo "DEFAULT_URL_HOST             = 'host.example.com'"
+      echo "IMAGE_LOGOS                  = '/mailman/icons/'"
+      echo "PUBLIC_ARCHIVE_URL           = '/mailman/pipermail/%%(listname)s'"
+      echo "MAILMAN_USER                 = '%{l_nusr}'"
+      echo "MAILMAN_GROUP                = '%{l_mgrp}'"
+      echo "DEFAULT_SERVER_LANGUAGE      = 'en'"
+      echo "VERP_PASSWORD_REMINDERS      = 1"
+      echo "VERP_PERSONALIZED_DELIVERIES = 1"
+      echo "VERP_CONFIRMATIONS           = 1"
+      echo "VERP_DELIVERY_INTERVAL       = 1"
       echo ""
       echo "#   For available options and their descriptions see:"
       echo "#   %{l_prefix}/libexec/mailman/Mailman/Defaults.py"
@@ -154,7 +155,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%dir %attr(2700,%{l_nusr},%{l_mgrp}) %{l_prefix}/libexec/mailman/mail/mailman-sendmail.pl' \
+        '%dir %attr(2700,%{l_nusr},%{l_mgrp}) %{l_prefix}/libexec/mailman/mail/mailman-sendmail' \
         '%dir %attr(2775,%{l_nusr},%{l_mgrp}) %{l_prefix}/var/mailman' \
         '%dir %attr(2775,%{l_nusr},%{l_mgrp}) %{l_prefix}/var/mailman/logs' \
         '%dir %attr(2775,%{l_nusr},%{l_mgrp}) %{l_prefix}/var/mailman/spam' \
