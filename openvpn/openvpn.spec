@@ -22,8 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: JUNK status, because openvpn depends on a tun driver
-#   FIXME:     (probably kernelbound) which OpenPKG can't provide.
+#   package version
+%define       V_dist 2.0
+%define       V_opkg 2.0
 
 #   package information
 Name:         openvpn
@@ -32,17 +33,17 @@ URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.6.0
-Release:      20040920
+Version:      %{V_opkg}
+Release:      20050430
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/openvpn/openvpn-%{version}.tar.gz
+Source0:      http://openvpn.net/release/openvpn-%{V_dist}.tar.gz
 Source1:      rc.openvpn
 Source2:      fsl.openvpn
 Source3:      openvpn.conf
@@ -68,15 +69,16 @@ AutoReqProv:  no
 
 %track
     prog openvpn = {
-        version   = %{version}
-        url       = http://prdownloads.sourceforge.net/openvpn/
-        regex     = openvpn-(\d+.\d+\.\d+)\.tar\.gz
+        version   = %{V_dist}
+        url       = http://openvpn.net/release/
+        regex     = openvpn-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n openvpn-%{V_dist}
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags lzo openssl}" \
@@ -88,9 +90,12 @@ AutoReqProv:  no
         --with-ssl-lib=%{l_prefix}/lib \
         --with-lzo-headers=%{l_prefix}/include/lzo \
         --with-lzo-lib=%{l_prefix}/lib
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn \
@@ -110,7 +115,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.openvpn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
@@ -119,7 +125,8 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.openvpn'
+        '%config %{l_prefix}/etc/fsl/fsl.openvpn' \
+        '%config %{l_prefix}/etc/openvpn/openvpn.conf'
 
 %files -f files
 
@@ -127,6 +134,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   create shared key
+    if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key ]; then
+        $RPM_INSTALL_PREFIX/sbin/openvpn \
+            --genkey --secret $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key
+    fi
+
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} openvpn status 2>/dev/null`
