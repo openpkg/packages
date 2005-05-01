@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      2.1.5
-Release:      20050430
+Release:      20050501
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/mailman/mailman-%{version}.tgz

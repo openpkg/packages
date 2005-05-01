@@ -45,7 +45,7 @@
     @l_prefix@/bin/python -S @l_prefix@/libexec/mailman/cron/checkdbs
     @l_prefix@/bin/python -S @l_prefix@/libexec/mailman/cron/disabled
     @l_prefix@/bin/python -S @l_prefix@/libexec/mailman/cron/senddigests
-    @l_prefix@/bin/python -S @l_prefix@/libexec/mailman/cron/nighty_gzip
+    @l_prefix@/bin/python -S @l_prefix@/libexec/mailman/cron/nightly_gzip
 
 %monthly -u @l_susr@
     rcService mailman enable yes || exit 0
