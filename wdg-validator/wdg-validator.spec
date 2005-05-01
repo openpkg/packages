@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_validator     1.2.1
-%define       V_lq_sp         1.3.4.11
+%define       V_validator     1.2.2
+%define       V_lq_sp         1.3.4.12
 %define       V_wdg_sgml_lib  1.1.4
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      Artistic
 Version:      %{V_validator}
-Release:      20050314
+Release:      20050501
 
 #   list of sources
 Source0:      http://www.htmlhelp.com/tools/validator/offline/validate-%{V_validator}
