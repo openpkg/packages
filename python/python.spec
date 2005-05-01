@@ -32,8 +32,19 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.4
-Release:      20050311
+Version:      2.4.1
+Release:      20050501
+
+#   package options
+%option       with_readline      no
+%option       with_db            no
+%option       with_dbm           no
+%option       with_curses        no
+%option       with_bzip2         no
+%option       with_xml           no
+%option       with_tkinter       no
+%option       with_locale        no
+%option       with_ssl           no
 
 #   list of sources
 Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
@@ -46,6 +57,42 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, gcc
 BuildPreReq:  zlib
 PreReq:       zlib
+%if "%{with_readline}" == "yes"
+BuildPreReq:  readline
+PreReq:       readline
+%endif
+%if "%{with_db}" == "yes"
+BuildPreReq:  db
+PreReq:       db
+%endif
+%if "%{with_dbm}" == "yes"
+BuildPreReq:  gdbm::with_ndbm = yes
+PreReq:       gdbm::with_ndbm = yes
+%endif
+%if "%{with_curses}" == "yes"
+BuildPreReq:  ncurses
+PreReq:       ncurses
+%endif
+%if "%{with_bzip2}" == "yes"
+BuildPreReq:  bzip2
+PreReq:       bzip2
+%endif
+%if "%{with_xml}" == "yes"
+BuildPreReq:  expat
+PreReq:       expat
+%endif
+%if "%{with_tkinter}" == "yes"
+BuildPreReq:  tcl
+PreReq:       tcl
+%endif
+%if "%{with_locale}" == "yes"
+BuildPreReq:  gettext, libiconv
+PreReq:       gettext, libiconv
+%endif
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -101,12 +148,24 @@ AutoReqProv:  no
         Lib/distutils/command/install.py
 
 %build
+    echo "" >config.cache
+    libs=""
+%if "%{with_dbm}" == "yes"
+    libs="$libs -lndbm -lgdbm"
+%endif
+%if "%{with_locale}" == "yes"
+    echo 'ac_cv_lib_intl_textdomain=yes' >>config.cache
+    %{l_shtool} subst -s \
+        -e 's/locale_libs =.*intl.*/locale_libs = ["intl", "iconv"]/' \
+        setup.py
+%endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} $libs" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
