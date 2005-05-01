@@ -16,6 +16,7 @@
     openvpn_cfgfile="@l_prefix@/etc/openvpn/openvpn.conf"
     openvpn_pidfile="@l_prefix@/var/openvpn/openvpn.pid"
     openvpn_logfile="@l_prefix@/var/openvpn/openvpn.log"
+    openvpn_statusfile="@l_prefix@/var/openvpn/openvpn.status"
     openvpn_signal () {
         [ -f $openvpn_pidfile ] && kill -$1 `cat $openvpn_pidfile`
     }
@@ -35,6 +36,7 @@
     @l_prefix@/sbin/openvpn \
         --daemon \
         --writepid $openvpn_pidfile \
+        --status $openvpn_statusfile 60 \
         --log-append $openvpn_logfile \
         --config $openvpn_cfgfile \
         --cd $openvpn_cfgdir
