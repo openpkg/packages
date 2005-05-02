@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      4.21
-Release:      20050322
+Release:      20050502
 
 #   package options
 %option       with_pam  no
