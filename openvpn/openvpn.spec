@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050501
+Release:      20050502
 
 #   package options
 %option       with_fsl  yes
@@ -134,10 +134,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    #   create shared key
-    if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key ]; then
-        $RPM_INSTALL_PREFIX/sbin/openvpn \
-            --genkey --secret $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key
+    #   on initial install, create a sample shared key
+    if [ $1 -eq 1 -a ]; then
+        if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key ]; then
+            $RPM_INSTALL_PREFIX/sbin/openvpn \
+                --genkey --secret $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key
+        fi
     fi
 
     #   after upgrade, restart service
