@@ -34,6 +34,7 @@
 %define       V_term_readline_perl 1.0203
 %define       V_term_progressbar   2.09
 %define       V_term_statusbar     1.18
+%define       V_term_prompt        1.03
 %define       V_io_tty             1.02
 %define       V_io_stty            .02
 
@@ -48,7 +49,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050314
+Release:      20050502
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -63,6 +64,7 @@ Source8:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Perl-%{V_
 Source9:      http://www.cpan.org/modules/by-module/Term/Term-ReadLine-Gnu-%{V_term_readline_gnu}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Term/Term-ProgressBar-%{V_term_progressbar}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Term/Term-StatusBar-%{V_term_statusbar}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/Term/Term-Prompt-%{V_term_prompt}.tar.gz
 Patch0:       perl-term.patch
 
 #   build information
@@ -87,6 +89,7 @@ AutoReqProv:  no
     - Term::ReadLine::Perl (%{V_term_readline_perl})
     - Term::ProgressBar (%{V_term_progressbar})
     - Term::StatusBar (%{V_term_statusbar})
+    - Term::Prompt (%{V_term_prompt})
     - IO::Tty (%{V_io_tty})
     - IO::Pty
     - IO::Stty (%{V_io_stty})
@@ -152,6 +155,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-StatusBar-(__VER__)\.tar\.gz
     }
+    prog perl-term:Term-Prompt = {
+        version   = %{V_term_prompt}
+        url       = http://www.cpan.org/modules/by-module/Term/
+        regex     = Term-Prompt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -166,6 +174,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -185,6 +194,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
