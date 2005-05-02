@@ -120,3 +120,15 @@ Index: src/aaxmouse.c
  #include <stdlib.h>
  #include <string.h>
  #include <stdio.h>
+Index: src/config.h.in
+--- src/config.h.in.orig	2001-04-26 16:37:31.000000000 +0200
++++ src/config.h.in	2005-05-01 14:59:05.583820992 +0200
+@@ -24,7 +24,7 @@
+ #undef SLANG_KBDDRIVER
+ #undef LINUX_KBDDRIVER
+ #undef CURSES_MOUSEDRIVER
+-#undef GPM_MOUSEDRIVER
++#undef GPM_MOUSEDRIVER_THIS_IS_BROKEN
+ #undef X11_MOUSEDRIVER
+ #undef PACKAGE
+ #undef VERSION

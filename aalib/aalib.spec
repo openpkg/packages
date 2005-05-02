@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20050315
+Release:      20050502
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz
@@ -79,6 +79,7 @@ AutoReqProv:  no
         --with-slang-driver=no \
         --with-curses-driver=yes \
         --with-ncurses=%{l_prefix} \
+        --without-gpm-mouse \
         --without-x \
         --disable-shared
     %{l_make} %{l_mflags -O}
