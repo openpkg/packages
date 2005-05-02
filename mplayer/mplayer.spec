@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20050429
+Release:      20050502
 
 #   build options
 %option       with_gui    yes
@@ -139,6 +139,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    _ld_aa=`%{l_prefix}/bin/aalib-config --libs` \
     ./configure \
         --prefix=%{l_prefix} \
         --confdir=%{l_prefix}/etc/mplayer/ \
@@ -170,12 +171,15 @@ AutoReqProv:  no
         --enable-liblzo \
         --enable-x11 \
         --enable-smb \
+        --enable-aa \
         --with-x11incdir=`%{l_rc} --query x11_incdir` \
         --with-x11libdir=`%{l_rc} --query x11_libdir` \
         --with-extraincdir=%{l_prefix}/include/:%{l_prefix}/include/lzo \
         --with-extralibdir=%{l_prefix}/lib/ \
         --with-sdl-config=%{l_prefix}/bin/sdl-config \
         --with-freetype-config=%{l_prefix}/bin/freetype-config \
+        --disable-lirc \
+        --disable-lircc \
         --disable-i18n
 
     #   fix sloppy library defs for selected platforms
