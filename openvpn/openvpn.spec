@@ -135,7 +135,7 @@ AutoReqProv:  no
 
 %post
     #   on initial install, create a sample shared key
-    if [ $1 -eq 1 -a ]; then
+    if [ $1 -eq 1 ]; then
         if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key ]; then
             $RPM_INSTALL_PREFIX/sbin/openvpn \
                 --genkey --secret $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key
