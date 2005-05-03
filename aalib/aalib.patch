@@ -132,3 +132,15 @@ Index: src/config.h.in
  #undef X11_MOUSEDRIVER
  #undef PACKAGE
  #undef VERSION
+Index: configure
+--- configure.orig	2001-04-26 16:44:54 +0200
++++ configure	2005-05-03 16:28:58 +0200
+@@ -1963,7 +1963,7 @@
+   if test x$withval = xyes
+ 	then 
+ 		echo "configure: warning: Usage is: --with-gpm-mouse=base-dir" 1>&2
+-	else
++	elif test x$withval != xno; then
+ 		LIBS="$LIBS -L$withval/lib -lgpm"
+                 cat >> confdefs.h <<\EOF
+ #define GPM_MOUSEDRIVER 1
