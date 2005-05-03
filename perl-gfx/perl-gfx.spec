@@ -26,6 +26,7 @@
 %define       V_perl          5.8.6
 %define       V_image_info    1.16
 %define       V_image_size    2.992
+%define       V_ps_simple     0.06p3
 
 #   package information
 Name:         perl-gfx
@@ -38,11 +39,12 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20041129
+Release:      20050503
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_size}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-%{V_ps_simple}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +60,7 @@ AutoReqProv:  no
     Perl modules for use with Graphics:
     - Image::Info (%{V_image_info})
     - Image::Size (%{V_image_size})
+    - Postscript::Simple (%{V_ps_simple})
 
 %track
     prog perl-gfx:Image-Info = {
@@ -70,10 +73,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Image/
         regex     = Image-Size-(__VER__)\.tar\.gz
     }
+    prog perl-gfx:Postscript-Simple = {
+        version   = %{V_ps_simple}
+        url       = http://www.cpan.org/modules/by-module/Image/
+        regex     = Postscript-Simple-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -82,6 +91,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
