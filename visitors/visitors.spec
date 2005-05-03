@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.5
-Release:      20050429
+Release:      20050503
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, w3m
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -60,21 +60,21 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n visitors_%{version}
+    %{l_gzip} -d visitors.1.gz
 
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" CFLAGS="%{l_cflags -O}"
-    %{l_prefix}/bin/w3m -dump doc.html >visitors.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         visitors $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        visitors.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+        visitors.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
