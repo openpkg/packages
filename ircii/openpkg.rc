@@ -132,48 +132,87 @@ alias opme {
 
 #   Convenience Voice Management
 #   (for moderated channels)
-#   Usage: /voice [[+]|- <nickname>]
-alias voice {
-    if ([$0] == []) {
-        if (#alias.voice.nick == 0) {
-            echo *** voice: (none)
-        }{
-            @ tmp = [$alias.voice.nick]
-            while (#tmp > 0) {
-                @ nick = pop(tmp);
-                echo *** voice: granted to $nick
+#   Usage: /voice [[+]|- <nickname> ...]
+alias __voice_display {
+    #   display the nicks which have voice
+    @ output = []
+    @ nicks = chanusers($C)
+    @ i = 0
+    while (i < [$#nicks]) {
+        @ nick = [$word($i $nicks)]
+        @ type = hasvoice($nick $C)
+        if ([$type] == [1]) {
+            if ([$output] == []) {
+                ^assign output ${nick}
+            }{
+                ^assign output $output, ${nick}
             }
-            ^assign -tmp
-            ^assign -nick
         }
+        @ i = i + 1
+        ^assign -nick
+    }
+    if ([$output] == []) {
+        echo +++ Voices: -none-
     }{
-        ^assign op +
-        ^assign nick $0
-        if (left(1 $nick) == [-] || left(1 $nick) == [+]) {
-            ^assign op $left(1 $nick)
-            ^assign nick $strip([+-] $nick)
+        echo +++ Voices: $output
+    }
+    ^assign -i
+    ^assign -nicks
+    ^assign -output
+}
+alias __voice_change {
+    #   grant/take voice from nick(s)
+    @ args = [$*]
+    ^assign op +
+    @ i = 0
+    while (i < [$#args]) {
+        @ arg = [$word($i $args)]
+        if (left(1 $arg) == [-] || left(1 $arg) == [+]) {
+            ^assign op $left(1 $arg)
+            ^assign arg $strip([+-] $arg)
         }
-        if ([$op] == [+]) {
-            echo *** voice: granting to $nick
-            mode $C +v $nick
-            @ alias.voice.nick = pluck(alias.voice.nick $nick)
-            @ alias.voice.nick = [$alias.voice.nick $nick]
+        if ([$arg] == [*]) {
+            @ nicks = chanusers($C)
         }{
-            if ([$nick] = [all]) {
-                @ tmp = [$alias.voice.nick]
-                while (#tmp > 0) {
-                    @ nick = pop(tmp);
-                    echo *** voice: taking from $nick
+            @ nicks = [$arg]
+        }
+        @ j = 0
+        while (j < [$#nicks]) {
+            @ nick = [$word($j $nicks)]
+            @ type = hasvoice($nick $C)
+            if ([$op] == [+]) {
+                if ([$type] == [0]) {
+                    echo +++ Voice granted to ${nick}
+                    mode $C +v $nick
+                }
+            }{
+                if ([$type] == [1]) {
+                    echo +++ Voice taken from ${nick}
                     mode $C -v $nick
                 }
-                ^assign -tmp
-                ^assign -nick
-                @ alias.voice.nick = []
-            }{
-                echo *** voice: taking from $nick
-                mode $C -v $nick
-                @ alias.voice.nick = pluck(alias.voice.nick $nick)
             }
+            @ j = j + 1
+        }
+        @ i = i + 1
+    }
+    ^assign -i
+    ^assign -j
+    ^assign -op
+    ^assign -type
+    ^assign -nick
+    ^assign -nicks
+    ^assign -arg
+    ^assign -args
+}
+alias voice {
+    if ([$C] == [0]) {
+        echo +++ voice:ERROR: you are still not on a channel!
+    }{
+        if ([$*] != []) {
+            __voice_change $*
+            timer 2 __voice_display
+        }{
+            __voice_display
         }
     }
 }
