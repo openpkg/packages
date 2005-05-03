@@ -26,7 +26,7 @@
 %define       V_sl_major 1.6
 %define       V_sl_minor 7
 %define       V_ol_major 0.3
-%define       V_ol_minor 15
+%define       V_ol_minor 16
 
 #   package information
 Name:         syslog-ng
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20050410
+Release:      20050503
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
