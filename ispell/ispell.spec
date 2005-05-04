@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_ispell    3.2.06
+%define       V_ispell    3.3.01
 %define       V_igerman98 20030222
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20041022
+Release:      20050504
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -105,7 +105,8 @@ AutoReqProv:  no
       echo "#define BINDIR     \"%{l_prefix}/bin\""
       echo "#define LIBDIR     \"%{l_prefix}/share/ispell\""
       echo "#define MAN1DIR    \"%{l_prefix}/man/man1\""
-      echo "#define MAN4DIR    \"%{l_prefix}/man/man4\""
+      echo "#define MAN45DIR   \"%{l_prefix}/man/man4\""
+      echo "#define MAN45EXT   \".4\""
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
       echo "#define YACC       \"%{l_prefix}/bin/bison -y\""
       echo "#define TERMLIB    \"$termlib\""
@@ -154,7 +155,8 @@ AutoReqProv:  no
       echo "#define BINDIR     \"$RPM_BUILD_ROOT%{l_prefix}/bin\""
       echo "#define LIBDIR     \"$RPM_BUILD_ROOT%{l_prefix}/share/ispell\""
       echo "#define MAN1DIR    \"$RPM_BUILD_ROOT%{l_prefix}/man/man1\""
-      echo "#define MAN4DIR    \"$RPM_BUILD_ROOT%{l_prefix}/man/man4\""
+      echo "#define MAN45DIR   \"$RPM_BUILD_ROOT%{l_prefix}/man/man4\""
+      echo "#define MAN45EXT   \".4\""
       echo "#define WORDS      \"$RPM_BUILD_DIR/words\""
       #   echo "#define LANGUAGES \"{american,MASTERDICTS=american.med+,HASHFILES=americanmed+.hash,EXTRADICT=$RPM_BUILD_DIR/words}\""
     ) >local.h
