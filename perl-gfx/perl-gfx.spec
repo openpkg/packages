@@ -26,7 +26,7 @@
 %define       V_perl          5.8.6
 %define       V_image_info    1.16
 %define       V_image_size    2.992
-%define       V_ps_simple     0.06p3
+%define       V_ps_simple     0.06
 
 #   package information
 Name:         perl-gfx
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050503
+Release:      20050504
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
