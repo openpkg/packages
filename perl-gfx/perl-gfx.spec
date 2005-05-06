@@ -39,12 +39,13 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050504
+Release:      20050506
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Image/Image-Size-%{V_image_size}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-%{V_ps_simple}.tar.gz
+Patch0:       perl-gfx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -83,6 +84,11 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        PostScript-Simple-%{V_ps_simple}/lib/PostScript/Simple.pm \
+        PostScript-Simple-%{V_ps_simple}/lib/PostScript/Simple/EPS.pm
 
 %build
 
