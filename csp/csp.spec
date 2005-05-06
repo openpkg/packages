@@ -33,12 +33,13 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.26
-Release:      20050502
+Release:      20050506
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
 Source1:      http://devel.it.su.se/projects/CSP/cspguide.pdf
 Patch0:       csp.patch
+Patch1:       csp.patch.cvs
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n CSP-%{version}
-    %patch -p0
+    %patch -p0 -P 0 1
 
 %build
 
