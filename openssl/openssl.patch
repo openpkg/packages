@@ -81,3 +81,15 @@ Index: doc/crypto/des_modes.pod
  
  =head1 DESCRIPTION
  
+Index: crypto/conf/conf_def.c
+--- crypto/conf/conf_def.c	6 May 2004 09:31:31 -0000	1.12.2.6
++++ crypto/conf/conf_def.c	6 May 2005 20:27:50 -0000
+@@ -629,7 +629,7 @@
+ 				CONFerr(CONF_F_STR_COPY,CONF_R_VARIABLE_HAS_NO_VALUE);
+ 				goto err;
+ 				}
+-			BUF_MEM_grow_clean(buf,(strlen(p)+len-(e-from)));
++			BUF_MEM_grow_clean(buf,(strlen(p)+buf->length-(e-from)));
+ 			while (*p)
+ 				buf->data[to++]= *(p++);
+ 

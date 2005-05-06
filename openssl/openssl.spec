@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.7g
-Release:      20050411
+Release:      20050506
 
 #   package options
 %option       with_zlib     no
