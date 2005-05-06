@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      0.4.5
-Release:      20040419
+Version:      0.4.6
+Release:      20050506
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
