@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.1
-Release:      20050503
+Release:      20050506
 
 #   list of sources
 Source0:      http://www.taskjuggler.org/download/taskjuggler-%{version}.tar.bz2
