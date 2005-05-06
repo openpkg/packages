@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      ISC/BSD
-Version:      3.0.3b1
-Release:      20050322
+Version:      3.0.3b2
+Release:      20050506
 
 #   package options
 %option       with_fsl  yes
