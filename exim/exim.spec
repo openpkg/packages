@@ -38,6 +38,7 @@ Release:      20050506
 #   package options
 %option       with_auth_cram_md5  no
 %option       with_auth_plaintext no
+%option       with_dlfunc         no
 %option       with_ipv6           no
 %option       with_maildir        no
 %option       with_mailstore      no
@@ -57,9 +58,12 @@ Source3:      aliases
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl, gzip
-PreReq:       OpenPKG, openpkg >= 20040130, make, perl, gzip
+PreReq:       OpenPKG, openpkg >= 20040130, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
+%if "%{with_dlfunc}" == yes
+BuildPreReq:  gcc
+%endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib
 PreReq:       mysql, zlib
@@ -113,6 +117,9 @@ Conflicts:    postfix, sendmail, ssmtp
     case "%{l_platform -t}" in
         *-sunos* ) EXTRALIBS="$EXTRALIBS -lrt" ;;
     esac
+%if "%{with_dlfunc}" == "yes"
+    EXTRALIBS="$EXTRALIBS -export-dynamic -shared"
+%endif
 
     #   create local compile-time configuration
     ( cat src/EDITME
@@ -135,6 +142,11 @@ Conflicts:    postfix, sendmail, ssmtp
       echo 'LOG_FILE_PATH=%{l_prefix}/var/exim/log/%s.log'
       echo 'PID_FILE_PATH=%{l_prefix}/var/exim/run/exim.pid'
       echo 'SPOOL_DIRECTORY=%{l_prefix}/var/exim/spool'
+
+      #   dynamically loading support
+%if "%{with_dlfunc}" == "yes"
+      echo 'EXPAND_DLFUNC=yes'
+%endif
 
       #   helper applications
       echo 'PERL_COMMAND=%{l_prefix}/bin/perl'
