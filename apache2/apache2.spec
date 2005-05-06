@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_apache       2.0.54
-%define       V_mod_perl     2.0.0-RC5
+%define       V_mod_perl     2.0.0-RC6
 
 #   package information
 Name:         apache2
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050417
+Release:      20050506
 
 #   package options (suexec related)
 %option       with_suexec               yes
