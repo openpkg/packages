@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.2.1.5
-Release:      20050218
+Version:      0.2.1.6
+Release:      20050507
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2
