@@ -1,6 +1,6 @@
 Index: ca/etc/extensions.conf
 --- ca/etc/extensions.conf.orig	2001-05-28 13:04:20 +0200
-+++ ca/etc/extensions.conf	2005-05-02 19:42:39 +0200
++++ ca/etc/extensions.conf	2005-05-07 09:35:30 +0200
 @@ -67,11 +67,10 @@
  [certpolicy]
  
@@ -16,20 +16,25 @@ Index: ca/etc/extensions.conf
  
 Index: csp
 --- csp.orig	2001-05-28 13:32:14 +0200
-+++ csp	2005-05-02 19:41:28 +0200
-@@ -1,6 +1,9 @@
++++ csp	2005-05-07 09:36:47 +0200
+@@ -1,9 +1,14 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
  
 -use lib './blib/lib';
-+$ENV{OPENSSL} = '@l_prefix@/bin/openssl' if (not defined($ENV{OPENSSL}));
-+$ENV{CSPHOME} = '@l_prefix@/var/csp/ca'  if (not defined($ENV{CSPHOME}));
-+
 +use lib '@l_prefix@/libexec/csp';
  
  use CSP;
  use Getopt::Long;
-@@ -120,6 +123,9 @@
++use Cwd;
++
++$ENV{CSPHOME} = getcwd()                 if (not defined($ENV{CSPHOME}) and -d "./csp");
++$ENV{CSPHOME} = '@l_prefix@/var/csp/ca'  if (not defined($ENV{CSPHOME}));
++$ENV{OPENSSL} = '@l_prefix@/bin/openssl' if (not defined($ENV{OPENSSL}));
+ 
+ sub list_csp
+   {
+@@ -120,6 +125,9 @@
  
  my $home = $ENV{CSPHOME} || 'ca';
  

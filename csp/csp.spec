@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.26
-Release:      20050506
+Release:      20050507
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
