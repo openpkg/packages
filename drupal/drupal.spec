@@ -91,7 +91,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_drupal_major}
-Release:      20050416
+Release:      20050508
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
