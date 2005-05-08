@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050502
+Release:      20050508
 
 #   package options
 %option       with_fsl  yes
