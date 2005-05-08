@@ -72,7 +72,7 @@
         if [ -f $openvpn_etcdir/$name.sh -a ".$name" != .openvpn ]; then
             sh $openvpn_etcdir/$name.sh stop || true
         fi
-    fi
+    done
     if [ -f $openvpn_etcdir/openvpn.sh ]; then
         sh $openvpn_etcdir/openvpn.sh stop || true
     fi
