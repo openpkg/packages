@@ -23,6 +23,7 @@
     openvpn_active="yes"
     if rcService openvpn enable yes; then
         for cfgfile in $openvpn_etcdir/*.conf; do
+            [ ".`grep '^disable' $cfgfile`" != . ] && continue
             name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
             openvpn_signal $name 0
             if [ $? -ne 0 ]; then
@@ -39,6 +40,7 @@
     rcService openvpn enable yes || exit 0
     rcService openvpn active yes && exit 0
     for cfgfile in $openvpn_etcdir/*.conf; do
+        [ ".`grep '^disable' $cfgfile`" != . ] && continue
         name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
         @l_prefix@/sbin/openvpn \
             --daemon \
@@ -53,6 +55,7 @@
     rcService openvpn enable yes || exit 0
     rcService openvpn active no && exit 0
     for cfgfile in $openvpn_etcdir/*.conf; do
+        [ ".`grep '^disable' $cfgfile`" != . ] && continue
         name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
         openvpn_signal $name TERM
     done
@@ -67,6 +70,7 @@
 %daily -u @l_susr@
     rcService openvpn enable yes || exit 0
     for cfgfile in $openvpn_etcdir/*.conf; do
+        [ ".`grep '^disable' $cfgfile`" != . ] && continue
         name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
         shtool rotate -f \
             -n ${openvpn_log_numfiles} -s ${openvpn_log_minsize} -d \
