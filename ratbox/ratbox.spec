@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050503
+Release:      20050508
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
@@ -115,10 +115,15 @@ AutoReqProv:  no
           -e 's;PREFIX "/services.db";"%{l_prefix}/var/ratbox/services.db";' \
           -e 's;PREFIX "/help/";"%{l_prefix}/share/ratbox/services/help/";' \
           include/config.h
+      LIBS=""
+      case "%{l_platform -t}" in
+          *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+      esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="$LIBS" \
       ./configure \
           --prefix=%{l_prefix} \
           --with-sqlite=%{l_prefix}
