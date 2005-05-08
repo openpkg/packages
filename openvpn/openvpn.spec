@@ -52,7 +52,7 @@ Source3:      openvpn.conf
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  openssl, lzo >= 1.08
 PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"
@@ -97,11 +97,19 @@ AutoReqProv:  no
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openvpn
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+    #   strip down installation files
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+
+    #   install additional files
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        sample-scripts/verify-cn $RPM_BUILD_ROOT%{l_prefix}/sbin/openvpn-verify-cn
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat8
+    %{l_shtool} install -c -m 644 \
+        management/management-notes.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat8/openvpn-management.8
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -110,6 +118,8 @@ AutoReqProv:  no
         %{SOURCE rc.openvpn} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install default config file
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE openvpn.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openvpn/
@@ -120,6 +130,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.openvpn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   create additional run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openvpn/tmp
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -136,6 +150,10 @@ AutoReqProv:  no
 %post
     #   on initial install, create a sample shared key
     if [ $1 -eq 1 ]; then
+        if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.dh ]; then
+            $RPM_INSTALL_PREFIX/bin/openssl dhparam \
+                -out $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.dh 1024
+        fi
         if [ ! -f $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key ]; then
             $RPM_INSTALL_PREFIX/sbin/openvpn \
                 --genkey --secret $RPM_INSTALL_PREFIX/etc/openvpn/openvpn.key

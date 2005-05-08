@@ -39,16 +39,23 @@
 %start -u @l_susr@
     rcService openvpn enable yes || exit 0
     rcService openvpn active yes && exit 0
+    if [ -f $openvpn_etcdir/openvpn.sh ]; then
+        sh $openvpn_etcdir/openvpn.sh start || exit $?
+    fi
     for cfgfile in $openvpn_etcdir/*.conf; do
         [ ".`grep '^disable' $cfgfile`" != . ] && continue
         name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
+        if [ -f $openvpn_etcdir/$name.sh -a ".$name" != .openvpn ]; then
+            sh $openvpn_etcdir/$name.sh start || exit $?
+        fi
         @l_prefix@/sbin/openvpn \
-            --daemon \
+            --daemon "$name" \
+            --log-append $openvpn_vardir/$name.log \
             --writepid $openvpn_vardir/$name.pid \
             --status $openvpn_vardir/$name.status 60 \
-            --log-append $openvpn_vardir/$name.log \
+            --tmp-dir $openvpn_vardir/tmp \
             --config $cfgfile \
-            --cd $openvpn_etcdir
+            --cd $openvpn_etcdir || exit $?
     done
 
 %stop -u @l_susr@
@@ -59,13 +66,35 @@
         name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
         openvpn_signal $name TERM
     done
-    sleep 2
+    sleep 1
+    for cfgfile in $openvpn_etcdir/*.conf; do
+        [ ".`grep '^disable' $cfgfile`" != . ] && continue
+        name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
+        if [ -f $openvpn_etcdir/$name.sh -a ".$name" != .openvpn ]; then
+            sh $openvpn_etcdir/$name.sh stop || true
+        fi
+    fi
+    if [ -f $openvpn_etcdir/openvpn.sh ]; then
+        sh $openvpn_etcdir/openvpn.sh stop || true
+    fi
     rm -f $openvpn_vardir/*.pid 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService openvpn enable yes || exit 0
     rcService openvpn active no && exit 0
     rc stop start
+
+%reload -u @l_susr@
+    rcService openvpn enable yes || exit 0
+    rcService openvpn active no && exit 0
+    for cfgfile in $openvpn_etcdir/*.conf; do
+        [ ".`grep '^disable' $cfgfile`" != . ] && continue
+        name=`echo "$cfgfile" | sed -e 's;^.*/\([^/]*\)\.conf;\1;'`
+        openvpn_signal $name USR1
+        if [ -f $openvpn_etcdir/$name.sh ]; then
+            sh $openvpn_etcdir/$name.sh reload || true
+        fi
+    done
 
 %daily -u @l_susr@
     rcService openvpn enable yes || exit 0
