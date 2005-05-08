@@ -33,7 +33,7 @@ URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
