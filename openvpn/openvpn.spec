@@ -131,10 +131,6 @@ AutoReqProv:  no
         %{SOURCE fsl.openvpn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    #   create additional run-time directories
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openvpn/tmp
-
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \

@@ -53,7 +53,6 @@
             --log-append $openvpn_vardir/$name.log \
             --writepid $openvpn_vardir/$name.pid \
             --status $openvpn_vardir/$name.status 60 \
-            --tmp-dir $openvpn_vardir/tmp \
             --config $cfgfile \
             --cd $openvpn_etcdir || exit $?
     done
