@@ -37,7 +37,10 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20050429
+Release:      20050509
+
+#   package options
+%option       with_docs  no
 
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_real}-bin.tar.bz2
@@ -54,7 +57,7 @@ AutoReqProv:  no
 
 %description
     Apache Ant is a Java based build tool. In theory it is kind of like make
-    without make's wrinkles.
+    without make's wrinkles. In practice it has its own wrinkles.
 
 %track
     prog ant = {
@@ -80,18 +83,25 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ant \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib
     %{l_shtool} install -c -m 755 \
         -e 's;/etc/ant.conf;%{l_prefix}/etc/ant/ant.conf;' \
-        -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant\2;' \
+        -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant/lib\2;' \
         bin/ant $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
+        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/
+%if "%{with_docs}" == "yes"
+    rm docs/LICENSE*
+    mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
+    %{l_shtool} install -m 644 welcome.html \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/docs/
+%endif
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ant.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.ant} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/ant/*.conf'
 
 %files -f files
 
