@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050508
+Release:      20050509
 
 #   package options
 %option       with_fsl  yes
@@ -47,6 +47,7 @@ Source0:      http://openvpn.net/release/openvpn-%{V_dist}.tar.gz
 Source1:      rc.openvpn
 Source2:      fsl.openvpn
 Source3:      openvpn.conf
+Patch0:       openvpn.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n openvpn-%{V_dist}
+    %patch -p0
 
 %build
     #   configure program
