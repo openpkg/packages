@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20050509
+Release:      20050510
 
 #   package options
 %option       with_docs  no
@@ -89,7 +89,9 @@ AutoReqProv:  no
         -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant/lib\2;' \
         bin/ant $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/
+        lib/*.jar etc/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/
+    %{l_shtool} install -c -m 644 \
+        etc/*.xsl etc/checkstyle/*.xsl $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
 %if "%{with_docs}" == "yes"
     rm docs/LICENSE*
     mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
