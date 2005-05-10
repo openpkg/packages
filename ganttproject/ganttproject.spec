@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.10.1
-Release:      20050509
+Version:      1.10.3
+Release:      20050510
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ganttproject/ganttproject-%{version}-src.zip
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %build
     cd ganttproject-%{version}
-    ant -Dsource=1.4 -Dnowarn=on -Doptimize=on
+    ant -Dsource=1.4 -Dnowarn=on -Ddebug=off -Doptimize=on
 
 %install
     ( cd ganttproject-%{version}

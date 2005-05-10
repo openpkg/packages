@@ -1,8 +1,8 @@
 Index: build.xml
 diff -Nau build.xml.orig build.xml
---- build.xml.orig	2005-05-09 21:20:15.199960632 +0200
-+++ build.xml	2005-05-09 21:20:25.869999069 +0200
-@@ -162,6 +162,8 @@
+--- build.xml.orig	2004-12-07 23:12:04.000000000 +0100
++++ build.xml	2005-05-10 19:36:04.030015107 +0200
+@@ -163,6 +163,8 @@
  			debug="${debug}"
  			deprecation="${deprecation}"
  			optimize="${optimize}"
