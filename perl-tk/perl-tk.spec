@@ -37,7 +37,7 @@
 %define       V_tk_gbarr             2.06
 %define       V_tk_graph             0.06
 %define       V_tk_histentry         0.42
-%define       V_tk_jcombobox         1.05
+%define       V_tk_jcombobox         1.06
 %define       V_tk_ipentry           0.03
 %define       V_tk_lcd               1.3
 %define       V_tk_mdi               0.2
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050307
+Release:      20050511
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
