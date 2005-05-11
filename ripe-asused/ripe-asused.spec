@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl      5.8.3
 %define       V_asused    3.72
-%define       V_netwhois  1.20
+%define       V_netwhois  1.22
 
 #   package information
 Name:         ripe-asused
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      RIPE NCC
 Version:      %{V_asused}
-Release:      20050218
+Release:      20050511
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{V_asused}.tar.gz
