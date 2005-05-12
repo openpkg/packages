@@ -32,13 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.84
-Release:      20050430
+Version:      0.85
+Release:      20050512
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
-Patch0:       clamav.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +68,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure package
