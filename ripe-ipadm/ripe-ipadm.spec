@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      Commercial
-Version:      0.6.37
-Release:      20041207
+Version:      0.6.38
+Release:      20050512
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
@@ -47,8 +47,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The ripe-ipadm consists of tools and utilities developed by Cable &
-    Wireless for IP network administration.
+    The ripe-ipadm consists of tools and utilities for IP network
+    administration, meant to be used with a RIPE IP administration
+    framework such as provided by the RIPE Whois database software
+    package.
 
 %track
     prog ripe-ipadm = {
