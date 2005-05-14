@@ -242,3 +242,7 @@ DefaultType text/plain
     AddHandler        x-httpd-php .suphp
 </IfModule>
 
+#   include Apache add-on configurations
+#   (mainly provided by other packages)
+Include "@l_prefix@/etc/apache/apache.d/*.conf"
+

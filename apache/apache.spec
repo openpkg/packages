@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050407
+Release:      20050514
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -203,11 +203,10 @@ Source19:     http://www.nuclearelephant.com/projects/dosevasive/mod_dosevasive_
 Source20:     http://www.sharemation.com/~dmcmahon/unix_all.tgz
 Source21:     apache.conf
 Source22:     apache.base
-Source23:     apache.vhost
-Source24:     apache.pl
-Source25:     rc.apache
-Source26:     apache.sh
-Source27:     php.ini
+Source23:     apache.pl
+Source24:     rc.apache
+Source25:     apache.sh
+Source26:     php.ini
 Patch0:       apache.patch
 Patch1:       apache.patch.modowa
 Patch2:       apache.patch.php
@@ -1243,10 +1242,10 @@ AutoReqProv:  no
         -e "s;@l_domainname@;$l_domainname;g" \
         %{SOURCE apache.base} \
         %{SOURCE apache.conf} \
-        %{SOURCE apache.vhost} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/apache/magic $RPM_BUILD_ROOT%{l_prefix}/etc/apache/mime.magic
     find $RPM_BUILD_ROOT%{l_prefix} -name perllocal.pod -print | xargs rm -f
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
 
     #   create run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -1276,8 +1275,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/apache/ssl.key/*.key' \
         '%config %{l_prefix}/etc/apache/ssl.prm/*.prm' \
 %endif
-        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base' \
-        '%config(noreplace) %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.vhost'
+        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base'
 
 %files -f files
 
