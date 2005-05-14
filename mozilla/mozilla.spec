@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      MPL
-Version:      1.7.7
-Release:      20050423
+Version:      1.7.8
+Release:      20050514
 
 #   package options
 %option       with_optimize   yes
@@ -42,7 +42,7 @@ Release:      20050423
 %option       with_sdk        no
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/source/mozilla-source-%{version}.tar.bz2
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/source/mozilla-%{version}-source.tar.bz2
 Source1:      mozilla.sh
 Source2:      mozilla.pod
 Patch0:       mozilla.patch
@@ -71,7 +71,7 @@ AutoReqProv:  no
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
         regex     = mozilla(1\.\d+(\.\d+)*)\b
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla__NEWVER__/src/
-        regex     = mozilla-source-(__VER__)\.tar\.bz2
+        regex     = mozilla-(__VER__)-source\.tar\.bz2
     }
 
 %prep
