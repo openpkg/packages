@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      0.62.4
-Release:      20041210
+Version:      0.63
+Release:      20050515
 
 #   package options
 %option       with_odbc    no
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog freetds = {
         version   = %{version}
-        url       = ftp://ftp.metalab.unc.edu/pub/Linux/ALPHA/freetds/stable/
+        url       = ftp://ftp.ibiblio.org/pub/Linux/ALPHA/freetds/stable/
         regex     = freetds-(\d+\.\d+(\.\d+))\.tar\.gz
     }
 
