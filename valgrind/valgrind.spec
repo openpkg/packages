@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Development
 License:      Development
-Version:      2.2.0
-Release:      20050323
+Version:      2.4.0
+Release:      20050515
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog valgrind = {
         version   = %{version}
-        url       = http://www.valgrind.org/
+        url       = http://www.valgrind.org/downloads/source_code.html
         regex     = valgrind-(__VER__)\.tar\.bz2
     }
 
