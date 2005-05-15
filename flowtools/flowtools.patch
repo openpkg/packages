@@ -1,10 +1,10 @@
-Index: flow-tools-0.67/configs/Makefile.in
---- flow-tools-0.67/configs/Makefile.in.orig	2004-12-25 10:38:17 +0100
-+++ flow-tools-0.67/configs/Makefile.in	2004-12-25 10:40:33 +0100
-@@ -117,10 +117,10 @@
- sharedstatedir = @sharedstatedir@
- sysconfdir = @sysconfdir@
- target_alias = @target_alias@
+Index: flow-tools-0.68/configs/Makefile.in
+--- flow-tools-0.68/configs/Makefile.in.orig	2005-05-11 16:20:16 +0200
++++ flow-tools-0.68/configs/Makefile.in	2005-05-15 19:46:26 +0200
+@@ -88,10 +88,10 @@
+ am__include = @am__include@
+ am__quote = @am__quote@
+ install_sh = @install_sh@
 -ftsymdir = $(localstatedir)/sym
 +ftsymdir = $(datadir)
  ftsym_DATA = ip-prot.sym ip-type.sym tcp-port.sym asn.sym tag.sym
@@ -14,9 +14,72 @@ Index: flow-tools-0.67/configs/Makefile.in
  ftcfg_DATA = map.cfg tag.cfg filter.cfg stat.cfg mask.cfg xlate.cfg
  subdir = configs
  mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
-Index: flow-tools-0.67/lib/ftpaths.h.in
---- flow-tools-0.67/lib/ftpaths.h.in.orig	2003-11-11 17:49:14 +0100
-+++ flow-tools-0.67/lib/ftpaths.h.in	2004-12-25 10:35:31 +0100
+Index: flow-tools-0.68/configure
+--- flow-tools-0.68/configure.orig	2005-05-11 16:15:55 +0200
++++ flow-tools-0.68/configure	2005-05-15 19:45:32 +0200
+@@ -1662,7 +1662,6 @@
+ 
+ 
+ 
+-CFLAGS="-g -Wall"
+ 
+ ac_ext=c
+ ac_cpp='$CPP $CPPFLAGS'
+@@ -3204,7 +3203,7 @@
+ 
+ 
+ if test "x$WHERE_MYSQL" != "x"; then
+-  LIBS="-L$WHERE_MYSQL/lib/mysql"
++  LIBS="-L$WHERE_MYSQL/lib/mysql $LIBS"
+   echo "$as_me:$LINENO: checking for my_init in -lmysqlclient" >&5
+ echo $ECHO_N "checking for my_init in -lmysqlclient... $ECHO_C" >&6
+ if test "${ac_cv_lib_mysqlclient_my_init+set}" = set; then
+@@ -3345,7 +3344,7 @@
+ 
+ 
+ if test "x$WHERE_PGSQL" != "x"; then
+-  LIBS="-L$WHERE_PGSQL/lib/pgsql"
++  LIBS="-L$WHERE_PGSQL/lib $LIBS"
+   echo "$as_me:$LINENO: checking for PQsetdbLogin in -lpq" >&5
+ echo $ECHO_N "checking for PQsetdbLogin in -lpq... $ECHO_C" >&6
+ if test "${ac_cv_lib_pq_PQsetdbLogin+set}" = set; then
+@@ -3402,7 +3401,7 @@
+ echo "${ECHO_T}$ac_cv_lib_pq_PQsetdbLogin" >&6
+ if test $ac_cv_lib_pq_PQsetdbLogin = yes; then
+ 
+-      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/pgsql"
++      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/postgresql"
+       PGSQLLIB="-lpq"
+       cat >>confdefs.h <<\_ACEOF
+ #define HAVE_PGSQL 1
+Index: flow-tools-0.68/docs/flow-capture.1.in
+--- flow-tools-0.68/docs/flow-capture.1.in.orig	2004-01-02 22:26:21 +0100
++++ flow-tools-0.68/docs/flow-capture.1.in	2005-05-15 19:45:32 +0200
+@@ -123,7 +123,7 @@
+ Configure the number of times flow-capture will create a new file per day\&.
+ The default is 95, or every 15 minutes\&.
+ .IP "-N\fI nesting_level\fP" 10
+-Configure the nesting level for storing flow files\&.  The default is 0\&.
++Configure the nesting level for storing flow files\&.  The default is 3\&.
+    -3    YYYY/YYYY-MM/YYYY-MM-DD/flow-file
+    -2    YYYY-MM/YYYY-MM-DD/flow-file
+    -1    YYYY-MM-DD/flow-file
+@@ -184,10 +184,9 @@
+ .SH "EXAMPLES"
+ .PP
+ Receive flows from the exporter at 10\&.0\&.0\&.1 port 9800\&.  Maintain 5 Gigabytes
+-of flow files in /flows/krc4\&.  Mask the source and destination IP addresses
+-contained in the flow exports with 255\&.255\&.248\&.0\&.
++of flow files in /flows/krc4\&.
+ .PP
+-  \fBflow-capture -w /flows/krc4 -m 255\&.255\&.248\&.0 -E5G 0/10\&.0\&.0\&.1/9800\fP
++  \fBflow-capture -w /flows/krc4 -E5G 0/10\&.0\&.0\&.1/9800\fP
+ .PP
+ Receive flows from any exporter on port 9800\&.  Do not perform any flow
+ file space management\&.  Store the exports in /flows/krc4\&.  Emit a stat
+Index: flow-tools-0.68/lib/ftpaths.h.in
+--- flow-tools-0.68/lib/ftpaths.h.in.orig	2003-11-11 17:49:14 +0100
++++ flow-tools-0.68/lib/ftpaths.h.in	2005-05-15 19:45:32 +0200
 @@ -29,17 +29,17 @@
  #ifndef FTPATHS_H
  #define FTPATHS_H
@@ -46,155 +109,43 @@ Index: flow-tools-0.67/lib/ftpaths.h.in
 +#define FT_PATH_SYM_TAG             "@datadir@/tag.sym"
  
  #endif /* FTPATHS_H */
-Index: flow-tools-0.67/configure
---- flow-tools-0.67/configure.orig	2003-12-04 07:19:41 +0100
-+++ flow-tools-0.67/configure	2004-12-24 21:23:56 +0100
-@@ -1674,7 +1674,6 @@
-           ac_config_headers="$ac_config_headers lib/ftconfig.h:lib/ftconfig.h.in"
- 
- 
--CFLAGS="-g -Wall"
- 
- ac_ext=c
- ac_cpp='$CPP $CPPFLAGS'
-@@ -3209,7 +3208,7 @@
- 
- 
- if test "x$WHERE_MYSQL" != "x"; then
--  LIBS="-L$WHERE_MYSQL/lib/mysql"
-+  LIBS="-L$WHERE_MYSQL/lib/mysql $LIBS"
-   echo "$as_me:$LINENO: checking for my_init in -lmysqlclient" >&5
- echo $ECHO_N "checking for my_init in -lmysqlclient... $ECHO_C" >&6
- if test "${ac_cv_lib_mysqlclient_my_init+set}" = set; then
-@@ -3279,7 +3278,7 @@
- fi
- 
- if test "x$WHERE_PGSQL" != "x"; then
--  LIBS="-L$WHERE_PGSQL/lib/pgsql"
-+  LIBS="-L$WHERE_PGSQL/lib $LIBS"
-   echo "$as_me:$LINENO: checking for PQsetdbLogin in -lpq" >&5
- echo $ECHO_N "checking for PQsetdbLogin in -lpq... $ECHO_C" >&6
- if test "${ac_cv_lib_pq_PQsetdbLogin+set}" = set; then
-@@ -3336,7 +3335,7 @@
- echo "${ECHO_T}$ac_cv_lib_pq_PQsetdbLogin" >&6
- if test $ac_cv_lib_pq_PQsetdbLogin = yes; then
- 
--      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/pgsql"
-+      PGSQLCFLAGS="-L$WHERE_PGSQL/lib -I$WHERE_PGSQL/include/postgresql"
-       PGSQLLIB="-lpq"
-       cat >>confdefs.h <<\_ACEOF
- #define HAVE_PGSQL 1
-Index: flow-tools-0.67/docs/flow-capture.1.in
---- flow-tools-0.67/docs/flow-capture.1.in.orig	2003-11-29 07:41:31 +0100
-+++ flow-tools-0.67/docs/flow-capture.1.in	2004-12-17 19:48:35 +0100
-@@ -123,7 +123,7 @@
- Configure the number of times flow-capture will create a new file per day\&.
- The default is 95, or every 15 minutes\&.
- .IP "-N\fI nesting_level\fP" 10
--Configure the nesting level for storing flow files\&.  The default is 0\&.
-+Configure the nesting level for storing flow files\&.  The default is 3\&.
-    -3    YYYY/YYYY-MM/YYYY-MM-DD/flow-file
-    -2    YYYY-MM/YYYY-MM-DD/flow-file
-    -1    YYYY-MM-DD/flow-file
-@@ -184,10 +184,9 @@
- .SH "EXAMPLES"
- .PP
- Receive flows from the exporter at 10\&.0\&.0\&.1 port 9800\&.  Maintain 5 Gigabytes
--of flow files in /flows/krc4\&.  Mask the source and destination IP addresses
--contained in the flow exports with 255\&.255\&.248\&.0\&.
-+of flow files in /flows/krc4\&.
- .PP
--  \fBflow-capture -w /flows/krc4 -m 255\&.255\&.248\&.0 -E5G 0/10\&.0\&.0\&.1/9800\fP
-+  \fBflow-capture -w /flows/krc4 -E5G 0/10\&.0\&.0\&.1/9800\fP
- .PP
- Receive flows from any exporter on port 9800\&.  Do not perform any flow
- file space management\&.  Store the exports in /flows/krc4\&.  Emit a stat
-Index: flow-tools-0.67/src/flow-cat.c
---- flow-tools-0.67/src/flow-cat.c.orig	2003-04-02 20:03:01 +0200
-+++ flow-tools-0.67/src/flow-cat.c	2004-12-17 17:46:49 +0100
-@@ -550,7 +550,7 @@
-       if (done)
-         break;
- 
--next_file:
-+next_file: continue;
- 
-     }  /* FOREACH filename in dir */
- 
-Index: flow-tools-0.67/src/flow-dscan.c
---- flow-tools-0.67/src/flow-dscan.c.orig	2003-11-25 11:14:27 +0100
-+++ flow-tools-0.67/src/flow-dscan.c	2004-12-17 17:46:49 +0100
-@@ -559,7 +559,7 @@
-     if (ds.ager_timeout && (!(total_flows % 1000)))
-       ager(&ds, total_flows32);
- 
--skip2:
-+skip2: continue;
- 
- 
-   } /* while rec */
-@@ -805,7 +805,7 @@
-   ager_i = 0;
-   fterr_info("ager: reset hash run");
- 
--skip3:
-+skip3: return;
- 
- } /* ager */
- 
-Index: flow-tools-0.67/src/flow-fanout.c
---- flow-tools-0.67/src/flow-fanout.c.orig	2003-12-01 00:38:37 +0100
-+++ flow-tools-0.67/src/flow-fanout.c	2004-12-25 13:32:08 +0100
-@@ -412,6 +412,7 @@
-   /* default UDP listen port is FT_PORT */
-   ftnet.dst_port = (ftpi.dst_port) ? ftpi.dst_port : FT_PORT;
+Index: flow-tools-0.68/lib/support.c
+--- flow-tools-0.68/lib/support.c.orig	2003-02-13 03:38:43 +0100
++++ flow-tools-0.68/lib/support.c	2005-05-15 19:45:32 +0200
+@@ -500,26 +500,19 @@
+ int write_pidfile(int pid, char *file, u_int16 port)
+ {
+   int fd, len;
+-  char str[16], *c;
++  char str[16];
    
-+  ftnet.loc_addr.sin_family = AF_INET;
-   ftnet.loc_addr.sin_addr.s_addr = htonl(ftpi.loc_ip);
-   ftnet.loc_addr.sin_port = htons(ftnet.dst_port);
+-  if (!(c = (char*)malloc(strlen(file)+16)))
+-    return -1;
+-
+-  sprintf(c, "%s.%d", file, (int)port);
+-    
+   len = sprintf(str, "%u\n", (unsigned)pid);
  
-@@ -486,7 +487,7 @@
-     /* unicast bind -- multicast support */
-     if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
-       sizeof(ftnet.loc_addr)) < 0)
--      fterr_err(1, "bind()");
-+      fterr_err(1, "bind(%s)", inet_ntoa(ftnet.loc_addr.sin_addr));
+-  if ((fd = open(c, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
+-    fterr_warn("open(%s)", c);
+-    free (c);
++  if ((fd = open(file, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
++    fterr_warn("open(%s)", file);
+     return -1; 
+   }
  
-   } /* not multicast group */
  
-@@ -499,7 +500,7 @@
-   /* unicast bind -- no multicast support */
-   if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
-     sizeof(ftnet.loc_addr)) < 0)
--    fterr_err(1, "bind()");
-+    fterr_err(1, "bind(%s)", inet_ntoa(ftnet.loc_addr.sin_addr));
+   if (write(fd, str, len) != len) {
+-    fterr_warn("write(%s)", c);
++    fterr_warn("write(%s)", file);
+     close (fd);
+-    free (c);
+     return -1;
+   }
  
- #endif /* IP_ADD_MEMBERSHIP */
- 
-@@ -839,7 +840,7 @@
-     
-       } /* fte.buf_size */
-     
--skip1:
-+skip1: ;
- 
-     } /* if FD_ISSET */
- 
-Index: flow-tools-0.67/src/flow-receive.c
---- flow-tools-0.67/src/flow-receive.c.orig	2003-11-25 06:37:04 +0100
-+++ flow-tools-0.67/src/flow-receive.c	2004-12-17 17:46:49 +0100
-@@ -732,7 +732,7 @@
- 
-       } /* for */
- 
--skip1:
-+skip1: continue;
- 
-     } /* if FD_ISSET */
- 
-Index: flow-tools-0.67/src/flow-export.c
---- flow-tools-0.67/src/flow-export.c.orig	2003-12-04 06:55:31 +0100
-+++ flow-tools-0.67/src/flow-export.c	2004-12-24 21:33:22 +0100
+Index: flow-tools-0.68/src/flow-export.c
+--- flow-tools-0.68/src/flow-export.c.orig	2004-03-31 05:11:14 +0200
++++ flow-tools-0.68/src/flow-export.c	2005-05-15 19:45:32 +0200
 @@ -51,12 +51,12 @@
  
  #include <mysql.h>
@@ -233,7 +184,7 @@ Index: flow-tools-0.67/src/flow-export.c
  
  #endif /* PGSQL*/
  
-@@ -694,12 +694,12 @@
+@@ -695,12 +695,12 @@
  
    MYSQL mysql;
  
@@ -252,7 +203,7 @@ Index: flow-tools-0.67/src/flow-export.c
  
    /* parse URI string */
  
-@@ -758,10 +758,6 @@
+@@ -759,10 +759,6 @@
        strcat (query, values);
        strcat (query, ")");
  
@@ -263,7 +214,7 @@ Index: flow-tools-0.67/src/flow-export.c
        if (mysql_real_query(&mysql, query, strlen(query)) != 0) 
          fterr_warnx("mysql_real_query(): %s", mysql_error(&mysql));
  
-@@ -871,12 +867,12 @@
+@@ -872,12 +868,12 @@
    PGconn     *conn;
    PGresult   *res;
  
@@ -282,7 +233,7 @@ Index: flow-tools-0.67/src/flow-export.c
  
    /* parse URI string */
  
-@@ -929,10 +925,6 @@
+@@ -930,10 +926,6 @@
        strcat (query, values);
        strcat (query, ")");
  
@@ -293,110 +244,30 @@ Index: flow-tools-0.67/src/flow-export.c
        res = PQexec(conn, query);
        if (!res || PQresultStatus(res) != PGRES_COMMAND_OK) {
          PQclear(res);
-Index: flow-tools-0.67/lib/support.c
---- flow-tools-0.67/lib/support.c.orig	2003-02-13 03:38:43 +0100
-+++ flow-tools-0.67/lib/support.c	2004-12-17 23:17:21 +0100
-@@ -500,26 +500,19 @@
- int write_pidfile(int pid, char *file, u_int16 port)
- {
-   int fd, len;
--  char str[16], *c;
-+  char str[16];
-   
--  if (!(c = (char*)malloc(strlen(file)+16)))
--    return -1;
--
--  sprintf(c, "%s.%d", file, (int)port);
--    
-   len = sprintf(str, "%u\n", (unsigned)pid);
+Index: flow-tools-0.68/src/flow-fanout.c
+--- flow-tools-0.68/src/flow-fanout.c.orig	2005-05-10 17:52:52 +0200
++++ flow-tools-0.68/src/flow-fanout.c	2005-05-15 19:49:06 +0200
+@@ -498,7 +498,7 @@
+     /* unicast bind -- multicast support */
+     if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
+       sizeof(ftnet.loc_addr)) < 0)
+-      fterr_err(1, "bind(loc_addr)");
++      fterr_err(1, "bind(%s)", inet_ntoa(ftnet.loc_addr.sin_addr));
  
--  if ((fd = open(c, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
--    fterr_warn("open(%s)", c);
--    free (c);
-+  if ((fd = open(file, O_WRONLY|O_CREAT|O_TRUNC, 0644)) < 0 ) {
-+    fterr_warn("open(%s)", file);
-     return -1; 
-   }
+   } /* not multicast group */
  
+@@ -511,7 +511,7 @@
+   /* unicast bind -- no multicast support */
+   if (bind(ftnet.fd, (struct sockaddr*)&ftnet.loc_addr,
+     sizeof(ftnet.loc_addr)) < 0)
+-    fterr_err(1, "bind(loc_addr)");
++    fterr_err(1, "bind(%s)", inet_ntoa(ftnet.loc_addr.sin_addr));
  
-   if (write(fd, str, len) != len) {
--    fterr_warn("write(%s)", c);
-+    fterr_warn("write(%s)", file);
-     close (fd);
--    free (c);
-     return -1;
-   }
+ #endif /* IP_ADD_MEMBERSHIP */
  
-Index: flowextract-2.5/hosts.c
---- flowextract-2.5/hosts.c.orig	2003-04-28 20:22:02.000000000 +0200
-+++ flowextract-2.5/hosts.c	2004-12-23 14:15:53.786366142 +0100
-@@ -24,7 +24,7 @@
- static int hnc_init = 0;
- static unsigned long hit = 0, miss = 0, coll = 0;
- 
--sigusr1()
-+void sigusr1(int sig)
- {
-      printf("Hit/Miss: %lu/%lu, Collisions: %lu\n",
- 	    hit, miss,coll);
-Index: flowextract-2.5/timeval.c
---- flowextract-2.5/timeval.c.orig	2003-04-28 20:22:02.000000000 +0200
-+++ flowextract-2.5/timeval.c	2004-12-23 14:15:04.349213600 +0100
-@@ -1,3 +1,4 @@
-+#include <time.h>
- #include <sys/time.h>
- #include <ftlib.h>
- 
-@@ -6,8 +7,10 @@
- {
-      struct tm *tm;
-      static char buf[50];
-+     time_t t;
- 
--     tm = localtime(&tp.secs);
-+     t = (time_t)tp.secs;
-+     tm = localtime(&t);
- 
-      sprintf(buf, "%02d/%02d/%04d %02d:%02d:%02d",
-              tm->tm_mon+1,
-Index: flowextract-2.5/timesub.c
---- flowextract-2.5/timesub.c.orig	2003-04-28 20:22:02.000000000 +0200
-+++ flowextract-2.5/timesub.c	2004-12-23 14:12:10.194290425 +0100
-@@ -8,6 +8,7 @@
- 
- */
- #include <sys/types.h>
-+#include <time.h>
- #include <sys/time.h>
- #include "timesub.h"
- 
-Index: flowextract-2.5/interp.c
---- flowextract-2.5/interp.c.orig	2003-04-28 20:22:02.000000000 +0200
-+++ flowextract-2.5/interp.c	2004-12-23 14:14:33.287259341 +0100
-@@ -9,6 +9,7 @@
- */
- #include <stdio.h>
- #include <sys/types.h>
-+#include <time.h>
- #include <sys/time.h>
- #include <ftlib.h>
- #include "extract.h"
-@@ -107,9 +108,11 @@
-                break;
- 	  case TIME:
- 	       if(!rectime){
-+            time_t t;
-                     ftt = ftltime(genrec->sysUpTime, genrec->unix_secs,
-                                   genrec->unix_nsecs, genrec->First);
--		    tmb = localtime(&ftt.secs);
-+            t = (time_t)ftt.secs;
-+		    tmb = localtime(&t);
- 		    rectime = tmb->tm_hour*3600 + tmb->tm_min*60 + tmb->tm_sec;
- 	       }
- 	       return rectime;
 Index: flowextract-2.5/grammar.y
---- flowextract-2.5/grammar.y.orig	2003-04-28 20:22:02.000000000 +0200
-+++ flowextract-2.5/grammar.y	2004-12-23 14:10:36.294498083 +0100
+--- flowextract-2.5/grammar.y.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/grammar.y	2005-05-15 19:45:32 +0200
 @@ -25,6 +25,9 @@
  #include "timesub.h"
  #include "stdunix.h"
@@ -421,3 +292,70 @@ Index: flowextract-2.5/grammar.y
       parse_error = 1;
  }
  
+Index: flowextract-2.5/hosts.c
+--- flowextract-2.5/hosts.c.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/hosts.c	2005-05-15 19:45:32 +0200
+@@ -24,7 +24,7 @@
+ static int hnc_init = 0;
+ static unsigned long hit = 0, miss = 0, coll = 0;
+ 
+-sigusr1()
++void sigusr1(int sig)
+ {
+      printf("Hit/Miss: %lu/%lu, Collisions: %lu\n",
+ 	    hit, miss,coll);
+Index: flowextract-2.5/interp.c
+--- flowextract-2.5/interp.c.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/interp.c	2005-05-15 19:45:32 +0200
+@@ -9,6 +9,7 @@
+ */
+ #include <stdio.h>
+ #include <sys/types.h>
++#include <time.h>
+ #include <sys/time.h>
+ #include <ftlib.h>
+ #include "extract.h"
+@@ -107,9 +108,11 @@
+                break;
+ 	  case TIME:
+ 	       if(!rectime){
++            time_t t;
+                     ftt = ftltime(genrec->sysUpTime, genrec->unix_secs,
+                                   genrec->unix_nsecs, genrec->First);
+-		    tmb = localtime(&ftt.secs);
++            t = (time_t)ftt.secs;
++		    tmb = localtime(&t);
+ 		    rectime = tmb->tm_hour*3600 + tmb->tm_min*60 + tmb->tm_sec;
+ 	       }
+ 	       return rectime;
+Index: flowextract-2.5/timesub.c
+--- flowextract-2.5/timesub.c.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/timesub.c	2005-05-15 19:45:32 +0200
+@@ -8,6 +8,7 @@
+ 
+ */
+ #include <sys/types.h>
++#include <time.h>
+ #include <sys/time.h>
+ #include "timesub.h"
+ 
+Index: flowextract-2.5/timeval.c
+--- flowextract-2.5/timeval.c.orig	2003-04-28 20:22:02 +0200
++++ flowextract-2.5/timeval.c	2005-05-15 19:45:32 +0200
+@@ -1,3 +1,4 @@
++#include <time.h>
+ #include <sys/time.h>
+ #include <ftlib.h>
+ 
+@@ -6,8 +7,10 @@
+ {
+      struct tm *tm;
+      static char buf[50];
++     time_t t;
+ 
+-     tm = localtime(&tp.secs);
++     t = (time_t)tp.secs;
++     tm = localtime(&t);
+ 
+      sprintf(buf, "%02d/%02d/%04d %02d:%02d:%02d",
+              tm->tm_mon+1,

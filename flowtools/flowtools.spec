@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_flowtools   0.67
+%define       V_flowtools   0.68
 %define       V_flowextract 2.5
 %define       V_cflow       1.051
 
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20050218
+Release:      20050515
 
 #   package options
 %option       with_fsl   yes
