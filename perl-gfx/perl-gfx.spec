@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050506
+Release:      20050515
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -76,8 +76,8 @@ AutoReqProv:  no
     }
     prog perl-gfx:Postscript-Simple = {
         version   = %{V_ps_simple}
-        url       = http://www.cpan.org/modules/by-module/Image/
-        regex     = Postscript-Simple-(__VER__)\.tar\.gz
+        url       = http://www.cpan.org/modules/by-module/PostScript/
+        regex     = PostScript-Simple-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
