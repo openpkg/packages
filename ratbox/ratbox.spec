@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_server   2.1.1
+%define       V_server   2.1.2
 %define       V_services 1.0snap20050503
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050508
+Release:      20050515
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
@@ -67,12 +67,12 @@ AutoReqProv:  no
     prog ratbox = {
         version   = %{V_server}
         url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/
-        regex     = ircd-ratbox-(__VER__)\.tar\.gz
+        regex     = ircd-ratbox-(__VER__)\.tgz
     }
     prog ratbox:services = {
         version   = %{V_services}
         url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/
-        regex     = ratbox-services-(__VER__)\.tar\.gz
+        regex     = ratbox-services-(__VER__)\.tgz
     }
 
 %prep
