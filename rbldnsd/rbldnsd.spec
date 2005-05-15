@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      0.993.1
-Release:      20041018
+Version:      0.995
+Release:      20050515
 
 #   package options
 %option       with_fsl    yes
 
 #   list of sources
-Source0:      http://www.corpit.ru/mjt/rbldnsd/rbldnsd-%{version}.tar.gz
+Source0:      http://www.corpit.ru/mjt/rbldnsd/rbldnsd_%{version}.tar.gz
 Source1:      rc.rbldnsd
 Source3:      fsl.rbldnsd
 Source4:      rbldnsd.zones
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog rbldnsd = {
         version   = %{version}
         url       = http://www.corpit.ru/mjt/rbldnsd/
-        regex     = rbldnsd-(__VER__)\.tar\.gz
+        regex     = rbldnsd_(__VER__)\.tar\.gz
     }
 
 %prep
