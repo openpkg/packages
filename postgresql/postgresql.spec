@@ -25,7 +25,7 @@
 #   package versions
 %define       V_postgresql      8.0.3
 %define       V_libpqpp         4.0
-%define       V_libpqxx         2.5.0
+%define       V_libpqxx         2.5.2
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.00.0101
 %define       V_slony1          1.0.5
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050506
+Release:      20050515
 
 #   package options
 %option       with_server    yes
@@ -68,8 +68,7 @@ Source7:      http://pgfoundry.org/frs/download.php/180/pgcluster-%{V_pgcluster}
 Source8:      rc.postgresql
 Source9:      pg_migrate
 Patch0:       postgresql.patch
-Patch1:       postgresql.patch.libpqxx
-Patch2:       postgresql.patch.slony1
+Patch1:       postgresql.patch.slony1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -149,7 +148,6 @@ AutoReqProv:  no
 %if "%{with_cxx}" == "yes"
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %patch -p0 -d libpqxx-%{V_libpqxx} -P 1
     case "%{l_platform -t}" in
         *-sunos* )
             %{l_shtool} subst \
@@ -171,7 +169,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_slony1}" == "yes"
     %setup -q -T -D -a 5
-    %patch -p0 -d slony1-%{V_slony1} -P 2
+    %patch -p0 -d slony1-%{V_slony1} -P 1
 %endif
 %if "%{with_pgpool}" == "yes"
     %setup -q -T -D -a 6
