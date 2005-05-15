@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist 0.9.3-rc2
+%define       V_opkg 0.9.3rc2
+
 #   package information
 Name:         php-eaccelerator
 Summary:      Zend/PHP Accelerator
@@ -32,14 +36,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      0.9.2a
-Release:      20041229
+Version:      %{V_opkg}
+Release:      20050515
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/eaccelerator/eaccelerator-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/eaccelerator/eaccelerator-%{V_dist}.tar.gz
 Patch0:       php-eaccelerator.patch
 
 #   build information
@@ -66,13 +70,13 @@ AutoReqProv:  no
 
 %track
     prog php-eaccelerator = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/eaccelerator/
         regex     = eaccelerator-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n eaccelerator
+    %setup -q -n eaccelerator-%{V_dist}
     %patch -p0
 
 %build
