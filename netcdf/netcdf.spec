@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      %{V_major}%{V_minor}
-Release:      20050323
+Release:      20050515
 
 #   list of sources
 Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{V_major}-%{V_minor}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog netcdf = {
         version   = %{version}
         url       = ftp://ftp.unidata.ucar.edu/pub/netcdf/
-        regex     = netcdf-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = netcdf-(\d+\.\d+\.\d+(-p\d+)?)\.tar\.gz
     }
 
 %prep
