@@ -353,7 +353,7 @@ if (grep { $_ eq "configure" } @steps_run) {
     }
 
     #   fixate Makefile.PL
-    &runcmd("chmod -R u+rw Makefile.PL");
+    &runcmd("chmod u+rw Makefile.PL");
     &runcmd("cp Makefile.PL Makefile.PL.orig");
     &runcmd("sed -e \"s:\\\$^X:'$perlwrap':g\" <Makefile.PL.orig >Makefile.PL");
 
