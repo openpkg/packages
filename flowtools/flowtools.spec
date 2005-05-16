@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20050515
+Release:      20050516
 
 #   package options
 %option       with_fsl   yes
@@ -126,7 +126,7 @@ AutoReqProv:  no
       export CC="%{l_cc}"
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS="%{l_cppflags}"
-      export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+      export LDFLAGS="-L../lib %{l_ldflags} %{l_fsl_ldflags}"
       export LIBS="%{l_fsl_libs}"
 %if "%{with_mysql}" == "yes"
       LDFLAGS="$LDFLAGS %{l_ldflags mysql}"
