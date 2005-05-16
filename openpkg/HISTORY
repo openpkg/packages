@@ -2,6 +2,7 @@
 2005
 ====
 
+20050516 upgrade to cURL 7.14.0
 20050513 upgrade to latest CVS snapshot of GNU shtool to support IBM OS/400 PASE
 20050513 upgrade to latest version 20050513 of GNU config.* scripts
 20050405 upgrade to cURL 7.13.2
