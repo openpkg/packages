@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.1.2
-%define       V_services 1.0snap20050503
+%define       V_services 1.0snap20050516
 
 #   package information
 Name:         ratbox
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050515
+Release:      20050516
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
@@ -45,6 +45,7 @@ Source1:      ftp://ftp.openpkg.org/sources/CPY/ratbox/ratbox-services-%{V_servi
 Source2:      rc.ratbox
 Source3:      ratbox-server.conf
 Source4:      ratbox-services.conf
+Source5:      ratbox-resv.conf
 Patch0:       ratbox.patch
 
 #   build information
@@ -102,32 +103,32 @@ AutoReqProv:  no
           --enable-zlib \
           --with-zlib-path=%{l_prefix} \
           --enable-small-net \
-          --enable-shared-modules
+          --enable-shared-modules \
+          --enable-services
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
     #   build IRC services
     ( cd ratbox-services
       %{l_shtool} subst \
-          -e 's;PREFIX "/services.conf";"%{l_prefix}/etc/ratbox/services.conf";' \
-          -e 's;PREFIX "/services.pid";"%{l_prefix}/var/ratbox/services.pid";' \
-          -e 's;LOG_DIR "/services.log";"%{l_prefix}/var/ratbox/services.log";' \
-          -e 's;PREFIX "/services.db";"%{l_prefix}/var/ratbox/services.db";' \
-          -e 's;PREFIX "/help/";"%{l_prefix}/share/ratbox/services/help/";' \
+          -e 's;ratbox-services\.conf;services.conf;' \
+          -e 's;ratbox-services\.pid;services.pid;' \
+          -e 's;ratbox-services\.log;services.log;' \
+          -e 's;ratbox-services\.db;services.db;' \
           include/config.h
-      LIBS=""
-      case "%{l_platform -t}" in
-          *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
-      esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
-      LIBS="$LIBS" \
       ./configure \
           --prefix=%{l_prefix} \
+          --sbindir=%{l_prefix}/bin \
+          --sysconfdir=%{l_prefix}/etc/ratbox \
+          --with-logdir=%{l_prefix}/var/ratbox \
+          --with-rundir=%{l_prefix}/var/ratbox \
+          --with-helpdir=%{l_prefix}/share/ratbox/services \
           --with-sqlite=%{l_prefix}
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
@@ -155,15 +156,21 @@ AutoReqProv:  no
          $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/server.motd
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/ircd.8 \
          $RPM_BUILD_ROOT%{l_prefix}/man/man8/ratbox-ircd.8
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc
+      mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
+          $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/server.conf.sample
     ) || exit $?
 
     #   install IRC services
     ( cd ratbox-services
-      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services
-      mv  $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/ratbox-services \
-          $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-services
-      rmdir $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/logs
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       find $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services -type d -print | xargs chmod 755
+      mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
+          $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/services.conf.sample
+      mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/schema.txt \
+          $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
+      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
     ) || exit $?
 
     #   post-adjust installation
@@ -172,14 +179,10 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/*
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/*
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/var/ratbox
 
     #   install default configuration
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/server.conf.sample
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/example.conf \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/services.conf.sample
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/*
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ratbox-server.conf} \
@@ -187,6 +190,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ratbox-services.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/services.conf
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE ratbox-resv.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/resv.conf
     ( echo "Welcome to the Example IRC service"
       echo "running on server irc.example.com."
     ) >$RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/server.motd
