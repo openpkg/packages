@@ -38,10 +38,11 @@
 
 %quarterly -u @l_rusr@
     rcService inn enable yes || exit 0
-    rcService inn active yes && exit 0
+    rcService inn active no  && exit 0
     rcService inn_nntpsend enable yes && @l_prefix@/bin/nntpsend || true
 
 %daily -u @l_rusr@
     rcService inn enable yes || exit 0
+    rcService inn active no  && exit 0
     @l_prefix@/libexec/inn/news.daily expireover lowmark delayrm
 

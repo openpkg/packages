@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.2
-Release:      20041224
+Release:      20050517
 
 #   package options
 %option       with_fsl  yes
