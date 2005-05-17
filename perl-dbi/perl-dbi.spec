@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050514
+Release:      20050517
 
 #   package options
 %option       with_dbd_sqlite  no
@@ -260,7 +260,7 @@ AutoReqProv:  no
       case "%{l_platform -t}" in
           i?86-linux* )
               ;;
-          sun*-sunos* )
+          sun*-sunos* | ix86-sunos* )
               #   OpenPKG builds with gcc in 32-bit mode by default
               %{l_shtool} subst \
                    -e 's;demo_rdbms\.mk;demo_rdbms32.mk;g' \
