@@ -79,7 +79,7 @@
 %define       V_regexp_assemble          0.15
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
-%define       V_path_class               0.10
+%define       V_path_class               0.11
 %define       V_anydata                  0.10
 %define       V_ootools                  1.79
 %define       V_clone                    0.17
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050506
+Release:      20050517
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
