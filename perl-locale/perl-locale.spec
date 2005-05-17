@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl                         5.8.6
 %define       V_i18n_langtags                0.35
-%define       V_encode                       2.09
+%define       V_encode                       2.10
 %define       V_encode_newlines              0.03
 %define       V_encode_registry              0.12
 %define       V_libintl_perl                 1.11
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050514
+Release:      20050517
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
