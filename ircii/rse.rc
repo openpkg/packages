@@ -110,14 +110,47 @@ alias oops {
     msg $0 $alias.oops
 }
 
+#   Convenience Attention Checking
+set exec_protection off
+^assign alias.attention.mode off
+^assign alias.attention.event echo *** ATTENTION, PLEASE! ***
+alias attention {
+    if ([$0] == [on]) {
+        ^assign alias.attention.mode on
+    }
+    if ([$0] == [off]) {
+        ^assign alias.attention.mode off
+    }
+    if ([$0] == [event]) {
+        ^assign alias.attention.event $1-
+    }
+    echo *** Attention: mode ${alias.attention.mode}, event ${alias.attention.event}
+}
+alias __attention_check {
+    if ([$alias.attention.mode] == [on]) {
+        if (   [$0] == [${N}:]          \
+            || match(${N}    $*) != [0] \
+            || match(${N},   $*) != [0] \
+            || match(${N};   $*) != [0] \
+            || match(${N}.   $*) != [0] \
+            || match(${N}:   $*) != [0] \
+            || match(${N}!   $*) != [0] \
+            || match(${N}\\? $*) != [0] ) {
+            $alias.attention.event
+            ^assign alias.attention.mode off
+            timer 10 ^assign alias.attention.mode on
+        }
+    }
+}
+
 #   Display Formatting
 set lastlog 1000
 set input_prompt >\ 
 on ^send_public   * echo $lformat(8 $N:) $1-
-on ^public        * echo $lformat(8 $0:) $2-
+on ^public        * echo $lformat(8 $0:) $2-;__attention_check $2-
 on ^send_msg      * echo ${N} -> $0: $1-
-on ^public_other  * echo $1 <- $0: $2-
-on ^public_msg    * echo $1 <- $0: $2-
+on ^public_other  * echo $1 <- $0: $2-;__attention_check $2-
+on ^public_msg    * echo $1 <- $0: $2-;__attention_check $2-
 on ^msg           * echo $N <- $0: $1-
 on ^msg_group     * echo $1 <- $0: $2-
 on ^send_notice   * echo ${N} ~> $0: $1-
