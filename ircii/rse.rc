@@ -87,7 +87,20 @@ bind meta8-L  parse_command list -wide -name
 bind meta8-n  parse_command names *
 bind meta8-N  parse_command names
 
+#   Emotions Commands
+bind ^B parse_command blink
+bind ^G parse_command grin
+bind ^T parse_command hmmm
+bind ^F parse_command freeze
+alias blink me winks. \;-)
+alias grin me grins. :-)
+alias hmmm me thinks, hmmm... :-|
+alias freeze me freezes! :-\(
+
 #   Convenience Commands
+alias h+ ^set hold_mode on
+alias h- ^set hold_mode off
+alias shutup ignore $0 all
 alias unset set -$0
 alias unalias alias -$0
 alias ! exec $*
@@ -156,6 +169,14 @@ on ^msg_group     * echo $1 <- $0: $2-
 on ^send_notice   * echo ${N} ~> $0: $1-
 on ^public_notice * echo $1 <~ $0: $2-
 on ^notice        * echo $1 <~ $0: $2-
+alias __set_continued_line_prefix {
+    ^assign alias.prefix $lformat(10 \ )
+    set continued_line $alias.prefix
+    ^assign -alias.prefix
+}   
+__set_continued_line_prefix
+set beep off
+set beep_on_msg msg notice
 
 #   Server Auto-Reconnect
 on ^disconnect * timer 10 server 0
