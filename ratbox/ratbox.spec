@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.1.2
-%define       V_services 1.0snap20050518
+%define       V_services 1.0snap20050519
 
 #   package information
 Name:         ratbox
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050518
+Release:      20050519
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
