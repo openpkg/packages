@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 0.9.3-rc2
-%define       V_opkg 0.9.3rc2
+%define       V_dist 0.9.3
+%define       V_opkg 0.9.3
 
 #   package information
 Name:         php-eaccelerator
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050515
+Release:      20050519
 
 #   package options
 %option       with_apache  yes
