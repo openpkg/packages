@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      3.1.3
-Release:      20050415
+Version:      3.2.0
+Release:      20050520
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
@@ -41,13 +41,16 @@ Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lft
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, readline, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline, libiconv, openssl
+PreReq:       readline, libiconv, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    LFTP is a full-featured interactive FTP and HTTP command-line client.
+    LFTP is a full-featured interactive FTP, SFTP and HTTP/HTTPS
+    command-line client.
 
 %track
     prog lftp = {
@@ -70,7 +73,9 @@ AutoReqProv:  no
         --srcdir=$srcdir \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/lftp \
-        --without-included-readline
+        --without-included-readline \
+        --with-openssl=%{l_prefix} \
+        --without-gnutls
     %{l_make} %{l_mflags -O}
 
 %install
