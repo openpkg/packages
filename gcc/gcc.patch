@@ -1,6 +1,7 @@
---- config.guess.orig	Thu Jan 30 23:32:36 2003
-+++ config.guess	Wed Feb  5 09:54:43 2003
-@@ -188,7 +188,7 @@
+Index: config.guess
+--- config.guess.orig	2004-02-22 15:44:23 +0100
++++ config.guess	2005-05-20 09:23:59 +0200
+@@ -189,7 +189,7 @@
  		release='-gnu'
  		;;
  	    *)
@@ -9,9 +10,21 @@
  		;;
  	esac
  	# Since CPU_TYPE-MANUFACTURER-KERNEL-OPERATING_SYSTEM:
+Index: gcc/config/alpha/osf.h
+--- gcc/config/alpha/osf.h.orig	2004-07-17 23:18:49 +0200
++++ gcc/config/alpha/osf.h	2005-05-20 09:23:59 +0200
+@@ -79,7 +79,7 @@
+    constructor and call-frame data structures are not accidentally
+    overridden.  */
+ #define LINK_SPEC  \
+-  "-G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
++  "-oldstyle_liblookup %{!o:-o a.out} -G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
+    %{!static:%{shared:-shared -hidden_symbol _GLOBAL_*} \
+    %{!shared:-call_shared}} %{pg} %{taso} %{rpath*}"
+ 
 Index: gcc/config/i386/sol2.h
 --- gcc/config/i386/sol2.h.orig	2004-06-14 19:34:11 +0200
-+++ gcc/config/i386/sol2.h	2004-07-03 09:33:44 +0200
++++ gcc/config/i386/sol2.h	2005-05-20 09:23:59 +0200
 @@ -79,3 +79,7 @@
  	fprintf ((FILE), "\n");				\
        }							\
@@ -20,9 +33,10 @@ Index: gcc/config/i386/sol2.h
 +#undef DEFAULT_PCC_STRUCT_RETURN
 +#define DEFAULT_PCC_STRUCT_RETURN 1
 +
---- gcc/system.h.orig	2003-08-23 20:03:05.000000000 +0200
-+++ gcc/system.h	2003-09-03 20:02:11.000000000 +0200
-@@ -314,10 +314,6 @@
+Index: gcc/system.h
+--- gcc/system.h.orig	2004-03-16 00:22:47 +0100
++++ gcc/system.h	2005-05-20 09:23:59 +0200
+@@ -315,10 +315,6 @@
  extern char *strstr (const char *, const char *);
  #endif
  
@@ -33,29 +47,3 @@ Index: gcc/config/i386/sol2.h
  #if defined (HAVE_DECL_MALLOC) && !HAVE_DECL_MALLOC
  extern void *malloc (size_t);
  #endif
-Index: gcc/config/alpha/osf.h
---- gcc/config/alpha/osf.h.orig	2003-12-12 02:19:23.000000000 +0100
-+++ gcc/config/alpha/osf.h	2004-04-26 21:25:14.000000000 +0200
-@@ -79,7 +79,7 @@
-    constructor and call-frame data structures are not accidentally
-    overridden.  */
- #define LINK_SPEC  \
--  "-G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
-+  "-oldstyle_liblookup %{!o:-o a.out} -G 8 %{O*:-O3} %{!O*:-O1} -S %{static:-non_shared} \
-    %{!static:%{shared:-shared -hidden_symbol _GLOBAL_*} \
-    %{!shared:-call_shared}} %{pg} %{taso} %{rpath*}"
- 
-Index: gcc/config/freebsd-spec.h
---- gcc/config/freebsd-spec.h.orig	2004-03-02 23:34:55 +0100
-+++ gcc/config/freebsd-spec.h	2005-01-25 15:11:51 +0100
-@@ -132,8 +132,8 @@
- #if FBSD_MAJOR >= 5
- #define FBSD_LIB_SPEC "							\
-   %{!shared:								\
--    %{!pg: %{pthread:-lc_r} -lc}					\
--    %{pg:  %{pthread:-lc_r_p} -lc_p}					\
-+    %{!pg: %{pthread:-lpthread} -lc}					\
-+    %{pg:  %{pthread:-lpthread_p} -lc_p}					\
-   }"
- #else
- #define FBSD_LIB_SPEC "							\
