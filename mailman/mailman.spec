@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      2.1.5
-Release:      20050501
+Release:      20050521
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/mailman/mailman-%{version}.tgz
@@ -42,6 +42,7 @@ Source2:      mailman-sendmail.m4
 Source3:      mailman-apache.conf
 Source4:      rc.mailman
 Patch0:       mailman.patch
+Patch1:	      http://www.gnu.org/software/mailman/CAN-2005-0202.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +72,7 @@ AutoReqProv:  no
     %setup -q
     %setup -q -D -T -a 1
     %patch -p0
+    %patch -p0 -d Mailman/Cgi -P 1
 
 %build
     #   configure package

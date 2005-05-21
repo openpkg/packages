@@ -34,22 +34,6 @@ Index: Mailman/Archiver/pipermail.py
              key = article.threadKey, article.msgid
  
              self.database.setThreadKey(arch, key, article.msgid)
-Index: Mailman/Cgi/private.py
---- Mailman/Cgi/private.py.orig	2003-02-08 08:13:50 +0100
-+++ Mailman/Cgi/private.py	2005-04-30 09:07:16 +0200
-@@ -39,10 +39,8 @@
- 
- def true_path(path):
-     "Ensure that the path is safe by removing .."
--    path = path.replace('../', '')
--    path = path.replace('./', '')
--    return path[1:]
--
-+    parts = [x for x in path.split('/') if x not in ('.', '..')]
-+    return '/'.join(parts)[1:]
- 
- 
- def guess_type(url, strict):
 Index: Mailman/Commands/cmd_subscribe.py
 --- Mailman/Commands/cmd_subscribe.py.orig	2002-11-21 06:37:25 +0100
 +++ Mailman/Commands/cmd_subscribe.py	2005-04-30 09:07:16 +0200
@@ -1598,3 +1582,15 @@ Index: templates/uk/private.html
  <FORM METHOD=POST ACTION="%(action)s/">
  %(message)s
    <TABLE WIDTH="100%%" BORDER="0" CELLSPACING="4" CELLPADDING="5">
+Index: Mailman/HTMLFormatter.py
+--- Mailman/HTMLFormatter.py	2003-09-29 08:01:22.000000000 -0700
++++ Mailman/HTMLFormatter.py	2005-03-14 09:59:23.324177386 -0800
+@@ -43,7 +43,7 @@
+         realname = self.real_name
+         hostname = self.host_name
+         listinfo_link  = Link(self.GetScriptURL('listinfo'), realname).Format()
+-        owner_link = Link('mailto:' + self.GetOwnerEmail(), ownertext).Format()
++        owner_link = Link('mailto:' + self.GetOwnerEmail(), realname + '-owner').Format()
+         innertext = _('%(listinfo_link)s list run by %(owner_link)s')
+         return Container(
+             '<hr>',
