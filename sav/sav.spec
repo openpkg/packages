@@ -23,6 +23,7 @@
 ##
 
 #   package version
+%define       V_engine   3.2.07.095
 %define       V_ides_maj 3
 %define       V_ides_min 93
 
@@ -36,8 +37,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
-Version:      %{V_ides_maj}.%{V_ides_min}
-Release:      20050429
+Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
+Release:      20050522
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{version}-freebsd.elf.tar.Z
