@@ -36,7 +36,7 @@
         -A -X \
         -s ${hclnfsd_aclfile} \
         -l ${hclnfsd_logfile} \
-        -p ${hclnfsd_pidfile} \
+        -P ${hclnfsd_pidfile} \
         ${hclnfsd_flags}
 
 %stop -p 900 -u @l_susr@
