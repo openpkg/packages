@@ -207,15 +207,14 @@ Index: Net-Patricia-1.010/libpatricia/patricia.h
     int num_active_node;		/* for debug purpose */
  } patricia_tree_t;
  
-Index: Net-Packet-2.03/Makefile.PL
---- Net-Packet-2.03/Makefile.PL.orig	2005-01-16 18:02:02 +0100
-+++ Net-Packet-2.03/Makefile.PL	2005-02-10 12:30:38 +0100
-@@ -3,34 +3,6 @@
- 
+Index: Net-Packet-2.04/Makefile.PL
+--- Net-Packet-2.04/Makefile.PL.orig	2005-05-22 21:08:20 +0200
++++ Net-Packet-2.04/Makefile.PL	2005-05-23 19:39:05 +0200
+@@ -1,33 +1,5 @@
  use ExtUtils::MakeMaker;
  
 -die("*** Microsoft Windows not supported\n")
--   if $^O =~ /win/i;
+-   if $^O =~ /windows|win32/i;
 -die("*** Big endian architectures not supported yet\n")
 -   if unpack("h*", pack("s", 1)) =~ /01/;
 -
@@ -245,7 +244,7 @@ Index: Net-Packet-2.03/Makefile.PL
  WriteMakefile(
     NAME          => 'Net::Packet',
     VERSION_FROM  => 'Packet.pm',
-@@ -40,7 +12,6 @@
+@@ -36,7 +8,6 @@
        IO::Interface      => 0,
        Net::Pcap          => '0.04',
        Net::IPv6Addr      => 0,
