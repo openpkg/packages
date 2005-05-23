@@ -2,6 +2,7 @@
 2005
 ====
 
+20050523 search 'rpmmacros' file (not hidden) in '.openpkg' directory
 20050521 upgrade to latest version 20050521 of GNU config.* scripts
 20050518 add feature to search '.rpmmacros' file in '.openpkg' directory
 20050516 upgrade to cURL 7.14.0
