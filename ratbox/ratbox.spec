@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.1.2
-%define       V_services 1.0snap20050519
+%define       V_services 1.0beta3
 
 #   package information
 Name:         ratbox
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050519
+Release:      20050523
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/ratbox/ratbox-services-%{V_services}.tar.gz
+Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
 Source2:      rc.ratbox
 Source3:      ratbox-server.conf
 Source4:      ratbox-services.conf
@@ -109,7 +109,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   build IRC services
-    ( cd ratbox-services
+    ( cd ratbox-services-%{V_services}
       %{l_shtool} subst \
           -e 's;ratbox-services\.conf;services.conf;' \
           -e 's;ratbox-services\.pid;services.pid;' \
@@ -163,7 +163,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install IRC services
-    ( cd ratbox-services
+    ( cd ratbox-services-%{V_services}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       find $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services -type d -print | xargs chmod 755
       mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
