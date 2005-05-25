@@ -28,7 +28,7 @@
 %define       V_archive_tar         1.24
 %define       V_archive_zip         1.14
 %define       V_expect              1.15
-%define       V_storable            2.14
+%define       V_storable            2.15
 %define       V_ipc_sharelite       0.09
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
@@ -61,7 +61,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050503
+Release:      20050525
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
