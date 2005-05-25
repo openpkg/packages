@@ -82,7 +82,7 @@
 %define       V_path_class               0.11
 %define       V_anydata                  0.10
 %define       V_ootools                  1.79
-%define       V_clone                    0.17
+%define       V_clone                    0.18
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.00
 %define       V_data_page_pageset        1.02
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050520
+Release:      20050525
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
