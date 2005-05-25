@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.0.2
-Release:      20050206
+Version:      5.1.0
+Release:      20050525
 
 #   list of sources
 Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
