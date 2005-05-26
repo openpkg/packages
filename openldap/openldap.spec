@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.26
-Release:      20050428
+Release:      20050526
 
 #   package options
 %option       with_fsl   yes
@@ -90,6 +90,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;ln -s;ln;g' \
         -e 's;-ldb42;-ldb;g' \
+        -e 's;-ldb43;-ldb;g' \
         -e 's;<db\.h>;"db.h";g' \
         configure
 %if "%{with_sasl}" == "yes"
