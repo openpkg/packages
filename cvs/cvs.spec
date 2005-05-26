@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050504
+Release:      20050526
 
 #   package options
 %option       with_fsl         yes
@@ -126,7 +126,8 @@ AutoReqProv:  no
         --without-krb4 \
         --without-gssapi \
         --enable-encryption \
-        --enable-server
+        --enable-server \
+        --disable-nls
     rm -rf zlib
     %{l_make} %{l_mflags}
 
