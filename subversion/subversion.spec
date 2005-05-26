@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist   1.1.4
-%define       V_opkg   1.1.4
-%define       V_tools  20050305
+%define       V_dist   1.2.0
+%define       V_opkg   1.2.0
+%define       V_tools  20050525
 
 #   package information
 Name:         subversion
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050407
+Release:      20050526
 
 #   package options
 %option       with_cvs2svn  no
@@ -248,8 +248,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion
     %{l_shtool} install -c -m 644 \
-        doc/book/book/svn-book.html \
-        doc/book/book/svn-book.pdf \
+        doc/book/svn-book.html \
+        doc/book/svn-book.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion/
 
 %if "%{with_cvs2svn}" == "yes"
