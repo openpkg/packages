@@ -62,8 +62,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl, slang, libidn
-PreReq:       openssl, slang, libidn
+BuildPreReq:  openssl, slang, libidn, libiconv
+PreReq:       openssl, slang, libidn, libiconv
 AutoReq:      no
 AutoReqProv:  no
 Provides:     mutt
@@ -142,8 +142,6 @@ Provides:     mutt
 
 %build
     #   configure for particular platform
-    echo 'am_cv_func_iconv=no' >config.cache
-    echo 'ac_cv_header_iconv_h=no' >>config.cache
     options=''
     case "%{l_platform -t}" in
         *-freebsd* ) options="--enable-flock --disable-fcntl" ;;
@@ -153,7 +151,6 @@ Provides:     mutt
     CPPFLAGS="%{l_cppflags libidn .}" \
     LDFLAGS="-Limap %{l_ldflags}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mutt \
         --with-docdir=%{l_prefix}/share/mutt \
@@ -169,8 +166,7 @@ Provides:     mutt
 %endif
         --enable-buffy-size \
         --disable-warnings \
-        --without-iconv \
-        --without-wc-funcs \
+        --with-iconv \
         --disable-nls \
         $options
 
