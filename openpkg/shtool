@@ -2706,6 +2706,7 @@ platform )
                             fi
                             ;;
                         debian      ) n="Debian[ GNU/Linux]"        ;;
+                        ubuntu      ) n="Ubuntu[ GNU/Linux]"        ;;
                         fedora      ) n="<Fedora> Core[ GNU/Linux]" ;;
                         suse        ) n="SuSE[ Linux]"              ;;
                         mandrake    ) n="Mandrake[ Linux]"          ;;
@@ -2875,7 +2876,7 @@ platform )
             if [ -x /usr/bin/oslevel ]; then
                 os_level=`/usr/bin/oslevel`
             else
-                os_level="`uname -r`.`uname -v`"
+                os_level="`uname -v`.`uname -r`"
             fi
             os_level=`echo "${os_level}" |\
                       sed -e 's;^\([0-9][0-9]*\.[0-9][0-9]*\)\(\.[0-9][0-9]*\)\(.*\)$;<\1>\2[\3];' \
@@ -2883,7 +2884,7 @@ platform )
             AT="${cpu_arch}"
             AP="${AT}"
             AC="${AP}"
-            ST="[IBM ]AIX ${os_level}"
+            ST="[IBM ]<AIX >${os_level}"
             SP="${ST}"
             case "${os_level}" in
                 [12]* ) SC="SVR2" ;;
