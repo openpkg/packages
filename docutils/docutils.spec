@@ -24,7 +24,7 @@
 
 #   package information
 Name:         docutils
-Summary:      Set of tools for processing plain-text docs into HTML, LaTeX, etc.
+Summary:      Toolset for Plain-Text to HTML/LaTeX Translation
 URL:          http://docutils.sourceforge.net/
 Vendor:       David Goodger et al.
 Packager:     OpenPKG
@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Text
 License:      PD with exceptions
-Version:      0.3.7
-Release:      20050301
+Version:      0.3.9
+Release:      20050527
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/docutils/docutils-%{version}.tar.gz
