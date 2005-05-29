@@ -7,8 +7,8 @@ side) without having to adjust the system and/or user environment (on
 the server side).
 
 Index: session.c
---- session.c.orig	2005-03-06 12:38:52 +0100
-+++ session.c	2005-03-12 07:49:15 +0100
+--- session.c.orig	2005-04-21 11:50:55 +0200
++++ session.c	2005-05-29 10:04:45 +0200
 @@ -66,6 +66,10 @@
  #include "ssh-gss.h"
  #endif

@@ -1,6 +1,6 @@
 Index: servconf.c
---- servconf.c.orig	2005-03-01 11:24:33 +0100
-+++ servconf.c	2005-03-12 07:50:20 +0100
+--- servconf.c.orig	2005-03-14 13:08:12 +0100
++++ servconf.c	2005-05-29 10:05:23 +0200
 @@ -102,6 +102,15 @@
  	options->authorized_keys_file2 = NULL;
  	options->num_accept_env = 0;
@@ -135,7 +135,7 @@ Index: servconf.c
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
 --- servconf.h.orig	2005-01-20 00:57:56 +0100
-+++ servconf.h	2005-03-12 07:49:44 +0100
++++ servconf.h	2005-05-29 10:05:23 +0200
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -171,8 +171,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
---- session.c.orig	2005-03-06 12:38:52 +0100
-+++ session.c	2005-03-12 07:49:44 +0100
+--- session.c.orig	2005-04-21 11:50:55 +0200
++++ session.c	2005-05-29 10:05:23 +0200
 @@ -112,6 +112,15 @@
  
  static int is_child = 0;
@@ -267,7 +267,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2003-10-15 07:50:43 +0200
-+++ sftp-server.8	2005-03-12 07:49:44 +0100
++++ sftp-server.8	2005-05-29 10:05:23 +0200
 @@ -41,6 +41,20 @@
  .Cm Subsystem
  option.
@@ -291,7 +291,7 @@ Index: sftp-server.8
  .Sh SEE ALSO
 Index: sftp-server.c
 --- sftp-server.c.orig	2004-07-17 06:07:42 +0200
-+++ sftp-server.c	2005-03-12 07:49:44 +0100
++++ sftp-server.c	2005-05-29 10:05:23 +0200
 @@ -31,6 +31,13 @@
  #define get_string(lenp)		buffer_get_string(&iqueue, lenp);
  #define TRACE				debug
@@ -634,8 +634,8 @@ Index: sftp-server.c
  			} else if (len < 0) {
  				error("read error");
 Index: sshd_config.5
---- sshd_config.5.orig	2005-03-01 11:24:34 +0100
-+++ sshd_config.5	2005-03-12 07:49:44 +0100
+--- sshd_config.5.orig	2005-03-31 13:33:51 +0200
++++ sshd_config.5	2005-05-29 10:05:23 +0200
 @@ -421,6 +421,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
@@ -687,7 +687,7 @@ Index: sshd_config.5
  .Nm sshd
 Index: sshd_config
 --- sshd_config.orig	2005-01-20 00:57:56 +0100
-+++ sshd_config	2005-03-12 07:49:44 +0100
++++ sshd_config	2005-05-29 10:05:23 +0200
 @@ -102,3 +102,14 @@
  
  # override default of no subsystems

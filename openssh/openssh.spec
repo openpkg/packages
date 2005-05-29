@@ -22,8 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: with_ldap currently broken due to upgrades
+
 #   package versions
-%define       V_base        4.0
+%define       V_base        4.1
 %define       V_portable    p1
 %define       V_watchdog    4.0p1
 %define       V_ldap_base   3.7.1p2
@@ -41,7 +43,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20050312
+Release:      20050529
 
 #   package options
 %option       with_fsl          yes
@@ -148,7 +150,7 @@ AutoReqProv:  no
     %{l_patch} -p0 -b <openssh-%{V_watchdog}-watchdog.patch
 %endif
 %if "%{with_ldap}" == "yes"
-    %{l_gzip} -d -c %{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch} | %{l_patch} -p0 -b
+    %{l_patch} -p1 -b <%{SOURCE ldappubkey-ossh%{V_ldap_base}-%{V_ldap_vers2}.patch}
 %endif
 %if "%{with_sftplogging}" == "yes"
     %patch -p0 -P 5
