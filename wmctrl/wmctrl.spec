@@ -30,10 +30,10 @@ Vendor:       Tomas Styblo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      1.07
-Release:      20050216
+Release:      20050530
 
 #   list of sources
 Source0:      http://sweb.cz/tripie/utils/wmctrl/dist/wmctrl-%{version}.tar.gz

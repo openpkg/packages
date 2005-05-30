@@ -30,10 +30,10 @@ Vendor:       Karl J. Runge
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      0.7.1
-Release:      20050224
+Release:      20050530
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz

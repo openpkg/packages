@@ -36,10 +36,10 @@ Vendor:       The X.Org Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        X11
+Group:        XWindow
 License:      X11
 Version:      6.8.2
-Release:      20050226
+Release:      20050530
 
 #   package options
 %option       with_static  yes

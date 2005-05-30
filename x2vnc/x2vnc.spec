@@ -30,10 +30,10 @@ Vendor:       Fredrik Hubinette
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      1.6.1
-Release:      20040920
+Release:      20050530
 
 #   list of sources
 Source0:      http://fredrik.hubbe.net/x2vnc/x2vnc-%{version}.tar.gz
