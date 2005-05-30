@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Compression
 License:      GPL
-Version:      1.08
-Release:      20040207
+Version:      2.00
+Release:      20050530
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/lzo \
+        --includedir=%{l_prefix}/include \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
