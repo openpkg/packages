@@ -34,7 +34,7 @@
 Name:         yum
 Summary:      Automatic RPM Updater and Installer
 URL:          http://linux.duke.edu/projects/yum/
-Vendor:       Seth VIDAL
+Vendor:       Seth Vidal
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
