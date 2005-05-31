@@ -38,13 +38,13 @@ ident (pop3.)/.+ q{
     }
 };
 
-ident (timsieved)/.+ q{
+ident (sieve)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/imapd/log/timsieved.log",
+            path="@l_prefix@/var/imapd/log/sieve.log",
             perm=0644
         )
     }
