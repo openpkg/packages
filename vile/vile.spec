@@ -45,7 +45,8 @@
 %define       V_patch19 s
 %define       V_patch20 t
 %define       V_patch21 u
-%define       V_patchL  %{V_patch21}
+%define       V_patch22 v
+%define       V_patchL  %{V_patch22}
 
 #   package information
 Name:         vile
@@ -58,7 +59,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20050525
+Release:      20050531
 
 #   package options
 %option       with_x11   no
@@ -87,6 +88,7 @@ Patch18:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch18}
 Patch19:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch19}.patch.gz
 Patch20:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch20}.patch.gz
 Patch21:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch21}.patch.gz
+Patch22:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch22}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -119,7 +121,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21
+    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
