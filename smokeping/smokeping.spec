@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.0rc4
-Release:      20050515
+Version:      2.0rc5
+Release:      20050601
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
