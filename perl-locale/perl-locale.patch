@@ -1,6 +1,6 @@
-Index: gettext-1.04/Makefile.PL
---- gettext-1.04/Makefile.PL.orig	2005-01-31 00:30:22 +0100
-+++ gettext-1.04/Makefile.PL	2005-02-06 13:09:56 +0100
+Index: gettext-1.05/Makefile.PL
+--- gettext-1.05/Makefile.PL.orig	2005-01-31 00:30:22 +0100
++++ gettext-1.05/Makefile.PL	2005-02-06 13:09:56 +0100
 @@ -7,6 +7,7 @@
  } else {
  	$cc = $Config{'cc'};
