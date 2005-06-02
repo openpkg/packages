@@ -29,11 +29,11 @@ URL:          http://www.webdav.org/neon/
 Vendor:       Joe Orton
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Web
 License:      LGPL
 Version:      0.25.0
-Release:      20050424
+Release:      20050602
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
