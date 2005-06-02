@@ -33,7 +33,10 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.2.9
-Release:      20050528
+Release:      20050602
+
+#   package options
+%option       with_cgi  no
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
@@ -43,8 +46,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig, perl-openpkg >= 5.8.3-20040126
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  perl, png, zlib, libart, freetype, cgilib
-PreReq:       perl, png, zlib, libart, freetype, cgilib
+BuildPreReq:  perl, png, zlib, libart, freetype
+PreReq:       perl, png, zlib, libart, freetype
+%if "%{with_cgi}" == "yes"
+BuildPreReq:  cgilib, pkgconfig
+PreReq:       cgilib
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,7 +91,12 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --disable-shared \
         --enable-local-libpng \
-        --enable-local-zlib
+        --enable-local-zlib \
+%if "%{with_cgi}" == "yes"
+        --enable-rrdcgi
+%else
+        --disable-rrdcgi
+%endif
 
     #   build package
     %{l_make} %{l_mflags}
@@ -109,11 +121,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared install
 
     #   strip down installation hierarchy
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/contrib
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/html
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/shared/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   post-process Perl part
