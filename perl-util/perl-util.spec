@@ -33,7 +33,7 @@
 %define       V_class_loader             2.03
 %define       V_class_makemethods        1.01
 %define       V_class_methodmaker        2.07
-%define       V_class_returnvalue        0.52
+%define       V_class_returnvalue        0.53
 %define       V_class_xpath              1.4
 %define       V_class_autouse            1.17
 %define       V_class_accessor           0.19
@@ -81,7 +81,7 @@
 %define       V_memoize                  1.01
 %define       V_path_class               0.11
 %define       V_anydata                  0.10
-%define       V_ootools                  1.79
+%define       V_ootools                  2
 %define       V_clone                    0.18
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.00
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050525
+Release:      20050602
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
