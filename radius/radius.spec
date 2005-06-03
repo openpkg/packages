@@ -33,16 +33,17 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.3
-Release:      20041123
+Release:      20050603
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
 Source1:      rc.radius
+Patch0:       radius.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline
 PreReq:       readline
@@ -65,16 +66,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    case "%{l_platform -t}" in
-        *-sunos5.6 )
-            %{l_shtool} subst \
-                -e 's;socklen_t;int;g' \
-                radiusd/radiusd.c
-            ;;
-    esac
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -89,7 +85,8 @@ AutoReqProv:  no
         --without-server-guile \
         --enable-snmp \
         --disable-pam \
-        --disable-nls
+        --disable-nls \
+        --disable-shared
     %{l_shtool} subst \
         -e "s;/var/log;%{l_prefix}/var/radius/log;g" \
         -e "s;/var/run;%{l_prefix}/var/radius/run;g" \
