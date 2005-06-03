@@ -23,7 +23,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                 5.8.6
+%define       V_perl                 5.8.7
 %define       V_tk                   804.027
 %define       V_tk_tiff              0.09
 %define       V_tk_jpeg              2.014
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050511
+Release:      20050603
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
