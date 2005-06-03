@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20050425
-Release:      20050602
+Release:      20050603
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       awk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
