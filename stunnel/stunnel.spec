@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.10
-Release:      20050423
+Release:      20050603
 
 #   package options
 %option       with_fsl  yes
@@ -100,6 +100,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/stunnel
+    %{l_shtool} subst \
+        -e 's;uname | grep SunOS;false;g' \
+        tools/Makefile
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} </dev/null
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
