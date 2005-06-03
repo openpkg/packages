@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050526
+Release:      20050603
 
 #   package options
 %option       with_cvs2svn  no
@@ -123,7 +123,7 @@ AutoReqProv:  no
 
     #   patch: fix installation of APR
     %{l_shtool} subst \
-        -e '/^<Layout apr>/,/<\/Layout>/{ s;\(^[ 	]*prefix:\).*$;\1 %{l_prefix}; ;s;\(^[ 	]*sysconfdir:\).*$;\1 %{l_prefix}/etc/subversion; }' \
+        -e '/^<Layout apr>/,/<\/Layout>/{ s!\(^[ 	]*prefix:\).*$!\1 %{l_prefix}!; s!\(^[ 	]*sysconfdir:\).*$!\1 %{l_prefix}/etc/subversion!; }' \
         apr/config.layout \
         apr-util/config.layout
 
