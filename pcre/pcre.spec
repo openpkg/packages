@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      LGPL
 Version:      5.0
-Release:      20040914
+Release:      20050603
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's;-L. -lpcre;libpcre.la;' \
-        Makefile.in
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
