@@ -57,6 +57,7 @@ Source5:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date
 Source6:      http://www.cpan.org/modules/by-module/Benchmark/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Time/Time-modules-%{V_time_modules}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Time/Time-TAI64-%{V_time_tai64}.tar.gz
+Patch0:       perl-time.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -137,6 +138,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %patch -p0
 
 %build
 
