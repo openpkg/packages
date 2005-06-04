@@ -67,16 +67,6 @@ bind meta7-9  parse_command window swap 9
 bind meta7-0  parse_command window swap 10
 bind meta7-C  parse_command clear all
 
-#   Shorthands for Services Communication
-alias gl msg global $0-
-alias al msg alis $0-
-alias ns msg nickserv $0-
-alias us msg userserv $0-
-alias cs msg chanserv $0-
-alias os msg operserv $0-
-alias ob msg operbot $0-
-alias js msg jupeserv $0-
-
 #   Convenience Keystrokes
 bind ^X       meta8_character
 bind meta8-q  parse_command quit

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20050518
+Release:      20050604
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz

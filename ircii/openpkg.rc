@@ -251,6 +251,21 @@ alias __session_step4 {
     join
 }
 
+#   Shorthands for Services Communication
+alias gl msg global $0-
+alias al msg alis $0-
+alias ns msg nickserv $0-
+alias us msg userserv $0-
+alias cs msg chanserv $0-
+alias os msg operserv $0-
+alias ob msg operbot $0-
+alias js msg jupeserv $0-
+
+#   Shorthands for Bot Communication
+alias se msg secretary $0-
+alias st msg steward $0-
+alias vo msg voter $0-
+
 #   End of Configuration
 ^set display on
 
