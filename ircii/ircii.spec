@@ -40,6 +40,7 @@ Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
 Source1:      ircii.pl
 Source2:      openpkg.rc
 Source3:      rse.rc
+Patch0:       ircii.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure program
