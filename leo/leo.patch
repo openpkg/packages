@@ -1,0 +1,15 @@
+Index: leo
+--- leo.orig	2005-04-18 12:46:37 +0200
++++ leo	2005-06-05 13:25:52 +0200
+@@ -518,11 +518,6 @@
+   }
+ }
+ 
+-print "$copy_c" if $highlight;
+-print "\n     Fetched by leo $version via http://dict.leo.org/";
+-print "\n     Copyright  ©  LEO  Dictionary Team 1995-2005";
+-print "\n     [leo] GPL Copyleft © Thomas Linden 2000-2005\n\n";
+-print "$default_c" if $highlight;
+ 
+ 
+ 
