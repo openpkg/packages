@@ -217,6 +217,9 @@ alias log {
     set log $0
 }
 
+#   Convenience LEO dictionary interface (via the "leo" CLI)
+/alias leo exec leo '$*' | sed -e '1,2d' -e '30,$$d' -e 's/^/::: LEO: /'
+
 #   End of Configuration
 ^set display on
 
