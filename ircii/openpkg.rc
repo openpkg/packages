@@ -247,8 +247,7 @@ alias __session_step4 {
     window refnum main
     window balance
     echo ::: session: established.
-    list
-    join
+    ^msg STEWARD who
 }
 
 #   Shorthands for Services Communication
