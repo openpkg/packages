@@ -1,7 +1,27 @@
 Index: leo
 --- leo.orig	2005-04-18 12:46:37 +0200
-+++ leo	2005-06-05 13:25:52 +0200
-@@ -518,11 +518,6 @@
++++ leo	2005-06-05 13:42:12 +0200
+@@ -34,8 +34,8 @@
+ #
+ my $highlight = 1;
+ my $default_c = "\033[0m";    # reset default terminal color
+-my $bold_c    = "\033[0;34m"; # blue color
+-my $copy_c    = "\033[0;35m"; # copyright message color (green)
++my $bold_c    = "\033[0;1m";  # bold text
++my $blue_c    = "\033[0;34m"; # blue color
+ 
+ my $ip        = "dict.leo.org";
+ my $port      = "80";
+@@ -511,18 +511,13 @@
+     # dict entry
+     $entry->{left} =~ s/^(.*)$/$1 . " " x ($maxsize - length($1))/e;
+     if ($highlight) {
+-      $entry->{left}  =~ s/(\Q$string\E)/$bold_c . $1 . $default_c/ei;
+-      $entry->{right} =~ s/(\Q$string\E)/$bold_c . $1 . $default_c/ei;
++      $entry->{left}  =~ s/(\Q$string\E)/$blue_c . $1 . $default_c/ei;
++      $entry->{right} =~ s/(\Q$string\E)/$blue_c . $1 . $default_c/ei;
+     }
+     print $entry->{left} . $entry->{right} . "\n";
    }
  }
  
