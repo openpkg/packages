@@ -52,7 +52,7 @@
 %define       V_tar      1.15.1
 %define       V_bash     3.0
 %define       V_uuid     1.2.0
-%define       V_config   20050521
+%define       V_config   20050606
 
 #   package information
 Name:         openpkg
@@ -73,10 +73,10 @@ Source1:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{V_uuid}.tar.gz
 Source2:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{V_gzip}.tar
 Source3:      ftp://alpha.gnu.org/gnu/patch/patch-%{V_patch}.tar.gz
 Source4:      ftp://ftp.gnu.org/gnu/tar/tar-%{V_tar}.tar.gz
-Source5:      ftp://ftp.gnu.org/gnu/bash/bash-%{V_bash}.tar.gz
+Source5:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_bash}.tar.gz
 Source6:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{V_config}.tar.gz
 Source7:      ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
-Source8:      ftp://sources.redhat.com/pub/bzip2/v102/bzip2-%{V_bzip2}.tar.gz
+Source8:      http://www.bzip.org/%{V_bzip2}/bzip2-%{V_bzip2}.tar.gz
 Source9:      http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
 Source10:     http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
 Source11:     http://www.zlib.net/zlib-%{V_zlib}.tar.gz
@@ -159,14 +159,12 @@ Provides:     OpenPKG
 %track
     prog openpkg:bash = {
         version   = %{V_bash}
-        url       = ftp://ftp.gnu.org/gnu/bash/
+        url       = ftp://ftp.cwru.edu/pub/bash/
         regex     = bash-(__VER__)\.tar\.gz
     }
     prog openpkg:bzip2 = {
         version   = %{V_bzip2}
-        url       = ftp://sources.redhat.com/pub/bzip2/
-        regex     = v(\d+)
-        url       = ftp://sources.redhat.com/pub/bzip2/v__NEWVER__/
+        url       = http://www.bzip.org/downloads.html
         regex     = bzip2-(__VER__)\.tar\.gz
     }
     prog openpkg:curl = {
@@ -217,6 +215,11 @@ Provides:     OpenPKG
         version   = %{V_config}
         url       = ftp://ftp.openpkg.org/sources/CPY/config/
         regex     = config-(__VER__)\.tar\.gz
+    }
+    prog openpkg:beecrypt = {
+        version   = %{V_beecrypt}
+        url       = http://prdownloads.sourceforge.net/beecrypt/
+        regex     = beecrypt-(__VER__)\.tar\.gz
     }
 
 %prep

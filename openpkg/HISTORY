@@ -2,6 +2,9 @@
 2005
 ====
 
+20050606 fix and enhance various vendor file trackings
+20050606 upgrade to latest version 20050606 of GNU config.* scripts
+20050606 upgrade to GNU bzip2 to fix security issues
 20050527 upgrade to latest CVS snapshot of GNU shtool to correctly support IBM AIX
 20050523 search 'rpmmacros' file (not hidden) in '.openpkg' directory
 20050521 upgrade to latest version 20050521 of GNU config.* scripts
