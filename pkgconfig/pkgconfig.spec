@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      0.17.2
-Release:      20050503
+Release:      20050606
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkgconfig-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       pkgconfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2
-PreReq:       OpenPKG, openpkg >= 20040130, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
