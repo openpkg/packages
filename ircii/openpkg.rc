@@ -265,6 +265,10 @@ alias se msg secretary $0-
 alias st msg steward $0-
 alias vo msg voter $0-
 
+#   Additional Shorthands
+alias last msg secretary log $C last $*
+alias match msg secretary log $C match $*
+
 #   End of Configuration
 ^set display on
 
