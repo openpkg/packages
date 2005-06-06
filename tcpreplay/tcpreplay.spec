@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      BSD-style
-Version:      2.3.3
-Release:      20050211
+Version:      2.3.4
+Release:      20050606
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
