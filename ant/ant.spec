@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real  1.6.4
-%define       V_opkg  1.6.4
+%define       V_real  1.6.5
+%define       V_opkg  1.6.5
 
 #   package information
 Name:         ant
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20050519
+Release:      20050607
 
 #   package options
 %option       with_docs  no
