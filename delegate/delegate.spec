@@ -33,12 +33,13 @@ Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      8.11.4
-Release:      20050520
+Release:      20050607
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
 Source1:      rc.delegate
 Source2:      delegated.cf
+Patch0:       delegate.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n delegate%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_OWNER[ 	]\{1,\}=\).*$;\1 "%{l_rusr}/%{l_rgrp}"\;;' \
         -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_ETCDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/etc/delegate"\;;' \
@@ -99,7 +101,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/delegate \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
-        $RPM_BUILD_ROOT%{l_prefix}/share/delegate
+        $RPM_BUILD_ROOT%{l_prefix}/share/delegate/docs
     %{l_shtool} mkdir -f -p -m 700 \
         $RPM_BUILD_ROOT%{l_prefix}/var/delegate/act \
         $RPM_BUILD_ROOT%{l_prefix}/var/delegate/adm \
@@ -110,7 +112,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         src/delegated $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-        doc/Manual.htm $RPM_BUILD_ROOT%{l_prefix}/share/delegate/manual.html
+        doc/Manual.htm $RPM_BUILD_ROOT%{l_prefix}/share/delegate/docs/manual.html
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
