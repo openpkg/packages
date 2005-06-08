@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.9.4
-Release:      20050415
+Version:      1.5.9.5
+Release:      20050608
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz
