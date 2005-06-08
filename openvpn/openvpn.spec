@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050522
+Release:      20050608
 
 #   package options
 %option       with_fsl  yes
@@ -132,6 +132,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.openvpn} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   create run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openvpn
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
