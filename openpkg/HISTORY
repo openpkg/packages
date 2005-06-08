@@ -2,7 +2,8 @@
 2005
 ====
 
-20050607 add first cut for AIX port: rpm patches
+20050608 part 2 of AIX port: RPM patches
+20050607 part 1 of AIX port: RPM patches
 20050606 fix and enhance various vendor file trackings
 20050606 upgrade to latest version 20050606 of GNU config.* scripts
 20050606 upgrade to GNU bzip2 to fix security issues
