@@ -1,10 +1,13 @@
-Index: sipsak.h
 --- sipsak.h.orig	2005-04-11 22:27:12.000000000 +0200
-+++ sipsak.h	2005-06-08 19:50:50.459523361 +0200
-@@ -50,6 +50,10 @@
++++ sipsak.h	2005-06-09 00:50:50.821701000 +0200
+@@ -50,6 +50,14 @@
  # include <string.h>
  #endif
-
+ 
++#if defined (__SVR4) && defined (__sun)
++#include <signal.h>
++#endif
++
 +#ifdef HAVE_NETDB_H
 +#include <netdb.h>
 +#endif
