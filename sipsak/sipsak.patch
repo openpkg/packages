@@ -1,0 +1,14 @@
+Index: sipsak.h
+--- sipsak.h.orig	2005-04-11 22:27:12.000000000 +0200
++++ sipsak.h	2005-06-08 19:50:50.459523361 +0200
+@@ -50,6 +50,10 @@
+ # include <string.h>
+ #endif
+
++#ifdef HAVE_NETDB_H
++#include <netdb.h>
++#endif
++
+ #ifdef HAVE_SYS_PARAM_H
+ # define FQDN_SIZE   MAXHOSTNAMELEN + 1
+ #else

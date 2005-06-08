@@ -24,7 +24,7 @@
 
 #   package information
 Name:         sipsak
-Summary:      SIP swiss army knife
+Summary:      SIP Swiss Army Knife
 URL:          http://www.sipsak.org/
 Vendor:       Nils Ohlmeier
 Packager:     OpenPKG
@@ -37,17 +37,24 @@ Release:      20050608
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{version}.tar.gz
+Patch0:       sipsak.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    sipsak is the most badly packaged program in the OpenPKG world.
+    Sipsak is a small comand line tool for developers and administrators
+    of Session Initiation Protocol (SIP) applications. It can be used
+    for some simple tests on SIP applications and devices, including
+    sending OPTIONS requests, sending text files with SIP requests,
+    traceroute, user location test, flooding test, etc.
 
 %track
     prog sipsak = {
@@ -58,12 +65,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
