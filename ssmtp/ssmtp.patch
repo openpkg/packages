@@ -18,7 +18,7 @@ Index: arpadate.c
  
  	/* RFC822 format string borrowed from GNU shellutils date.c */
 -	const char *format = "%a, %_d %b %Y %H:%M:%S %z";
-+#ifdef __SUNOS__
++#ifdef __sun
 +	const char *format = "%a, %d %b %Y %H:%M:%S %Z";
 +#else
 +	const char *format = "%a, %d %b %Y %H:%M:%S %z";
