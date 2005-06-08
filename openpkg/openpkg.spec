@@ -393,6 +393,7 @@ Provides:     OpenPKG
         Linux/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         SunOS/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
         UnixWare/*) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
+        AIX/*     ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin:/usr/ccs/bin" ;;
         Darwin/*  ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         OSF1/V5.* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         HP-UX/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
@@ -404,6 +405,7 @@ Provides:     OpenPKG
         Linux/*   ) l_build_ldlp="/lib:/usr/lib" ;;
         SunOS/*   ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
         UnixWare/*) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
+        AIX/*     ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
         Darwin/*  ) l_build_ldlp="/usr/lib" ;;
         OSF1/V5.* ) l_build_ldlp="/usr/lib" ;;
         HP-UX/*   ) l_build_ldlp="/usr/lib" ;;
@@ -1458,6 +1460,10 @@ Provides:     OpenPKG
                         entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
                         update="(PATH=\$PATH:/usr/sbin; pwconv)"
                         ;;
+                    AIX/* )
+                        #   intentionally do nothing here
+                        :
+                        ;;
                     OSF1/V5.* )
                         file=/etc/passwd
                         entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
@@ -1470,6 +1476,7 @@ Provides:     OpenPKG
                         ;;
                     Darwin/* )
                         #   intentionally do nothing here
+                        :
                         ;;
                 esac
                 case "$plid" in
@@ -1481,6 +1488,9 @@ Provides:     OpenPKG
                         niutil -createprop . "/users/${usr}" realname "${realname}"
                         niutil -createprop . "/users/${usr}" home     "${prefix}"
                         niutil -createprop . "/users/${usr}" shell    "${shell}"
+                        ;;
+                    AIX/* )
+                        mkuser id="${uid}" groups="${grp}" gecos="${realname}" home="${prefix}" shell="${shell}" "${usr}"
                         ;;
                     * )
                         cp $file $file.bak && \
@@ -1505,6 +1515,9 @@ Provides:     OpenPKG
                         niutil -create     . "/groups/${grp}"
                         niutil -createprop . "/groups/${grp}" gid   "${gid}"
                         niutil -createprop . "/groups/${grp}" users "${usr}"
+                        ;;
+                    AIX/* )
+                        mkgroup id="${gid}" users="${usr}" "${grp}"
                         ;;
                     * )
                         #   add entry to group database
@@ -1777,6 +1790,29 @@ Provides:     OpenPKG
                     ) || exit $?
                 fi
                 ;;
+            AIX/* )
+                if [ ! -f /etc/init.d/${name} ]; then
+                    #   install transfer script
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
+                    ) >/etc/init.d/${name}
+                    chmod 755 /etc/init.d/${name}
+                    #   create corresponding symbolic links
+                    ( cd /etc/rc.d
+                      ln -s ../../init.d/${name} rc2.d/S99${name}
+                      ln -s ../../init.d/${name} rc0.d/K00${name}
+                      ln -s ../../init.d/${name} rc1.d/K00${name}
+                    ) || exit $?
+                fi
+                ;;
             OSF1/V5.* )
                 if [ ! -f /sbin/init.d/${name} ]; then
                     #   install transfer script
@@ -1917,7 +1953,7 @@ Provides:     OpenPKG
                     fi
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* | AIX/* )
                 exists=`crontab -l | grep "$prefix/etc/rc"`
                 if [ ".$exists" = . ]; then
                     EDITOR=/tmp/vipw.$$
@@ -2129,6 +2165,9 @@ Provides:     OpenPKG
                         ( PATH="$PATH:/usr/sbin"; pwconv ) || exit $?
                         rm -f /etc/passwd.bak >/dev/null 2>&1
                         ;;
+                    AIX/* )
+                        rmuser -p "${usr}"
+                        ;;
                     OSF1/V5.* )
                         cp /etc/passwd /etc/passwd.bak && \
                         grep -v "^${usr}:" /etc/passwd.bak >/etc/passwd
@@ -2160,6 +2199,9 @@ Provides:     OpenPKG
                 case "$plid" in
                     Darwin/* )
                         niutil -destroy . "/groups/${grp}"
+                        ;;
+                    AIX/* )
+                        rmgroup "${grp}"
                         ;;
                     * )
                         cp /etc/group /etc/group.bak && \
@@ -2259,6 +2301,12 @@ Provides:     OpenPKG
                 rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
                 rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
                 ;;
+            AIX/* )
+                rm -f /etc/init.d/${name} >/dev/null 2>&1
+                rm -f /etc/rc2.d/S99${name} >/dev/null 2>&1
+                rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
+                rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
+                ;;
             OSF1/V5.* )
                 rm -f /sbin/init.d/${name} >/dev/null 2>&1
                 rm -f /sbin/rc3.d/S99${name} >/dev/null 2>&1
@@ -2310,7 +2358,7 @@ Provides:     OpenPKG
                     fi
                 fi
                 ;;
-            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* )
+            SunOS/5.* | OSF1/V5.* | NetBSD/* | HP-UX/* | UnixWare/* | AIX/* )
                 EDITOR=/tmp/vipw.$$
                 VISUAL="$EDITOR"
                 export EDITOR
