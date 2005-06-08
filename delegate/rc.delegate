@@ -59,9 +59,9 @@
         -z ${delegate_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${delegate_log_prolog}" \
         -E "${delegate_log_epilog}; rc delegate restart" \
-        @l_prefix@/var/delegate/abort.log" \
-        @l_prefix@/var/delegate/common.log" \
-        @l_prefix@/var/delegate/error.log" \
-        @l_prefix@/var/delegate/proto.log" \
-        @l_prefix@/var/delegate/trace.log"
+        "@l_prefix@/var/delegate/abort.log" \
+        "@l_prefix@/var/delegate/common.log" \
+        "@l_prefix@/var/delegate/error.log" \
+        "@l_prefix@/var/delegate/proto.log" \
+        "@l_prefix@/var/delegate/trace.log"
 
