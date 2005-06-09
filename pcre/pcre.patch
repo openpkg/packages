@@ -1,0 +1,18 @@
+--- Makefile.in.orig	2005-06-07 10:36:38.000000000 +0200
++++ Makefile.in	2005-06-09 14:11:36.152948488 +0200
+@@ -437,9 +437,12 @@
+ @NOT_ON_WINDOWS@	       $(LIBTOOL) --mode=install $(INSTALL) libpcre.la $(DESTDIR)$(LIBDIR)/libpcre.la
+ @NOT_ON_WINDOWS@	       echo "$(LIBTOOL) --mode=install $(INSTALL) libpcreposix.la $(DESTDIR)$(LIBDIR)/libpcreposix.la"
+ @NOT_ON_WINDOWS@	       $(LIBTOOL) --mode=install $(INSTALL) libpcreposix.la $(DESTDIR)$(LIBDIR)/libpcreposix.la
+-@NOT_ON_WINDOWS@	       echo "$(LIBTOOL) --mode=install $(INSTALL) libpcrecpp.la $(DESTDIR)$(LIBDIR)/libpcrecpp.la"
+-@NOT_ON_WINDOWS@	       $(LIBTOOL) --mode=install $(INSTALL) libpcrecpp.la $(DESTDIR)$(LIBDIR)/libpcrecpp.la
+-@NOT_ON_WINDOWS@	       $(LIBTOOL) --finish $(DESTDIR)$(LIBDIR)
++@NOT_ON_WINDOWS@		( if [ -f libpcrecpp.la ] ; then \
++							echo "$(LIBTOOL) --mode=install $(INSTALL) libpcrecpp.la $(DESTDIR)$(LIBDIR)/libpcrecpp.la" ;\
++							$(LIBTOOL) --mode=install $(INSTALL) libpcrecpp.la $(DESTDIR)$(LIBDIR)/libpcrecpp.la ;\
++				 		    $(LIBTOOL) --finish $(DESTDIR)$(LIBDIR) ;\
++ 		  				  fi \
++        				)
+ 		$(mkinstalldirs) $(DESTDIR)$(INCDIR)
+ 		$(INSTALL_DATA) pcre.h $(DESTDIR)$(INCDIR)/pcre.h
+ 		$(INSTALL_DATA) $(top_srcdir)/pcreposix.h $(DESTDIR)$(INCDIR)/pcreposix.h
