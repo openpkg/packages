@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.6.10
-Release:      20040911
+Version:      2.6.12
+Release:      20050609
 
 #   list of sources
-Source0:      http://www.mhonarc.org/tar/MHonArc-%{version}.tar.gz
+Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog mhonarc = {
         version   = %{version}
-        url       = http://www.mhonarc.org/tar/
+        url       = http://www.mhonarc.org/
         regex     = MHonArc-(__VER__)\.tar\.gz
     }
 
