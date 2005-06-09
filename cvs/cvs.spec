@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050526
+Release:      20050609
 
 #   package options
 %option       with_fsl         yes
@@ -110,15 +110,21 @@ AutoReqProv:  no
 
 %build
     #   configure CVS package
+    rm -f config.cache
+    case "%{l_platform -t}" in
+        *-sunos* ) (echo "ac_cv_header_getopt_h=no"
+                    echo "ac_cv_func_getopt_long_only=no") >config.cache;;
+    esac
     CC="%{l_cc}" \
 %if "%{with_rse}" == "yes"
     CFLAGS="%{l_cflags -O} -DRSE_PATCHES" \
 %else
     CFLAGS="%{l_cflags -O}" \
 %endif
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
-    ./configure \
+    ./configure -C \
         --prefix=%{l_prefix} \
         --with-patch=%{l_prefix}/bin/patch \
         --with-tmpdir=%{l_prefix}/var/cvs/tmp \
