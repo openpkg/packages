@@ -1491,9 +1491,13 @@ Provides:     OpenPKG
                         ;;
                     AIX/* )
                         mkuser id="${uid}" gecos="${realname}" home="${prefix}" "${usr}"
+                        cp /etc/security/login.cfg /etc/security/login.cfg.bak && \
+                        sed -e "/^usw:/,/^[^ ]/s/\\( *shells =.*\\) *\$/\\1,$shell/" \
+                            </etc/security/login.cfg.bak >/etc/security/login.cfg && \
+                        rm -f /etc/security/login.cfg.bak >/dev/null 2>&1
                         #   defer both the setting of the primary group and the shell,
                         #   as they do not exist at this stage of processing.
-                        ( echo "chuser id=\"${uid}\" pgrp=\"${grp}\" shell=\"${prefix}\" \"${usr}\""
+                        ( echo "chuser pgrp=\"${grp}\" shell=\"${prefix}\" \"${usr}\""
                         ) >%{l_prefix}.pre-post-process.sh
                         ;;
                     * )
