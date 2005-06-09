@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050608
+%define       V_openpkg  20050609
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1490,7 +1490,11 @@ Provides:     OpenPKG
                         niutil -createprop . "/users/${usr}" shell    "${shell}"
                         ;;
                     AIX/* )
-                        mkuser id="${uid}" groups="${grp}" gecos="${realname}" home="${prefix}" shell="${shell}" "${usr}"
+                        mkuser id="${uid}" gecos="${realname}" home="${prefix}" "${usr}"
+                        #   defer both the setting of the primary group and the shell,
+                        #   as they do not exist at this stage of processing.
+                        ( echo "chuser id=\"${uid}\" pgrp=\"${grp}\" shell=\"${prefix}\" \"${usr}\""
+                        ) >%{l_prefix}.pre-post-process.sh
                         ;;
                     * )
                         cp $file $file.bak && \
@@ -1808,8 +1812,6 @@ Provides:     OpenPKG
                     #   create corresponding symbolic links
                     ( cd /etc/rc.d
                       ln -s ../../init.d/${name} rc2.d/S99${name}
-                      ln -s ../../init.d/${name} rc0.d/K00${name}
-                      ln -s ../../init.d/${name} rc1.d/K00${name}
                     ) || exit $?
                 fi
                 ;;
@@ -1999,6 +2001,12 @@ Provides:     OpenPKG
     fi
 
 %post
+    #   optional post-processing from "pre" section
+    if [ -f %{l_prefix}.pre-post-process.sh ]; then
+        sh %{l_prefix}.pre-post-process.sh
+        rm -f %{l_prefix}.pre-post-process.sh
+    fi
+
     #   update or initially create OpenPKG UUID configuration
     %{l_prefix}/bin/openpkg uuid update >/dev/null 2>&1 || true
 
@@ -2304,8 +2312,6 @@ Provides:     OpenPKG
             AIX/* )
                 rm -f /etc/init.d/${name} >/dev/null 2>&1
                 rm -f /etc/rc2.d/S99${name} >/dev/null 2>&1
-                rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
-                rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
                 ;;
             OSF1/V5.* )
                 rm -f /sbin/init.d/${name} >/dev/null 2>&1
