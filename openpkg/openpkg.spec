@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050609
+%define       V_openpkg  20050610
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -91,45 +91,46 @@ Source19:     beecrypt.patch
 Source20:     dot.bash_login
 Source21:     dot.bashrc
 Source22:     dot.lsyncrc
-Source23:     local.README
-Source24:     lsync
-Source25:     lsync.8
-Source26:     lsync.pod
-Source27:     make.patch
-Source28:     install.sh
-Source29:     man.sh
-Source30:     openpkg.1
-Source31:     openpkg.boot
-Source32:     openpkg.pgp
-Source33:     openpkg.pod
-Source34:     openpkg.sh
-Source35:     pod2man.sh
-Source36:     rc
-Source37:     rc.8
-Source38:     rc.conf
-Source39:     rc.func
-Source40:     rc.openpkg
-Source41:     rc.pod
-Source42:     root.README
-Source43:     rpm-config.8
-Source44:     rpm-config.pod
-Source45:     rpm-config.sh
-Source46:     rpm.patch.bugfix
-Source47:     rpm.patch.feature
-Source48:     rpm.patch.porting
-Source49:     rpm.patch.regen
-Source50:     rpmdb
-Source51:     rpmmacros
-Source52:     rpmpopt
-Source53:     rpmrc
-Source54:     rpmtool
-Source55:     rpmtool.8
-Source56:     rpmtool.pod
-Source57:     shtool
-Source58:     tar.patch
-Source59:     uuid.8
-Source60:     uuid.pod
-Source61:     uuid.sh
+Source23:     gzip.c
+Source24:     local.README
+Source25:     lsync
+Source26:     lsync.8
+Source27:     lsync.pod
+Source28:     make.patch
+Source29:     install.sh
+Source30:     man.sh
+Source31:     openpkg.1
+Source32:     openpkg.boot
+Source33:     openpkg.pgp
+Source34:     openpkg.pod
+Source35:     openpkg.sh
+Source36:     pod2man.sh
+Source37:     rc
+Source38:     rc.8
+Source39:     rc.conf
+Source40:     rc.func
+Source41:     rc.openpkg
+Source42:     rc.pod
+Source43:     root.README
+Source44:     rpm-config.8
+Source45:     rpm-config.pod
+Source46:     rpm-config.sh
+Source47:     rpm.patch.bugfix
+Source48:     rpm.patch.feature
+Source49:     rpm.patch.porting
+Source50:     rpm.patch.regen
+Source51:     rpmdb
+Source52:     rpmmacros
+Source53:     rpmpopt
+Source54:     rpmrc
+Source55:     rpmtool
+Source56:     rpmtool.8
+Source57:     rpmtool.pod
+Source58:     shtool
+Source59:     tar.patch
+Source60:     uuid.8
+Source61:     uuid.pod
+Source62:     uuid.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -424,6 +425,8 @@ Provides:     OpenPKG
     #   bootstrap GNU zip tool
     ${l_tar} xf `SOURCE gzip-%{V_gzip}.tar` 2>/dev/null || true
     ( cd gzip-%{V_gzip}
+      mv gzip.c gzip.c.orig
+      cp `SOURCE gzip.c` .
       echo "ac_cv_prog_cc_g=no" >config.cache
       case $plid in
           Darwin/* ) echo "gzip_cv_assembler=no" >>config.cache ;;
