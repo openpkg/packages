@@ -38,7 +38,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20050603
+Release:      20050610
 
 #   package options
 %option       with_cvs2svn  no
@@ -57,7 +57,7 @@ Patch0:       subversion.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, libtool, sed
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  diffutils, libxml, db, openssl, zlib, neon
 PreReq:       diffutils, libxml, db, openssl, zlib, neon
