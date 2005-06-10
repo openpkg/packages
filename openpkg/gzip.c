@@ -69,7 +69,7 @@ static char  *license_msg[] = {
  */
 
 #ifdef RCSID
-static char rcsid[] = "$Id: gzip.c,v 1.1 2005/06/10 13:51:55 ms Exp $";
+static char rcsid[] = "$Id: gzip.c,v 1.2 2005/06/10 15:25:22 rse Exp $";
 #endif
 
 #include <config.h>
@@ -946,6 +946,7 @@ local int create_outfile()
 {
     struct stat	ostat; /* stat for ofname */
     int flags = O_WRONLY | O_CREAT | O_EXCL | O_BINARY;
+    char *baseout;
 
     if (ascii && decompress) {
 	flags &= ~O_BINARY; /* force ascii text mode */
@@ -958,7 +959,6 @@ local int create_outfile()
 	}
 	/* Create the output file */
 	remove_ofname = 1;
-	char *baseout;
 	baseout = base_name(ofname);
 	strncpy(ofname, baseout, sizeof(ofname));
 	ofname[sizeof(ofname) - 1] = '\0';
