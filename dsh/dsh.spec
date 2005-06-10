@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      %{V_dsh}
-Release:      20050408
+Release:      20050610
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
@@ -73,6 +73,9 @@ AutoReqProv:  no
     %setup -q
     %setup -q -T -D -a 1
     %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     #   build libdshconfig

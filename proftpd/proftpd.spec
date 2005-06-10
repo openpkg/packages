@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.3.0rc1
-Release:      20050411
+Release:      20050610
 
 #   package options
 %option       with_ifsession  no
@@ -106,6 +106,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
     #   utils also require link with getopt
     %{l_shtool} subst \

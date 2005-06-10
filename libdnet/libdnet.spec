@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.10
-Release:      20050226
+Release:      20050610
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -63,7 +63,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    touch configure
+    %{l_shtool} subst \
+        -e '/ error: C[+]* preprocessor/{N;N;s/.*/:/;}' \
+        configure
 
 %build
     case "%{l_platform -t}" in

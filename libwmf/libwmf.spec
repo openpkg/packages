@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.3
-Release:      20040920
+Release:      20050610
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
@@ -64,7 +64,8 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e 's;-lfreetype;-lfreetype -lz;' \
-        ./configure
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \

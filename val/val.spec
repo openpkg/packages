@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20040913
+Release:      20050610
 
 #   package options
 %option       with_ex  no
@@ -74,6 +74,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
