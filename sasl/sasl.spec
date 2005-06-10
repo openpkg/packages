@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.21
-Release:      20050526
+Release:      20050610
 
 #   package options
 %option       with_fsl    yes
@@ -225,7 +225,7 @@ AutoReqProv:  no
         lib/dlopen.c
     #   post adjustment: do not pull static plugins into static library
     %{l_shtool} subst \
-        -e '/^SASL_STATIC_OBJS/s;\.\./plugins/[^ ]* *;;g' \
+        -e 's;-ln -s $(SASL_STATIC_SRCS) .;-ln ../sasldb/*.o ../plugins/*.o $(SASL_STATIC_SRCS) .;' \
         lib/Makefile
     #   post adjustment: build utils against static library
     %{l_shtool} subst \
