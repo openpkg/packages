@@ -156,7 +156,7 @@ Index: src/sysutils.c
  	loctime = localtime_r(&curtime, &tm_buf);
  
 +	/* Determine timezone offset */
-+	timezone = (time_t)((long)timegm(loctime) - (long)curtime);
++	timezone = (time_t)((long)mktime(gmtime(&curtime)) - (long)curtime);
 +
  	/* Immediately save global variable and adjust seconds to minutes: */
  	timezone_minutes	= timezone / 60;

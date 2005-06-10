@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      3.0.5
-Release:      20050331
+Release:      20050610
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz
