@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.3.0
-Release:      20050526
+Version:      1.3.1
+Release:      20050610
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gaim/gaim-%{version}.tar.bz2
