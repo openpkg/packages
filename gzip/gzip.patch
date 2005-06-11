@@ -11,9 +11,10 @@
  if test -z "`(${CPMOD-cpmod} $tmp.1 $tmp.2) 2>&1`"; then
    cpmod=${CPMOD-cpmod}
    warn=""
---- gzip.c.orig	Thu Jan 30 21:19:36 2003
-+++ gzip.c	Thu Jan 30 21:09:52 2003
-@@ -198,7 +198,7 @@
+Index: gzip.c
+--- gzip.c.orig	2005-06-11 10:02:57 +0200
++++ gzip.c	2005-06-11 10:03:02 +0200
+@@ -205,7 +236,7 @@
  DECLARE(uch, inbuf,  INBUFSIZ +INBUF_EXTRA);
  DECLARE(uch, outbuf, OUTBUFSIZ+OUTBUF_EXTRA);
  DECLARE(ush, d_buf,  DIST_BUFSIZE);
@@ -22,3 +23,21 @@
  #ifndef MAXSEG_64K
      DECLARE(ush, tab_prefix, 1L<<BITS);
  #else
+@@ -915,6 +946,7 @@
+ {
+     struct stat	ostat; /* stat for ofname */
+     int flags = O_WRONLY | O_CREAT | O_EXCL | O_BINARY;
++    char *baseout;
+ 
+     if (ascii && decompress) {
+ 	flags &= ~O_BINARY; /* force ascii text mode */
+@@ -927,6 +959,9 @@
+ 	}
+ 	/* Create the output file */
+ 	remove_ofname = 1;
++	baseout = base_name(ofname);
++	strncpy(ofname, baseout, sizeof(ofname));
++	ofname[sizeof(ofname) - 1] = '\0';
+ 	ofd = OPEN(ofname, flags, RW_USER);
+ 	if (ofd == -1) {
+ 	    progerror(ofname);
