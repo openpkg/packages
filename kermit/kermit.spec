@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040920
+Release:      20050611
 
 #   package options
 %option       with_fsl  yes
@@ -91,6 +91,9 @@ AutoReqProv:  no
         *-linux*      ) os="linux"      ;;
         *-netbsd1.5*  ) os="netbsd15"   ;;
         *-netbsd1.6*  ) os="netbsd16"   ;;
+        *-netbsd2*    ) os="netbsd2"    ;;
+        *             ) echo "ERROR: cannot determine platform" 1>&2
+                        exit 1;;
     esac
     %{l_make} %{l_mflags} -f makefile \
         CC="%{l_cc}" \
@@ -107,12 +110,12 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/kermit \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kermit/docs \
         $RPM_BUILD_ROOT%{l_prefix}/var/kermit
     %{l_make} %{l_mflags} -f makefile \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1 MANEXT=1 \
-        INFODIR=$RPM_BUILD_ROOT%{l_prefix}/share/kermit \
+        INFODIR=$RPM_BUILD_ROOT%{l_prefix}/share/kermit/docs \
         install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ckermit.ini
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
