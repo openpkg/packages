@@ -443,7 +443,7 @@
   #define GetThreadID		pthread_self
   #endif
   
-+ #ifdef __FreeBSD__
++ #if defined(__FreeBSD__) || defined(__NetBSD__)
 + #define GetThreadID		pthread_self
 + #endif
 + 
