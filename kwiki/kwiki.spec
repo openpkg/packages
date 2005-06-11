@@ -87,7 +87,7 @@
 %define       V_kwiki_cooluri               0.04
 %define       V_kwiki_datedannounce         0.01
 %define       V_kwiki_homepagepreference    0.10
-%define       V_kwiki_pagestats             0.02
+%define       V_kwiki_pagestats             0.03
 %define       V_kwiki_purple                0.02
 %define       V_kwiki_test                  0.03
 %define       V_kwiki_attachments           0.15
@@ -110,7 +110,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050602
+Release:      20050611
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
