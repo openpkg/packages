@@ -2684,7 +2684,7 @@ platform )
             if [ ".$SP" = . ]; then
                 for tagfile in x \
                     `cd /etc && \
-                    /bin/ls *[_-]release *[_-]version 2>/dev/null | \
+                    /bin/ls *[_-]release *[_-]version 2>/dev/null | sort | \
                     sed -e '/^redhat-release$/d' -e '/^lsb-release$/d'; \
                     echo redhat-release lsb-release`
                 do
@@ -2705,16 +2705,16 @@ platform )
                                 n="<R>ed <H>at <L>inux"
                             fi
                             ;;
-                        debian      ) n="Debian[ GNU/Linux]"        ;;
-                        ubuntu      ) n="Ubuntu[ GNU/Linux]"        ;;
-                        fedora      ) n="<Fedora> Core[ GNU/Linux]" ;;
-                        suse        ) n="SuSE[ Linux]"              ;;
-                        mandrake    ) n="Mandrake[ Linux]"          ;;
-                        gentoo      ) n="Gentoo[ GNU/Linux]"        ;;
-                        slackware   ) n="Slackware[ Linux]"         ;;
-                        turbolinux  ) n="TurboLinux"                ;;
-                        unitedlinux ) n="UnitedLinux"               ;;
-                        *           ) n="${n}[ GNU/Linux]"          ;;
+                        debian            ) n="Debian[ GNU/Linux]"        ;;
+                        ubuntu            ) n="Ubuntu[ GNU/Linux]"        ;;
+                        fedora            ) n="<Fedora> Core[ GNU/Linux]" ;;
+                        suse              ) n="SuSE[ Linux]"              ;;
+                        mandrake|mandriva ) n="Mandriva[ Linux]"          ;;
+                        gentoo            ) n="Gentoo[ GNU/Linux]"        ;;
+                        slackware         ) n="Slackware[ Linux]"         ;;
+                        turbolinux        ) n="TurboLinux"                ;;
+                        unitedlinux       ) n="UnitedLinux"               ;;
+                        *                 ) n="${n}[ GNU/Linux]"          ;;
                     esac
                     case "$n" in
                         *"<"*">"* ) SP="$n <$v>" ;;
