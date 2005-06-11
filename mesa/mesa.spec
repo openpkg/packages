@@ -29,11 +29,11 @@ URL:          http://www.mesa3d.org/
 Vendor:       Brian Paul
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      6.2.1
-Release:      20050324
+Release:      20050611
 
 #   package options
 %option       with_demos  no
@@ -76,9 +76,10 @@ AutoReqProv:  no
 %if "%{with_demos}" == "yes"
     %setup -q -n Mesa-%{version} -T -D -b 1
     %patch -p0 -P 1
+    files=`find . -type f -exec grep "\"\.\.\/images" {} \; -print | grep "^\.\/"`
     %{l_shtool} subst \
         -e 's;"\.\./images;"%{l_prefix}/lib/mesa/images;g' \
-        `find . -type f -exec grep "\"\.\.\/images" {} \; -print | grep "^\.\/"`
+        $files
 %endif
 
 %build
