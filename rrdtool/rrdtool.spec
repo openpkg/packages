@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.2.9
-Release:      20050602
+Release:      20050611
 
 #   package options
 %option       with_cgi  no
@@ -44,7 +44,7 @@ Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig, perl-openpkg >= 5.8.3-20040126
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  perl, png, zlib, libart, freetype
 PreReq:       perl, png, zlib, libart, freetype
