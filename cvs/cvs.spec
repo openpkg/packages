@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050609
+Release:      20050612
 
 #   package options
 %option       with_fsl         yes
@@ -121,7 +121,6 @@ AutoReqProv:  no
 %else
     CFLAGS="%{l_cflags -O}" \
 %endif
-    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure -C \
