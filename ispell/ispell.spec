@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20050504
+Release:      20050611
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz

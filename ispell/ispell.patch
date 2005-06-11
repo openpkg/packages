@@ -1,6 +1,6 @@
---- config.X.orig	Mon Jan 23 19:28:24 1995
-+++ config.X	Sun Mar 18 13:11:18 2001
-@@ -107,9 +107,6 @@
+--- config.X	10 Jun 2005 18:16:04 -0000	1.1.1.1
++++ config.X	10 Jun 2005 19:53:17 -0000
+@@ -211,9 +211,6 @@
  
  #include <sys/param.h>
  #include <sys/types.h>
@@ -10,9 +10,22 @@
  
  /*
  ** Things that normally go in a Makefile.  Define these just like you
---- ispell.c.orig	2004-05-19 18:07:49.552575166 +0200
-+++ ispell.c	2004-05-19 18:08:46.017820502 +0200
-@@ -494,6 +494,11 @@
+--- exp_table.c	10 Jun 2005 18:16:05 -0000	1.1.1.1
++++ exp_table.c	10 Jun 2005 19:54:09 -0000
+@@ -36,8 +36,8 @@
+ 
+     e->size = 0;
+     e->max_size = 1;
+-    e->exps = malloc (e->size * sizeof (*e->exps));
+-    e->flags = malloc (e->size * sizeof (*e->flags) * MASKSIZE);
++    e->exps = malloc (e->max_size * sizeof (*e->exps));
++    e->flags = malloc (e->max_size * sizeof (*e->flags) * MASKSIZE);
+     e->orig_word = orig_word;
+     }
+ 
+--- ispell.c	10 Jun 2005 18:16:05 -0000	1.1.1.1
++++ ispell.c	10 Jun 2005 19:53:17 -0000
+@@ -507,6 +507,11 @@
  #else /* MINIMENU */
  		    (void) printf ("\t!MINIMENU\n");
  #endif /* MINIMENU */
@@ -22,5 +35,5 @@
 +		    (void) printf ("\t!NO8BIT\n");
 +#endif /* NO8BIT */
  		    (void) printf ("\tMINWORD = %d\n", MINWORD);
- 		    (void) printf ("\tMSDOS_BINARY_OPEN = 0x%x\n",
- 		      (unsigned int) MSDOS_BINARY_OPEN);
+ #ifdef MSDOS
+ 		    (void) printf ("\tMSDOS\n");
