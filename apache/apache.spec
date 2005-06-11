@@ -52,7 +52,7 @@
 %define       V_mod_relocate       1.0
 %define       V_mod_security       1.8.7
 %define       V_mod_dosevasive     1.10
-%define       V_suphp              0.5.2
+%define       V_suphp              0.6.0
 
 #   package information
 Name:         apache
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050514
+Release:      20050611
 
 #   package options (suexec related)
 %option       with_suexec               yes
