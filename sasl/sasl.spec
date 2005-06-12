@@ -218,7 +218,7 @@ AutoReqProv:  no
     #   post adjustment: trust me, libtool, I know what I am doing
     %{l_shtool} subst \
         -e 's;^\(deplibs_check_method=\).*;\1"pass_all";' \
-        -e 's;\(eval libobjs=.*$whole_archive_flag_spec.*\)$;wl= \1;' \
+        -e 's/\(eval libobjs=.*$whole_archive_flag_spec.*\)$/case $archive_cmds in \\$LD* ) wl= ;; esac; \1/' \
         libtool
     #   post adjustment: do not reference static plugins
     %{l_shtool} subst \
