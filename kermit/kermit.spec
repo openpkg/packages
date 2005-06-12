@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050611
+Release:      20050612
 
 #   package options
 %option       with_fsl  yes
@@ -88,7 +88,7 @@ AutoReqProv:  no
         *-sunos5.7*   ) os="solaris7g"  ;;
         *-sunos5.8*   ) os="solaris8g"  ;;
         *-sunos*      ) os="solaris2xg" ;;
-        *-linux*      ) os="linux"      ;;
+        *-linux*      ) os="linuxnc"    ;;
         *-netbsd1.5*  ) os="netbsd15"   ;;
         *-netbsd1.6*  ) os="netbsd16"   ;;
         *-netbsd2*    ) os="netbsd2"    ;;
