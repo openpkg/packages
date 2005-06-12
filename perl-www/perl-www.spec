@@ -82,7 +82,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050611
+Release:      20050612
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -500,7 +500,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} -A --nolive configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
