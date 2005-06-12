@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.21
-Release:      20050610
+Release:      20050612
 
 #   package options
 %option       with_fsl    yes
@@ -218,6 +218,7 @@ AutoReqProv:  no
     #   post adjustment: trust me, libtool, I know what I am doing
     %{l_shtool} subst \
         -e 's;^\(deplibs_check_method=\).*;\1"pass_all";' \
+        -e 's;\(eval libobjs=.*$whole_archive_flag_spec.*\)$;wl= \1;' \
         libtool
     #   post adjustment: do not reference static plugins
     %{l_shtool} subst \
