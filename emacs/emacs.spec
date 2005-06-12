@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20050313
+Release:      20050612
 
 #   package options
 %option       with_x11       no
