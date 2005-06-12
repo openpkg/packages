@@ -10,19 +10,6 @@
  
  /*
  ** Things that normally go in a Makefile.  Define these just like you
---- exp_table.c	10 Jun 2005 18:16:05 -0000	1.1.1.1
-+++ exp_table.c	10 Jun 2005 19:54:09 -0000
-@@ -36,8 +36,8 @@
- 
-     e->size = 0;
-     e->max_size = 1;
--    e->exps = malloc (e->size * sizeof (*e->exps));
--    e->flags = malloc (e->size * sizeof (*e->flags) * MASKSIZE);
-+    e->exps = malloc (e->max_size * sizeof (*e->exps));
-+    e->flags = malloc (e->max_size * sizeof (*e->flags) * MASKSIZE);
-     e->orig_word = orig_word;
-     }
- 
 --- ispell.c	10 Jun 2005 18:16:05 -0000	1.1.1.1
 +++ ispell.c	10 Jun 2005 19:53:17 -0000
 @@ -507,6 +507,11 @@

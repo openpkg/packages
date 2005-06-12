@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_ispell    3.3.01
+%define       V_ispell    3.3.02
 %define       V_igerman98 20030222
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_ispell}
-Release:      20050611
+Release:      20050612
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
