@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      1.7
-Release:      20040704
+Release:      20050612
 
 #   list of sources
 Source0:      ftp://ftp.rpm.org/pub/rpm/dist/rpm-4.1.x/popt-%{version}.tar.gz
@@ -69,7 +69,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} -lintl" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
