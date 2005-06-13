@@ -2318,7 +2318,7 @@ Provides:     OpenPKG
                 ;;
             AIX/* )
                 rm -f /etc/init.d/${name} >/dev/null 2>&1
-                rm -f /etc/rc2.d/S99${name} >/dev/null 2>&1
+                rm -f /etc/rc.d/rc2.d/S99${name} >/dev/null 2>&1
                 ;;
             OSF1/V5.* )
                 rm -f /sbin/init.d/${name} >/dev/null 2>&1
