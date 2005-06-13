@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Development
 License:      BSD-style
 Version:      1.3.24
-Release:      20050407
+Release:      20050613
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -56,6 +56,7 @@ AutoReqProv:  no
 
 %track
     prog swig = {
+        comment   = "exactly SWIG version 1.3.24 is required by Subversion"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/swig/
         regex     = swig-(__VER__)\.tar\.gz
