@@ -7,8 +7,6 @@
     rsync_enable="$openpkg_rc_def"
     rsync_daemon="no"
     rsync_flags=""
-    rsync_bind="127.0.0.1"
-    rsync_port="873"
     rsync_nicelevel="10"
     rsync_log_prolog="true"
     rsync_log_epilog="true"
@@ -37,17 +35,8 @@
     rcService rsync enable yes || exit 0
     rcService rsync active yes && exit 0
     rcVarIsYes rsync_daemon || exit 0
-    flags="$rsync_flags"
-    echo $flags | grep -- --address >/dev/null
-    if [ $? -ne 0 -a ".$rsync_bind" != . ]; then
-        flags="$flags --address=$rsync_bind"
-    fi
-    echo $flags | grep -- --port >/dev/null
-    if [ $? -ne 0 -a ".$rsync_port" != . ]; then
-        flags="$flags --port=$rsync_port"
-    fi
-    nice -n $rsync_nicelevel @l_prefix@/bin/rsync $flags \
-         --daemon --config=$rsync_cfgfile
+    nice -n $rsync_nicelevel @l_prefix@/bin/rsync \
+         $rsync_flags --daemon --config=$rsync_cfgfile
     sleep 2
 
 %stop -u @l_susr@
@@ -72,11 +61,4 @@
         -P "${rsync_log_prolog}" \
         -E "${rsync_log_epilog}; rc rsync restart" \
         $rsync_logfile
-
-%env
-    rcService rsync enable yes || exit 0
-    if [ -f "@l_prefix@/bin/ssh" ]; then
-        RSYNC_RSH="@l_prefix@/bin/ssh"
-        export RSYNC_RSH
-    fi
 
