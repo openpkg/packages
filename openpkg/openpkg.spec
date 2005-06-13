@@ -2182,6 +2182,10 @@ Provides:     OpenPKG
                         ;;
                     AIX/* )
                         rmuser -p "${usr}"
+                        cp /etc/security/login.cfg /etc/security/login.cfg.bak && \
+                        sed -e "/^usw:/,/^[^ ]/s;\\( *shells =.*\\),$shell\\(.*\\)\$;\\1\\2;" \
+                            </etc/security/login.cfg.bak >/etc/security/login.cfg && \
+                        rm -f /etc/security/login.cfg.bak >/dev/null 2>&1
                         ;;
                     OSF1/V5.* )
                         cp /etc/passwd /etc/passwd.bak && \
