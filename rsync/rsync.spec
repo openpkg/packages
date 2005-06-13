@@ -32,13 +32,12 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.3
-Release:      20050304
+Version:      2.6.5
+Release:      20050613
 
 #   package options
-%option       with_lastmatch  yes
+%option       with_lastmatch  no
 %option       with_timelimit  no
-%option       with_writeonly  no
 %option       with_chmod      no
 
 #   list of sources
@@ -46,7 +45,6 @@ Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
 Source1:      rsync.conf
 Source2:      rc.rsync
 Patch0:       rsync.patch
-Patch1:       rsync.patch.lastmatch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,22 +74,16 @@ AutoReqProv:  no
 %prep
     #   unpack vendor sources
     %setup -q
-    %patch -p0 -P 0
+    %patch -p0
 %if "%{with_lastmatch}" == "yes"
-    %patch -p0 -P 1
+    %{l_patch} -p0 <patches/last-match.diff
 %endif
 %if "%{with_timelimit}" == "yes"
     %{l_patch} -p0 <patches/time-limit.diff
 %endif
-%if "%{with_writeonly}" == "yes"
-    %{l_patch} -p0 <patches/write-only.diff
-%endif
 %if "%{with_chmod}" == "yes"
     %{l_patch} -p0 <patches/chmod-option.diff
 %endif
-    case "%{l_platform -p}" in
-        *-*bsd* ) %{l_patch} -p0 <patches/mkfifo.diff ;;
-    esac
 
 %build
     #   configure vendor sources
@@ -101,6 +93,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-rsyncd-conf=%{l_prefix}/etc/rsync/rsync.conf \
         --disable-debug \
+        --disable-locale \
         --with-included-popt \
         --with-rsh=ssh
 

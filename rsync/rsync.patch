@@ -1,42 +1,57 @@
-Index: popt/popt.c
---- popt/popt.c.orig	2004-06-09 23:41:21 +0200
-+++ popt/popt.c	2005-01-02 17:09:28 +0100
-@@ -1128,7 +1128,7 @@
-     /*@=nullderef@*/
- }
+Index: compat.c
+--- compat.c.orig	2005-03-09 19:53:55 +0100
++++ compat.c	2005-03-31 17:41:51 +0200
+@@ -57,19 +57,21 @@
+ 		rprintf(FINFO, "(%s) Protocol versions: remote=%d, negotiated=%d\n",
+ 			am_server? "Server" : "Client", remote_protocol, protocol_version);
+ 	}
+-	if (remote_protocol < MIN_PROTOCOL_VERSION
+-	 || remote_protocol > MAX_PROTOCOL_VERSION) {
++	if (   ( am_server && (remote_protocol < MIN_CLIENT_PROTOCOL_VERSION || remote_protocol > MAX_CLIENT_PROTOCOL_VERSION))
++	    || (!am_server && (remote_protocol < MIN_SERVER_PROTOCOL_VERSION || remote_protocol > MAX_SERVER_PROTOCOL_VERSION))) {
+ 		rprintf(FERROR,"protocol version mismatch -- is your shell clean?\n");
+ 		rprintf(FERROR,"(see the rsync man page for an explanation)\n");
+ 		exit_cleanup(RERR_PROTOCOL);
+ 	}
+-	if (remote_protocol < OLD_PROTOCOL_VERSION) {
+-		rprintf(FINFO,"%s is very old version of rsync, upgrade recommended.\n",
+-			am_server? "Client" : "Server");
++	if (   ( am_server && remote_protocol < OLD_CLIENT_PROTOCOL_VERSION)
++	    || (!am_server && remote_protocol < OLD_SERVER_PROTOCOL_VERSION)) {
++		rprintf(FINFO,"%s is very old version (protocol %d) of rsync, upgrade recommended.\n",
++			am_server? "Client" : "Server", remote_protocol);
+ 	}
+-	if (protocol_version < MIN_PROTOCOL_VERSION) {
++	if (   ( am_server && protocol_version < MIN_SERVER_PROTOCOL_VERSION)
++	    || (!am_server && protocol_version < MIN_CLIENT_PROTOCOL_VERSION)) {
+ 		rprintf(FERROR, "--protocol must be at least %d on the %s.\n",
+-			MIN_PROTOCOL_VERSION, am_server? "Server" : "Client");
++			am_server ? MIN_SERVER_PROTOCOL_VERSION : MIN_CLIENT_PROTOCOL_VERSION, am_server? "Server" : "Client");
+ 		exit_cleanup(RERR_PROTOCOL);
+ 	}
+ 	if (protocol_version > PROTOCOL_VERSION) {
+Index: rsync.h
+--- rsync.h.orig	2005-03-28 19:08:47 +0200
++++ rsync.h	2005-03-31 17:28:54 +0200
+@@ -85,9 +85,12 @@
+  * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
+  * MAX_PROTOCOL_VERSION. */
  
--const char *const poptStrerror(const int error)
-+const char *poptStrerror(const int error)
- {
-     switch (error) {
-       case POPT_ERROR_NOARG:
-Index: popt/popt.h
---- popt/popt.h.orig	2004-01-27 17:27:05 +0100
-+++ popt/popt.h	2005-01-02 17:09:01 +0100
-@@ -373,7 +373,7 @@
-  * @return		error string
-  */
- /*@-redecl@*/
--/*@observer@*/ const char *const poptStrerror(const int error)
-+/*@observer@*/ const char *poptStrerror(const int error)
- 	/*@*/;
- /*@=redecl@*/
+-#define MIN_PROTOCOL_VERSION 20
+-#define OLD_PROTOCOL_VERSION 25
+-#define MAX_PROTOCOL_VERSION 40
++#define MIN_SERVER_PROTOCOL_VERSION 20
++#define OLD_SERVER_PROTOCOL_VERSION 25
++#define MAX_SERVER_PROTOCOL_VERSION 40
++#define MIN_CLIENT_PROTOCOL_VERSION 25
++#define OLD_CLIENT_PROTOCOL_VERSION 27
++#define MAX_CLIENT_PROTOCOL_VERSION 40
  
-Index: receiver.c
---- receiver.c.orig	2004-09-21 11:24:06 +0200
-+++ receiver.c	2005-01-02 17:07:40 +0100
-@@ -116,7 +116,7 @@
- 			rprintf(FINFO, "deleting in %s\n", safe_fname(fbuf));
+ #define RSYNC_PORT 873
  
- 		for (i = local_file_list->count-1; i >= 0; i--) {
--			if (max_delete && deletion_count > max_delete)
-+			if (max_delete && deletion_count >= max_delete)
- 				break;
- 			if (!local_file_list->files[i]->basename)
- 				continue;
 Index: zlib/infcodes.c
 --- zlib/infcodes.c.orig	2002-03-12 02:14:58 +0100
-+++ zlib/infcodes.c	2005-01-02 17:07:40 +0100
++++ zlib/infcodes.c	2005-03-31 17:28:54 +0200
 @@ -197,8 +197,18 @@
        c->mode = COPY;
      case COPY:          /* o: copying bytes in window, waiting for space */
@@ -56,85 +71,3 @@ Index: zlib/infcodes.c
        while (c->len)
        {
          NEEDOUT
-Index: options.c
---- options.c.orig	2004-09-23 19:39:05 +0200
-+++ options.c	2005-01-02 17:30:40 +0100
-@@ -769,6 +769,12 @@
- 		}
- 	}
- 
-+	if (bwlimit) {
-+		bwlimit_writemax = (size_t)bwlimit * 128;
-+		if (bwlimit_writemax < 512)
-+			bwlimit_writemax = 512;
-+	}
-+
- 	if (daemon_opt) {
- 		daemon_opt = 0;
- 		am_daemon = 1;
-@@ -807,12 +813,6 @@
- 	if (do_progress && !verbose)
- 		verbose = 1;
- 
--	if (bwlimit) {
--		bwlimit_writemax = (size_t)bwlimit * 128;
--		if (bwlimit_writemax < 512)
--			bwlimit_writemax = 512;
--	}
--
- 	if (inplace) {
- #if HAVE_FTRUNCATE
- 		if (partial_dir) {
-Index: compat.c
---- compat.c.orig	2004-07-22 01:59:22 +0200
-+++ compat.c	2005-03-04 11:57:39 +0100
-@@ -53,19 +53,22 @@
- 		rprintf(FINFO, "(%s) Protocol versions: remote=%d, negotiated=%d\n",
- 			am_server? "Server" : "Client", remote_protocol, protocol_version);
- 	}
--	if (remote_protocol < MIN_PROTOCOL_VERSION
--	 || remote_protocol > MAX_PROTOCOL_VERSION) {
-+	if (   ( am_server && (remote_protocol < MIN_CLIENT_PROTOCOL_VERSION || remote_protocol > MAX_CLIENT_PROTOCOL_VERSION))
-+	    || (!am_server && (remote_protocol < MIN_SERVER_PROTOCOL_VERSION || remote_protocol > MAX_SERVER_PROTOCOL_VERSION))) {
- 		rprintf(FERROR,"protocol version mismatch - is your shell clean?\n");
- 		rprintf(FERROR,"(see the rsync man page for an explanation)\n");
- 		exit_cleanup(RERR_PROTOCOL);
- 	}
--	if (remote_protocol < OLD_PROTOCOL_VERSION) {
--		rprintf(FINFO,"%s is very old version of rsync, upgrade recommended.\n",
--			am_server? "Client" : "Server");
--	}
--	if (protocol_version < MIN_PROTOCOL_VERSION) {
-+	if (   ( am_server && remote_protocol < OLD_CLIENT_PROTOCOL_VERSION)
-+	    || (!am_server && remote_protocol < OLD_SERVER_PROTOCOL_VERSION)) {
-+		rprintf(FINFO,"%s is very old version (protocol %d) of rsync, upgrade recommended.\n",
-+			am_server? "Client" : "Server", remote_protocol);
-+	}
-+	if (   ( am_server && protocol_version < MIN_SERVER_PROTOCOL_VERSION)
-+	    || (!am_server && protocol_version < MIN_CLIENT_PROTOCOL_VERSION)
-+        ) {
- 		rprintf(FERROR, "--protocol must be at least %d on the %s.\n",
--			MIN_PROTOCOL_VERSION, am_server? "Server" : "Client");
-+			am_server ? MIN_SERVER_PROTOCOL_VERSION : MIN_CLIENT_PROTOCOL_VERSION, am_server? "Server" : "Client");
- 		exit_cleanup(RERR_PROTOCOL);
- 	}
- 	if (protocol_version > PROTOCOL_VERSION) {
-Index: rsync.h
---- rsync.h.orig	2004-09-22 06:10:10 +0200
-+++ rsync.h	2005-03-04 12:01:01 +0100
-@@ -81,9 +81,12 @@
-  * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
-  * MAX_PROTOCOL_VERSION. */
- 
--#define MIN_PROTOCOL_VERSION 20
--#define OLD_PROTOCOL_VERSION 25
--#define MAX_PROTOCOL_VERSION 40
-+#define MIN_SERVER_PROTOCOL_VERSION 20
-+#define OLD_SERVER_PROTOCOL_VERSION 25
-+#define MAX_SERVER_PROTOCOL_VERSION 40
-+#define MIN_CLIENT_PROTOCOL_VERSION 25
-+#define OLD_CLIENT_PROTOCOL_VERSION 27
-+#define MAX_CLIENT_PROTOCOL_VERSION 40
- 
- #define RSYNC_PORT 873
- 
