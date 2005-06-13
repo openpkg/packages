@@ -33,10 +33,11 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.2.1
-Release:      20050612
+Release:      20050613
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
+Patch0:       lftp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     srcdir=`pwd`

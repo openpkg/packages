@@ -1,0 +1,32 @@
+Index: src/lftp_tinfo.cc
+--- src/lftp_tinfo.cc.orig	2002-12-18 09:52:20 +0100
++++ src/lftp_tinfo.cc	2005-06-13 12:05:39 +0200
+@@ -23,20 +23,20 @@
+ #include <config.h>
+ 
+ extern "C" {
+-#if defined(HAVE_CURSES_H)
+-# include <curses.h>
+-# if defined(HAVE_TERM_H)
+-#  include <term.h>
+-# elif defined(HAVE_NCURSES_TERM_H)
+-#  include <ncurses/term.h>
+-# endif
+-#elif defined(HAVE_NCURSES_CURSES_H)
++#if defined(HAVE_NCURSES_CURSES_H)
+ #include <ncurses/curses.h>
+ # if defined(HAVE_NCURSES_TERM_H)
+ #  include <ncurses/term.h>
+ # elif defined(HAVE_TERM_H)
+ #  include <term.h>
+ # endif
++#elif defined(HAVE_CURSES_H)
++# include <curses.h>
++# if defined(HAVE_TERM_H)
++#  include <term.h>
++# elif defined(HAVE_NCURSES_TERM_H)
++#  include <ncurses/term.h>
++# endif
+ #endif
+ }
+ 
