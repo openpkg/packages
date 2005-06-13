@@ -9,15 +9,3 @@ Index: src/keyserver.c
  # include <sys/socket.h>
  # include <netinet/in.h>
  # include <arpa/inet.h>
-Index: configure
---- configure.orig	2003-10-31 09:07:40.000000000 +0100
-+++ configure	2003-11-03 09:45:29.000000000 +0100
-@@ -19623,7 +19623,7 @@
- done
- 
- 
--LIBOPENCDK_LIBS="$LIBS -L${libdir} -lopencdk $LIBGCRYPT_LIBS"
-+LIBOPENCDK_LIBS="-L${libdir} -lopencdk $LIBGCRYPT_LIBS $LIBS"
- LIBOPENCDK_CFLAGS="$LIBGCRYPT_CFLAGS -I${includedir}"
- 
- 
