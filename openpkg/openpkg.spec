@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050611
+%define       V_openpkg  20050613
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1495,7 +1495,7 @@ Provides:     OpenPKG
                     AIX/* )
                         mkuser id="${uid}" gecos="${realname}" home="${prefix}" "${usr}"
                         cp /etc/security/login.cfg /etc/security/login.cfg.bak && \
-                        sed -e "/^usw:/,/^[^ ]/s/\\( *shells =.*\\) *\$/\\1,$shell/" \
+                        sed -e "/^usw:/,/^[^ ]/s;\\( *shells =.*\\) *\$;\\1,$shell;" \
                             </etc/security/login.cfg.bak >/etc/security/login.cfg && \
                         rm -f /etc/security/login.cfg.bak >/dev/null 2>&1
                         #   defer both the setting of the primary group and the shell,
