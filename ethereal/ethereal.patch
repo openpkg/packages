@@ -69,6 +69,18 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
+Index: epan/dissectors/Makefile.in
+--- epan/dissectors/Makefile.in.orig	2005-05-04 23:32:03 +0200
++++ epan/dissectors/Makefile.in	2005-06-13 19:46:45 +0200
+@@ -2228,7 +2228,7 @@
+ # All subsequent arguments are the files to scan.
+ #
+ register.c: $(plugin_src) $(DISSECTOR_SRC) $(srcdir)/make-reg-dotc $(srcdir)/make-reg-dotc.py
+-	@if test -n $(PYTHON); then \
++	@if test -n "$(PYTHON)"; then \
+ 		echo Making register.c with python ; \
+ 		$(PYTHON) $(srcdir)/make-reg-dotc.py $(srcdir) $(DISSECTOR_SRC) ; \
+ 	else \
 
 -----------------------------------------------------------------------------
 

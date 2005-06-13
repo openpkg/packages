@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.10.11
-Release:      20050515
+Release:      20050613
 
 #   package options
 %option       with_zlib    yes
