@@ -1500,7 +1500,7 @@ Provides:     OpenPKG
                         rm -f /etc/security/login.cfg.bak >/dev/null 2>&1
                         #   defer both the setting of the primary group and the shell,
                         #   as they do not exist at this stage of processing.
-                        ( echo "chuser pgrp=\"${grp}\" shell=\"${shell}\" \"${usr}\"" >/dev/null 2>&1
+                        ( echo "chuser pgrp=\"${grp}\" shell=\"${shell}\" \"${usr}\""
                         ) >%{l_prefix}.pre-post-process.sh
                         ;;
                     * )
