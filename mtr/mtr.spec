@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.69
-Release:      20050118
+Release:      20050613
 
 #   package options
 %option       with_x11   no
@@ -70,6 +70,10 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;getopt;my_getopt;g' \
+        -e 's;my_getopt\.h;getopt.h;g' \
+        mtr.c getopt*.[ch]
     %{l_shtool} subst \
         -e 's;autoconf;true;g' \
         -e 's;automake;true;g' \
