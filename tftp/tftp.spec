@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.40
-Release:      20050611
+Release:      20050613
 
 #   package options
 %option       with_fsl  yes
@@ -73,18 +73,26 @@ AutoReqProv:  no
 %prep
     %setup -q -n tftp-hpa-%{version}
     %patch -p0
+    %{l_shtool} subst -e 's;PKTSIZE;TFTP_PKTSIZE;g' */*.[ch]
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags} -DPID_FILE='\"%{l_prefix}/var/tftp/tftpd.pid\"'" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs} -lgetopt" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags} -DPID_FILE='\"%{l_prefix}/var/tftp/tftpd.pid\"'"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs} -lgetopt"
+    case "%{l_platform -t}" in
+        *-netbsd* )
+            CFLAGS="$CFLAGS -D_NETBSD_SOURCE"
+            CPPFLAGS="$CPPFLAGS -D_NETBSD_SOURCE"
+            ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --with-remap \
         --without-tcpwrappers \
         --without-readline
+    %{l_shtool} subst -e 's; -W[^ ]*;;g' MCONFIG
     %{l_make} %{l_mflags -O}
 
 %install
