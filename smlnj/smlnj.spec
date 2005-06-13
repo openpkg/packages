@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      BSD-like
-Version:      110.53
-Release:      20050226
+Version:      110.54
+Release:      20050613
 
 #   package options
 %option       with_x11  no
@@ -57,7 +57,6 @@ Source14:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-c.tgz
 Source15:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-lib.tgz
 Source16:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/system.tgz
 Source17:     smlnj-config.sh
-Patch0:       smlnj.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -103,7 +102,6 @@ AutoReqProv:  no
 
     #   pre-unpack and patch some parts
     %{l_gzip} -d -c runtime.tgz | (mkdir src; cd src; %{l_tar} xf -) || exit $?
-    %{l_patch} -p0 <%{PATCH0}
 
     #   configure package
 %if "%{with_x11}" == "yes"
