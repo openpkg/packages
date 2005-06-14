@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.701.0
-Release:      20040525
+Release:      20050614
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
+Patch0:       jasper.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
     ( cd ..
       %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     ) || exit $?
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
