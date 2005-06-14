@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.5.6
-Release:      20050613
+Release:      20050614
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
