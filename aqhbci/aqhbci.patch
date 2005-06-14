@@ -23,14 +23,14 @@ Index: src/tools/hbcixml/Makefile.in
  
  .SUFFIXES:
 Index: src/tools/aqhbci-tool/Makefile.in
---- src/tools/aqhbci-tool/Makefile.in.orig	2005-05-20 01:19:33 +0200
-+++ src/tools/aqhbci-tool/Makefile.in	2005-05-26 20:24:28 +0200
-@@ -252,7 +252,7 @@
-  mkpinlist.c
+--- src/tools/aqhbci-tool/Makefile.in.orig	2005-06-14 02:30:43 +0200
++++ src/tools/aqhbci-tool/Makefile.in	2005-06-14 20:17:36 +0200
+@@ -256,7 +256,7 @@
+  getaccounts.c
  
- aqhbci_tool_LDADD = $(gwenhywfar_libs) $(aqbanking_libs) \
--  -L$(top_builddir)/src/libs -laqhbci 
-+  -L$(top_builddir)/src/libs -laqhbci -liconv -static
+ aqhbci_tool_LDADD = -L$(top_builddir)/src/libs $(aqhbci_internal_libs) \
+-  $(gwenhywfar_libs) $(aqbanking_libs)
++  $(gwenhywfar_libs) $(aqbanking_libs) -liconv -static
  
  all: all-am
  
