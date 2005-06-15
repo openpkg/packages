@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.33
-Release:      20050103
+Release:      20050615
 
 #   package options
 %option       with_xpm  no
@@ -74,6 +74,17 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
+        -e 's;[ \t]*-I/usr/local/include;;g' \
+        -e 's;[ \t]*/usr/local/include/X11R[4-6];;g' \
+        -e 's;[ \t]*/usr/local/include/X11;;g' \
+        -e 's;[ \t]*/usr/local/include;;g' \
+        -e 's;[ \t]*-L/usr/local/lib;;g' \
+        -e 's;[ \t]*/usr/local/lib;;g' \
+        -e 's;[ \t]*/usr/local/X11[^/]*/include;;g' \
+        -e 's;[ \t]*/usr/local/x11r5/include;;g' \
+        configure
 
 %build
     ( echo "ac_cv_header_iconv_h=no"

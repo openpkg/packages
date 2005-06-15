@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20050218
+Release:      20050615
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
@@ -69,6 +69,13 @@ AutoReqProv:  no
     rm -rf libs/jpeg
     rm -rf libs/flate
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
+        -e 's;[ \t]*-I/usr/local/include;;g' \
+        -e 's;[ \t]*/usr/local/include;;g' \
+        -e 's;[ \t]*-L/usr/local/lib;;g' \
+        -e 's;[ \t]*/usr/local/lib;;g' \
+        configure
 
 %build
     ECHO="%{l_prefix}/bin/gecho" \
