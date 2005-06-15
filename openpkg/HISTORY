@@ -2,6 +2,7 @@
 2005
 ====
 
+20050615 update the platform support list (aux.prereq.sh) for OpenPKG 2.4
 20050615 upgrade to GNU shtool 2.0.2 (fixing CAN-2005-1751 and CAN-2005-1759)
 20050613 part 4 of AIX port: cleanups and fixes for system hooks
 20050611 upgrade to latest CVS snapshot of GNU shtool to correctly detect Mandriva Linux
