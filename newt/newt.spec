@@ -73,7 +73,7 @@ AutoReqProv:  no
     %{l_gzip} -d -c newt-%{V_major}.tar.gz | %{l_tar} xf -
     %patch -p0 -d newt-%{V_major}
     chmod u+r newt-%{V_major}/*.orig
-    cp %{l_shtool} ./newt-0.51.6/shtool
+    cp %{l_shtool} ./newt-%{V_major}/shtool
 
 %build
     #   determine available terminal library
