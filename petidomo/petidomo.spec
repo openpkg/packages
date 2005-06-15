@@ -29,7 +29,7 @@ URL:          http://www.ossp.org/pkg/tool/petidomo/
 Vendor:       Peter Simons
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6

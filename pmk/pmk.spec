@@ -29,11 +29,11 @@ URL:          http://pmk.sourceforge.net/
 Vendor:       Damien Couderc et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Development
 License:      BSD
 Version:      0.9.3
-Release:      20050426
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz

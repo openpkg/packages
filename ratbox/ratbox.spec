@@ -33,11 +33,11 @@ URL:          http://www.ircd-ratbox.org/
 Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050523
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz

@@ -29,11 +29,11 @@ URL:          http://www.acme.com/software/thttpd/
 Vendor:       Jef Poskanzer
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      MIT-style
 Version:      2.25b
-Release:      20050207
+Release:      20050615
 
 #   package options
 %option       with_fsl  yes
