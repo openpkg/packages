@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.7.3
-Release:      20050529
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 BuildPreReq:  ncurses, openssl, pcre, libiconv, libnet, libpcap, zlib
 PreReq:       ncurses, openssl, pcre, libiconv, libnet, libpcap, zlib
 AutoReq:      no
@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ettercap-NG-%{version}
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

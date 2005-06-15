@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.6
-Release:      20050506
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.g
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap
-PreReq:       OpenPKG, openpkg >= 20040130, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20050615, libpcap
+PreReq:       OpenPKG, openpkg >= 20050615, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

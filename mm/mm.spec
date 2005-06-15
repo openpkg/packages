@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.3.1
-Release:      20041018
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +68,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

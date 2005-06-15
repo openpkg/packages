@@ -33,7 +33,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.6.0
-Release:      20050308
+Release:      20050615
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -47,8 +47,8 @@ Patch0:       fsl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,6 +75,7 @@ AutoReqProv:  no
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure lib_*/configure
     %patch -p0
+    for i in . ./lib_cfg/shtool ./lib_l2/shtool ./lib_pcre/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \

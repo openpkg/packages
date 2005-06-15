@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4.6
-Release:      20050506
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       netdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcapnav >= 0.5, libnetdude >= 0.6, glib, gtk
-PreReq:       OpenPKG, openpkg >= 20040130, libpcapnav >= 0.5, libnetdude >= 0.6, glib, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20050615, libpcapnav >= 0.5, libnetdude >= 0.6, glib, gtk
+PreReq:       OpenPKG, openpkg >= 20050615, libpcapnav >= 0.5, libnetdude >= 0.6, glib, gtk
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +65,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    cp %{l_shtool} .
 
 %build
     ( echo "ac_cv_lib_fam_main=no"

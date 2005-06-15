@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20050215
+Release:      20050615
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Source3:      rc.petidomo
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20050615, bison, flex
+PreReq:       OpenPKG, openpkg >= 20050615, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.4.0-20040310
 PreReq:       fsl >= 1.4.0-20040310
@@ -72,6 +72,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    for i in . ./etc/shtool; do cp %{l_shtool} $i; done
 
 %build
     #   build program

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      MIT-style
 Version:      1.0.2
-Release:      20050206
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     ./configure \

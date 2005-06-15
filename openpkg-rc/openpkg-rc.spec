@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Utility
 License:      GPL
 Version:      0.7.3
-Release:      20040207
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n rc-%{version}
+    for i in . ./lib_ex/shtool ./lib_popt/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \

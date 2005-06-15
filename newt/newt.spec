@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050323
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -47,8 +47,8 @@ Patch0:       newt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, slang, popt, gcc
-PreReq:       OpenPKG, openpkg >= 20040217, slang
+BuildPreReq:  OpenPKG, openpkg >= 20050615, slang, popt, gcc
+PreReq:       OpenPKG, openpkg >= 20050615, slang
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,6 +73,7 @@ AutoReqProv:  no
     %{l_gzip} -d -c newt-%{V_major}.tar.gz | %{l_tar} xf -
     %patch -p0 -d newt-%{V_major}
     chmod u+r newt-%{V_major}/*.orig
+    cp %{l_shtool} ./newt-0.51.6/shtool
 
 %build
     #   determine available terminal library

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      20040920
-Release:      20040920
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/libradius-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      radius.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libradius
+    cp %{l_shtool} .
 
 %build
     %{l_shtool} subst \

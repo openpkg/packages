@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.27
-Release:      20050611
+Release:      20050615
 
 #   package options
 %option       with_fsl   yes
@@ -51,8 +51,8 @@ Patch0:       openldap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc
+PreReq:       OpenPKG, openpkg >= 20050615
 BuildPreReq:  readline, openssl, db >= 4.2, pth
 PreReq:       readline, openssl, db >= 4.2, pth
 %if "%{with_fsl}" == "yes"
@@ -82,6 +82,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure toolkit

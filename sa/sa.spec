@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.2.4
-Release:      20050308
+Release:      20050615
 
 #   package options
 %option       with_ex  no
@@ -45,8 +45,8 @@ Patch0:       sa.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
@@ -72,6 +72,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

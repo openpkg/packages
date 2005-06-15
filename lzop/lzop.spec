@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20050530
+Release:      20050615
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, make
+PreReq:       OpenPKG, openpkg >= 20050615
 BuildPreReq:  lzo >= 1.08-20021122
 PreReq:       lzo >= 1.08-20021122
 AutoReq:      no
@@ -61,6 +61,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst -e 's;__lzo_init2;__lzo_init_v2;' configure
+    cp %{l_shtool} ./acconfig/shtool
 
 %build
     CC="%{l_cc}" \

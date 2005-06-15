@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.5
-Release:      20050112
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl, cvs, diffutils, xdelta, sharutils, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl
+PreReq:       OpenPKG, openpkg >= 20050615, perl, cvs, diffutils, xdelta, sharutils, MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     ./configure \

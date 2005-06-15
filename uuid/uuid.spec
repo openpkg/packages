@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT/X11-style
 Version:      1.2.0
-Release:      20050407
+Release:      20050615
 
 #   package options
 %option       with_dce  no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -79,6 +79,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      3.81
-Release:      20050207
+Release:      20050615
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
@@ -42,8 +42,8 @@ Patch0:       nmap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20050615
 BuildPreReq:  libpcap, openssl, getopt
 PreReq:       libpcap, openssl, getopt
 AutoReq:      no
@@ -77,6 +77,7 @@ AutoReqProv:  no
         -e 's;\(socklen_t int\);\1 size_t;g' \
         aclocal.m4 \
         configure
+    cp %{l_shtool} .
 
 %build
     cppflags="%{l_cppflags}"

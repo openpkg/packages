@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      0.9.9
-Release:      20050218
+Release:      20050615
 
 #   package options
 %option       with_perl no
@@ -44,8 +44,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc
+PreReq:       OpenPKG, openpkg >= 20050615
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -77,6 +77,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

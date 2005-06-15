@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.7
-Release:      20050506
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
@@ -42,8 +42,8 @@ Patch0:       libnetdude.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, libpcapnav >= 0.5, glib, tcpdump
-PreReq:       OpenPKG, openpkg >= 20040130, libpcap, libpcapnav >= 0.5, glib, tcpdump
+BuildPreReq:  OpenPKG, openpkg >= 20050615, libpcap, libpcapnav >= 0.5, glib, tcpdump
+PreReq:       OpenPKG, openpkg >= 20050615, libpcap, libpcapnav >= 0.5, glib, tcpdump
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,6 +61,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.10
-Release:      20041018
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.snmpdx
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, snmp
-PreReq:       OpenPKG, openpkg >= 20040130, perl, snmp
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl, snmp
+PreReq:       OpenPKG, openpkg >= 20050615, perl, snmp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     #   configure program

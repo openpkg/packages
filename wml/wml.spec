@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20050613
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       wml.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20050615, perl
 BuildPreReq:  png, zlib, ncurses
 PreReq:       png, zlib, ncurses
 AutoReq:      no
@@ -81,6 +81,7 @@ AutoReqProv:  no
     cp %{SOURCE configure.gm4} wml_backend/p4_gm4/configure
     cp %{SOURCE configure.iselect} wml_aux/iselect/configure
     cp %{SOURCE configure.gd} wml_common/gd/configure
+    for i in ./etc/shtool ./wml_aux/iselect/etc/shtool ./wml_backend/p2_mp4h/shtool ./wml_backend/p3_eperl/etc/shtool ./wml_backend/p9_slice/etc/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \

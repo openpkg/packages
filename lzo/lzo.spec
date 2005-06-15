@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      2.00
-Release:      20050530
+Release:      20050615
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp {l_shtool} ./autoconf/shtool
 
 %build
     CC="%{l_cc}" \

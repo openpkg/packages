@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.0.4
-Release:      20050218
+Release:      20050615
 
 #   package options
 %option       with_optimize no
@@ -45,8 +45,8 @@ Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     touch config.cache

@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20050407
+Release:      20050615
 
 #   package options
 %option       with_bc                   no
@@ -108,8 +108,8 @@ Patch1:       php.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, sed, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, sed, flex, bison
+PreReq:       OpenPKG, openpkg >= 20050615
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -261,6 +261,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         %{l_value -s l_prefix l_rpm l_rpmtool} \
         scripts/phpize.in
+    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure package

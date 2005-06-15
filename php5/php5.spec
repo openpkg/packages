@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      5.0.4
-Release:      20050611
+Release:      20050615
 
 #   package options
 %option       with_calendar      no
@@ -98,8 +98,8 @@ Source1:      php.ini
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20050615, MTA
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -235,6 +235,7 @@ AutoReqProv:  no
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
         ext/gd/config.m4
+    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure package

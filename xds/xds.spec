@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.2
-Release:      20050603
+Release:      20050615
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
@@ -41,8 +41,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050615
+PreReq:       OpenPKG, openpkg >= 20050615
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
