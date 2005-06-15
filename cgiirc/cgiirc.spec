@@ -29,11 +29,11 @@ URL:          http://cgiirc.sourceforge.net/
 Vendor:       David Leadbeater
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      Open Source
 Version:      0.5.6
-Release:      20050417
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
