@@ -29,11 +29,11 @@ URL:          http://www.cairo.org/
 Vendor:       Carl Worth & Keith Packard
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        XWindow
 License:      MIT-style
-Version:      0.5.0
-Release:      20050526
+Version:      0.4.0
+Release:      20050615
 
 #   package options
 %option       with_pdf   yes
@@ -43,6 +43,7 @@ Release:      20050526
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
+Patch0:       cairo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,6 +88,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -104,7 +106,6 @@ AutoReqProv:  no
 %if "%{with_png}" == "yes"
     LIBS="$LIBS -lpng -lz"
 %endif
-    export PKG_CONFIG="%{l_prefix}/bin/pkg-config"
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_png}" == "yes"
