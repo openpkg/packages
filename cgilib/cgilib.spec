@@ -29,11 +29,11 @@ URL:          http://www.infodrom.org/projects/cgilib/
 Vendor:       Martin Schulze
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.5
-Release:      20050426
+Release:      20050615
 
 #   list of sources
 Source0:      http://www.infodrom.org/projects/cgilib/download/cgilib-%{version}.tar.gz
