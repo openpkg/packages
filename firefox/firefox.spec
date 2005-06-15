@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/firefox/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.4
-Release:      20050612
+Release:      20050615
 
 #   package options
 %option       with_optimize   yes

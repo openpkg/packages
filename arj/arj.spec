@@ -29,11 +29,11 @@ URL:          http://arj.sourceforge.net/
 Vendor:       ARJ Software
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      3.10.21
-Release:      20050611
+Release:      20050615
 
 #   list of sources
 Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz
