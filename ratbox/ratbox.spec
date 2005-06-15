@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_server   2.1.2
-%define       V_services 1.0beta3
+%define       V_server   2.1.3
+%define       V_services 1.0rc1
 
 #   package information
 Name:         ratbox

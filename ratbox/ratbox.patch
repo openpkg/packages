@@ -1,6 +1,6 @@
-Index: ircd-ratbox-2.1.2/modules/Makefile.in
---- ircd-ratbox-2.1.2/modules/Makefile.in.orig	2005-01-14 18:25:51 +0100
-+++ ircd-ratbox-2.1.2/modules/Makefile.in	2005-04-13 15:30:42 +0200
+Index: ircd-ratbox-2.1.3/modules/Makefile.in
+--- ircd-ratbox-2.1.3/modules/Makefile.in.orig	2005-01-14 18:25:51 +0100
++++ ircd-ratbox-2.1.3/modules/Makefile.in	2005-04-13 15:30:42 +0200
 @@ -182,7 +182,7 @@
  	${CC} ${CPPFLAGS} ${CFLAGS} -DMODNAME=`basename $< .c`_mheader -c $< -o $@
  
@@ -10,9 +10,9 @@ Index: ircd-ratbox-2.1.2/modules/Makefile.in
  
  .so.sl:
  	$(LD) -b $< -o $@
-Index: ratbox-services-1.0beta3/include/config.h
---- ratbox-services-1.0beta3/include/config.h.orig	2005-05-23 17:01:31 +0200
-+++ ratbox-services-1.0beta3/include/config.h	2005-05-23 19:30:44 +0200
+Index: ratbox-services-1.0rc1/include/config.h
+--- ratbox-services-1.0rc1/include/config.h.orig	2005-05-23 17:01:31 +0200
++++ ratbox-services-1.0rc1/include/config.h	2005-05-23 19:30:44 +0200
 @@ -9,7 +9,7 @@
  #define PID_PATH	RUNDIR "/ratbox-services.pid"
  #define LOG_PATH	LOGDIR "/ratbox-services.log"
