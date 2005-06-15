@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Misc
 License:      LGPL
-Version:      2.2
-Release:      20050613
+Version:      2.1.1
+Release:      20050615
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
