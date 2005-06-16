@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.2
-Release:      20050315
+Release:      20050616
 
 #   package options
 %option       with_cxx  no
@@ -73,6 +73,7 @@ AutoReqProv:  no
         -e 's;enable_c++;enable_cxx;' \
         -e 's;\[^-_$as_cr_alnum];[^+-_$as_cr_alnum];' \
         -e 's;\(echo \$ac_feature | sed \)\(.\)\([^\`]*\);\1\2\3 | sed \2s/+/x/g\2;g' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build

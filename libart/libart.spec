@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050602
+Release:      20050616
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
@@ -80,6 +80,9 @@ AutoReqProv:  no
         -e 's;/libart-2\.0;/libart;g' \
         configure \
         Makefile.in
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \

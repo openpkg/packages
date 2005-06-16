@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.0.10
-Release:      20050319
+Release:      20050616
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e 's;ext2;ext3 ext2;' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
     %{l_shtool} subst \
         -e 's;/etc/amd.conf;%{l_prefix}/etc/amd/amd.conf;g' \
