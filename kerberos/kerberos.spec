@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20050423
+Release:      20050616
 
 #   package options
 %option       with_fsl  yes
@@ -54,7 +54,7 @@ Patch0:       kerberos.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, sed
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, sed, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
