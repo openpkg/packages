@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050421
+Release:      20050616
 
 #   package options
 %option       with_cxx       yes
@@ -59,7 +59,7 @@ Patch0:       gcc40.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
