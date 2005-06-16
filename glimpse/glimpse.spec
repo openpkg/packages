@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      Non-Profit
 Version:      4.18.0
-Release:      20040715
+Release:      20050616
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
@@ -62,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst -e 's;^\(INDEXLIBS=\);#\1;' configure
     %{l_shtool} subst \
         -e 's;__STRICT_ANSI__;__STDC__;g' \
         libtemplate/util/log.c \
@@ -73,7 +72,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
+    %{l_bash} configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
