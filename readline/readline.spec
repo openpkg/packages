@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20041207
+Release:      20050617
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -89,6 +89,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-multibyte \
         --disable-shared
 
     #   build package
