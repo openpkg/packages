@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20050615
+Release:      20050617
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -82,6 +82,7 @@ AutoReqProv:  no
     cp %{SOURCE configure.iselect} wml_aux/iselect/configure
     cp %{SOURCE configure.gd} wml_common/gd/configure
     for i in ./etc/shtool ./wml_aux/iselect/etc/shtool ./wml_backend/p2_mp4h/shtool ./wml_backend/p3_eperl/etc/shtool ./wml_backend/p9_slice/etc/shtool; do cp %{l_shtool} $i; done
+    %{l_shtool} subst -e 's;shtool guessos;shtool platform --type=gnu;g' configure
 
 %build
     CC="%{l_cc}" \
