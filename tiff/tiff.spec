@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.7.2
-Release:      20050616
+Release:      20050617
 
 #   package options
 %option       with_cxx  no
@@ -44,7 +44,7 @@ Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  jpeg, zlib
 PreReq:       jpeg, zlib
