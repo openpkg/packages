@@ -33,14 +33,14 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      385
-Release:      20050515
+Release:      20050619
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
 Source1:      lesspipe
 Source2:      rc.less
 Patch0:       less.patch
-Patch1:       http://download.gna.org/hpr/less/385/385-cl2/less-%{version}-cl2.patch.bz2
+Patch1:       http://download.gna.org/hpr/less/385/385-cl4/less-%{version}-cl4.patch.bz2
 
 #   build information
 Prefix:       %{l_prefix}
