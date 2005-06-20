@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Open Source
-Version:      0.5.6
-Release:      20050615
+Version:      0.5.7
+Release:      20050620
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
