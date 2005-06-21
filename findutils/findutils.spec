@@ -60,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    exit 0
     %patch -p0
 
 %build
