@@ -1,11 +1,11 @@
 Index: Makefile.in
---- Makefile.in.orig	2005-06-07 10:36:38 +0200
-+++ Makefile.in	2005-06-10 13:56:47 +0200
+--- Makefile.in.orig	2005-06-22 10:40:52 +0200
++++ Makefile.in	2005-06-22 20:23:03 +0200
 @@ -171,7 +171,7 @@
    pcre_scanner_unittest@EXEEXT@ \
    pcre_stringpiece_unittest@EXEEXT@
  
--all:            libpcre.la @POSIX_LIB@ @MAYBE_CPP_TARGETS@ pcretest@EXEEXT@ pcregrep@EXEEXT@ @ON_WINDOWS@ winshared
+-all:            libpcre.la @POSIX_LIB@ pcretest@EXEEXT@ pcregrep@EXEEXT@ @MAYBE_CPP_TARGETS@ @ON_WINDOWS@ winshared
 +all:            libpcre.la @POSIX_LIB@ pcretest@EXEEXT@ pcregrep@EXEEXT@ @ON_WINDOWS@ winshared
  
  pcregrep@EXEEXT@: libpcre.la pcregrep.@OBJEXT@ @ON_WINDOWS@ winshared
