@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      Open Source
-Version:      3.10.21
-Release:      20050615
+Version:      3.10.22
+Release:      20050623
 
 #   list of sources
 Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz
