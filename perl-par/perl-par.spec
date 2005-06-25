@@ -26,7 +26,7 @@
 %define       V_perl                  5.8.7
 %define       V_module_scandeps       0.51
 %define       V_par_dist              0.07
-%define       V_par                   0.88
+%define       V_par                   0.89
 
 #   package information
 Name:         perl-par
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050608
+Release:      20050625
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
@@ -93,8 +93,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/par.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/par
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
