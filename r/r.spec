@@ -32,14 +32,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.0.1
-Release:      20050425
+Version:      2.1.1
+Release:      20050625
 
 #   package options
 %option       with_x11  yes
 
 #   list of sources
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
+Patch0:       r.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +73,6 @@ AutoReqProv:  no
 
 %track
     prog r = {
-        comment   = "rse: 2.1.0: problems with internal __builtin_alloca"
         version   = %{version}
         url       = http://cran.r-project.org/src/base/R-2/
         regex     = R-(__VER__)\.tar\.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n R-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
