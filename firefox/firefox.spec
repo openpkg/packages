@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.4
-Release:      20050615
+Release:      20050625
 
 #   package options
 %option       with_optimize   yes
@@ -65,9 +65,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Firefox is a speedy, full featured Web browser based on the Mozilla
-    codebase. It uses the Mozilla Gecko engine for rendering the Mozilla
-    Web content and XUL for presenting the GUI.
+    Firefox is a speedy, full featured and extensible Web browser based
+    on the Mozilla Suite codebase. It uses the Mozilla Gecko engine for
+    rendering the Web content and XUL for presenting the GUI.
 
 %track
     prog firefox = {
