@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      4.10
-Release:      20050603
+Release:      20050627
 
 #   package options
 %option       with_fsl  yes
@@ -44,6 +44,7 @@ Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
 Source4:      stunnel.conf
+Patch0:       stunnel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   FIXME: disable Pthread usage to workaround segfaults
