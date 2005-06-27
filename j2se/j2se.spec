@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050625
+Release:      20050627
 
 #   package options
 %option       with_demo     no
@@ -129,7 +129,7 @@ Conflicts:    j2se14
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   unpack vendor distribution
