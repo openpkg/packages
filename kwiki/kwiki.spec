@@ -83,19 +83,19 @@
 %define       V_kwiki_theme_greenhouse      0.03
 %define       V_kwiki_foreignlinkglyphs     0.01
 %define       V_kwiki_backlinks             0.08
-%define       V_kwiki_fetchrss              0.07
+%define       V_kwiki_fetchrss              0.08
 %define       V_kwiki_cooluri               0.04
 %define       V_kwiki_datedannounce         0.01
 %define       V_kwiki_homepagepreference    0.10
-%define       V_kwiki_pagestats             0.04
-%define       V_kwiki_purple                0.02
+%define       V_kwiki_pagestats             0.05
+%define       V_kwiki_purple                0.03
 %define       V_kwiki_test                  0.03
 %define       V_kwiki_attachments           0.15
 %define       V_kwiki_opensearch            0.02
 %define       V_kwiki_urlblock              0.05
 %define       V_kwiki_cacheddisplay         0.04
 %define       V_kwiki_footnote              0.01
-%define       V_kwiki_raw                   0.01
+%define       V_kwiki_raw                   0.02
 %define       V_kwiki_trackback             0.01
 %define       V_kwiki_typekey               0.05
 
@@ -110,7 +110,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050615
+Release:      20050628
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
