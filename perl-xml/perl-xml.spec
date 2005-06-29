@@ -31,7 +31,7 @@
 %define       V_html_tagset             3.04
 %define       V_html_tree               3.18
 %define       V_html_template           2.7
-%define       V_html_template_extension 0.24
+%define       V_html_template_extension 0.25
 %define       V_html_email_obfuscate    0.02
 %define       V_css                     1.07
 %define       V_css_tiny                1.10
@@ -63,7 +63,7 @@
 %define       V_xml_xsh                 1.8.2
 %define       V_xml_xslt                0.48
 %define       V_xml_xupdate_libxml      0.6.0
-%define       V_xml_dumper              0.74
+%define       V_xml_dumper              0.75
 %define       V_xml_mini                1.2.8
 %define       V_xml_smart               1.6.9
 %define       V_xml_stream              1.22
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050620
+Release:      20050629
 
 #   package options
 %option       with_libxml            no
