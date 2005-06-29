@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      2.3.1
-Release:      20050510
+Version:      2.3.2
+Release:      20050629
 
 #   package options
 %option       with_milter no
