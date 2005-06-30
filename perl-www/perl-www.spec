@@ -43,7 +43,7 @@
 %define       V_cgi_session_id_uuid  0.02
 %define       V_cgi_paramcomposite   0.02
 %define       V_cgi_gurumeditation   0.05
-%define       V_cgi_builder          1.26
+%define       V_cgi_builder          1.3
 %define       V_cgi_builder_session  1.24
 %define       V_cgi_builder_htmltmpl 1.2
 %define       V_cgi_builder_tt2      0.03
@@ -82,7 +82,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050614
+Release:      20050630
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -104,7 +104,7 @@ Source15:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-SQLite-%{V_c
 Source16:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-ID-UUID-%{V_cgi_session_id_uuid}.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/CGI/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/CGI/CGI-GuruMeditation-%{V_cgi_gurumeditation}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-%{V_cgi_builder}+.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-%{V_cgi_builder}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-Session-%{V_cgi_builder_session}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-TT2-%{V_cgi_builder_tt2}.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-HTMLtmpl-%{V_cgi_builder_htmltmpl}.tar.gz
