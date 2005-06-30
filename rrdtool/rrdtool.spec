@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.2.10
-Release:      20050618
+Release:      20050630
 
 #   package options
 %option       with_cgi  no
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  perl, png, zlib, libart, freetype
-PreReq:       perl, png, zlib, libart, freetype
+BuildPreReq:  perl, png, zlib, libart, freetype, freetype::with_shared = yes
+PreReq:       perl, png, zlib, libart, freetype, freetype::with_shared = yes
 %if "%{with_cgi}" == "yes"
 BuildPreReq:  cgilib, pkgconfig
 PreReq:       cgilib
@@ -75,6 +75,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     rm -f perl-shared/ntmake.pl
+    %{l_shtool} subst \
+        -e 's;^\(my \$librrd =.*\$R \)-lrrd;\1 -R%{l_prefix}/lib/ftdyn -lrrd -lfreetype;' \
+        bindings/perl-shared/Makefile.PL
 
 %build
     #   configure package
