@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20050518
-%define       V_opkg 20050518
-%define       V_name BlameMercury
+%define       V_dist 20050628
+%define       V_opkg 20050628
+%define       V_name BlameCochrane
 
 #   package information
 Name:         crm114
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050521
+Release:      20050701
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}.%{V_name}.src.tar.gz
