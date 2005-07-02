@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      LGPL
-Version:      1.37
-Release:      20050322
+Version:      1.38
+Release:      20050702
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
