@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.27
-Release:      20050530
+Version:      0.28
+Release:      20050703
 
 #   package options
 %option       with_fsl yes
@@ -83,11 +83,6 @@ AutoReqProv:  no
         -e 's;\(ACLOCAL\)=.*;\1=true;' \
         -e 's;\(MAKEINFO\)=.*;\1=true;' \
         configure
-    rm -f config/missing config/install-sh
-    echo "#!/bin/sh" >config/install-sh
-    echo "#!/bin/sh" >config/missing
-    (echo "#!/bin/sh" ; echo 'exec "$@"') >config/depcomp
-    chmod a+x config/missing config/install-sh config/depcomp
 
 %build
     #   configure package
