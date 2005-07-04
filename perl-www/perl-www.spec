@@ -82,7 +82,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050702
+Release:      20050704
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -153,6 +153,8 @@ AutoReqProv:  no
     - CGI::Minimal (%{V_cgi_minimal})
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
+    - CGI::Session::SQLite (%{V_cgi_session_sqlite})
+    - CGI::Session::ID::UUID (%{V_cgi_session_id_uuid})
     - CGI::Untaint (%{V_cgi_untaint})
     - CGI::Auth (%{V_cgi_auth})
     - CGI::Simple (%{V_cgi_simple})
@@ -162,6 +164,9 @@ AutoReqProv:  no
     - CGI::ParamComposite (%{V_cgi_paramcomposite})
     - CGI::GuruMeditation (%{V_cgi_gurumeditation})
     - CGI::Builder::* (%{V_cgi_builder})
+    - CGI::Builder::Session (%{V_cgi_builder_session})
+    - CGI::Builder::HTMLtmpl (%{V_cgi_builder_htmltmpl})
+    - CGI::Builder::TT2 (%{V_cgi_builder_tt2})
     - FCGI (%{V_fcgi})
     - RPC::XML (%{V_rpc_xml})
     - SOAP::Lite (%{V_soap_lite})
