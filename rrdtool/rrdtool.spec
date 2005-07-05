@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.2.10
-Release:      20050630
+Release:      20050705
 
 #   package options
 %option       with_cgi  no
@@ -124,8 +124,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared install
 
     #   strip down installation hierarchy
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/shared/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/examples
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/rrdtool-*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
