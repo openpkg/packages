@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_orig 221
-%define       V_here 2.2.1
+%define       V_orig 222
+%define       V_here 2.2.2
 
 #   package information
 Name:         figlet
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Text
 License:      BSD
 Version:      %{V_here}
-Release:      20040207
+Release:      20050705
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
