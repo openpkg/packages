@@ -29,7 +29,7 @@
 %define       V_statistics_maxentropy        0.9
 %define       V_statistics_descriptive       2.6
 %define       V_statistics_distributions     1.02
-%define       V_statistics_ttest             1.1
+%define       V_statistics_ttest             1.1.0
 %define       V_statistics_chisquare         0.5
 %define       V_statistics_regression        0.15
 %define       V_statistics_rankcorrelation   0.0901
@@ -86,6 +86,51 @@ AutoReqProv:  no
         version   = %{V_statistics_basic}
         url       = http://www.cpan.org/modules/by-module/Statistics/
         regex     = Statistics-Basic-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-Lite = {
+        version   = %{V_statistics_lite}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-Lite-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-MaxEntropy = {
+        version   = %{V_statistics_maxentropy}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-MaxEntropy-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-Descriptive = {
+        version   = %{V_statistics_descriptive}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-Descriptive-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-Distributions = {
+        version   = %{V_statistics_distributions}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-Distributions-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-TTest = {
+        version   = %{V_statistics_ttest}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-TTest-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-ChiSquare = {
+        version   = %{V_statistics_chisquare}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-ChiSquare-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-Regression = {
+        version   = %{V_statistics_regression}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-Regression-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-RankCorrelation = {
+        version   = %{V_statistics_rankcorrelation}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-RankCorrelation-(__VER__)\.tar\.gz
+    }
+    prog perl-stats:Statistics-SerialCorrelation = {
+        version   = %{V_statistics_serialcorrelation}
+        url       = http://www.cpan.org/modules/by-module/Statistics/
+        regex     = Statistics-SerialCorrelation-(__VER__)\.tar\.gz
     }
 
 %prep
