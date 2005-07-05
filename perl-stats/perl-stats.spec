@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050603
+Release:      20050705
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Basic-%{V_statistics_basic}.tar.gz
@@ -70,6 +70,16 @@ AutoReqProv:  no
 
 %description
     Various Perl modules for Statistics calculations:
+    - Statistics::Basic (%{V_statistics_basic})
+    - Statistics::Lite (%{V_statistics_lite})
+    - Statistics::MaxEntropy (%{V_statistics_maxentropy})
+    - Statistics::Descriptive (%{V_statistics_descriptive})
+    - Statistics::Distributions (%{V_statistics_distributions})
+    - Statistics::TTest (%{V_statistics_ttest})
+    - Statistics::ChiSquare (%{V_statistics_chisquare})
+    - Statistics::Regression (%{V_statistics_regression})
+    - Statistics::RankCorrelation (%{V_statistics_rankcorrelation})
+    - Statistics::SerialCorrelation (%{V_statistics_serialcorrelation})
 
 %track
     prog perl-stats:Statistics-Basic = {
