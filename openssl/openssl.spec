@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Cryptography
 License:      BSD-style
-Version:      0.9.7g
-Release:      20050506
+Version:      0.9.8
+Release:      20050706
 
 #   package options
 %option       with_zlib     no
@@ -114,6 +114,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
       rm -f bin/c_rehash
+      rmdir lib/engines
       rm -rf etc/openssl/private
       rm -rf etc/openssl/certs
       rm -rf etc/openssl/misc
