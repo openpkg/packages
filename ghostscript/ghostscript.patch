@@ -15,3 +15,18 @@ Index: src/stdint_.h
     /* other archs may want to add defines here, 
        or use the fallbacks in std.h */
  #endif
+
+Fix Security Issue (OpenPKG-SA-2005.013, CAN-2005-2096)
+
+Index: zlib/inftrees.c
+--- zlib/inftrees.c.orig	2004-09-15 16:30:06 +0200
++++ zlib/inftrees.c	2005-07-06 18:31:14 +0200
+@@ -134,7 +134,7 @@
+         left -= count[len];
+         if (left < 0) return -1;        /* over-subscribed */
+     }
+-    if (left > 0 && (type == CODES || (codes - count[0] != 1)))
++    if (left > 0 && (type == CODES || max != 1))
+         return -1;                      /* incomplete set */
+ 
+     /* generate offsets into symbol table for each length for sorting */
