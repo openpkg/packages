@@ -25,19 +25,18 @@
 #   package information
 Name:         scribus
 Summary:      Desktop Publishing Application
-URL:          http://www.scribus.net/
+URL:          http://www.scribus.org.uk/
 Vendor:       Franz Schmid
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      1.2
-Release:      20041001
+Version:      1.2.2.1
+Release:      20050706
 
 #   list of sources
-Source0:      http://web2.altmuehlnet.de/fschmid/scribus-%{version}.tar.gz
-Source1:      http://web2.altmuehlnet.de/fschmid/scribus-i18n-en.tar.gz
+Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2
 Patch0:       scribus.patch
 
 #   build information
@@ -63,13 +62,12 @@ AutoReqProv:  no
 %track
     prog scribus = {
         version   = %{version}
-        url       = http://web2.altmuehlnet.de/fschmid/download.html
-        regex     = scribus-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        url       = http://www.scribus.org.uk/modules.php?op=modload&name=Downloads&file=index
+        regex     = (\d+\.\d+(\.\d+)*).Release
     }
 
 %prep
     %setup -q
-    %setup -q -T -D -a 1
     %patch -p0
     %{l_shtool} subst \
         -e 's;$(prefix);$(DESTDIR)$(prefix);' \
@@ -168,9 +166,10 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         plugdyn/*.s[ol] \
         $RPM_BUILD_ROOT%{l_prefix}/lib/scribus/plugins
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc
-    mv -f scribus-i18n-en/docs/en $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/cr
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/fr
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/pl
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/pl
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
