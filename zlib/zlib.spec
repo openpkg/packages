@@ -33,10 +33,11 @@ Class:        CORE
 Group:        Compression
 License:      BSD
 Version:      1.2.2
-Release:      20050219
+Release:      20050706
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
+Patch0:       zlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
