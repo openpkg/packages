@@ -2,6 +2,7 @@
 2005
 ====
 
+20050706 Fixed zlib security issue (OpenPKG-SA-2005.013, CAN-2005-2096)
 20050706 upgrade to latest version 20050606 of GNU config.* scripts
 20050706 upgrade to latest CVS snapshot of GNU shtool to correctly detect FreeBSD/amd64 on ix86+EM64T
 
