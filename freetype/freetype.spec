@@ -33,10 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.9
-Release:      20050630
-
-#   package options
-%option       with_shared   no
+Release:      20050706
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -77,13 +74,6 @@ AutoReqProv:  no
         builds/unix/configure
 
 %build
-%if "%{with_shared}" == "yes"
-    %{l_make} %{l_mflags} setup \
-        CFG="--prefix=%{l_prefix} --enable-shared --disable-static"
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib dyn
-    rm -rf $RPM_BUILD_ROOT
-%endif
     %{l_make} %{l_mflags} setup \
         CFG="--prefix=%{l_prefix} --disable-shared"
     %{l_make} %{l_mflags}
@@ -91,12 +81,6 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-%if "%{with_shared}" == "yes"
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/ftdyn
-    %{l_shtool} install -c -m 644 \
-        dyn/lib*.s[ol]* dyn/pkgconfig/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/ftdyn/
-%endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/*.orig
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
