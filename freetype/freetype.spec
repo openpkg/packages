@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.9
-Release:      20050706
+Release:      20050707
 
 #   list of sources
 Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
@@ -75,7 +75,7 @@ AutoReqProv:  no
 
 %build
     %{l_make} %{l_mflags} setup \
-        CFG="--prefix=%{l_prefix} --disable-shared"
+        CFG="--prefix=%{l_prefix} --disable-shared --without-zlib"
     %{l_make} %{l_mflags}
 
 %install
