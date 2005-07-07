@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.01
-Release:      20050409
+Release:      20050707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -82,10 +82,6 @@ AutoReqProv:  no
     #   build programs
     %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O}"
-
-    #   remove local file(1), because we use OpenPKG "file" package
-    rm -f bin/file
-    rm -f man/man1/file.1
 
     #   adjust Perl scripts
     %{l_shtool} subst \
