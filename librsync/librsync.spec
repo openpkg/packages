@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20040207
+Release:      20050707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
@@ -43,6 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib, bzip2
+PreReq:       zlib, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +70,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-trace \
