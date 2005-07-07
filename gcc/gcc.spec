@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050520
+Release:      20050707
 
 #   package options
 %option       with_cxx       yes
@@ -62,6 +62,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
+%endif
+%if "%{with_java}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -146,6 +150,10 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+%if "%{with_java}" == "yes"
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+%endif
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --cache-file=./config.cache \
@@ -161,6 +169,9 @@ Provides:     gcc = %{version}-%{release}
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
+%if "%{with_java}" == "yes"
+        --with-system-zlib \
+%endif
         ${l_with_gnu_ld_as}
 
     #   explicitly redirect remaining gcc library directories
