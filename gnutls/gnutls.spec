@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.2.1
-Release:      20050408
+Release:      20050707
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, getopt
-PreReq:       gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, getopt
+BuildPreReq:  gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
+PreReq:       gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,6 +82,9 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-libopencdk-prefix=%{l_prefix} \
+        --with-zlib \
+        --with-lzo \
+        --without-included-lzo \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

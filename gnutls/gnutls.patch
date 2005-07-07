@@ -21,3 +21,32 @@ Index: src/Makefile.in
  CXX = @CXX@
  CXXCPP = @CXXCPP@
  CXXDEPMODE = @CXXDEPMODE@
+Index: configure
+--- configure.orig	2005-04-04 17:37:00 +0200
++++ configure	2005-07-07 10:47:55 +0200
+@@ -12196,7 +12196,7 @@
+ # Check whether --with-lzo or --without-lzo was given.
+ if test "${with_lzo+set}" = set; then
+   withval="$with_lzo"
+-  use_lzo=no
++  use_lzo=$withval
+ else
+   use_lzo=yes
+ fi;
+Index: libextra/lzoconf.h
+--- libextra/lzoconf.h.orig	2005-01-27 14:16:12 +0100
++++ libextra/lzoconf.h	2005-07-07 11:11:30 +0200
+@@ -408,11 +408,11 @@
+  * lzo_init() is a macro to allow checking that the library and the
+  * compiler's view of various types are consistent.
+  */
+-#define lzo_init() __lzo_init2(LZO_VERSION,(int)sizeof(short),(int)sizeof(int),\
++#define lzo_init() __lzo_init_v2(LZO_VERSION,(int)sizeof(short),(int)sizeof(int),\
+     (int)sizeof(long),(int)sizeof(lzo_uint32),(int)sizeof(lzo_uint),\
+     (int)lzo_sizeof_dict_t,(int)sizeof(char *),(int)sizeof(lzo_voidp),\
+     (int)sizeof(lzo_compress_t))
+-     LZO_EXTERN(int) __lzo_init2(unsigned, int, int, int, int, int, int,
++     LZO_EXTERN(int) __lzo_init_v2(unsigned, int, int, int, int, int, int,
+ 				 int, int, int);
+ 
+ /* version functions (useful for shared libraries) */
