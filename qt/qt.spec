@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.4
-Release:      20050503
+Release:      20050707
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -131,7 +131,7 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-freebsd* ) oscomp="freebsd-g++"  ;;
         *-linux*   ) oscomp="linux-g++"    ;;
-        *-sunos* ) oscomp="solaris-g++"  ;;
+        *-sunos*   ) oscomp="solaris-g++"  ;;
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
 
