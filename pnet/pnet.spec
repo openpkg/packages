@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.0
-Release:      20050611
+Release:      20050707
 
 #   package options
 %option       with_threads no
@@ -47,6 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, treecc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 %if "%{with_threads}" == "yes"
