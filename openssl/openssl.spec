@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.8
-Release:      20050706
+Release:      20050707
 
 #   package options
 %option       with_zlib     no
@@ -50,6 +50,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_zlib}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
