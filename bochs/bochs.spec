@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2
-Release:      20050625
+Release:      20050707
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -45,6 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, gzip
 PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -93,6 +95,7 @@ AutoReqProv:  no
         --enable-all-optimizations \
         --enable-cdrom \
         --enable-ne2000 \
+        --enable-compressed-hd \
         --disable-shared
 
     #   build the sources
