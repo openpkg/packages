@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      1.8.2
-Release:      20050317
+Release:      20050707
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz

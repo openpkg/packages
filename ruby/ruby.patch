@@ -1,17 +1,6 @@
---- ext/dbm/extconf.rb.orig	2002-12-16 08:34:23.000000000 +0100
-+++ ext/dbm/extconf.rb	2002-12-30 10:04:05.000000000 +0100
-@@ -47,7 +47,7 @@
- if dblib
-   db_check(dblib)
- else
--  for dblib in %w(db db2 db1 dbm gdbm gdbm_compat qdbm)
-+  for dblib in %w(dbm db2 db1 db gdbm gdbm_compat qdbm)
-     db_check(dblib) and break
-   end
- end
 Index: configure
 --- configure.orig	2004-12-25 03:24:04 +0100
-+++ configure	2005-03-17 13:07:01 +0100
++++ configure	2005-07-07 11:41:28 +0200
 @@ -13991,7 +13991,7 @@
                          rb_cv_dlopen=yes ;;
  	esix*|uxpds*) 	: ${LDSHARED="ld -G"}
@@ -21,3 +10,48 @@ Index: configure
  			rb_cv_dlopen=yes ;;
  	bsdi3*) 	case "$CC" in
  			*shlicc*)	: ${LDSHARED="$CC -r"}
+Index: ext/dbm/extconf.rb
+--- ext/dbm/extconf.rb.orig	2003-07-24 09:41:36 +0200
++++ ext/dbm/extconf.rb	2005-07-07 11:41:28 +0200
+@@ -48,7 +48,7 @@
+ if dblib
+   db_check(dblib)
+ else
+-  for dblib in %w(db db2 db1 dbm gdbm gdbm_compat qdbm)
++  for dblib in %w(dbm db2 db1 db gdbm gdbm_compat qdbm)
+     db_check(dblib) and break
+   end
+ end
+Index: ext/digest/md5/md5ossl.h
+--- ext/digest/md5/md5ossl.h.orig	2002-09-26 18:27:23 +0200
++++ ext/digest/md5/md5ossl.h	2005-07-07 11:42:52 +0200
+@@ -3,6 +3,7 @@
+ #ifndef MD5OSSL_H_INCLUDED
+ #define MD5OSSL_H_INCLUDED
+ 
++#include <sys/types.h>
+ #include <openssl/md5.h>
+ 
+ void MD5_End(MD5_CTX *pctx, unsigned char *hexdigest);
+Index: ext/digest/rmd160/rmd160ossl.h
+--- ext/digest/rmd160/rmd160ossl.h.orig	2002-09-26 19:26:46 +0200
++++ ext/digest/rmd160/rmd160ossl.h	2005-07-07 11:43:15 +0200
+@@ -3,6 +3,7 @@
+ #ifndef RMD160OSSL_H_INCLUDED
+ #define RMD160OSSL_H_INCLUDED
+ 
++#include <sys/types.h>
+ #include <openssl/ripemd.h>
+ 
+ #define RMD160_CTX	RIPEMD160_CTX
+Index: ext/digest/sha1/sha1ossl.h
+--- ext/digest/sha1/sha1ossl.h.orig	2002-09-26 19:44:33 +0200
++++ ext/digest/sha1/sha1ossl.h	2005-07-07 11:43:46 +0200
+@@ -3,6 +3,7 @@
+ #ifndef SHA1OSSL_H_INCLUDED
+ #define SHA1OSSL_H_INCLUDED
+ 
++#include <sys/types.h>
+ #include <openssl/sha.h>
+ 
+ #define SHA1_CTX	SHA_CTX
