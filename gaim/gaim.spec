@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.3.1
-Release:      20050610
+Version:      1.4.0
+Release:      20050708
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gaim/gaim-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gtk2
-PreReq:       gtk2
+BuildPreReq:  gtk2, gnutls, gcrypt, gpg-error, zlib
+PreReq:       gtk2, gnutls, gcrypt, gpg-error, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,9 +69,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgnutls -lgcrypt -ltasn1 -lgpg-error -lz" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/gaim
+        --datadir=%{l_prefix}/share/gaim \
+        --enable-gnutls=yes \
+        --enable-nss=no
     %{l_make} %{l_mflags -O}
 
 %install
