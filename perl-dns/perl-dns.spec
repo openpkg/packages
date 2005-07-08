@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050702
+Release:      20050708
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-mail, perl-crypto
-PreReq:       perl-mail, perl-crypto
+BuildPreReq:  perl-mail, perl-crypto, perl-net
+PreReq:       perl-mail, perl-crypto, perl-net
 AutoReq:      no
 AutoReqProv:  no
 
