@@ -39,9 +39,6 @@ License:      BSD
 Version:      %{V_main}.%{V_snap}
 Release:      20050708
 
-#   package options
-%option       with_readline no
-
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
 Patch0:       libedit.patch
