@@ -22,24 +22,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_main 2.9
+%define       V_snap 20050707
+
 #   package information
 Name:         libedit
 Summary:      Line Editing Library
-URL:          http://www.canonware.com/download/libedit/
+URL:          http://www.thrysoee.dk/editline/
 Vendor:       BSD
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Terminal
 License:      BSD
-Version:      2.6.7
-Release:      20050216
+Version:      %{V_main}.%{V_snap}
+Release:      20050708
 
 #   package options
 %option       with_readline no
 
 #   list of sources
-Source0:      http://www.canonware.com/download/libedit/libedit-%{version}.tar.gz
+Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
 Patch0:       libedit.patch
 
 #   build information
@@ -56,13 +60,13 @@ AutoReqProv:  no
 
 %track
     prog libedit = {
-        version   = %{version}
-        url       = http://www.canonware.com/download/libedit/
+        version   = %{V_snap}-%{V_main}
+        url       = http://www.thrysoee.dk/editline/
         regex     = libedit-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libedit-%{V_snap}-%{V_main}
     %patch -p0
 
 %build
@@ -70,18 +74,12 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared \
-%if "%{with_readline}" == "yes"
-        --enable-readline
-%else
-        --disable-readline
-%endif
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man3/history.3
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
