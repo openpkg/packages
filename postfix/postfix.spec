@@ -22,14 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: with_spf/with_srs/with_whoson options broken after upgrade to Postfix 2.2
-
 #   package versions
 %define       V_postfix      2.2.4
-%define       V_spf          2.2.0-5
-%define       V_srs          2.1.4-1
 %define       V_pflogsumm    1.1.0
-%define       V_whoson       2.1.4
+%define       V_whoson       2.2.4
 
 #   package information
 Name:         postfix
@@ -42,15 +38,14 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20050629
+Release:      20050709
 
 #   package options
 %option       with_fsl       yes
 %option       with_ssl       no
 %option       with_sasl      no
-%option       with_spf       no
-%option       with_srs       no
 %option       with_mysql     no
+%option       with_pgsql     no
 %option       with_ldap      no
 %option       with_whoson    no
 %option       with_fdsetsize no
@@ -64,8 +59,6 @@ Source4:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
 Patch2:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
-Patch3:       http://www.ipnet6.org/postfix/download/postfix-libspf2-%{V_spf}.patch
-Patch4:       http://www.libsrs2.org/patch/postfix-libsrs2-%{V_srs}.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,17 +79,13 @@ PreReq:       openssl
 BuildPreReq:  sasl
 PreReq:       sasl
 %endif
-%if "%{with_spf}" == "yes"
-BuildPreReq:  libspf2
-PreReq:       libspf2
-%endif
-%if "%{with_srs}" == "yes"
-BuildPreReq:  libsrs2
-PreReq:       libsrs2
-%endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql, openssl
+PreReq:       postgresql, openssl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
@@ -113,34 +102,26 @@ Conflicts:    exim, sendmail, ssmtp
 
 %description
     Postfix is a new-generation Mail Transfer Agent (MTA) able to fully
-    replace the Sendmail MTA.
+    replace the Sendmail MTA. It is fully standards compliant and
+    supports SMTP, ESMTP, LMTP over IPv4/IPv6 with optional TLS/SASL.
 
     Local specifics in this OpenPKG version:
     o Postfix delivers locally via Procmail
-    o Postfix logs directly to the filesystem and not via syslog(3)
-    o Berkeley-DB lookup table support
+    o Postfix logs directly to the filesystem via OSSP fsl
+    o Berkeley-DB dictionary support
     o PCRE matching support
-    o Optional STARTTLS support (see package options below)
-    o Optional SASL2 authentication support (see package options below)
-    o Optional MySQL support (see package options below)
-    o Optional OpenLDAP support (see package options below)
-    o Optional WHOSON support (see package options below)
+    o Optional STARTTLS encryption support   (see package options)
+    o Optional SASL2 authentication support  (see package options)
+    o Optional MySQL dictionary support      (see package options)
+    o Optional PostgreSQL dictionary support (see package options)
+    o Optional OpenLDAP dictionary support   (see package options)
+    o Optional WHOSON dictionary support     (see package options)
 
 %track
     prog postfix = {
         version   = %{V_postfix}
         url       = ftp://ftp.porcupine.org/mirrors/postfix-release/official/
         regex     = postfix-(\d+\.\d+\.\d+)\.tar\.gz
-    }
-    prog postfix:spf = {
-        version   = %{V_spf}
-        url       = http://www.ipnet6.org/postfix/spf/
-        regex     = postfix-libspf2-(\d+\.\d+\.\d+(-\d+)?)\.patch
-    }
-    prog postfix:srs = {
-        version   = %{V_srs}
-        url       = http://www.libsrs2.org/download.html
-        regex     = postfix-libsrs2-(\d+\.\d+\.\d+(-\d+)?)\.patch
     }
     prog postfix:pflogsumm = {
         version   = %{V_pflogsumm}
@@ -158,30 +139,6 @@ Conflicts:    exim, sendmail, ssmtp
     %setup -q
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-
-    #   apply vendor SPF/SRS patches
-%if "%{with_spf}" == "yes"
-    perl -e 'my $p = ""; $p .= $_ while (<STDIN>); $p =~ s/(default:)([\s+]*\})/$1 break; $2/sg; print $p;' \
-         <%{PATCH postfix-libspf2-%{V_spf}.patch} | %{l_patch} -p1
-%endif
-%if "%{with_srs}" == "yes"
-    perl -e 'my $p = ""; $p .= $_ while (<STDIN>); $p =~ s/diff\s+-Nur\s+[^\n]+src\/local\/Makefile\.in.+?\n(diff)/$1/s; print $p;' \
-         <%{PATCH postfix-libsrs2-%{V_srs}.patch} | %{l_patch} -p1
-    %{l_shtool} subst \
-         -e 's;\(local_expand\.c\);\1 srs.c;' \
-         -e 's;\(local_expand\.o\);\1 srs.o;' \
-         src/local/Makefile.in
-    ( echo '#   srs tagging'
-      echo 'srs_domain                    = $mydomain'
-      echo 'srs_alwaysrewrite             = yes'
-      echo 'srs_hashlength                = 8'
-      echo 'srs_hashmin                   = 8'
-      echo 'srs_maxage                    = 15'
-      echo 'srs_secrets                   = srsseckey'
-      echo 'srs_separator                 = ='
-      echo ''
-    ) >>etc/main.cf
-%endif
 
     #   apply OpenPKG patches
     %patch -p0
@@ -221,6 +178,10 @@ Conflicts:    exim, sendmail, ssmtp
     CCARGS="$CCARGS -DHAS_MYSQL %{l_cppflags mysql .}"
     AUXLIBS="$AUXLIBS %{l_ldflags mysql .} -lmysqlclient -lz -lm"
 %endif
+%if "%{with_pgsql}" == "yes"
+    CCARGS="$CCARGS -DHAS_PGSQL %{l_cppflags postgresql .}"
+    AUXLIBS="$AUXLIBS -lpq -lssl -lcrypto -lcrypt"
+%endif
 %if "%{with_sasl}" == "yes"
     CCARGS="$CCARGS -DUSE_SASL_AUTH %{l_cppflags sasl .}"
     AUXLIBS="$AUXLIBS -lsasl2 -lcrypt"
@@ -231,13 +192,6 @@ Conflicts:    exim, sendmail, ssmtp
 %if "%{with_ssl}" == "yes"
     CCARGS="$CCARGS -DUSE_TLS"
     AUXLIBS="$AUXLIBS -lssl -lcrypto"
-%endif
-%if "%{with_spf}" == "yes"
-    AUXLIBS="$AUXLIBS -lspf2"
-%endif
-%if "%{with_srs}" == "yes"
-    CCARGS="$CCARGS -DHAS_SRS"
-    AUXLIBS="$AUXLIBS -lsrs2"
 %endif
 %if "%{with_ldap}" == "yes"
     CCARGS="$CCARGS -DHAS_LDAP"
