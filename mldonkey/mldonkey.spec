@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.5.22
-Release:      20041006
+Version:      2.5.30.17
+Release:      20050709
 
 #   package options
 %option       with_gui  yes
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/mldonkey/mldonkey-%{version}.tar.gz
+Source0:      http://savannah.nongnu.org/download/mldonkey/mldonkey-%{version}.tar.bz2
 Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 
@@ -70,7 +70,7 @@ AutoReqProv:  no
     prog mldonkey = {
         version   = %{version}
         url       = http://savannah.nongnu.org/download/mldonkey/
-        regex     = mldonkey-(__VER__)\.tar\.gz
+        regex     = mldonkey-(__VER__)\.tar\.bz2
     }
 
 %prep
