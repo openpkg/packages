@@ -1,18 +1,7 @@
---- iodev/eth_tap.cc.orig	2004-01-27 12:00:49.921496528 +0100
-+++ iodev/eth_tap.cc	2004-01-27 12:02:00.181584599 +0100
-@@ -100,7 +100,7 @@
- #include <sys/socket.h>
- #include <sys/uio.h>
- #include <sys/wait.h>
--#if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__APPLE__)  // Should be fixed for other *BSD
-+#if !defined(__LINUX__)  // Should be more carefully written
- #include <net/if.h>
- #else
- #include <asm/types.h>
 Index: Makefile.in
---- Makefile.in.orig	2004-06-09 15:52:12.955255102 +0200
-+++ Makefile.in	2004-06-09 15:52:37.847987737 +0200
-@@ -100,7 +100,7 @@
+--- Makefile.in.orig	2005-07-06 22:28:23 +0200
++++ Makefile.in	2005-07-09 22:18:29 +0200
+@@ -101,7 +101,7 @@
  X_LIBS = @X_LIBS@
  X_PRE_LIBS = @X_PRE_LIBS@
  XPM_LIB = @XPM_LIB@
