@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_drupal_major               4.6
-%define       V_drupal                     4.6.0
+%define       V_drupal                     4.6.2
 %define       V_module_article             4.6.0
 %define       V_module_attachment          4.6.0
 %define       V_module_buddylist           4.6.0
@@ -90,8 +90,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      %{V_drupal_major}
-Release:      20050508
+Version:      %{V_drupal}
+Release:      20050710
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
