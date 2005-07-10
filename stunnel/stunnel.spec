@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      4.10
-Release:      20050627
+Version:      4.11
+Release:      20050710
 
 #   package options
 %option       with_fsl  yes
@@ -44,7 +44,6 @@ Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
 Source4:      stunnel.conf
-Patch0:       stunnel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,25 +77,18 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    #   FIXME: disable Pthread usage to workaround segfaults
-    #   at configure time under at least FreeBSD 5.2
-    echo "ac_cv_header_pthread_h=no" >config.cache
-    %{l_shtool} subst \
-        -e 's;-lpthread;-lnotexisting;g' \
-        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix} \
+        --with-threads=fork \
         --disable-shared
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
