@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      1.9.5b
-Release:      20050703
+Version:      1.9.6
+Release:      20050711
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
