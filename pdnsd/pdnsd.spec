@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.2.2
-Release:      20050408
+Version:      1.2.3
+Release:      20050711
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
