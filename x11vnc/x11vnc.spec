@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.7.1
-Release:      20050530
+Version:      0.7.2
+Release:      20050713
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz
