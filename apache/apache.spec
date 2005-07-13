@@ -35,7 +35,7 @@
 %define       V_apache             1.3.33
 %define       V_mod_ssl            2.8.23-1.3.33
 %define       V_mod_perl           1.29
-%define       V_mod_php            4.3.11
+%define       V_mod_php            4.4.0
 %define       V_mod_php_hardened   4.3.11-0.2.7
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2.1
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050706
+Release:      20050713
 
 #   package options (suexec related)
 %option       with_suexec               yes
