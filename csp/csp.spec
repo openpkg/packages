@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.26
-Release:      20050708
+Release:      20050714
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
@@ -45,7 +45,7 @@ Patch1:       csp.patch.cvs
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-term, perl-time
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-term, perl-time, perl-sys
 AutoReq:      no
 AutoReqProv:  no
 
