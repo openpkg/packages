@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      2.01
-Release:      20050628
+Release:      20050715
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -76,6 +76,10 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ln $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo2.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo.a
+    ln $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo2.la \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/liblzo.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
