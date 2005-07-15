@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      0.9.2
-Release:      20050713
+Version:      0.9.3
+Release:      20050715
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
