@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      3.8.3
-Release:      20040604
+Version:      3.9.3
+Release:      20050715
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       tcpdump.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libpcap, openssl
 PreReq:       libpcap, openssl
@@ -64,9 +64,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst -e 's;des_cbc;DES_cbc;g' configure
 
 %build
+    %{l_prefix}/bin/autoconf
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags openssl} -DOPENSSL_DES_LIBDES_COMPATIBILITY" \
     CPPFLAGS="%{l_cppflags openssl}" \

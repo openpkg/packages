@@ -1,220 +1,49 @@
 The following patch fixes three custom Autoconf checks by moving the
-defined test function into the include section of the AC_TRY_LINK macro
+external references into the include section of the AC_TRY_LINK macro
 in order to make sure it is generated _outside_ the main() function.
 Else if generated _inside_ the main() function the test will always
 generate true because at least GCC then does not detect that the
 referenced symbol is actually undefined.
 
 Index: configure.in
---- configure.in.orig	2004-03-28 23:04:48.000000000 +0200
-+++ configure.in	2004-06-04 13:23:17.308423700 +0200
-@@ -513,7 +513,7 @@
- AC_CHECK_FUNCS(vsnprintf snprintf,,
- 	[needsnprintf=yes])
- if test $needsnprintf = yes; then
--	AC_LIBOBJ(snprintf.o)
-+	AC_LIBOBJ(snprintf)
- fi
+--- configure.in.orig	2005-04-24 03:36:19 +0200
++++ configure.in	2005-07-15 09:42:17 +0200
+@@ -711,10 +711,10 @@
  
- AC_LBL_TYPE_SIGNAL
-@@ -550,7 +550,7 @@
- #include <arpa/inet.h>], [char src[4], dst[128];
- inet_ntop(AF_INET, src, dst, sizeof(dst));],
- 	[AC_MSG_RESULT(yes)], [AC_MSG_RESULT(no)
--	AC_LIBOBJ(inet_ntop.o)])
-+	AC_LIBOBJ(inet_ntop)])
- AC_MSG_CHECKING(for inet_pton)
- AC_TRY_LINK([#include <sys/types.h>
- #include <sys/socket.h>
-@@ -558,7 +558,7 @@
- #include <arpa/inet.h>], [char src[128], dst[4];
- inet_pton(AF_INET, src, dst);],
- 	[AC_MSG_RESULT(yes)], [AC_MSG_RESULT(no)
--	AC_LIBOBJ(inet_pton.o)])
-+	AC_LIBOBJ(inet_pton)])
- AC_MSG_CHECKING(for inet_aton)
- AC_TRY_LINK([#include <sys/types.h>
- #include <netinet/in.h>
-@@ -566,7 +566,7 @@
- struct in_addr dst;
- inet_aton(src, &dst);],
- 	[AC_MSG_RESULT(yes)], [AC_MSG_RESULT(no)
--	AC_LIBOBJ(inet_aton.o)])
-+	AC_LIBOBJ(inet_aton)])
- 
- dnl portability macros for getaddrinfo/getnameinfo
- dnl
-@@ -585,7 +585,7 @@
- fi
  if test $ac_cv_func_pcap_lib_version = "no" ; then
      AC_MSG_CHECKING(whether pcap_version is defined by libpcap)
 -    AC_TRY_LINK([],
 +    AC_TRY_LINK(
         [
- char *
- return_pcap_version(void)
-@@ -594,7 +594,7 @@
- 
- 	return pcap_version;
- }
--       ],
-+       ],[],
+ 	extern char pcap_version[];
+-
++       ],[
+ 	return (int)pcap_version;
+        ],
         ac_lbl_cv_pcap_version_defined=yes,
-        ac_lbl_cv_pcap_version_defined=no)
-     if test "$ac_lbl_cv_pcap_version_defined" = yes ; then
-@@ -605,7 +605,7 @@
+@@ -727,10 +727,10 @@
      fi
  fi
  AC_MSG_CHECKING(whether pcap_debug is defined by libpcap)
 -AC_TRY_LINK([],
 +AC_TRY_LINK(
     [
- int
- return_pcap_debug(void)
-@@ -614,7 +614,7 @@
- 
+ 	extern int pcap_debug;
+-
++   ],[
  	return pcap_debug;
- }
--   ],
-+   ],[],
+    ],
     ac_lbl_cv_pcap_debug_defined=yes,
-    ac_lbl_cv_pcap_debug_defined=no)
- if test "$ac_lbl_cv_pcap_debug_defined" = yes ; then
-@@ -626,7 +626,7 @@
+@@ -744,10 +744,10 @@
  	# OK, what about "yydebug"?
  	#
  	AC_MSG_CHECKING(whether yydebug is defined by libpcap)
 -	AC_TRY_LINK([],
 +	AC_TRY_LINK(
  	   [
- 	int
- 	return_yydebug(void)
-@@ -635,7 +635,7 @@
- 
+ 		extern int yydebug;
+-
++	   ],[
  		return yydebug;
- 	}
--	   ],
-+	   ],[]
+ 	   ],
  	   ac_lbl_cv_yydebug_defined=yes,
- 	   ac_lbl_cv_yydebug_defined=no)
- 	if test "$ac_lbl_cv_yydebug_defined" = yes ; then
-Index: configure
---- configure.orig	2004-03-28 23:06:09.000000000 +0200
-+++ configure	2004-06-04 13:43:04.287404500 +0200
-@@ -6836,7 +6836,7 @@
- done
- 
- if test $needsnprintf = yes; then
--	LIBOBJS="$LIBOBJS snprintf.o.$ac_objext"
-+	LIBOBJS="$LIBOBJS snprintf.$ac_objext"
- fi
- 
- 
-@@ -8509,7 +8509,7 @@
- 
- echo "$as_me:$LINENO: result: no" >&5
- echo "${ECHO_T}no" >&6
--	LIBOBJS="$LIBOBJS inet_ntop.o.$ac_objext"
-+	LIBOBJS="$LIBOBJS inet_ntop.$ac_objext"
- fi
- rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
- echo "$as_me:$LINENO: checking for inet_pton" >&5
-@@ -8554,7 +8554,7 @@
- 
- echo "$as_me:$LINENO: result: no" >&5
- echo "${ECHO_T}no" >&6
--	LIBOBJS="$LIBOBJS inet_pton.o.$ac_objext"
-+	LIBOBJS="$LIBOBJS inet_pton.$ac_objext"
- fi
- rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
- echo "$as_me:$LINENO: checking for inet_aton" >&5
-@@ -8599,7 +8599,7 @@
- 
- echo "$as_me:$LINENO: result: no" >&5
- echo "${ECHO_T}no" >&6
--	LIBOBJS="$LIBOBJS inet_aton.o.$ac_objext"
-+	LIBOBJS="$LIBOBJS inet_aton.$ac_objext"
- fi
- rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
- 
-@@ -8818,10 +8818,6 @@
- cat >>conftest.$ac_ext <<_ACEOF
- /* end confdefs.h.  */
- 
--int
--main ()
--{
--
- char *
- return_pcap_version(void)
- {
-@@ -8830,6 +8826,10 @@
- 	return pcap_version;
- }
- 
-+int
-+main ()
-+{
-+
-   ;
-   return 0;
- }
-@@ -8877,10 +8877,6 @@
- /* end confdefs.h.  */
- 
- int
--main ()
--{
--
--int
- return_pcap_debug(void)
- {
- 	extern int pcap_debug;
-@@ -8888,6 +8884,10 @@
- 	return pcap_debug;
- }
- 
-+int
-+main ()
-+{
-+
-   ;
-   return 0;
- }
-@@ -8935,10 +8935,6 @@
- cat >>conftest.$ac_ext <<_ACEOF
- /* end confdefs.h.  */
- 
--int
--main ()
--{
--
- 	int
- 	return_yydebug(void)
- 	{
-@@ -8947,6 +8943,11 @@
- 		return yydebug;
- 	}
- 
-+int
-+main ()
-+{
-+
-+	   ac_lbl_cv_yydebug_defined=yes
-   ;
-   return 0;
- }
-@@ -8963,12 +8964,11 @@
-   ac_status=$?
-   echo "$as_me:$LINENO: \$? = $ac_status" >&5
-   (exit $ac_status); }; }; then
--  ac_lbl_cv_yydebug_defined=yes
-+  ac_lbl_cv_yydebug_defined=no
- else
-   echo "$as_me: failed program was:" >&5
- sed 's/^/| /' conftest.$ac_ext >&5
- 
--ac_lbl_cv_yydebug_defined=no
- fi
- rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
- 	if test "$ac_lbl_cv_yydebug_defined" = yes ; then
