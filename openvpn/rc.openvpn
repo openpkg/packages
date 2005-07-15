@@ -36,7 +36,7 @@
     echo "openvpn_usable=\"$openvpn_usable\""
     echo "openvpn_active=\"$openvpn_active\""
 
-%start -u @l_susr@
+%start -p 200 -u @l_susr@
     rcService openvpn enable yes || exit 0
     rcService openvpn active yes && exit 0
     if [ -f $openvpn_etcdir/openvpn.sh ]; then
@@ -57,7 +57,7 @@
             --cd $openvpn_etcdir || exit $?
     done
 
-%stop -u @l_susr@
+%stop -p 800 -u @l_susr@
     rcService openvpn enable yes || exit 0
     rcService openvpn active no && exit 0
     for cfgfile in $openvpn_etcdir/*.conf; do
