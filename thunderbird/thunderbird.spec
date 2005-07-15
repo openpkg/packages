@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MPL
-Version:      1.0.2
-Release:      20050330
+Version:      1.0.5
+Release:      20050715
 
 #   package options
-%option       with_optimize  yes
+%option       with_optimize   yes
+%option       with_svg        no
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/thunderbird/releases/%{version}/source/thunderbird-%{version}-source.tar.bz2
@@ -51,8 +52,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, xsel, wmctrl
 BuildPreReq:  X11, glib, gtk, png, jpeg, orbit, libiconv
 PreReq:       X11, glib, gtk, png, jpeg, orbit, libiconv
-BuildPreReq:  infozip, zlib, openssl, freetype, cairo, cairo::with_x11 = yes
-PreReq:       infozip, zlib, openssl, freetype, cairo, cairo::with_x11 = yes
+BuildPreReq:  infozip, zlib, openssl, freetype
+PreReq:       infozip, zlib, openssl, freetype
+%if "%{with_svg}" == "yes"
+BuildPreReq:  cairo, cairo::with_x11 = yes
+PreReq:       cairo, cairo::with_x11 = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -100,7 +105,7 @@ AutoReqProv:  no
     CC="%{l_cc}"
     CXX="%{l_cxx}"
     CFLAGS="%{l_cflags} %{l_cppflags} -I${x11_incdir}"
-    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags}"
+    CXXFLAGS="%{l_cxxflags} -Wno-deprecated %{l_cppflags} -I${x11_incdir}"
     CPPFLAGS="%{l_cppflags glib} -I${x11_incdir}"
     LDFLAGS="-L`pwd`/dist/bin -L`pwd`/dist/lib -L`pwd`/dist/lib/components"
     LDFLAGS="$LDFLAGS %{l_ldflags} -L${x11_libdir}"
@@ -127,6 +132,9 @@ AutoReqProv:  no
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
         --enable-default-toolkit=gtk \
+        --enable-toolkit-gtk \
+        --disable-toolkit-qt \
+        --disable-toolkit-xlib \
         --with-gtk-prefix=%{l_prefix} \
         --with-glib-prefix=%{l_prefix} \
         --with-libIDL-prefix=%{l_prefix} \
@@ -139,8 +147,12 @@ AutoReqProv:  no
         --enable-jsd \
         --enable-crypto \
         --enable-chrome-format=jar \
+%if "%{with_svg}" == "yes"
         --enable-svg \
         --enable-svg-renderer-cairo \
+%else
+        --disable-svg \
+%endif
         --enable-static \
         --enable-strip \
 %if "%{with_optimize}" == "yes"
