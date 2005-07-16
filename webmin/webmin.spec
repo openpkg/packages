@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      1.210
-Release:      20050602
+Version:      1.220
+Release:      20050716
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
