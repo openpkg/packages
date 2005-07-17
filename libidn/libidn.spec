@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      LGPL
-Version:      0.5.17
-Release:      20050526
+Version:      0.5.18
+Release:      20050717
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
