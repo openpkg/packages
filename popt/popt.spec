@@ -37,7 +37,7 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      %{V_popt}
-Release:      20050716
+Release:      20050717
 
 #   list of sources
 Source0:      ftp://jbj.org/pub/rpm-devel/rpm-%{V_rpm}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog popt = {
-        version   = %{version}
+        version   = %{V_rpm}
         url       = ftp://jbj.org/pub/rpm-devel/
         regex     = rpm-(__VER__)\.tar\.gz
     }
