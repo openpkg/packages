@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050315
+Release:      20050717
 
 #   package options
 %option       with_x11  no
@@ -217,17 +217,9 @@ AutoReqProv:  no
     eval "make install"
 
     #   perform manual steps for installing XMLTeX
-    ( TEXMFMAIN="$RPM_BUILD_ROOT%{l_prefix}/share/texmf"
-      export TEXMFMAIN
-      PATH="$RPM_BUILD_ROOT%{l_prefix}/bin:$PATH"
-      cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf/web2c
-      $RPM_BUILD_ROOT%{l_prefix}/bin/tex -ini "&latex" xmltex.ini
-      $RPM_BUILD_ROOT%{l_prefix}/bin/pdftex -ini "&pdflatex" pdfxmltex.ini
-      $RPM_BUILD_ROOT%{l_prefix}/bin/mktexlsr
-      ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
-        ln -s tex xmltex
-        ln -s pdftex pdfxmltex
-      ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      ln -s tex xmltex
+      ln -s pdftex pdfxmltex
     ) || exit $?
 
     #   create dynamically generated font directory
@@ -235,11 +227,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/tetex
     %{l_shtool} mkdir -f -p -m 777 \
         $RPM_BUILD_ROOT%{l_prefix}/var/tetex/fonts
-
-    #   adjust paths in manual pages
-    %{l_shtool} subst -s -v \
-        -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.1
 
     #   cleanup the installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
