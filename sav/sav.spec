@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_engine   3.2.07.095
+%define       V_engine   3.2.07.102
 %define       V_ides_maj 3
-%define       V_ides_min 93
+%define       V_ides_min 95
 
 #   package information
 Name:         sav
@@ -38,12 +38,12 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20050522
+Release:      20050717
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{version}-freebsd.elf.tar.Z
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{version}-linux.intel.libc6.tar.Z
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{version}-solaris.sparc.tar.Z
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
+Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-linux.intel.libc6.tar.Z
+Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-solaris.sparc.tar.Z
 Source3:      rc.sav
 Source4:      sav.conf
 Source5:      sweep.sh
@@ -83,9 +83,9 @@ AutoReqProv:  no
 
     #   select and decompress platform specific anti-virus engine
     case "%{l_platform -t}" in
-        *-freebsd* ) engine="%{SOURCE sav-%{version}-freebsd.elf.tar.Z}" ;;
-        *-linux*   ) engine="%{SOURCE sav-%{version}-linux.intel.libc6.tar.Z}" ;;
-        *-sunos*   ) engine="%{SOURCE sav-%{version}-solaris.sparc.tar.Z}" ;;
+        *-freebsd* ) engine="%{SOURCE sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z}" ;;
+        *-linux*   ) engine="%{SOURCE sav-%{V_ides_maj}.%{V_ides_min}-linux.intel.libc6.tar.Z}" ;;
+        *-sunos*   ) engine="%{SOURCE sav-%{V_ides_maj}.%{V_ides_min}-solaris.sparc.tar.Z}" ;;
         * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $engine | %{l_tar} xf -
