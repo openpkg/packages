@@ -5,6 +5,7 @@
 
 %config
     bind8_enable="$openpkg_rc_def"
+    bind8_flags=""
     bind8_log_prolog="true"
     bind8_log_epilog="true"
     bind8_log_numfiles="5"
@@ -22,7 +23,7 @@
 %start -p 100 -u @l_susr@
     rcService bind8 enable yes || exit 0
     rcService bind8 active yes && exit 0
-    @l_prefix@/sbin/ndc start
+    @l_prefix@/sbin/ndc start ${bind8_flags}
 
 %stop -p 900 -u @l_susr@
     rcService bind8 enable yes || exit 0

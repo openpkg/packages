@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.6
-Release:      20050218
+Release:      20050718
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bind8/bind-%{version}-src.tar.gz
