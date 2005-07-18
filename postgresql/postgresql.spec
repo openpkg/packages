@@ -25,11 +25,11 @@
 #   package versions
 %define       V_postgresql      8.0.3
 %define       V_libpqpp         4.0
-%define       V_libpqxx         2.5.3
+%define       V_libpqxx         2.5.5
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.00.0101
-%define       V_slony1          1.0.6
-%define       V_pgpool          2.5.2
+%define       V_slony1          1.1.0
+%define       V_pgpool          2.6.1
 %define       V_pgcluster       1.3.0c
 
 #   package information
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050622
+Release:      20050718
 
 #   package options
 %option       with_server    yes
@@ -62,7 +62,7 @@ Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
 Source4:      ftp://ftp.postgresql.org/pub/odbc/versions/src/psqlodbc-%{V_psqlodbc}.tar.gz
-Source5:      http://developer.postgresql.org/~wieck/slony1/download/slony1-%{V_slony1}.tar.gz
+Source5:      http://developer.postgresql.org/~wieck/slony1/download/slony1-%{V_slony1}.tar.bz2
 Source6:      http://www2b.biglobe.ne.jp/~caco/pgpool/pgpool-%{V_pgpool}.tar.gz
 Source7:      http://pgfoundry.org/frs/download.php/180/pgcluster-%{V_pgcluster}-patch.tar.gz
 Source8:      rc.postgresql
@@ -128,7 +128,7 @@ AutoReqProv:  no
     prog postgresql:slony1 = {
         version   = %{V_slony1}
         url       = http://developer.postgresql.org/~wieck/slony1/download/
-        regex     = slony1-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = slony1-(\d+\.\d+\.\d+)\.tar\.bz2
     }
     prog postgresql:pgpool = {
         version   = %{V_pgpool}
