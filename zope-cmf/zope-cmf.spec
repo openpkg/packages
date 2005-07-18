@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Zope Public License
-Version:      1.5.1
-Release:      20050424
+Version:      1.5.2
+Release:      20050718
 
 #   list of sources
 Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz
