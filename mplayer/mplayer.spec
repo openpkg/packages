@@ -25,7 +25,7 @@
 #   package versions
 %define       V_mplayer     1.0pre7
 %define       V_blue        1.4
-%define       V_live        2005.05.26
+%define       V_live        2005.07.15
 
 #   package information
 Name:         mplayer
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20050526
+Release:      20050719
 
 #   build options
 %option       with_gui    yes
@@ -137,7 +137,7 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags lzo .}" \
     LDFLAGS="%{l_ldflags}" \
     _ld_aa=`%{l_prefix}/bin/aalib-config --libs` \
     ./configure \
