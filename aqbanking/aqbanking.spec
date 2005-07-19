@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_aqbanking   1.0.12
-%define       V_gwenhywfar  1.13.3
+%define       V_aqbanking   1.2.0
+%define       V_gwenhywfar  1.14.0
 
 #   package information
 Name:         aqbanking
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqbanking}
-Release:      20050614
+Release:      20050719
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
@@ -84,8 +84,8 @@ AutoReqProv:  no
           configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags} -I`pwd`/gwenhywfar" \
-      LDFLAGS="%{l_ldflags}" \
+      CPPFLAGS="-I`pwd`/gwenhywfar %{l_cppflags}" \
+      LDFLAGS="-L`pwd`/src %{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
           --enable-ssl \
@@ -102,19 +102,17 @@ AutoReqProv:  no
       %{l_shtool} subst \
           -e "s;%{l_prefix};$RPM_BUILD_ROOT%{l_prefix};g" \
           $RPM_BUILD_ROOT%{l_prefix}/bin/gwenhywfar-config
-      %{l_shtool} subst \
-          -e 's;^\(dlname=.\).*\(.\)$;\1\2;' \
-          -e 's;^\(library_names=.\).*\(.\)$;\1\2;' \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la
     ) || exit $?
 
     #   build AqBanking library
     ( cd aqbanking-%{V_aqbanking}
+      echo 'ac_cv_header_iconv_h=no' >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} -L`pwd`/src/libs/aqbanking" \
+      CPPFLAGS="-I`pwd`/aqbanking %{l_cppflags}" \
+      LDFLAGS="-L`pwd`/src/libs/aqbanking %{l_ldflags}" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --with-gwen-dir=$RPM_BUILD_ROOT%{l_prefix} \
           --disable-nls \
@@ -151,8 +149,8 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-       %{l_files_std} \
-       '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std} \
+        '%not %dir %{l_prefix}/share/aclocal'
 
 %files -f files
 
