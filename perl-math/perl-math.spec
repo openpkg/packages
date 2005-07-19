@@ -32,7 +32,7 @@
 %define       V_math_bigint_fastcalc         0.10
 %define       V_math_symbolic                0.134
 %define       V_math_algebra_symbols         1.21
-%define       V_math_combinatorics           0.04
+%define       V_math_combinatorics           0.05
 %define       V_math_calc_units              1.03
 %define       V_math_basecnv                 1.2.4CCJFl7
 
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050603
+Release:      20050719
 
 #   package options
 %option       with_gmp    no
