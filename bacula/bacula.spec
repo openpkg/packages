@@ -28,7 +28,7 @@
 
 #   package information
 Name:         bacula
-Summary:      Network backup tool
+Summary:      Network Backup Tool
 URL:          http://www.bacula.org/
 Vendor:       Kern Sibbald
 Packager:     OpenPKG
@@ -119,8 +119,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-dir-user=%{with_user}\
-        --with-dir-group=%{with_group}\
+        --with-dir-user=%{with_user} \
+        --with-dir-group=%{with_group} \
         --with-sd-user=%{with_user} \
         --with-sd-group=%{with_group} \
         --with-fd-user=%{l_susr} \
@@ -189,9 +189,7 @@ AutoReqProv:  no
     if   %{l_odoc} -F
     then echo "WARNING: will not package auxiliary documentation" 1>&2
     else mv ../bacula-doc-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula
-          #   % {l_odoc} -ame % {SOURCE % {name}.spec}
-          #   sometimes i'm so ... _tired_
-          %{l_odoc} -ame `dirname %{SOURCE bconsole.sh}`/bacula.spec
+          %{l_odoc} -ame %{_specdir}/bacula.spec
     fi
 
     #   create file list
