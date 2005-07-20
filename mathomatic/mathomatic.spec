@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Open Source
 Version:      12.4.5
-Release:      20050719
+Release:      20050720
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
@@ -67,7 +67,7 @@ AutoReqProv:  no
         CC="%{l_cc}" \
         CFLAGS='%{l_cflags -O} %{l_cppflags} -DUNIX -DREADLINE -DVERSION=\"%{version}\"' \
         LDFLAGS="%{l_ldflags}" \
-        LIBS="-lreadline -lcurses -lm"
+        LIBS="-lreadline -lncurses -lm"
 
 %install
     rm -rf $RPM_BUILD_ROOT
