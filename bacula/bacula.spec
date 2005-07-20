@@ -22,6 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: cleanup/fix/confirm "bacula status" command in rc.bacula:%status
+#   FIXME: rse: re-add "odoc" once its issues are resolved, too.
+
 #   package component versions
 %define       V_bacula     1.37.30
 %define       V_doc        20050717
