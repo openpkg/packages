@@ -1,14 +1,6 @@
 Index: configure
 --- configure.orig	2005-06-18 15:34:19.000000000 +0200
 +++ configure	2005-07-20 09:26:54.328806000 +0200
-@@ -5932,6 +5932,7 @@
- 
- got_readline="no"
- READLINE_SRC=
-+#set -x
- if test x$support_readline = xyes; then
- 
- # Check whether --with-readline or --without-readline was given.
 @@ -5942,15 +5943,15 @@
  	no) : ;;
  	yes|*)
@@ -69,48 +61,6 @@ Index: configure
  _ACEOF
  if { (eval echo "$as_me:$LINENO: \"$ac_cpp conftest.$ac_ext\"") >&5
    (eval $ac_cpp conftest.$ac_ext) 2>conftest.er1
-@@ -6045,25 +6046,25 @@
- # So?  What about this header?
- case $ac_header_compiler:$ac_header_preproc:$ac_c_preproc_warn_flag in
-   yes:no: )
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: accepted by the compiler, rejected by the preprocessor!" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: accepted by the compiler, rejected by the preprocessor!" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: proceeding with the compiler's result" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: proceeding with the compiler's result" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: accepted by the compiler, rejected by the preprocessor!" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: accepted by the compiler, rejected by the preprocessor!" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: proceeding with the compiler's result" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: proceeding with the compiler's result" >&2;}
-     ac_header_preproc=yes
-     ;;
-   no:yes:* )
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: present but cannot be compiled" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: present but cannot be compiled" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h:     check for missing prerequisite headers?" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h:     check for missing prerequisite headers?" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: see the Autoconf documentation" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: see the Autoconf documentation" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h:     section \"Present But Cannot Be Compiled\"" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h:     section \"Present But Cannot Be Compiled\"" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: proceeding with the preprocessor's result" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: proceeding with the preprocessor's result" >&2;}
--    { echo "$as_me:$LINENO: WARNING: ${with_readline}/readline.h: in the future, the compiler will take precedence" >&5
--echo "$as_me: WARNING: ${with_readline}/readline.h: in the future, the compiler will take precedence" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: present but cannot be compiled" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: present but cannot be compiled" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h:     check for missing prerequisite headers?" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h:     check for missing prerequisite headers?" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: see the Autoconf documentation" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: see the Autoconf documentation" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h:     section \"Present But Cannot Be Compiled\"" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h:     section \"Present But Cannot Be Compiled\"" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: proceeding with the preprocessor's result" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: proceeding with the preprocessor's result" >&2;}
-+    { echo "$as_me:$LINENO: WARNING: ${with_readline}/include/readline/readline.h: in the future, the compiler will take precedence" >&5
-+echo "$as_me: WARNING: ${with_readline}/include/readline/readline.h: in the future, the compiler will take precedence" >&2;}
-     (
-       cat <<\_ASBOX
- ## ------------------------------------------ ##
 @@ -6074,8 +6075,8 @@
        sed "s/^/$as_me: WARNING:     /" >&2
      ;;

@@ -9,41 +9,31 @@
     bacula_sd_enable=@with_server@
     bacula_fd_enable=yes
     bacula_debug=""
-    bacula_user=@busr@;
-    bacula_group=@bgrp@
 
 %status -u @l_susr@ -o
+    bacula_usable="no"
+    bacula_active="no"
     @l_prefix@/libexec/bacula/bacula status \
-        "$bacula_debug" $bacula_dir_enable $bacula_sd_enable $bacula_fd_enable
+        "$bacula_debug" $bacula_dir_enable $bacula_sd_enable $bacula_fd_enable && \
+        bacula_active="yes"
+    echo "bacula_enable=\"$bacula_enable\""
+    echo "bacula_usable=\"$bacula_usable\""
+    echo "bacula_active=\"$bacula_active\""
 
 %start -u @l_susr@
     rcService bacula enable yes || exit 0
-    if [ ! -e @l_prefix@/var/bacula/bacula.db ]; then
-        #   create database
-        @l_prefix@/libexec/bacula/make_bacula_tables
-        chmod 600 @l_prefix@/var/bacula/bacula.db
-        chown $bacula_user:$bacula_group @l_prefix@/var/bacula/bacula.db
-    fi
+    rcService bacula active yes && exit 0
     @l_prefix@/libexec/bacula/bacula start \
         "$bacula_debug" $bacula_dir_enable $bacula_sd_enable $bacula_fd_enable
 
 %stop -u @l_susr@
     rcService bacula enable yes || exit 0
+    rcService bacula active no  && exit 0
     @l_prefix@/libexec/bacula/bacula stop
 
 %restart -u @l_susr@
     rcService bacula enable yes || exit 0
-    @l_prefix@/libexec/bacula/bacula stop
+    rc bacula stop
     sleep 5
-    @l_prefix@/libexec/bacula/bacula start \
-        "$bacula_debug" $bacula_dir_enable $bacula_sd_enable $bacula_fd_enable
-
-%reload -u @l_susr@
-    rcService bacula enable yes || exit 0
-    echo "bacula: reload not supported !" 1>&2
-    exit 1
-
-%daily -u @l_susr@
-    rcService bacula enable yes || exit 0
-    exit 0
+    rc bacula start
 

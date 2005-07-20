@@ -59,18 +59,24 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc, readline, odoc
-PreReq:       OpenPKG, openpkg >= 20040712, readline
+BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc
+PreReq:       OpenPKG, openpkg >= 20040712
+BuildPreReq:  readline, zlib
+PreReq:       readline, zlib
 %if "%{with_tls}" == "yes"
+BuildPreReq:  openssl >= 0.9.8
 PreReq:       openssl >= 0.9.8
 %endif
 %if "%{with_db}" == "sqlite"
+BuildPreReq:  sqlite
 PreReq:       sqlite
 %endif
 %if "%{with_db}" == "mysql"
+BuildPreReq:  mysql
 PreReq:       mysql
 %endif
 %if "%{with_db}" == "postgres"
+BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
 %if "%{with_dvd}" == "yes"
@@ -105,13 +111,11 @@ AutoReqProv:  no
 
 %build
     #   configure
-    ./configure --help
     case "%{with_db}" in
-           sqlite ) cfg_db="--with-sqlite=%{l_prefix}";;
-            mysql ) cfg_db="--with-mysql=%{l_prefix}";;
-         postgres ) cfg_db="--with-postgresql=%{l_prefix}";;
-                * ) echo "with_db must be in (sqlite|mysql|postgres)" 1>&2
-                    exit 1;;
+        sqlite ) cfg_db="--with-sqlite=%{l_prefix}"     ;;
+        mysql  ) cfg_db="--with-mysql=%{l_prefix}"      ;;
+        pgsql  ) cfg_db="--with-postgresql=%{l_prefix}" ;;
+        *      ) echo "with_db must be in (sqlite|mysql|pgsql)" 1>&2; exit 1 ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -144,12 +148,14 @@ AutoReqProv:  no
         --with-working-dir=%{l_prefix}/var/bacula \
         --with-pid-dir=%{l_prefix}/var/bacula/run \
         --with-subsys-dir=%{l_prefix}/var/bacula/run/subsys
+
     #   build
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -165,20 +171,24 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/bacula/examples/default-config \
         $RPM_BUILD_ROOT%{l_docdir}/bacula
 
-    %{l_make} %{l_mflags} DESTDIR=$RPM_BUILD_ROOT install
+    #   install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2>/dev/null || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/bacula &&
       for unwanted in bconsole startmysql stopmysql; do
-          rm -f $unwanted;
+          rm -f $unwanted
       done
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/bacula.8.gz
 
+    #   install additional files
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE bconsole.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/bconsole
+
+    #   install run-command script
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        -e 's,@busr@,%{with_user},g' \
-        -e 's,@bgrp@,%{with_group},g' \
         -e 's,@with_server@,%{with_server},g' \
         %{SOURCE rc.bacula} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
@@ -186,13 +196,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's,/usr/share/doc/bacula-<version>,%{l_prefix}/doc/bacula,' \
         scripts/bacula.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/bacula.8
-    if   %{l_odoc} -F
-    then echo "WARNING: will not package auxiliary documentation" 1>&2
-    else mv ../bacula-doc-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula
-          %{l_odoc} -ame %{_specdir}/bacula.spec
-    fi
 
-    #   create file list
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(750,%{with_user},%{with_group}) %{l_prefix}/var/bacula' \
@@ -204,19 +209,28 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/bacula/bacula-dir.conf'
 
 %files -f files
-    %docdir %{l_docdir}
 
 %clean
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   create initial database
+    if [ ! -f $RPM_INSTALL_PREFIX/var/bacula/bacula.db ]; then
+        $RPM_INSTALL_PREFIX/libexec/bacula/make_bacula_tables
+        chmod 600 $RPM_INSTALL_PREFIX/var/bacula/bacula.db
+        chown %{with_user}:%{with_group} $RPM_INSTALL_PREFIX/var/bacula/bacula.db
+    fi
+
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
-    %{l_rc} -v bacula restart
+    eval `%{l_rc} bacula status 2>/dev/null`
+    [ ".$bacula_active" = .yes ] && %{l_rc} bacula restart
+    exit 0
 
 %preun
     #   before erase, stop service and remove working files
-    %{l_rc} -v bacula stop
-    rm -rf $RPM_INSTALL_PREFIX/var/bacula
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} bacula stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/bacula/*
     exit 0
 
