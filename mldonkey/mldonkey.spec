@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.5.30.17
-Release:      20050709
+Version:      2.6.0
+Release:      20050720
 
 #   package options
 %option       with_gui  yes
@@ -99,8 +99,8 @@ AutoReqProv:  no
 %endif
 
     #   build main program and addons
-    %{l_make} %{l_mflags -O}
-    %{l_make} %{l_mflags -O} utils
+    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} utils
 
 %install
     #   install main program and addons
