@@ -13,9 +13,7 @@
 %status -u @l_susr@ -o
     bacula_usable="no"
     bacula_active="no"
-    @l_prefix@/libexec/bacula/bacula status \
-        "$bacula_debug" $bacula_dir_enable $bacula_sd_enable $bacula_fd_enable && \
-        bacula_active="yes"
+    [ ".`@l_prefix@/libexec/bacula/bacula status 2>/dev/null | grep running`" != . ] && bacula_active="yes"
     echo "bacula_enable=\"$bacula_enable\""
     echo "bacula_usable=\"$bacula_usable\""
     echo "bacula_active=\"$bacula_active\""

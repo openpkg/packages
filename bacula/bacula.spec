@@ -22,7 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: cleanup/fix/confirm "bacula status" command in rc.bacula:%status
 #   FIXME: rse: re-add "odoc" once its issues are resolved, too.
 
 #   package component versions
@@ -46,7 +45,7 @@ Release:      20050720
 %option       with_server   yes
 %option       with_user     %{l_musr}
 %option       with_group    %{l_mgrp}
-%option       with_tls      yes
+%option       with_ssl      yes
 %option       with_db       sqlite
 %option       with_dvd      no
 %option       with_mtx      no
@@ -66,7 +65,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc
 PreReq:       OpenPKG, openpkg >= 20040712
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl >= 0.9.8
 PreReq:       openssl >= 0.9.8
 %endif
@@ -138,7 +137,7 @@ AutoReqProv:  no
 %if "%{with_server}" == "no"
         --enable-client-only
 %endif
-%if "%{with_tls}" == "yes"
+%if "%{with_ssl}" == "yes"
         --with-openssl=%{l_prefix} \
 %endif
         $cfg_db \
