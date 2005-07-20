@@ -59,7 +59,7 @@
 %define       V_object_realize_later     0.15
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          0.77
+%define       V_params_validate          0.78
 %define       V_startup                  0.103
 %define       V_string_divert            0.94
 %define       V_test                     1.25
@@ -74,7 +74,7 @@
 %define       V_regexp_copy              0.06
 %define       V_regexp_extended          0.01
 %define       V_regexp_keep              0.02
-%define       V_regexp_parser            0.10
+%define       V_regexp_parser            0.20
 %define       V_regexp_shellish          0.93
 %define       V_regexp_assemble          0.15
 %define       V_contize                  0.3
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050708
+Release:      20050720
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
