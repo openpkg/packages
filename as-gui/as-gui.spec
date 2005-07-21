@@ -25,7 +25,7 @@
 #   package information
 Name:         as-gui
 Summary:      Accounting System (AS) Graphical User Interface (GUI)
-URL:          http://as.is.eu.cw.com/
+URL:          http://www.ossp.org/pkg/tool/as/
 Vendor:       Michael Schloh von Bennewitz
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,14 +33,14 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      0.7.7
-Release:      20050615
+Release:      20050721
 
 #   package options
 %option       with_mico    yes
 %option       with_esoap   yes
 
 #   list of sources
-Source0:      http://as.is.eu.cw.com/source/as-gui-%{version}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/tool/as/as-gui-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog as-gui = {
         version   = %{version}
-        url       = http://as.is.eu.cw.com/source/
+        url       = ftp://ftp.ossp.org/pkg/tool/as/
         regex     = as-gui-(__VER__)\.tar\.gz
     }
 
