@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   4.1
-%define       V_minor   12
+%define       V_minor   13
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050517
+Release:      20050721
 
 #   package options
 %option       with_server    yes
@@ -243,7 +243,7 @@ AutoReqProv:  no
 %if "%{with_server}" == "yes"
         %{l_files_std} \
         '%config %attr(644,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.cnf' \
-        '%config %attr(600,%{l_rusr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
+        '%config %attr(600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/mysql/my.pwd' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mysql/tmp'
 %else
