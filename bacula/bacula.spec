@@ -22,7 +22,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: re-add "odoc" once its issues are resolved, too.
+#   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
 %define       V_bacula     1.37.30
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20050720
+Release:      20050721
 
 #   package options
 %option       with_server   yes
@@ -61,7 +61,7 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc, odoc
 PreReq:       OpenPKG, openpkg >= 20040712
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
@@ -199,6 +199,14 @@ AutoReqProv:  no
         -e 's,/usr/share/doc/bacula-<version>,%{l_prefix}/doc/bacula,' \
         scripts/bacula.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/bacula.8
 
+    #   install documentation
+    if %{l_odoc} -F; then
+        echo "WARNING: will not package auxiliary documentation" 1>&2
+    else
+        mv ../bacula-doc-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
+        %{l_odoc} -ame %{_specdir}/bacula.spec
+    fi
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -211,6 +219,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/bacula/bacula-dir.conf'
 
 %files -f files
+    %docdir %{l_docdir}
 
 %clean
     rm -rf $RPM_BUILD_ROOT
