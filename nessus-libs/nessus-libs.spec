@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      2.2.4
-Release:      20050323
+Version:      2.2.5
+Release:      20050722
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
