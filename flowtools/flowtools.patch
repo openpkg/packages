@@ -359,3 +359,41 @@ Index: flowextract-2.5/timeval.c
  
       sprintf(buf, "%02d/%02d/%04d %02d:%02d:%02d",
               tm->tm_mon+1,
+Index: flow-tools-0.68/lib/ftfile.c
+--- flow-tools-0.68/lib/ftfile.c.orig	2003-02-13 03:38:42 +0100
++++ flow-tools-0.68/lib/ftfile.c	2005-07-22 16:42:39 +0200
+@@ -417,12 +417,14 @@
+   long gmt_val;
+   char gmt_sign;
+   int tm_gmtoff;
++  time_t t;
+   
+-  if (!(tm = localtime ((time_t*)&ftime))) {
++  t = (time_t)ftime;
++  if (!(tm = localtime (&t))) {
+     snprintf(buf, bsize, ".");
+   }
+ 
+-  tm_gmtoff = get_gmtoff(ftime);
++  tm_gmtoff = get_gmtoff(t);
+ 
+   /* compute GMT offset */
+   if (tm_gmtoff >= 0) {
+@@ -503,6 +505,7 @@
+ {
+   struct tm *tm;
+   char buf[32];
++  time_t t;
+ 
+   /* no directories */
+   if (nest == 0)
+@@ -512,7 +515,8 @@
+   if ((nest > 3) || (nest < -3))
+     return -1;
+ 
+-  if (!(tm = localtime ((time_t*)&ftime)))
++  t = (time_t)ftime;
++  if (!(tm = localtime (&t)))
+     return -1;
+ 
+   if (nest == -1)
