@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20040207
+Release:      20050722
 
 #   list of sources
 Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
