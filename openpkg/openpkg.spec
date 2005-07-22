@@ -42,7 +42,7 @@
 
 #   the used software versions
 %define       V_rpm      4.2.1
-%define       V_zlib     1.2.2
+%define       V_zlib     1.2.3
 %define       V_bzip2    1.0.3
 %define       V_beecrypt 4.1.2
 %define       V_curl     7.14.0
