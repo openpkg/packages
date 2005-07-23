@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD License
 Version:      1.1a
-Release:      20050613
+Release:      20050723
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
@@ -77,7 +77,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
 
     %{l_make} %{l_mflags -O} SUBDIRS=.
 
