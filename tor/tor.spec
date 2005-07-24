@@ -1,0 +1,111 @@
+##
+##  tor.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package information
+Name:         tor
+Summary:      Anonymous Internet Communication System
+URL:          http://tor.eff.org/
+Vendor:       R. Dingledine & N. Mathewson
+Packager:     OpenPKG
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Network
+License:      LGPL
+Version:      0.1.0.12
+Release:      20050724
+
+#   list of sources
+Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz
+Source1:      rc.tor
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, tsocks
+BuildPreReq:  openssl, libevent
+PreReq:       openssl, libevent
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+   Tor is a toolset for a wide range of organizations and people
+   that want to improve their safety and security on the Internet.
+   Using Tor can help you anonymize web browsing and publishing,
+   instant messaging, IRC, SSH, and other applications that use the TCP
+   protocol. Tor also provides a platform on which software developers
+   can build new applications with built-in anonymity, safety, and
+   privacy features. Your traffic is safer when you use Tor, because
+   communications are bounced around a distributed network of servers,
+   called onion routers. Instead of taking a direct route from source to
+   destination, data packets on the Tor network take a random pathway
+   through several servers that cover your tracks so no observer at any
+   single point can tell where the data came from or where it's going.
+
+%track
+    prog tor = {
+        version   = %{version}
+        url       = http://tor.eff.org/dist/
+        regex     = tor-(\d+\.\d+(\.\d+)*)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+
+%build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --with-ssl-dir=%{l_prefix}
+    %{l_make} %{l_mflags -O}
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    mv $RPM_BUILD_ROOT%{l_prefix}/etc/tor/torrc.sample \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/tor/torrc
+    %{l_shtool} subst \
+        -e 's;exec tsocks;exec %{l_prefix}/bin/tsocks;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/torify
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.tor} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/tor/db
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/tor/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tor' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/tor/db'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
