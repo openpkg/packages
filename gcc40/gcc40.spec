@@ -98,6 +98,9 @@ Provides:     gcc = %{version}-%{release}
         -e 's;\(version_string\[\] = "[^"]*\);\1 (%{l_openpkg_release -F "OpenPKG-%%s"});' \
         -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
         gcc/version.c
+    %{l_shtool} subst -v -s \
+        -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
+        `find . -name Makefile.in -type f -print`
 
 %build
     #   create build sub-directory
@@ -169,11 +172,6 @@ Provides:     gcc = %{version}-%{release}
         --disable-shared \
         --disable-nls \
         ${l_with_gnu_ld_as}
-
-    #   explicitly redirect remaining gcc library directories
-    %{l_shtool} subst -v -s \
-        -e "s;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;" \
-        `find . -name Makefile -type f -print`
 
     #   determine build flags
     l_ccisgcc=no
