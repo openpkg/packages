@@ -38,6 +38,7 @@ Release:      20050724
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz
 Source1:      rc.tor
+Source2:      torrc
 
 #   build information
 Prefix:       %{l_prefix}
@@ -96,6 +97,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.tor} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE torrc} $RPM_BUILD_ROOT%{l_prefix}/etc/tor/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/tor/db
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

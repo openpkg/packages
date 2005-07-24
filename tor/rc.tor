@@ -12,10 +12,8 @@
     tor_log_complevel="9"
 
 %common
-    tor_cfgfile="@l_prefix@/etc/tor/torrc"
     tor_logfile="@l_prefix@/var/tor/tor.log"
     tor_pidfile="@l_prefix@/var/tor/tor.pid"
-    tor_datadir="@l_prefix@/var/tor/db"
     tor_signal () {
         [ -f $tor_pidfile ] && kill -$1 `cat $tor_pidfile`
     }
@@ -32,12 +30,7 @@
 %start -u @l_rusr@
     rcService tor enable yes || exit 0
     rcService tor active yes && exit 0
-    @l_prefix@/bin/tor \
-        -f $tor_cfgfile \
-        --datadirectory $tor_datadir \
-        --log "notice file $tor_logfile" \
-        --pidfile $tor_pidfile \
-        --runasdaemon 1
+    @l_prefix@/bin/tor
 
 %stop -u @l_rusr@
     rcService tor enable yes || exit 0
@@ -50,6 +43,11 @@
     rcService tor enable yes || exit 0
     rcService tor active no  && exit 0
     rc tor stop start
+
+%reload -u @l_rusr@
+    rcService tor enable yes || exit 0
+    rcService tor active no  && exit 0
+    tor_signal HUP
 
 %daily -u @l_susr@
     rcService tor enable yes || exit 0
