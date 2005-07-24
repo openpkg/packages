@@ -2,6 +2,7 @@
 2005
 ====
 
+20050624 "better" patch for GNU gzip, OpenPKG-SA-2005.009 (CAN-2005-1228)
 20050722 Upgraded to Zlib 1.2.3
 20050706 Fixed zlib security issue (OpenPKG-SA-2005.013, CAN-2005-2096)
 20050706 upgrade to latest version 20050606 of GNU config.* scripts
