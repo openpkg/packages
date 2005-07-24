@@ -39,13 +39,13 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050616
+Release:      20050724
 
 #   package options
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
-%option       with_f77       no
+%option       with_fortran   no
 %option       with_optimize  no
 %option       with_profile   no
 %option       with_binutils  yes
@@ -64,6 +64,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
+%endif
+%if "%{with_fortran}" == "yes"
+BuildPreReq:  mpfr
+PreReq:       mpfr
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -136,8 +140,8 @@ Provides:     gcc = %{version}-%{release}
 %if "%{with_java}" == "yes"
     l_enable_languages="${l_enable_languages},java"
 %endif
-%if "%{with_f77}" == "yes"
-    l_enable_languages="${l_enable_languages},f77"
+%if "%{with_fortran}" == "yes"
+    l_enable_languages="${l_enable_languages},f95"
 %endif
 
     #   disable GNU iconv usage
@@ -148,6 +152,7 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+    CPPFLAGS="%{l_cppflags}" \
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --cache-file=./config.cache \
