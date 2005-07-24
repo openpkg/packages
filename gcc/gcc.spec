@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050707
+Release:      20050724
 
 #   package options
 %option       with_cxx       yes
@@ -246,11 +246,15 @@ Provides:     gcc = %{version}-%{release}
     #   cleanup installation tree
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/
+    dirs=""
     for multilib in `$RPM_BUILD_ROOT%{l_prefix}/bin/gcc --print-multi-lib`; do
         subdir=`echo "$multilib" | sed -e 's/;.*$//'`
         [ ".$subdir" = .. ] && continue
         mv $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir/lib*.a \
            $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/$subdir/
+        dirs="$dirs $subdir"
+    done
+    for subdir in $dirs; do
         rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir
     done
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
