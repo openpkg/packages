@@ -79,6 +79,8 @@
 %define       V_engine_phptemplate         4.6.0
 %define       V_theme_spreadfirefox        4.6.0
 %define       V_theme_democratica          4.6.0
+%define       V_theme_friendselectric      4.6.0
+%define       V_theme_kubrick              4.6.0
 
 #   package information
 Name:         drupal
@@ -91,7 +93,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20050710
+Release:      20050725
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -149,6 +151,8 @@ Source51:     http://drupal.org/files/projects/week-%{V_module_week}.tar.gz
 Source52:     http://drupal.org/files/projects/phptemplate-%{V_engine_phptemplate}.tar.gz
 Source53:     http://drupal.org/files/projects/spreadfirefox-%{V_theme_spreadfirefox}.tar.gz
 Source54:     http://drupal.org/files/projects/democratica-%{V_theme_democratica}.tar.gz
+Source55:     http://drupal.org/files/projects/friendselectric-%{V_theme_friendselectric}.tar.gz
+Source56:     http://drupal.org/files/projects/kubrick-%{V_theme_kubrick}.tar.gz
 Source100:    drupal-setup.sh
 Source101:    drupal-cron.sh
 Source102:    drupal-apache.conf
@@ -176,123 +180,148 @@ AutoReqProv:  no
 %track
     prog drupal = {
         version   = %{V_drupal}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project
         regex     = drupal-(__VER__)\.tar\.gz
     }
     prog drupal:article = {
         version   = %{V_module_article}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = article-(__VER__)\.tar\.gz
     }
     prog drupal:buddylist = {
         version   = %{V_module_buddylist}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = buddylist-(__VER__)\.tar\.gz
     }
     prog drupal:commentcloser = {
         version   = %{V_module_commentcloser}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = commentcloser-(__VER__)\.tar\.gz
     }
     prog drupal:customerror = {
         version   = %{V_module_customerror}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = customerror-(__VER__)\.tar\.gz
     }
     prog drupal:contextlinks = {
         version   = %{V_module_contextlinks}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = contextlinks-(__VER__)\.tar\.gz
     }
     prog drupal:daily = {
         version   = %{V_module_daily}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = daily-(__VER__)\.tar\.gz
     }
     prog drupal:feedback = {
         version   = %{V_module_feedback}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = feedback-(__VER__)\.tar\.gz
     }
     prog drupal:flexinode = {
         version   = %{V_module_flexinode}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = flexinode-(__VER__)\.tar\.gz
     }
     prog drupal:fontsize = {
         version   = %{V_module_fontsize}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = fontsize-(__VER__)\.tar\.gz
     }
     prog drupal:front = {
         version   = %{V_module_front}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = front-(__VER__)\.tar\.gz
     }
     prog drupal:livediscussions = {
         version   = %{V_module_livediscussions}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = livediscussions-(__VER__)\.tar\.gz
     }
     prog drupal:nodewords = {
         version   = %{V_module_nodewords}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = nodewords-(__VER__)\.tar\.gz
     }
     prog drupal:paypal_framework = {
         version   = %{V_module_paypal_framework}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = paypal_framework-(__VER__)\.tar\.gz
     }
     prog drupal:paypal_subcription = {
         version   = %{V_module_paypal_subscription}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = paypal_subscription-(__VER__)\.tar\.gz
     }
     prog drupal:quotes = {
         version   = %{V_module_quotes}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = quotes-(__VER__)\.tar\.gz
     }
     prog drupal:rsvp = {
         version   = %{V_module_rsvp}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = rsvp-(__VER__)\.tar\.gz
     }
     prog drupal:series = {
         version   = %{V_module_series}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = series-(__VER__)\.tar\.gz
     }
     prog drupal:sitemenu = {
         version   = %{V_module_sitemenu}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = sitemenu-(__VER__)\.tar\.gz
     }
     prog drupal:smartypants = {
         version   = %{V_module_smartypants}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = smartypants-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_block = {
         version   = %{V_module_taxonomy_block}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = taxonomy_block-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_menu = {
         version   = %{V_module_taxonomy_menu}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = taxonomy_menu-(__VER__)\.tar\.gz
     }
     prog drupal:textile = {
         version   = %{V_module_textile}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = textile-(__VER__)\.tar\.gz
     }
     prog drupal:week = {
         version   = %{V_module_week}
-        url       = http://drupal.org/project/releases/%{V_drupal_major}
+        url       = http://drupal.org/project/Modules
         regex     = week-(__VER__)\.tar\.gz
+    }
+    prog drupal:phptemplate = {
+        version   = %{V_engine_phptemplate}
+        url       = http://drupal.org/project/Theme%20engines
+        regex     = phptemplate-(__VER__)\.tar\.gz
+    }
+    prog drupal:spreadfirefox = {
+        version   = %{V_theme_spreadfirefox}
+        url       = http://drupal.org/project/Themes
+        regex     = spreadfirefox-(__VER__)\.tar\.gz
+    }
+    prog drupal:democratica = {
+        version   = %{V_theme_democratica}
+        url       = http://drupal.org/project/Themes
+        regex     = democratica-(__VER__)\.tar\.gz
+    }
+    prog drupal:friendselectric = {
+        version   = %{V_theme_friendselectric}
+        url       = http://drupal.org/project/Themes
+        regex     = friendselectric-(__VER__)\.tar\.gz
+    }
+    prog drupal:kubrick = {
+        version   = %{V_theme_kubrick}
+        url       = http://drupal.org/project/Themes
+        regex     = kubrick-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -351,6 +380,8 @@ AutoReqProv:  no
     %setup -q -D -T -a 52
     %setup -q -D -T -a 53
     %setup -q -D -T -a 54
+    %setup -q -D -T -a 55
+    %setup -q -D -T -a 56
 
 %build
 
@@ -466,6 +497,8 @@ AutoReqProv:  no
     for theme in \
         spreadfirefox \
         democratica \
+        friendselectric \
+        kubrick \
     ; do
         ( cd $theme
           rm -f CHANGELOG* Changelog* CREDITS* INSTALL* LICENSE* README* TODO* || true
