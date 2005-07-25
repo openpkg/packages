@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.10
-Release:      20050610
+Release:      20050725
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -72,6 +72,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     MAKEINFO="%{l_prefix}/bin/makeinfo" \
     ./configure \
         --prefix=%{l_prefix} \
