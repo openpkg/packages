@@ -25,18 +25,18 @@
 #   package information
 Name:         freetype
 Summary:      TrueType Font (TTF) Rendering Library
-URL:          http://www.freetype.org/
+URL:          http://freetype.sourceforge.net/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.1.9
-Release:      20050707
+Version:      2.1.10
+Release:      20050725
 
 #   list of sources
-Source0:      ftp://ftp.freetype.org/freetype/freetype2/freetype-%{version}.tar.gz
+Source0:      http://savannah.nongnu.org/download/freetype/freetype-%{version}.tar.gz
 Patch0:       freetype.patch
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog freetype = {
         version   = %{version}
-        url       = ftp://ftp.freetype.org/freetype/freetype2/
+        url       = http://savannah.nongnu.org/download/freetype/
         regex     = freetype-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
