@@ -25,18 +25,18 @@
 #   package information
 Name:         atool
 Summary:      Archiving Tool
-URL:          http://www.student.lu.se/~nbi98oli/
+URL:          http://www.nongnu.org/atool/
 Vendor:       Oskar Liljeblad
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      0.29.0
-Release:      20041031
+Version:      0.30.0
+Release:      20050725
 
 #   list of sources
-Source0:      http://www.student.lu.se/~nbi98oli/src/atool-%{version}.tar.gz
+Source0:      http://savannah.nongnu.org/download/atool/atool-%{version}.tar.gz
 Patch0:       atool.patch
 
 #   build information
@@ -57,10 +57,9 @@ AutoReqProv:  no
 
 %track
     prog atool = {
-        comment   = "rse: homepage disappeared, new one still not known"
         version   = %{version}
-        url       = http://www.student.lu.se/~nbi98oli/src/
-        regex     = atool-(__VER__)\.tar\.gz
+        url       = http://savannah.nongnu.org/download/atool/
+        regex     = atool-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
