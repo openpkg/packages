@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      LGPL
-Version:      1.2.10
-Release:      20050706
+Version:      1.2.11
+Release:      20050725
 
 #   package options
 %option       with_cgi  no
