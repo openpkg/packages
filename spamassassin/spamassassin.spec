@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_real 3.0.3
-%define       V_here 3.0.3
-%define       V_sdir 3.0.3
+%define       V_real 3.0.4
+%define       V_here 3.0.4
+%define       V_sdir 3.0.4
 
 #   package information
 Name:         spamassassin
@@ -38,13 +38,13 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20050603
+Release:      20050725
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.apache.org/dist/spamassassin/Mail-SpamAssassin-%{V_real}.tar.gz
+Source0:      http://www.apache.org/dist/spamassassin/source/Mail-SpamAssassin-%{V_real}.tar.gz
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
@@ -75,7 +75,7 @@ AutoReqProv:  no
 %track
     prog spamassassin = {
         version   = %{V_real}
-        url       = http://www.apache.org/dist/spamassassin/
+        url       = http://www.apache.org/dist/spamassassin/source/
         regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
     }
 

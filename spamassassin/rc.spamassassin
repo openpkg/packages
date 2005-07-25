@@ -7,6 +7,7 @@
     spamassassin_enable="$openpkg_rc_def"
     spamassassin_iface="127.0.0.1"
     spamassassin_port="783"
+    spamassassin_flags="-A 127. --local"
     spamassassin_log_prolog="true"
     spamassassin_log_epilog="true"
     spamassassin_log_numfiles="10"
@@ -36,7 +37,7 @@
         --pidfile="${spamassassin_pidfile}" \
         --listen-ip="${spamassassin_iface}" \
         --port="${spamassassin_port}" \
-        --local
+        ${spamassassin_flags}
 
 %stop -p 400 -u @l_susr@
     rcService spamassassin enable yes || exit 0
