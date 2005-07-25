@@ -25,57 +25,98 @@
 #   package versions
 %define       V_drupal_major               4.6
 %define       V_drupal                     4.6.2
+%define       V_module_adminblock          4.6.0
+%define       V_module_adsense             4.6.0
 %define       V_module_article             4.6.0
 %define       V_module_attachment          4.6.0
+%define       V_module_banner              4.6.0
+%define       V_module_blogtheme           4.6.0
+%define       V_module_bookmarks           4.6.0
 %define       V_module_buddylist           4.6.0
+%define       V_module_codefilter          4.6.0
 %define       V_module_commentcloser       4.6.0
 %define       V_module_customerror         4.6.0
 %define       V_module_contextlinks        4.6.0
 %define       V_module_daily               4.6.0
 %define       V_module_diff                4.6.0
+%define       V_module_event               4.6.0
+%define       V_module_excerpt             4.6.0
 %define       V_module_feedback            4.6.0
 %define       V_module_filemanager         4.6.0
+%define       V_module_filestore2          4.6.0
 %define       V_module_flexinode           4.6.0
 %define       V_module_fontsize            4.6.0
 %define       V_module_forms               4.6.0
 %define       V_module_form_mail           4.6.0
-%define       V_module_freelinking         4.6.0
 %define       V_module_front               4.6.0
+%define       V_module_fscache             4.6.0
+%define       V_module_freelinking         4.6.0
 %define       V_module_glossary            4.6.0
 %define       V_module_hof                 4.6.0
+%define       V_module_helpedit            4.6.0
+%define       V_module_highlight           4.6.0
 %define       V_module_htmlarea            4.6.0
 %define       V_module_image               4.6.0
+%define       V_module_indexpage           4.6.0
+%define       V_module_interwiki           4.6.0
+%define       V_module_jsdomenu            4.6.0
+%define       V_module_legal               4.6.0
 %define       V_module_livediscussions     4.6.0
+%define       V_module_mail                4.6.0
 %define       V_module_mailalias           4.6.0
 %define       V_module_mailhandler         4.6.0
 %define       V_module_members             4.6.0
 %define       V_module_menu_otf            4.6.0
 %define       V_module_nodewords           4.6.0
 %define       V_module_nmoderation         4.6.0
+%define       V_module_nodevote            4.6.0
 %define       V_module_node_import         4.6.0
+%define       V_module_notify              4.6.0
 %define       V_module_og                  4.6.0
 %define       V_module_paypal_framework    4.6.0
 %define       V_module_paypal_subscription 4.6.0
+%define       V_module_print               4.6.0
+%define       V_module_project             4.6.0
 %define       V_module_quotes              4.6.0
 %define       V_module_rsvp                4.6.0
+%define       V_module_scheduler           4.6.0
+%define       V_module_securesite          4.6.0
 %define       V_module_series              4.6.0
+%define       V_module_shoutbox            4.6.0
+%define       V_module_sidecontent         4.6.0
+%define       V_module_simplenews          4.6.0
+%define       V_module_sitemap             4.6.0
 %define       V_module_sitemenu            4.6.0
 %define       V_module_smartypants         4.6.0
+%define       V_module_smileys             4.6.0
+%define       V_module_spam                4.6.0
+%define       V_module_subscriptions       4.6.0
+%define       V_module_summary             4.6.0
 %define       V_module_survey              4.6.0
 %define       V_module_syndication         4.6.0
 %define       V_module_taxonomy_block      4.6.0
 %define       V_module_taxonomy_browser    4.6.0
+%define       V_module_taxonomy_context    4.6.0
 %define       V_module_taxonomy_dhtml      4.6.0
+%define       V_module_taxonomy_xml        4.6.0
 %define       V_module_taxonomy_menu       4.6.0
 %define       V_module_taxonomy_multi_edit 4.6.0
+%define       V_module_taxonomy_theme      4.6.0
 %define       V_module_textile             4.6.0
 %define       V_module_theme_editor        4.6.0
 %define       V_module_tinymce             4.6.0
+%define       V_module_trackback           4.6.0
+%define       V_module_troll               4.6.0
 %define       V_module_urlfilter           4.6.0
 %define       V_module_variable            4.6.0
+%define       V_module_vimcolor            4.6.0
 %define       V_module_webform             4.6.0
+%define       V_module_weblink             4.6.0
 %define       V_module_webserver_auth      4.6.0
 %define       V_module_week                4.6.0
+%define       V_module_wiki                4.6.0
+%define       V_module_wordfilter          4.6.0
+%define       V_module_workspace           4.6.0
 %define       V_engine_phptemplate         4.6.0
 %define       V_theme_spreadfirefox        4.6.0
 %define       V_theme_democratica          4.6.0
@@ -97,62 +138,103 @@ Release:      20050725
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
-Source1:      http://drupal.org/files/projects/article-%{V_module_article}.tar.gz
-Source2:      http://drupal.org/files/projects/attachment-%{V_module_attachment}.tar.gz
-Source3:      http://drupal.org/files/projects/buddylist-%{V_module_buddylist}.tar.gz
-Source4:      http://drupal.org/files/projects/commentcloser-%{V_module_commentcloser}.tar.gz
-Source5:      http://drupal.org/files/projects/customerror-%{V_module_customerror}.tar.gz
-Source6:      http://drupal.org/files/projects/contextlinks-%{V_module_contextlinks}.tar.gz
-Source7:      http://drupal.org/files/projects/daily-%{V_module_daily}.tar.gz
-Source8:      http://drupal.org/files/projects/diff-%{V_module_diff}.tar.gz
-Source9:      http://drupal.org/files/projects/feedback-%{V_module_feedback}.tar.gz
-Source10:     http://drupal.org/files/projects/filemanager-%{V_module_filemanager}.tar.gz
-Source11:     http://drupal.org/files/projects/flexinode-%{V_module_flexinode}.tar.gz
-Source12:     http://drupal.org/files/projects/fontsize-%{V_module_fontsize}.tar.gz
-Source13:     http://drupal.org/files/projects/forms-%{V_module_forms}.tar.gz
-Source14:     http://drupal.org/files/projects/form_mail-%{V_module_form_mail}.tar.gz
-Source15:     http://drupal.org/files/projects/freelinking-%{V_module_freelinking}.tar.gz
-Source16:     http://drupal.org/files/projects/front-%{V_module_front}.tar.gz
-Source17:     http://drupal.org/files/projects/glossary-%{V_module_glossary}.tar.gz
-Source18:     http://drupal.org/files/projects/hof-%{V_module_hof}.tar.gz
-Source19:     http://drupal.org/files/projects/htmlarea-%{V_module_htmlarea}.tar.gz
-Source20:     http://drupal.org/files/projects/image-%{V_module_image}.tar.gz
-Source21:     http://drupal.org/files/projects/livediscussions-%{V_module_livediscussions}.tar.gz
-Source22:     http://drupal.org/files/projects/mailalias-%{V_module_mailalias}.tar.gz
-Source23:     http://drupal.org/files/projects/mailhandler-%{V_module_mailhandler}.tar.gz
-Source24:     http://drupal.org/files/projects/members-%{V_module_members}.tar.gz
-Source25:     http://drupal.org/files/projects/menu_otf-%{V_module_menu_otf}.tar.gz
-Source26:     http://drupal.org/files/projects/nodewords-%{V_module_nodewords}.tar.gz
-Source27:     http://drupal.org/files/projects/nmoderation-%{V_module_nmoderation}.tar.gz
-Source28:     http://drupal.org/files/projects/node_import-%{V_module_node_import}.tar.gz
-Source29:     http://drupal.org/files/projects/og-%{V_module_og}.tar.gz
-Source30:     http://drupal.org/files/projects/paypal_framework-%{V_module_paypal_framework}.tar.gz
-Source31:     http://drupal.org/files/projects/paypal_subscription-%{V_module_paypal_subscription}.tar.gz
-Source32:     http://drupal.org/files/projects/quotes-%{V_module_quotes}.tar.gz
-Source33:     http://drupal.org/files/projects/rsvp-%{V_module_rsvp}.tar.gz
-Source34:     http://drupal.org/files/projects/series-%{V_module_series}.tar.gz
-Source35:     http://drupal.org/files/projects/sitemenu-%{V_module_sitemenu}.tar.gz
-Source36:     http://drupal.org/files/projects/smartypants-%{V_module_smartypants}.tar.gz
-Source37:     http://drupal.org/files/projects/survey-%{V_module_survey}.tar.gz
-Source38:     http://drupal.org/files/projects/syndication-%{V_module_syndication}.tar.gz
-Source39:     http://drupal.org/files/projects/taxonomy_block-%{V_module_taxonomy_block}.tar.gz
-Source40:     http://drupal.org/files/projects/taxonomy_browser-%{V_module_taxonomy_browser}.tar.gz
-Source41:     http://drupal.org/files/projects/taxonomy_dhtml-%{V_module_taxonomy_dhtml}.tar.gz
-Source42:     http://drupal.org/files/projects/taxonomy_menu-%{V_module_taxonomy_menu}.tar.gz
-Source43:     http://drupal.org/files/projects/taxonomy_multi_edit-%{V_module_taxonomy_multi_edit}.tar.gz
-Source44:     http://drupal.org/files/projects/textile-%{V_module_textile}.tar.gz
-Source45:     http://drupal.org/files/projects/theme_editor-%{V_module_theme_editor}.tar.gz
-Source46:     http://drupal.org/files/projects/tinymce-%{V_module_tinymce}.tar.gz
-Source47:     http://drupal.org/files/projects/urlfilter-%{V_module_urlfilter}.tar.gz
-Source48:     http://drupal.org/files/projects/variable-%{V_module_variable}.tar.gz
-Source49:     http://drupal.org/files/projects/webform-%{V_module_webform}.tar.gz
-Source50:     http://drupal.org/files/projects/webserver_auth-%{V_module_webserver_auth}.tar.gz
-Source51:     http://drupal.org/files/projects/week-%{V_module_week}.tar.gz
-Source52:     http://drupal.org/files/projects/phptemplate-%{V_engine_phptemplate}.tar.gz
-Source53:     http://drupal.org/files/projects/spreadfirefox-%{V_theme_spreadfirefox}.tar.gz
-Source54:     http://drupal.org/files/projects/democratica-%{V_theme_democratica}.tar.gz
-Source55:     http://drupal.org/files/projects/friendselectric-%{V_theme_friendselectric}.tar.gz
-Source56:     http://drupal.org/files/projects/kubrick-%{V_theme_kubrick}.tar.gz
+Source1:      http://drupal.org/files/projects/adminblock-%{V_module_adminblock}.tar.gz
+Source2:      http://drupal.org/files/projects/adsense-%{V_module_adsense}.tar.gz
+Source3:      http://drupal.org/files/projects/article-%{V_module_article}.tar.gz
+Source4:      http://drupal.org/files/projects/attachment-%{V_module_attachment}.tar.gz
+Source5:      http://drupal.org/files/projects/banner-%{V_module_banner}.tar.gz
+Source6:      http://drupal.org/files/projects/blogtheme-%{V_module_blogtheme}.tar.gz
+Source7:      http://drupal.org/files/projects/bookmarks-%{V_module_bookmarks}.tar.gz
+Source8:      http://drupal.org/files/projects/buddylist-%{V_module_buddylist}.tar.gz
+Source9:      http://drupal.org/files/projects/codefilter-%{V_module_codefilter}.tar.gz
+Source10:     http://drupal.org/files/projects/commentcloser-%{V_module_commentcloser}.tar.gz
+Source11:     http://drupal.org/files/projects/customerror-%{V_module_customerror}.tar.gz
+Source12:     http://drupal.org/files/projects/contextlinks-%{V_module_contextlinks}.tar.gz
+Source13:     http://drupal.org/files/projects/daily-%{V_module_daily}.tar.gz
+Source14:     http://drupal.org/files/projects/diff-%{V_module_diff}.tar.gz
+Source15:     http://drupal.org/files/projects/event-%{V_module_event}.tar.gz
+Source16:     http://drupal.org/files/projects/excerpt-%{V_module_excerpt}.tar.gz
+Source17:     http://drupal.org/files/projects/feedback-%{V_module_feedback}.tar.gz
+Source18:     http://drupal.org/files/projects/filemanager-%{V_module_filemanager}.tar.gz
+Source19:     http://drupal.org/files/projects/filestore2-%{V_module_filestore2}.tar.gz
+Source20:     http://drupal.org/files/projects/flexinode-%{V_module_flexinode}.tar.gz
+Source21:     http://drupal.org/files/projects/fontsize-%{V_module_fontsize}.tar.gz
+Source22:     http://drupal.org/files/projects/forms-%{V_module_forms}.tar.gz
+Source23:     http://drupal.org/files/projects/form_mail-%{V_module_form_mail}.tar.gz
+Source24:     http://drupal.org/files/projects/front-%{V_module_front}.tar.gz
+Source25:     http://drupal.org/files/projects/fscache-%{V_module_fscache}.tar.gz
+Source26:     http://drupal.org/files/projects/freelinking-%{V_module_freelinking}.tar.gz
+Source27:     http://drupal.org/files/projects/glossary-%{V_module_glossary}.tar.gz
+Source28:     http://drupal.org/files/projects/hof-%{V_module_hof}.tar.gz
+Source29:     http://drupal.org/files/projects/helpedit-%{V_module_helpedit}.tar.gz
+Source30:     http://drupal.org/files/projects/highlight-%{V_module_highlight}.tar.gz
+Source31:     http://drupal.org/files/projects/htmlarea-%{V_module_htmlarea}.tar.gz
+Source32:     http://drupal.org/files/projects/image-%{V_module_image}.tar.gz
+Source33:     http://drupal.org/files/projects/indexpage-%{V_module_indexpage}.tar.gz
+Source34:     http://drupal.org/files/projects/interwiki-%{V_module_interwiki}.tar.gz
+Source35:     http://drupal.org/files/projects/jsdomenu-%{V_module_jsdomenu}.tar.gz
+Source36:     http://drupal.org/files/projects/legal-%{V_module_legal}.tar.gz
+Source37:     http://drupal.org/files/projects/livediscussions-%{V_module_livediscussions}.tar.gz
+Source38:     http://drupal.org/files/projects/mail-%{V_module_mail}.tar.gz
+Source39:     http://drupal.org/files/projects/mailalias-%{V_module_mailalias}.tar.gz
+Source40:     http://drupal.org/files/projects/mailhandler-%{V_module_mailhandler}.tar.gz
+Source41:     http://drupal.org/files/projects/members-%{V_module_members}.tar.gz
+Source42:     http://drupal.org/files/projects/menu_otf-%{V_module_menu_otf}.tar.gz
+Source43:     http://drupal.org/files/projects/nodewords-%{V_module_nodewords}.tar.gz
+Source44:     http://drupal.org/files/projects/nmoderation-%{V_module_nmoderation}.tar.gz
+Source45:     http://drupal.org/files/projects/nodevote-%{V_module_nodevote}.tar.gz
+Source46:     http://drupal.org/files/projects/node_import-%{V_module_node_import}.tar.gz
+Source47:     http://drupal.org/files/projects/notify-%{V_module_notify}.tar.gz
+Source48:     http://drupal.org/files/projects/og-%{V_module_og}.tar.gz
+Source49:     http://drupal.org/files/projects/paypal_framework-%{V_module_paypal_framework}.tar.gz
+Source50:     http://drupal.org/files/projects/paypal_subscription-%{V_module_paypal_subscription}.tar.gz
+Source51:     http://drupal.org/files/projects/print-%{V_module_print}.tar.gz
+Source52:     http://drupal.org/files/projects/project-%{V_module_project}.tar.gz
+Source53:     http://drupal.org/files/projects/quotes-%{V_module_quotes}.tar.gz
+Source54:     http://drupal.org/files/projects/rsvp-%{V_module_rsvp}.tar.gz
+Source55:     http://drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
+Source56:     http://drupal.org/files/projects/securesite-%{V_module_securesite}.tar.gz
+Source57:     http://drupal.org/files/projects/series-%{V_module_series}.tar.gz
+Source58:     http://drupal.org/files/projects/shoutbox-%{V_module_shoutbox}.tar.gz
+Source59:     http://drupal.org/files/projects/sidecontent-%{V_module_sidecontent}.tar.gz
+Source60:     http://drupal.org/files/projects/simplenews-%{V_module_simplenews}.tar.gz
+Source61:     http://drupal.org/files/projects/site_map-%{V_module_sitemap}.tar.gz
+Source62:     http://drupal.org/files/projects/sitemenu-%{V_module_sitemenu}.tar.gz
+Source63:     http://drupal.org/files/projects/smartypants-%{V_module_smartypants}.tar.gz
+Source64:     http://drupal.org/files/projects/smileys-%{V_module_smileys}.tar.gz
+Source65:     http://drupal.org/files/projects/spam-%{V_module_spam}.tar.gz
+Source66:     http://drupal.org/files/projects/subscriptions-%{V_module_subscriptions}.tar.gz
+Source67:     http://drupal.org/files/projects/summary-%{V_module_summary}.tar.gz
+Source68:     http://drupal.org/files/projects/survey-%{V_module_survey}.tar.gz
+Source69:     http://drupal.org/files/projects/syndication-%{V_module_syndication}.tar.gz
+Source70:     http://drupal.org/files/projects/taxonomy_block-%{V_module_taxonomy_block}.tar.gz
+Source71:     http://drupal.org/files/projects/taxonomy_browser-%{V_module_taxonomy_browser}.tar.gz
+Source72:     http://drupal.org/files/projects/taxonomy_context-%{V_module_taxonomy_context}.tar.gz
+Source73:     http://drupal.org/files/projects/taxonomy_dhtml-%{V_module_taxonomy_dhtml}.tar.gz
+Source74:     http://drupal.org/files/projects/taxonomy_xml-%{V_module_taxonomy_xml}.tar.gz
+Source75:     http://drupal.org/files/projects/taxonomy_menu-%{V_module_taxonomy_menu}.tar.gz
+Source76:     http://drupal.org/files/projects/taxonomy_multi_edit-%{V_module_taxonomy_multi_edit}.tar.gz
+Source77:     http://drupal.org/files/projects/taxonomy_theme-%{V_module_taxonomy_theme}.tar.gz
+Source78:     http://drupal.org/files/projects/textile-%{V_module_textile}.tar.gz
+Source79:     http://drupal.org/files/projects/theme_editor-%{V_module_theme_editor}.tar.gz
+Source80:     http://drupal.org/files/projects/tinymce-%{V_module_tinymce}.tar.gz
+Source81:     http://drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source82:     http://drupal.org/files/projects/troll-%{V_module_troll}.tar.gz
+Source83:     http://drupal.org/files/projects/urlfilter-%{V_module_urlfilter}.tar.gz
+Source84:     http://drupal.org/files/projects/variable-%{V_module_variable}.tar.gz
+Source85:     http://drupal.org/files/projects/vimcolor-%{V_module_vimcolor}.tar.gz
+Source86:     http://drupal.org/files/projects/webform-%{V_module_webform}.tar.gz
+Source87:     http://drupal.org/files/projects/weblink-%{V_module_weblink}.tar.gz
+Source88:     http://drupal.org/files/projects/webserver_auth-%{V_module_webserver_auth}.tar.gz
+Source89:     http://drupal.org/files/projects/week-%{V_module_week}.tar.gz
+Source90:     http://drupal.org/files/projects/wiki-%{V_module_wiki}.tar.gz
+Source91:     http://drupal.org/files/projects/wordfilter-%{V_module_wordfilter}.tar.gz
+Source92:     http://drupal.org/files/projects/workspace-%{V_module_workspace}.tar.gz
+Source93:     http://drupal.org/files/projects/phptemplate-%{V_engine_phptemplate}.tar.gz
+Source94:     http://drupal.org/files/projects/spreadfirefox-%{V_theme_spreadfirefox}.tar.gz
+Source95:     http://drupal.org/files/projects/democratica-%{V_theme_democratica}.tar.gz
+Source96:     http://drupal.org/files/projects/friendselectric-%{V_theme_friendselectric}.tar.gz
+Source97:     http://drupal.org/files/projects/kubrick-%{V_theme_kubrick}.tar.gz
 Source100:    drupal-setup.sh
 Source101:    drupal-cron.sh
 Source102:    drupal-apache.conf
@@ -183,15 +265,50 @@ AutoReqProv:  no
         url       = http://drupal.org/project
         regex     = drupal-(__VER__)\.tar\.gz
     }
+    prog drupal:adminblock = {
+        version   = %{V_module_adminblock}
+        url       = http://drupal.org/project/Modules
+        regex     = adminblock-(__VER__)\.tar\.gz
+    }
+    prog drupal:adsense = {
+        version   = %{V_module_adsense}
+        url       = http://drupal.org/project/Modules
+        regex     = adsense-(__VER__)\.tar\.gz
+    }
     prog drupal:article = {
         version   = %{V_module_article}
         url       = http://drupal.org/project/Modules
         regex     = article-(__VER__)\.tar\.gz
     }
+    prog drupal:attachment = {
+        version   = %{V_module_attachment}
+        url       = http://drupal.org/project/Modules
+        regex     = attachment-(__VER__)\.tar\.gz
+    }
+    prog drupal:banner = {
+        version   = %{V_module_banner}
+        url       = http://drupal.org/project/Modules
+        regex     = banner-(__VER__)\.tar\.gz
+    }
+    prog drupal:blogtheme = {
+        version   = %{V_module_blogtheme}
+        url       = http://drupal.org/project/Modules
+        regex     = blogtheme-(__VER__)\.tar\.gz
+    }
+    prog drupal:bookmarks = {
+        version   = %{V_module_bookmarks}
+        url       = http://drupal.org/project/Modules
+        regex     = bookmarks-(__VER__)\.tar\.gz
+    }
     prog drupal:buddylist = {
         version   = %{V_module_buddylist}
         url       = http://drupal.org/project/Modules
         regex     = buddylist-(__VER__)\.tar\.gz
+    }
+    prog drupal:codefilter = {
+        version   = %{V_module_codefilter}
+        url       = http://drupal.org/project/Modules
+        regex     = codefilter-(__VER__)\.tar\.gz
     }
     prog drupal:commentcloser = {
         version   = %{V_module_commentcloser}
@@ -213,10 +330,35 @@ AutoReqProv:  no
         url       = http://drupal.org/project/Modules
         regex     = daily-(__VER__)\.tar\.gz
     }
+    prog drupal:diff = {
+        version   = %{V_module_diff}
+        url       = http://drupal.org/project/Modules
+        regex     = diff-(__VER__)\.tar\.gz
+    }
+    prog drupal:event = {
+        version   = %{V_module_event}
+        url       = http://drupal.org/project/Modules
+        regex     = event-(__VER__)\.tar\.gz
+    }
+    prog drupal:excerpt = {
+        version   = %{V_module_excerpt}
+        url       = http://drupal.org/project/Modules
+        regex     = excerpt-(__VER__)\.tar\.gz
+    }
     prog drupal:feedback = {
         version   = %{V_module_feedback}
         url       = http://drupal.org/project/Modules
         regex     = feedback-(__VER__)\.tar\.gz
+    }
+    prog drupal:filemanager = {
+        version   = %{V_module_filemanager}
+        url       = http://drupal.org/project/Modules
+        regex     = filemanager-(__VER__)\.tar\.gz
+    }
+    prog drupal:filestore2 = {
+        version   = %{V_module_filestore2}
+        url       = http://drupal.org/project/Modules
+        regex     = filestore2-(__VER__)\.tar\.gz
     }
     prog drupal:flexinode = {
         version   = %{V_module_flexinode}
@@ -228,30 +370,160 @@ AutoReqProv:  no
         url       = http://drupal.org/project/Modules
         regex     = fontsize-(__VER__)\.tar\.gz
     }
+    prog drupal:forms = {
+        version   = %{V_module_forms}
+        url       = http://drupal.org/project/Modules
+        regex     = forms-(__VER__)\.tar\.gz
+    }
+    prog drupal:form_mail = {
+        version   = %{V_module_form_mail}
+        url       = http://drupal.org/project/Modules
+        regex     = form_mail-(__VER__)\.tar\.gz
+    }
     prog drupal:front = {
         version   = %{V_module_front}
         url       = http://drupal.org/project/Modules
         regex     = front-(__VER__)\.tar\.gz
+    }
+    prog drupal:fscache = {
+        version   = %{V_module_fscache}
+        url       = http://drupal.org/project/Modules
+        regex     = fscache-(__VER__)\.tar\.gz
+    }
+    prog drupal:freelinking = {
+        version   = %{V_module_freelinking}
+        url       = http://drupal.org/project/Modules
+        regex     = freelinking-(__VER__)\.tar\.gz
+    }
+    prog drupal:glossary = {
+        version   = %{V_module_glossary}
+        url       = http://drupal.org/project/Modules
+        regex     = glossary-(__VER__)\.tar\.gz
+    }
+    prog drupal:hof = {
+        version   = %{V_module_hof}
+        url       = http://drupal.org/project/Modules
+        regex     = hof-(__VER__)\.tar\.gz
+    }
+    prog drupal:helpedit = {
+        version   = %{V_module_helpedit}
+        url       = http://drupal.org/project/Modules
+        regex     = helpedit-(__VER__)\.tar\.gz
+    }
+    prog drupal:highlight = {
+        version   = %{V_module_highlight}
+        url       = http://drupal.org/project/Modules
+        regex     = highlight-(__VER__)\.tar\.gz
+    }
+    prog drupal:htmlarea = {
+        version   = %{V_module_htmlarea}
+        url       = http://drupal.org/project/Modules
+        regex     = htmlarea-(__VER__)\.tar\.gz
+    }
+    prog drupal:image = {
+        version   = %{V_module_image}
+        url       = http://drupal.org/project/Modules
+        regex     = image-(__VER__)\.tar\.gz
+    }
+    prog drupal:indexpage = {
+        version   = %{V_module_indexpage}
+        url       = http://drupal.org/project/Modules
+        regex     = indexpage-(__VER__)\.tar\.gz
+    }
+    prog drupal:interwiki = {
+        version   = %{V_module_interwiki}
+        url       = http://drupal.org/project/Modules
+        regex     = interwiki-(__VER__)\.tar\.gz
+    }
+    prog drupal:jsdomenu = {
+        version   = %{V_module_jsdomenu}
+        url       = http://drupal.org/project/Modules
+        regex     = jsdomenu-(__VER__)\.tar\.gz
+    }
+    prog drupal:legal = {
+        version   = %{V_module_legal}
+        url       = http://drupal.org/project/Modules
+        regex     = legal-(__VER__)\.tar\.gz
     }
     prog drupal:livediscussions = {
         version   = %{V_module_livediscussions}
         url       = http://drupal.org/project/Modules
         regex     = livediscussions-(__VER__)\.tar\.gz
     }
+    prog drupal:mail = {
+        version   = %{V_module_mail}
+        url       = http://drupal.org/project/Modules
+        regex     = mail-(__VER__)\.tar\.gz
+    }
+    prog drupal:mailalias = {
+        version   = %{V_module_mailalias}
+        url       = http://drupal.org/project/Modules
+        regex     = mailalias-(__VER__)\.tar\.gz
+    }
+    prog drupal:mailhandler = {
+        version   = %{V_module_mailhandler}
+        url       = http://drupal.org/project/Modules
+        regex     = mailhandler-(__VER__)\.tar\.gz
+    }
+    prog drupal:members = {
+        version   = %{V_module_members}
+        url       = http://drupal.org/project/Modules
+        regex     = members-(__VER__)\.tar\.gz
+    }
+    prog drupal:menu_otf = {
+        version   = %{V_module_menu_otf}
+        url       = http://drupal.org/project/Modules
+        regex     = menu_otf-(__VER__)\.tar\.gz
+    }
     prog drupal:nodewords = {
         version   = %{V_module_nodewords}
         url       = http://drupal.org/project/Modules
         regex     = nodewords-(__VER__)\.tar\.gz
+    }
+    prog drupal:nmoderation = {
+        version   = %{V_module_nmoderation}
+        url       = http://drupal.org/project/Modules
+        regex     = nmoderation-(__VER__)\.tar\.gz
+    }
+    prog drupal:nodevote = {
+        version   = %{V_module_nodevote}
+        url       = http://drupal.org/project/Modules
+        regex     = nodevote-(__VER__)\.tar\.gz
+    }
+    prog drupal:node_import = {
+        version   = %{V_module_node_import}
+        url       = http://drupal.org/project/Modules
+        regex     = node_import-(__VER__)\.tar\.gz
+    }
+    prog drupal:notify = {
+        version   = %{V_module_notify}
+        url       = http://drupal.org/project/Modules
+        regex     = notify-(__VER__)\.tar\.gz
+    }
+    prog drupal:og = {
+        version   = %{V_module_og}
+        url       = http://drupal.org/project/Modules
+        regex     = og-(__VER__)\.tar\.gz
     }
     prog drupal:paypal_framework = {
         version   = %{V_module_paypal_framework}
         url       = http://drupal.org/project/Modules
         regex     = paypal_framework-(__VER__)\.tar\.gz
     }
-    prog drupal:paypal_subcription = {
+    prog drupal:paypal_subscription = {
         version   = %{V_module_paypal_subscription}
         url       = http://drupal.org/project/Modules
         regex     = paypal_subscription-(__VER__)\.tar\.gz
+    }
+    prog drupal:print = {
+        version   = %{V_module_print}
+        url       = http://drupal.org/project/Modules
+        regex     = print-(__VER__)\.tar\.gz
+    }
+    prog drupal:project = {
+        version   = %{V_module_project}
+        url       = http://drupal.org/project/Modules
+        regex     = project-(__VER__)\.tar\.gz
     }
     prog drupal:quotes = {
         version   = %{V_module_quotes}
@@ -263,10 +535,40 @@ AutoReqProv:  no
         url       = http://drupal.org/project/Modules
         regex     = rsvp-(__VER__)\.tar\.gz
     }
+    prog drupal:scheduler = {
+        version   = %{V_module_scheduler}
+        url       = http://drupal.org/project/Modules
+        regex     = scheduler-(__VER__)\.tar\.gz
+    }
+    prog drupal:securesite = {
+        version   = %{V_module_securesite}
+        url       = http://drupal.org/project/Modules
+        regex     = securesite-(__VER__)\.tar\.gz
+    }
     prog drupal:series = {
         version   = %{V_module_series}
         url       = http://drupal.org/project/Modules
         regex     = series-(__VER__)\.tar\.gz
+    }
+    prog drupal:shoutbox = {
+        version   = %{V_module_shoutbox}
+        url       = http://drupal.org/project/Modules
+        regex     = shoutbox-(__VER__)\.tar\.gz
+    }
+    prog drupal:sidecontent = {
+        version   = %{V_module_sidecontent}
+        url       = http://drupal.org/project/Modules
+        regex     = sidecontent-(__VER__)\.tar\.gz
+    }
+    prog drupal:simplenews = {
+        version   = %{V_module_simplenews}
+        url       = http://drupal.org/project/Modules
+        regex     = simplenews-(__VER__)\.tar\.gz
+    }
+    prog drupal:sitemap = {
+        version   = %{V_module_sitemap}
+        url       = http://drupal.org/project/Modules
+        regex     = site_map-(__VER__)\.tar\.gz
     }
     prog drupal:sitemenu = {
         version   = %{V_module_sitemenu}
@@ -278,25 +580,150 @@ AutoReqProv:  no
         url       = http://drupal.org/project/Modules
         regex     = smartypants-(__VER__)\.tar\.gz
     }
+    prog drupal:smileys = {
+        version   = %{V_module_smileys}
+        url       = http://drupal.org/project/Modules
+        regex     = smileys-(__VER__)\.tar\.gz
+    }
+    prog drupal:spam = {
+        version   = %{V_module_spam}
+        url       = http://drupal.org/project/Modules
+        regex     = spam-(__VER__)\.tar\.gz
+    }
+    prog drupal:subscriptions = {
+        version   = %{V_module_subscriptions}
+        url       = http://drupal.org/project/Modules
+        regex     = subscriptions-(__VER__)\.tar\.gz
+    }
+    prog drupal:summary = {
+        version   = %{V_module_summary}
+        url       = http://drupal.org/project/Modules
+        regex     = summary-(__VER__)\.tar\.gz
+    }
+    prog drupal:survey = {
+        version   = %{V_module_survey}
+        url       = http://drupal.org/project/Modules
+        regex     = survey-(__VER__)\.tar\.gz
+    }
+    prog drupal:syndication = {
+        version   = %{V_module_syndication}
+        url       = http://drupal.org/project/Modules
+        regex     = syndication-(__VER__)\.tar\.gz
+    }
     prog drupal:taxonomy_block = {
         version   = %{V_module_taxonomy_block}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_block-(__VER__)\.tar\.gz
+    }
+    prog drupal:taxonomy_browser = {
+        version   = %{V_module_taxonomy_browser}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_browser-(__VER__)\.tar\.gz
+    }
+    prog drupal:taxonomy_context = {
+        version   = %{V_module_taxonomy_context}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_context-(__VER__)\.tar\.gz
+    }
+    prog drupal:taxonomy_dhtml = {
+        version   = %{V_module_taxonomy_dhtml}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_dhtml-(__VER__)\.tar\.gz
+    }
+    prog drupal:taxonomy_xml = {
+        version   = %{V_module_taxonomy_xml}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_xml-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_menu = {
         version   = %{V_module_taxonomy_menu}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_menu-(__VER__)\.tar\.gz
     }
+    prog drupal:taxonomy_multi_edit = {
+        version   = %{V_module_taxonomy_multi_edit}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_multi_edit-(__VER__)\.tar\.gz
+    }
+    prog drupal:taxonomy_theme = {
+        version   = %{V_module_taxonomy_theme}
+        url       = http://drupal.org/project/Modules
+        regex     = taxonomy_theme-(__VER__)\.tar\.gz
+    }
     prog drupal:textile = {
         version   = %{V_module_textile}
         url       = http://drupal.org/project/Modules
         regex     = textile-(__VER__)\.tar\.gz
     }
+    prog drupal:theme_editor = {
+        version   = %{V_module_theme_editor}
+        url       = http://drupal.org/project/Modules
+        regex     = theme_editor-(__VER__)\.tar\.gz
+    }
+    prog drupal:tinymce = {
+        version   = %{V_module_tinymce}
+        url       = http://drupal.org/project/Modules
+        regex     = tinymce-(__VER__)\.tar\.gz
+    }
+    prog drupal:trackback = {
+        version   = %{V_module_trackback}
+        url       = http://drupal.org/project/Modules
+        regex     = trackback-(__VER__)\.tar\.gz
+    }
+    prog drupal:troll = {
+        version   = %{V_module_troll}
+        url       = http://drupal.org/project/Modules
+        regex     = troll-(__VER__)\.tar\.gz
+    }
+    prog drupal:urlfilter = {
+        version   = %{V_module_urlfilter}
+        url       = http://drupal.org/project/Modules
+        regex     = urlfilter-(__VER__)\.tar\.gz
+    }
+    prog drupal:variable = {
+        version   = %{V_module_variable}
+        url       = http://drupal.org/project/Modules
+        regex     = variable-(__VER__)\.tar\.gz
+    }
+    prog drupal:vimcolor = {
+        version   = %{V_module_vimcolor}
+        url       = http://drupal.org/project/Modules
+        regex     = vimcolor-(__VER__)\.tar\.gz
+    }
+    prog drupal:webform = {
+        version   = %{V_module_webform}
+        url       = http://drupal.org/project/Modules
+        regex     = webform-(__VER__)\.tar\.gz
+    }
+    prog drupal:weblink = {
+        version   = %{V_module_weblink}
+        url       = http://drupal.org/project/Modules
+        regex     = weblink-(__VER__)\.tar\.gz
+    }
+    prog drupal:webserver_auth = {
+        version   = %{V_module_webserver_auth}
+        url       = http://drupal.org/project/Modules
+        regex     = webserver_auth-(__VER__)\.tar\.gz
+    }
     prog drupal:week = {
         version   = %{V_module_week}
         url       = http://drupal.org/project/Modules
         regex     = week-(__VER__)\.tar\.gz
+    }
+    prog drupal:wiki = {
+        version   = %{V_module_wiki}
+        url       = http://drupal.org/project/Modules
+        regex     = wiki-(__VER__)\.tar\.gz
+    }
+    prog drupal:wordfilter = {
+        version   = %{V_module_wordfilter}
+        url       = http://drupal.org/project/Modules
+        regex     = wordfilter-(__VER__)\.tar\.gz
+    }
+    prog drupal:workspace = {
+        version   = %{V_module_workspace}
+        url       = http://drupal.org/project/Modules
+        regex     = workspace-(__VER__)\.tar\.gz
     }
     prog drupal:phptemplate = {
         version   = %{V_engine_phptemplate}
@@ -382,6 +809,47 @@ AutoReqProv:  no
     %setup -q -D -T -a 54
     %setup -q -D -T -a 55
     %setup -q -D -T -a 56
+    %setup -q -D -T -a 57
+    %setup -q -D -T -a 58
+    %setup -q -D -T -a 59
+    %setup -q -D -T -a 60
+    %setup -q -D -T -a 61
+    %setup -q -D -T -a 62
+    %setup -q -D -T -a 63
+    %setup -q -D -T -a 64
+    %setup -q -D -T -a 65
+    %setup -q -D -T -a 66
+    %setup -q -D -T -a 67
+    %setup -q -D -T -a 68
+    %setup -q -D -T -a 69
+    %setup -q -D -T -a 70
+    %setup -q -D -T -a 71
+    %setup -q -D -T -a 72
+    %setup -q -D -T -a 73
+    %setup -q -D -T -a 74
+    %setup -q -D -T -a 75
+    %setup -q -D -T -a 76
+    %setup -q -D -T -a 77
+    %setup -q -D -T -a 78
+    %setup -q -D -T -a 79
+    %setup -q -D -T -a 80
+    %setup -q -D -T -a 81
+    %setup -q -D -T -a 82
+    %setup -q -D -T -a 83
+    %setup -q -D -T -a 84
+    %setup -q -D -T -a 85
+    %setup -q -D -T -a 86
+    %setup -q -D -T -a 87
+    %setup -q -D -T -a 88
+    %setup -q -D -T -a 89
+    %setup -q -D -T -a 90
+    %setup -q -D -T -a 91
+    %setup -q -D -T -a 92
+    %setup -q -D -T -a 93
+    %setup -q -D -T -a 94
+    %setup -q -D -T -a 95
+    %setup -q -D -T -a 96
+    %setup -q -D -T -a 97
 
 %build
 
@@ -424,57 +892,98 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
        $RPM_BUILD_ROOT%{l_prefix}/share/drupal/modules/extra
     for module in \
+        adminblock \
+        adsense \
         article \
         attachment \
+        banner \
+        blogtheme \
+        bookmarks \
         buddylist \
+        codefilter \
         commentcloser \
         customerror \
         contextlinks \
         daily \
         diff \
+        event \
+        excerpt \
         feedback \
         filemanager \
+        filestore2 \
         flexinode \
         fontsize \
         forms \
         form_mail \
-        freelinking \
         front \
+        fscache \
+        freelinking \
         glossary \
         hof \
+        helpedit \
+        highlight \
         htmlarea \
         image \
+        indexpage \
+        interwiki \
+        jsdomenu \
+        legal \
         livediscussions \
+        mail \
         mailalias \
         mailhandler \
         members \
         menu_otf \
         nodewords \
         nmoderation \
+        nodevote \
         node_import \
+        notify \
         og \
         paypal_framework \
         paypal_subscription \
+        print \
+        project \
         quotes \
         rsvp \
+        scheduler \
+        securesite \
         series \
+        shoutbox \
+        sidecontent \
+        simplenews \
+        site_map \
         sitemenu \
         smartypants \
+        smileys \
+        spam \
+        subscriptions \
+        summary \
         survey \
         syndication \
         taxonomy_block \
         taxonomy_browser \
+        taxonomy_context \
         taxonomy_dhtml \
+        taxonomy_xml \
         taxonomy_menu \
         taxonomy_multi_edit \
+        taxonomy_theme \
         textile \
         theme_editor \
         tinymce \
+        trackback \
+        troll \
         urlfilter \
         variable \
+        vimcolor \
         webform \
+        weblink \
         webserver_auth \
         week \
+        wiki \
+        wordfilter \
+        workspace \
     ; do
         ( cd $module
           rm -f CHANGELOG* Changelog* CREDITS* INSTALL* LICENSE* README* TODO* || true
