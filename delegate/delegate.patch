@@ -1,28 +1,6 @@
-Index: maker/_-poll.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/maker/_-poll.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 _-poll.c
---- maker/_-poll.c	6 Jun 2005 15:53:41 -0000	1.1.1.1
-+++ maker/_-poll.c	7 Jun 2005 06:55:38 -0000
-@@ -10,8 +10,8 @@
- #include <errno.h>
- #include "vsocket.h"
- #include "yselect.h" /* FD_SETSIZE */
--int syslog_ERROR(const char fmt*,...);
--int syslog_DEBUG(const char fmt*,...);
-+int syslog_ERROR(const char *fmt,...);
-+int syslog_DEBUG(const char *fmt,...);
- 
- static int _gotRESET = -1;
- int connRESETbypeer(){ return _gotRESET; }
 Index: src/X.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/X.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 X.c
---- src/X.c	6 Jun 2005 15:53:39 -0000	1.1.1.1
-+++ src/X.c	7 Jun 2005 06:55:38 -0000
+--- src/X.c.orig	2005-01-18 08:12:16 +0100
++++ src/X.c	2005-07-25 19:53:26 +0200
 @@ -24,6 +24,13 @@
  #include "delegate.h"
  #include "fpoll.h"
@@ -38,12 +16,8 @@ diff -u -u -r1.1.1.1 X.c
  
  static jmp_buf tel_env;
 Index: src/dget.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/dget.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 dget.c
---- src/dget.c	6 Jun 2005 15:53:39 -0000	1.1.1.1
-+++ src/dget.c	7 Jun 2005 06:55:38 -0000
+--- src/dget.c.orig	2005-03-14 03:29:45 +0100
++++ src/dget.c	2005-07-25 19:53:26 +0200
 @@ -27,6 +27,12 @@
  #include "file.h"
  #include "auth.h"
@@ -58,12 +32,8 @@ diff -u -u -r1.1.1.1 dget.c
  int connect2server(Connection *Conn,PCStr(proto),PCStr(host),int port);
  
 Index: src/ftp.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/ftp.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 ftp.c
---- src/ftp.c	6 Jun 2005 15:53:40 -0000	1.1.1.1
-+++ src/ftp.c	7 Jun 2005 06:55:38 -0000
+--- src/ftp.c.orig	2005-03-14 10:21:33 +0100
++++ src/ftp.c	2005-07-25 19:53:26 +0200
 @@ -33,6 +33,12 @@
  #include "auth.h"
  #include "proc.h"
@@ -78,12 +48,8 @@ diff -u -u -r1.1.1.1 ftp.c
  void putFileInHTTP(FILE *tc,PCStr(path),PCStr(file));
  FILE *dirtar_fopen(PCStr(path));
 Index: src/smtpgate.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/smtpgate.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 smtpgate.c
---- src/smtpgate.c	6 Jun 2005 15:53:40 -0000	1.1.1.1
-+++ src/smtpgate.c	7 Jun 2005 06:55:38 -0000
+--- src/smtpgate.c.orig	2005-02-28 23:38:56 +0100
++++ src/smtpgate.c	2005-07-25 19:53:26 +0200
 @@ -49,6 +49,12 @@
  #include "file.h"
  #include "auth.h"
@@ -98,12 +64,8 @@ diff -u -u -r1.1.1.1 smtpgate.c
  #define lfprintf	SMTP_lfprintf
  void SMTP_lfprintf(FILE *log,FILE *tosc,PCStr(fmt),...);
 Index: src/telnet.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/telnet.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 telnet.c
---- src/telnet.c	6 Jun 2005 15:53:40 -0000	1.1.1.1
-+++ src/telnet.c	7 Jun 2005 06:55:38 -0000
+--- src/telnet.c.orig	2005-03-01 00:25:53 +0100
++++ src/telnet.c	2005-07-25 19:53:26 +0200
 @@ -28,6 +28,12 @@
  #include "auth.h"
  #include "proc.h"
@@ -118,12 +80,8 @@ diff -u -u -r1.1.1.1 telnet.c
  
  int makeXproxy(Connection *Conn,PVStr(pxdisplay),PCStr(display),PVStr(pxhost),PCStr(relhost),PCStr(me),int timeo);
 Index: src/urlfind.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/src/urlfind.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 urlfind.c
---- src/urlfind.c	6 Jun 2005 15:53:40 -0000	1.1.1.1
-+++ src/urlfind.c	7 Jun 2005 06:55:38 -0000
+--- src/urlfind.c.orig	2005-02-27 01:05:45 +0100
++++ src/urlfind.c	2005-07-25 19:53:26 +0200
 @@ -25,6 +25,12 @@
  #include "ystring.h"
  #include "dglib.h"
@@ -138,12 +96,8 @@ diff -u -u -r1.1.1.1 urlfind.c
  Usage: urlfind URL\n\
      -- Find recursively in URL space.\n\
 Index: teleport/vehicle.c
-===================================================================
-RCS file: /cvs/opkg/vendor_stuff/delegate/teleport/vehicle.c,v
-retrieving revision 1.1.1.1
-diff -u -u -r1.1.1.1 vehicle.c
---- teleport/vehicle.c	6 Jun 2005 15:53:40 -0000	1.1.1.1
-+++ teleport/vehicle.c	7 Jun 2005 06:55:38 -0000
+--- teleport/vehicle.c.orig	2005-03-01 00:44:54 +0100
++++ teleport/vehicle.c	2005-07-25 19:53:26 +0200
 @@ -21,6 +21,12 @@
  #include <stdio.h>
  #include "teleport.h"
