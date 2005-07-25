@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GNU
-Version:      0.8.3
-Release:      20050411
+Version:      0.9.0
+Release:      20050725
 
 #   package options
 %option       with_fsl  yes
@@ -42,7 +42,6 @@ Release:      20050411
 Source0:      ftp://ftp.berlios.de/pub/ngircd/ngircd-%{version}.tar.gz
 Source1:      rc.ngircd
 Source2:      fsl.ngircd
-Patch0:       ngircd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +69,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(docdir = $(datadir)/\)doc/\($(PACKAGE)\);\1\2;' \
         doc/Makefile.in
@@ -108,6 +106,7 @@ AutoReqProv:  no
         -e 's|;\(ServerUID = \).*$|\1 %{l_ruid}|' \
         -e 's|;\(ServerGID = \).*$|\1 %{l_rgid}|' \
         -e 's|;\(MotdFile = \).*$|\1 %{l_prefix}/etc/ngircd/ngircd.motd|' \
+        -e 's|;\(PidFile = \).*$|\1 %{l_prefix}/var/ngircd/run/ngircd.pid|' \
         ngircd.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ngircd/
 
