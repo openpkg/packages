@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      0.1.0.12
-Release:      20050724
+Release:      20050725
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, tsocks
-BuildPreReq:  openssl, libevent
-PreReq:       openssl, libevent
+BuildPreReq:  openssl, libevent, zlib
+PreReq:       openssl, libevent, zlib
 AutoReq:      no
 AutoReqProv:  no
 
