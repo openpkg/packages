@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.2.1
-Release:      20050707
+Version:      1.2.6
+Release:      20050725
 
 #   list of sources
 Source0:      ftp://gnutls.hellug.gr/pub/gnutls/gnutls-%{version}.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog gnutls = {
         version   = %{version}
         url       = ftp://gnutls.hellug.gr/pub/gnutls/
-        regex     = gnutls-(__VER__)\.tar\.gz
+        regex     = gnutls-(__VER__)\.tar\.bz2
     }
 
 %prep
