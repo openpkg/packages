@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      1.3.0rc1
-Release:      20050610
+Version:      1.3.0rc2
+Release:      20050725
 
 #   package options
 %option       with_ifsession  no
