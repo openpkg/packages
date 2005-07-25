@@ -1,6 +1,6 @@
 Index: GNUmakefile.in
 --- GNUmakefile.in.orig	2004-01-31 02:15:33 +0100
-+++ GNUmakefile.in	2005-07-25 09:17:57 +0200
++++ GNUmakefile.in	2005-07-25 11:00:56 +0200
 @@ -62,9 +62,9 @@
  MAN_DIR      = @mandir@
  MAN_DEST     = $(MAN_DIR)/man1
@@ -13,3 +13,12 @@ Index: GNUmakefile.in
  PIDS_DEST    = $(VAR_DEST)/run
  
  # if $prefix = /usr/local then the default CONFDEST change from 
+@@ -246,7 +246,7 @@
+ CFLAGS = @CFLAGS@ @CPPFLAGS@ $(OTHER_CFLAGS) $(SPECIAL_CFLAGS) -Wall \
+          @STATIC_PCRE_ONLY@ -Ipcre 
+ 
+-LDFLAGS = $(DEBUG_CFLAGS) $(SPECIAL_CFLAGS)
++LDFLAGS = @LDFLAGS@ $(DEBUG_CFLAGS) $(SPECIAL_CFLAGS)
+ 
+ 
+ #############################################################################
