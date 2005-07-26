@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.1
-Release:      20040821
+Release:      20050726
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -50,8 +50,8 @@ AutoReqProv:  no
 
 %description
     W3M is a text-based web browser as well as a pager like `more'
-    or `less'. With w3m you can browse web pages through a terminal
-    emulator window (xterm, rxvt or something like that). Moreover, w3m
+    or `less'. With W3M you can browse web pages through a terminal
+    emulator window (xterm, rxvt or something like that). Moreover, W3M
     can be used as a text formatting tool which typesets HTML into plain
     text.
 
@@ -64,10 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;^\(#define JP_CHARSET\);/*\1*/;g' \
-        fm.h \
-        regex.c
 
 %build
     CC="%{l_cc}" \
@@ -125,6 +121,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/libexec/w3m/w3mimgdisplay
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/w3m
     echo "color 1" >$RPM_BUILD_ROOT%{l_prefix}/etc/w3m/config
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/w3m/*'
