@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20050725
+Release:      20050726
 
 #   package options
 %option       with_fsl  yes
@@ -48,6 +48,7 @@ Source0:      http://www.apache.org/dist/spamassassin/source/Mail-SpamAssassin-%
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
+Patch0:       spamassassin.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,9 +66,9 @@ AutoReqProv:  no
 
 %description
     SpamAssassin provides you with a way to reduce if not completely
-    eliminate Unsolicited Commercial Email (SPAM) from your incoming
-    email. It uses a genetic-algorithm evolved scoring system to
-    identify messages which look spammy, then adds headers to the
+    eliminate Unsolicited Commercial Email (UCE, aka SPAM) from your
+    incoming email. It uses a genetic-algorithm evolved scoring system
+    to identify messages which look spammy, then adds headers to the
     message so they can be filtered by the user's mail reading software.
     This distribution includes the spamd/spamc components which create a
     server that considerably speeds processing of mail.
@@ -81,11 +82,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Mail-SpamAssassin-%{V_sdir}
-%if "%{with_fsl}" == "yes"
-    %{l_shtool} subst \
-        -e 's/openlog.*(\(.*\),\(.*\),.*)/openlog(\1,\2, LOG_USER)/' \
-        spamc/spamc.c
-%endif
+    %patch -p0
 
 %build
     #   configure package
