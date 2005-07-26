@@ -55,8 +55,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.4, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  perl-db, perl-crypto, perl-xml
-PreReq:       perl-db, perl-crypto, perl-xml
+BuildPreReq:  perl-db, perl-crypto, perl-xml, perl-dns
+PreReq:       perl-db, perl-crypto, perl-xml, perl-dns
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
