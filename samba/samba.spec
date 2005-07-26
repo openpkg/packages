@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.14a
-Release:      20050416
+Release:      20050726
 
 #   package options
 %option       with_pam  no
@@ -125,12 +125,18 @@ AutoReqProv:  no
         --with-winbind \
 %if "%{with_acl}" == "yes"
         --with-acl-support \
+%else
+        --without-acl-support \
 %endif
 %if "%{with_pam}" == "yes"
         --with-pam \
+%else
+        --without-pam \
 %endif
 %if "%{with_ldap}" == "yes"
         --with-ldap \
+%else
+        --without-ldap \
 %endif
         --with-vfs \
         $options
