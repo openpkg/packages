@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.3
-Release:      20050723
+Release:      20050726
 
 #   package options
 %option       with_fsl  yes
@@ -131,7 +131,8 @@ AutoReqProv:  no
     chmod a-x $RPM_BUILD_ROOT%{l_prefix}/man/man*/*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* 2>/dev/null || true
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
