@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.0.3
-Release:      20050725
+Release:      20050726
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
@@ -94,7 +94,7 @@ AutoReqProv:  no
         SHARE_DEST=$RPM_BUILD_ROOT%{l_prefix}/share/privoxy \
         VAR_DEST=$RPM_BUILD_ROOT%{l_prefix}/var/privoxy
     chmod a+r $RPM_BUILD_ROOT%{l_prefix}/etc/privoxy/*
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/privoxy/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/var/privoxy/log/*
     %{l_shtool} subst \
