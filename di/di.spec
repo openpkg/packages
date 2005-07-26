@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT-style
-Version:      3.11
-Release:      20040312
+Version:      4.0
+Release:      20050726
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
+Patch0:       di.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,26 +62,22 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;4\.\*);[45].*);' \
-        hints/freebsd.sh
+    %patch -p0
 
 %build
-    #   start compiler as 'gcc' to hint the configure script
-    CC="%{l_prefix}/bin/gcc" \
+    CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-    ./configure \
-        --prefix=%{l_prefix}
+    LDFLAGS="%{l_ldflags}" \
+    prefix=%{l_prefix} \
+    ./Build
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}
     %{l_make} %{l_mflags} install \
-        PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-        MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
+        prefix=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

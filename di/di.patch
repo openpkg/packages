@@ -1,0 +1,12 @@
+Index: Makefile
+--- Makefile.orig	2005-07-25 23:38:32 +0200
++++ Makefile	2005-07-26 08:17:23 +0200
+@@ -45,7 +45,7 @@
+ #
+ # simple man page installation
+ #
+-MANPATH = $(prefix)/share/man
++MANPATH = $(prefix)/man
+ MANDIR = $(MANPATH)/man1
+ MANTARGET = $(PROG).1
+ MANPERM = 644
