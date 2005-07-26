@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_popt 1.10.1
-%define       V_rpm  4.4.2
+%define       V_rpm  4.4.x
+%define       V_popt 1.10.2
 
 #   package information
 Name:         popt
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      %{V_popt}
-Release:      20050717
+Release:      20050726
 
 #   list of sources
-Source0:      ftp://jbj.org/pub/rpm-devel/rpm-%{V_rpm}.tar.gz
+Source0:      ftp://jbj.org/pub/rpm-%{V_rpm}/popt-%{V_popt}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,34 +61,30 @@ AutoReqProv:  no
 
 %track
     prog popt = {
-        version   = %{V_rpm}
-        url       = ftp://jbj.org/pub/rpm-devel/
-        regex     = rpm-(__VER__)\.tar\.gz
+        version   = %{V_popt}
+        url       = ftp://jbj.org/pub/rpm-%{V_rpm}/
+        regex     = popt-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rpm-%{V_rpm}
+    %setup -q
 
 %build
-    ( cd popt
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags} -lintl" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared \
-          --with-included-gettext \
-          --disable-nls
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags} -lintl" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared \
+        --with-included-gettext \
+        --disable-nls
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd popt
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    ) || exit $?
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
