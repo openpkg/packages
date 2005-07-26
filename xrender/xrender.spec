@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20050426
+Release:      20050726
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2
@@ -79,7 +79,7 @@ AutoReqProv:  no
     ( cd renderext-%{V_render}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
+      CPPFLAGS="-I. %{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
@@ -95,7 +95,7 @@ AutoReqProv:  no
       PKG_CONFIG_PATH="`pwd`/../render-%{V_render}" \
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="-I`pwd`/../render-%{V_render} %{l_cppflags}" \
+      CPPFLAGS="-I`pwd`/../render-%{V_render} -I. %{l_cppflags}" \
       LDFLAGS="-L`pwd`/../render-%{V_render} %{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
