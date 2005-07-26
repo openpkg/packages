@@ -25,8 +25,8 @@
 #   FIXME: rse: with_optimize=yes still broken
 
 #   package version
-%define       V_full         4.0.0
-%define       V_comp         40
+%define       V_full         4.0.1
+%define       V_comp         401
 
 #   package information
 Name:         gcc40
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050724
+Release:      20050726
 
 #   package options
 %option       with_cxx       yes
@@ -83,7 +83,7 @@ Provides:     gcc = %{version}-%{release}
     prog gcc40 = {
         version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = (4(\.\d+\.)+)
+        regex     = (4(\.\d+)+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
