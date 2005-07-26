@@ -42,8 +42,8 @@ Patch0:       binutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050726, make
+PreReq:       OpenPKG, openpkg >= 20050726
 AutoReq:      no
 AutoReqProv:  no
 
@@ -86,9 +86,9 @@ AutoReqProv:  no
     ) >lex.sh && chmod a+x lex.sh
     echo "ac_cv_prog_LEX=`pwd`/lex.sh" >ld/config.cache
     INSTALL="%{l_shtool} install -c" \
-    AR="%{l_tool_locate ar ar}" \
-    CONFIG_SHELL="%{l_bash}" \
+    AR="%{l_ar}" \
     MAKE="%{l_make}" \
+    CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix}
 

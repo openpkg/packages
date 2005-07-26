@@ -42,8 +42,8 @@ Patch0:       make.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20050726
+PreReq:       OpenPKG, openpkg >= 20050726
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,9 +67,9 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    AR="%{l_tool_locate ar ar}" \
-    CONFIG_SHELL="%{l_bash}" \
+    AR="%{l_ar}" \
     MAKE="%{l_make}" \
+    CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
         --without-libiconv-prefix \
