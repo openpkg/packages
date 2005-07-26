@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050717
+Release:      20050726
 
 #   package options
 %option       with_x11  no
@@ -230,6 +230,7 @@ AutoReqProv:  no
 
     #   cleanup the installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

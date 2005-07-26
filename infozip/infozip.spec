@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Archiver
 License:      BSD
 Version:      %{V_zip_here}.%{V_unzip_here}
-Release:      20050311
+Release:      20050726
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
@@ -109,6 +109,7 @@ AutoReqProv:  no
           INSTALL_D="%{l_shtool} mkdir -f -p -m 755"
     ) || exit $?
     chmod -R u+w $RPM_BUILD_ROOT%{_prefix}
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
