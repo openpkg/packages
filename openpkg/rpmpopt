@@ -52,7 +52,7 @@ rpm alias --option --define "!#:+ !#:+" \
 
 #   RPM extension: "rpm --tag <string>"
 rpm alias --tag --define "l_tag_fmt !#:+" \
-    --POPTdesc=$"set binary package filename tag'" \
+    --POPTdesc=$"set 'binary package filename tag'" \
     --POPTargs=$"<string>"
 
 #   RPM extension: "rpm --db-{build,rebuild,cleanup,fixate}"
