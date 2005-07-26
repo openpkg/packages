@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.16.1
-Release:      20050613
+Release:      20050726
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -86,6 +86,9 @@ AutoReqProv:  no
     ) >lex.sh && chmod a+x lex.sh
     echo "ac_cv_prog_LEX=`pwd`/lex.sh" >ld/config.cache
     INSTALL="%{l_shtool} install -c" \
+    AR="%{l_tool_locate ar ar}" \
+    CONFIG_SHELL="%{l_bash}" \
+    MAKE="%{l_make}" \
     ./configure \
         --prefix=%{l_prefix}
 

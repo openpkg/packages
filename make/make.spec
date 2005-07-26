@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      3.80
-Release:      20040207
+Release:      20050726
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
@@ -67,6 +67,9 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    AR="%{l_tool_locate ar ar}" \
+    CONFIG_SHELL="%{l_bash}" \
+    MAKE="%{l_make}" \
     ./configure \
         --prefix=%{l_prefix} \
         --without-libiconv-prefix \
