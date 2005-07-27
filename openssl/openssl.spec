@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.8
-Release:      20050707
+Release:      20050727
 
 #   package options
 %option       with_zlib     no
@@ -87,6 +87,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;test "$OSTYPE" = msdosdjgpp;true;' \
         util/point.sh
+    %{l_shtool} subst \
+        -e 's;^\(#define DEVRANDOM_EGD\);\1 "%{l_prefix}/var/prngd/prngd.socket",;' \
+        e_os.h
 
 %build
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
