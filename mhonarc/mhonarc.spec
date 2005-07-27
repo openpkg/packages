@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      2.6.14
-Release:      20050723
+Version:      2.6.15
+Release:      20050727
 
 #   list of sources
 Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz
