@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      LGPL
-Version:      1.9.2
-Release:      20041022
+Version:      1.10
+Release:      20050727
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
+Patch0:       libiconv.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,10 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    #   use library in build directory
-    %{l_shtool} subst \
-        -e 's;-L\$(libdir);-L$(DESTDIR)$(libdir);' \
-        src/Makefile.in
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         libcharset/configure \
@@ -73,6 +71,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --disable-nls \
         --disable-shared \
         --enable-static
     %{l_make} %{l_mflags}
