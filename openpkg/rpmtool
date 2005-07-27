@@ -430,6 +430,19 @@ case $tool in
                         fi
                     fi
                     ;;
+                *:AIX:*:* )
+                    if [ ".$isgmake" = .yes ]; then
+                        if [ -x /usr/sbin/lsdev ]; then
+                            n=`/usr/sbin/lsdev -C -c processor -S available | wc -l | awk '{ print $1; }'`
+                            if [ ".$n" != . ]; then
+                                if [ $n -gt 1 ]; then
+                                    n=`expr $n \* 2`
+                                    mflags="$mflags -j$n"
+                                fi
+                            fi
+                        fi
+                    fi
+                    ;;
             esac
         fi
         echo "x$mflags" | sed -e 's;^x;;'
