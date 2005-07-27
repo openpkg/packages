@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20041111
+Release:      20050727
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -98,6 +98,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release};' \
         version.c
+    %{l_shtool} subst \
+        -e 's;\(size $(Program)\);\1 || true;' \
+        Makefile.in
 
 %build
     #   configure package
@@ -142,7 +145,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/bashbug.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/bashbug
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/bash
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/bash || true
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \

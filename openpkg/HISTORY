@@ -2,7 +2,8 @@
 2005
 ====
 
-20050727 added to rpmtool the detetection for "number of CPUs" under AIX for "make -j"
+20050727 remove dependency to binutils tools size(1) and strip(1)
+20050727 added to rpmtool the detection for "number of CPUs" under AIX for "make -j"
 
 20050726 **** RELEASE AS PART OF OPENPKG 2.4.2 ***
 20050726 Cosmetics in "openpkg rpm --help" output
