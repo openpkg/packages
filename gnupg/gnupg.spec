@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      1.4.1
-Release:      20050315
+Version:      1.4.2
+Release:      20050727
 
 #   package options
 %option       with_idea  no
