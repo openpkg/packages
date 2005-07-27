@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.01
-Release:      20050615
+Release:      20050727
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
     prog lzop = {
         version   = %{version}
         url       = http://www.lzop.org/download/
-        regex     = lzop-(__VER__)\.tar\.gz
+        regex     = lzop-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
