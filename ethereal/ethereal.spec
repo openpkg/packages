@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.10.11
-Release:      20050613
+Version:      0.10.12
+Release:      20050728
 
 #   package options
 %option       with_zlib    yes
@@ -97,6 +97,9 @@ AutoReqProv:  no
         -e 's;-all-static *;;g' \
         -e 's;-static *;;g' \
         Makefile.in
+    %{l_shtool} subst \
+        -e 's;\([, ]\)encrypt;\1myencrypt;g' \
+        epan/radius_dict.c
 
 %build
     CC="%{l_cc}" \
