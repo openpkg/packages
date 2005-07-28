@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      0.5.2
-Release:      20050522
+Release:      20050728
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog cgdb = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/cgdb/
-        regex     = cgdb-(__VER__)\.tar\.gz
+        regex     = cgdb-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
