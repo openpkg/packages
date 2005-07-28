@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      0.2.8.3
-Release:      20050610
+Version:      0.2.8.4
+Release:      20050728
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
