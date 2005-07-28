@@ -1,3 +1,4 @@
+Index: server/Makefile.in.dist
 --- server/Makefile.in.dist	2003-07-03 16:40:35.000000000 +0200
 +++ server/Makefile.in	2003-07-03 16:41:19.000000000 +0200
 @@ -55,7 +55,8 @@
@@ -10,3 +11,15 @@
  	done; \
  	sort -u $$tmp > $@; \
  	rm -f $$tmp
+Index: modules/ssl/ssl_engine_kernel.c
+--- modules/ssl/ssl_engine_kernel.c.orig	2005-03-29 10:44:31 +0200
++++ modules/ssl/ssl_engine_kernel.c	2005-07-28 22:25:38 +0200
+@@ -1398,7 +1398,7 @@
+             BIO_printf(bio, ", nextUpdate: ");
+             ASN1_UTCTIME_print(bio, X509_CRL_get_nextUpdate(crl));
+ 
+-            n = BIO_read(bio, buff, sizeof(buff));
++            n = BIO_read(bio, buff, sizeof(buff) - 1);
+             buff[n] = '\0';
+ 
+             BIO_free(bio);
