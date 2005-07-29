@@ -11,7 +11,7 @@
     arpd_log_minsize="1M"
     arpd_log_complevel="9"
     arpd_ip_network="192.168.100.0/24"
-    arpd_hw_iface=""
+    arpd_if=""
 
 %common
     arpd_pidfile="@l_prefix@/var/arpd/arpd.pid"
@@ -31,8 +31,8 @@
 %start -u @l_susr@
     rcService arpd enable yes || exit 0
     rcService arpd active yes && exit 0
-    if [ ".$arpd_hw_iface" != . ]; then
-        arpd_interface="-i $arpd_hw_iface"
+    if [ ".$arpd_if" != . ]; then
+        arpd_interface="-i $arpd_if"
     fi
     @l_prefix@/sbin/arpd \
         $arpd_interface \

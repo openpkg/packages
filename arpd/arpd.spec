@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20050302
+Release:      20050729
 
 #   package options
 %option       with_fsl  yes
@@ -138,6 +138,13 @@ AutoReqProv:  no
     exit 0
 
 %post
+    if [ $1 -eq 1 ]; then
+        #   display final hints on initial installation
+        ( echo "Before starting ARP daemon, please set the configuration variable"
+          echo "\"arpd_if\" in $RPM_INSTALL_PREFIX/etc/rc.conf to the name of the"
+          echo "used network interface."
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}

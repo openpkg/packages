@@ -11,7 +11,7 @@
     honeyd_log_minsize="1M"
     honeyd_log_complevel="9"
     honeyd_ip_network="192.168.100.0/24"
-    honeyd_hw_iface=""
+    honeyd_if=""
 
 %common
     honeyd_pidfile="@l_prefix@/var/honeyd/honeyd.pid"
@@ -37,8 +37,8 @@
 %start -u @l_susr@
     rcService honeyd enable yes || exit 0
     rcService honeyd active yes && exit 0
-    if [ ".$honeyd_hw_iface" != . ]; then
-        arpd_interface="-i $honeyd_hw_iface"
+    if [ ".$honeyd_if" != . ]; then
+        arpd_interface="-i $honeyd_if"
     fi
     @l_prefix@/bin/honeyd \
         -p $honeyd_prnfile \

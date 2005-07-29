@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.3
-Release:      20050726
+Release:      20050729
 
 #   package options
 %option       with_fsl  yes
@@ -159,6 +159,14 @@ AutoReqProv:  no
    rm -rf $RPM_BUILD_ROOT
 
 %post
+    if [ $1 -eq 1 ]; then
+        #   display final hints on initial installation
+        ( echo "Before starting DHCP daemon, please set the configuration variable"
+          echo "\"dhcpd_if\" in $RPM_INSTALL_PREFIX/etc/rc.conf to the name of the"
+          echo "used network interface."
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} dhcpd status 2>/dev/null`
