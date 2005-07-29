@@ -1,0 +1,14 @@
+Index: src/snort.h
+--- src/snort.h.orig	2005-07-22 05:03:55 +0200
++++ src/snort.h	2005-07-29 09:50:11 +0200
+@@ -64,9 +64,7 @@
+ 
+ #define MAX_PIDFILE_SUFFIX 11 /* uniqueness extension to PID file, see '-R' */
+ 
+-#ifndef _PATH_VARRUN
+-extern char _PATH_VARRUN[STD_BUF];
+-#endif
++#define _PATH_VARRUN "@l_prefix@/var/snort"
+ 
+ #ifndef WIN32
+     #define DEFAULT_LOG_DIR            "/var/log/snort"

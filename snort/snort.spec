@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_snort 2.4.0
+%define       V_rules 2.4
+
 #   package information
 Name:         snort
 Summary:      Network Intrusion Detection System
@@ -32,15 +36,19 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      2.3.3
-Release:      20050424
+Version:      %{V_snort}
+Release:      20050729
 
 #   package options
 %option       with_mysql  no
 %option       with_pgsql  no
 
 #   list of sources
-Source0:      http://www.snort.org/dl/current/snort-%{version}.tar.gz
+Source0:      http://www.snort.org/dl/current/snort-%{V_snort}.tar.gz
+Source1:      http://www.snort.org/pub-bin/downloads.cgi/Download/vrt_pr/snortrules-pr-%{V_rules}.tar.gz
+Source2:      snort.conf
+Source3:      rc.snort
+Patch0:       snort.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,15 +83,20 @@ AutoReqProv:  no
 
 %track
     prog snort = {
-        version   = %{version}
+        version   = %{V_snort}
         url       = http://www.snort.org/dl/
         regex     = snort-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %setup -q -D -T -a 1
+    %patch -p0
+    %{l_shtool} subst %{l_value -s -a} \
+        src/snort.h
 
 %build
+    #   configure program
     LIBS=""
 %if "%{with_pgsql}" == "yes"
     LIBS="$LIBS -lpq -lcrypt -lssl -lcrypto"
@@ -112,29 +125,96 @@ AutoReqProv:  no
         --with-libpcap-includes=%{l_prefix}/include \
         --with-libpcap-libraries=%{l_prefix}/lib \
         --with-libnet-includes=%{l_prefix}/include \
-        --with-libnet-libraries=%{l_prefix}/lib
+        --with-libnet-libraries=%{l_prefix}/lib \
+        --with-libpcre-includes=%{l_prefix}/include \
+        --with-libpcre-libraries=%{l_prefix}/lib \
+        --enable-perfmonitor
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/snort \
-        $RPM_BUILD_ROOT%{l_prefix}/share/snort/rules
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/etc \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/map \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/rules \
+        $RPM_BUILD_ROOT%{l_prefix}/var/snort
+
+    #   install program and manual page
     %{l_shtool} install -c -s -m 755 \
         src/snort $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         snort.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+
+    #   install default configuration and rules files
+    %{l_shtool} install -c -m 644 \
+        -e 's;\(var HOME_NET\) any;\1 $(HOME_NET:-any);' \
+        -e 's;\(var EXTERNAL_NET\) any;\1 $(EXTERNAL_NET:-any);' \
+        -e 's;\(var RULE_PATH\).*;\1 %{l_prefix}/share/snort/rules;g' \
+        -e 's;include classification.config;include %{l_prefix}/share/snort/etc/classification.config;' \
+        -e 's;include reference.config;include %{l_prefix}/share/snort/etc/reference.config;' \
+        -e 's;iis_unicode_map unicode.map;iis_unicode_map %{l_prefix}/share/snort/map/unicode.map;' \
+        etc/snort.conf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/etc/
+    %{l_shtool} install -c -m 644 \
+        etc/reference.config etc/classification.config etc/threshold.conf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/etc/
+    %{l_shtool} install -c -m 644 \
+        etc/unicode.map etc/gen-msg.map etc/sid-msg.map \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/map/
     %{l_shtool} install -c -m 644 \
         rules/*.rules $RPM_BUILD_ROOT%{l_prefix}/share/snort/rules/
+
+    #   install default configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE snort.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/snort/
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.snort} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install optional/additional files
+%if "%{with_mysql}" == "yes"
     %{l_shtool} install -c -m 644 \
-        -e 's;\(var RULE_PATH\).*;\1 %{l_prefix}/share/snort/rules;g' \
-        etc/snort.conf $RPM_BUILD_ROOT%{l_prefix}/etc/snort/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+        schemas/create_mysql \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/
+%endif
+%if "%{with_pgsql}" == "yes"
+    %{l_shtool} install -c -m 644 \
+        schemas/create_postgresql \
+        $RPM_BUILD_ROOT%{l_prefix}/share/snort/
+%endif
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/snort/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/snort'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} snort status 2>/dev/null`
+    [ ".$snort_active" = .yes ] && %{l_rc} snort restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} snort stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/snort/*.pid >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/snort/*.log >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/snort/*.cap >/dev/null 2>&1 || true
+    exit 0
 
