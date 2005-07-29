@@ -30,10 +30,10 @@ Vendor:       Jef Poskanzer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Mail
+Group:        Web
 License:      MIT-style
 Version:      2.25b
-Release:      20050615
+Release:      20050729
 
 #   package options
 %option       with_fsl  yes
