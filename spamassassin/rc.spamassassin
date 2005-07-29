@@ -5,7 +5,7 @@
 
 %config
     spamassassin_enable="$openpkg_rc_def"
-    spamassassin_iface="127.0.0.1"
+    spamassassin_bind="127.0.0.1"
     spamassassin_port="783"
     spamassassin_flags="-A 127. --local"
     spamassassin_log_prolog="true"
@@ -35,7 +35,7 @@
     @l_prefix@/bin/spamd \
         --daemonize \
         --pidfile="${spamassassin_pidfile}" \
-        --listen-ip="${spamassassin_iface}" \
+        --listen-ip="${spamassassin_bind}" \
         --port="${spamassassin_port}" \
         ${spamassassin_flags}
 
