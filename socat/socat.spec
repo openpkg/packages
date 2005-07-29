@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050319
+Release:      20050729
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -53,10 +53,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    socat is a relay for bidirectional data transfer between two
+    Socat is a relay for bi-directional data transfer between two
     independent data channels. Each of these data channels may be a
-    file, pipe, device (terminal or modem etc.), socket (UNIX, IP4, IP6
-    - raw, UDP, TCP), a file descriptor (stdin etc.), a program, or an
+    file, pipe, device (terminal, modem, etc), socket (UNIX, IP4, IP6,
+    raw, UDP, TCP), a file descriptor (stdin, etc), a program, or an
     arbitrary combination of two of these.
 
 %track
