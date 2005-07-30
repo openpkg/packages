@@ -1,37 +1,45 @@
 Index: functions/display_messages.php
-diff -Nau functions/display_messages.php.orig functions/display_messages.php
---- functions/display_messages.php.orig	2005-03-16 14:19:09.834557000 +0100
-+++ functions/display_messages.php	2005-03-16 14:19:14.176437000 +0100
-@@ -107,8 +107,8 @@
+--- functions/display_messages.php.orig	2005-03-21 23:18:32 +0100
++++ functions/display_messages.php	2005-07-30 21:15:29 +0200
+@@ -106,8 +106,8 @@
               "\"$width_and_height /><br />\n";
      }
      echo ( $hide_sm_attributions ? '' :
 -            '<small>' . sprintf (_("SquirrelMail version %s"), $version) . '<br />'.
--            _("By the SquirrelMail Development Team") . "<br /></small>\n" ).
+-            _("By the SquirrelMail Project Team") . "<br /></small>\n" ).
 +            '<br />'.
 +            "<br />\n" ).
           '<table cellspacing="1" cellpadding="0" bgcolor="'.$color[1].'" width="70%">'.
           '<tr><td>'.
           '<table width="100%" border="0" bgcolor="'.$color[4].'" align="center">'.
+Index: functions/imap_general.php
+--- functions/imap_general.php.orig	2005-05-20 12:37:34 +0200
++++ functions/imap_general.php	2005-07-30 21:14:27 +0200
+@@ -569,6 +569,7 @@
+ 
+                 set_up_language($squirrelmail_language, true);
+                 include_once(SM_PATH . 'functions/display_messages.php' );
++                do_hook('invalid_login'); /* used with squirrelmail_logger */
+                 sqsession_destroy();
+                 /* terminate the session nicely */
+                 sqimap_logout($imap_stream);
 Index: src/login.php
-diff -Nau src/login.php.orig src/login.php
---- src/login.php.orig	2005-03-16 14:19:21.207817000 +0100
-+++ src/login.php	2005-03-16 14:19:26.038991000 +0100
-@@ -110,8 +110,8 @@
+--- src/login.php.orig	2005-06-22 15:45:35 +0200
++++ src/login.php	2005-07-30 21:15:39 +0200
+@@ -117,8 +117,8 @@
                  ' /><br />' . "\n"
                : '' ).
              ( (isset($hide_sm_attributions) && $hide_sm_attributions) ? '' :
 -            '<small>' . sprintf (_("SquirrelMail version %s"), $version) . '<br />' ."\n".
--            '  ' . _("By the SquirrelMail Development Team") . '<br /></small>' . "\n" ) .
+-            '  ' . _("By the SquirrelMail Project Team") . '<br /></small>' . "\n" ) .
 +            '<br />' ."\n".
 +            '<br />' . "\n" ) .
              html_tag( 'table',
                  html_tag( 'tr',
                      html_tag( 'td',
 Index: src/right_main.php
-diff -Nau src/right_main.php.orig src/right_main.php
---- src/right_main.php.orig	2005-03-16 16:41:39.703294000 +0100
-+++ src/right_main.php	2005-03-16 16:41:43.220847000 +0100
+--- src/right_main.php.orig	2005-06-15 23:12:05 +0200
++++ src/right_main.php	2005-07-30 21:14:27 +0200
 @@ -185,6 +185,7 @@
                               )
                          ) ,
@@ -40,15 +48,3 @@ diff -Nau src/right_main.php.orig src/right_main.php
          }
      }
  }
-Index: functions/imap_general.php
-diff -Nau functions/imap_general.php.orig functions/imap_general.php
---- functions/imap_general.php.orig	2005-03-20 16:42:59.000000000 +0100
-+++ functions/imap_general.php	2005-03-20 16:49:00.330978000 +0100
-@@ -573,6 +573,7 @@
- 
-                 set_up_language($squirrelmail_language, true);
-                 include_once(SM_PATH . 'functions/display_messages.php' );
-+                do_hook('invalid_login'); /* used with squirrelmail_logger */
-                 sqsession_destroy();
-                 /* terminate the session nicely */
-                 sqimap_logout($imap_stream);
