@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.8.13
-Release:      20050630
+Version:      0.9.1
+Release:      20050730
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{version}.tar.gz
