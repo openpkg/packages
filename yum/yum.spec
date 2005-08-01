@@ -28,7 +28,7 @@
 
 #   package version
 %define       V_yum_major  2.2
-%define       V_yum_minor  1
+%define       V_yum_minor  2
 
 #   package information
 Name:         yum
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_yum_major}.%{V_yum_minor}
-Release:      20050530
+Release:      20050801
 
 #   list of sources
 Source0:      http://linux.duke.edu/projects/yum/download/%{V_yum_major}/yum-%{version}.tar.gz
@@ -98,11 +98,11 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     ( cd $RPM_BUILD_ROOT%{l_prefix}/usr && mv bin share .. ) || exit $?
     rmdir $RPM_BUILD_ROOT%{l_prefix}/usr
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share && mv yum-cli yum ) || exit $?
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && mv python* python ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
