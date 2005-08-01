@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_graphviz                     2.2.1
+%define       V_graphviz                     2.4
 %define       V_graphviz_perl_base           2.02
 %define       V_graphviz_perl_data_structure 0.12
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20050408
+Release:      20050801
 
 #   package options
 %option       with_x11   yes
@@ -156,8 +156,6 @@ AutoReqProv:  no
 %endif
 
     #   post-adjust installation
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/pkgconfig \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/*.tcl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/doc/html
 %if "%{with_x11}" != "yes"
