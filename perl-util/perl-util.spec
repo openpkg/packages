@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050728
+Release:      20050801
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -439,6 +439,7 @@ AutoReqProv:  no
         regex     = Test-Harness-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Inline = {
+        comment   = "thl: inline 2.100 calls for Test::ClassAPI, File::Slurp, File::Find::Rule, File::Flat, Algorithm::Dependency and Config::Tiny"
         version   = %{V_test_inline}
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Inline-(__VER__)\.tar\.gz
