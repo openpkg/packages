@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20050730
+Release:      20050801
 
 #   package options
 %option       with_server    yes
@@ -132,7 +132,7 @@ AutoReqProv:  no
     }
     prog postgresql:pgpool = {
         version   = %{V_pgpool}
-        url       = http://www2b.biglobe.ne.jp/~caco/pgpool/
+        url       = http://pgpool.projects.postgresql.org/
         regex     = pgpool-(__VER__)\.tar\.gz
     }
     prog postgresql:pgcluster = {
