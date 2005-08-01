@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      3.4.9
-Release:      20050730
+Version:      3.6.0
+Release:      20050801
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    libs="-lncurses -lm"
+    libs="-lpanel -lncurses -lm"
     case "%{l_platform -t}" in
         *-freebsd* )
                    libs="$libs -lutil"
