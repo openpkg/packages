@@ -41,8 +41,8 @@
 %define       V_array_each        0.02
 %define       V_scalar_list_utils 1.17
 %define       V_heap              0.71
-%define       V_graph             0.66
-%define       V_graph_easy        0.22
+%define       V_graph             0.65
+%define       V_graph_easy        0.23
 
 #   package information
 Name:         perl-ds
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050721
+Release:      20050801
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -199,6 +199,7 @@ AutoReqProv:  no
         regex     = Heap-(__VER__)\.tar\.gz
     }
     prog perl-ds:Graph = {
+        comment   = "thl: graph-easy 0.23 claims graph-0.66 is broken and cannot be used"
         version   = %{V_graph}
         url       = http://www.cpan.org/modules/by-module/Graph/
         regex     = Graph-(\d+\.\d{2})\.tar\.gz
