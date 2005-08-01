@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.2.3
-Release:      20050725
+Release:      20050801
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %track
     prog heartbeat = {
+        comment   = "thl: 2.0.0 bails out with: does not yet support ossp implementation of uuid"
         version   = %{version}
         url       = http://linux-ha.org/download/index.html
         regex     = heartbeat-(\d+\.[02468]\.\d+)\.tar\.gz
