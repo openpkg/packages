@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL/Artistic
-Version:      2.40
-Release:      20050212
+Version:      2.41
+Release:      20050801
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
@@ -59,34 +59,22 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
-%build
     %{l_shtool} subst \
-        -e '/^use MyUpdatePath;/d' \
         -e 's:#!/usr/bin/env perl:#!%{l_prefix}/bin/perl:' \
         -e 's:^\(use strict\):use lib "%{l_prefix}/libexec/txt2html"; \1:' \
-        scripts/txt2html.PL
-    %{l_shtool} subst \
-        -e '/^use MyUpdatePath;/d' \
-        -e 's;/usr/local/share/txt2html/txt2html\.dict;%{l_prefix}/share/txt2html/txt2html.dict;' \
-        lib/HTML/TextToHTML.PL
-    %{l_prefix}/bin/pod2man scripts/txt2html.PL >txt2html.1
+        scripts/txt2html
+
+%build
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/txt2html/HTML \
-        $RPM_BUILD_ROOT%{l_prefix}/share/txt2html
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/txt2html/HTML
     %{l_shtool} install -c -m 755 \
-        scripts/txt2html.PL $RPM_BUILD_ROOT%{l_prefix}/bin/txt2html
+        scripts/txt2html $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        txt2html.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        lib/HTML/TextToHTML.PL $RPM_BUILD_ROOT%{l_prefix}/libexec/txt2html/HTML/TextToHTML.pm
-    %{l_shtool} install -c -m 644 \
-        txt2html.dict $RPM_BUILD_ROOT%{l_prefix}/share/txt2html/
+        lib/HTML/TextToHTML.pm $RPM_BUILD_ROOT%{l_prefix}/libexec/txt2html/HTML/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
