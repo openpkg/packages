@@ -90,12 +90,9 @@ Index: pangox.pc.in
 Index: pangoxft.pc.in
 --- pangoxft.pc.in.orig	2002-06-04 18:14:16 +0200
 +++ pangoxft.pc.in	2004-12-17 09:08:59 +0100
-@@ -6,6 +6,6 @@
- Name: Pango Xft
- Description: Xft font support for Pango
+@@ -8,4 +6,4 @@
  Version: @VERSION@
--Requires: pango
-+Requires: pango,pangoft2
+ Requires: pango pangoft2
  Libs: -L${libdir} -lpangoxft-@PANGO_API_VERSION@ @PKGCONFIG_XFT_LIBS@
 -Cflags: -I${includedir}/pango-1.0 @XFT_CFLAGS@
 +Cflags: -I${includedir}/pango-1.0 -I${includedir} @XFT_CFLAGS@
