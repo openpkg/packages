@@ -51,7 +51,7 @@
 %define       V_kwiki_paragraphblocks       0.12
 %define       V_kwiki_preformattedblocks    0.11
 %define       V_kwiki_shellblocks           0.02
-%define       V_kwiki_shortcutlinks         0.02
+%define       V_kwiki_shortcutlinks         0.03
 %define       V_kwiki_toolbar_list          0.01
 %define       V_kwiki_username              0.14
 %define       V_kwiki_userpreferences       0.13
@@ -110,7 +110,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050703
+Release:      20050802
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
