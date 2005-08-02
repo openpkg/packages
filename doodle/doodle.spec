@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.2
-Release:      20050207
+Version:      0.6.3
+Release:      20050802
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libextractor, getopt, gettext, libiconv
-PreReq:       libextractor, getopt, gettext, libiconv
+BuildPreReq:  libextractor >= 0.5, getopt, gettext, libiconv
+PreReq:       libextractor >= 0.5, getopt, gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
