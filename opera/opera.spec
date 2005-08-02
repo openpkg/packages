@@ -28,8 +28,8 @@
 %define       V_bsd_real  8.02-20050727.1
 %define       V_lnx_comp  802
 %define       V_lnx_real  8.02-20050727.1
-%define       V_sol_comp  801
-%define       V_sol_real  8.01-20050615.1
+%define       V_sol_comp  802
+%define       V_sol_real  8.02-20050727.1
 
 #   package information
 Name:         opera
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050728
+Release:      20050802
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/shared/gcc-2.95/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2
