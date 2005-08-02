@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.4.0
-Release:      20041226
+Version:      0.5.2
+Release:      20050802
 
 #   list of sources
 Source0:      http://ovmj.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -59,13 +59,20 @@ AutoReqProv:  no
 %track
     prog libextractor = {
         version   = %{version}
-        url       = http://ovmj.org/libextractor/download.php3
+        url       = http://gnunet.org/libextractor/download.php3
         regex     = libextractor-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;\(dlflag = \)-ldl;\1;' \
+        src/main/Makefile.in
+    %{l_shtool} subst \
+        -e 's;@LIBICONV@;;' \
+        -e 's;@LTLIBINTL@ @LIBS@;@LIBS@;' \
+        src/plugins/Makefile.in src/plugins/*/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -78,6 +85,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/libextractor \
         --enable-shared \
+        --enable-static \
         --with-libintl-prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 

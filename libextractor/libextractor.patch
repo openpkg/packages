@@ -2,7 +2,7 @@ Index: src/main/Makefile.in
 --- src/main/Makefile.in.orig	2004-12-25 20:35:49 +0100
 +++ src/main/Makefile.in	2004-12-26 09:10:05 +0100
 @@ -75,6 +75,7 @@
- 	getopt1.$(OBJEXT)
+    getopt1.$(OBJEXT)
  extract_OBJECTS = $(am_extract_OBJECTS)
  extract_DEPENDENCIES = $(top_builddir)/src/main/libextractor.la
 +extract_LDFLAGS = -static
@@ -21,15 +21,15 @@ Index: src/plugins/ole2/Makefile.in
    -Wl,-Bsymbolic -avoid-version -module
  
  # Note that we're NOT using PLUGINFLAGS here to avoid -export-dynamic!
-Index: src/plugins/printable/Makefile.in
---- src/plugins/printable/Makefile.in.orig	2004-12-25 19:34:54 +0100
-+++ src/plugins/printable/Makefile.in	2004-12-26 09:10:05 +0100
-@@ -444,7 +444,7 @@
- 	done
- dictionary-builder$(EXEEXT): $(dictionary_builder_OBJECTS) $(dictionary_builder_DEPENDENCIES) 
- 	@rm -f dictionary-builder$(EXEEXT)
--	$(LINK) $(dictionary_builder_LDFLAGS) $(dictionary_builder_OBJECTS) $(dictionary_builder_LDADD) $(LIBS)
-+	$(LINK) $(dictionary_builder_LDFLAGS) $(dictionary_builder_OBJECTS) $(dictionary_builder_LDADD) $(LIBINTL) $(LIBS)
+Index: src/plugins/thumbnail/Makefile.in
+--- src/plugins/thumbnail/Makefile.in.orig	2005-08-02 19:09:08 +0200
++++ src/plugins/thumbnail/Makefile.in	2005-08-02 19:17:46 +0200
+@@ -244,7 +244,7 @@
+ # Ok, linking this one is complicated, see Mantis #787.
+ libextractor_thumbnail_la_LDFLAGS = \
+   $(top_builddir)/src/main/libextractor.la \
+-  -Wl,-Bstatic -Wl,-lgobject-2.0 -Wl,-lglib-2.0 -Wl,-Bdynamic \
++  -Wl,-Bstatic -Wl,-lgobject2 -Wl,-lglib2 -Wl,-Bdynamic \
+   -Wl,-Bsymbolic -avoid-version -module
  
- mostlyclean-compile:
- 	-rm -f *.$(OBJEXT)
+ libextractor_thumbnail_la_LIBADD = \
