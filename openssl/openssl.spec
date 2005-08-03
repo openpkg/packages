@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.8
-Release:      20050727
+Release:      20050803
 
 #   package options
 %option       with_zlib     no
@@ -100,6 +100,7 @@ AutoReqProv:  no
 %if "%{with_pic}" == "yes"
         -fPIC \
 %endif
+        no-shared no-dso \
 %if "%{with_zlib}" == "yes"
         zlib \
 %else
