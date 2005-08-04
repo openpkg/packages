@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Math
 License:      LGPL
-Version:      2.1.1
-Release:      20050224
+Version:      2.1.2
+Release:      20050804
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{version}.tar.gz
