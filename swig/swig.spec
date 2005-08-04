@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      BSD-style
-Version:      1.3.24
-Release:      20050613
+Version:      1.3.25
+Release:      20050804
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n SWIG-%{version}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
