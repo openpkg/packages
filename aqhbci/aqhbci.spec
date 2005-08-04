@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_aqhbci    1.0.10beta
-%define       V_openhbci2 1.9.2
+%define       V_aqhbci    1.2.0
+%define       V_openhbci2 1.9.3
 %define       V_openhbci1 0.9.17
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqhbci}
-Release:      20050614
+Release:      20050804
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqhbci/aqhbci-%{V_aqhbci}.tar.gz
