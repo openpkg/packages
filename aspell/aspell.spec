@@ -27,7 +27,7 @@
 %define       V_aspell_en     6.0-0
 %define       V_aspell_de_new 20030222-1
 %define       V_aspell_de_old 2.1-1
-%define       V_aspell_perl   0.04
+%define       V_aspell_perl   0.05
 
 #   package information
 Name:         aspell
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20050628
+Release:      20050804
 
 #   package options
 %option       with_perl  no
