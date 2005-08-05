@@ -1025,3 +1025,26 @@ Index: popt/configure
  
  
  
++---------------------------------------------------------------------------
+| Use private uint*_t only if not having stdint.h (unbreak rpmio on FC4/cc)
++---------------------------------------------------------------------------
+Index: config.h.in
+--- config.h.in.orig	2005-08-04 12:14:39.000000000 +0100
++++ config.h.in	2005-08-04 12:37:58.000000000 +0100
+@@ -574,6 +574,7 @@
+ /* Define to `unsigned' if <sys/types.h> does not define. */
+ #undef size_t
+ 
++#ifndef HAVE_STDINT_H
+ /* uint16_t */
+ #undef uint16_t
+ 
+@@ -582,6 +583,7 @@
+ 
+ /* uint8_t */
+ #undef uint8_t
++#endif
+ 
+ /* Define to unsigned long or unsigned long long if <inttypes.h> and
+    <stdint.h> don't define. */
+
