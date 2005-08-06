@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      IBM Open Source
-Version:      3.2
-Release:      20050316
+Version:      3.4
+Release:      20050806
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz
