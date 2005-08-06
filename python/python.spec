@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.4.1
-Release:      20050501
+Release:      20050806
 
 #   package options
 %option       with_readline      no
@@ -172,6 +172,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ln $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython*.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/smtpd.py
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/idle
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/test
