@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.9.3
-Release:      20050526
+Version:      0.9.4
+Release:      20050807
 
 #   package options
 %option       with_fsl  yes
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %description
     Diogene87 is a powerful scheduler system providing centralized
-    management, jobs dependences, start condition, planning, log of job
+    management, jobs dependencies, start condition, planning, log of job
     activity, job monitoring, statistic for job duration and resource
     control.
 
