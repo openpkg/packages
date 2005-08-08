@@ -46,7 +46,7 @@
 %define       V_patch20 20050723
 %define       V_patch21 20050806
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch20}
+%define       V_patchL  %{V_patch21}
 %define       V_patches 21
 
 #   package information
@@ -60,7 +60,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20050807
+Release:      20050808
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
