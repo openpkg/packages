@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      3.5.2
-Release:      20050501
+Version:      3.5.3
+Release:      20050808
 
 #   list of sources
-Source0:      http://files10.rarlab.com/rar/unrarsrc-%{version}.tar.gz
+Source0:      http://files3.rarlab.com/rar/unrarsrc-%{version}.tar.gz
 Patch0:       unrar.patch
 
 #   build information
