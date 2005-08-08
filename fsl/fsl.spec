@@ -33,7 +33,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.6.0
-Release:      20050615
+Release:      20050808
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -94,8 +94,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         lib_l2/l2tool $RPM_BUILD_ROOT%{l_prefix}/bin/fsl-l2tool
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/fsl-l2tool || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
