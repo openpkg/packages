@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20040207
+Release:      20050809
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz
+Patch0:       vcheck.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_prefix}/bin/pod2man vcheck >vcheck.1
