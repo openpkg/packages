@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_maj 4.9.11
-%define       V_min 20050323
+%define       V_maj 5.0
+%define       V_min 20050424
 
 #   package information
 Name:         cdk
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20050324
+Release:      20050809
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
@@ -56,6 +56,7 @@ AutoReqProv:  no
 
 %track
     prog cdk = {
+        comment   = "cs: tracking requires passive FTP"
         version   = %{V_maj}-%{V_min}
         url       = ftp://invisible-island.net/cdk/
         regex     = cdk-(\d+\.\d+\.\d+-\d+)\.tgz
