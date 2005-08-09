@@ -56,10 +56,9 @@ AutoReqProv:  no
 
 %track
     prog cdk = {
-        comment   = "cs: tracking requires passive FTP"
         version   = %{V_maj}-%{V_min}
         url       = ftp://invisible-island.net/cdk/
-        regex     = cdk-(\d+\.\d+\.\d+-\d+)\.tgz
+        regex     = cdk-(__VER__)\.tgz
     }
 
 %prep
