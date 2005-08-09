@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20050801
+Release:      20050809
 
 #   package options
 %option       with_x11        no
@@ -306,7 +306,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   strip down installation hierarchy
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/vim
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/vim >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/xxd
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/xxd.1
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/vim/tools
