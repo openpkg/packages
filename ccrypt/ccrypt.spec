@@ -25,7 +25,7 @@
 #   package information
 Name:         ccrypt
 Summary:      Cryptography Tool
-URL:          http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
+URL:          http://www.mathstat.dal.ca/~selinger/ccrypt/
 Vendor:       Peter Selinger
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.7
-Release:      20040330
+Release:      20050809
 
 #   list of sources
-Source0:      http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
+Source0:      http://www.mathstat.dal.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog ccrypt = {
         version   = %{version}
-        url       = http://quasar.mathstat.uottawa.ca/~selinger/ccrypt/
+        url       = http://www.mathstat.dal.ca/~selinger/ccrypt/
         regex     = ccrypt-(__VER__)\.tar\.gz
     }
 
