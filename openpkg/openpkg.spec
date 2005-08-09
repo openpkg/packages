@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050805
+%define       V_openpkg  20050809
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -851,7 +851,7 @@ Provides:     OpenPKG
     #   manually make sure strip(1) is available or use a null replacement
     l_strip=""; [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"; export l_strip
     if [ ".$l_strip" = . ]; then
-        l_strip=`sh $shtool path strip`
+        l_strip=`sh $shtool path strip || true`
         if [ ".$l_strip" = . ]; then
             echo "openpkg: prerequisite tool \`strip' not found - using null replacement"
             l_strip="echo"

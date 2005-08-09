@@ -2,6 +2,7 @@
 2005
 ====
 
+20050808 make sure strip(1) logic does not break shell script execution
 20050804 temporary workaround defeating problems with Fedora Core 4 vendor compiler
 20050727 remove dependency to binutils tools size(1) and strip(1)
 20050727 added to rpmtool the detection for "number of CPUs" under AIX for "make -j"
