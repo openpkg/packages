@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.7.0
-Release:      20050606
+Release:      20050809
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca2-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
     prog tinyca = {
         version   = %{version}
         url       = http://tinyca.sm-zone.net/
-        regex     = tinyca-(__VER__)\.tar\.gz
+        regex     = tinyca2-(__VER__)\.tar\.gz
     }
 
 %prep
