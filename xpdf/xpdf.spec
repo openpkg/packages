@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20050125
+Release:      20050810
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
@@ -61,9 +61,14 @@ AutoReqProv:  no
 
 %track
     prog xpdf = {
-        version   = %{version}
+        version   = %{V_base}
         url       = http://foolabs.com/xpdf/download.html
         regex     = xpdf-(__VER__)\.tar\.gz
+    }
+    prog xpdf:patchlevel = {
+        version   = %{V_patchlevel}
+        url       = http://foolabs.com/xpdf/download.html
+        regex     = xpdf-%{V_base}pl(__VER__)\.patch
     }
 
 %prep
