@@ -44,7 +44,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20050724
+Release:      20050810
 
 #   package options
 %option       with_fsl          yes
@@ -58,6 +58,7 @@ Release:      20050724
 %option       with_watchdog     no
 %option       with_wrap         no
 %option       with_x11          no
+%option       with_trysetpath   no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -224,9 +225,15 @@ AutoReqProv:  no
         --disable-suid-ssh \
         --without-rsh \
         --with-mantype=man \
+%if "%{with_trysetpath}" == "yes"
+        --enable-etc-default-login \
+        --with-default-path=%{l_prefix}/bin:/bin:/usr/bin:/usr/local/bin \
+        --with-superuser-path=%{l_prefix}/bin:/usr/bin:/sbin:/usr/sbin \
+%else
         --disable-etc-default-login \
         --with-default-path=/bin:/usr/bin \
         --with-superuser-path=/bin:/usr/bin:/sbin:/usr/sbin \
+%endif
         --with-privsep-user=%{l_nusr} \
         --with-privsep-path=%{l_prefix}/var/openssh/empty
 
@@ -360,6 +367,19 @@ AutoReqProv:  no
         $RPM_INSTALL_PREFIX/sbin/pamtool --add --smart --name=openssh
     fi
 %endif
+
+    #   on install, warn about PATH issues
+    if [ $1 -eq 1 ]; then
+        ( echo "Make sure sshd users have the proper PATH set to find"
+          echo "utilities like scp, sftp-server, rsync, cvs, svn etc."
+%if "%{with_trysetpath}" == "yes"
+          echo "This package tries to set the PATH for users and"
+          echo "root properly. The success of this attempt is platform"
+          echo "specific and out of OpenPKG scope. Please verify"
+          echo "whether it works as expected."
+%endif
+        ) | %{l_rpmtool} msg -b -t warn
+    fi
 
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
