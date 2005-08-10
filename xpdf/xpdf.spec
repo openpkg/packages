@@ -44,6 +44,7 @@ Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
 Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
 Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl2.patch
 Patch2:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl3.patch
+Patch3:       xpdf.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +75,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n xpdf-%{V_base}
     %patch -p0 -d xpdf -P 0 1 2
+    %patch -p1 -P 3
 
 %build
     CC="%{l_cc}" \
