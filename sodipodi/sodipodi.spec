@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.34
-Release:      20041222
+Release:      20050810
 
 #   list of sources
-Source0:      ftp://ftp.sourceforge.net/pub/sourceforge/s/so/sodipodi/sodipodi-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/sodipodi/sodipodi-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog sodipodi = {
         version   = %{version}
-        url       = ftp://ftp.sourceforge.net/pub/sourceforge/s/so/sodipodi/
+        url       = http://prdownloads.sourceforge.net/sodipodi/
         regex     = sodipodi-(__VER__)\.tar\.gz
     }
 
