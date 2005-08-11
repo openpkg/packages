@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_long 6.0.1
-%define       V_comp 601
+%define       V_long 6.0.2
+%define       V_comp 602
 
 #   package information
 Name:         pdflib
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Graphics
 License:      PDFlib
 Version:      %{V_long}
-Release:      20050615
+Release:      20050811
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
