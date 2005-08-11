@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      5.4
-Release:      20041221
+Version:      5.5
+Release:      20050811
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
@@ -67,12 +67,16 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/logolib;/ucblogo;' \
         -e 's;/helpfiles;/share/ucblogo;' \
+        -e 's;@MAKE@;%{l_make};' \
+        -e 's;^\(.*cd \(emacs\|docs\).*\);#\1;' \
+        -e 's; make-docs$;;' \
         makefile.in
 
 %build
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+    MAKE="%{l_make}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x
@@ -92,7 +96,7 @@ AutoReqProv:  no
     %{l_shtool} subst -e "s;^LIBLOC.*=.*$;LIBLOC=$RPM_BUILD_ROOT%{l_prefix}/lib;" makefile
     %{l_make} install
 
-    #   FIXME these files are a chellenge for "rpmtool files"
+    #   FIXME these files are a challenge for "rpmtool files"
     rm $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/file\?
     rm $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/\?rest
 
