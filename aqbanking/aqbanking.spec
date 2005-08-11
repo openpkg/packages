@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog aqbanking = {
         version   = %{V_aqbanking}
         url       = http://prdownloads.sourceforge.net/aqbanking/
-        regex     = aqbanking-(__VER__)\.tar\.gz
+        regex     = aqbanking-(\d+(\.\d+)+)\.tar\.gz
     }
     prog aqbanking:gwenhywfar = {
         version   = %{V_gwenhywfar}
