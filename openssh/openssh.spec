@@ -44,7 +44,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20050810
+Release:      20050812
 
 #   package options
 %option       with_fsl          yes
@@ -189,6 +189,7 @@ AutoReqProv:  no
     cflags="$cflags -DWITH_LDAP_PUBKEY"
     ldflags="$ldflags -lldap -llber -lcrypto -lssl"
 %endif
+    strip="--enable-strip"; %{l_shtool} path strip || strip="--disable-strip"
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags} $cflags" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} $ldflags" \
@@ -235,7 +236,8 @@ AutoReqProv:  no
         --with-superuser-path=/bin:/usr/bin:/sbin:/usr/sbin \
 %endif
         --with-privsep-user=%{l_nusr} \
-        --with-privsep-path=%{l_prefix}/var/openssh/empty
+        --with-privsep-path=%{l_prefix}/var/openssh/empty \
+        $strip
 
     #   build package
     %{l_make} %{l_mflags -O}
@@ -269,8 +271,9 @@ AutoReqProv:  no
 %if "%{with_connect}" == "yes"
     #   install proxy connect utility
     ( cd openssh-connect
-      %{l_shtool} install -c -s -m 755 \
-          connect $RPM_BUILD_ROOT%{l_prefix}/bin/ssh-connect
+      strip connect 2>/dev/null || true
+      %{l_shtool} install -c -m 755 connect \
+             $RPM_BUILD_ROOT%{l_prefix}/bin/ssh-connect
     ) || exit $?
 %endif
 
