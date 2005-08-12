@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20050809
+Release:      20050813
 
 #   package options
 %option       with_x11        no
@@ -141,6 +141,7 @@ Patch82:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.082
 Patch83:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.083
 Patch84:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.084
 Patch85:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.085
+Patch86:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.086
 
 #   build information
 Prefix:       %{l_prefix}
