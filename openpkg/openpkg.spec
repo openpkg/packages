@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050809
+%define       V_openpkg  20050812
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -271,7 +271,7 @@ Provides:     OpenPKG
     fi
     echo "l_tar=\"$l_tar\"; export l_tar" >>.buildenv
 
-    #   manually make sure make(1) is available
+    #   manually make sure make(1L) is available
     l_make=""; [ ".%{?l_make:set}" = .set ] && l_make="%{l_make}"; export l_make
     if [ ".$l_make" = . ]; then
         l_make=`sh $shtool path gmake make`
@@ -302,6 +302,7 @@ Provides:     OpenPKG
             exit 1
         fi
     fi
+    echo "l_ar=\"$l_ar\"; export l_ar" >>.buildenv
 
     #   manually make sure ld(1) is available
     l_ld=""; [ ".%{?l_ld:set}" = .set ] && l_ld="%{l_ld}"; export l_ld
@@ -312,6 +313,18 @@ Provides:     OpenPKG
             exit 1
         fi
     fi
+    echo "l_ld=\"$l_ld\"; export l_ld" >>.buildenv
+
+    #   manually make sure strip(1) is available or use a null replacement
+    l_strip=""; [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"; export l_strip
+    if [ ".$l_strip" = . ]; then
+        l_strip=`sh $shtool path strip ls`
+        if [ ".$l_strip" = . ]; then
+            echo "openpkg: prerequisite tool \`strip' not found"
+            exit 1
+        fi
+    fi
+    echo "l_strip=\"$l_strip\"; export l_strip" >>.buildenv
 
     #   determine path to aux.usrgrp.sh script
     usrgrp=`SOURCE aux.usrgrp.sh`
@@ -847,16 +860,6 @@ Provides:     OpenPKG
 
     #   display verbosity header
     set +x; VERBOSE "INSTALL: Stripping Down Installation"; set -x
-
-    #   manually make sure strip(1) is available or use a null replacement
-    l_strip=""; [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"; export l_strip
-    if [ ".$l_strip" = . ]; then
-        l_strip=`sh $shtool path strip || true`
-        if [ ".$l_strip" = . ]; then
-            echo "openpkg: prerequisite tool \`strip' not found - using null replacement"
-            l_strip="echo"
-        fi
-    fi
 
     #   strip RPM installation
     ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/bin/* \
