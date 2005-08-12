@@ -53,12 +53,15 @@ do
         --prefix=*      ) l_prefix=$arg ;;
     esac
 done
-if [ ".$o_help" = .yes ]; then
-    echo "Usage: sh $l_me" 2>&1
-    echo "       [--prefix=<prefix>]" 2>&1
-    echo "       [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
+if [ ".$help" = .1 ]; then
+    echo "Usage: sh $me" 2>&1
+    echo "       [--prefix=<instancedir>] [--tag=<str>]" 2>&1
+    echo "       [--user=<usr>] [--group=<grp>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
+    echo "       [--fallback=<devtoolsdir>]" 2>&1
+    echo "       [--use_tar=<tar>] [--use_make=<make>] [--use_cc=<cc>]" 2>&1
+    echo "       [--use_ar=<ar>] [--use_ld=<ld>] [--use_strip=<strip>]" 2>&1
     echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi

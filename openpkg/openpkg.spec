@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050812
+%define       V_openpkg  20050813
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -260,70 +260,18 @@ Provides:     OpenPKG
     shtool=`SOURCE shtool`
     echo "shtool=$shtool" >>./.buildenv
 
-    #   manually make sure tar(1) is available
-    l_tar=""; [ ".%{?l_tar:set}" = .set ] && l_tar="%{l_tar}"; export l_tar
-    if [ ".$l_tar" = . ]; then
-        l_tar=`sh $shtool path gtar tar`
-        if [ ".$l_tar" = . ]; then
-            echo "openpkg: prerequisite tool \`gtar' or \`tar' not found"
-            exit 1
-        fi
-    fi
+    #   development tools
+    l_tar="%{l_tar}"; export l_tar
     echo "l_tar=\"$l_tar\"; export l_tar" >>.buildenv
-
-    #   manually make sure make(1L) is available
-    l_make=""; [ ".%{?l_make:set}" = .set ] && l_make="%{l_make}"; export l_make
-    if [ ".$l_make" = . ]; then
-        l_make=`sh $shtool path gmake make`
-        if [ ".$l_make" = . ]; then
-            echo "openpkg: prerequisite tool \`gmake' or \`make' not found"
-            exit 1
-        fi
-    fi
+    l_make="%{l_make}"; export l_make
     echo "l_make=\"$l_make\"; export l_make" >>.buildenv
-
-    #   manually make sure cc(1) is available
-    l_cc=""; [ ".%{?l_cc:set}" = .set ] && l_cc="%{l_cc}"; export l_cc
-    if [ ".$l_cc" = . ]; then
-        l_cc=`sh $shtool path gcc cc`
-        if [ ".$l_cc" = . ]; then
-            echo "openpkg: prerequisite tool \`gcc' or \`cc' not found"
-            exit 1
-        fi
-    fi
+    l_cc="%{l_cc}"; export l_cc
     echo "l_cc=\"$l_cc\"; export l_cc" >>.buildenv
-
-    #   manually make sure ar(1) is available
-    l_ar=""; [ ".%{?l_ar:set}" = .set ] && l_ar="%{l_ar}"; export l_ar
-    if [ ".$l_ar" = . ]; then
-        l_ar=`sh $shtool path ar`
-        if [ ".$l_ar" = . ]; then
-            echo "openpkg: prerequisite tool \`ar' not found"
-            exit 1
-        fi
-    fi
+    l_ar="%{l_ar}"; export l_ar
     echo "l_ar=\"$l_ar\"; export l_ar" >>.buildenv
-
-    #   manually make sure ld(1) is available
-    l_ld=""; [ ".%{?l_ld:set}" = .set ] && l_ld="%{l_ld}"; export l_ld
-    if [ ".$l_ld" = . ]; then
-        l_ld=`sh $shtool path ld`
-        if [ ".$l_ld" = . ]; then
-            echo "openpkg: prerequisite tool \`ld' not found"
-            exit 1
-        fi
-    fi
+    l_ld="%{l_ld}"; export l_ld
     echo "l_ld=\"$l_ld\"; export l_ld" >>.buildenv
-
-    #   manually make sure strip(1) is available or use a null replacement
-    l_strip=""; [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"; export l_strip
-    if [ ".$l_strip" = . ]; then
-        l_strip=`sh $shtool path strip ls`
-        if [ ".$l_strip" = . ]; then
-            echo "openpkg: prerequisite tool \`strip' not found"
-            exit 1
-        fi
-    fi
+    l_strip="%{l_strip}"; export l_strip
     echo "l_strip=\"$l_strip\"; export l_strip" >>.buildenv
 
     #   determine path to aux.usrgrp.sh script
@@ -2076,11 +2024,11 @@ Provides:     OpenPKG
     #   incompatible to the de-facto standardized install-info(8)
     #   command from GNU Texinfo. ATTENTION: THIS SHOULD BE REPLACED
     #   ASAP WITH A MORE GENERIC BUILD COMMAND OVERRIDE SOLUTION!
+    if [ ! -d %{l_prefix}/lib/openpkg/override ]; then
+        mkdir %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
+    fi
     case "`cat %{l_prefix}/etc/openpkg/platform`" in
         *-*-debian* | *-*-ubuntu* )
-            if [ ! -d %{l_prefix}/lib/openpkg/override ]; then
-                mkdir %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
-            fi
             if [ ! -f %{l_prefix}/lib/openpkg/override/install-info ]; then
                 ( echo "#!/bin/sh"
                   echo "echo 'OpenPKG: NOTICE: install-info(8) command execution overridden'"
@@ -2091,12 +2039,23 @@ Provides:     OpenPKG
             ;;
     esac
 
+    #   FIXME: hack to workaround problems in environments with too few
+    #   development tools. ATTENTION: see one paragraph above.
+    if [ ! -d %{l_prefix}/lib/openpkg/fallback ]; then
+        mkdir %{l_prefix}/lib/openpkg/fallback >/dev/null 2>&1 || true
+    fi
+
 %preun
     [ ".$1" != .0 ] && exit 0
 
     #   remove override files
     if [ -d %{l_prefix}/lib/openpkg/override ]; then
         rm -rf %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
+    fi
+
+    #   remove fallback files
+    if [ -d %{l_prefix}/lib/openpkg/fallback ]; then
+        rm -rf %{l_prefix}/lib/openpkg/fallback >/dev/null 2>&1 || true
     fi
 
     #   remove files which are not RPM controlled

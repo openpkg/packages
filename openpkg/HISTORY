@@ -2,6 +2,7 @@
 2005
 ====
 
+20050813 add --fallback and related options, enabling use of "foreign" dev tools
 20050812 use ls(1) as a better strip(1) replacement as both fail when a file is missing
 20050812 store l_ar, l_ld and l_strip in .buildenv, reorder rpmmacros and introduce l_strip
 20050808 make sure strip(1) logic does not break shell script execution

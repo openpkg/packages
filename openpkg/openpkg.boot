@@ -56,6 +56,7 @@ suid=''; sgid=''
 muid=''; mgid=''
 ruid=''; rgid=''
 nuid=''; ngid=''
+fallback=''; use_tar=''; use_make=''; use_cc=''; use_ar=''; use_ld=''; use_strip=''
 bs=0
 
 #   parse command line options
@@ -88,6 +89,13 @@ do
         --rgid=*             ) rgid=$arg   ;;
         --nuid=*             ) nuid=$arg   ;;
         --ngid=*             ) ngid=$arg   ;;
+        --fallback=*         ) fallback=$arg  ;;
+        --use_tar=*          ) use_tar=$arg   ;;
+        --use_make=*         ) use_make=$arg  ;;
+        --use_cc=*           ) use_cc=$arg    ;;
+        --use_ar=*           ) use_ar=$arg    ;;
+        --use_ld=*           ) use_ld=$arg    ;;
+        --use_strip=*        ) use_strip=$arg ;;
         -bs | -s             ) bs=1        ;;
         *                    ) help=1      ;;
     esac
@@ -97,10 +105,13 @@ if [ ".$bs" = .0 -a ".$prefix" = . ]; then
 fi
 if [ ".$help" = .1 ]; then
     echo "Usage: sh $me" 2>&1
-    echo "       [--prefix=<prefix>]" 2>&1
-    echo "       [--user=<usr>] [--group=<grp>] [--tag=<str>]" 2>&1
+    echo "       [--prefix=<instancedir>] [--tag=<str>]" 2>&1
+    echo "       [--user=<usr>] [--group=<grp>]" 2>&1
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
+    echo "       [--fallback=<devtoolsdir>]" 2>&1
+    echo "       [--use_tar=<tar>] [--use_make=<make>] [--use_cc=<cc>]" 2>&1
+    echo "       [--use_ar=<ar>] [--use_ld=<ld>] [--use_strip=<strip>]" 2>&1
     echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
@@ -119,6 +130,9 @@ eval `sh aux.usrgrp.sh \
 
 #   canonicalize prefix
 prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
+
+#   canonicalize fallback
+fallback=`echo "$fallback" | sed -e 's;//*;/;g' -e 's;/$;;'`
 
 #   provide default package tag
 if [ ".$tag" = . ]; then
@@ -241,7 +255,7 @@ tmpdir="${TMPDIR-/tmp}"
 
 #   find reasonable safe program path
 test ".$PATH" = . && PATH="/bin:/usr/bin:/sbin:/usr/sbin:/usr/local/bin"
-for dir in /usr/ccs/bin /usr/xpg4/bin; do
+for dir in /usr/ccs/bin /usr/xpg4/bin $fallback; do
     test -d $dir && PATH="$PATH:$dir"
 done
 export PATH
@@ -250,55 +264,55 @@ export PATH
 umask 022
 unset ls rm mv cp sed grep awk >/dev/null 2>&1 || true
 
-#   find reasonable TAR
-l_tar=''
-for t in gtar tar; do
-    for p in `IFS=":"; echo . $PATH`; do
-        if [ -f "$p/$t" ]; then
-            l_tar="$p/$t"
-            break
+#   find reasonable tool
+findtool () {
+    n="$1"
+    shift
+    if [ ".$1" = . ]; then
+        shift
+        set -- "$@"
+    else
+        set -- "$1"
+    fi
+    tool=''
+    for t in "$@"; do
+        if [ ".$t" != . ]; then
+            echo "$t" | grep "\.\./" >/dev/null
+            if [ $? -eq 0 ]; then
+                echo "$0:FAILED: required tool $n at \"$t\" must not use relative path"
+                exit 1
+            fi
+            echo "$t" | grep "^/" >/dev/null
+            if [ $? -eq 0 ]; then
+                if [ -f "$t" ]; then
+                    tool="$t"
+                    return
+                else
+                    echo "$0:FAILED: required tool $n at \"$t\" not found"
+                    exit 1
+                fi
+            fi
+            for p in `IFS=":"; echo $PATH`; do
+                if [ -f "$p/$t" ]; then
+                    tool="$p/$t"
+                    return
+                fi
+            done
         fi
     done
-    [ ".$l_tar" != . ] && break
-done
-if [ ".$l_tar" = . ]; then
-    echo "$0:FAILED: required TAR not found"
-    exit 1
-fi
-
-#   find required Make tool
-l_make=''
-for t in gmake make; do
-    for p in `IFS=":"; echo . $PATH`; do
-        if [ -f "$p/$t" ]; then
-            l_make="$p/$t"
-            break
-        fi
-    done
-    [ ".$l_make" != . ] && break
-done
-if [ ".$l_make" = . ]; then
-    echo "$0:FAILED: required Make tool not found"
-    exit 1
-fi
-
-#   find required [GNU] C Compiler
-l_cc=''
-for t in egcc ggcc gcc cc; do
-    for p in `IFS=":"; echo . $PATH`; do
-        if [ -f "$p/$t" ]; then
-            # if [ ".`$p/$t --version 2>/dev/null | grep '[23]\.[789]'`" != . ]; then
-                l_cc="$p/$t"
-                break
-            # fi
-        fi
-    done
-    [ ".$l_cc" != . ] && break
-done
-if [ ".$l_cc" = . ]; then
-    echo "$0:FAILED: required [GNU] C/C++ compiler not found"
-    exit 1
-fi
+    if [ ".$tool" = . ]; then
+        echo "$0:FAILED: required tool $n not found"
+        exit 1
+    fi
+}
+findtool "tar(1)"   "$use_tar"   gtar tar         ; l_tar="$tool"
+findtool "make(1L)" "$use_make"  gmake make       ; l_make="$tool"
+findtool "cc(1)"    "$use_cc"    egcc ggcc gcc cc ; l_cc="$tool"
+findtool "ar(1)"    "$use_ar"    ar               ; l_ar="$tool"
+findtool "ld(1)"    "$use_ld"    ld               ; l_ld="$tool"
+findtool "strip(1)" "$use_strip" strip ls         ; l_strip="$tool"
+set --
+echo "++ tar=$l_tar make=$l_make cc=$l_cc ar=$l_ar ld=$l_ld strip=$l_strip"
 
 ##
 ##  execute the spec file manually by emulating
@@ -335,6 +349,9 @@ cp /dev/null $prolog
   echo "l_tar=$l_tar"
   echo "l_make=$l_make"
   echo "l_cc=$l_cc"
+  echo "l_ar=$l_ar"
+  echo "l_ld=$l_ld"
+  echo "l_strip=$l_strip"
   grep '%define' $spec | \
   sed \
     -e 's:^%define *\([^ ]*\) *\(.*\):\1="\2":'
