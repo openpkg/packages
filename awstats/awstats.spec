@@ -34,11 +34,11 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Mail
 License:      GPL
-Version:      6.4
-Release:      20050226
+Version:      6.5
+Release:      20050812
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/awstats/awstats-%{version}.tgz
+Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
 Source1:      awstats.postfix.conf
 Source2:      awstats.apache.conf
 Source3:      rc.awstats
@@ -67,8 +67,8 @@ AutoReqProv:  no
 %track
     prog awstats = {
         version   =  %{version}
-        url       =  http://prdownloads.sourceforge.net/awstats/
-        regex     =  awstats-(__VER__)\.tgz
+        url       =  http://awstats.sourceforge.net/files/
+        regex     =  awstats-(__VER__)\.tar.gz
     }
 
 %prep
