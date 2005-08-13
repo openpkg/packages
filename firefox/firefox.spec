@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.6
-Release:      20050722
+Release:      20050813
 
 #   package options
 %option       with_optimize   yes
