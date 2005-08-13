@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040929
+Release:      20050813
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar
@@ -46,8 +46,8 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}_ma
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, j2se14
-PreReq:       OpenPKG, openpkg >= 20040130, j2se14
+BuildPreReq:  OpenPKG, openpkg >= 20040130, j2se
+PreReq:       OpenPKG, openpkg >= 20040130, j2se
 AutoReq:      no
 AutoReqProv:  no
 
