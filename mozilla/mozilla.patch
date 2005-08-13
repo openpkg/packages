@@ -117,3 +117,15 @@ Index: layout/svg/renderer/src/cairo/nsSVGCairoGlyphMetrics.cpp
  #include <cairo.h>
  
  /**
+Index: calendar/libxpical/token.c
+--- calendar/libxpical/token.c.orig	2003-10-24 22:40:32 +0200
++++ calendar/libxpical/token.c	2005-08-13 13:13:58 +0200
+@@ -266,7 +266,7 @@
+     unsigned char seed[16];
+ 
+     get_random_info(seed);
+-    seed[0] |= 0x80;
++    seed[0] |= 0x01;
+     memcpy(node, seed, sizeof(*node));
+ }
+ 
