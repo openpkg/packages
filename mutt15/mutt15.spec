@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.9
+%define       V_mutt                  1.5.10
 %define       V_mutt_patches          1.5.9
 %define       V_mutt_patches_sidebar  1.5.9i.sidebar.20050628
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050708
+Release:      20050813
 
 #   build options
 %option       with_comp      no
