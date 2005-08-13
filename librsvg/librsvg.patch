@@ -29,3 +29,15 @@ Index: rsvg-shapes.c
  	RsvgDefsDrawableSvg * svg;
  	RsvgDefsDrawableGroup * group;
  	RsvgState state;
+Index: librsvg-2.0.pc.in
+--- librsvg-2.0.pc.in.orig	2004-06-05 02:23:35 +0200
++++ librsvg-2.0.pc.in	2005-08-13 11:10:12 +0200
+@@ -6,6 +6,6 @@
+ Name: librsvg
+ Description: library that renders svg files
+ Version: @VERSION@
+-Requires: glib-2.0 gdk-pixbuf-2.0
+-Libs: -L${libdir} -lrsvg-2
++Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 libart-2.0
++Libs: -L${libdir} -lrsvg-2
+ Cflags: -I${includedir}/librsvg-2
