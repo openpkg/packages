@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Commercial
-Version:      8.00q
-Release:      20050330
+Version:      8.00r
+Release:      20050813
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz
@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog flexelint = {
+        comment   = "rse: commercial product, no direct download possible"
         version   = %{version}
         url       = http://www.gimpel.com/html/ptch80.htm
         regex     = to\s+(8.00[a-z])
