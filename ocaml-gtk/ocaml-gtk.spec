@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20040715
+Release:      20050813
 
 #   package options
 %option       with_gtk1  yes
@@ -60,8 +60,8 @@ BuildPreReq:  gtk
 PreReq:       gtk
 %endif
 %if "%{with_gtk2}" == "yes"
-BuildPreReq:  gtk2
-PreReq:       gtk2
+BuildPreReq:  gtk2, librsvg
+PreReq:       gtk2, librsvg
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -98,9 +98,9 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --with-rsvg \
           --without-gl \
           --without-glade \
-          --without-rsvg \
           --without-gnomecanvas \
           --without-gnomeui \
           --without-panel
