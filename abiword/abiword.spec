@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      2.2.3
-Release:      20050114
+Release:      20050813
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz

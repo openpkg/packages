@@ -95,3 +95,15 @@ Index: wv/libole2/ms-ole.h
  #ifndef _SSIZE_T_
  	typedef size_t ssize_t;
  #endif
+Index: abi/src/af/util/xp/ut_uuid.cpp
+--- abi/src/af/util/xp/ut_uuid.cpp.orig	2004-08-20 00:10:08 +0200
++++ abi/src/af/util/xp/ut_uuid.cpp	2005-08-13 14:21:55 +0200
+@@ -368,7 +368,7 @@
+              * with IEEE 802 addresses obtained from
+              * network cards
+              */
+-            s_node[0] |= 0x80;
++            s_node[0] |= 0x01;
+         }
+         s_bInitDone = bRet;
+     }
