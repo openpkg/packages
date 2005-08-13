@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.75
-Release:      20050517
+Release:      20050813
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
         *-sunos*   ) platform="solaris" ;;
         *-netbsd*  ) platform="netbsd"  ;;
         *-hpux*    ) platform="hpuxgcc" ;;
+        *-aix*     ) platform="aixgcc" ;;
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     PATH=/bin:/usr/bin:$PATH LSOF_CC="%{l_cc}" ./Configure -n $platform
@@ -89,6 +90,7 @@ AutoReqProv:  no
         *-sunos*   ) setgid="sys"  ;;
         *-netbsd*  ) setgid="kmem" ;;
         *-hpux*    ) setgid="sys"  ;;
+        *-aix*     ) setgid="sys"  ;;
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
