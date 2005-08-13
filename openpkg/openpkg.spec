@@ -261,22 +261,29 @@ Provides:     OpenPKG
     echo "shtool=$shtool" >>./.buildenv
 
     #   development tools
-    l_tar="%{l_tar}"; export l_tar
-    echo "l_tar=\"$l_tar\"; export l_tar" >>.buildenv
-    l_make="%{l_make}"; export l_make
-    echo "l_make=\"$l_make\"; export l_make" >>.buildenv
-    l_cc="%{l_cc}"; export l_cc
-    echo "l_cc=\"$l_cc\"; export l_cc" >>.buildenv
-    l_ar="%{l_ar}"; export l_ar
-    echo "l_ar=\"$l_ar\"; export l_ar" >>.buildenv
-    l_ld="%{l_ld}"; export l_ld
-    echo "l_ld=\"$l_ld\"; export l_ld" >>.buildenv
-    l_strip="%{l_strip}"; export l_strip
-    echo "l_strip=\"$l_strip\"; export l_strip" >>.buildenv
+    l_tar="tar";     export l_tar
+    l_make="make";   export l_make
+    l_cc="cc";       export l_cc
+    l_ar="ar";       export l_ar
+    l_ld="ld";       export l_ld
+    l_strip="strip"; export l_strip
+    [ ".%{?l_tar:set}"   = .set ] && l_tar="%{l_tar}"
+    [ ".%{?l_make:set}"  = .set ] && l_make="%{l_make}"
+    [ ".%{?l_cc:set}"    = .set ] && l_cc="%{l_cc}"
+    [ ".%{?l_ar:set}"    = .set ] && l_ar="%{l_ar}"
+    [ ".%{?l_ld:set}"    = .set ] && l_ld="%{l_ld}"
+    [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"
+    ( echo "l_tar=\"$l_tar\"; export l_tar"
+      echo "l_make=\"$l_make\"; export l_make"
+      echo "l_cc=\"$l_cc\"; export l_cc"
+      echo "l_ar=\"$l_ar\"; export l_ar"
+      echo "l_ld=\"$l_ld\"; export l_ld"
+      echo "l_strip=\"$l_strip\"; export l_strip"
+    ) >>.buildenv
 
     #   determine path to aux.usrgrp.sh script
     usrgrp=`SOURCE aux.usrgrp.sh`
-    echo "usrgrp=$usrgrp" >>./.buildenv
+    echo "usrgrp=$usrgrp; export usrgrp" >>./.buildenv
 
     #   display verbosity header
     set +x; VERBOSE "PREPARATION: Determine OpenPKG User/Group Name/Id Pairs"; set -x
