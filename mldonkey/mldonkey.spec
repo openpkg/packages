@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.6.1
-Release:      20050810
+Version:      2.6.2
+Release:      20050813
 
 #   package options
 %option       with_gui  yes
@@ -112,7 +112,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 %if "%{with_gui}" == "yes"
     %{l_shtool} install -c -s -m 755 \
-        mlchat mlgui mlguistarter mlim mlnet+gui mlprogress \
+        mlchat mlgui mlguistarter mlim mlnet+gui \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 %endif
 
