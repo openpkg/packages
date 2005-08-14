@@ -41,7 +41,8 @@ Release:      20050814
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
-Source1:      css2xslfo.sh
+Source1:      http://www.re.be/css2xslfo/%{V_dist}/manual.pdf
+Source2:      css2xslfo.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,12 +75,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/css2xslfo
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/css2xslfo \
+        $RPM_BUILD_ROOT%{l_prefix}/share/css2xslfo
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE css2xslfo.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/css2xslfo
     %{l_shtool} install -c -m 644 \
         %{SOURCE css2xslfo%{V_dist}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/css2xslfo/css2xslfo.jar
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE manual.pdf} $RPM_BUILD_ROOT%{l_prefix}/share/css2xslfo/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
