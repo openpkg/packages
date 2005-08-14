@@ -25,25 +25,25 @@
 #   package information
 Name:         libextractor
 Summary:      File Extraction and Classification Library
-URL:          http://ovmj.org/libextractor/
+URL:          http://gnunet.org/libextractor/
 Vendor:       Christian Grothoff & Vids Samanta
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.2
-Release:      20050802
+Version:      0.5.3
+Release:      20050814
 
 #   list of sources
-Source0:      http://ovmj.org/libextractor/download/libextractor-%{version}.tar.gz
+Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
 Patch0:       libextractor.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gettext, libiconv, libtool, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gettext, libiconv, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gettext, libiconv, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,9 +67,6 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst \
-        -e 's;\(dlflag = \)-ldl;\1;' \
-        src/main/Makefile.in
-    %{l_shtool} subst \
         -e 's;@LIBICONV@;;' \
         -e 's;@LTLIBINTL@ @LIBS@;@LIBS@;' \
         src/plugins/Makefile.in src/plugins/*/Makefile.in
@@ -92,10 +89,11 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
