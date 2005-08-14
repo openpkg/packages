@@ -27,7 +27,7 @@
 #   package version
 %define       V_full         4.1
 %define       V_comp         41
-%define       V_snap         20050806
+%define       V_snap         20050813
 
 #   package information
 Name:         gcc41
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20050807
+Release:      20050814
 
 #   package options
 %option       with_cxx       yes
