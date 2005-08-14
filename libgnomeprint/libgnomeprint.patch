@@ -1,0 +1,90 @@
+Index: configure
+--- configure.orig	2005-04-19 17:02:39 +0200
++++ configure	2005-08-14 11:11:35 +0200
+@@ -24097,11 +24097,11 @@
+ 
+ 
+ 
+-GNOME_PRINT_MODULES_DIR='${libdir}/libgnomeprint/${VERSION}/modules'
++GNOME_PRINT_MODULES_DIR='${libdir}/libgnomeprint/modules'
+ GNOME_PRINT_MODULES_DIR=$GNOME_PRINT_MODULES_DIR
+ 
+ 
+-GNOME_PRINT_DATA_DIR='${datadir}/libgnomeprint/${VERSION}'
++GNOME_PRINT_DATA_DIR='${datadir}/libgnomeprint'
+ GNOME_PRINT_DATA_DIR=$GNOME_PRINT_DATA_DIR
+ 
+ 
+Index: libgnomeprint/Makefile.in
+--- libgnomeprint/Makefile.in.orig	2005-06-11 15:54:03 +0200
++++ libgnomeprint/Makefile.in	2005-08-14 11:11:35 +0200
+@@ -344,7 +344,7 @@
+ 	$(temp_sources)
+ 
+ 
+-libgnomeprintincdir = $(includedir)/libgnomeprint-2.2/libgnomeprint
++libgnomeprintincdir = $(includedir)/libgnomeprint
+ libgnomeprintinc_HEADERS = \
+ 	$(nox_headers) \
+ 	$(font_headers) \
+Index: libgnomeprint/gpa/Makefile.in
+--- libgnomeprint/gpa/Makefile.in.orig	2005-04-19 17:02:42 +0200
++++ libgnomeprint/gpa/Makefile.in	2005-08-14 11:14:34 +0200
+@@ -246,7 +246,7 @@
+ 	gpa-utils.c    gpa-utils.h
+ 
+ 
+-libgpaincdir = $(includedir)/libgnomeprint-2.2/libgnomeprint/private
++libgpaincdir = $(includedir)/libgnomeprint/private
+ 
+ libgpainc_HEADERS = \
+ 	gpa-node.h \
+Index: libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in
+--- libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in.orig	2004-03-05 13:02:29 +0100
++++ libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in	2005-08-14 11:11:35 +0200
+@@ -3,7 +3,7 @@
+ libdir=@libdir@
+ includedir=@includedir@
+ 
+-privateincludedir=${includedir}/libgnomeprint-2.2/libgnomeprint/private
++privateincludedir=${includedir}/libgnomeprint/private
+ 
+ Name: libgnomeprint-2.2
+ Description: libgnomeprint - Printing library for gtk+ based applications
+Index: libgnomeprint/libgnomeprint-2.2.pc.in
+--- libgnomeprint/libgnomeprint-2.2.pc.in.orig	2003-06-25 00:16:05 +0200
++++ libgnomeprint/libgnomeprint-2.2.pc.in	2005-08-14 11:11:35 +0200
+@@ -3,11 +3,11 @@
+ libdir=@libdir@
+ includedir=@includedir@
+ 
+-privateincludedir=${includedir}/libgnomeprint-2.2/libgnomeprint/private
++privateincludedir=${includedir}/libgnomeprint/private
+ 
+ Name: libgnomeprint-2.2
+ Description: libgnomeprint - Printing library for gtk+ based applications
+ Requires: libart-2.0 glib-2.0 gmodule-2.0 gobject-2.0 libxml-2.0 pango
+ Version: @VERSION@
+ Libs: -L${libdir} -lgnomeprint-2-2 -lz
+-Cflags: -I${includedir}/libgnomeprint-2.2
++Cflags: -I${includedir}
+Index: tests/tools/xmlfix.c
+--- tests/tools/xmlfix.c.orig	2002-08-29 19:12:52 +0200
++++ tests/tools/xmlfix.c	2005-08-14 11:11:35 +0200
+@@ -30,13 +30,9 @@
+ 	exit (-1);
+ }
+ 
+-/* #undef xmlStringText */
+-const xmlChar xmlStringText[] = { 't', 'e', 'x', 't', 0 };
+-/* #undef xmlStringTextNoenc */
+-const xmlChar xmlStringTextNoenc[] =
+-              { 't', 'e', 'x', 't', 'n', 'o', 'e', 'n', 'c', 0 };
+-/* #undef xmlStringComment */
+-const xmlChar xmlStringComment[] = { 'c', 'o', 'm', 'm', 'e', 'n', 't', 0 };
++extern const xmlChar xmlStringText[];
++extern const xmlChar xmlStringTextNoenc[];
++extern const xmlChar xmlStringComment[];
+ 
+ static xmlNodePtr xmlStaticCopyNodeList (xmlNodePtr node, xmlDocPtr doc, xmlNodePtr parent);
+ 
