@@ -1,0 +1,25 @@
+Index: pangoxsl.pc.in
+--- pangoxsl.pc.in.orig	2004-10-11 01:44:38 +0200
++++ pangoxsl.pc.in	2005-08-14 11:41:27 +0200
+@@ -1,7 +1,7 @@
+ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+-pkglibdir=@libdir@/@PACKAGE@
+-pkgincludedir=@includedir@/@PACKAGE@
++pkglibdir=@libdir@
++pkgincludedir=@includedir@
+ 
+ Name: PangoXSL
+ Description: Additional XSL properties support for Pango
+Index: pangoxsl/Makefile.in
+--- pangoxsl/Makefile.in.orig	2005-03-03 00:29:38 +0100
++++ pangoxsl/Makefile.in	2005-08-14 11:42:26 +0200
+@@ -137,7 +137,7 @@
+ 	$(GLIB_LIBS)
+ 
+ 
+-libpangoxsl_1_0_includedir = $(pkgincludedir)/pangoxsl
++libpangoxsl_1_0_includedir = $(pkgincludedir)
+ 
+ libpangoxsl_1_0_include_HEADERS = \
+ 	pango-xsl-attributes.h
