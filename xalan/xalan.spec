@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_here 2.6.0
-%define       V_real 2_6_0
+%define       V_here 2.7.0
+%define       V_real 2_7_0
 
 #   package information
 Name:         xalan
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_here}
-Release:      20041025
+Release:      20050814
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz
@@ -81,7 +81,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE xalan.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/xalan
     %{l_shtool} install -c -m 644 \
-        bin/* $RPM_BUILD_ROOT%{l_prefix}/libexec/xalan/
+        *.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/xalan/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
