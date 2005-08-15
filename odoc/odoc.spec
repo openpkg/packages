@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      20050721
-Release:      20050721
+Version:      20050815
+Release:      20050815
 
 #   list of sources
 Source0:      odoc

@@ -23,6 +23,16 @@
 ##  SUCH DAMAGE.
 ##
 
+Line()
+  # Emulate the 'line' command.
+  # Copy one complete line unchanged from stdin to stdout.
+{
+  local line
+
+  IFS= read -r line && echo "$line"
+} # Line
+
+
 ParseSpec()
   # in  : $1 - spec file name
   # out : $spName, $spSummary, $spURL, $spVendor, $spVersion, $spRelease,
@@ -32,7 +42,7 @@ ParseSpec()
   local defs= defsep= nl=
   local var val doBreak
 
-  while l=`line`; do
+  while read -r l; do
       case "$l" in
 	   "#"*) ;;
 	   "%define"*)
@@ -76,7 +86,7 @@ ParseSpec()
 	       var=spDescription
 	       val=
 	       nl=
-	       while d=`line`; do
+	       while read -r d; do
 		   case "$d" in
 		        "%track"*|"%prep"*|"%build"*) break;;
 		   esac
@@ -332,6 +342,7 @@ Summary()
   local section=$2
   local tmpFile=$TMPDIR/odoc_s$$
   local pkg pkgDocDir pkgDocIndex
+  local moreInfo
 
   openpkg rpm --queryformat "%{NAME}\n<td>%{VERSION}</td><td>%{RELEASE}</td><td> : %{SUMMARY}</td></tr>\n" -qa |
   while read pkg; do
@@ -341,7 +352,8 @@ Summary()
       then echo -e "$pkg <tr><td><a href=\"$pkgDocIndex\">$pkg</a></td>\c"
       else echo -e "$pkg <tr><td>$pkg</td>\c"
       fi
-      line
+      read -r moreInfo
+      echo "$moreInfo"
   done |
   sort | sed 's/[^ ][^ ]* //' >$tmpFile
   InsertFile $ioFile $section $tmpFile
