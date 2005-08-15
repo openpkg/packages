@@ -56,6 +56,7 @@ AutoReqProv:  no
 
 %track
     prog swig = {
+        disabled
         comment   = "ATTENTION: exactly SWIG version 1.3.24 is required by subversion::with_perl=yes!"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/swig/
