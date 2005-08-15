@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.22.2
-Release:      20050425
+Release:      20050815
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
-PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
+BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt
+PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt
 AutoReq:      no
 AutoReqProv:  no
 
