@@ -70,6 +70,7 @@
 %define       V_http_proxy           0.15
 %define       V_http_recorder        0.02
 %define       V_wddx                 1.02
+%define       V_embperl              2.0.0
 
 #   package information
 Name:         perl-www
@@ -82,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050808
+Release:      20050815
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -131,6 +132,8 @@ Source42:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_
 Source43:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
 Source44:     http://www.cpan.org/modules/by-module/WWW/WWW-OpenSearch-%{V_www_opensearch}.tar.gz
 Source45:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
+Source46:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
+Patch0:       perl-www.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -190,6 +193,7 @@ AutoReqProv:  no
     - HTTP::Proxy (%{V_http_proxy})
     - HTTP::Recorder (%{V_http_recorder})
     - WDDX (%{V_wddx})
+    - Embperl (%{V_embperl})
 
 %track
     prog perl-www:CGI-Application = {
@@ -422,6 +426,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = WWW-Wikipedia-(__VER__)\.tar\.gz
     }
+    prog perl-www:Embperl = {
+        version   = %{V_embperl}
+        url       = ftp://ftp.dev.ecos.de/pub/perl/embperl/
+        regex     = Embperl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -470,6 +479,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 43
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
+    %setup -q -T -D -a 46
+    %patch -p0
 
 %build
 
@@ -522,6 +533,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
