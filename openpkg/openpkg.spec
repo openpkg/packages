@@ -260,26 +260,88 @@ Provides:     OpenPKG
     shtool=`SOURCE shtool`
     echo "shtool=$shtool" >>./.buildenv
 
-    #   development tools
-    l_tar="tar";     export l_tar
-    l_make="make";   export l_make
-    l_cc="cc";       export l_cc
-    l_ar="ar";       export l_ar
-    l_ld="ld";       export l_ld
-    l_strip="strip"; export l_strip
+    #   determine development tools
+    #   - bootstrapping: %{l_xxx} is set via sed(1)
+    #   - upgrading new: %{l_xxx} is set via rpmmacros
+    #   - upgrading old: %{l_xxx} is not set at all
+
+    #   manually make sure tar(1) is available
+    l_tar=""; export l_tar
     [ ".%{?l_tar:set}"   = .set ] && l_tar="%{l_tar}"
-    [ ".%{?l_make:set}"  = .set ] && l_make="%{l_make}"
-    [ ".%{?l_cc:set}"    = .set ] && l_cc="%{l_cc}"
-    [ ".%{?l_ar:set}"    = .set ] && l_ar="%{l_ar}"
-    [ ".%{?l_ld:set}"    = .set ] && l_ld="%{l_ld}"
-    [ ".%{?l_strip:set}" = .set ] && l_strip="%{l_strip}"
-    ( echo "l_tar=\"$l_tar\"; export l_tar"
-      echo "l_make=\"$l_make\"; export l_make"
-      echo "l_cc=\"$l_cc\"; export l_cc"
-      echo "l_ar=\"$l_ar\"; export l_ar"
-      echo "l_ld=\"$l_ld\"; export l_ld"
-      echo "l_strip=\"$l_strip\"; export l_strip"
-    ) >>.buildenv
+    [ ".%{?use_tar:set}" = .set ] && l_tar="%{use_tar}"
+    if [ ".$l_tar" = . ]; then
+        l_tar=`sh $shtool path gtar tar`
+        if [ ".$l_tar" = . ]; then
+            echo "openpkg: prerequisite tool \`gtar' or \`tar' not found"
+            exit 1
+        fi
+    fi
+    echo "l_tar=\"$l_tar\"; export l_tar" >>.buildenv
+
+    #   manually make sure make(1) is available
+    l_make=""; export l_make
+    [ ".%{?l_make:set}"   = .set ] && l_make="%{l_make}"
+    [ ".%{?use_make:set}" = .set ] && l_make="%{use_make}"
+    if [ ".$l_make" = . ]; then
+        l_make=`sh $shtool path gmake make`
+        if [ ".$l_make" = . ]; then
+            echo "openpkg: prerequisite tool \`gmake' or \`make' not found"
+            exit 1
+        fi
+    fi
+    echo "l_make=\"$l_make\"; export l_make" >>.buildenv
+
+    #   manually make sure cc(1) is available
+    l_cc=""; export l_cc
+    [ ".%{?l_cc:set}"   = .set ] && l_cc="%{l_cc}"
+    [ ".%{?use_cc:set}" = .set ] && l_cc="%{use_cc}"
+    if [ ".$l_cc" = . ]; then
+        l_cc=`sh $shtool path gcc cc`
+        if [ ".$l_cc" = . ]; then
+            echo "openpkg: prerequisite tool \`gcc' or \`cc' not found"
+            exit 1
+        fi
+    fi
+    echo "l_cc=\"$l_cc\"; export l_cc" >>.buildenv
+
+    #   manually make sure ar(1) is available
+    l_ar=""; export l_ar
+    [ ".%{?l_ar:set}"   = .set ] && l_ar="%{l_ar}"
+    [ ".%{?use_ar:set}" = .set ] && l_ar="%{use_ar}"
+    if [ ".$l_ar" = . ]; then
+        l_ar=`sh $shtool path ar`
+        if [ ".$l_ar" = . ]; then
+            echo "openpkg: prerequisite tool \`ar' not found"
+            exit 1
+        fi
+    fi
+    echo "l_ar=\"$l_ar\"; export l_ar" >>.buildenv
+
+    #   manually make sure ld(1) is available
+    l_ld=""; export l_ld
+    [ ".%{?l_ld:set}"   = .set ] && l_ld="%{l_ld}"
+    [ ".%{?use_ld:set}" = .set ] && l_ld="%{use_ld}"
+    if [ ".$l_ld" = . ]; then
+        l_ld=`sh $shtool path ld`
+        if [ ".$l_ld" = . ]; then
+            echo "openpkg: prerequisite tool \`ld' not found"
+            exit 1
+        fi
+    fi
+    echo "l_ld=\"$l_ld\"; export l_ld" >>.buildenv
+
+    #   manually make sure strip(1) is available or use a null replacement
+    l_strip=""; export l_strip
+    [ ".%{?l_strip:set}"   = .set ] && l_strip="%{l_strip}"
+    [ ".%{?use_strip:set}" = .set ] && l_strip="%{use_strip}"
+    if [ ".$l_strip" = . ]; then
+        l_strip=`sh $shtool path strip ls`
+        if [ ".$l_strip" = . ]; then
+            echo "openpkg: prerequisite tool \`strip' not found"
+            exit 1
+        fi
+    fi
+    echo "l_strip=\"$l_strip\"; export l_strip" >>.buildenv
 
     #   determine path to aux.usrgrp.sh script
     usrgrp=`SOURCE aux.usrgrp.sh`
