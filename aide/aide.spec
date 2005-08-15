@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20050221
+Release:      20050815
 
 #   package options
 %option       with_fsl  yes
@@ -98,8 +98,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/aide \
         --with-dbhmactype=sha1 \
-        --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy \
-        --with-zlib=%{l_prefix}
+        --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy
     %{l_make} %{l_mflags}
 
 %install
