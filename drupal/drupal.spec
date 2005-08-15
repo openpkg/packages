@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_drupal_major               4.6
-%define       V_drupal                     4.6.2
+%define       V_drupal                     4.6.3
 %define       V_module_adminblock          4.6.0
 %define       V_module_adsense             4.6.0
 %define       V_module_article             4.6.0
@@ -134,7 +134,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20050725
+Release:      20050815
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
