@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050813
+Release:      20050816
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -199,7 +199,6 @@ AutoReqProv:  no
         regex     = Heap-(__VER__)\.tar\.gz
     }
     prog perl-ds:Graph = {
-        comment   = "thl: graph-easy 0.23 claims graph-0.66 is broken and cannot be used"
         version   = %{V_graph}
         url       = http://www.cpan.org/modules/by-module/Graph/
         regex     = Graph-(\d+\.\d{2})\.tar\.gz
