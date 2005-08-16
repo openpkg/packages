@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20050809
+Release:      20050816
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz

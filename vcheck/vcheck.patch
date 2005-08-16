@@ -16,8 +16,8 @@ Feature: retry failed FTP URLs using passive mode
    } else {
 -    local $_ = $ua->request($req);
 +    local $_;
-+    delete %ENV->{FTP_PASSIVE}; $_ = $ua->request($req);
-+    $ENV{FTP_PASSIVE}=1;        $_ = $ua->request($req) if($isftp and $_->{_headers}->{content-length} == 0);
++    delete $ENV{FTP_PASSIVE}; $_ = $ua->request($req);
++    $ENV{FTP_PASSIVE}=1;      $_ = $ua->request($req) if ($isftp and $_->{_headers}->{content-length} == 0);
      $xfersum += length($_->headers) + length $_->content;
      $_->content
    }
