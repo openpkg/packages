@@ -139,6 +139,9 @@ Provides:     mutt
 %if "%{with_sidebar}" == "yes"
     %patch -p1 -P 4
 %endif
+    %{l_shtool} subst \
+        -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
+        sendlib.c
 
 %build
     #   configure for particular platform

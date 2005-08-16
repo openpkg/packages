@@ -133,6 +133,9 @@ Conflicts:    mutt15
 %if "%{with_quote}" == "yes"
     %patch -p1 -P 3
 %endif
+    %{l_shtool} subst \
+        -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
+        sendlib.c
 
 %build
     #   configure for particular platform
