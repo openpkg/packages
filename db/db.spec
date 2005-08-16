@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20050503
+Release:      20050816
 
 #   package options
 %option       with_compat no
@@ -90,7 +90,6 @@ AutoReqProv:  no
         ix86-*   ) mutex="x86/gcc-assembly"   ;;
         ia64-*   ) mutex="ia64/gcc-assembly"  ;;
         sparc*-* ) mutex="Sparc/gcc-assembly" ;;
-        hppa*-*  ) mutex="HPPA/gcc-assembly"  ;;
         ppc*-*   ) mutex="PPC/gcc-assembly"   ;;
         alpha*-* ) mutex="ALPHA/gcc-assembly" ;;
         *        ) mutex="UNIX/fcntl"         ;;
