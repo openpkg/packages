@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20040917
+Release:      20050816
 
 #   build options
 %option       with_comp      no
