@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_main 2.9
-%define       V_snap 20050805
+%define       V_snap 20050816
 
 #   package information
 Name:         libedit
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      %{V_main}.%{V_snap}
-Release:      20050807
+Release:      20050817
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
