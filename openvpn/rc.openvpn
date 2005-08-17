@@ -81,7 +81,7 @@
 %restart -u @l_susr@
     rcService openvpn enable yes || exit 0
     rcService openvpn active no && exit 0
-    rc stop start
+    rc openvpn stop start
 
 %reload -u @l_susr@
     rcService openvpn enable yes || exit 0
