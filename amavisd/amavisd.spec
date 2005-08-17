@@ -22,6 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
+%define       V_amavis  2.3.2
+%define       V_logsumm 0.6
+
 #   package information
 Name:         amavisd
 Summary:      Interface Daemon between MTA and Content Checker
@@ -32,16 +35,17 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      2.3.2
-Release:      20050629
+Version:      %{V_amavis}
+Release:      20050817
 
 #   package options
 %option       with_milter no
 
 #   list of sources
 Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
-Source1:      http://homepages.hs-bremen.de/~renegat/amavislogsumm
+Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/amavislogsumm-%{V_logsumm}
 Source2:      rc.amavisd
+Patch0:       amavisd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,17 +73,25 @@ AutoReqProv:  no
     prog amavisd = {
         version   = %{version}
         url       = http://www.ijs.si/software/amavisd/
-        regex     = amavisd-new-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = amavisd-new-(__VER__)\.tar\.gz
+    }
+    prog amavislogsumm = {
+        version   = %{V_logsumm}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/
+        regex     = amavislogsumm-(__VER__)
     }
 
 %prep
     %setup -q -n amavisd-new-%{version}
+    %patch -p0
+
+%build
     %{l_shtool} subst \
         -e "s;'clamscan';'%{l_prefix}/bin/clamscan';g" \
         -e "s;'uvscan';'%{l_prefix}/bin/uvscan';g" \
         -e "s;'sweep';'%{l_prefix}/bin/sweep';g" \
         -e "s;'f-prot';'%{l_prefix}/bin/f-prot';g" \
-        -e 's;/var/amavis/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
+        -e 's;/var/run/clamav/clamd;%{l_prefix}/var/clamav/clamd.sock;g' \
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
         -e 's;/var/virusmails;%{l_prefix}/var/amavisd/virusmails;g' \
         -e 's;/usr/bin/sendmail;%{l_prefix}/sbin/sendmail;g' \
@@ -98,8 +110,6 @@ AutoReqProv:  no
         -e 's;/var/amavis;%{l_prefix}/var/amavisd;g' \
         -e 's;/usr/lib/spamassassin;%{l_prefix}/lib/spamassassin;g' \
         amavisd
-
-%build
 %if "%{with_milter}" == "yes"
     cd helper-progs
     CC="%{l_cc}" \
@@ -123,6 +133,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/amavisd \
         $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/tests \
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/docs \
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/examples \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/amavisd/tmp \
@@ -142,7 +154,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/tests/
     %{l_shtool} install -c -m 644 \
         RELEASE_NOTES README_FILES/* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/docs/
+    %{l_shtool} install -c -m 644 \
+        amavisd.conf-sample \
+        $RPM_BUILD_ROOT%{l_prefix}/share/amavisd/examples/
 
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.amavisd} \
@@ -150,8 +165,8 @@ AutoReqProv:  no
 
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        %{SOURCE amavislogsumm} \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        %{SOURCE amavislogsumm-%{V_logsumm}} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
