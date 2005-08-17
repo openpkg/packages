@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Utility
 License:      BSD Protection License
-Version:      4.2
-Release:      20040712
+Version:      4.3
+Release:      20050817
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
@@ -65,13 +65,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;/usr/bin/bzip2;%{l_prefix}/bin/bzip2;g' \
-        bsdiff.c bspatch.c
 
 %build
-    %{l_cc} %{l_cflags -O} -I. -o bsdiff bsdiff.c
-    %{l_cc} %{l_cflags -O} -I. -o bspatch bspatch.c
+    %{l_cc} %{l_cflags -O} -I. -o bsdiff  bsdiff.c  %{l_ldflags} -lbz2
+    %{l_cc} %{l_cflags -O} -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
 
 %install
     rm -rf $RPM_BUILD_ROOT
