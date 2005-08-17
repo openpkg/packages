@@ -67,8 +67,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_cc} %{l_cflags -O} -I. -o bsdiff  bsdiff.c  %{l_ldflags} -lbz2
-    %{l_cc} %{l_cflags -O} -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
+    %{l_cc} %{l_cppflags} %{l_cflags -O} -g -I. -o bsdiff  bsdiff.c  %{l_ldflags} -lbz2
+    %{l_cc} %{l_cppflags} %{l_cflags -O} -g -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
 
 %install
     rm -rf $RPM_BUILD_ROOT
