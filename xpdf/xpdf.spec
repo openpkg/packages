@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_base       3.00
-%define       V_patchlevel 3
+%define       V_base       3.01
+%define       V_patchlevel 0
 
 #   package information
 Name:         xpdf
@@ -37,14 +37,10 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20050810
+Release:      20050818
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
-Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
-Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl2.patch
-Patch2:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl3.patch
-Patch3:       xpdf.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,8 +70,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p0 -d xpdf -P 0 1 2
-    %patch -p1 -P 3
 
 %build
     CC="%{l_cc}" \
