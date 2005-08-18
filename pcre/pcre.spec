@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      LGPL
-Version:      6.2
-Release:      20050802
+Version:      6.3
+Release:      20050818
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
-Patch0:       pcre.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
@@ -69,6 +67,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-cpp \
         --disable-shared
     %{l_make} %{l_mflags}
 
