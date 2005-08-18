@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050815
+Release:      20050818
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -133,7 +133,6 @@ Source43:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
 Source44:     http://www.cpan.org/modules/by-module/WWW/WWW-OpenSearch-%{V_www_opensearch}.tar.gz
 Source45:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
 Source46:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
-Patch0:       perl-www.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -480,7 +479,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
     %setup -q -T -D -a 46
-    %patch -p0
 
 %build
 
