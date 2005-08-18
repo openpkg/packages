@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.14.00
-Release:      20050404
+Release:      20050818
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
@@ -67,9 +67,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;termlib curses termcap;termcap termlib curses ncurses;' \
-        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
