@@ -30,10 +30,10 @@ Vendor:       Peter Miller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        SCM
 License:      GPL
 Version:      4.20
-Release:      20050129
+Release:      20050818
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
