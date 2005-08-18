@@ -1,54 +1,54 @@
 Index: Makefile.in
---- Makefile.in.orig	2005-07-08 01:38:10 +0200
-+++ Makefile.in	2005-08-14 12:05:13 +0200
-@@ -168,7 +168,7 @@
+--- Makefile.in.orig	2005-08-17 14:50:51 +0200
++++ Makefile.in	2005-08-18 09:39:35 +0200
+@@ -303,7 +303,7 @@
+ libfo_0_3_la_LDFLAGS = \
  	-version-info $(LT_VERSION_INFO)
- 
  
 -libfo_0_3_includedir = $(includedir)/libfo-0.3
 +libfo_0_3_includedir = $(includedir)/libfo
- 
  libfo_0_3_include_HEADERS = \
  	fo-object.h		\
+ 	fo-node.h		\
 Index: area/Makefile.in
---- area/Makefile.in.orig	2005-07-08 01:38:11 +0200
-+++ area/Makefile.in	2005-08-14 12:06:17 +0200
-@@ -139,7 +139,7 @@
+--- area/Makefile.in.orig	2005-08-17 14:50:52 +0200
++++ area/Makefile.in	2005-08-18 09:52:54 +0200
+@@ -257,7 +257,7 @@
+ @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-area.la
- 
 -libfo_area_includedir = $(includedir)/libfo-0.3/area
 +libfo_area_includedir = $(includedir)/libfo/area
- 
  libfo_area_include_HEADERS = \
  	fo-area.h
+ 
 Index: datatype/Makefile.in
---- datatype/Makefile.in.orig	2005-07-08 01:38:11 +0200
-+++ datatype/Makefile.in	2005-08-14 12:05:31 +0200
-@@ -137,7 +137,7 @@
+--- datatype/Makefile.in.orig	2005-08-17 14:50:52 +0200
++++ datatype/Makefile.in	2005-08-18 09:53:11 +0200
+@@ -252,7 +252,7 @@
+ @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-datatype.la
- 
 -libfo_datatype_includedir = $(includedir)/libfo-0.3/datatype
 +libfo_datatype_includedir = $(includedir)/libfo/datatype
- 
  libfo_datatype_include_HEADERS = \
  	fo-datatype.h		\
+ 	fo-enum.h
 Index: fo/Makefile.in
---- fo/Makefile.in.orig	2005-07-08 01:38:13 +0200
-+++ fo/Makefile.in	2005-08-14 12:06:34 +0200
-@@ -176,7 +176,7 @@
+--- fo/Makefile.in.orig	2005-08-17 14:50:54 +0200
++++ fo/Makefile.in	2005-08-18 09:53:28 +0200
+@@ -385,7 +385,7 @@
+ 	fo-wrapper-block-area.c \
  	fo-wrapper-block-area.h
- 
  
 -libfo_fo_includedir = $(includedir)/libfo-0.3/fo
 +libfo_fo_includedir = $(includedir)/libfo/fo
- 
  libfo_fo_include_HEADERS = \
  	fo-fo.h
+ 
 Index: libfo-0.3.pc.in
---- libfo-0.3.pc.in.orig	2005-06-21 11:19:07 +0200
-+++ libfo-0.3.pc.in	2005-08-14 11:59:21 +0200
+--- libfo-0.3.pc.in.orig	2005-07-13 11:31:53 +0200
++++ libfo-0.3.pc.in	2005-08-18 09:39:15 +0200
 @@ -1,7 +1,7 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
@@ -59,38 +59,38 @@ Index: libfo-0.3.pc.in
  enable_gp=@ENABLE_GP@
  compat_stylesheet=@prefix@/share/xml/libfo-@VERSION@/libfo-compat.xsl
 Index: libfo/Makefile.in
---- libfo/Makefile.in.orig	2005-07-08 01:38:14 +0200
-+++ libfo/Makefile.in	2005-08-14 11:59:21 +0200
-@@ -164,7 +164,7 @@
+--- libfo/Makefile.in.orig	2005-08-17 14:50:55 +0200
++++ libfo/Makefile.in	2005-08-18 09:53:48 +0200
+@@ -284,7 +284,7 @@
+ 	fo-xsl-formatter.c	\
  	fo-xslt-transformer.h
  
- 
 -libfoincludedir = $(includedir)/libfo-0.3/libfo
-+libfoincludedir = $(includedir)/libfo
- 
++libfoincludedir = $(includedir)/libfo/libfo
  libfoinclude_HEADERS = \
  	$(GP_headers)		\
+ 	$(libfo_headers)
 Index: property/Makefile.in
---- property/Makefile.in.orig	2005-07-08 01:38:15 +0200
-+++ property/Makefile.in	2005-08-14 12:06:40 +0200
-@@ -139,7 +139,7 @@
+--- property/Makefile.in.orig	2005-08-17 14:50:55 +0200
++++ property/Makefile.in	2005-08-18 09:54:05 +0200
+@@ -525,7 +525,7 @@
+ @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-property.la
- 
 -libfo_property_includedir = $(includedir)/libfo-0.3/property
 +libfo_property_includedir = $(includedir)/libfo/property
- 
  libfo_property_include_HEADERS = \
  	fo-property.h
+ 
 Index: util/Makefile.in
---- util/Makefile.in.orig	2005-07-08 01:38:15 +0200
-+++ util/Makefile.in	2005-08-14 12:06:43 +0200
-@@ -136,7 +136,7 @@
+--- util/Makefile.in.orig	2005-08-17 14:50:56 +0200
++++ util/Makefile.in	2005-08-18 09:54:17 +0200
+@@ -228,7 +228,7 @@
+ @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-util.la
- 
 -libfo_util_includedir = $(includedir)/libfo-0.3/util
 +libfo_util_includedir = $(includedir)/libfo/util
- 
  libfo_util_include_HEADERS = \
  	fo-hash-table.h
+ 
