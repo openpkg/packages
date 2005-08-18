@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20050817
+Release:      20050818
 
 #   package options
 %option       with_milter no
@@ -73,11 +73,11 @@ AutoReqProv:  no
     prog amavisd = {
         version   = %{version}
         url       = http://www.ijs.si/software/amavisd/
-        regex     = amavisd-new-(__VER__)\.tar\.gz
+        regex     = amavisd-new-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog amavislogsumm = {
         version   = %{V_logsumm}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/
         regex     = amavislogsumm-(__VER__)
     }
 
