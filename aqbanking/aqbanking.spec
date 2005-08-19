@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_aqbanking   1.2.0
-%define       V_gwenhywfar  1.15.0
+%define       V_gwenhywfar  1.16.0
 
 #   package information
 Name:         aqbanking
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqbanking}
-Release:      20050812
+Release:      20050819
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
