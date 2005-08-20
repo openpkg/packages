@@ -68,7 +68,7 @@
 %define       V_www_wikipedia        1.7
 %define       V_http_daemon_ssl      1.02
 %define       V_http_proxy           0.15
-%define       V_http_recorder        0.04
+%define       V_http_recorder        0.05
 %define       V_wddx                 1.02
 %define       V_embperl              2.0.0
 
@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050818
+Release:      20050820
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
