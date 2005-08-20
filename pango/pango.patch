@@ -96,3 +96,26 @@ Index: pangoxft.pc.in
  Libs: -L${libdir} -lpangoxft-@PANGO_API_VERSION@ @PKGCONFIG_XFT_LIBS@
 -Cflags: -I${includedir}/pango-1.0 @XFT_CFLAGS@
 +Cflags: -I${includedir}/pango-1.0 -I${includedir} @XFT_CFLAGS@
+Index: pango/opentype/Makefile.in
+--- pango/opentype/Makefile.in.orig	2005-08-20 13:19:38 +0200
++++ pango/opentype/Makefile.in	2005-08-20 13:21:47 +0200
+@@ -283,7 +283,6 @@
+ libpango_ot_la_LIBADD = \
+ 	$(x_ldflags)	\
+ 	$(x_libs)	\
+-	$(GLIB_LIBS)	\
+ 	-lm
+ 
+ 
+Index: Makefile.in
+--- Makefile.in.orig	2005-08-20 16:09:38 +0200
++++ Makefile.in	2005-08-20 16:13:38 +0200
+@@ -252,7 +252,7 @@
+ 
+ AUTOMAKE_OPTIONS = 1.7
+ 
+-SUBDIRS = pango modules examples docs tools tests
++SUBDIRS = pango modules docs tools tests
+ 
+ EXTRA_DIST = \
+ 	pango.pc.in		\

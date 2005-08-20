@@ -1,6 +1,7 @@
---- gmodule/gmodule-dl.c.orig	Sat Feb 17 08:28:07 2001
-+++ gmodule/gmodule-dl.c	Fri Jan 18 09:48:45 2002
-@@ -104,6 +104,7 @@
+Index: gmodule/gmodule-dl.c
+--- gmodule/gmodule-dl.c.orig	2004-02-20 02:41:00 +0100
++++ gmodule/gmodule-dl.c	2005-08-15 10:07:43 +0200
+@@ -106,6 +106,7 @@
  static gpointer
  _g_module_self (void)
  {
@@ -8,7 +9,7 @@
    gpointer handle;
    
    /* to query symbols from the program itself, special link options
-@@ -115,6 +116,9 @@
+@@ -117,6 +118,9 @@
      g_module_set_error (fetch_dlerror (TRUE));
    
    return handle;

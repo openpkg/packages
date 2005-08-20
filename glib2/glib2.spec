@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.6
-%define       V_glib2_minor  6
+%define       V_glib2_major  2.8
+%define       V_glib2_minor  0
 
 #   package information
 Name:         glib2
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20050802
+Release:      20050820
 
 #   package options
 %option       with_threads  no
@@ -49,10 +49,10 @@ Patch0:       glib2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-BuildPreReq:  gettext, libiconv, pkgconfig >= 0.14.0, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-PreReq:       gettext, libiconv, pkgconfig >= 0.14.0, perl
+BuildPreReq:  gettext, libiconv, perl
+PreReq:       gettext, libiconv, perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,12 +81,17 @@ AutoReqProv:  no
         configure
     %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \
+        -e 's;/gobject-2\.0;/gobject2;g' \
+        -e 's;/gthread-2\.0;/gthread2;g' \
+        -e 's;/gmodule-2\.0;/gmodule2;g' \
         -e 's;lib\(g[a-z]*\)-2\.0;lib\12;g' \
-        Makefile.in \
-        */Makefile.in \
+        `find . -name Makefile.in -print` \
         m4macros/glib-2.0.m4
     %{l_shtool} subst \
         -e 's;/glib-2\.0;/glib2;g' \
+        -e 's;/gobject-2\.0;/gobject2;g' \
+        -e 's;/gthread-2\.0;/gthread2;g' \
+        -e 's;/gmodule-2\.0;/gmodule2;g' \
         -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
         *-2.0.pc.in
 

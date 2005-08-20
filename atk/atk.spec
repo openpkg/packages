@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_atk         1.9.0
-%define       V_glib_major  2.6
-%define       V_gtk_major   2.6
+%define       V_atk         1.10.1
+%define       V_glib_major  2.8
+%define       V_gtk_major   2.8
 
 #   package information
 Name:         atk
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20041224
+Release:      20050820
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2
@@ -47,8 +47,10 @@ Patch0:       atk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib2 >= %{V_glib_major}, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, glib2 >= %{V_glib_major}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, glib2 >= %{V_glib_major}
+PreReq:       X11, glib2 >= %{V_glib_major}
 AutoReq:      no
 AutoReqProv:  no
 

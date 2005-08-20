@@ -25,7 +25,7 @@
 #   package information
 Name:         cairo
 Summary:      Cairo Vector Graphics Library
-URL:          http://www.cairo.org/
+URL:          http://cairographics.org/
 Vendor:       Carl Worth & Keith Packard
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,16 +33,17 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      0.9.2
-Release:      20050813
+Release:      20050820
 
 #   package options
 %option       with_pdf   yes
 %option       with_ps    yes
 %option       with_png   yes
-%option       with_x11   no
+%option       with_x11   yes
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
+Patch0:       cairo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,6 +88,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -130,6 +132,7 @@ AutoReqProv:  no
 %else
         --disable-xlib \
 %endif
+        --enable-freetype \
         --disable-xcb \
         --disable-gl \
         --disable-shared
@@ -138,6 +141,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'

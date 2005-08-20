@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.2.90
-Release:      20050212
+Version:      2.3.2
+Release:      20050820
 
 #   list of sources
-Source0:      http://freedesktop.org/software/fontconfig/releases/fontconfig-%{version}.tar.gz
-Patch0:       fontconfig.patch
+Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,13 +56,12 @@ AutoReqProv:  no
 %track
     prog fontconfig = {
         version   = %{version}
-        url       = http://freedesktop.org/software/fontconfig/releases/
+        url       = http://fontconfig.org/release/
         regex     = fontconfig-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
     echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
 
 %build
@@ -107,10 +105,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/fontconfig \
         $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig/fontconfig-devel
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig/*.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        '%not %dir %{l_prefix}/lib/pkgconfig' \
+        '%config %{l_prefix}/etc/fontconfig/*.conf' \
+        '%config %{l_prefix}/etc/fontconfig/conf.d/*.conf' \
+        '%doc %{l_prefix}/share/fontconfig/*.pdf' \
+        '%doc %{l_prefix}/share/fontconfig/*.txt'
 
 %files -f files
 
