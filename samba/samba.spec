@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.20
-Release:      20050820
+Release:      20050821
 
 #   package options
 %option       with_pam  no
@@ -139,6 +139,7 @@ AutoReqProv:  no
         --without-ldap \
 %endif
         --with-vfs \
+        --disable-pie \
         $options
     %{l_make} %{l_mflags}
 
