@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20040706
+Release:      20050821
 
 #   package options
 %option       with_private_namespace  no
