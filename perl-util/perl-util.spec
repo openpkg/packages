@@ -79,7 +79,7 @@
 %define       V_regexp_assemble          0.16
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
-%define       V_path_class               0.12
+%define       V_path_class               0.13
 %define       V_anydata                  0.10
 %define       V_ootools                  2.21
 %define       V_clone                    0.18
