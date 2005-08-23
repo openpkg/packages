@@ -41,7 +41,7 @@ Class:        JUNK
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041225
+Release:      20050823
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{V_dist}.tar.bz2
@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %track
     prog blender = {
+        disabled
         comment   = "tho: 17.11.04: they scrapt configure in 2.35, using scons now"
         version   = %{V_dist}
         url       = http://download.blender.org/source/
