@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Artistic
-Version:      2.5.0final
-Release:      20041111
+Version:      2.5.1
+Release:      20050823
 
 #   list of sources
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's;^\(LIBS=.*\)\$GLIB_LIBS \(\$GTK_LIBS\) \(\$LIBRX \$AO_LIBS"\);\1\2 $GLIB_LIBS \3;' \
+        -e 's;^\(LIBS=.*\)\$GLIB_LIBS \(\$GTK_LIBS\) \(.*\);\1\2 $GLIB_LIBS \3;' \
         configure
 
 %build
