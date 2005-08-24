@@ -10,9 +10,9 @@ Index: ircd-ratbox-2.1.3/modules/Makefile.in
  
  .so.sl:
  	$(LD) -b $< -o $@
-Index: ratbox-services-1.0/include/config.h
---- ratbox-services-1.0/include/config.h.orig	2005-05-23 17:01:31 +0200
-+++ ratbox-services-1.0/include/config.h	2005-05-23 19:30:44 +0200
+Index: ratbox-services-1.0.1/include/config.h
+--- ratbox-services-1.0.1/include/config.h.orig	2005-05-23 17:01:31 +0200
++++ ratbox-services-1.0.1/include/config.h	2005-05-23 19:30:44 +0200
 @@ -9,7 +9,7 @@
  #define PID_PATH	RUNDIR "/ratbox-services.pid"
  #define LOG_PATH	LOGDIR "/ratbox-services.log"

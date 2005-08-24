@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.1.3
-%define       V_services 1.0
+%define       V_services 1.0.1
 
 #   package information
 Name:         ratbox
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050701
+Release:      20050824
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
