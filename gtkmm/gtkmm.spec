@@ -25,8 +25,8 @@
 #   FIXME MSvB: Still needs renaming of versioned libs
 
 #   package version
-%define       V_gtkmm        2.4.8
-%define       V_gtkmm_major  2.4
+%define       V_gtkmm        2.7.4
+%define       V_gtkmm_major  2.7
 
 #   package information
 Name:         gtkmm
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20050420
+Release:      20050824
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
