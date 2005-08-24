@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20050724
+Release:      20050824
 
 #   list of sources
-Source0:      http://ftp1.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
 Source1:      tsocks.conf
 Patch0:       tsocks.patch
 
@@ -61,8 +61,8 @@ AutoReqProv:  no
 
 %track
     prog tsocks = {
-        version   = %{version}
-        url       = ftp://ftp.tsocks.org/pub/tsocks/
+        version   = %{V_dist}
+        url       = http://prdownloads.sourceforge.net/tsocks/
         regex     = tsocks-(__VER__)\.tar\.gz
     }
 

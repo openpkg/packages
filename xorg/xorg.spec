@@ -39,14 +39,14 @@ Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      6.8.2
-Release:      20050530
+Release:      20050824
 
 #   package options
 %option       with_static  yes
 %option       with_shared  no
 
 #   list of sources
-Source0:      ftp://www.x.org/pub/X11R%{version}/src-single/X11R%{version}-src.tar.bz2
+Source0:      ftp://ftp.x.org/pub/X11R%{version}/src-single/X11R%{version}-src.tar.bz2
 Patch0:       xorg.patch
 
 #   build information
@@ -77,7 +77,7 @@ AutoReqProv:  no
 %track
     prog xorg = {
         version   = %{version}
-        url       = ftp://www.x.org/pub/
+        url       = ftp://ftp.x.org/pub/
         regex     = X11R(__VER__)
     }
 
