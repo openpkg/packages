@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.0.20050624
-Release:      20050625
+Release:      20050824
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/sb-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog spambouncer = {
         version   = %{version}
         url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/
-        regex     = sb-(__VER__).tar.Z
+        regex     = sb-(__VER__)\.tar\.gz
     }
 
 %prep

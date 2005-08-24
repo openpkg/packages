@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.4.1
-Release:      20050806
+Release:      20050824
 
 #   package options
 %option       with_readline      no
@@ -110,9 +110,9 @@ AutoReqProv:  no
     prog python = {
         version   = %{version}
         url       = ftp://ftp.python.org/pub/python/
-        regex     = (\d+(\.\d+)*)
+        regex     = (\d+(\.\d+)+)
         url       = ftp://ftp.python.org/pub/python/__NEWVER__/
-        regex     = Python-(\d+(\.\d+)*)\.tar\.bz2
+        regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
     }
 
 %prep
