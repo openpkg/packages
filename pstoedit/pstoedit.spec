@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      3.40
-Release:      20050107
+Version:      3.41
+Release:      20050824
 
 #   list of sources
-Source0:      http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/pstoedit-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog pstoedit = {
         version   = %{version}
-        url       = http://home.t-online.de/home/helga.glunz/wglunz/pstoedit/
+        url       = http://prdownloads.sourceforge.net/pstoedit/
         regex     = pstoedit-(__VER__)\.tar\.gz
     }
 
