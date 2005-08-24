@@ -9,6 +9,8 @@
     bacula_sd_enable=@with_server@
     bacula_fd_enable=yes
     bacula_debug=""
+    bacula_log_files="@l_prefix@/var/bacula/log"
+    bacula_log_numfiles=4
 
 %status -u @l_susr@ -o
     bacula_usable="no"
@@ -34,4 +36,11 @@
     rc bacula stop
     sleep 5
     rc bacula start
+
+%weekly -u @l_susr@
+    rcService bacula enable yes || exit 0
+    if [ ".$bacula_log_files" != . ]; then
+        shtool rotate -f \
+            -n ${bacula_log_numfiles} -z 9 -m 640 -r $bacula_log_files
+    fi
 

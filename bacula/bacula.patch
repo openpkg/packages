@@ -1,98 +1,21 @@
-Index: configure
---- configure.orig	2005-06-18 15:34:19.000000000 +0200
-+++ configure	2005-07-20 09:26:54.328806000 +0200
-@@ -5942,15 +5943,15 @@
- 	no) : ;;
- 	yes|*)
- 	  if test "$with_readline" != "yes"; then
--	    CONS_INC="-I${with_readline}"
--	    CONS_LDFLAGS="-L$with_readline"
-+	    CONS_INC="-I${with_readline}/include/readline"
-+	    CONS_LDFLAGS="-L$with_readline/lib"
- 	  else
- 	     with_readline="/usr/include/readline"
- 	  fi
--	  as_ac_Header=`echo "ac_cv_header_${with_readline}/readline.h" | $as_tr_sh`
-+	  as_ac_Header=`echo "ac_cv_header_${with_readline}/include/readline/readline.h" | $as_tr_sh`
- if eval "test \"\${$as_ac_Header+set}\" = set"; then
--  echo "$as_me:$LINENO: checking for ${with_readline}/readline.h" >&5
--echo $ECHO_N "checking for ${with_readline}/readline.h... $ECHO_C" >&6
-+  echo "$as_me:$LINENO: checking for ${with_readline}/include/readline/readline.h" >&5
-+echo $ECHO_N "checking for ${with_readline}/include/readline/readline.h... $ECHO_C" >&6
- if eval "test \"\${$as_ac_Header+set}\" = set"; then
-   echo $ECHO_N "(cached) $ECHO_C" >&6
- fi
-@@ -5958,8 +5959,8 @@
- echo "${ECHO_T}`eval echo '${'$as_ac_Header'}'`" >&6
- else
-   # Is the header compilable?
--echo "$as_me:$LINENO: checking ${with_readline}/readline.h usability" >&5
--echo $ECHO_N "checking ${with_readline}/readline.h usability... $ECHO_C" >&6
-+echo "$as_me:$LINENO: checking ${with_readline}/include/readline/readline.h usability" >&5
-+echo $ECHO_N "checking ${with_readline}/include/readline/readline.h usability... $ECHO_C" >&6
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
-@@ -5967,7 +5968,7 @@
- cat >>conftest.$ac_ext <<_ACEOF
- /* end confdefs.h.  */
- $ac_includes_default
--#include <${with_readline}/readline.h>
-+#include <${with_readline}/include/readline/readline.h>
- _ACEOF
- rm -f conftest.$ac_objext
- if { (eval echo "$as_me:$LINENO: \"$ac_compile\"") >&5
-@@ -6003,15 +6004,15 @@
- echo "${ECHO_T}$ac_header_compiler" >&6
- 
- # Is the header present?
--echo "$as_me:$LINENO: checking ${with_readline}/readline.h presence" >&5
--echo $ECHO_N "checking ${with_readline}/readline.h presence... $ECHO_C" >&6
-+echo "$as_me:$LINENO: checking ${with_readline}/include/readline/readline.h presence" >&5
-+echo $ECHO_N "checking ${with_readline}/include/readline/readline.h presence... $ECHO_C" >&6
- cat >conftest.$ac_ext <<_ACEOF
- /* confdefs.h.  */
- _ACEOF
- cat confdefs.h >>conftest.$ac_ext
- cat >>conftest.$ac_ext <<_ACEOF
- /* end confdefs.h.  */
--#include <${with_readline}/readline.h>
-+#include <${with_readline}/include/readline/readline.h>
- _ACEOF
- if { (eval echo "$as_me:$LINENO: \"$ac_cpp conftest.$ac_ext\"") >&5
-   (eval $ac_cpp conftest.$ac_ext) 2>conftest.er1
-@@ -6074,8 +6075,8 @@
-       sed "s/^/$as_me: WARNING:     /" >&2
-     ;;
- esac
--echo "$as_me:$LINENO: checking for ${with_readline}/readline.h" >&5
--echo $ECHO_N "checking for ${with_readline}/readline.h... $ECHO_C" >&6
-+echo "$as_me:$LINENO: checking for ${with_readline}/include/readline/readline.h" >&5
-+echo $ECHO_N "checking for ${with_readline}/include/readline/readline.h... $ECHO_C" >&6
- if eval "test \"\${$as_ac_Header+set}\" = set"; then
-   echo $ECHO_N "(cached) $ECHO_C" >&6
- else
-@@ -6090,7 +6091,7 @@
- #define HAVE_READLINE 1
- _ACEOF
- 
--	       CONS_LIBS="-lreadline -ltermcap"
-+	       CONS_LIBS="-lreadline -lhistory -ltermcap"
- 	       got_readline="yes"
- 
- else
-@@ -22032,7 +22033,7 @@
- s,@WCFLAGS@,$WCFLAGS,;t t
- s,@WLDFLAGS@,$WLDFLAGS,;t t
- s,@OBJLIST@,$OBJLIST,;t t
--s,@hostname@,$hostname,;t t
-+s,@hostname@,localhost,;t t
- s,@TAPEDRIVE@,$TAPEDRIVE,;t t
- s,@PSCMD@,$PSCMD,;t t
- s,@WIN32@,$WIN32,;t t
 Index: scripts/bacula.in
 --- scripts/bacula.in.orig	2005-07-04 21:57:31.000000000 +0200
-+++ scripts/bacula.in	2005-07-20 09:26:30.410660000 +0200
++++ scripts/bacula.in	2005-08-20 13:22:03.830778000 +0200
+@@ -21,11 +21,11 @@
+ #  easier to "steal" this code for the development 
+ #  environment where they are different.
+ #  
+-BACFDBIN=@sbindir@
++BACFDBIN=@scriptdir@
+ BACFDCFG=@sysconfdir@
+-BACSDBIN=@sbindir@
++BACSDBIN=@scriptdir@
+ BACSDCFG=@sysconfdir@
+-BACDIRBIN=@sbindir@
++BACDIRBIN=@scriptdir@
+ BACDIRCFG=@sysconfdir@
+ PIDDIR=@piddir@
+ SUBSYSDIR=@subsysdir@
 @@ -203,9 +203,15 @@
     export LD_ASSUME_KERNEL=2.4.19
  fi
@@ -186,26 +109,22 @@ Index: scripts/bacula.in
        ;;
  
     *)
-Index: src/bacula.h
---- src/bacula.h.orig	2005-04-22 10:09:08.000000000 +0200
-+++ src/bacula.h	2005-07-20 09:26:30.424894000 +0200
-@@ -113,10 +113,13 @@
- #include <pthread.h>
- 
- #ifdef HAVE_OPENSSL
-+/* fight OpenSSL namespace pollution */
-+#define STORE OSSL_STORE
- #include <openssl/ssl.h>
- #include <openssl/x509v3.h>
- #include <openssl/rand.h>
- #include <openssl/err.h>
-+#undef STORE
- #endif
- 
- /* Local Bacula includes. Be sure to put all the system
+Index: scripts/btraceback.in
+--- scripts/btraceback.in.orig	2005-05-08 11:18:21.000000000 +0200
++++ scripts/btraceback.in	2005-08-20 20:06:37.084652000 +0200
+@@ -11,6 +11,9 @@
+ PNAME=`basename $1`
+ if test `uname -s` = SunOS ; then
+   gcore -o @working_dir@/${PNAME} $2
++fi
++if test `uname -s` = SunOS &&
++   test -n `which dbx 2>/dev/null` ; then
+   dbx $1 $2 <@scriptdir@/btraceback.dbx 2>&1 \
+    | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
+ else
 Index: src/lib/tls.c
 --- src/lib/tls.c.orig	2005-06-04 21:20:35.000000000 +0200
-+++ src/lib/tls.c	2005-07-20 09:26:30.426826000 +0200
++++ src/lib/tls.c	2005-08-06 18:58:21.163568000 +0200
 @@ -331,7 +331,7 @@
              X509V3_EXT_METHOD *method;
              STACK_OF(CONF_VALUE) *val;
@@ -215,3 +134,37 @@ Index: src/lib/tls.c
              void *extstr = NULL;
  
              /* Get x509 extension method structure */
+Index: src/dird/bacula-dir.conf.in
+--- src/dird/bacula-dir.conf.in.orig	2005-07-04 21:57:32.000000000 +0200
++++ src/dird/bacula-dir.conf.in	2005-08-24 08:09:43.569070000 +0200
+@@ -29,7 +29,8 @@
+   Level = Incremental
+   Client = @hostname@-fd 
+   FileSet = "Full Set"
+-  Schedule = "WeeklyCycle"
++ #Schedule = "WeeklyCycle"
++  Schedule = "NEVER"
+   Storage = File
+   Messages = Standard
+   Pool = Default
+@@ -105,7 +106,7 @@
+ #    directory to give a reasonable FileSet to backup to
+ #    disk storage during initial testing.
+ #
+-    File = @BUILD_DIR@
++    File = @scriptdir@
+   }
+ 
+ #
+@@ -120,6 +121,11 @@
+   }
+ }
+ 
++# This schedule can be used to disable automatic scheduling
++Schedule {
++  Name = NEVER
++}
++
+ #
+ # When to do the backups, full backup on first sunday of the month,
+ #  differential (i.e. incremental since full) every other sunday,
