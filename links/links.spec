@@ -25,18 +25,19 @@
 #   package information
 Name:         links
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
-URL:          http://artax.karlin.mff.cuni.cz/~mikulas/links/
+URL:          http://links.twibright.com/
 Vendor:       Stranka Mikulase Patocky
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      2.0
-Release:      20040207
+Version:      2.1pre18
+Release:      20050824
 
 #   list of sources
-Source0:      http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/links-%{version}.tar.gz
+Source0:      ftp://atrey.karlin.mff.cuni.cz/pub/local/clock/links/links-%{version}.tar.gz
+Patch0:       links.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,12 +54,13 @@ AutoReqProv:  no
 %track
     prog links = {
         version   = %{version}
-        url       = http://atrey.karlin.mff.cuni.cz/~clock/twibright/links/download/
-        regex     = links-(\d+\.\d+(\.\d+)?)\.tar\.gz
+        url       = http://links.twibright.com/download.php
+        regex     = links-(\d+\.\d+(\.\d+)?(pre\d+)?)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
