@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      20050815
-Release:      20050815
+Version:      20050824
+Release:      20050824
 
 #   list of sources
 Source0:      odoc
@@ -100,6 +100,16 @@ AutoReqProv:  no
         #   unhook from OpenPKG bootstrap
         %{l_rpmtool} config \
             -r -i "$RPM_INSTALL_PREFIX:odoc" $RPM_INSTALL_PREFIX/etc/openpkg/rpmmacros
+    fi
+    exit 0
+
+#   make it more (re|in)sistant against openpkg's with new rpmmacros
+%triggerin -- openpkg
+    if [ $1 -eq 1 ]; then
+        #   hook into OpenPKG bootstrap
+        echo "%%l_odoc %%""{l_prefix}/libexec/openpkg/odoc" | \
+        %{l_rpmtool} config \
+            -a -i "$RPM_INSTALL_PREFIX:odoc" $RPM_INSTALL_PREFIX/etc/openpkg/rpmmacros
     fi
     exit 0
 
