@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20050814
+Release:      20050824
 
 #   build options
 %option       with_gui    yes
@@ -84,7 +84,7 @@ AutoReqProv:  no
     prog mplayer:codecs_essential = {
         version   = %{V_codecs_essential}
         url       = ftp://ftp2.mplayerhq.hu/MPlayer/releases/codecs/
-        regex     = windows-essential-(__VER__)\.tar\.bz2
+        regex     = windows-essential-(__VER__)\.zip
     }
     prog mplayer:skin_blue = {
         version   = %{V_skin_blue}
@@ -92,10 +92,9 @@ AutoReqProv:  no
         regex     = Blue-(__VER__)\.tar\.bz2
     }
     prog mplayer:extension_live = {
-        comment   = "rse: new snapshots occur every second day, no need to upgrade such fast"
         version   = %{V_extension_live}
         url       = http://www.live.com/liveMedia/public/
-        regex     = live\.(200\d\.\d+\.\d?[02468])\.tar\.gz
+        regex     = live\.(200\d\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
