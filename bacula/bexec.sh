@@ -18,5 +18,5 @@ case "$myName" in
 esac
 cfg="$cfgPath/$cfg"
 #   The user is still able to specify own config files, because
-#   bconsole accepts multiple '-c' options. The last '-c' wins.
+#   the commands accept multiple '-c' options. The last '-c' wins.
 exec @l_prefix@/libexec/bacula/$myName -c $cfg "$@"

@@ -144,6 +144,11 @@ AutoReqProv:  no
             configure
     done
 
+    #   use localhost as default host
+    %{l_shtool} subst \
+        -e 's/s,@hostname@,$hostname,/s,@hostname@,localhost,/' \
+        configure
+
     #   configure
     case "%{with_db}" in
         sqlite ) cfg_db="--with-sqlite=%{l_prefix}"     ;;
