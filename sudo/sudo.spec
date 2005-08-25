@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p9
-Release:      20050620
+Release:      20050825
 
 #   package options
 %option       with_fsl    yes
@@ -98,7 +98,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/sudo \
-        --with-noexec=%{l_prefix}/libexec/sudo \
+        --with-noexec=%{l_prefix}/libexec/sudo/sudo_noexec.so \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
         --with-timedir=%{l_prefix}/var/sudo \
 %if "%{with_fsl}" == "yes"
