@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Misc
 License:      Open Source
-Version:      4.9.0
-Release:      20050819
+Version:      4.9.1
+Release:      20050825
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pcal/pcal-%{version}.tgz
