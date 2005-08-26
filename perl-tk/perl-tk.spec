@@ -31,7 +31,7 @@
 %define       V_tk_canvasfig         1.014
 %define       V_tk_checkbuttongroup  0.2.1
 %define       V_tk_collapsableframe  1.2
-%define       V_tk_date              0.40
+%define       V_tk_date              0.42
 %define       V_tk_dateentry         1.38
 %define       V_tk_executecommand    1.6
 %define       V_tk_gbarr             2.06
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050608
+Release:      20050826
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
