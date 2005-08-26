@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Artistic
-Version:      2.5.1
-Release:      20050823
+Version:      2.5.2
+Release:      20050826
 
 #   list of sources
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz
@@ -48,7 +48,7 @@ AutoReqProv:  no
 
 %description
     An all purpose file downloading facility, d4x uses either FTP
-    oder HTTP protocols with support for proxiy servers and traffic
+    oder HTTP protocols with support for proxy servers and traffic
     limitation. It is multithreaded by design allowing for smooth
     multiple simulataneous downloads, and provides an X11 user interface
     for those not wishing to work with its command line interface.
