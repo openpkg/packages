@@ -50,7 +50,7 @@ AutoReqProv:  no
     An all purpose file downloading facility, d4x uses either FTP
     oder HTTP protocols with support for proxy servers and traffic
     limitation. It is multithreaded by design allowing for smooth
-    multiple simulataneous downloads, and provides an X11 user interface
+    multiple simultaneous downloads, and provides an X11 user interface
     for those not wishing to work with its command line interface.
 
     Its feature rich set of functionality include a mass downloading
