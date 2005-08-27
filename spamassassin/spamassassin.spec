@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20050729
+Release:      20050827
 
 #   package options
 %option       with_fsl  yes
@@ -77,7 +77,7 @@ AutoReqProv:  no
     prog spamassassin = {
         version   = %{V_real}
         url       = http://www.apache.org/dist/spamassassin/source/
-        regex     = Mail-SpamAssassin-(__VER__)\.tar\.gz
+        regex     = Mail-SpamAssassin-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
