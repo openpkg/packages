@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      4.24.0
-Release:      20050826
+Version:      5.0.0
+Release:      20050827
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz
