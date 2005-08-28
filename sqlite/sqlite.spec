@@ -40,10 +40,10 @@ Version:      %{V_v2}
 Release:      20050828
 
 #   package options
+%option       with_v3              yes
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
-%option       with_v3              no
 
 #   list of sources
 Source0:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
