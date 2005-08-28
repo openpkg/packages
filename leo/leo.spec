@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.24
-Release:      20050605
+Release:      20050828
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Scripts/leo-%{version}.tar.gz
