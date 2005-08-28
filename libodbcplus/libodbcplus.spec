@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20050827
+Release:      20050828
 
 #   package options
 %option       with_qt       no
@@ -73,7 +73,7 @@ AutoReqProv:  no
         comment   = "cs: 0.2.4pre1: doc/progref/Makefile.in is missing in vendor tarball"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/libodbcxx/
-        regex     = libodbc\+\+-(__VER__)\.tar\.gz
+        regex     = libodbc\+\+-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
