@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      1.2.8
-Release:      20041216
+Version:      1.2.9
+Release:      20050828
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
