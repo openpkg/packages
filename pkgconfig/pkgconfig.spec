@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      0.18
-Release:      20050628
+Version:      0.19
+Release:      20050829
 
 #   list of sources
-Source0:      http://pkgconfig.freedesktop.org/releases/pkgconfig-%{version}.tar.gz
+Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
 Patch0:       pkgconfig.patch
 
 #   build information
@@ -56,11 +56,11 @@ AutoReqProv:  no
     prog pkgconfig = {
         version   = %{version}
         url       = http://pkgconfig.freedesktop.org/releases/
-        regex     = pkgconfig-(__VER__)\.tar\.gz
+        regex     = pkg-config-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n pkg-config-%{version}
     %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
