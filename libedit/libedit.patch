@@ -1,18 +1,12 @@
 Index: src/unvis.c
---- src/unvis.c.orig	2005-07-07 20:58:24 +0200
-+++ src/unvis.c	2005-07-08 13:50:16 +0200
-@@ -40,12 +40,12 @@
+--- src/unvis.c.orig	2005-08-28 10:25:26 +0200
++++ src/unvis.c	2005-08-29 07:56:18 +0200
+@@ -40,7 +40,7 @@
  #include <stdio.h>
  #include <vis.h>
  
 -#ifdef __weak_alias
-+#if defined(__linux) && defined(__weak_alias)
++#if defined(__linux) && __weak_alias
  __weak_alias(strunvis,_strunvis)
  __weak_alias(unvis,_unvis)
- #endif
- 
--#ifdef __warn_references
-+#if defined(__linux) && defined(__warn_references)
- __warn_references(unvis,
-     "warning: reference to compatibility unvis(); include <vis.h> for correct reference")
  #endif
