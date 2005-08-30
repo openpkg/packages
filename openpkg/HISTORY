@@ -2,6 +2,7 @@
 2005
 ====
 
+20050830 upgrade to OSSP uuid 1.2.1
 20050815 move tool determination back into .spec to unbreak upgrades
 20050815 backout --fallback option (has to be replaced by a more general solution)
 20050815 unbreak *.sh --help command (was broken by cut & paste bugs)
