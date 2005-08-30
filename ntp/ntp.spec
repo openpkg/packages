@@ -33,12 +33,13 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20050713
+Release:      20050830
 
 #   package options
 %option       with_fsl     yes
 %option       with_crypto  yes
 %option       with_sntp    yes
+%option       with_local   yes
 
 #   list of sources
 Source0:      ftp://ftp.udel.edu/pub/ntp/ntp4/ntp-%{version}.tar.gz
@@ -111,6 +112,9 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_sntp}" == "yes"
         --with-sntp \
+%endif
+%if "%{with_local}" == "yes"
+        --enable-LOCAL-CLOCK \
 %endif
 %if "%{with_crypto}" == "yes"
         --with-crypto \
