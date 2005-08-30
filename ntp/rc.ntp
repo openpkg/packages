@@ -19,7 +19,7 @@
     }
     ntp_once () {
         [ ".$1" != . ] && sleep $1
-        @l_prefix@/bin/ntpdate \
+        @l_prefix@/bin/ntpdate -b \
             `grep "^server" @l_prefix@/etc/ntp/ntp.conf |\
              awk '{ printf(" %s", $2); }'` || true
     }
