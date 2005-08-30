@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.7.2
-Release:      20050423
+Version:      1.7.3
+Release:      20050830
 
 #   list of sources
 Source0:      http://mozplugger.mozdev.org/files/mozplugger-%{version}.tar.gz
