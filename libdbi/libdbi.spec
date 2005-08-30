@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dbi         0.7.2
-%define       V_dbi_drivers 0.7.1
+%define       V_dbi         0.8.0
+%define       V_dbi_drivers 0.8.0
 
 #   package information
 Name:         libdbi
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20041227
+Release:      20050830
 
 #   package options
 %option       with_sqlite  yes
