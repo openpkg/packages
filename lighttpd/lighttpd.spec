@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.4.2
-Release:      20050831
+Version:      1.4.3
+Release:      20050901
 
 #   package options
 %option       with_fsl    yes
@@ -46,7 +46,6 @@ Source0:      http://www.lighttpd.net/download/lighttpd-%{version}.tar.gz
 Source1:      lighttpd.conf
 Source2:      rc.lighttpd
 Source3:      fsl.lighttpd
-Patch0:       lighttpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,7 +87,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p2
     %{l_shtool} subst \
         -e 's;\(/etc/lighttpd/lighttpd.conf\);%{l_prefix}\1;' \
         doc/lighttpd.1
