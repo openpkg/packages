@@ -38,7 +38,7 @@
 %define       V_cgi_formmagick       0.89
 %define       V_cgi_minimal          1.16
 %define       V_cgi_safe             1.24
-%define       V_cgi_session          3.95
+%define       V_cgi_session          4.00
 %define       V_cgi_session_sqlite   1.0
 %define       V_cgi_session_id_uuid  0.02
 %define       V_cgi_paramcomposite   0.02
@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050831
+Release:      20050901
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -101,38 +101,37 @@ Source11:     http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_f
 Source12:     http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-%{V_cgi_session}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-SQLite-%{V_cgi_session_sqlite}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-ID-UUID-%{V_cgi_session_id_uuid}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/CGI/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/CGI/CGI-GuruMeditation-%{V_cgi_gurumeditation}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-%{V_cgi_builder}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-Session-%{V_cgi_builder_session}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-TT2-%{V_cgi_builder_tt2}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-HTMLtmpl-%{V_cgi_builder_htmltmpl}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Net/Net-Google-%{V_net_google}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
-Source36:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
-Source37:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
-Source38:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
-Source39:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
-Source40:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
-Source41:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
-Source42:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
-Source43:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
-Source44:     http://www.cpan.org/modules/by-module/WWW/WWW-OpenSearch-%{V_www_opensearch}.tar.gz
-Source45:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
-Source46:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-ID-UUID-%{V_cgi_session_id_uuid}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/CGI/CGI-ParamComposite-%{V_cgi_paramcomposite}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/CGI/CGI-GuruMeditation-%{V_cgi_gurumeditation}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-%{V_cgi_builder}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-Session-%{V_cgi_builder_session}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-TT2-%{V_cgi_builder_tt2}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/CGI/CGI-Builder-HTMLtmpl-%{V_cgi_builder_htmltmpl}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/FCGI/FCGI-%{V_fcgi}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/RPC/RPC-XML-%{V_rpc_xml}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-%{V_soap_lite}.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/SOAP/SOAP-Lite-SmartProxy-%{V_soap_lite_smartproxy}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/SOAP/SOAP-payload-%{V_soap_payload}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/Net/Net-Google-%{V_net_google}.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-%{V_www_mechanize}.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Cached-%{V_www_mechanize_cached}.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-FormFiller-%{V_www_mechanize_formfi}.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Shell-%{V_www_mechanize_shell}.tar.gz
+Source32:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Sleepy-%{V_www_mechanize_sleepy}.tar.gz
+Source33:     http://www.cpan.org/modules/by-module/WWW/WWW-Mechanize-Timed-%{V_www_mechanize_timed}.tar.gz
+Source34:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-%{V_www_search}.tar.gz
+Source35:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Google-%{V_www_search_google}.tar.gz
+Source36:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Yahoo-%{V_www_search_yahoo}.tar.gz
+Source37:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-Lycos-%{V_www_search_lycos}.tar.gz
+Source38:     http://www.cpan.org/modules/by-module/WWW/WWW-Search-AlltheWeb-%{V_www_search_alltheweb}.tar.gz
+Source39:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Daemon-SSL-%{V_http_daemon_ssl}.tar.gz
+Source40:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Proxy-%{V_http_proxy}.tar.gz
+Source41:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Recorder-%{V_http_recorder}.tar.gz
+Source42:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
+Source43:     http://www.cpan.org/modules/by-module/WWW/WWW-OpenSearch-%{V_www_opensearch}.tar.gz
+Source44:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
+Source45:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -156,7 +155,6 @@ AutoReqProv:  no
     - CGI::Minimal (%{V_cgi_minimal})
     - CGI::Safe (%{V_cgi_safe})
     - CGI::Session (%{V_cgi_session})
-    - CGI::Session::SQLite (%{V_cgi_session_sqlite})
     - CGI::Session::ID::UUID (%{V_cgi_session_id_uuid})
     - CGI::Untaint (%{V_cgi_untaint})
     - CGI::Auth (%{V_cgi_auth})
@@ -245,11 +243,6 @@ AutoReqProv:  no
         version   = %{V_cgi_session}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Session-(__VER__)\.tar\.gz
-    }
-    prog perl-www:CGI-Session-SQLite = {
-        version   = %{V_cgi_session_sqlite}
-        url       = http://www.cpan.org/modules/by-module/CGI/
-        regex     = CGI-Session-SQLite-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Session-ID-UUID = {
         version   = %{V_cgi_session_id_uuid}
@@ -479,7 +472,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 43
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
-    %setup -q -T -D -a 46
     %patch -p0
 
 %build
@@ -505,8 +497,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
     %{l_prefix}/bin/perl-openpkg -d CGI-Builder-%{V_cgi_builder} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
@@ -515,8 +507,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE25} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE26} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE27} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} -A --nolive configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE28} -A --nolive configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
@@ -533,7 +525,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
