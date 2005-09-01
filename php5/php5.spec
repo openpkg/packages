@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      5.0.4
-Release:      20050827
+Release:      20050901
 
 #   package options
 %option       with_calendar      no
@@ -453,7 +453,6 @@ AutoReqProv:  no
         %{SOURCE php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/php5/
 
     #   strip down installation
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
     rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/php >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
