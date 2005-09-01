@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.9.1
-Release:      20050616
+Version:      0.9.2
+Release:      20050901
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
