@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      1.8.31
-Release:      20050717
+Version:      1.8.32
+Release:      20050901
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
