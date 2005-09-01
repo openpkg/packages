@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0rc5
-Release:      20050601
+Release:      20050901
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
@@ -70,8 +70,7 @@ AutoReqProv:  no
     #   fix paths
     %{l_shtool} subst \
         -e 's;^#!/.*$;#!%{l_prefix}/bin/perl;' \
-        -e 's;^\(use lib qw(\)[^)]*rrdtool[^)]*\()\;.*\)$;\1%{l_prefix}/lib\2;' \
-        -e 's;^\(use lib qw(\)[^)]*smokeping[^)]*\()\;.*\)$;\1%{l_prefix}/lib/smokeping\2;' \
+        -e 's;^\(use lib qw(\)[^)]*rrdtool[^)]*\()\;.*\)$;\1%{l_prefix}/lib/smokeping\2;' \
         -e 's;^\(Smokeping::main("\).*\(")\;\)$;\1%{l_prefix}/etc/smokeping/smokeping.conf\2;' \
         -e 's;^\(Smokeping::cgi("\).*\(")\;\)$;\1%{l_prefix}/etc/smokeping/smokeping.conf\2;' \
         bin/smokeping.dist \
