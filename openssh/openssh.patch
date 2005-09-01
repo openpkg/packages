@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2005-02-26 00:12:38 +0100
-+++ Makefile.in	2005-03-09 19:57:49 +0100
+--- Makefile.in.orig	2005-05-29 09:22:29 +0200
++++ Makefile.in	2005-09-01 20:04:23 +0200
 @@ -230,7 +230,7 @@
  	-rm -rf autom4te.cache
  	(cd scard && $(MAKE) -f Makefile.in distprep)
@@ -12,7 +12,7 @@ Index: Makefile.in
  
 Index: auth-pam.h
 --- auth-pam.h.orig	2004-09-11 14:17:26 +0200
-+++ auth-pam.h	2005-03-09 19:56:10 +0100
++++ auth-pam.h	2005-09-01 20:04:23 +0200
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -22,26 +22,11 @@ Index: auth-pam.h
  #endif
  
  void start_pam(Authctxt *);
-Index: openbsd-compat/fake-rfc2553.h
---- openbsd-compat/fake-rfc2553.h.orig	2005-02-11 08:32:13 +0100
-+++ openbsd-compat/fake-rfc2553.h	2005-03-09 19:56:10 +0100
-@@ -115,7 +115,11 @@
- 
- #ifndef EAI_NODATA
- # define EAI_NODATA	1
-+#endif
-+#ifndef EAI_MEMORY
- # define EAI_MEMORY	2
-+#endif
-+#ifndef EAI_NONAME
- # define EAI_NONAME	3
- # define EAI_SYSTEM	4
- #endif
 Index: version.h
---- version.h.orig	2005-03-09 01:00:43 +0100
-+++ version.h	2005-03-09 19:57:28 +0100
+--- version.h.orig	2005-08-31 11:47:07 +0200
++++ version.h	2005-09-01 20:04:23 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_4.0"
+ #define SSH_VERSION	"OpenSSH_4.2"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE

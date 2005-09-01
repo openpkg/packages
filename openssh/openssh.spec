@@ -25,7 +25,7 @@
 #   FIXME: rse: with_ldap currently broken due to upgrades
 
 #   package versions
-%define       V_base        4.1
+%define       V_base        4.2
 %define       V_portable    p1
 %define       V_watchdog    4.0p1
 %define       V_ldap_base   3.7.1p2
@@ -44,7 +44,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20050812
+Release:      20050901
 
 #   package options
 %option       with_fsl          yes

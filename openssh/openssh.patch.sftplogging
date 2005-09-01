@@ -1,6 +1,6 @@
 Index: servconf.c
---- servconf.c.orig	2005-03-14 13:08:12 +0100
-+++ servconf.c	2005-05-29 10:05:23 +0200
+--- servconf.c.orig	2005-08-12 14:11:37 +0200
++++ servconf.c	2005-09-01 20:09:58 +0200
 @@ -102,6 +102,15 @@
  	options->authorized_keys_file2 = NULL;
  	options->num_accept_env = 0;
@@ -65,16 +65,16 @@ Index: servconf.c
  #ifdef USE_PAM
  	{ "usepam", sUsePAM },
  #else
-@@ -441,6 +477,8 @@
- 	int *intptr, value, i, n;
+@@ -442,6 +478,8 @@
  	ServerOpCodes opcode;
  	u_short port;
+ 	u_int i;
 + 	unsigned int umaskvalue = 0;
 + 	char *umaskptr;
  
  	cp = line;
  	arg = strdelim(&cp);
-@@ -902,6 +940,58 @@
+@@ -928,6 +966,58 @@
  	case sBanner:
  		charptr = &options->banner;
  		goto parse_filename;
@@ -135,7 +135,7 @@ Index: servconf.c
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
 --- servconf.h.orig	2005-01-20 00:57:56 +0100
-+++ servconf.h	2005-05-29 10:05:23 +0200
++++ servconf.h	2005-09-01 20:09:17 +0200
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -171,9 +171,9 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
---- session.c.orig	2005-04-21 11:50:55 +0200
-+++ session.c	2005-05-29 10:05:23 +0200
-@@ -112,6 +112,15 @@
+--- session.c.orig	2005-08-31 18:59:49 +0200
++++ session.c	2005-09-01 20:09:17 +0200
+@@ -113,6 +113,15 @@
  
  static int is_child = 0;
  
@@ -189,7 +189,7 @@ Index: session.c
  /* Name and directory of socket for authentication agent forwarding. */
  static char *auth_sock_name = NULL;
  static char *auth_sock_dir = NULL;
-@@ -982,6 +991,7 @@
+@@ -984,6 +993,7 @@
  	env = xmalloc(envsize * sizeof(char *));
  	env[0] = NULL;
  
@@ -197,7 +197,7 @@ Index: session.c
  #ifdef HAVE_CYGWIN
  	/*
  	 * The Windows environment contains some setting which are
-@@ -1142,6 +1152,67 @@
+@@ -1144,6 +1154,67 @@
  		child_set_env(&env, &envsize, SSH_AUTHSOCKET_ENV_NAME,
  		    auth_sock_name);
  
@@ -267,7 +267,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2003-10-15 07:50:43 +0200
-+++ sftp-server.8	2005-05-29 10:05:23 +0200
++++ sftp-server.8	2005-09-01 20:09:17 +0200
 @@ -41,6 +41,20 @@
  .Cm Subsystem
  option.
@@ -290,8 +290,8 @@ Index: sftp-server.8
  for more information.
  .Sh SEE ALSO
 Index: sftp-server.c
---- sftp-server.c.orig	2004-07-17 06:07:42 +0200
-+++ sftp-server.c	2005-05-29 10:05:23 +0200
+--- sftp-server.c.orig	2005-06-17 04:59:35 +0200
++++ sftp-server.c	2005-09-01 20:09:17 +0200
 @@ -31,6 +31,13 @@
  #define get_string(lenp)		buffer_get_string(&iqueue, lenp);
  #define TRACE				debug
@@ -348,7 +348,7 @@ Index: sftp-server.c
  		send_status(id, status);
  }
 @@ -483,10 +503,13 @@
- 			} else if (ret == len) {
+ 			} else if ((size_t)ret == len) {
  				status = SSH2_FX_OK;
  			} else {
 +				if ( permit_logging == 1 )
@@ -634,9 +634,9 @@ Index: sftp-server.c
  			} else if (len < 0) {
  				error("read error");
 Index: sshd_config.5
---- sshd_config.5.orig	2005-03-31 13:33:51 +0200
-+++ sshd_config.5	2005-05-29 10:05:23 +0200
-@@ -421,6 +421,10 @@
+--- sshd_config.5.orig	2005-07-26 13:54:57 +0200
++++ sshd_config.5	2005-09-01 20:09:17 +0200
+@@ -426,6 +426,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
  Logging with a DEBUG level violates the privacy of users and is not recommended.
@@ -647,7 +647,7 @@ Index: sshd_config.5
  .It Cm MACs
  Specifies the available MAC (message authentication code) algorithms.
  The MAC algorithm is used in protocol version 2
-@@ -580,6 +584,37 @@
+@@ -585,6 +589,37 @@
  .It Cm ServerKeyBits
  Defines the number of bits in the ephemeral protocol version 1 server key.
  The minimum value is 512, and the default is 768.
@@ -686,8 +686,8 @@ Index: sshd_config.5
  Specifies whether
  .Nm sshd
 Index: sshd_config
---- sshd_config.orig	2005-01-20 00:57:56 +0100
-+++ sshd_config	2005-05-29 10:05:23 +0200
+--- sshd_config.orig	2005-07-26 13:54:57 +0200
++++ sshd_config	2005-09-01 20:09:17 +0200
 @@ -102,3 +102,14 @@
  
  # override default of no subsystems
