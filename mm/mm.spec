@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      BSD
-Version:      1.3.1
-Release:      20050615
+Version:      1.4.0
+Release:      20050902
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
