@@ -346,6 +346,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_xml}" == "yes"
         --enable-xml \
+        --enable-libxml \
         --with-libxml-dir=%{l_prefix} \
 %else
         --disable-xml \
