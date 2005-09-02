@@ -51,7 +51,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.15.1
 %define       V_bash     3.0
-%define       V_uuid     1.2.1
+%define       V_uuid     1.3.0
 %define       V_config   20050706
 
 #   package information
