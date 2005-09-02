@@ -32,12 +32,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      MIT/X11-style
-Version:      1.2.1
-Release:      20050830
+Version:      1.3.0
+Release:      20050902
 
 #   package options
 %option       with_dce  no
+%option       with_cxx  no
 %option       with_perl no
+%option       with_php  no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
@@ -47,20 +49,30 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20050615
 PreReq:       OpenPKG, openpkg >= 20050615
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc
+%endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
+%endif
+%if "%{with_php}" == "yes"
+BuildPreReq:  php, autoconf, libtool
+PreReq:       php
 %endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    OSSP uuid is a ISO-C application programming interface (API) and
-    corresponding command line interface (CLI) for the generation of DCE
-    1.1, ISO/IEC 11578:1996 and RFC 4122 compliant Universally Unique
-    Identifier (UUID). It supports DCE 1.1 variant UUIDs of version 1
-    (time and node based), version 3 (name based) and version 4 (random
-    number based).
+    OSSP uuid is a ISO-C:1999 application programming interface (API)
+    and corresponding command line interface (CLI) for the generation
+    of DCE 1.1, ISO/IEC 11578:1996 and RFC 4122 compliant Universally
+    Unique Identifier (UUID). It supports DCE 1.1 variant UUIDs of
+    version 1 (time and node based), version 3 (name based, MD5),
+    version 4 (random number based) and version 5 (name based, SHA-1).
+    Additional API bindings are provided for the languages ISO-C++:1998,
+    Perl:5 and PHP:4/5. Optional backward compatibility exists for the
+    ISO-C DCE-1.1 and Perl Data::UUID APIs.
 
     UUIDs are 128 bit numbers which are intended to have a high
     likelihood of uniqueness over space and time and are computationally
@@ -79,7 +91,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
@@ -88,6 +99,12 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
 %if "%{with_dce}" == "yes"
         --with-dce \
+%endif
+%if "%{with_cxx}" == "yes"
+        --with-cxx \
+%endif
+%if "%{with_php}" == "yes"
+        --with-php \
 %endif
         --disable-shared
     %{l_make} %{l_mflags -O}
