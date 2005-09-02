@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Artistic
-Version:      2.5.2
-Release:      20050826
+Version:      2.5.3
+Release:      20050902
 
 #   list of sources
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz
