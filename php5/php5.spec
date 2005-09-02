@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      5.0.4
-Release:      20050901
+Release:      20050902
 
 #   package options
 %option       with_calendar      no
@@ -77,6 +77,8 @@ Release:      20050901
 %if "%{with_pear}" == "yes"
 %undefine     with_xml
 %define       with_xml           yes
+%undefine     with_pcre
+%define       with_pcre          yes
 %endif
 %if "%{with_freetype}" == "yes"
 %undefine     with_gd
