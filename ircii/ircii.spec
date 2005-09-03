@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20050606
+Release:      20050903
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   post-adjust installation installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/irc-%{version}
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/irc
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/ircII.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/irc.1
