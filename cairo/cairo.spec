@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
-Version:      0.9.2
-Release:      20050820
+Version:      1.0.0
+Release:      20050903
 
 #   package options
 %option       with_pdf   yes
@@ -42,8 +42,7 @@ Release:      20050820
 %option       with_x11   yes
 
 #   list of sources
-Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
-Patch0:       cairo.patch
+Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,13 +81,12 @@ AutoReqProv:  no
 %track
     prog cairo = {
         version   = %{version}
-        url       = http://cairographics.org/snapshots/
+        url       = http://cairographics.org/releases/
         regex     = cairo-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst \
