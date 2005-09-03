@@ -1,0 +1,16 @@
+##
+##  fsl.snort -- OSSP fsl configuration
+##
+
+ident (snort)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/snort/snort.log",
+            perm=0644
+        )
+    }
+};
+

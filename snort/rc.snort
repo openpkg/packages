@@ -12,6 +12,8 @@
     snort_log_numfiles="10"
     snort_log_minsize="1M"
     snort_log_complevel="9"
+    snort_update_time="once"
+    snort_update_source="file://@l_prefix@/share/snort/rules.tar.gz"
 
 %common
     snort_cfgfile="@l_prefix@/etc/snort/snort.conf"
@@ -20,6 +22,9 @@
     snort_pidfile="$snort_piddir/snort_${snort_if}.pid"
     snort_signal () {
         [ -f $snort_pidfile ] && kill -$1 `cat $snort_pidfile`
+    }
+    snort_update () {
+        @l_prefix@/sbin/snort-update "$snort_update_source"
     }
 
 %status -u @l_susr@ -o
@@ -61,12 +66,27 @@
     rcService snort active no  && exit 0
     rc snort stop start
 
-%daily -u @l_susr@
+%hourly -u @l_rusr@
     rcService snort enable yes || exit 0
+    if [ ".$snort_update_time" = .hourly ]; then
+        snort_update || exit $?
+    fi
+
+%daily -u @l_rusr@
+    rcService snort enable yes || exit 0
+    if [ ".$snort_update_time" = .daily ]; then
+        snort_update || exit $?
+    fi
     shtool rotate -f \
         -n ${snort_log_numfiles} -s ${snort_log_minsize} -d \
         -z ${snort_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${snort_log_prolog}" \
         -E "${snort_log_epilog}; rc snort reload" \
         $snort_logdir/snort.alert.log
+
+%weekly -u @l_rusr@
+    rcService snort enable yes || exit 0
+    if [ ".$snort_update_time" = .weekly ]; then
+        snort_update || exit $?
+    fi
 
