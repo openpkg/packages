@@ -18,6 +18,7 @@ Kwiki::Widgets
 Kwiki::Icons::Crystal
 Kwiki::Archive::Rcs
 Kwiki::Revisions
+Kwiki::PrinterFriendly
 Kwiki::Diff
 Kwiki::Search
 Kwiki::NewPage
@@ -42,6 +43,9 @@ Kwiki::Cache
 #Kwiki::PageStats
 #Kwiki::Purple
 #Kwiki::Footnote
+#Kwiki::Keywords
+#Kwiki::ListPages
+#Kwiki::Blog
 
 #   Additional WAFL Syntax Extensions
 #Kwiki::GoogleLink
@@ -74,6 +78,7 @@ Kwiki::Cache
 #Kwiki::SpamWhitelist
 #Kwiki::PagePrivacy
 #Kwiki::User::Remote
+#Kwiki::UserName::Cookie
 #Kwiki::Edit::RequireUserName
 #Kwiki::AuthorOnlyPageEditing
 #Kwiki::Scode
@@ -86,6 +91,9 @@ Kwiki::Cache
 #Kwiki::Theme::ColumnLayout
 #Kwiki::Theme::TabNav
 #Kwiki::Theme::HLB
+#Kwiki::Theme::CPB
+#Kwiki::Theme::JustContent
+#Kwiki::Theme::Selectable
 #Kwiki::Icons::Gnome
 #Kwiki::Toolbar::List
 #Kwiki::NavigationToolbar
