@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      LGPL
 Version:      1.10
-Release:      20050727
+Release:      20050903
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -80,7 +80,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
