@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.6.3
-Release:      20050822
+Version:      2.6.4
+Release:      20050904
 
 #   package options
 %option       with_gui  yes
@@ -108,7 +108,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        mlnet ed2k_hash get_range make_torrent subconv \
+        mlnet mld_hash get_range make_torrent subconv \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 %if "%{with_gui}" == "yes"
     %{l_shtool} install -c -s -m 755 \
