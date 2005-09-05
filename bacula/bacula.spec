@@ -25,7 +25,7 @@
 #   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
-%define       V_bacula     1.37.37
+%define       V_bacula     1.37.38
 %define       V_doc        20050823
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20050826
+Release:      20050905
 
 #   package options
 %option       with_server       yes
@@ -55,7 +55,7 @@ Release:      20050826
 %option       with_traymonitor  no
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/bacula/bacula-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/bacula/bacula-%{version}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bacula/bacula-doc-%{V_doc}.tar.gz
 Source2:      rc.bacula
 Source3:      bexec.sh
