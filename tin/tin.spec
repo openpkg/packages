@@ -37,7 +37,7 @@ Class:        BASE
 Group:        News
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20050905
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2

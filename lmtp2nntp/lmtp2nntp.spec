@@ -33,12 +33,13 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.3.0
-Release:      20050615
+Release:      20050905
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
 Source1:      rc.lmtp2nntp
 Source2:      lmtp2nntp.conf
+Patch0:       lmtp2nntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     for i in . ./lib_ex/shtool ./lib_l2/shtool ./lib_pcre/shtool ./lib_popt/shtool ./lib_sa/shtool ./lib_str/shtool ./lib_tai/shtool ./lib_val/shtool ./lib_var/shtool; do cp %{l_shtool} $i; done
 
 %build

@@ -1,0 +1,79 @@
+Security Fix (CAN-2005-2491, partially only)
+
+Index: lib_pcre/pcre.c
+--- lib_pcre/pcre.c.orig	2004-04-22 10:52:11 +0200
++++ lib_pcre/pcre.c	2005-09-05 15:38:37 +0200
+@@ -716,12 +716,23 @@
+ 
+ while ((cd->ctypes[*p] & ctype_digit) != 0) min = min * 10 + *p++ - '0';
+ 
++if (min < 0 || min > 65535)
++  {
++  *errorptr = ERR5;
++  return p;
++  }
++
+ if (*p == '}') max = min; else
+   {
+   if (*(++p) != '}')
+     {
+     max = 0;
+     while((cd->ctypes[*p] & ctype_digit) != 0) max = max * 10 + *p++ - '0';
++    if (max < 0 || max > 65535)
++      {
++      *errorptr = ERR5;
++      return p;
++      }
+     if (max < min)
+       {
+       *errorptr = ERR4;
+Index: lib_l2/l2_ut_pcre.c
+--- lib_l2/l2_ut_pcre.c.orig	2003-01-28 10:10:39 +0100
++++ lib_l2/l2_ut_pcre.c	2005-09-05 16:22:43 +0200
+@@ -674,6 +674,10 @@
+ 
+ 	while ((cd->ctypes[*p] & ctype_digit) != 0)
+ 		min = min * 10 + *p++ - '0';
++	if (min < 0 || min > 65535) {
++	    *errorptr = ERR5;
++	    return p;
++	}
+ 
+ 	if (*p == '}')
+ 		max = min;
+@@ -682,6 +686,10 @@
+ 			max = 0;
+ 			while ((cd->ctypes[*p] & ctype_digit) != 0)
+ 				max = max * 10 + *p++ - '0';
++			if (max < 0 || max > 65535) {
++			    *errorptr = ERR5;
++			    return p;
++			}
+ 			if (max < min) {
+ 				*errorptr = ERR4;
+ 				return p;
+Index: lib_str/str_pcre.c
+--- lib_str/str_pcre.c.orig	2003-01-28 10:10:39 +0100
++++ lib_str/str_pcre.c	2005-09-05 16:22:43 +0200
+@@ -674,6 +674,10 @@
+ 
+ 	while ((cd->ctypes[*p] & ctype_digit) != 0)
+ 		min = min * 10 + *p++ - '0';
++	if (min < 0 || min > 65535) {
++	    *errorptr = ERR5;
++	    return p;
++	}
+ 
+ 	if (*p == '}')
+ 		max = min;
+@@ -682,6 +686,10 @@
+ 			max = 0;
+ 			while ((cd->ctypes[*p] & ctype_digit) != 0)
+ 				max = max * 10 + *p++ - '0';
++			if (max < 0 || max > 65535) {
++			    *errorptr = ERR5;
++			    return p;
++			}
+ 			if (max < min) {
+ 				*errorptr = ERR4;
+ 				return p;
