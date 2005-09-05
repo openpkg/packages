@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.52
-Release:      20050701
+Release:      20050905
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -53,6 +53,7 @@ Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{versi
 Source1:      rc.exim
 Source2:      exim.conf
 Source3:      aliases
+Patch0:       exim.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,6 +105,7 @@ Conflicts:    postfix, sendmail, ssmtp
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;STRING_UNKNOWN;"unknown";g' \
         src/smtp_in.c
