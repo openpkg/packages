@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Text
 License:      MIT/BSD-style
 Version:      0.9.10
-Release:      20050615
+Release:      20050905
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz
+Patch0:       str.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     cp %{l_shtool} .
 
 %build

@@ -26,3 +26,35 @@ Index: wml_common/gd/Makefile.PL.in
      # Uncomment the line below if you're using a perl compiled
      # for fastCGI (http://www.fastcgi.com/).
      # 'DEFINE'	=> '-DFCGI'
+
+-----------------------------------------------------------------------------
+
+Security Fix (CAN-2005-2491, partially)
+
+Index: wml_backend/p2_mp4h/pcre/pcre.c
+--- wml_backend/p2_mp4h/pcre/pcre.c.orig	2002-06-15 23:24:09 +0200
++++ wml_backend/p2_mp4h/pcre/pcre.c	2005-09-05 16:53:43 +0200
+@@ -716,12 +716,23 @@
+ 
+ while ((cd->ctypes[*p] & ctype_digit) != 0) min = min * 10 + *p++ - '0';
+ 
++if (min < 0 || min > 65535)
++  {
++  *errorptr = ERR5;
++  return p;
++  }
++
+ if (*p == '}') max = min; else
+   {
+   if (*(++p) != '}')
+     {
+     max = 0;
+     while((cd->ctypes[*p] & ctype_digit) != 0) max = max * 10 + *p++ - '0';
++    if (max < 0 || max > 65535)
++      {
++      *errorptr = ERR5;
++      return p;
++      }
+     if (max < min)
+       {
+       *errorptr = ERR4;
