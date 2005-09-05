@@ -10,8 +10,6 @@ Index: wml_aux/iselect/Makefile.in
  LDFLAGS = @LDFLAGS@
  LIBS    = @LIBS@
  debug   = @debug@
-Index: wml_aux/tidy/Makefile
-sed: -e expression #1, char 23: unknown option to `s'
 Index: wml_common/gd/Makefile.PL.in
 --- wml_common/gd/Makefile.PL.in.orig	2000-03-12 17:22:30 +0100
 +++ wml_common/gd/Makefile.PL.in	2005-06-13 11:51:23 +0200
