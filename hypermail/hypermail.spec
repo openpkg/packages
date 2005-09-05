@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      Open Source
 Version:      2.1.8
-Release:      20050218
+Release:      20050905
 
 #   list of sources
 Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz
