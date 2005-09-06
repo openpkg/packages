@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      PHP
-Version:      5.0.4
-Release:      20050902
+Version:      5.0.5
+Release:      20050906
 
 #   package options
 %option       with_calendar      no
@@ -444,7 +444,7 @@ AutoReqProv:  no
         -e 's;/include/php;/include/php5;g' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/phpize \
         $RPM_BUILD_ROOT%{l_prefix}/bin/php-config
-    for bin in php php-config phpextdist phpize; do
+    for bin in php php-config phpize; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
             $RPM_BUILD_ROOT%{l_prefix}/bin/`echo $bin | sed -e 's;^php;php5;'`
     done
