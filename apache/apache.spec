@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050902
+Release:      20050907
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -211,6 +211,7 @@ Patch0:       apache.patch
 Patch1:       apache.patch.modowa
 Patch2:       apache.patch.php
 Patch3:       http://www.hardened-php.net/hardened-php-%{V_mod_php_hardened}.patch.gz
+Patch4:       apache.patch.suphp
 
 #   build information
 Prefix:       %{l_prefix}
@@ -567,6 +568,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_suphp}" == "yes"
     %setup -q -T -D -a 17
+    %patch -p0 -d suphp-%{V_suphp} -P 4
 %endif
 %if "%{with_mod_security}" == "yes"
     %setup -q -T -D -a 18
@@ -999,6 +1001,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --sysconfdir=%{l_prefix}/etc/apache \
           --with-apxs="" \
           --with-apache-user=%{with_suphp_caller} \
           --with-php=%{with_suphp_phpcgi} \
@@ -1231,6 +1234,12 @@ AutoReqProv:  no
     ( cd suphp-%{V_suphp}
       %{l_shtool} install -c -s -m 711 \
           src/suphp $RPM_BUILD_ROOT%{l_prefix}/sbin/
+      %{l_shtool} install -c -m 644 \
+          -e 's;^\(logfile=\).*;\1%{l_prefix}/var/apache/log/suphp.log;' \
+          -e 's;^\(webserver_user=\).*;\1%{with_suphp_caller};' \
+          -e 's;/usr/bin/php;%{with_suphp_phpcgi};' \
+          doc/suphp.conf-example \
+          $RPM_BUILD_ROOT%{l_prefix}/etc/apache/suphp.conf
     ) || exit $?
 %endif
 
