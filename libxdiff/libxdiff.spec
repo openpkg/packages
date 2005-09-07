@@ -25,15 +25,15 @@
 #   package information
 Name:         libxdiff
 Summary:      Binary and Text Difference/Patch Library
-URL:          http://www.libxdiff.org/
+URL:          http://www.xmailserver.org/xdiff-lib.html
 Vendor:       Davide Libenzi
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      LGPL
-Version:      0.10
-Release:      20050501
+Version:      0.12
+Release:      20050907
 
 #   list of sources
 Source0:      http://www.xmailserver.org/libxdiff-%{version}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n libxdiff
+    %setup -q
 
 %build
     CC="%{l_cc}" \
