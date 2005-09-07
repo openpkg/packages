@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_mimedefang    2.52
+%define       V_mimedefang    2.53
 
 #   package information
 Name:         mimedefang
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_mimedefang}
-Release:      20050602
+Release:      20050907
 
 #   package options
 %option       with_clamav    no
