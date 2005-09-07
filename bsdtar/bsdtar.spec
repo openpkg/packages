@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      1.02.030
-Release:      20050810
+Version:      1.02.032
+Release:      20050907
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/bsdtar-%{version}.tar.gz
