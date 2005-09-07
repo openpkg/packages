@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      1.19.1
-Release:      20050207
+Version:      1.19.2
+Release:      20050907
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
+Patch0:       groff.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's/s,@g@,$g,;t t/s,@g@,,;t t/' \
         configure

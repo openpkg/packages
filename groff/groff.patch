@@ -1,0 +1,20 @@
+Index: src/devices/xditview/Makefile.sub
+--- src/devices/xditview/Makefile.sub.orig	2004-11-25 08:17:00 +0100
++++ src/devices/xditview/Makefile.sub	2005-09-07 10:45:14 +0200
+@@ -37,11 +37,11 @@
+ 	$(SHELL) $(srcdir)/ad2c $(srcdir)/GXditview.ad >GXditview-ad.h
+ 
+ install_data: $(srcdir)/GXditview.ad
+-	-test -d $(appresdir) || $(mkinstalldirs) $(appresdir)
+-	if test -f $(appresdir)/GXditview; then \
+-	  mv $(appresdir)/GXditview $(appresdir)/GXditview.old; \
+-	fi
+-	$(INSTALL_DATA) $(srcdir)/GXditview.ad $(appresdir)/GXditview
++#	-test -d $(appresdir) || $(mkinstalldirs) $(appresdir)
++#	if test -f $(appresdir)/GXditview; then \
++#	  mv $(appresdir)/GXditview $(appresdir)/GXditview.old; \
++#	fi
++#	$(INSTALL_DATA) $(srcdir)/GXditview.ad $(appresdir)/GXditview
+ 
+ uninstall_sub:
+ 	-rm -f $(appresdir)/GXditview
