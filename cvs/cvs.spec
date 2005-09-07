@@ -29,7 +29,7 @@
 #   package information
 Name:         cvs
 Summary:      Concurrent Versions Systems (CVS)
-URL:          http://www.cvshome.org/
+URL:          http://www.nongnu.org/cvs/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050612
+Release:      20050907
 
 #   package options
 %option       with_fsl         yes
@@ -45,7 +45,7 @@ Release:      20050612
 %option       with_rse_cvsuser cvs
 
 #   list of sources
-Source0:      https://ccvs.cvshome.org/files/documents/19/610/cvs-%{V_cvs}.tar.bz2
+Source0:      ftp://ftp.gnu.org/non-gnu/cvs/cvs-%{V_cvs}.tar.bz2
 Source1:      ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/cvslock-%{V_cvslock}.tar.gz
 Source2:      rc.cvs
 Source3:      fsl.cvs
@@ -84,10 +84,9 @@ AutoReqProv:  no
 
 %track
     prog cvs = {
-        disabled
-        comment   = "uses https:// URL now which is not supported by vcheck"
+        comment   = "rse: new versions require porting of the large RSE patch set by RSE itself"
         version   = %{version}
-        url       = http://ccvs.cvshome.org/servlets/ProjectDownloadList
+        url       = ftp://ftp.gnu.org/non-gnu/cvs/
         regex     = cvs-(__VER__)\.tar\.bz2
     }
     prog cvs:cvslock = {
