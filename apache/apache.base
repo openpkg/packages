@@ -239,6 +239,7 @@ DefaultType text/plain
 <IfModule mod_suphp.c>
     suPHP_Engine      on
     suPHP_ConfigPath  @l_prefix@/etc/php
+    suPHP_AddHandler  x-httpd-php
     AddHandler        x-httpd-php .suphp
 </IfModule>
 

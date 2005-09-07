@@ -1078,7 +1078,7 @@ AutoReqProv:  no
       libs="$libs -limap -lmodphp4 -limap"
 %endif
 %if "%{with_suphp}" == "yes"
-      cflags="$cflags -DPATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
+      cflags="$cflags -DSUPHP_PATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
 %endif
       CC="%{l_cc}" \
       CFLAGS="$cflags" \
