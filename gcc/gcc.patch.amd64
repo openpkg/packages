@@ -1,0 +1,5406 @@
+--- libstdc++-v3/configure.orig	2005-02-01 07:29:28.000000000 +0100
++++ libstdc++-v3/configure	2005-09-07 17:08:06.000000000 +0200
+@@ -1582,13 +1582,8 @@
+ # Handy for debugging:
+ #AC_MSG_NOTICE($build / $host / $target / $host_alias / $target_alias); sleep 5
+ 
+-if test "$build" != "$host"; then
+-  # We are being configured with some form of cross compiler.
+-  GLIBCXX_IS_NATIVE=false
+-
+-else
+-  GLIBCXX_IS_NATIVE=true
+-fi
++#Steve: fix for linux amd64
++GLIBCXX_IS_NATIVE=true
+ 
+ # Sets up automake.  Must come after AC_CANONICAL_SYSTEM.  Each of the
+ # following is magically included in AUTOMAKE_OPTIONS in each Makefile.am.
+@@ -4522,11 +4517,6 @@
+ ac_link='$CC -o conftest$ac_exeext $CFLAGS $CPPFLAGS $LDFLAGS conftest.$ac_ext $LIBS >&5'
+ ac_compiler_gnu=$ac_cv_c_compiler_gnu
+ 
+-     if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -6084,11 +6074,6 @@
+ else
+   ac_func_search_save_LIBS=$LIBS
+ ac_cv_search_gettext=no
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -6144,11 +6129,6 @@
+ if test "$ac_cv_search_gettext" = no; then
+   for ac_lib in intl; do
+     LIBS="-l$ac_lib  $ac_func_search_save_LIBS"
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -8266,11 +8246,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -8424,11 +8399,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -8611,11 +8581,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -8801,11 +8766,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -8988,11 +8948,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -9178,11 +9133,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -9365,11 +9315,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -9551,11 +9496,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -9734,11 +9674,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -9920,11 +9855,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -10103,11 +10033,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -10293,11 +10218,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -10480,11 +10400,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -10670,11 +10585,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -10857,11 +10767,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11043,11 +10948,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11226,11 +11126,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11420,11 +11315,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11601,11 +11491,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11790,11 +11675,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -11977,11 +11857,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -12167,11 +12042,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -12354,11 +12224,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -12544,11 +12409,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -12731,11 +12591,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -12917,11 +12772,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -13100,11 +12950,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -13290,11 +13135,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -13477,11 +13317,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -13663,11 +13498,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -13846,11 +13676,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14032,11 +13857,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14215,11 +14035,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14401,11 +14216,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14584,11 +14394,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14770,11 +14575,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -14953,11 +14753,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -15143,11 +14938,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -15330,11 +15120,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -15520,11 +15305,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -15707,11 +15487,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -15893,11 +15668,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -16076,11 +15846,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -16262,11 +16027,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -16445,11 +16205,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -16635,11 +16390,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -16822,11 +16572,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17008,11 +16753,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17191,11 +16931,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17381,11 +17116,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17568,11 +17298,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17762,11 +17487,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -17943,11 +17663,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -18132,11 +17847,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -18319,11 +18029,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -18509,11 +18214,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -18696,11 +18396,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -18882,11 +18577,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -19065,11 +18755,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -19251,11 +18936,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -19434,11 +19114,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -19624,11 +19299,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -19811,11 +19481,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20001,11 +19666,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20188,11 +19848,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20374,11 +20029,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20557,11 +20207,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20743,11 +20388,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -20926,11 +20566,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -21112,11 +20747,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -21295,11 +20925,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -21481,11 +21106,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -21664,11 +21284,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -21854,11 +21469,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22041,11 +21651,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22231,11 +21836,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22418,11 +22018,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22604,11 +22199,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22787,11 +22377,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -22973,11 +22558,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -23156,11 +22736,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -23346,11 +22921,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -23533,11 +23103,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -23719,11 +23284,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -23902,11 +23462,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -24092,11 +23647,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -24279,11 +23829,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -24474,11 +24019,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -24655,11 +24195,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -24848,11 +24383,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25029,11 +24559,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25215,11 +24740,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25363,11 +24883,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25511,11 +25026,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25659,11 +25169,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25807,11 +25312,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -25956,11 +25456,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26104,11 +25599,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26252,11 +25742,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26401,11 +25886,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26549,11 +26029,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26697,11 +26172,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26846,11 +26316,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -26994,11 +26459,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27142,11 +26602,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27219,11 +26674,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27293,11 +26743,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27403,11 +26848,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27513,11 +26953,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -27624,11 +27059,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -28224,11 +27654,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -28385,11 +27810,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -28502,11 +27922,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -28913,11 +28328,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -28994,11 +28404,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -29215,11 +28620,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -29398,11 +28798,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -29659,11 +29054,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -29727,11 +29117,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -29787,11 +29172,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -30012,11 +29392,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -30153,11 +29528,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -30373,11 +29743,6 @@
+ if test "${ac_cv_val_LC_MESSAGES+set}" = set; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -30657,11 +30022,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -31367,11 +30727,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -31525,11 +30880,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -31712,11 +31062,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -31902,11 +31247,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -32089,11 +31429,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -32279,11 +31614,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -32466,11 +31796,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -32652,11 +31977,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -32835,11 +32155,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33021,11 +32336,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33204,11 +32514,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33394,11 +32699,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33581,11 +32881,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33771,11 +33066,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -33958,11 +33248,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -34144,11 +33429,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -34327,11 +33607,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -34521,11 +33796,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -34702,11 +33972,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -34891,11 +34156,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -35078,11 +34338,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -35268,11 +34523,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -35455,11 +34705,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -35645,11 +34890,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -35832,11 +35072,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36018,11 +35253,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36201,11 +35431,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36391,11 +35616,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36578,11 +35798,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36764,11 +35979,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -36947,11 +36157,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -37133,11 +36338,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -37316,11 +36516,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -37502,11 +36697,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -37685,11 +36875,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -37871,11 +37056,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38054,11 +37234,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38244,11 +37419,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38431,11 +37601,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38621,11 +37786,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38808,11 +37968,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -38994,11 +38149,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -39177,11 +38327,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -39363,11 +38508,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -39546,11 +38686,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -39736,11 +38871,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -39923,11 +39053,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -40109,11 +39234,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -40292,11 +39412,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -40482,11 +39597,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -40669,11 +39779,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -40863,11 +39968,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41044,11 +40144,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41233,11 +40328,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41420,11 +40510,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41610,11 +40695,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41797,11 +40877,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -41983,11 +41058,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -42166,11 +41236,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -42352,11 +41417,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -42535,11 +41595,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -42725,11 +41780,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -42912,11 +41962,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -43102,11 +42147,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -43289,11 +42329,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -43475,11 +42510,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -43658,11 +42688,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -43844,11 +42869,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44027,11 +43047,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44213,11 +43228,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44396,11 +43406,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44582,11 +43587,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44765,11 +43765,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -44955,11 +43950,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -45142,11 +44132,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -45332,11 +44317,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -45519,11 +44499,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -45705,11 +44680,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -45888,11 +44858,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46074,11 +45039,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46257,11 +45217,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46447,11 +45402,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46634,11 +45584,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46820,11 +45765,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47003,11 +45943,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47193,11 +46128,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47380,11 +46310,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47575,11 +46500,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47756,11 +46676,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -47949,11 +46864,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48130,11 +47040,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48316,11 +47221,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48464,11 +47364,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48612,11 +47507,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48760,11 +47650,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -48908,11 +47793,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49057,11 +47937,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49205,11 +48080,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49353,11 +48223,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49502,11 +48367,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49650,11 +48510,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49798,11 +48653,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -49947,11 +48797,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50095,11 +48940,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50243,11 +49083,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50320,11 +49155,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50394,11 +49224,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50504,11 +49329,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50614,11 +49434,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -50725,11 +49540,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -51325,11 +50135,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -51486,11 +50291,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -51603,11 +50403,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52014,11 +50809,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52095,11 +50885,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52316,11 +51101,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52499,11 +51279,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52760,11 +51535,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52828,11 +51598,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -52888,11 +51653,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -53113,11 +51873,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -53629,11 +52384,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -53787,11 +52537,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -53974,11 +52719,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -54164,11 +52904,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -54351,11 +53086,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -54541,11 +53271,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -54728,11 +53453,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -54914,11 +53634,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -55097,11 +53812,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -55283,11 +53993,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -55466,11 +54171,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -55656,11 +54356,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -55843,11 +54538,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56033,11 +54723,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56220,11 +54905,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56406,11 +55086,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56589,11 +55264,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56783,11 +55453,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -56964,11 +55629,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -57153,11 +55813,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -57340,11 +55995,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -57530,11 +56180,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -57717,11 +56362,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -57907,11 +56547,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -58094,11 +56729,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -58280,11 +56910,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -58463,11 +57088,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -58653,11 +57273,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -58840,11 +57455,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59026,11 +57636,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59209,11 +57814,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59395,11 +57995,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59578,11 +58173,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59764,11 +58354,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -59947,11 +58532,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -60133,11 +58713,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -60316,11 +58891,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -60506,11 +59076,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -60693,11 +59258,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -60883,11 +59443,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61070,11 +59625,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61256,11 +59806,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61439,11 +59984,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61625,11 +60165,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61808,11 +60343,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -61998,11 +60528,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -62185,11 +60710,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -62371,11 +60891,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -62554,11 +61069,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -62744,11 +61254,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -62931,11 +61436,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -63125,11 +61625,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -63306,11 +61801,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -63495,11 +61985,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -63682,11 +62167,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -63872,11 +62352,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64059,11 +62534,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64245,11 +62715,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64428,11 +62893,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64614,11 +63074,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64797,11 +63252,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -64987,11 +63437,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -65174,11 +63619,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -65364,11 +63804,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -65551,11 +63986,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -65737,11 +64167,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -65920,11 +64345,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -66106,11 +64526,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -66289,11 +64704,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -66475,11 +64885,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -66658,11 +65063,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -66844,11 +65244,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67027,11 +65422,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67217,11 +65607,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67404,11 +65789,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67594,11 +65974,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67781,11 +66156,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -67967,11 +66337,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -68150,11 +66515,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -68336,11 +66696,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -68519,11 +66874,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -68709,11 +67059,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -68896,11 +67241,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -69082,11 +67422,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -69265,11 +67600,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -69455,11 +67785,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -69642,11 +67967,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -69837,11 +68157,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70018,11 +68333,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70211,11 +68521,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70392,11 +68697,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70578,11 +68878,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70726,11 +69021,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -70874,11 +69164,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71022,11 +69307,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71170,11 +69450,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71319,11 +69594,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71467,11 +69737,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71615,11 +69880,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71764,11 +70024,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -71912,11 +70167,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72060,11 +70310,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72209,11 +70454,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72357,11 +70597,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72505,11 +70740,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-        if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72582,11 +70812,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72656,11 +70881,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72766,11 +70986,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72876,11 +71091,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -72987,11 +71197,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -73587,11 +71792,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -73748,11 +71948,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -73865,11 +72060,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74276,11 +72466,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74357,11 +72542,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74578,11 +72758,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74761,11 +72936,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74869,11 +73039,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -74929,11 +73094,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -75296,11 +73456,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -75370,11 +73525,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -75480,11 +73630,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -75590,11 +73735,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -75701,11 +73841,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -76301,11 +74436,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -76462,11 +74592,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -76579,11 +74704,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -76990,11 +75110,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -77071,11 +75186,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -77664,11 +75774,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -77738,11 +75843,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -77848,11 +75948,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -77958,11 +76053,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -78069,11 +76159,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -78669,11 +76754,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -78830,11 +76910,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -78947,11 +77022,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -79358,11 +77428,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -79439,11 +77504,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -79908,11 +77968,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -79982,11 +78037,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -80092,11 +78142,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -80202,11 +78247,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -80313,11 +78353,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -80913,11 +78948,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -81074,11 +79104,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -81191,11 +79216,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -81602,11 +79622,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -81683,11 +79698,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -81990,11 +80000,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -82058,11 +80063,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -82118,11 +80118,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -82343,11 +80338,6 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+ 
+-    if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -82920,11 +80910,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -82994,11 +80979,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -83104,11 +81084,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -83214,11 +81189,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -83325,11 +81295,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -83925,11 +81890,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -84086,11 +82046,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -84203,11 +82158,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -84614,11 +82564,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -84695,11 +82640,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -85117,11 +83057,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -85191,11 +83126,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -85301,11 +83231,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -85411,11 +83336,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -85522,11 +83442,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -86122,11 +84037,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -86283,11 +84193,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -86400,11 +84305,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -86811,11 +84711,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -86892,11 +84787,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -87205,11 +85095,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -87279,11 +85164,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -87389,11 +85269,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -87499,11 +85374,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -87610,11 +85480,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -88210,11 +86075,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -88371,11 +86231,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -88488,11 +86343,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -88899,11 +86749,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -88980,11 +86825,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -89925,11 +87765,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -90086,11 +87921,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -90203,11 +88033,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -90614,11 +88439,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -90695,11 +88515,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -91260,11 +89075,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lm  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -91334,11 +89144,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -91444,11 +89249,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -91554,11 +89354,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -91665,11 +89460,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -92265,11 +90055,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -92426,11 +90211,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -92543,11 +90323,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -92954,11 +90729,6 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-liconv  $LIBS"
+-if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -93035,11 +90805,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -93652,11 +91417,6 @@
+ echo $ECHO_N "checking for shared libgcc... $ECHO_C" >&6
+   ac_save_CFLAGS="$CFLAGS"
+   CFLAGS=' -lgcc_s'
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -93715,11 +91475,6 @@
+     rm -f conftest.c conftest.so
+     if test x${glibcxx_libgcc_s_suffix+set} = xset; then
+       CFLAGS=" -lgcc_s$glibcxx_libgcc_s_suffix"
+-      if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -94440,11 +92195,6 @@
+ if eval "test \"\${$as_ac_var+set}\" = set"; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+-  if test x$gcc_no_link = xyes; then
+-  { { echo "$as_me:$LINENO: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&5
+-echo "$as_me: error: Link tests are not allowed after GCC_NO_EXECUTABLES." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
