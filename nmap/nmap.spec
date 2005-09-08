@@ -75,10 +75,6 @@ AutoReqProv:  no
         -e 's;\(socklen_t int\);\1 size_t;g' \
         aclocal.m4 \
         configure
-    cp %{l_shtool} .
-    %{l_shtool} subst \
-        -e 's; -c -m 755 nmap -s ; -c -m 755 -s nmap ;' \
-        Makefile.in
 
 %build
     cppflags="%{l_cppflags}"
