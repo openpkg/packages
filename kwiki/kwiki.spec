@@ -71,7 +71,7 @@
 %define       V_kwiki_scode                 0.03
 %define       V_kwiki_theme_klassik         0.12
 %define       V_kwiki_timezone              0.11
-%define       V_kwiki_users_remote          0.02
+%define       V_kwiki_users_remote          0.03
 %define       V_kwiki_users_cookie          0.01
 %define       V_kwiki_pageprivacy           0.10
 %define       V_kwiki_navigationtoolbar     0.02
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050903
+Release:      20050908
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
