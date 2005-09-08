@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_server   2.1.3
+%define       V_server   2.1.5
 %define       V_services 1.0.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050824
+Release:      20050908
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog ratbox = {
         version   = %{V_server}
-        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/
+        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/
         regex     = ircd-ratbox-(__VER__)\.tgz
     }
     prog ratbox:services = {
