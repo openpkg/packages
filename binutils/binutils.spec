@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.16.1
-Release:      20050726
+Release:      20050909
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -90,7 +90,8 @@ AutoReqProv:  no
     MAKE="%{l_make}" \
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-nls
 
     #   build package
     %{l_make} %{l_mflags}
