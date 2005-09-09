@@ -1,6 +1,6 @@
 Index: src/main/Makefile.in
---- src/main/Makefile.in.orig	2005-08-14 03:41:20 +0200
-+++ src/main/Makefile.in	2005-08-14 09:10:39 +0200
+--- src/main/Makefile.in.orig	2005-09-08 06:46:36 +0200
++++ src/main/Makefile.in	2005-09-09 10:10:51 +0200
 @@ -69,6 +69,7 @@
  	getopt1.$(OBJEXT)
  extract_OBJECTS = $(am_extract_OBJECTS)
@@ -9,20 +9,20 @@ Index: src/main/Makefile.in
  am_test_binary_OBJECTS = test_binary.$(OBJEXT)
  test_binary_OBJECTS = $(am_test_binary_OBJECTS)
  test_binary_DEPENDENCIES = $(top_builddir)/src/main/libextractor.la
-@@ -264,7 +265,7 @@
+@@ -273,7 +274,7 @@
    -export-dynamic -version-info 2:0:1 $(LIBICONV)
  
  libextractor_la_LIBADD = \
--  $(LIBLTDL) $(dlflag)
-+  $(LIBLTDL)
+-  $(LIBLTDL) $(dlflag) $(zlib) $(bz2lib)
++  $(LIBLTDL) $(zlib) $(bz2lib)
  
  libextractor_la_DEPENDENCIES = \
    $(LIBLTDL) 
 Index: src/plugins/ole2/Makefile.in
---- src/plugins/ole2/Makefile.in.orig	2005-08-14 03:50:09 +0200
-+++ src/plugins/ole2/Makefile.in	2005-08-14 09:11:23 +0200
-@@ -243,7 +243,7 @@
-   $(GLIB_CFLAGS)
+--- src/plugins/ole2/Makefile.in.orig	2005-09-08 06:46:38 +0200
++++ src/plugins/ole2/Makefile.in	2005-09-09 10:04:37 +0200
+@@ -240,7 +240,7 @@
+   $(GLIB_CFLAGS) 
  
  libextractor_ole2_la_LIBADD = \
 -  $(LIBADD) $(GLIB_LIBS) -lgobject-2.0 \
@@ -31,9 +31,9 @@ Index: src/plugins/ole2/Makefile.in
  
  libextractor_ole2_la_LDFLAGS = \
 Index: src/plugins/thumbnail/Makefile.in
---- src/plugins/thumbnail/Makefile.in.orig	2005-08-14 03:50:23 +0200
-+++ src/plugins/thumbnail/Makefile.in	2005-08-14 09:11:43 +0200
-@@ -238,7 +238,7 @@
+--- src/plugins/thumbnail/Makefile.in.orig	2005-09-08 06:46:39 +0200
++++ src/plugins/thumbnail/Makefile.in	2005-09-09 10:04:37 +0200
+@@ -241,7 +241,7 @@
    $(GLIB_CFLAGS)
  
  libextractor_thumbnail_la_LIBADD = \
