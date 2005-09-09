@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      MIT-style
-Version:      6.5
-Release:      20050523
+Version:      6.6
+Release:      20050909
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
