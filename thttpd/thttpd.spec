@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      2.25b
-Release:      20050729
+Release:      20050910
 
 #   package options
 %option       with_fsl  yes
@@ -138,6 +138,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/thttpd/*' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/thttpd'
 

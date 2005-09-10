@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20050903
+Release:      20050910
 
 #   package options
 %option       with_fsl    yes
@@ -220,6 +220,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/snort/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/snort' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/snort/rules' \

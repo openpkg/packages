@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      %{V_opkg}
-Release:      20041207
+Release:      20050910
 
 #   package options
 %option       with_fsl     yes
@@ -202,6 +202,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/tacacs/tac_plus.cfg' \
         '%not %dir %{l_prefix}/etc/fsl'
 
