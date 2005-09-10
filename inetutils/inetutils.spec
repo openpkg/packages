@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: uses OSSP fsl but provides no fsl.inetutils
+
 #   package information
 Name:         inetutils
 Summary:      GNU Internet Utilities
@@ -33,7 +35,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20041129
+Release:      20050910
 
 #   package options
 %option       with_fsl     yes
