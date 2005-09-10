@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.14.00
-Release:      20050818
+Release:      20050910
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
@@ -67,9 +67,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_search_iconv=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
