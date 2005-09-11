@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.3.0rc2
-Release:      20050725
+Release:      20050911
 
 #   package options
 %option       with_ifsession  no
@@ -53,6 +53,7 @@ Source1:      proftpd.conf
 Source2:      proftpd.msg.goaway
 Source3:      proftpd.msg.login
 Source4:      rc.proftpd
+Patch0:       proftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -106,6 +107,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure

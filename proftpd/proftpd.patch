@@ -1,0 +1,79 @@
+If "DisplayReadme README*" (mod_readme) is configured and a top-level
+README file exists, mod_readme's "Please read the file README[...]"
+response lines breaks the FTP protocol already at login time just after
+the "PASS" request:
+
+---> PASS anonymous@
+<--- (null)-Please read the file README
+<--- (null)-   it was last modified on Sat Sep 10 20:45:37 2005 - 1 day ago
+<--- (null) Anonymous access granted, restrictions apply.
+
+The "(null)" comes from passing a NULL pointer to the format string "%s"
+on FreeBSD -- on other platforms it could even lead to a segmentation
+fault.
+
+The reason for the broken response codes is that the mod_readme response
+is added to the top of the the internal response list "resp_list" with
+the response code R_DUP (= NULL) in mod_readme's POST_CMD for "PASS",
+*before* mod_auth's POST_CMD for "PASS" later adds its "Anonymous access
+granted, restrictions apply" with a code of "230". But R_DUP only works
+if it is *following* a previous (non R_DUP/NULL) response.
+
+As a possible workaround we make sure that if a numeric (non R_DUP/NULL)
+response is added to "resp_list" and the first already existing response
+is R_DUP/NULL, insert the new response before and not after the existing
+R_DUP response. After this workaround the protocol handling is fixed,
+although the order of the response messages is slightly different:
+
+---> PASS anonymous@
+<--- 230-Anonymous access granted, restrictions apply.
+<--- 230-Please read the file README
+<--- 230    it was last modified on Sat Sep 10 20:45:37 2005 - 1 day ago
+
+Alternative solutions we investigated in were:
+
+First, mod_readme's "POST_CMD" handler could have been dispatched
+*after* mod_auth's "POST_CMD" handler. This doesn't work because
+mod_auth finally HANDLES the command and does not DECLINE it.
+
+Second, mod_readme could use R_230 instead of R_DUP. But currently
+mod_readme uses a generic callback for all commands including "CWD",
+etc. And R_230 is intended after "PASS" and not "CWD".
+
+Finally, as inside ProFTPd the R_DUP is used also at other possibilities
+(where it also could break), we decided to fix the handling directly in
+the response list management routines.
+
+                                        --rse 20050911
+
+Index: src/response.c
+--- src/response.c.orig	2005-07-05 17:42:01 +0200
++++ src/response.c	2005-09-11 12:12:58 +0200
+@@ -124,8 +124,11 @@
+   resp->num = (numeric ? pstrdup(resp_pool, numeric) : NULL);
+   resp->msg = pstrdup(resp_pool, resp_buf);
+   
+-  for (head = &resp_err_list; *head && (!numeric || !(*head)->num ||
+-    strcmp((*head)->num, numeric) <= 0); head = &(*head)->next);
++  for (head = &resp_err_list;
++       *head
++       && (!numeric || !(*head)->num || strcmp((*head)->num, numeric) <= 0)
++       && !(numeric && !(*head)->num && head == &resp_list);
++       head = &(*head)->next);
+ 
+   resp->next = *head;
+   *head = resp;
+@@ -145,8 +148,11 @@
+   resp->num = (numeric ? pstrdup(resp_pool, numeric) : NULL);
+   resp->msg = pstrdup(resp_pool, resp_buf);
+   
+-  for (head = &resp_list; *head && (!numeric || !(*head)->num ||
+-    strcmp((*head)->num, numeric) <= 0); head = &(*head)->next);
++  for (head = &resp_list;
++       *head
++       && (!numeric || !(*head)->num || strcmp((*head)->num, numeric) <= 0)
++       && !(numeric && !(*head)->num && head == &resp_list);
++       head = &(*head)->next);
+ 
+   resp->next = *head;
+   *head = resp;
