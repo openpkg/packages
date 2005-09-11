@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  1.4
-%define       V_minor  2.0
+%define       V_minor  3.0
 
 #   package information
 Name:         socat
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050729
+Release:      20050911
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -78,7 +78,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --enable-msglevel=debug \
         --enable-readline \
-        --enable-openssl
+        --enable-openssl \
+        --disable-libwrap
 
     %{l_make} %{l_mflags -O}
 
