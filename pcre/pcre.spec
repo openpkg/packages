@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      LGPL
-Version:      6.3
-Release:      20050818
+Version:      6.4
+Release:      20050912
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
