@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.1
-Release:      20041221
+Version:      2.2
+Release:      20050912
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
@@ -62,8 +62,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    rm -f ncc
-    touch *
     %{l_shtool} subst \
         -e 's;/usr/include/nognu;%{l_prefix}/share/ncc/nognu;' \
         config.h

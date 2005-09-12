@@ -1,13 +1,6 @@
---- main.C	Wed Jan  8 04:55:59 2003
-+++ main.C	Sun Mar  2 12:11:09 2003
-@@ -1,3 +1,4 @@
-+#include <sys/types.h>
- #include <sys/mman.h>
- #include <sys/stat.h>
- #include <fcntl.h>
 Index: config.h
---- config.h.orig	2004-12-10 21:24:06 +0100
-+++ config.h	2004-12-21 11:38:30 +0100
+--- config.h.orig	2005-09-12 16:01:46 +0200
++++ config.h	2005-09-12 19:33:52 +0200
 @@ -1,11 +1,7 @@
  #ifdef __GCC__
  #define alloca __builtin_alloca
@@ -19,10 +12,10 @@ Index: config.h
 -#endif
  #endif
  
- #define NCC_VERSION "2.1"
+ #define NCC_VERSION "2.2"
 Index: dbstree.C
---- dbstree.C.orig	2004-12-21 11:40:06 +0100
-+++ dbstree.C	2004-12-21 11:48:36 +0100
+--- dbstree.C.orig	2004-12-01 04:54:40 +0100
++++ dbstree.C	2005-09-12 19:33:52 +0200
 @@ -14,6 +14,7 @@
  #include <stdio.h>
  #include <assert.h>
@@ -31,15 +24,3 @@ Index: dbstree.C
  #include "dbstree.h"
  
  //***************************************************************
-Index: preproc.C
---- preproc.C.orig	2004-12-21 12:04:00 +0100
-+++ preproc.C	2004-12-21 12:04:44 +0100
-@@ -1,7 +1,7 @@
-+#include <sys/types.h>
- #include <sys/mman.h>
- #include <sys/stat.h>
- #include <fcntl.h>
--#include <sys/types.h>
- #include <stdlib.h>
- #include <string.h>
- #include <stdio.h>
