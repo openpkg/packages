@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.6.38
-Release:      20050512
+Version:      1.6.39
+Release:      20050913
 
 #   list of sources
 Source0:      http://www.openwall.com/john/c/john-%{version}.tar.gz
