@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.16.1
-Release:      20050909
+Release:      20050913
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2

@@ -36,3 +36,67 @@ Index: bfd/configure
    i[3-7]86-*-bsd* | i[3-7]86-*-freebsd[123] | i[3-7]86-*-freebsd[123]\.* | i[3-7]86-*-freebsd4\.[01234] | i[3-7]86-*-freebsd4\.[01234]\.* | i[3-7]86-*-freebsd*aout*)
  	COREFILE=trad-core.lo
  	TRAD_HEADER='"hosts/i386bsd.h"'
+
+-----------------------------------------------------------------------------
+
+Fight problems with --disable-nls under Solaris
+
+Index: binutils/bucomm.h
+--- binutils/bucomm.h.orig	2005-08-16 21:35:21.000000000 +0200
++++ binutils/bucomm.h	2005-09-13 16:55:29.276456000 +0200
+@@ -125,6 +125,11 @@
+ # endif /* HAVE_ALLOCA_H */
+ #endif
+ 
++#ifndef ENABLE_NLS
++# define _LIBINTL_H
++# define _LIBGETTEXT_H
++#endif
++
+ #ifdef HAVE_LOCALE_H
+ # include <locale.h>
+ #endif
+Index: gas/asintl.h
+--- gas/asintl.h.orig	2005-05-05 11:12:43.000000000 +0200
++++ gas/asintl.h	2005-09-13 16:58:29.082469000 +0200
+@@ -20,6 +20,11 @@
+    Software Foundation, 51 Franklin Street - Fifth Floor, Boston, MA
+    02110-1301, USA.  */
+ 
++#ifndef ENABLE_NLS
++# define _LIBINTL_H
++# define _LIBGETTEXT_H
++#endif
++
+ #ifdef HAVE_LOCALE_H
+ # include <locale.h>
+ #endif
+Index: gprof/gprof.c
+--- gprof/gprof.c.orig	2005-04-23 19:13:31.000000000 +0200
++++ gprof/gprof.c	2005-09-13 17:13:52.242443000 +0200
+@@ -189,8 +189,10 @@
+ #if defined (HAVE_SETLOCALE)
+   setlocale (LC_CTYPE, "");
+ #endif
++#ifdef ENABLE_NLS
+   bindtextdomain (PACKAGE, LOCALEDIR);
+   textdomain (PACKAGE);
++#endif
+ 
+   whoami = argv[0];
+   xmalloc_set_program_name (whoami);
+Index: ld/ld.h
+--- ld/ld.h.orig	2005-06-09 04:05:46.000000000 +0200
++++ ld/ld.h	2005-09-13 17:24:03.767249000 +0200
+@@ -23,6 +23,11 @@
+ #ifndef LD_H
+ #define LD_H
+ 
++#ifndef ENABLE_NLS
++# define _LIBINTL_H
++# define _LIBGETTEXT_H
++#endif
++
+ #ifdef HAVE_LOCALE_H
+ # include <locale.h>
+ #endif
