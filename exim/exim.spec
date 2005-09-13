@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.52
-Release:      20050905
+Release:      20050913
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -62,7 +62,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl, gzip
 PreReq:       OpenPKG, openpkg >= 20040130, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
-%if "%{with_dlfunc}" == yes
+%if "%{with_dlfunc}" == "yes"
 BuildPreReq:  gcc
 %endif
 %if "%{with_mysql}" == "yes"
