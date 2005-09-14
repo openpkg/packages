@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.40
-Release:      20050121
+Version:      0.42.2
+Release:      20050914
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
@@ -63,8 +63,8 @@ AutoReqProv:  no
 %track
     prog inkscape = {
         version   = %{version}
-        url       = ftp://ftp.inkscape.org/pub/inkscape/
-        regex     = inkscape-(__VER__)\.tar\.gz
+        url       = http://prdownloads.sourceforge.net/inkscape/
+        regex     = inkscape-(__VER__)\.tar\.bz2
     }
 
 %prep
