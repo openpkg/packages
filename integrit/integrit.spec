@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 3.02
-%define       V_minor 00
+%define       V_major 3
+%define       V_minor 05
 
 #   package information
 Name:         integrit
@@ -37,12 +37,11 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20050915
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
 Source1:      integrit.conf
-Patch0:       integrit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,8 +78,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n integrit-%{V_major}
-    %patch -p0
+    %setup -q
 
 %build
     CC="%{l_cc}" \
