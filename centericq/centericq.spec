@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      4.20.0
-Release:      20050217
+Version:      4.21.0
+Release:      20050915
 
 #   list of sources
 Source0:      http://thekonst.net/download/centericq-%{version}.tar.bz2
@@ -41,10 +41,10 @@ Source0:      http://thekonst.net/download/centericq-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl, libiconv
-PreReq:       openssl, libiconv
+BuildPreReq:  openssl, libiconv, ncurses
+PreReq:       openssl, libiconv, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,15 +62,20 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    #   Released generated configure's (autoconf 2.13) do not understand
+    #   VAR=VALUE in the commandline. Regenerate with current autoconf.
+    for subdir in connwrap-0.1 kkconsui-0.1 kkstrtext-0.1 kksystr-0.1 \
+                  libicq2000-0.1 libjabber-0.1 libmsn-0.1 libyahoo2-0.1
+    do (cd $subdir; autoconf) || exit $?
+    done
 
 %build
-    CC="%{l_cc} %{l_cppflags} %{l_cflags -O}"
-    CXX="%{l_cxx} %{l_cppflags} %{l_cxxflags -O}"
-    CFLAGS="%{l_cflags -O}"
-    CXXFLAGS="%{l_cxxflags -O}"
-    CPPFLAGS="%{l_cppflags}"
-    LDFLAGS="%{l_ldflags}"
-    export CC CXX CFLAGS CXXFLAGS CPPFLAGS LDFLAGS
+    CC="%{l_cc} %{l_cppflags} %{l_cppflags nurses} %{l_cflags -O}" \
+    CXX="%{l_cxx} %{l_cppflags} %{l_cppflags ncurses} %{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags} %{l_cppflags ncurses}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl \
