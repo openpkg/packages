@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.54
-Release:      20050806
+Version:      6.55
+Release:      20050915
 
 #   package options
 %option       with_ical   no
@@ -41,6 +41,7 @@ Release:      20050806
 
 #   list of sources
 Source0:      http://easyinstall.citadel.org/citadel-%{version}.tar.gz
+Patch0:       citadel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,13 +76,14 @@ AutoReqProv:  no
 %prep
     %setup -q -n citadel
     [ -d files ] && rmdir files
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags ncurses}" \
+    CPPFLAGS="%{l_cppflags} %{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lz" \
     ./configure \
