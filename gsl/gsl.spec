@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      1.6
-Release:      20050104
+Version:      1.7
+Release:      20050915
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gsl/gsl-%{version}.tar.gz
