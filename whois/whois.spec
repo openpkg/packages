@@ -59,7 +59,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n whois-4.7.7
     %{l_shtool} subst \
-        -e 's;^OPTS=-O2;^OPTS=;' \
+        -e 's;^OPTS[ 	]*:*=.*$;OPTS=;' \
         Makefile
 
 %build
