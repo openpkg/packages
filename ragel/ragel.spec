@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      4.1
-Release:      20050627
+Version:      4.2
+Release:      20050916
 
 #   list of sources
 Source0:      http://www.elude.ca/ragel/ragel-%{version}.tar.gz
