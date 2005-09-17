@@ -22,11 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME MSvB: Still needs renaming of versioned libs
+#   FIXME: msvb: Still needs renaming of versioned libs
 
 #   package version
-%define       V_gtkmm        2.7.4
-%define       V_gtkmm_major  2.7
+%define       V_gtkmm        2.8.0
+%define       V_gtkmm_major  2.8
 
 #   package information
 Name:         gtkmm
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20050824
+Release:      20050917
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
@@ -61,8 +61,8 @@ AutoReqProv:  no
 %track
     prog gtkmm = {
         version   = %{version}
-        url       = ftp://ftp.gtkmm.org/pub/gtkmm/%{V_gtkmm_major}/
-        regex     = gtkmm-(__VER__)\.tar\.gz
+        url       = http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/
+        regex     = gtkmm-(__VER__)\.tar\.bz2
     }
 
 %prep
