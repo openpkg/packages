@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050218
+Release:      20050917
 
 #   list of sources
 Source0:      http://download.ofb.net/gale/gale-%{V_dist}.tar.bz2
@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog gale = {
+        comment   = "rse: tracking impossible due to non-numerical version extensions"
         version   = %{V_dist}
         url       = http://download.ofb.net/gale/
         regex     = gale-(__VER__)\.tar\.bz2
