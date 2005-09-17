@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_openpkg 8.1.01.2005Q1
-%define       V_sunjava 8_1_01_2005Q1
-%define       V_sunsamp 1_4_01_2005Q1
+%define       V_openpkg 8.1.02.2005Q2
+%define       V_sunjava 8_1_02_2005Q2
+%define       V_sunsamp 1_4_02_2005Q2
 %define       V_sundocs 1_4
 %define       V_basever 1.4
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050425
+Release:      20050917
 
 #   package options
 %option       with_docs     no
