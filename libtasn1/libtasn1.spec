@@ -25,7 +25,7 @@
 #   package information
 Name:         libtasn1
 Summary:      ASN.1 Encoding/Decoding Library
-URL:          ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
+URL:          ftp://ftp.gnutls.org/pub/gnutls/libtasn1/
 Vendor:       Fabio Fiorina
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      LGPL
 Version:      0.2.17
-Release:      20050831
+Release:      20050917
 
 #   list of sources
-Source0:      ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
+Source0:      ftp://ftp.gnutls.org/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog libtasn1 = {
         version   = %{version}
-        url       = ftp://gnutls.hellug.gr/pub/gnutls/libtasn1/
+        url       = ftp://ftp.gnutls.org/pub/gnutls/libtasn1/
         regex     = libtasn1-(__VER__)\.tar\.gz
     }
 

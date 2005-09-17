@@ -25,7 +25,7 @@
 #   package information
 Name:         opencdk
 Summary:      OpenPGP Library
-URL:          http://www.winpt.org/opencdk.html
+URL:          ftp://ftp.gnutls.org/pub/gnutls/opencdk/
 Vendor:       Timo Schulz
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.5.8
-Release:      20050831
+Release:      20050917
 
 #   list of sources
-Source0:      ftp://gnutls.hellug.gr/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
+Source0:      ftp://ftp.gnutls.org/pub/gnutls/opencdk/opencdk-%{version}.tar.gz
 Patch0:       opencdk.patch
 
 #   build information
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog opencdk = {
         version   = %{version}
-        url       = ftp://gnutls.hellug.gr/pub/gnutls/opencdk/
+        url       = ftp://ftp.gnutls.org/pub/gnutls/opencdk/
         regex     = opencdk-(__VER__)\.tar\.(gz|bz2)
     }
 
