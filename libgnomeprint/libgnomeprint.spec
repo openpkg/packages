@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major 2.11
+%define       V_major 2.12
 %define       V_minor 0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050814
+Release:      20050917
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
