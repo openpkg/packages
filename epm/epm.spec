@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.7
-Release:      20041109
+Release:      20050917
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %track
     prog epm = {
+        comment   = "rse: FTP service supports active mode only"
         version   = %{version}
         url       = ftp://ftp.easysw.com/pub/epm/
         regex     = (__VER__)
