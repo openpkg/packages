@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20050816
+Release:      20050917
 
 #   package options
 %option       with_compat no
@@ -71,6 +71,7 @@ AutoReqProv:  no
         regex     = db-(__VER__)\.tar\.gz
     }
     prog db:patch = {
+        comment   = "rse: 4.3.28 still has no patches as of 2005-09-17"
         version   = %{version}
         url       = http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.html
         regex     = patch.(__VER__\.\d+)
