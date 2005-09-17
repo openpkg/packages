@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.1.23
-Release:      20050106
+Release:      20050917
 
 #   package options
 %option       with_ssl   no
@@ -69,6 +69,7 @@ AutoReqProv:  no
 
 %track
     prog cups = {
+        comment   = "rse: FTP service supports active mode only"
         version   = %{version}
         url       = ftp://ftp.easysw.com/pub/cups/
         regex     = ((\d+\.)+\d+)
