@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20040920
+Release:      20050917
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog max = {
+        disabled
         comment   = "rse: distribution no longer available on the net"
         version   = %{version}
         url       = http://www2.informatik.tu-muenchen.de/pub/sw/
