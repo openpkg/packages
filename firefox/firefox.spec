@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.6
-Release:      20050813
+Release:      20050917
 
 #   package options
 %option       with_optimize   yes
@@ -259,8 +259,8 @@ AutoReqProv:  no
         ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/firefox && %{l_tar} -xf - ) || exit $?
 
     #   add initialization files
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib && \
-      %{l_tar} -xf %{SOURCE firefox-init.tar.gz} && \
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/lib || exit $?
+      %{l_gzip} -d -c %{SOURCE firefox-init.tar.gz} | %{l_tar} -xf -
       rm -f firefox/README
     ) || exit $?
 
