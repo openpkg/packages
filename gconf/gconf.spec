@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050917
+Release:      20050918
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog gconf = {
-        version   = %{V_major}
+        version   = %{version}
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/GConf/
         regex     = (\d+\.\d+)
         url       = ftp://ftp.gnome.org/pub/GNOME/sources/GConf/__NEWVER__/
