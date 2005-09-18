@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.10
-%define       V_mutt_patches          1.5.10
+%define       V_mutt                  1.5.11
+%define       V_mutt_patches          1.5.11
 %define       V_mutt_patches_sidebar  1.5.10i.sidebar.20050816
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050816
+Release:      20050918
 
 #   build options
 %option       with_comp      no
@@ -48,7 +48,7 @@ Release:      20050816
 %option       with_sidebar   no
 
 #   list of sources
-Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}i.tar.gz
+Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}.tar.gz
 Source1:      mailcap
 Source2:      muttrc
 Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.rr.compressed.gz
@@ -77,9 +77,9 @@ Provides:     mutt
 
 %track
     prog mutt15 = {
-        version   = %{V_mutt}i
+        version   = %{V_mutt}
         url       = ftp://ftp.mutt.org/mutt/devel/
-        regex     = mutt-(__VER__i)\.tar\.gz
+        regex     = mutt-(__VER__)\.tar\.gz
     }
     prog mutt15:patch_rr_compressed = {
         version   = %{V_mutt_patches}
