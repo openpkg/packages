@@ -30,7 +30,7 @@
 %define       V_math_bigint_gmp              1.18
 %define       V_math_bigint_constant         1.06
 %define       V_math_bigint_fastcalc         0.10
-%define       V_math_symbolic                0.160
+%define       V_math_symbolic                0.161
 %define       V_math_algebra_symbols         1.21
 %define       V_math_combinatorics           0.05
 %define       V_math_calc_units              1.04
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050907
+Release:      20050918
 
 #   package options
 %option       with_gmp    no
