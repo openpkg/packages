@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SCM
 License:      BSD
-Version:      0.24.18
-Release:      20041207
+Version:      0.24.19
+Release:      20050919
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz
