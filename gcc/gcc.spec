@@ -91,9 +91,9 @@ Provides:     gcc = %{version}-%{release}
     %setup -q
     %patch -p0
     case "%{l_platform -t}" in
-       amd64*-linux* )
+        amd64*-linux* )
             %{l_patch} -p0 <%{PATCH gcc.patch.amd64}
-           ;;
+            ;;
     esac
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
@@ -269,15 +269,6 @@ Provides:     gcc = %{version}-%{release}
 %if "%{with_java}" == "yes"
     mv $RPM_BUILD_ROOT%{l_prefix}/share/java \
        $RPM_BUILD_ROOT%{l_prefix}/share/gcc
-%endif
-
-%if "%{with_binutils}" == "no"
-    #   allow relocations in shared objects under Solaris
-    case "%{l_platform -t}" in
-        *-sunos* ) %{l_shtool} subst \
-                       -e 's/-z text}/}/g' \
-                       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/specs;;
-    esac
 %endif
 
     #   strip installation tree
