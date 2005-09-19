@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: with_optimize=yes still broken
-
 #   package version
 %define       V_full         4.0.1
 %define       V_comp         401
@@ -39,14 +37,14 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050917
+Release:      20050919
 
 #   package options
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
-%option       with_optimize  no
+%option       with_optimize  yes
 %option       with_profile   no
 %option       with_binutils  yes
 %option       with_threads   yes
@@ -194,7 +192,7 @@ Provides:     gcc = %{version}-%{release}
     #   conservatively optimize the generated program code
     #   (also _tune_ for particular CPUs, but _without_ requiring these CPUs!)
     l_cflags="$l_cflags -O"
-    l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer -funroll-loops"
+    l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer"
     case "%{l_platform -t}" in
         *i?86-*  ) l_boot_cflags="$l_boot_cflags -mtune=pentium3" ;;
         *sun4u-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"       ;;
