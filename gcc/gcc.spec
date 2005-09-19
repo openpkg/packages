@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050907
+Release:      20050919
 
 #   package options
 %option       with_cxx       yes
@@ -269,6 +269,15 @@ Provides:     gcc = %{version}-%{release}
 %if "%{with_java}" == "yes"
     mv $RPM_BUILD_ROOT%{l_prefix}/share/java \
        $RPM_BUILD_ROOT%{l_prefix}/share/gcc
+%endif
+
+%if "%{with_binutils}" == "no"
+    #   allow relocations in shared objects under Solaris
+    case "%{l_platform -t}" in
+        *-sunos* ) %{l_shtool} subst \
+                       -e 's/-z text}/}/g' \
+                       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/specs;;
+    esac
 %endif
 
     #   strip installation tree
