@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_nagios          1.2
-%define       V_nagios_plugins  1.4.1
+%define       V_nagios_plugins  1.4.2
 
 #   package information
 Name:         nagios
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20050802
+Release:      20050919
 
 #   package options
 %option       with_eperl  yes
@@ -129,6 +129,7 @@ AutoReqProv:  no
       PATH_TO_PING="%{l_prefix}/bin/gping" \
       PING_PACKETS_FIRST="yes" \
       PATH_TO_SSH="%{l_prefix}/bin/ssh" \
+      LIBS="-lssl -lcrypto"
       ./configure \
           --prefix=%{l_prefix}/libexec/nagios \
           --libexecdir=%{l_prefix}/libexec/nagios \
