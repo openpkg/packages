@@ -1,5 +1,5 @@
 ##
-##  gcc40.spec -- OpenPKG RPM Package Specification
+##  gcc3.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
 ##
@@ -23,11 +23,11 @@
 ##
 
 #   package version
-%define       V_full         4.0.1
-%define       V_comp         401
+%define       V_full         3.4.4
+%define       V_comp         3
 
 #   package information
-Name:         gcc40
+Name:         gcc3
 Summary:      GNU Compiler Collection
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
@@ -43,7 +43,7 @@ Release:      20050920
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
-%option       with_fortran   no
+%option       with_f77       no
 %option       with_optimize  yes
 %option       with_profile   no
 %option       with_binutils  yes
@@ -52,7 +52,7 @@ Release:      20050920
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
-Patch0:       gcc40.patch
+Patch0:       gcc3.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,10 +62,6 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
-%endif
-%if "%{with_fortran}" == "yes"
-BuildPreReq:  mpfr
-PreReq:       mpfr
 %endif
 %if "%{with_java}" == "yes"
 BuildPreReq:  zlib
@@ -82,10 +78,10 @@ Provides:     gcc = %{version}-%{release}
     highly portable ISO C and ISO C++ compiler.
 
 %track
-    prog gcc40 = {
+    prog gcc3 = {
         version   = %{version}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = (4\.0(\.\d+)?)
+        regex     = (3(\.\d+)+)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
@@ -153,8 +149,8 @@ Provides:     gcc = %{version}-%{release}
 %if "%{with_java}" == "yes"
     l_enable_languages="${l_enable_languages},java"
 %endif
-%if "%{with_fortran}" == "yes"
-    l_enable_languages="${l_enable_languages},f95"
+%if "%{with_f77}" == "yes"
+    l_enable_languages="${l_enable_languages},f77"
 %endif
 
     #   disable GNU iconv usage
