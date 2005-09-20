@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.1
-%define       V_minor 6
+%define       V_minor 7
 
 #   package information
 Name:         pari
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041126
+Release:      20050920
 
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tgz
