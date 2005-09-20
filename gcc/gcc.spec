@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050919
+Release:      20050920
 
 #   package options
 %option       with_cxx       yes
@@ -53,7 +53,6 @@ Release:      20050919
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
 Patch0:       gcc.patch
-Patch1:       gcc.patch.amd64
 
 #   build information
 Prefix:       %{l_prefix}
@@ -90,11 +89,6 @@ Provides:     gcc = %{version}-%{release}
 %prep
     %setup -q
     %patch -p0
-    case "%{l_platform -t}" in
-        amd64*-linux* )
-            %{l_patch} -p0 <%{PATCH gcc.patch.amd64}
-            ;;
-    esac
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
@@ -102,6 +96,14 @@ Provides:     gcc = %{version}-%{release}
         -e 's;\(version_string\[\] = "[^"]*\);\1 (%{l_openpkg_release -F "OpenPKG-%%s"});' \
         -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
         gcc/version.c
+    case "%{l_platform -t}" in
+        amd64*-linux* )
+            %{l_shtool} subst \
+                -e 's/GLIBCXX_IS_NATIVE=false/GLIBCXX_IS_NATIVE=true/g' \
+                -e 's/test x.gcc_no_link = xyes/false/g' \
+                libstdc++-v3/configure
+            ;;
+    esac
 
 %build
     #   create build sub-directory
