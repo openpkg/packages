@@ -48,3 +48,17 @@ Index: libcpp/internal.h
  #define HAVE_ICONV 0
  typedef int iconv_t;  /* dummy */
  #endif
+Index: gcc/config/sol2.h
+--- gcc/config/sol2.h.orig	2004-07-17 23:18:56 +0200
++++ gcc/config/sol2.h	2005-09-19 22:01:15 +0200
+@@ -144,8 +144,8 @@
+   "%{h*} %{v:-V} \
+    %{b} %{Wl,*:%*} \
+    %{static:-dn -Bstatic} \
+-   %{shared:-G -dy %{!mimpure-text:-z text}} \
+-   %{symbolic:-Bsymbolic -G -dy -z text} \
++   %{shared:-G -dy} \
++   %{symbolic:-Bsymbolic -G -dy} \
+    %(link_arch) \
+    %{Qy:} %{!Qn:-Qy}"
+ 

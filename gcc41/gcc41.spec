@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20050919
+Release:      20050920
 
 #   package options
 %option       with_cxx       yes
@@ -67,6 +67,10 @@ PreReq:       binutils >= 2.14
 %if "%{with_fortran}" == "yes"
 BuildPreReq:  mpfr
 PreReq:       mpfr
+%endif
+%if "%{with_java}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -100,6 +104,14 @@ Provides:     gcc = %{version}-%{release}
     %{l_shtool} subst -v -s \
         -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
         `find . -name Makefile.in -type f -print`
+    case "%{l_platform -t}" in
+        amd64*-linux* )
+            %{l_shtool} subst \
+                -e 's/GLIBCXX_IS_NATIVE=false/GLIBCXX_IS_NATIVE=true/g' \
+                -e 's/test x.gcc_no_link = xyes/false/g' \
+                libstdc++-v3/configure
+            ;;
+    esac
 
 %build
     #   create build sub-directory
@@ -154,7 +166,10 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
+%if "%{with_java}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+%endif
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
         --cache-file=./config.cache \
@@ -170,6 +185,9 @@ Provides:     gcc = %{version}-%{release}
         --disable-maintainer-mode \
         --disable-shared \
         --disable-nls \
+%if "%{with_java}" == "yes"
+        --with-system-zlib \
+%endif
         ${l_with_gnu_ld_as}
 
     #   determine build flags
