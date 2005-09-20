@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_new      2.0
+%define       V_new      2.1
 %define       V_old      1.35
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20050209
+Release:      20050920
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
