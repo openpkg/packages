@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.0
-Release:      20050830
+Release:      20050921
 
 #   package options
 %option       with_fsl     yes

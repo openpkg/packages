@@ -103,3 +103,41 @@ Index: config.h.in
  /* Define to 1 if you have the </sys/sync/queue.h> header file. */
  #undef HAVE__SYS_SYNC_QUEUE_H
  
+Index: include/ntp_stdlib.h
+--- include/ntp_stdlib.h.orig	2003-07-17 12:27:16 +0200
++++ include/ntp_stdlib.h	2005-09-21 11:03:19 +0200
+@@ -135,7 +135,9 @@
+ 
+ /* clocktypes.c */
+ struct clktype;
++#if 0
+ extern struct clktype clktypes[];
++#endif
+ 
+ /* getopt.c */
+ extern char *	ntp_optarg;		/* global argument pointer */
+Index: include/ntpd.h
+--- include/ntpd.h.orig	2003-09-13 05:08:04 +0200
++++ include/ntpd.h	2005-09-21 11:03:32 +0200
+@@ -227,7 +227,9 @@
+ 
+ /* ntp_control.c */
+ struct ctl_trap;
++#if 0
+ extern struct ctl_trap ctl_trap[];
++#endif
+ extern int	num_ctl_traps;
+ extern keyid_t	ctl_auth_keyid;		/* keyid used for authenticating write requests */
+ 
+Index: ntpdc/ntpdc_ops.c
+--- ntpdc/ntpdc_ops.c.orig	2003-10-07 23:10:39 +0200
++++ ntpdc/ntpdc_ops.c	2005-09-21 11:04:43 +0200
+@@ -25,6 +25,8 @@
+ 
+ #include <arpa/inet.h>
+ 
++extern struct clktype clktypes[];
++
+ /*
+  * Declarations for command handlers in here
+  */
