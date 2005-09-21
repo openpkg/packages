@@ -27,7 +27,7 @@
 %define       V_libwww_perl          5.803
 %define       V_uri                  1.35
 %define       V_cgi                  3.11
-%define       V_cgi_untaint          1.25
+%define       V_cgi_untaint          1.26
 %define       V_cgi_auth             3.00
 %define       V_cgi_simple           0.077
 %define       V_cgi_echo             1.04
@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050919
+Release:      20050921
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
