@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20050920
+Release:      20050921
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
