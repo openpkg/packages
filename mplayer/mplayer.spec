@@ -27,7 +27,7 @@
 %define       V_codecs_essential 20050412
 %define       V_codecs_quicktime 20040704
 %define       V_skin_blue        1.4
-%define       V_extension_live   2005.09.09
+%define       V_extension_live   2005.09.20
 
 #   package information
 Name:         mplayer
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20050910
+Release:      20050921
 
 #   build options
 %option       with_gui    yes
@@ -163,6 +163,7 @@ AutoReqProv:  no
 %else
         --disable-win32 \
 %endif
+        --disable-gcc-checking \
         --enable-largefiles \
         --enable-live \
         --with-livelibdir=`pwd`/live \
