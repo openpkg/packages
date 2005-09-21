@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.16.1
-Release:      20050913
+Release:      20050921
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -91,6 +91,8 @@ AutoReqProv:  no
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include/binutils \
+        --libdir=%{l_prefix}/lib/binutils \
         --disable-nls
 
     #   build package
@@ -102,7 +104,9 @@ AutoReqProv:  no
     #   build package
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        includedir=$RPM_BUILD_ROOT%{l_prefix}/include/binutils \
+        libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/binutils
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -112,9 +116,6 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/dlltool.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/nlmconv.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/windres.1
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/*-*-*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/c++filt
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

@@ -100,3 +100,15 @@ Index: ld/ld.h
  #ifdef HAVE_LOCALE_H
  # include <locale.h>
  #endif
+Index: ld/Makefile.in
+--- ld/Makefile.in.orig	2005-01-23 06:36:37 +0100
++++ ld/Makefile.in	2005-09-21 21:06:55 +0200
+@@ -139,7 +139,7 @@
+ # We put the scripts in the directory $(scriptdir)/ldscripts.
+ # We can't put the scripts in $(datadir) because the SEARCH_DIR
+ # directives need to be different for native and cross linkers.
+-scriptdir = $(tooldir)/lib
++scriptdir = $(libdir)
+ 
+ EMUL = @EMUL@
+ EMULATION_OFILES = @EMULATION_OFILES@
