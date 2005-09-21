@@ -76,7 +76,7 @@ AutoReqProv:  no
 
     This package contains both SQLite 3 (%{V_v3}) and optionally the old
     SQLite 2 (%{V_v2}). Notice that the two are API and database format
-    incompatible but can be used at the same time.
+    incompatible but can be used in parallel (on different databases).
 
 %track
     prog sqlite = {
