@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_v2  2.8.16
 %define       V_v3  3.2.6
+%define       V_v2  2.8.16
 
 #   package information
 Name:         sqlite
@@ -36,32 +36,29 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      PD
-Version:      %{V_v2}
+Version:      %{V_v3}
 Release:      20050921
 
 #   package options
-%option       with_v3              yes
+%option       with_v2              yes
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
 
 #   list of sources
-Source0:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
-Source1:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
+Source0:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
+Source1:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
 Patch0:       sqlite.patch
-Patch1:       sqlite.patch.v3
+Patch1:       sqlite.patch.v2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gawk
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline
-%endif
-%if "%{with_v3}" == "yes"
-BuildPreReq:  gawk
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -77,32 +74,32 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
-    This package contains both SQLite 2 (%{V_v2}) and optionally the
-    forthcoming SQLite 3 (%{V_v3}). Notice that the two are API and
-    database format incompatible but can be used at the same time.
+    This package contains both SQLite 3 (%{V_v3}) and optionally the old
+    SQLite 2 (%{V_v2}). Notice that the two are API and database format
+    incompatible but can be used at the same time.
 
 %track
     prog sqlite = {
-        version   = %{V_v2}
-        url       = http://www.sqlite.org/download.html
-        regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
-    }
-    prog sqlite:v3 = {
         version   = %{V_v3}
         url       = http://www.sqlite.org/download.html
         regex     = sqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
+    prog sqlite:v2 = {
+        version   = %{V_v2}
+        url       = http://www.sqlite.org/download.html
+        regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
-    %patch -p0 -d sqlite-%{V_v2} -P 0
-%if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
-    %patch -p0 -d sqlite-%{V_v3} -P 1
+    %patch -p0 -d sqlite-%{V_v3} -P 0
+%if "%{with_v2}" == "yes"
+    %patch -p0 -d sqlite-%{V_v2} -P 1
 %endif
-    for v in %{V_v2} \
-%if "%{with_v3}" == "yes"
-        %{V_v3} \
+    for v in %{V_v3} \
+%if "%{with_v2}" == "yes"
+        %{V_v2} \
 %endif
     ; do
         %{l_shtool} subst \
@@ -111,9 +108,9 @@ AutoReqProv:  no
     done
 
 %build
-    for v in %{V_v2} \
-%if "%{with_v3}" == "yes"
-        %{V_v3} \
+    for v in %{V_v3} \
+%if "%{with_v2}" == "yes"
+        %{V_v2} \
 %endif
     ; do
         ( cd sqlite-$v
@@ -147,10 +144,10 @@ AutoReqProv:  no
               -e 's;-DNDEBUG;;' \
               Makefile
 %endif
-%if "%{with_v3}" == "yes"
-          %{l_make} %{l_mflags -O} LIBPTHREAD=""
-%else
+%if "%{with_v2}" == "yes"
           %{l_make} %{l_mflags -O}
+%else
+          %{l_make} %{l_mflags -O} LIBPTHREAD=""
 %endif
         ) || exit $?
     done
@@ -162,20 +159,20 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-%if "%{with_v3}" == "yes"
     ( cd sqlite-%{V_v3}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
           sqlite3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
     ) || exit $?
-%endif
+%if "%{with_v2}" == "yes"
     ( cd sqlite-%{V_v2}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
           sqlite.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite.1
     ) || exit $?
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \

@@ -1,15 +1,33 @@
 Index: configure
 --- configure.orig	2004-06-03 13:36:27.000000000 +0200
 +++ configure	2004-06-03 13:39:37.000000000 +0200
-@@ -20447,7 +20447,10 @@
+@@ -20224,6 +20224,10 @@
    TARGET_HAVE_READLINE=0
  fi
  
--
 +if [ "$ac_cv_lib_readline_readline" = "no" ]
 +then
 +    TARGET_HAVE_READLINE=0
 +fi
  
+ 
  #########
- # Figure out whether or not we have a "usleep()" function.
+Index: src/os_unix.c
+--- src/os_unix.c.orig	2005-09-17 18:34:55 +0200
++++ src/os_unix.c	2005-09-18 20:33:51 +0200
+@@ -829,11 +829,15 @@
+   if( rc ) rc = fsync(fd);
+ 
+ #else
++#if !defined(__FreeBSD__)
+   if( dataOnly ){
+     rc = fdatasync(fd);
+   }else{
++#endif
+     rc = fsync(fd);
++#if !defined(__FreeBSD__)
+   }
++#endif
+ #endif /* defined(F_FULLFSYNC) */
+ #endif /* defined(SQLITE_NO_SYNC) */
+ 
