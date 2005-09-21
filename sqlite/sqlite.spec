@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v2}
-Release:      20050918
+Release:      20050921
 
 #   package options
 %option       with_v3              yes
@@ -57,7 +57,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_readline}" == "yes"
-BuildPreReq:  readline
+BuildPreReq:  readline, pkgconfig
 PreReq:       readline
 %endif
 %if "%{with_v3}" == "yes"
@@ -131,9 +131,9 @@ AutoReqProv:  no
           CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
 %if "%{with_readline}" == "yes"
-          config_TARGET_READLINE_INC="%{l_cppflags readline}"
+          config_TARGET_READLINE_INC="%{l_cppflags readline} `%{l_prefix}/bin/pkg-config --cflags readline`"
           export config_TARGET_READLINE_INC
-          config_TARGET_READLINE_LIBS="%{l_ldflags} -lreadline -ltermcap"
+          config_TARGET_READLINE_LIBS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs readline`"
           export config_TARGET_READLINE_LIBS
 %endif
           ./configure \
