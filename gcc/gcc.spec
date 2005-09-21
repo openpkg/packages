@@ -165,7 +165,7 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-%if "%{with_java}" == "yes"
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %endif
