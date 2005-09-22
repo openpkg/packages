@@ -33,18 +33,19 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      0.96.1
-Release:      20050906
+Release:      20050922
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
+Patch0:       bogofilter.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  db, gsl
-PreReq:       db, gsl
+BuildPreReq:  db, gsl, libiconv
+PreReq:       db, gsl, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     case "%{l_platform -t}" in
         *-sunos* )
             %{l_shtool} subst \

@@ -1,0 +1,12 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2005-09-05 13:58:05 +0200
++++ src/Makefile.in	2005-09-22 15:29:47 +0200
+@@ -498,7 +498,7 @@
+ @NEED_GSL_TRUE@../gsl/sys/pow_int.c ../gsl/sys/minmax.c
+ 
+ @NEED_GSL_TRUE@libbf_gsl_a_CPPFLAGS = -I$(top_srcdir)
+-AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -I- -I. \
++AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -iquote -I. \
+ 	      -I$(srcdir) @GSL_CFLAGS@ -I$(top_srcdir)/gsl/specfunc -I$(top_srcdir)
+ 
+ AM_CFLAGS = -DBOGOFILTER $(am__append_2)
