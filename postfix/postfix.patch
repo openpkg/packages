@@ -1,11 +1,13 @@
 Index: makedefs
 --- makedefs.orig	2005-02-22 13:35:52 +0100
-+++ makedefs	2005-03-11 10:30:49 +0100
-@@ -116,6 +116,8 @@
++++ makedefs	2005-09-23 14:27:15 +0200
+@@ -116,6 +116,10 @@
  		;;
    FreeBSD.5*)	SYSTYPE=FREEBSD5
  		;;
 +  FreeBSD.6*)	SYSTYPE=FREEBSD6
++		;;
++  FreeBSD.7*)	SYSTYPE=FREEBSD7
 +		;;
    OpenBSD.2*)	SYSTYPE=OPENBSD2
  		;;
@@ -94,7 +96,7 @@ Index: src/util/sys_defs.h
    */
  #if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4) \
 -    || defined(FREEBSD5) \
-+    || defined(FREEBSD5) || defined(FREEBSD6) \
++    || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) \
      || defined(NETBSD1) || defined(NETBSD2) \
