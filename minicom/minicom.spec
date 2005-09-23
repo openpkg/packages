@@ -64,7 +64,7 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;-Wall -W;;' src/Makefile.in
     %{l_shtool} subst \
         -e 's;BC;BS;g' \
-        /ltmp/thl/openpkg/minicom-2.1/src/window.c
+        src/window.c
 
 %build
     #   determine default serial device
