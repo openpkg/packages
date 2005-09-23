@@ -32,3 +32,16 @@ Index: src/wildexp.c
  #include <ctype.h>
  
  #include "sys.h"
+
+Index: src/indent.h
+--- src/indent.h.orig	2002-11-10 22:02:48 +0100
++++ src/indent.h	2005-09-23 10:25:46 +0200
+@@ -97,7 +97,7 @@
+ extern unsigned long in_prog_size;
+ 
+ /* The output file. */
+-extern FILE *output;
++/* extern FILE *output; */
+ 
+ 
+ 

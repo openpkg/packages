@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      2.2.9
-Release:      20040207
+Release:      20050923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
