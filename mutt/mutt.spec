@@ -137,7 +137,7 @@ Conflicts:    mutt15
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
         sendlib.c
-    %patch -p1 -P 4
+    %patch -p0 -P 4
 
 %build
     #   configure for particular platform
