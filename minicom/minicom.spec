@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20040812
+Release:      20050923
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -62,6 +62,9 @@ AutoReqProv:  no
     %patch -p0
     #   be compatible with non-gcc
     %{l_shtool} subst -e 's;-Wall -W;;' src/Makefile.in
+    %{l_shtool} subst \
+        -e 's;BC;BS;g' \
+        /ltmp/thl/openpkg/minicom-2.1/src/window.c
 
 %build
     #   determine default serial device
