@@ -86,7 +86,13 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         include/gc.h include/gc_cpp.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/gc/gc.man \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3/gc.3
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/gc/*'
 
 %files -f files
 
