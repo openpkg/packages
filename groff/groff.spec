@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      1.19.2
-Release:      20050907
+Release:      20050923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       groff.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, gcc, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, gcc, texinfo, grep
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
