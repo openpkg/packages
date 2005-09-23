@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.3.2
-Release:      20050821
+Release:      20050923
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     x11inc=`%{l_rc} --query x11_incdir`
