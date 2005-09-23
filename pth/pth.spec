@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.0.4
-Release:      20050615
+Release:      20050923
 
 #   package options
 %option       with_optimize no
@@ -70,23 +70,9 @@ AutoReqProv:  no
     cp %{l_shtool} .
 
 %build
-    touch config.cache
-    case "%{l_platform -t}" in
-        alpha-freebsd5.[01] )
-            #   FIXME: FreeBSD 5.0/5.1 makecontext(3) is broken on Alpha
-            ( echo "ac_cv_func_makecontext=no"
-              echo "ac_cv_func_getcontext=no"
-              echo "ac_cv_func_setcontext=no"
-              echo "ac_cv_func_swapcontext=no"
-              echo "ac_cv_stacksetup_makecontext=no"
-              echo "ac_cv_check_mcsc=no"
-            ) >config.cache
-            ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --includedir="%{l_prefix}/include/pth" \
         --libdir="%{l_prefix}/lib/pth" \
