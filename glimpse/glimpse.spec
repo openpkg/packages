@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      Non-Profit
-Version:      4.18.0
-Release:      20050616
+Version:      4.18.1p
+Release:      20050923
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
+Patch0:       glimpse.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;__STRICT_ANSI__;__STDC__;g' \
         libtemplate/util/log.c \

@@ -1,0 +1,14 @@
+Index: index/glimpse.c
+--- index/glimpse.c.orig	2002-09-27 23:41:11 +0200
++++ index/glimpse.c	2005-09-23 14:58:47 +0200
+@@ -19,8 +19,9 @@
+ extern char  INDEX_DIR[MAX_LINE_LEN];
+ extern struct stat istbuf;
+ 
++#ifndef BUILDCAST
+ extern char	*TEMP_DIR; /* directory to store glimpse temporary files, usually /tmp unless -T is specified */
+-#ifdef BUILDCAST
++#else
+ /* TEMP_DIR is normally defined in ../main.c; if we're building
+  * buildcast, that's not linked in, so we need to define one here. */
+ /* char * TEMP_DIR = NULL; */
