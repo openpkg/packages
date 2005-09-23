@@ -19,13 +19,13 @@ Index: src/os_unix.c
    if( rc ) rc = fsync(fd);
  
  #else
-+#if !defined(__FreeBSD__)
++#if defined(__linux__)
    if( dataOnly ){
      rc = fdatasync(fd);
    }else{
 +#endif
      rc = fsync(fd);
-+#if !defined(__FreeBSD__)
++#if defined(__linux__)
    }
 +#endif
  #endif /* defined(F_FULLFSYNC) */
