@@ -33,10 +33,11 @@ Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.6
-Release:      20050909
+Release:      20050923
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
+Patch0:       gc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gc%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
