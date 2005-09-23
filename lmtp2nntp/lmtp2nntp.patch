@@ -77,3 +77,53 @@ Index: lib_str/str_pcre.c
  			if (max < min) {
  				*errorptr = ERR4;
  				return p;
+
+use va_copy for va_list copying for better portability.
+Index: str_basic.c
+--- lib_str/str_basic.c.orig	2003-01-06 20:13:47 +0100
++++ lib_str/str_basic.c	2005-09-23 15:35:49 +0200
+@@ -133,7 +133,7 @@
+         return NULL;
+ 
+     /* determine required target string length */
+-    ap_safe = ap;
++    va_copy(ap_safe, ap);
+     n = str_len(s);
+     while ((cp = va_arg(ap, char *)) != NULL)
+         n += str_len(cp);
+Index: ts.c
+--- lib_str/ts.c.orig	2003-02-11 09:39:47 +0100
++++ lib_str/ts.c	2005-09-23 15:36:28 +0200
+@@ -206,7 +206,7 @@
+ 
+     if (format == NULL)
+         return NULL;
+-    ap2 = ap;
++    va_copy(ap2, ap);
+     if ((n = ts_suite_mvxprintf(NULL, 0, format, ap)) == -1)
+         return NULL;
+     if ((buffer = (char *)malloc(n+1)) == NULL)
+Index: lib_l2/l2_ut_format.c
+--- lib_l2/l2_ut_format.c.orig	2004-04-22 12:27:58 +0200
++++ lib_l2/l2_ut_format.c	2005-09-23 15:51:17 +0200
+@@ -1151,7 +1151,7 @@
+     char *s;
+     int rv;
+ 
+-    apbak = ap;
++    va_copy(apbak, ap);
+     if ((rv = l2_util_vsprintf(NULL, -1, fmt, ap)) == -1)
+         return NULL;
+     if ((s = malloc(rv+1)) == NULL)
+Index: lib_tai/ts.c
+--- lib_tai/ts.c.orig	2004-04-02 16:02:59 +0200
++++ lib_tai/ts.c	2005-09-23 16:33:56 +0200
+@@ -202,7 +202,7 @@
+ 
+     if (format == NULL)
+         return NULL;
+-    ap2 = ap;
++    va_copy(ap2, ap);
+     if ((n = ts_suite_mvxprintf(NULL, 0, format, ap)) == -1)
+         return NULL;
+     if ((buffer = (char *)malloc(n+1)) == NULL)
