@@ -1,0 +1,11 @@
+Index: popthelp.c
+--- popthelp.c.orig	2004-02-26 02:20:53 +0100
++++ popthelp.c	2005-09-23 11:12:18 +0200
+@@ -10,7 +10,6 @@
+ 
+ #include "system.h"
+ 
+-#define	POPT_WCHAR_HACK
+ #ifdef 	POPT_WCHAR_HACK
+ #include <wchar.h>			/* for mbsrtowcs */
+ /*@access mbstate_t @*/
