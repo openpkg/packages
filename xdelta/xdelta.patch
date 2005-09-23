@@ -1,0 +1,12 @@
+Index: xdmain.c
+--- xdmain.c.orig	2001-09-24 08:59:18 +0200
++++ xdmain.c	2005-09-23 14:43:23 +0200
+@@ -64,7 +64,7 @@
+ 
+ #include "xdelta.h"
+ 
+-extern HandleFuncTable xd_handle_table;
++static HandleFuncTable xd_handle_table;
+ 
+ #define XD_PAGE_SIZE (1<<20)
+ 

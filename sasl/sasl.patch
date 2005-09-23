@@ -171,3 +171,44 @@ Index: saslauthd/lak.c
  #include "lak.h"
  
  typedef struct lak_auth_method {
+Index: saslauthd/Makefile.in
+--- saslauthd/Makefile.in.orig	2005-05-15 07:59:08 +0200
++++ saslauthd/Makefile.in	2005-05-30 14:26:59 +0200
+@@ -150,11 +150,11 @@
+ saslauthd_DEPENDENCIES = saslauthd-main.o @LTLIBOBJS@
+ saslauthd_LDADD = @SASL_KRB_LIB@ \
+ 		  @GSSAPIBASE_LIBS@ @GSSAPI_LIBS@ @LIB_CRYPT@ @LIB_SIA@ \
+-		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@
++		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@ ../lib/libsasl2.a
+ 
+ 
+ testsaslauthd_SOURCES = testsaslauthd.c utils.c
+-testsaslauthd_LDADD = @LIB_SOCKET@
++testsaslauthd_LDADD = @LIB_SOCKET@ ../lib/libsasl2.a
+ 
+ saslcache_SOURCES = saslcache.c
+ 
+Index: lib/saslint.h
+--- lib/saslint.h.orig	2004-11-17 15:19:30 +0100
++++ lib/saslint.h	2005-09-23 14:39:28 +0200
+@@ -109,8 +109,6 @@
+   const char *appname;
+ } sasl_global_callbacks_t;
+ 
+-extern sasl_global_callbacks_t global_callbacks;
+-
+ typedef struct _sasl_external_properties 
+ {
+     sasl_ssf_t ssf;
+Index: lib/server.c
+--- lib/server.c.orig	2005-09-23 14:31:14 +0200
++++ lib/server.c	2005-09-23 14:39:08 +0200
+@@ -95,7 +95,7 @@
+ 
+ static mech_list_t *mechlist = NULL; /* global var which holds the list */
+ 
+-sasl_global_callbacks_t global_callbacks;
++static sasl_global_callbacks_t global_callbacks;
+ 
+ /* set the password for a user
+  *  conn        -- SASL connection

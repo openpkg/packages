@@ -37,7 +37,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_v1}
-Release:      20050308
+Release:      20050923
 
 #   package options
 %option       with_v3  no
@@ -45,6 +45,7 @@ Release:      20050308
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/xdelta/xdelta-%{V_v1}.tar.gz
 Source1:      http://xdelta.org/xdelta%{V_v3}.tar.gz
+Patch0:       xdelta.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0 -d xdelta-%{V_v1}
 %if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
 %endif
