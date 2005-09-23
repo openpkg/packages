@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.0.9
-Release:      20050905
+Release:      20050923
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz

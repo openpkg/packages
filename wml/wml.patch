@@ -56,3 +56,26 @@ Index: wml_backend/p2_mp4h/pcre/pcre.c
      if (max < min)
        {
        *errorptr = ERR4;
+Index: wml_backend/p3_eperl/eperl_main.c
+--- wml_backend/p3_eperl/eperl_main.c.orig	2002-08-08 23:56:26 +0200
++++ wml_backend/p3_eperl/eperl_main.c	2005-09-23 14:55:19 +0200
+@@ -265,7 +265,7 @@
+     exit(rc);
+ }
+ 
+-struct option options[] = {
++static struct option options[] = {
+     { "define",         1, NULL, 'd' },
+     { "setenv",         1, NULL, 'D' },
+     { "includedir",     1, NULL, 'I' },
+Index: wml_backend/p3_eperl/eperl_proto.h
+--- wml_backend/p3_eperl/eperl_proto.h.orig	2002-10-18 23:48:38 +0200
++++ wml_backend/p3_eperl/eperl_proto.h	2005-09-23 14:55:10 +0200
+@@ -53,7 +53,6 @@
+ extern void mysighandler(int rc);
+ extern void myinit(void);
+ extern void myexit(int rc);
+-extern struct option options[];
+ extern int main(int argc, char **argv, char **env);
+ 
+ /* eperl_parse.c */
