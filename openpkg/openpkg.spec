@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20050920
+%define       V_openpkg  20050923
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -796,6 +796,9 @@ Provides:     OpenPKG
       CFLAGS="$CPPFLAGS"
       LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
       LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
+      case "$os_name" in
+          SUNOS ) LIBS="$LIBS -lresolv" ;;
+      esac
       export CC CPPFLAGS CFLAGS LDFLAGS LIBS
 
       #   adjust for BeeCrypt 4.0
