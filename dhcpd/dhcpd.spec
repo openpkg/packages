@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.3
-Release:      20050729
+Release:      20050923
 
 #   package options
 %option       with_fsl  yes
@@ -75,6 +75,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;nroff;true;g' \
         `find . -name "Makefile.dist" -print`
+    %{l_shtool} subst \
+        -e 's;__u16;uint16_t;g' \
+        common/tr.c
 
 %build
     #   configure program
