@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050816
+Release:      20050923
 
 #   build options
 %option       with_comp      no
@@ -53,6 +53,7 @@ Patch0:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.rr.c
 Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.nntp.gz
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt}/patch-%{V_mutt}.vvv.quote.gz
+Patch4:       mutt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -136,6 +137,7 @@ Conflicts:    mutt15
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
         sendlib.c
+    %patch -p1 -P 4
 
 %build
     #   configure for particular platform
