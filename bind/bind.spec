@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      9.3.1
-Release:      20050627
+Release:      20050923
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
