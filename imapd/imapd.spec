@@ -53,7 +53,7 @@ Patch1:       imapd.patch.group
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-openpkg >= 5.8.3, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-openpkg >= 5.8.3, make, config
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3, MTA
 BuildPreReq:  sasl, db >= 4.2.52, openssl
 PreReq:       sasl, db >= 4.2.52, openssl
@@ -82,6 +82,10 @@ AutoReqProv:  no
 %prep
     %setup -q -n cyrus-imapd-%{version}
     %patch -p0
+
+    #   upgrade config scripts for better platform support
+    %{l_prefix}/bin/config install
+
 %if "%{with_group}" == "yes"
     %patch -p0 -P 1
     %{l_shtool} subst \
