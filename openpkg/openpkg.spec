@@ -428,6 +428,7 @@ Provides:     OpenPKG
         Darwin/*  ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         OSF1/V5.* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         HP-UX/*   ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
+        IRIX*/6.* ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
         *         ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
     esac
     case $plid in
@@ -440,6 +441,7 @@ Provides:     OpenPKG
         Darwin/*  ) l_build_ldlp="/usr/lib" ;;
         OSF1/V5.* ) l_build_ldlp="/usr/lib" ;;
         HP-UX/*   ) l_build_ldlp="/usr/lib" ;;
+        IRIX*/6.* ) l_build_ldlp="/usr/lib" ;;
         *         ) l_build_ldlp="/usr/lib" ;;
     esac
     case $plid in
@@ -796,8 +798,9 @@ Provides:     OpenPKG
       CFLAGS="$CPPFLAGS"
       LDFLAGS="-L$br/zlib-%{V_zlib} -L$br/bzip2-%{V_bzip2} -L$br/beecrypt-%{V_beecrypt}"
       LIBS="$LDFLAGS -lz -lbz2 -lbeecrypt"
-      case "$os_name" in
-          SUNOS ) LIBS="$LIBS -lresolv" ;;
+      case $os_name in
+           SUNOS* ) LIBS="$LIBS -lresolv" ;;
+           IRIX*  ) LIBS="$LIBS -lgen" ;;
       esac
       export CC CPPFLAGS CFLAGS LDFLAGS LIBS
 
@@ -1518,6 +1521,14 @@ Provides:     OpenPKG
                         #   intentionally do nothing here
                         :
                         ;;
+                    IRIX*/6.* )
+                        file=/etc/passwd
+                        entry="${usr}:*:${uid}:${gid}:${realname}:${prefix}:${shell}"
+                        if   [ -f /etc/shadow ]
+                        then update="(PATH=\$PATH:/sbin; pwconv)"
+                        else update=":"
+                        fi
+                        ;;
                 esac
                 case "$plid" in
                     Darwin/* )
@@ -1952,6 +1963,28 @@ Provides:     OpenPKG
                     chmod 644 ${darwin_rc_dir}/StartupParameters.plist
                 fi
                 ;;
+            IRIX*/6.* )
+                if [ ! -f /etc/init.d/${name} ]; then
+                    #   install transfer script
+                    ( echo "#!/bin/sh"
+                      echo "##"
+                      echo "##  ${name} -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
+                      echo "##"
+                      echo ""
+                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
+                      echo "case \$1 in"
+                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
+                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
+                      echo "esac"
+                    ) >/etc/init.d/${name}
+                    chmod 755 /etc/init.d/${name}
+                    #   create corresponding links
+                    ( cd /etc
+                      ln -f init.d/${name} rc2.d/S99${name}
+                      ln -f init.d/${name} rc0.d/K00${name}
+                    ) || exit $?
+                fi
+                ;;
         esac
     fi
 
@@ -2020,6 +2053,21 @@ Provides:     OpenPKG
                     chmod a+x $EDITOR
                     ( PATH="$PATH:/usr/bin"; crontab -e ) || exit $?
                     rm -f $EDITOR
+                fi
+                ;;
+            IRIX*/6.* )
+                exists=`crontab -l | grep "$prefix/etc/rc"`
+                if [ ".$exists" = . ]; then
+                    ( crontab -l
+                      echo "# <OpenPKG prefix=$prefix pkg=openpkg>"
+                      echo "# chronological tasks of ${prefix} OpenPKG hierarchy"
+                      echo "0          0  1  *  *  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all monthly"
+                      echo "0          0  *  *  0  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all weekly"
+                      echo "0          0  *  *  *  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all daily"
+                      echo "0          *  *  *  *  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all hourly"
+                      echo "0,15,30,45 *  *  *  *  [ -f ${prefix}/etc/rc ] && ${prefix}/etc/rc all quarterly"
+                      echo "# </OpenPKG>"
+                    ) | /usr/bin/crontab || exit $?
                 fi
                 ;;
         esac
@@ -2249,6 +2297,14 @@ Provides:     OpenPKG
                     Darwin/* )
                         niutil -destroy . "/users/${usr}"
                         ;;
+                    IRIX*/6.* )
+                        cp /etc/passwd /etc/passwd.bak && \
+                        grep -v "^${usr}:" /etc/passwd.bak >/etc/passwd
+                        if   [ -f /etc/shadow ]
+                        then ( PATH="$PATH:/usr/sbin"; pwconv ) || exit $?
+                        fi
+                        rm -f /etc/passwd.bak >/dev/null 2>&1
+                        ;;
                 esac
             fi
         fi
@@ -2388,6 +2444,11 @@ Provides:     OpenPKG
                 rm -f /etc/hostconfig.bak >/dev/null 2>&1
                 rm -rf /System/Library/StartupItems/${name} >/dev/null 2>&1
                 ;;
+            IRIX*/6.* )
+                rm -f /etc/init.d/${name} >/dev/null 2>&1
+                rm -f /etc/rc2.d/S99${name} >/dev/null 2>&1
+                rm -f /etc/rc0.d/K00${name} >/dev/null 2>&1
+                ;;
         esac
     fi
 
@@ -2436,6 +2497,12 @@ Provides:     OpenPKG
                 chmod a+x $EDITOR
                 ( PATH="$PATH:/usr/bin"; crontab -e ) || exit $?
                 rm -f $EDITOR
+                ;;
+            IRIX*/6.* )
+                p=`echo $prefix | sed -e 's;/;\\\\\\/;g'`
+                ( crontab -l |
+                  sed -e "/<OpenPKG prefix=$p pkg=openpkg>/,/<\/OpenPKG>/d"
+                ) | /usr/bin/crontab || exit $?
                 ;;
         esac
     fi
