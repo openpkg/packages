@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      3.41
-Release:      20050824
+Version:      3.42
+Release:      20050924
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
