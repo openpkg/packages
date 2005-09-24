@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.12
-Release:      20050613
+Release:      20050924
 
 #   package options
 %option       with_fsl    yes
