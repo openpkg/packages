@@ -155,7 +155,7 @@ AutoReqProv:  no
 
     #   ajdust syslog ident of deliver program
     %{l_shtool} subst \
-        -e '/config_init/s;"deliver";"cyrdeliver";' \
+        -e '/alt_config/s;"deliver";"cyrdeliver";' \
         imap/deliver.c
 
 %build
