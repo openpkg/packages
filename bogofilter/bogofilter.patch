@@ -1,12 +1,12 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2005-09-05 13:58:05 +0200
-+++ src/Makefile.in	2005-09-22 15:29:47 +0200
-@@ -498,7 +498,7 @@
+--- src/Makefile.in.orig	2005-09-25 17:02:39 +0200
++++ src/Makefile.in	2005-09-25 19:36:29 +0200
+@@ -500,7 +500,7 @@
  @NEED_GSL_TRUE@../gsl/sys/pow_int.c ../gsl/sys/minmax.c
  
  @NEED_GSL_TRUE@libbf_gsl_a_CPPFLAGS = -I$(top_srcdir)
--AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -I- -I. \
-+AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -iquote -I. \
- 	      -I$(srcdir) @GSL_CFLAGS@ -I$(top_srcdir)/gsl/specfunc -I$(top_srcdir)
+-@USE_GCC4_FALSE@AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -I- -I. \
++@USE_GCC4_FALSE@AM_CPPFLAGS = -I$(top_srcdir)/gnugetopt -I$(top_srcdir)/trio -iquote -I. \
+ @USE_GCC4_FALSE@	      -I$(srcdir) @GSL_CFLAGS@ -I$(top_srcdir)/gsl/specfunc -I$(top_srcdir)
  
- AM_CFLAGS = -DBOGOFILTER $(am__append_2)
+ @USE_GCC4_TRUE@AM_CPPFLAGS = -iquote$(top_srcdir)/gnugetopt -iquote$(top_srcdir)/trio \
