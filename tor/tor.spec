@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      LGPL
-Version:      0.1.0.14
-Release:      20050810
+Version:      0.1.0.15
+Release:      20050925
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz
