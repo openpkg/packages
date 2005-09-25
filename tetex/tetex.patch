@@ -31,3 +31,22 @@ diff -Nau texk/gsftopk/gsftopk.c.orig texk/gsftopk/gsftopk.c
  	    char *arg = *argp + 1;
  
  	    if (*arg == '\0') --arg;	/* this will flag an error later */
+
+Index: texk/dvipsk/texc.script
+--- texk/dvipsk/texc.script.orig	2005-09-25 22:05:56 +0200
++++ texk/dvipsk/texc.script	2005-09-25 22:05:56 +0200
+@@ -4,9 +4,7 @@
+ # To use it, say
+ #       texc.script tex.lpro texc.lpro
+ #
+-ed $1 <<edscriptend
+-/% begin code for uncompressed fonts only/d
+-.,/% end code for uncompressed fonts only/d
+-.,/% end of code for unpacking compressed fonts/s/% //
+-w $2
+-edscriptend
++sed <$1 \
++-e '/% end code for uncompressed fonts only/,/% end of code for unpacking compressed fonts/s/% //' \
++-e '/% begin code for uncompressed fonts only/,/end code for uncompressed fonts only/d' \
++>$2
+
