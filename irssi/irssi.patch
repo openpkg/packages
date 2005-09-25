@@ -1,0 +1,15 @@
+Index: src/perl/ui/Formats.xs
+--- src/perl/ui/Formats.xs.orig	2005-09-25 15:39:25 +0200
++++ src/perl/ui/Formats.xs	2005-09-25 19:41:45 +0200
+@@ -2,8 +2,10 @@
+ 
+ static int magic_free_text_dest(pTHX_ SV *sv, MAGIC *mg)
+ {
++	void *vp;
+ 	TEXT_DEST_REC *dest = (TEXT_DEST_REC *) mg->mg_ptr;
+-	g_free((char *) dest->target);
++	vp = dest->target;
++	g_free(vp);
+ 	g_free(dest);
+ 	mg->mg_ptr = NULL;
+ 	sv_setiv(sv, 0);

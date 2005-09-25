@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  0.8.10-rc5
-%define       V_opkg  0.8.10rc5
+%define       V_dist  0.8.10-rc6
+%define       V_opkg  0.8.10rc6
 
 #   package information
 Name:         irssi
@@ -37,13 +37,14 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050416
+Release:      20050925
 
 #   package options
 %option       with_perl  yes
 
 #   list of sources
 Source0:      http://www.irssi.org/files/irssi-%{V_dist}.tar.gz
+Patch0:       irssi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n irssi-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
