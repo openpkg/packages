@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.2.7
-Release:      20050917
+Release:      20050925
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/pub/gnutls/gnutls-%{version}.tar.bz2
