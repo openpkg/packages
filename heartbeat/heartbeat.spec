@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: OSSP uuid still not supported in Heartbeat 2.x
+
 #   package information
 Name:         heartbeat
 Summary:      High-Availability Communication Daemon
@@ -32,8 +34,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.2.3
-Release:      20050801
+Version:      2.0.2
+Release:      20050925
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -62,7 +64,6 @@ AutoReqProv:  no
 
 %track
     prog heartbeat = {
-        comment   = "thl: 2.0.0 bails out with: does not yet support ossp implementation of uuid"
         version   = %{version}
         url       = http://linux-ha.org/download/index.html
         regex     = heartbeat-(\d+\.[02468]\.\d+)\.tar\.gz
@@ -95,6 +96,7 @@ AutoReqProv:  no
         --with-group-id=%{l_muid} \
         --with-ccmuser-name=%{l_musr} \
         --with-ccmuser-id=%{l_muid} \
+        --with-uuid=any \
         --enable-static \
         --enable-shared
 
