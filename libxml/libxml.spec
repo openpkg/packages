@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      2.6.22
-Release:      20050913
+Release:      20050925
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       libxml.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, libiconv, make
-PreReq:       OpenPKG, openpkg >= 20040130, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20040130, zlib, libiconv, pkgconfig
 AutoReq:      no
 AutoReqProv:  no
 
