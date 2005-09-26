@@ -31,22 +31,6 @@ Index: src/dget.c
  const char *strid_find(int tab,int hx,int id);
  int connect2server(Connection *Conn,PCStr(proto),PCStr(host),int port);
  
-Index: src/ftp.c
---- src/ftp.c.orig	2005-03-14 10:21:33 +0100
-+++ src/ftp.c	2005-07-25 19:53:26 +0200
-@@ -33,6 +33,12 @@
- #include "auth.h"
- #include "proc.h"
- 
-+/* #undef FS unconditionally 
-+ * real problem exists under Solaris (10) that defines FS in
-+ * /usr/include/sys/ucontext.h which is included together with stdlib.h
-+ */
-+#undef FS
-+
- int connect_ftp_data(Connection*Conn,PCStr(port),int cntrlsock,PCStr(lhost),int lport);
- void putFileInHTTP(FILE *tc,PCStr(path),PCStr(file));
- FILE *dirtar_fopen(PCStr(path));
 Index: src/smtpgate.c
 --- src/smtpgate.c.orig	2005-02-28 23:38:56 +0100
 +++ src/smtpgate.c	2005-07-25 19:53:26 +0200

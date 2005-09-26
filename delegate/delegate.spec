@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      Freely distributable
-Version:      8.11.5
-Release:      20050725
+Version:      9.0.4
+Release:      20050926
 
 #   list of sources
-Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
+Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/alpha/delegate%{version}.tar.gz
 Source1:      rc.delegate
 Source2:      delegated.cf
 Patch0:       delegate.patch
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog delegate = {
         version   = %{version}
-        url       = ftp://ftp.delegate.org/pub/DeleGate/
+        url       = ftp://ftp.delegate.org/pub/DeleGate/alpha/
         regex     = delegate(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
@@ -70,21 +70,21 @@ AutoReqProv:  no
     %setup -q -n delegate%{version}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_OWNER[ 	]\{1,\}=\).*$;\1 "%{l_rusr}/%{l_rgrp}"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_ETCDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/etc/delegate"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_CONFIG[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/etc/delegate/delegated.cf"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_DGROOT[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_VARDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_ACTDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/act"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_PIDFILE[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/delegate.pid"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_LOGDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_ABORTLOG[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log/abort.log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_LOGFILE[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log/common.log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_ERRORLOG[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log/error.log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_PROTOLOG[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log/proto.log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_TRACELOG[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/log/trace.log"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_WORKDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/work"\;;' \
-        -e 's;^\([ 	]*char[ 	]\{1,\}\*DELEGATE_TMPDIR[ 	]\{1,\}=\).*$;\1 "%{l_prefix}/var/delegate/tmp"\;;' \
+        -e 's;^\(const char \*DELEGATE_OWNER *=\) *.*$;\1 "%{l_rusr}/%{l_rgrp}"\;;' \
+        -e 's;^\(const char \*DELEGATE_ETCDIR *=\) *.*$;\1 "%{l_prefix}/etc/delegate"\;;' \
+        -e 's;^\(const char \*DELEGATE_CONFIG *=\) *.*$;\1 "%{l_prefix}/etc/delegate/delegated.cf"\;;' \
+        -e 's;^\(const char \*DELEGATE_DGROOT *=\) *.*$;\1 "%{l_prefix}/var/delegate"\;;' \
+        -e 's;^\(const char \*DELEGATE_VARDIR *=\) *.*$;\1 "%{l_prefix}/var/delegate"\;;' \
+        -e 's;^\(const char \*DELEGATE_ACTDIR *=\) *.*$;\1 "%{l_prefix}/var/delegate/act"\;;' \
+        -e 's;^\(const char \*DELEGATE_PIDFILE *=\) *.*$;\1 "%{l_prefix}/var/delegate/delegate.pid"\;;' \
+        -e 's;^\(const char \*DELEGATE_LOGDIR *=\) *.*$;\1 "%{l_prefix}/var/delegate/log"\;;' \
+        -e 's;^\(const char \*DELEGATE_ABORTLOG *=\) *.*$;\1 "%{l_prefix}/var/delegate/log/abort.log"\;;' \
+        -e 's;^\(const char \*DELEGATE_LOGFILE *=\) *.*$;\1 "%{l_prefix}/var/delegate/log/common.log"\;;' \
+        -e 's;^\(const char \*DELEGATE_ERRORLOG *=\) *.*$;\1 "%{l_prefix}/var/delegate/log/error.log"\;;' \
+        -e 's;^\(const char \*DELEGATE_PROTOLOG *=\) *.*$;\1 "%{l_prefix}/var/delegate/log/proto.log"\;;' \
+        -e 's;^\(const char \*DELEGATE_TRACELOG *=\) *.*$;\1 "%{l_prefix}/var/delegate/log/trace.log"\;;' \
+        -e 's;^\(const char \*DELEGATE_WORKDIR *=\) *.*$;\1 "%{l_prefix}/var/delegate/work"\;;' \
+        -e 's;^\(const char \*DELEGATE_TMPDIR *=\) *.*$;\1 "%{l_prefix}/var/delegate/tmp"\;;' \
         src/conf.c
 
 %build
