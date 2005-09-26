@@ -38,10 +38,11 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050911
+Release:      20050926
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
+Patch0:       crm114.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n crm114-%{V_dist}-%{V_name}.src
+    %patch -p0
 
 %build
     %{l_shtool} subst \
