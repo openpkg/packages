@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      1.0.0
-Release:      20050903
+Release:      20050926
 
 #   package options
 %option       with_pdf   yes
@@ -43,6 +43,7 @@ Release:      20050903
 
 #   list of sources
 Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
+Patch0:       cairo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,8 +88,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    ( echo "ac_cv_header_pthread_h=no"
+    ) >config.cache
     %{l_shtool} subst \
         -e 's;libpng12;libpng;g' \
         configure
@@ -106,6 +110,7 @@ AutoReqProv:  no
 %endif
     export PKG_CONFIG="%{l_prefix}/bin/pkg-config"
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
 %if "%{with_png}" == "yes"
         --enable-png \

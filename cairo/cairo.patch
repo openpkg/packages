@@ -1,0 +1,27 @@
+Index: pixman/src/pixman.h
+--- pixman/src/pixman.h.orig	2005-08-10 21:36:51 +0200
++++ pixman/src/pixman.h	2005-09-26 15:07:00 +0200
+@@ -81,13 +81,21 @@
+  */
+ 
+ 
++#include "config.h"
++
+ #if defined (__SVR4) && defined (__sun)
+ # include <sys/int_types.h>
+ #else
+ # if defined (__OpenBSD__) || defined (_AIX)
+ #  include <inttypes.h>
+-# else 
+-#  include <stdint.h>
++# else
++#  if   HAVE_STDINT_H
++#   include <stdint.h>
++#  elif HAVE_INTTYPES_H
++#   include <inttypes.h>
++#  elif HAVE_SYS_INT_TYPES_H
++#   include <sys/int_types.h>
++#  endif
+ # endif
+ #endif
+ 
