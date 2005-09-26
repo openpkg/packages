@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compression
 License:      GPL
-Version:      1.01
-Release:      20050727
+Version:      1.02rc1
+Release:      20050926
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
@@ -55,13 +55,12 @@ AutoReqProv:  no
     prog lzop = {
         version   = %{version}
         url       = http://www.lzop.org/download/
-        regex     = lzop-(\d+\.\d+)\.tar\.gz
+        regex     = lzop-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
     %{l_shtool} subst -e 's;__lzo_init2;__lzo_init_v2;' configure
-    cp %{l_shtool} ./acconfig/shtool
 
 %build
     CC="%{l_cc}" \
