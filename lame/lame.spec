@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_logic  3.96.1
-%define       V_real   3.96.1
+%define       V_logic  3.97
+%define       V_real   3.97b
 
 #   package information
 Name:         lame
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_logic}
-Release:      20040725
+Release:      20050926
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    ln -s acm ACM
 
 %build
     CC="%{l_cc}" \
