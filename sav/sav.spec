@@ -25,7 +25,7 @@
 #   package version
 %define       V_engine   3.2.07.110
 %define       V_ides_maj 3
-%define       V_ides_min 97
+%define       V_ides_min 98
 
 #   package information
 Name:         sav
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20050901
+Release:      20050926
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
@@ -62,7 +62,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the free-trail version of the Sophos Anti-Virus virus
+    This is the free-trial version of the Sophos Anti-Virus virus
     scanner for Unix.
 
 %track
@@ -72,7 +72,9 @@ AutoReqProv:  no
         regex     = sav-(__VER__)-.*
     }
     prog sav:vendor = {
-        comment   = "thl: vcheck url for tracking only; download url see spec, look for vdl-...dat in tarball"
+        #   review ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/*.L files
+        #   download latest versions and look for vdl-...dat files inside the tarballs
+        comment   = "thl: maintenance instructions see spec"
         version   = %{V_ides_maj}%{V_ides_min}
         url       = http://www.sophos.com/downloads/ide/
         regex     = (__VER__)_ides.zip
