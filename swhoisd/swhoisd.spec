@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.0.5
-Release:      20050615
+Release:      20050926
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
     %setup -q
     rm -rf RCS */RCS
     %patch -p0
+    %{l_prefix}/bin/config install .
 
 %build
     %{l_shtool} subst \
