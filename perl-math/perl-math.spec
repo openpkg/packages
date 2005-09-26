@@ -34,7 +34,7 @@
 %define       V_math_algebra_symbols         1.21
 %define       V_math_combinatorics           0.05
 %define       V_math_calc_units              1.04
-%define       V_math_basecnv                 1.2.54HK3pB
+%define       V_math_basecnv                 1.2.59M7mRX
 
 #   package information
 Name:         perl-math
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050923
+Release:      20050926
 
 #   package options
 %option       with_gmp    no
