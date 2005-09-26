@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.99.1
-Release:      20050429
+Version:      0.98.5
+Release:      20050926
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -69,7 +69,7 @@ Conflicts:    zebra
     prog quagga = {
         version   = %{version}
         url       = http://www.quagga.net/download/
-        regex     = quagga-(__VER__)\.tar\.gz
+        regex     = quagga-(\d+\.[0-9]?[02468]\.\d+)\.tar\.gz
     }
 
 %prep
