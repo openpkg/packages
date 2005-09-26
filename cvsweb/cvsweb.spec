@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      BSD
-Version:      3.0.5
-Release:      20050123
+Version:      3.0.6
+Release:      20050926
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
