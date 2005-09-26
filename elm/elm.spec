@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}
-Release:      20041207
+Release:      20050926
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog elm = {
+        comment   = "thl: 2.4ME+122 completely broken"
         version   = %{V_base}ME+%{V_me}
         url       = http://www.elmme-mailer.org/elm-2.4ME+.html
         regex     = elm-(2.4ME\+1\d+S?)\.tar\.gz
