@@ -37,7 +37,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_v1}
-Release:      20050923
+Release:      20050926
 
 #   package options
 %option       with_v3  no
@@ -50,7 +50,7 @@ Patch0:       xdelta.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, zlib, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, zlib, gcc, config
 PreReq:       OpenPKG, openpkg >= 20040130, glib, zlib
 AutoReq:      no
 AutoReqProv:  no
@@ -75,6 +75,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %patch -p0 -d xdelta-%{V_v1}
+    %{l_prefix}/bin/config install xdelta-%{V_v1}/
 %if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
 %endif
