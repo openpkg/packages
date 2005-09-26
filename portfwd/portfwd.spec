@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.28
-Release:      20050703
+Release:      20050926
 
 #   package options
 %option       with_fsl yes
