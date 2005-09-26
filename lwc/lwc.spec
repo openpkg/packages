@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Compiler
 License:      Freeware
 Version:      1.3.2
-Release:      20040513
+Release:      20050926
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/lwc/lwc-%{version}.tar.bz2
