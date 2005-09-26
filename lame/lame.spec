@@ -36,7 +36,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      %{V_logic}
+Version:      %{V_real}
 Release:      20050926
 
 #   list of sources
@@ -67,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n lame-%{V_logic}
     ln -s acm ACM
 
 %build
