@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20040428
+Release:      20050926
 
 #   package options
 %option       with_threads  no
@@ -49,7 +49,7 @@ Patch0:       glib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, config
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -74,6 +74,7 @@ AutoReqProv:  no
         -e 's;glib-%{V_glib_major};glib;g' \
         Makefile.in glib-config.in glib.pc.in \
         gmodule/Makefile.in
+    %{l_prefix}/bin/config install
 
 %build
     CC="%{l_cc}" \
