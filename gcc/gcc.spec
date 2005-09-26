@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050922
+Release:      20050926
 
 #   package options
 %option       with_cxx       yes
@@ -129,6 +129,10 @@ Provides:     gcc = %{version}-%{release}
            ;;
     esac
 %endif
+    case "%{l_platform -t}" in
+       ix86*-sunos* )
+           l_with_gnu_ld_as="${l_with_gnu_ld_as} --disable-multilib" ;;
+    esac
 
     #   determine threads usage
 %if "%{with_threads}" == "yes"
