@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_src}
-Release:      20050925
+Release:      20050926
 
 #   package options
 %option       with_x11  no
@@ -53,7 +53,7 @@ Patch0:       tetex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison, png, zlib, sed
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison, png, zlib
 PreReq:       OpenPKG, openpkg >= 20040130, perl, png, zlib
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, xaw3d
