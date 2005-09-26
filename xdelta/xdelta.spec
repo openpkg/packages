@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_v1   1.1.3
-%define       V_v3   30b
+%define       V_v3   30c
 
 #   package information
 Name:         xdelta
