@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.52
-Release:      20050913
+Version:      4.53
+Release:      20050926
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -45,6 +45,7 @@ Release:      20050913
 %option       with_mbx            no
 %option       with_mysql          no
 %option       with_pgsql          no
+%option       with_sqlite         no
 %option       with_ssl            no
 %option       with_wrap           no
 
@@ -53,7 +54,6 @@ Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{versi
 Source1:      rc.exim
 Source2:      exim.conf
 Source3:      aliases
-Patch0:       exim.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +72,10 @@ PreReq:       mysql, zlib
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
@@ -105,7 +109,6 @@ Conflicts:    postfix, sendmail, ssmtp
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;STRING_UNKNOWN;"unknown";g' \
         src/smtp_in.c
@@ -198,6 +201,12 @@ Conflicts:    postfix, sendmail, ssmtp
       echo 'LOOKUP_PGSQL=yes'
       echo 'LOOKUP_INCLUDE+=%{l_cppflags postgresql}'
       echo 'LOOKUP_LIBS+=%{l_ldflags} -lpq -lssl -lcrypto -lcrypt'
+%endif
+
+      #   support for SQLite lookups
+%if "%{with_sqlite}" == "yes"
+      echo 'LOOKUP_SQLITE=yes'
+      echo 'LOOKUP_LIBS+=%{l_ldflags} -lsqlite3'
 %endif
 
       #   support for Transport layer security using SSL
