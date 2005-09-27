@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20040715
+Release:      20050927
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
     ext=any
     case "%{l_platform -t}" in
         *-freebsd* ) ext=bsd   ;;
+        *-netbsd*  ) ext=bsd   ;;
         *-linux*   ) ext=linux ;;
         *-sunos*   ) ext=sunos ;;
     esac
