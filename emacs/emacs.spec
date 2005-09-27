@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20050613
+Release:      20050927
 
 #   package options
 %option       with_x11       no
@@ -113,6 +113,9 @@ AutoReqProv:  no
     %setup -q -n emacs-%{V_subdir} -T -D -b 1
 %endif
     %patch -p0
+    case "%{l_platform -p}" in
+        ix86-fedora4 ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
+    esac
 
 %build
 %if "%{with_xaw3d}" != "yes"
