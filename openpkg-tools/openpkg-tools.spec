@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.41
-Release:      20050920
+Version:      0.8.42
+Release:      20050927
 
 #   package options
 %option       with_bf        no
