@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20050722
+Release:      20050927
 
 #   package options
 %option       with_fsl   yes

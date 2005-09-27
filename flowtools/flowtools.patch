@@ -397,3 +397,149 @@ Index: flow-tools-0.68/lib/ftfile.c
      return -1;
  
    if (nest == -1)
+Index: flow-tools-0.68/lib/ftlib.h
+--- flow-tools-0.68/lib/ftlib.h.orig	2005-05-10 17:51:33 +0200
++++ flow-tools-0.68/lib/ftlib.h	2005-09-27 14:41:19 +0200
+@@ -3032,4 +3032,7 @@
+ /* MACHINE DEPENDANT */
+ #define fmt_uint fmt_uint32
+ 
++/* workaround GCC 4.0 "lvalue" constraints */
++#define CPTR_ADD(ptr,add) { char *_cp = (char *)(ptr); _cp += (add); (ptr) = _cp; }
++
+ #endif /* FTLIB_H */
+
+Index: flow-tools-0.68/lib/ftio.c
+--- flow-tools-0.68/lib/ftio.c.orig	2003-02-24 01:51:47 +0100
++++ flow-tools-0.68/lib/ftio.c	2005-09-27 14:37:18 +0200
+@@ -2267,7 +2267,7 @@
+         break;
+ 
+       nleft -= nread;
+-      (char*)ptr += nread;
++      CPTR_ADD(ptr, nread)
+   }
+   return (nbytes - nleft);
+ } /* readn */
+@@ -2292,7 +2292,7 @@
+       return(nwritten); /* error */
+ 
+     nleft -= nwritten;
+-    (char*)ptr += nwritten;
++    CPTR_ADD(ptr, nwritten)
+   }
+   return(nbytes - nleft);
+ } /* writen */
+Index: flow-tools-0.68/lib/fttlv.c
+--- flow-tools-0.68/lib/fttlv.c.orig	2003-02-13 03:38:43 +0100
++++ flow-tools-0.68/lib/fttlv.c	2005-09-27 14:35:25 +0200
+@@ -68,10 +68,10 @@
+   }
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&v, buf, 4);
+ 
+@@ -107,10 +107,10 @@
+   }
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&v, buf, 2);
+ 
+@@ -145,10 +145,10 @@
+   }
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&v, buf, 1);
+ 
+@@ -183,10 +183,10 @@
+   }
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(v, buf, len);
+ 
+@@ -230,16 +230,16 @@
+     return -1;
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&ip, buf, 4);
+-  (char*)buf += 4;
++  CPTR_ADD(buf, 4);
+ 
+   bcopy(&ifIndex, buf, 2);
+-  (char*)buf += 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(name, buf, n);
+ 
+@@ -287,19 +287,19 @@
+   }
+ 
+   bcopy(&t, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&len, buf, 2);
+-  (char*)buf+= 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(&ip, buf, 4);
+-  (char*)buf += 4;
++  CPTR_ADD(buf, 4);
+ 
+   bcopy(&entries, buf, 2);
+-  (char*)buf += 2;
++  CPTR_ADD(buf, 2);
+ 
+   bcopy(ifIndex_list, buf, esize);
+-  (char*)buf += esize;
++  CPTR_ADD(buf, esize);
+ 
+   bcopy(name, buf, n);
+ 
+Index: flow-tools-0.68/lib/ftchash.c
+--- flow-tools-0.68/lib/ftchash.c.orig	2003-08-12 20:04:25 +0200
++++ flow-tools-0.68/lib/ftchash.c	2005-09-27 14:35:52 +0200
+@@ -326,7 +326,7 @@
+       (char*)ftch->traverse_chunk->base+ftch->traverse_chunk->next) {
+ 
+       ret = ftch->traverse_rec;
+-      (char*)ftch->traverse_rec += ftch->d_size;
++      CPTR_ADD(ftch->traverse_rec, ftch->d_size);
+       return ret;
+ 
+     } else {
