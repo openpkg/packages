@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      6.6.5
-Release:      20050206
+Release:      20050927
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
@@ -69,6 +69,7 @@ AutoReqProv:  no
         amd64-freebsd*    ) S="freebsd"; M="i80386" ;;
         sparc64*-freebsd* ) S="freebsd"; M="sparc"  ;;
         *alpha-freebsd*   ) S="freebsd"; M="alpha"  ;;
+        ia64-freebsd*     ) S="freebsd"; M="alpha"  ;;
         i?86-netbsd*      ) S="netbsd";  M="i80386" ;;
         i?86-linux*       ) S="linux";   M="i80386" ;;
         sun4*-sunos5*     ) S="sunos5";  M="sparc"  ;;
