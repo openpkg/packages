@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2.1
-Release:      20050709
+Release:      20050927
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -79,7 +79,7 @@ AutoReqProv:  no
     #   make sure Bochs find the global configuration
     %{l_shtool} subst \
         -e 's;/etc/bochsrc;%{l_prefix}/etc/bochs/bochsrc;' \
-        main.cc
+        config.cc
 
     #   configure the sources
     CC="%{l_cc}" \
