@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.3.0rc2
-Release:      20050911
+Release:      20050927
 
 #   package options
 %option       with_ifsession  no

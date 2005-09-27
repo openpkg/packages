@@ -1,3 +1,6 @@
+[reported to vendor under http://bugs.proftpd.org/show_bug.cgi?id=2692
+ and in the meantime already taken over into vendor CVS on 2005-09-27]
+
 If "DisplayReadme README*" (mod_readme) is configured and a top-level
 README file exists, mod_readme's "Please read the file README[...]"
 response lines breaks the FTP protocol already at login time just after
