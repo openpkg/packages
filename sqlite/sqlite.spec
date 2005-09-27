@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20050924
+Release:      20050927
 
 #   package options
 %option       with_v2              yes
