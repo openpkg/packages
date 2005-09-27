@@ -20,10 +20,11 @@
     snmp_signal () {
         [ -f $snmp_pidfile_snmptrapd ] \
             && kill -$1 `cat $snmp_pidfile_snmptrapd`
-        local rc=$?
+        local rc_snmptrapd=$?
         [ -f $snmp_pidfile_snmpd ] \
-            && kill -$1 `cat $snmp_pidfile_snmpd` \
-            && [ $rc -eq 0 ]
+            && kill -$1 `cat $snmp_pidfile_snmpd`
+        local rc_snmpd=$?
+        [ $rc_snmptrapd -eq 0 -o $rc_snmpd -eq 0 ]
     }
 
 %status -u @l_susr@ -o
