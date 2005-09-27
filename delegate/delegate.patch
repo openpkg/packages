@@ -95,3 +95,15 @@ Index: teleport/vehicle.c
  #define TP_INVITE	"INVITE"
  #define TP_ROUTE	"ROUTE"
  #define IMSIZE	(1024*8)
+Index: src/Makefile
+--- src/Makefile.orig	2005-08-04 22:10:31 +0200
++++ src/Makefile	2005-09-27 20:37:04 +0200
+@@ -244,7 +244,7 @@
+ SUBIN = subin
+ #endif #############
+ #ifdef UNIX,OS2EMX ################################################
+-CFLAGSPLUS =	if(UNIX,OS2EMX) -x c++ -DQS
++CFLAGSPLUS =	if(UNIX,OS2EMX)
+ COPY =		cp -p
+ CFLAGS =	if(UNIX,OS2EMX) -O
+ CCINX =		.c

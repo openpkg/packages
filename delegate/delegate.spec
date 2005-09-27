@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      9.0.4
-Release:      20050926
+Release:      20050927
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/alpha/delegate%{version}.tar.gz
