@@ -1,0 +1,10 @@
+Index: Math-BaseCnv-1.2.59M7mRX/Makefile.PL
+--- Math-BaseCnv-1.2.59M7mRX/Makefile.PL.orig	2005-09-22 16:48:27 +0200
++++ Math-BaseCnv-1.2.59M7mRX/Makefile.PL	2005-09-27 10:17:01 +0200
+@@ -13,4 +13,4 @@
+     'Memoize'                        => 0,
+   }, # Module::Name => 1.1,
+   'dist'         => { 'COMPRESS' => 'gzip', 'SUFFIX' => 'tgz' },
+-);
+\ No newline at end of file
++);
