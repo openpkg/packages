@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      3.3.4
-Release:      20050728
+Version:      3.3.5
+Release:      20050927
 
 #   package library options (each 'yes' builds more libraries)
 %option       with_shared   no
@@ -108,6 +108,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;freetype2/freetype/;freetype/;g' \
         -e 's;freetype2;freetype;g' \
+        -e "s;-lfontconfig;`%{l_prefix}/bin/pkg-config --libs fontconfig`;" \
         config.tests/x11/xfreetype.test
 
     #   repair nonstandard posix thread test macro usage
