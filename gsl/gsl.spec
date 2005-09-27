@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.7
-Release:      20050915
+Release:      20050927
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gsl/gsl-%{version}.tar.gz
+Patch0:       gsl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
