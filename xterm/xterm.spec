@@ -38,18 +38,19 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20050919
+Release:      20050928
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xtermset}.tar.gz
 Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}.tar.gz
+Patch0:       xterm.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d
-PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,6 +82,7 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0 -d xterm-%{V_xterm}
     %{l_shtool} subst \
         -e 's;/usr/contrib/X11R6;%{l_prefix};g' \
         xterm-%{V_xterm}/configure
