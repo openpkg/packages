@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.1.5
-Release:      20050408
+Version:      1.1.6
+Release:      20050928
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz
