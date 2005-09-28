@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      MIT-style
 Version:      1.0.3
-Release:      20050818
+Release:      20050928
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
@@ -63,6 +63,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     cp %{l_shtool} .
+    %{l_shtool} subst -e 's;diff -u3;diff -U3;' svs.sh
 
 %build
     ./configure \
