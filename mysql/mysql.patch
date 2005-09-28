@@ -117,3 +117,15 @@ Index: libmysql_r/Makefile.in
  CHECK_PID = @CHECK_PID@
  CHMOD = @CHMOD@
  CLIENT_EXTRA_LDFLAGS = @CLIENT_EXTRA_LDFLAGS@
+Index: include/my_global.h
+--- include/my_global.h.orig	2005-08-17 19:06:28 +0200
++++ include/my_global.h	2005-09-28 20:07:41 +0200
+@@ -676,7 +676,7 @@
+ #define FLT_MAX		((float)3.40282346638528860e+38)
+ #endif
+ 
+-#if !defined(HAVE_ISINF) && !defined(isinf)
++#if !defined(HAVE_ISINF)
+ #define isinf(X)    0
+ #endif
+ 
