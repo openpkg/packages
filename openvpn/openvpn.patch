@@ -11,3 +11,16 @@ Index: sample-scripts/verify-cn
  	    exit 0;
  	}
      }
+Index: tun.c
+--- tun.c.orig	2005-08-04 06:46:17.000000000 +0200
++++ tun.c	2005-09-28 20:31:17.062344594 +0200
+@@ -1168,7 +1168,8 @@
+ #elif defined(TARGET_SOLARIS)
+ 
+ #ifndef TUNNEWPPA
+-#error I need the symbol TUNNEWPPA from net/if_tun.h
++#warning I usually need the symbol TUNNEWPPA from net/if_tun.h -- using a shameless local copy taken from TUN 1.1
++#define TUNNEWPPA   (('T'<<16) | 0x0001)
+ #endif
+ 
+ void

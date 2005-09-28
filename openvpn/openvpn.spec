@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050825
+Release:      20050928
 
 #   package options
 %option       with_fsl  yes
