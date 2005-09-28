@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      BSD
-Version:      6.0.10
-Release:      20050922
+Version:      6.1.2.1
+Release:      20050928
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -70,14 +70,13 @@ AutoReqProv:  no
     prog amd = {
         version   = %{version}
         url       = ftp://ftp.am-utils.org/pub/am-utils/
-        regex     = am-utils-(6\.0\.\d+)\.tar\.gz
+        regex     = am-utils-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n am-utils-%{version}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;ext2;ext3 ext2;' \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
     %{l_shtool} subst \
