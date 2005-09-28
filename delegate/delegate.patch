@@ -107,3 +107,15 @@ Index: src/Makefile
  COPY =		cp -p
  CFLAGS =	if(UNIX,OS2EMX) -O
  CCINX =		.c
+Index: include/vsocket.h
+--- include/vsocket.h.orig	2005-05-28 09:29:18.000000000 +0000
++++ include/vsocket.h	2005-09-28 19:33:45.411406000 +0000
+@@ -36,7 +36,7 @@
+ #include <unistd.h>
+ #include <sys/types.h>
+ #include <netdb.h>
+-#ifdef __osf__
++#if defined(__osf__) || defined(sun)
+ #define gethostbyname2(name,af) ((af==AF_INET)?gethostbyname(name):NULL)
+ #endif
+ 
