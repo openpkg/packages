@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.9.2
-Release:      20050926
+Version:      1.9.3
+Release:      20050928
 
 #   package options
 %option       with_fsl  yes
@@ -44,6 +44,7 @@ Source1:      pound.cfg
 Source2:      pound.pem
 Source3:      rc.pound
 Source4:      fsl.pound
+Patch0:       pound.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Pound-%{version}
+    %patch -p0
 
     #   force to use PCRE instead of vendor regex(3)
     %{l_shtool} subst \

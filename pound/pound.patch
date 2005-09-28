@@ -1,0 +1,28 @@
+--- pound.h.orig	2005-09-28 15:54:27.468707000 +0200
++++ pound.h	2005-09-28 17:52:20.687744806 +0200
+@@ -84,6 +84,12 @@
+ #include    "config.h"
+ #include    <stdio.h>
+ 
++#if HAVE_PTHREAD_H
++#include    <pthread.h>
++#else
++#error "Pound needs pthread.h"
++#endif
++
+ #if HAVE_STDLIB_H
+ #include    <stdlib.h>
+ #else
+@@ -100,12 +106,6 @@
+ #include    <getopt.h>
+ #endif
+ 
+-#if HAVE_PTHREAD_H
+-#include    <pthread.h>
+-#else
+-#error "Pound needs pthread.h"
+-#endif
+-
+ #if HAVE_STRING_H
+ #include    <string.h>
+ #else
