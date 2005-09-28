@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      6.5
-Release:      20050812
+Release:      20050928
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    AWStats (Advanced Web Statistics) is a powerfull and featurefull
+    AWStats (Advanced Web Statistics) is a powerful and featureful
     web server logfile analyzer that shows you all your Web statistics
     including visitors, pages, hits, hours, search engines, keywords
     used to find your site, broken links, robots and more... It works
