@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.8
-Release:      20050803
+Release:      20050928
 
 #   package options
 %option       with_zlib     no
@@ -94,26 +94,35 @@ AutoReqProv:  no
 %build
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
     PERL=%{l_prefix}/bin/perl \
+    options="no-shared no-dso"
+%if "%{with_pic}" == "yes"
+    options="$options -fPIC"
+    case "%{l_platform -t}" in
+        amd64-* ) options="$options no-asm" ;;
+    esac
+%else
+    case "%{l_platform -t}" in
+        amd64-* ) options="$options -fPIC no-asm" ;;
+        ia64-* ) options="$options -fPIC" ;;
+    esac
+%endif
+%if "%{with_zlib}" == "yes"
+    options="$options zlib"
+%else
+    options="$options no-zlib"
+%endif
+%if "%{with_idea}" != "yes"
+    options="$options no-idea"
+%endif
+%if "%{with_threads}" == "yes"
+    options="$options threads"
+%else
+    options="$options no-threads"
+%endif
     ./config \
         --prefix=%{l_prefix} \
         --openssldir=%{l_prefix}/etc/openssl \
-%if "%{with_pic}" == "yes"
-        -fPIC \
-%endif
-        no-shared no-dso \
-%if "%{with_zlib}" == "yes"
-        zlib \
-%else
-        no-zlib \
-%endif
-%if "%{with_idea}" != "yes"
-        no-idea \
-%endif
-%if "%{with_threads}" == "yes"
-        threads
-%else
-        no-threads
-%endif
+        $options
     %{l_make} %{l_mflags}
 
 %install
