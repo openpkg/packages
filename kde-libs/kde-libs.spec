@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_kde      3.3.1
-%define       V_libs     3.3.1
+%define       V_kde      3.4.2
+%define       V_libs     3.4.2
 
 #   package information
 Name:         kde-libs
@@ -37,18 +37,19 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20041026
+Release:      20050928
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
+Patch0:       kde-libs.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext
-PreReq:       X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext
+BuildPreReq:  X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext, glib2
+PreReq:       X11, kde-qt >= 3.2.3-20040406, kde-arts >= 1.2.1, pcre, openssl, libxml, libxslt, gettext, glib2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,16 +72,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n kdelibs-%{V_libs}
+    %patch -p0
 
     #   GCC 3.3 with -pedantic is too restrictive for most vendor system headers.
     %{l_shtool} subst \
         -e 's;-pedantic;;' \
         configure
-
-    #   redirect back datadir based locations
-    %{l_shtool} subst -s \
-        -e 's;${prefix}/share/;${datadir};' \
-        `find . -name Makefile.in -type f -print`
 
     #   make sure KDE does search for binaries inside OpenPKG first
     %{l_shtool} subst -s \
