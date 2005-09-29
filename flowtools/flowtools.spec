@@ -25,7 +25,7 @@
 #   package versions
 %define       V_flowtools   0.68
 %define       V_flowextract 2.5
-%define       V_cflow       1.051
+%define       V_cflow       1.053
 
 #   package information
 Name:         flowtools
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20050927
+Release:      20050929
 
 #   package options
 %option       with_fsl   yes
