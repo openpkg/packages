@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.1.5
-Release:      20050813
+Release:      20050929
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
@@ -45,6 +45,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    awk
 
 %description
     Gawk is the GNU Project's implementation of the AWK programming
