@@ -475,7 +475,7 @@ case $tool in
             fi
         fi
         case "$platform" in
-            amd64:FreeBSD:*:* | ia64:FreeBSD:*:* )
+            amd64:FreeBSD:*:* | ia64:FreeBSD:*:* | x86_64:Linux:*:* )
                 #   at least under FreeBSD on amd64 and ia64 the GNU
                 #   binutils strictly require Position Independent
                 #   Code (PIC) when Dynamic Shared Objects (DSO) are
