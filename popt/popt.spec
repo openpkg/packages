@@ -37,7 +37,7 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      %{V_popt}
-Release:      20050923
+Release:      20050929
 
 #   list of sources
 Source0:      ftp://jbj.org/pub/rpm-%{V_rpm}/popt-%{V_popt}.tar.gz
@@ -47,10 +47,8 @@ Patch0:       popt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gettext
-PreReq:       gettext
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,14 +71,17 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;test ! -f \.\./rpm\.c;false;' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} -lintl" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
         --with-included-gettext \
+        --without-libintl-prefix \
+        --without-libiconv-prefix \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
