@@ -1,0 +1,93 @@
+##
+##  highlight.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package version
+%define       V_opkg 2.4.2
+%define       V_dist 2.4-2
+
+#   package information
+Name:         highlight
+Summary:      Syntax Highlighting Utility
+URL:          http://www.andre-simon.de/
+Vendor:       Andre Simon
+Packager:     OpenPKG
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Text
+License:      GPL
+Version:      %{V_opkg}
+Release:      20050929
+
+#   list of sources
+Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Highlight is a utility for applying syntax highlighting to a myriad
+    of programming language texts. It supports HTML, XHTML, RTF, TeX,
+    LaTeX, XSL-FO and ANSI as output formats.
+
+%track
+    prog highlight = {
+        version   = %{V_dist}
+        url       = http://www.andre-simon.de/zip/download.html
+        regex     = highlight-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q -n highlight-%{V_dist}
+
+%build
+    %{l_make} %{l_mflags} \
+        data_dir=%{l_prefix}/share/highlight/
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        data_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/ \
+        bin_dir=$RPM_BUILD_ROOT%{l_prefix}/bin/ \
+        man_dir=$RPM_BUILD_ROOT%{l_prefix}/man/man1/ \
+        doc_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc/ \
+        examples_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/examples/ \
+        conf_dir=$RPM_BUILD_ROOT%{l_prefix}/etc/highlight/
+    %{l_gzip} -d $RPM_BUILD_ROOT%{l_prefix}/man/man1/highlight.1.gz
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/examples
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/highlight/*'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
