@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.20
-Release:      20050821
+Release:      20050929
 
 #   package options
 %option       with_pam  no

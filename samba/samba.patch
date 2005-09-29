@@ -12,3 +12,17 @@ Index: source/nsswitch/winbindd_util.c
  		DEBUG(10, ("open_winbindd_priv_socket: opened socket fd %d\n",
  			   _winbindd_priv_socket));
  	}
+Index: source/lib/sysquotas_4A.c
+--- source/lib/sysquotas_4A.c.orig	2005-08-19 17:16:27.000000000 +0000
++++ source/lib/sysquotas_4A.c	2005-09-29 21:45:33.000000000 +0000
+@@ -66,6 +66,10 @@
+ #define dqb_curinodes	dqb_curfiles
+ #endif
+ 
++#if defined(_LINUX_QUOTA_VERSION) && _LINUX_QUOTA_VERSION-0 >= 2
++#define dqb_curblocks dqb_curspace
++#endif
++
+ #ifdef INITQFNAMES
+ #define USERQUOTAFILE_EXTENSION ".user"
+ #else
