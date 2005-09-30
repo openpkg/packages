@@ -35,7 +35,7 @@
 %define       V_class_methodmaker        2.07
 %define       V_class_returnvalue        0.53
 %define       V_class_xpath              1.4
-%define       V_class_autouse            1.20
+%define       V_class_autouse            1.21
 %define       V_class_accessor           0.22
 %define       V_class_accessor_assert    1.30
 %define       V_class_accessor_chained   0.01
@@ -63,7 +63,7 @@
 %define       V_startup                  0.103
 %define       V_string_divert            0.94
 %define       V_test                     1.25
-%define       V_test_harness             2.52
+%define       V_test_harness             2.56
 %define       V_test_inline              2.002
 %define       V_test_manifest            1.14
 %define       V_test_simple              0.61
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050924
+Release:      20050930
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -439,6 +439,7 @@ AutoReqProv:  no
         regex     = Test-Harness-(__VER__)\.tar\.gz
     }
     prog perl-util:Test-Inline = {
+        disabled
         comment   = "thl: inline 2.100 calls for Test::ClassAPI, File::Slurp, File::Find::Rule, File::Flat, Algorithm::Dependency and Config::Tiny"
         version   = %{V_test_inline}
         url       = http://www.cpan.org/modules/by-module/Test/
