@@ -70,7 +70,7 @@ AutoReqProv:  no
     #   configure program
     case "%{l_platform -t}" in
         *-freebsd[45]* ) module="freebsd" ;;
-        *-linux2*      ) module="linux"    ;;
+        *-linux2*      ) module="linux"   ;;
         *-sunos4*      ) module="sunos4"  ;;
         *-sunos5*      ) module="sunos5"  ;;
         * ) echo "platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
