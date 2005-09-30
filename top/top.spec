@@ -26,7 +26,7 @@
 
 #   package version
 %define       V_dist  3.6beta1
-%define       V_opkg  3.6beta1
+%define       V_opkg  3.6b1
 
 #   package information
 Name:         top
@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n top-%{V_dist}
 
 %build
     #   configure program
