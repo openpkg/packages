@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      4.8.6
-Release:      20050512
+Version:      4.8.7
+Release:      20050930
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
