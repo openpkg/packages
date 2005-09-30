@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.6
-Release:      20050923
+Release:      20050930
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
@@ -73,6 +73,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-threads \
+        --enable-cplusplus \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
