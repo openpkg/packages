@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: steve: pgcluster patch is for postgresql 8.0.1 and broken for 8.0.3
-
 #   package versions
 %define       V_postgresql      8.0.3
 %define       V_libpqpp         4.0
