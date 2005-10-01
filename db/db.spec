@@ -71,10 +71,10 @@ AutoReqProv:  no
         regex     = db-(__VER__)\.tar\.gz
     }
     prog db:patch = {
-        comment   = "rse: 4.3.28 still has no patches as of 2005-09-17"
-        version   = %{version}
-        url       = http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.html
-        regex     = patch.(__VER__\.\d+)
+        comment   = "thl: change tracking from hardcode to variable once a patch is availble"
+        version   = 4.3.28
+        url       = http://www.sleepycat.com/download/db/index.shtml
+        regex     = patch\.(__VER__\.\d+)\.html
     }
 
 %prep
