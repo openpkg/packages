@@ -122,18 +122,6 @@ Index: scripts/btraceback.in
    dbx $1 $2 <@scriptdir@/btraceback.dbx 2>&1 \
     | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
  else
-Index: src/lib/tls.c
---- src/lib/tls.c.orig	2005-06-04 21:20:35.000000000 +0200
-+++ src/lib/tls.c	2005-08-06 18:58:21.163568000 +0200
-@@ -331,7 +331,7 @@
-             X509V3_EXT_METHOD *method;
-             STACK_OF(CONF_VALUE) *val;
-             CONF_VALUE *nval;
--            unsigned char *data;
-+            const unsigned char *data;
-             void *extstr = NULL;
- 
-             /* Get x509 extension method structure */
 Index: src/dird/bacula-dir.conf.in
 --- src/dird/bacula-dir.conf.in.orig	2005-07-04 21:57:32.000000000 +0200
 +++ src/dird/bacula-dir.conf.in	2005-08-24 08:09:43.569070000 +0200
