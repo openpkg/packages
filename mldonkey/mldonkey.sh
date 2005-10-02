@@ -45,7 +45,6 @@ case "$cmd" in
         #   run MLdonkey server
         echo "++ starting MLdonkey server"
         cmd="@l_prefix@/bin/mlnet"
-        cmd="$cmd -daemon"
         if [ ".${MLD_RUNASUSER}" != . ]; then
             cmd="$cmd -run_as_user \"${MLD_RUNASUSER}\""
         fi
@@ -85,7 +84,7 @@ case "$cmd" in
             cmd="$cmd ${MLD_FLAGS}"
         fi
         ( cd ${MLD_HOMEDIR} || exit 1
-          eval exec $cmd </dev/null >>${MLD_HOMEDIR}/mldonkey.log 2>&1
+          eval exec $cmd </dev/null >>${MLD_HOMEDIR}/mldonkey.log 2>&1 &
         ) >/dev/null 2>&1
         ;;
     cui )
