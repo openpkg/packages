@@ -1,0 +1,21 @@
+Index: lib/Makefile.in
+--- lib/Makefile.in.orig	2005-03-07 02:06:39 +0100
++++ lib/Makefile.in	2005-10-02 08:58:48 +0200
+@@ -68,7 +68,7 @@
+ F77 = @F77@
+ FFLAGS = @FFLAGS@
+ GIFT_CFLAGS = @GIFT_CFLAGS@
+-GIFT_LIBS = @GIFT_LIBS@
++GIFT_LIBS =
+ HEAVY_DEBUG_FALSE = @HEAVY_DEBUG_FALSE@
+ HEAVY_DEBUG_TRUE = @HEAVY_DEBUG_TRUE@
+ INSTALL_DATA = @INSTALL_DATA@
+@@ -192,7 +192,7 @@
+ 	-I$(top_srcdir)/lib
+ 
+ 
+-libaresgift_la_LDFLAGS = @GIFT_LIBS@ -lm -module -avoid-version
++libaresgift_la_LDFLAGS = -lm -module -avoid-version
+ 
+ # -Wl,-z,defs
+ EXTRA_DIST = Makefile.msvc
