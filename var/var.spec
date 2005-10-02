@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      1.1.2
-Release:      20050615
+Version:      1.1.3
+Release:      20051002
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz
