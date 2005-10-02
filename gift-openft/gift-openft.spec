@@ -25,7 +25,7 @@
 #   package information
 Name:         gift-openft
 Summary:      The giFT Internet File Sharing (OpenFT P2P Protocol Plugin)
-URL:          http://www.giftproject.org/
+URL:          http://gift.sourceforge.net/
 Vendor:       Josh Guilfoyle et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.1.6
-Release:      20050507
+Release:      20051002
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2

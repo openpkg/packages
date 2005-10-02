@@ -25,7 +25,7 @@
 #   package information
 Name:         gift
 Summary:      The giFT Internet File Sharing (Server Framework)
-URL:          http://www.giftproject.org/
+URL:          http://gift.sourceforge.net/
 Vendor:       Josh Guilfoyle et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.8.1
-Release:      20050204
+Release:      20051002
 
 #   package options
 %option       with_vorbis  yes
