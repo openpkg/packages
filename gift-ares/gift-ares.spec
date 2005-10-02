@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: once 0.2.3 is released, switch back to official tarball!
+
 #   package information
 Name:         gift-ares
 Summary:      The giFT Internet File Sharing (Ares P2P Protocol Plugin)
@@ -36,8 +38,8 @@ Version:      0.2.2
 Release:      20051002
 
 #   list of sources
-Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
-Patch0:       gift-ares.patch
+#   Source0:  http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/gift/gift-ares-CVS-20051002.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,8 +68,10 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n gift-ares
+    %{l_shtool} subst \
+        -e 's;@GIFT_LIBS@;;' \
+        lib/Makefile.in
 
 %build
     CC="%{l_cc}" \
