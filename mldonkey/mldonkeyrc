@@ -30,7 +30,6 @@ MLD_ENABLE_OVERNET="true"
 MLD_ENABLE_BITTORRENT="true" 
 MLD_ENABLE_OPENNAP="false"
 MLD_ENABLE_SOULSEEK="false"
-MLD_ENABLE_AUDIOGALAXY="false"
 MLD_ENABLE_GNUTELLA="false"
 MLD_ENABLE_GNUTELLA2="false"
 MLD_ENABLE_FASTTRACK="false"
@@ -39,7 +38,7 @@ MLD_ENABLE_OPENFT="false"
 MLD_ENABLE_FILETP="false"
 
 #   directory paths
-MLD_PATH_INCOMING="./incoming"
+MLD_PATH_INCOMING="./incoming" # currently not supported on command line
 MLD_PATH_TEMP="./temp"
 MLD_PATH_SHARED="./shared" # currently not supported on command line
 

@@ -67,7 +67,6 @@ case "$cmd" in
         cmd="$cmd -enable_bittorrent \"${MLD_ENABLE_BITTORRENT}\""
         cmd="$cmd -enable_opennap \"${MLD_ENABLE_OPENNAP}\""
         cmd="$cmd -enable_soulseek \"${MLD_ENABLE_SOULSEEK}\""
-        cmd="$cmd -enable_audiogalaxy \"${MLD_ENABLE_AUDIOGALAXY}\""
         cmd="$cmd -enable_gnutella \"${MLD_ENABLE_GNUTELLA}\""
         cmd="$cmd -enable_gnutella2 \"${MLD_ENABLE_GNUTELLA2}\""
         cmd="$cmd -enable_fasttrack \"${MLD_ENABLE_FASTTRACK}\""
@@ -78,7 +77,6 @@ case "$cmd" in
         cmd="$cmd -mldonkey_gui \"@l_prefix@/bin/mlgui\""
         cmd="$cmd -max_hard_download_rate \"${MLD_RATE_LOW_DOWNLOAD}\""
         cmd="$cmd -max_hard_upload_rate \"${MLD_RATE_LOW_UPLOAD}\""
-        cmd="$cmd -incoming_directory \"${MLD_PATH_INCOMING}\""
         cmd="$cmd -temp_directory \"${MLD_PATH_TEMP}\""
         if [ ".${MLD_FLAGS}" != . ]; then
             cmd="$cmd ${MLD_FLAGS}"
