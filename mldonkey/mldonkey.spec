@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
 Version:      2.6.4
-Release:      20050904
+Release:      20051002
 
 #   package options
 %option       with_gui  yes
@@ -48,11 +48,11 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ocaml
-PreReq:       ocaml
+BuildPreReq:  ocaml, gd, png, jpeg
+PreReq:       ocaml, gd, png, jpeg
 %if "%{with_gui}" == "yes"
-BuildPreReq:  X11, ocaml-gtk, ocaml-gtk::with_gtk1 = yes
-PreReq:       X11, ocaml-gtk, ocaml-gtk::with_gtk1 = yes
+BuildPreReq:  X11, ocaml-gtk, ocaml-gtk::with_gtk2 = yes
+PreReq:       X11, ocaml-gtk, ocaml-gtk::with_gtk2 = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -93,7 +93,7 @@ AutoReqProv:  no
         --enable-multinet \
         --enable-ocamlver=3 \
 %if "%{with_gui}" == "yes"
-        --enable-gui
+        --enable-gui=newgui2
 %else
         --disable-gui
 %endif
