@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      1.3.0
-Release:      20050923
+Version:      1.4.0
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/lmtp2nntp/lmtp2nntp-%{version}.tar.gz
@@ -71,7 +71,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    for i in . ./lib_ex/shtool ./lib_l2/shtool ./lib_pcre/shtool ./lib_popt/shtool ./lib_sa/shtool ./lib_str/shtool ./lib_tai/shtool ./lib_val/shtool ./lib_var/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \
