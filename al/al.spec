@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.1
-Release:      20050615
+Version:      0.9.2
+Release:      20051003
 
 #   package options
 %option       with_ex  no
@@ -71,7 +71,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
