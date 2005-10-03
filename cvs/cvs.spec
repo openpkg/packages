@@ -23,7 +23,7 @@
 ##
 
 #   the involved versions
-%define       V_cvs       1.12.11
+%define       V_cvs       1.12.12
 %define       V_cvslock   0.2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20050907
+Release:      20051003
 
 #   package options
 %option       with_fsl         yes

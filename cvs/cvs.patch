@@ -1,9 +1,9 @@
 --- src/main.c.orig	Tue May 20 00:52:58 2003
 +++ src/main.c	Thu Jun 26 15:42:16 2003
 @@ -16,6 +16,10 @@
- #include "cvs.h"
  #include "xgethostname.h"
  #include "strftime.h"
+ #include "closeout.h"
 +#if defined(SERVER_SUPPORT) && defined(HAVE_SYSLOG_H)
 +#include <syslog.h>
 +#include <stdarg.h>
