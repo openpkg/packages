@@ -27,6 +27,7 @@
 %define       V_compress_zlib        1.40
 %define       V_compress_lzo         1.08
 %define       V_compress_bzip2       2.09
+%define       V_compress_lzf         1.6
 %define       V_io_zlib              1.04
 
 #   package information
@@ -40,13 +41,14 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050924
+Release:      20051003
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Compress/Compress-LZO-%{V_compress_lzo}.tar.gz
 Source2:      http://www.cpan.org/authors/id/A/AR/ARJAY/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Compress/Compress-LZF-%{V_compress_lzf}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +65,7 @@ AutoReqProv:  no
     - Compress::Zlib (%{V_compress_zlib})
     - Compress::LZO (%{V_compress_lzo})
     - Compress::Bzip2 (%{V_compress_bzip2})
+    - Compress::LZF (%{V_compress_lzf})
     - IO::Zlib (%{V_io_zlib})
 
 %track
@@ -81,6 +84,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-Zlib-(__VER__)\.tar\.gz
     }
+    prog perl-comp:Compress-LZF = {
+        version   = %{V_compress_lzf}
+        url       = http://www.cpan.org/modules/by-module/Compress/
+        regex     = Compress-LZF-(__VER__)\.tar\.gz
+    }
     prog perl-comp:IO-Zlib = {
         version   = %{V_io_zlib}
         url       = http://www.cpan.org/modules/by-module/IO/
@@ -92,6 +100,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
 
 %build
 
@@ -117,6 +126,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
