@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        System
 License:      MIT-style
-Version:      1.6.0
-Release:      20050905
+Version:      1.6.1
+Release:      20051003
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -42,7 +42,6 @@ Release:      20050905
 Source0:      ftp://ftp.ossp.org/pkg/lib/fsl/fsl-%{version}.tar.gz
 Source1:      rc.fsl
 Source2:      fsl.fsl
-Patch0:       fsl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,8 +73,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure lib_*/configure
-    %patch -p0
-    for i in . ./lib_cfg/shtool ./lib_l2/shtool ./lib_pcre/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \
