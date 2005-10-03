@@ -25,7 +25,8 @@
 #   package version
 %define       V_base    9.5
 %define       V_patch1  a
-%define       V_patchL  %{V_patch1}
+%define       V_patch2  b
+%define       V_patchL  %{V_patch2}
 
 #   package information
 Name:         vile
@@ -38,7 +39,7 @@ Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20050906
+Release:      20051003
 
 #   package options
 %option       with_x11   no
@@ -47,6 +48,7 @@ Release:      20050906
 Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
 Patch0:       vile.patch
 Patch1:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
+Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,7 +82,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n vile-%{V_base}
     %patch -p0 -P 0
-    %patch -p1 -P 1
+    %patch -p1 -P 1 2
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
         -e 's;= LEAD;= 0;' \
