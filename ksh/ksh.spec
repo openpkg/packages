@@ -38,12 +38,13 @@ Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20050203
+Release:      20051003
 
 #   list of sources
 #   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
 Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
 Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
+Patch0:       ksh.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,6 +80,7 @@ Conflicts:    pdksh
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   the supplied Mamfiles work only for standard UNIX environment
