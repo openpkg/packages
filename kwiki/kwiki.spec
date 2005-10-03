@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20050921
+Release:      20051003
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -230,13 +230,11 @@ AutoReqProv:  no
 
 %track
     prog kwiki:Spoon = {
-        comment   = "rse: 0.22 corresponds already to kwiki 0.38 AFAIK"
         version   = %{V_spoon}
         url       = http://www.cpan.org/authors/id/I/IN/INGY/
         regex     = Spoon-(__VER__)\.tar\.gz
     }
     prog kwiki:Kwiki = {
-        comment   = "rse: 0.38 seems to be still incompatible to most add-on module AFAIK"
         version   = %{V_kwiki}
         url       = http://www.cpan.org/modules/by-module/Kwiki/
         regex     = Kwiki-(__VER__)\.tar\.gz
