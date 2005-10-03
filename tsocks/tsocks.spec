@@ -34,11 +34,11 @@ URL:          http://tsocks.sourceforge.net/
 Vendor:       Shaun Clowes
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20050824
+Release:      20051003
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
