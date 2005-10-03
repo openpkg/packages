@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.1.3
-Release:      20051002
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz
@@ -72,7 +72,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.0.5
-Release:      20051002
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
@@ -71,7 +71,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

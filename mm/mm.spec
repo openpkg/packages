@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.4.0
-Release:      20050902
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz
@@ -68,7 +68,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \

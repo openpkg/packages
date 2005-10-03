@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      1.2.5
-Release:      20051002
+Release:      20051003
 
 #   package options
 %option       with_ex  no
@@ -72,7 +72,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
