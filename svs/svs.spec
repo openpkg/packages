@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      MIT-style
-Version:      1.0.3
+Version:      1.0.4
 Release:      20051003
 
 #   list of sources
@@ -62,8 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
-    %{l_shtool} subst -e 's;diff -u3;diff -U3;' svs.sh
 
 %build
     ./configure \
