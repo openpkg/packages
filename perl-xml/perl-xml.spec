@@ -68,6 +68,7 @@
 %define       V_xml_smart               1.6.9
 %define       V_xml_stream              1.22
 %define       V_xml_dt                  0.42
+%define       V_svg                     2.33
 
 #   package information
 Name:         perl-xml
@@ -80,7 +81,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050919
+Release:      20051003
 
 #   package options
 %option       with_libxml            no
@@ -142,6 +143,7 @@ Source40:     http://www.cpan.org/modules/by-module/HTML/HTML-Template-Extension
 Source41:     http://www.cpan.org/modules/by-module/HTML/HTML-Email-Obfuscate-%{V_html_email_obfuscate}.tar.gz
 Source42:     http://www.cpan.org/modules/by-module/XML/XML-Stream-%{V_xml_stream}.tar.gz
 Source43:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.gz
+Source44:     http://www.cpan.org/modules/by-module/SVG/SVG-%{V_svg}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -220,6 +222,7 @@ AutoReqProv:  no
     - HTML::Email::Obfuscate (%{V_html_email_obfuscate})
     - CSS (%{V_css})
     - CSS::Tiny (%{V_css_tiny})
+    - SVG (%{V_svg})
 
 %track
     prog perl-xml:HTML-Parser = {
@@ -442,6 +445,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/CSS/
         regex     = CSS-Tiny-(__VER__)\.tar\.gz
     }
+    prog perl-xml:SVG = {
+        version   = %{V_svg}
+        url       = http://www.cpan.org/modules/by-module/SVG/
+        regex     = SVG-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -488,6 +496,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 41
     %setup -q -T -D -a 42
     %setup -q -T -D -a 43
+    %setup -q -T -D -a 44
     %patch -p0 -d XML-LibXML-%{V_xml_libxml}
 
 %build
@@ -550,6 +559,7 @@ AutoReqProv:  no
 %if "%{with_libxml}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
