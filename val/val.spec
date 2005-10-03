@@ -77,7 +77,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
