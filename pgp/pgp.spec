@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20050611
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
@@ -70,29 +70,32 @@ AutoReqProv:  no
     %{l_gzip} -d -c pgpsrc%{V_strip}unix.tar.gz | %{l_tar} xf -
     cd pgpsrc
     %patch -p0
+    %{l_shtool} subst \
+        -e 's; -fwritable-strings;;' \
+        libs/network/ldaplib/Make-common libs/network/ldaplib/*/Makefile
 
 %build
     cd pgpsrc
     ( cd libs/pfl
       CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
+      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
     ) || exit $?
     ( cd libs/pgpcdk
-      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O} -trigraphs" ./configure
       %{l_make} %{l_mflags} headers
-      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
+      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
     ) || exit $?
     ( cd clients/pgp/shared
-      CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
+      CC="%{l_cc}" CFLAGS="%{l_cflags -O} -trigraphs" ./configure
+      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
     ) || exit $?
     ( cd clients/pgp/cmdline
-      CFLAGS="%{l_cflags -O}"
+      CFLAGS="%{l_cflags -O} -trigraphs"
       case "%{l_platform -t}" in
           *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
       esac
       CC="%{l_cc}" CFLAGS="$CFLAGS" LIBS="$LIBS" ./configure
-      %{l_make} %{l_mflags} OPT="%{l_cflags -O}" DEBUG=0
+      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
     ) || exit $?
 
 %install
