@@ -33,11 +33,11 @@ URL:          http://kodu.neti.ee/~risto/sec/
 Vendor:       Risto Vaarandi
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20050830
+Release:      20051003
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
@@ -49,7 +49,7 @@ Source3:      sec.rule
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
 
