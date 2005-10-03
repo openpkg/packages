@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT-style
-Version:      0.9.10
-Release:      20050905
+Version:      0.9.11
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
-Patch0:       l2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,11 +77,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
