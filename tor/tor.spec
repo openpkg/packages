@@ -29,11 +29,11 @@ URL:          http://tor.eff.org/
 Vendor:       R. Dingledine & N. Mathewson
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      0.1.0.15
-Release:      20050925
+Release:      20051003
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz

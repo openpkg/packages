@@ -29,11 +29,11 @@ URL:          http://www.ossp.org/pkg/tool/svs/
 Vendor:       The OSSP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Converter
 License:      MIT-style
 Version:      1.0.3
-Release:      20050928
+Release:      20051003
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
