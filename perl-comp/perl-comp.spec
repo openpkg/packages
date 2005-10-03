@@ -85,9 +85,10 @@ AutoReqProv:  no
         regex     = Compress-Zlib-(__VER__)\.tar\.gz
     }
     prog perl-comp:Compress-LZF = {
-        version   = %{V_compress_lzf}
+        version   = %{V_compress_lzf}0
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-LZF-(__VER__)\.tar\.gz
+        transform = "s/^(\\d+\\.\\d)$/${1}0/; $_"
     }
     prog perl-comp:IO-Zlib = {
         version   = %{V_io_zlib}
