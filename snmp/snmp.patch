@@ -131,8 +131,8 @@ Index: include/net-snmp/library/system.h
  
      int             calculate_time_diff(struct timeval *,
 Index: snmplib/system.c
---- snmplib/system.c.orig	2004-05-20 03:02:09 +0200
-+++ snmplib/system.c	2004-08-07 20:15:20 +0200
+--- snmplib/system.c.orig	2004-12-25 05:51:17.000000000 +0100
++++ snmplib/system.c	2005-10-03 17:46:26.922736673 +0200
 @@ -866,7 +866,7 @@
  
  #ifndef HAVE_SETENV
@@ -142,3 +142,19 @@ Index: snmplib/system.c
  {
      char           *cp;
      int             ret;
+@@ -1063,12 +1063,14 @@
+  * If the release is ordered higher, return 1.
+  * Be aware that "ordered higher" is not a guarantee of correctness.
+  */
++#if HAVE_SYS_UTSNAME_H
++#include <sys/utsname.h>
++#endif
+ int
+ netsnmp_os_prematch(const char *ospmname,
+                     const char *ospmrelprefix)
+ {
+ #if HAVE_SYS_UTSNAME_H
+-#include <sys/utsname.h>
+ static int printOSonce = 1;
+   struct utsname utsbuf;
+   if ( 0 != uname(&utsbuf))
