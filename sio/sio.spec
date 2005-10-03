@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.2
-Release:      20050615
+Version:      0.9.3
+Release:      20051003
 
 #   package options
 %option       with_ex    no
@@ -87,7 +87,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure lib_*/configure
-    for i in . ./lib_al/shtool ./lib_sa/shtool; do cp %{l_shtool} $i; done
 
 %build
     CC="%{l_cc}" \
