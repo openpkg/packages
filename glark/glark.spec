@@ -25,18 +25,18 @@
 #   package information
 Name:         glark
 Summary:      Grep-Like File Searcher
-URL:          http://www.glark.org/
+URL:          http://www.incava.org/projects/glark/
 Vendor:       Jeff Pace
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      1.7.3
-Release:      20050519
+Version:      1.7.5
+Release:      20051004
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/glark/glark-%{version}.tar.gz
+Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog glark = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/glark/
+        url       = http://www.incava.org/projects/glark/download.html
         regex     = glark-(__VER__)\.tar\.gz
     }
 
