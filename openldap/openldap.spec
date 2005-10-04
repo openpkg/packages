@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.3.7
-Release:      20050902
+Release:      20051004
 
 #   package options
 %option       with_fsl   yes
@@ -82,7 +82,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure toolkit
