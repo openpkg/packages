@@ -261,7 +261,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         %{l_value -s l_prefix l_rpm l_rpmtool} \
         scripts/phpize.in
-    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure package
