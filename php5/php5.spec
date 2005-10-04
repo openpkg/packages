@@ -239,7 +239,6 @@ AutoReqProv:  no
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
         ext/gd/config.m4
-    cp %{l_shtool} ./build/shtool
 
 %build
     #   configure package
