@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl                 5.8.7
-%define       V_compress_zlib        1.40
+%define       V_compress_zlib        1.41
 %define       V_compress_lzo         1.08
 %define       V_compress_bzip2       2.09
 %define       V_compress_lzf         1.6
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051003
+Release:      20051005
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
