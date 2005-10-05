@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.20
-Release:      20040920
+Release:      20051005
 
 #   package options
 %option       with_fsl yes
@@ -43,6 +43,7 @@ Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/smtpfeed/smtpfeed-%{version}.ta
 Source1:      smtpfeedd.tar.gz
 Source2:      rc.smtpfeed
 Source3:      fsl.smtpfeed
+Patch0:       smtpfeed.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0 -d smtpfeed-%{version}
     %{l_shtool} subst \
         -e 's;5\.8*;5.[89]* | 5.10*;g' \
         smtpfeed-%{version}/configure
