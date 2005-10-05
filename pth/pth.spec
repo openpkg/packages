@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.0.4
-Release:      20050923
+Version:      2.0.5
+Release:      20051005
 
 #   package options
 %option       with_optimize no
@@ -67,7 +67,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
