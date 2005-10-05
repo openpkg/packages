@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT/X11-style
-Version:      0.9.2
-Release:      20050615
+Version:      0.9.3
+Release:      20051005
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
@@ -65,7 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     CC="%{l_cc}" \
