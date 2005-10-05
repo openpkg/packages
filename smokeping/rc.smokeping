@@ -13,8 +13,9 @@
     }
 
 %status -u @l_susr@ -o
-    smokeping_usable="unknown"
+    smokeping_usable="no"
     smokeping_active="no"
+    @l_prefix@/sbin/smokeping --check >/dev/null && smokeping_usable="yes"
     rcService smokeping enable yes && \
         smokeping_signal 0 && smokeping_active="yes"
     echo "smokeping_enable=\"$smokeping_enable\""
