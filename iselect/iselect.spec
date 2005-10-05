@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      1.3.0
-Release:      20050615
+Version:      1.3.1
+Release:      20051005
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
@@ -65,7 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} ./etc/shtool
 
 %build
     CC="%{l_cc}" \
