@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_main    1.0.0
-%define       V_snap    20050921
+%define       V_snap    20051004
 %define       V_here    %{V_main}.%{V_snap}
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20050921
+Release:      20051005
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
