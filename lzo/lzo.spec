@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      2.01
-Release:      20050715
+Release:      20051005
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz
@@ -59,7 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} ./autoconf/shtool
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
