@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.2.10
-Release:      20050615
+Version:      0.2.11
+Release:      20051005
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
@@ -63,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    cp %{l_shtool} .
 
 %build
     #   configure program
