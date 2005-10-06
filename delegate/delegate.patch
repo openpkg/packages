@@ -119,3 +119,19 @@ Index: include/vsocket.h
  #define gethostbyname2(name,af) ((af==AF_INET)?gethostbyname(name):NULL)
  #endif
  
+Index: maker/__forkpty.c
+--- maker/__forkpty.c.orig	2005-07-30 09:42:26 +0200
++++ maker/__forkpty.c	2005-10-06 19:23:56 +0200
+@@ -6,8 +6,12 @@
+ #include <sys/types.h>
+ #include <sys/ioctl.h>
+ #include <termios.h>
++#if defined(__NetBSD__)
++#include <util.h>
++#else
+ #include <libutil.h>
+ #endif
++#endif
+ 
+ int Forkpty(int *pty,char *name){
+ 	int pid;
