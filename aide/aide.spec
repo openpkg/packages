@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.10
-Release:      20050815
+Release:      20051006
 
 #   package options
 %option       with_fsl  yes
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog aide = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/aide/
-        regex     = aide-(__VER__)\.tar\.gz
+        regex     = aide-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
