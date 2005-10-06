@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      IBM Open Source
 Version:      3.4
-Release:      20050806
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz
@@ -42,7 +42,7 @@ Patch0:       icu.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
