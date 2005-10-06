@@ -22,9 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: run-time permissions on var directory?
-#   FIXME: rse: CGI support?
-
 #   package version
 %define       V_dist 3.5.3
 %define       V_opkg 3.5.3
@@ -36,11 +33,11 @@ URL:          http://www.nuclearelephant.com/projects/dspam/
 Vendor:       Jonathan A. Zdziarski
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050804
+Release:      20051006
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{V_dist}.tar.gz
