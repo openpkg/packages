@@ -29,11 +29,11 @@ URL:          http://www.belwue.de/projekte/saft/sendfile.html
 Vendor:       Ulli Horlacher
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1b
-Release:      20050613
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.belwue.de/pub/unix/sendfile/sendfile-%{version}.tar.gz

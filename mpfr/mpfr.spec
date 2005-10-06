@@ -29,11 +29,11 @@ URL:          http://www.mpfr.org/
 Vendor:       INRIA/LORIA
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Math
 License:      LGPL
 Version:      2.2.0
-Release:      20050921
+Release:      20051006
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{version}.tar.gz
