@@ -26,8 +26,8 @@
 #   FIXME: rse: still not run-time tested
 
 #   package version
-%define       V_real 1.0.4
-%define       V_here 1.0.4
+%define       V_real 1.0.5
+%define       V_here 1.0.5
 
 #   package information
 Name:         freeradius
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20050625
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -81,9 +81,10 @@ AutoReqProv:  no
 %build
     #   configure package
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} -I`pwd`/src/include %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-llber" \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/freeradius \
