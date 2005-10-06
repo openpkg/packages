@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.9.2
-Release:      20050925
+Release:      20051006
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{version}.tar.gz
@@ -45,7 +45,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, getopt
-PreReq:       openssl
+PreReq:       openssl, getopt
 AutoReq:      no
 AutoReqProv:  no
 
