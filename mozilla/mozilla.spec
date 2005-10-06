@@ -42,6 +42,12 @@ Release:      20051006
 %option       with_sdk        no
 %option       with_svg        no
 
+#   package options consistency check
+%if "%{with_mailnews}" == "yes" && "%{with_composer}" != "yes"
+%undefine     with_composer
+%define       with_composer   yes
+%endif
+
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla%{version}/source/mozilla-%{version}-source.tar.bz2
 Source1:      mozilla.sh
