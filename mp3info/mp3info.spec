@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.8.4
-Release:      20040807
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/sound/mp3-utils/mp3info/mp3info-%{version}.tgz
@@ -43,6 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses
+PreReq:       ncurses
 AutoReq:      no
 AutoReqProv:  no
 
