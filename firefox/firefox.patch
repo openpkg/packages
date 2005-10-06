@@ -940,3 +940,16 @@ Index: calendar/libxpical/token.c
      memcpy(node, seed, sizeof(*node));
  }
  
+Index: security/nss/lib/pki1/oiddata.h
+--- security/nss/lib/pki1/oiddata.h.orig	2002-01-04 06:22:07 +0100
++++ security/nss/lib/pki1/oiddata.h	2005-10-06 08:23:42 +0200
+@@ -39,6 +39,9 @@
+ static const char OIDDATA_CVS_ID[] = "@(#) $RCSfile: oiddata.h,v $ $Revision: 1.1 $ $Date: 2002/01/04 05:22:07 $ $Name: FIREFOX_1_0_7_RELEASE $ ; @(#) $RCSfile: oiddata.h,v $ $Revision: 1.1 $ $Date: 2002/01/04 05:22:07 $ $Name: FIREFOX_1_0_7_RELEASE $";
+ #endif /* DEBUG */
+ 
++#ifndef PKI1T_H
++#include "pki1t.h"
++#endif
+ #ifndef NSSPKI1T_H
+ #include "nsspki1t.h"
+ #endif /* NSSPKI1T_H */
