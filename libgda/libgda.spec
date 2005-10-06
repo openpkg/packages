@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 4
+%define       V_minor 91
 
 #   package information
 Name:         libgda
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050925
+Release:      20051006
 
 #   package options
 %option       with_sqlite  yes
@@ -52,12 +52,10 @@ Patch0:       libgda.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  pkgconfig, glib2
-PreReq:       pkgconfig, glib2
-BuildPreReq:  libxml, libxslt, perl-xml
-PreReq:       libxml, libxslt, perl-xml
+BuildPreReq:  glib2, libxml, libxslt, perl-xml
+PreReq:       glib2, libxml, libxslt, perl-xml
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      0.8.1
-Release:      20040207
+Release:      20051006
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, libiconv, glib2, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, libxml, libiconv, glib2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libxml, libiconv, glib2
+PreReq:       libxml, libiconv, glib2
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.6
-Release:      20050405
+Release:      20051006
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2
@@ -42,10 +42,10 @@ Patch0:       xft.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, fontconfig >= 2.2.90, freetype >= 2.1.7, pkgconfig, xrender, expat
-PreReq:       X11, fontconfig >= 2.2.90, freetype >= 2.1.7, pkgconfig, xrender, expat
+BuildPreReq:  X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender, expat
+PreReq:       X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender, expat
 AutoReq:      no
 AutoReqProv:  no
 

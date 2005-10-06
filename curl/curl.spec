@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      7.14.1
-Release:      20050902
+Release:      20051006
 
 #   package options
 %option       with_ssl   yes
@@ -57,8 +57,8 @@ BuildPreReq:  zlib
 PreReq:       zlib
 %endif
 %if "%{with_idn}" == "yes"
-BuildPreReq:  pkgconfig, libidn
-PreReq:       pkgconfig, libidn
+BuildPreReq:  libidn, pkgconfig
+PreReq:       libidn
 %endif
 AutoReq:      no
 AutoReqProv:  no

@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20050726
+Release:      20051006
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2
@@ -47,8 +47,8 @@ Patch0:       xrender.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, pkgconfig >= 0.14.0
-PreReq:       OpenPKG, openpkg >= 20040130, X11, pkgconfig >= 0.14.0
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130, X11
 AutoReq:      no
 AutoReqProv:  no
 
