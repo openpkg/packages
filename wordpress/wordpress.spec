@@ -29,11 +29,11 @@ URL:          http://www.wordpress.org/
 Vendor:       R. Boren & M. Mullenweg et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.5.2
-Release:      20050901
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz
