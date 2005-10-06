@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major 2.0
+%define       V_major 2.5
 %define       V_minor 1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20040207
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
@@ -45,8 +45,10 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gtk2, libxml
-PreReq:       OpenPKG, openpkg >= 20040130, pkgconfig, gtk2, libxml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gtk2, libxml
+PreReq:       gtk2, libxml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,7 +63,9 @@ AutoReqProv:  no
 %track
     prog libglade = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libglade/2.0/
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libglade/
+        regex     = (\d+\.\d+)
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libglade/__NEWVER__/
         regex     = libglade-(__VER__)\.tar\.bz2
     }
 
@@ -80,25 +84,8 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/glade \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
-        $RPM_BUILD_ROOT%{l_prefix}/share/libglade
-    %{l_shtool} install -c -m 644 \
-        glade/*.h $RPM_BUILD_ROOT%{l_prefix}/include/glade/
-    %{l_shtool} install -c -m 644 \
-        glade/.libs/libglade-%{V_major}.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libglade.a
-    %{l_shtool} install -c -m 755 \
-        glade/.libs/libglade-%{V_major}.la \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libglade.la
-    %{l_shtool} install -c -m 644 \
-        -e 's;-lglade-2.0;-lglade;' \
-        -e 's;libglade-2.0;libglade;' \
-        libglade-*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
-    %{l_shtool} install -c -m 644 \
-        glade-*.dtd \
-        $RPM_BUILD_ROOT%{l_prefix}/share/libglade/
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
