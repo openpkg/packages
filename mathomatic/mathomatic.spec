@@ -29,14 +29,15 @@ URL:          http://www.mathomatic.com/
 Vendor:       George Gesslein
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Algorithm
 License:      Open Source
 Version:      12.4.11
-Release:      20050916
+Release:      20051006
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
+Patch0:       mathomatic.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \

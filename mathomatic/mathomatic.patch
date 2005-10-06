@@ -1,0 +1,15 @@
+Index: am.h
+--- am.h.orig	2005-08-23 18:55:45.000000000 +0200
++++ am.h	2005-10-06 20:56:57.183209883 +0200
+@@ -22,6 +22,11 @@
+ #define	isfinite(d)	finite(d)
+ #endif
+ 
++#if defined(__STDC__) && __STDC__+0 < 199901L
++#undef isinf
++#define isinf(x) 0
++#endif
++
+ #undef	PI
+ #define	PI	3.141592653589793238
+ #define	E	2.718281828459045235
