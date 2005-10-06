@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      20051003
-Release:      20051003
+Release:      20051006
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/libffi-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/libffi-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
