@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20050928
+Release:      20051006
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -482,7 +482,7 @@ AutoReqProv:  no
     prog apache:mod_security = {
         version   = %{V_mod_security}
         url       = http://www.modsecurity.org/download/
-        regex     = modsecurity-(__VER__)\.tar\.gz
+        regex     = modsecurity-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog apache:mod_evasive = {
         version   = %{V_mod_evasive}
