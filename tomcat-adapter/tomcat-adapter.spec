@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      5.5.11
-Release:      20050822
+Version:      5.5.12
+Release:      20051007
 
 #   package options
 %option       with_eapi  no
 
 #   list of sources
-Source0:      http://www.apache.org/dist/jakarta/tomcat-5/v%{version}/src/jakarta-tomcat-%{version}-src.tar.gz
+Source0:      http://www.apache.org/dist/jakarta/tomcat-5/v%{version}/src/apache-tomcat-%{version}-src.tar.gz
 Source1:      tomcat-adapter.conf
 
 #   build information
@@ -63,11 +63,11 @@ AutoReqProv:  no
         url       = http://www.apache.org/dist/jakarta/tomcat-5/
         regex     = (v\d+\.\d+\.\d+)
         url       = http://www.apache.org/dist/jakarta/tomcat-5/__NEWVER__/src/
-        regex     = jakarta-tomcat-(__VER__)-src\.tar\.gz
+        regex     = apache-tomcat-(__VER__)-src\.tar\.gz
     }
 
 %prep
-    %setup -q -n jakarta-tomcat-%{version}-src
+    %setup -q -n apache-tomcat-%{version}-src
 
 %build
     ( cd jakarta-tomcat-connectors/jk/native
