@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.7
-Release:      20051006
+Release:      20051007
 
 #   package options
 %option       with_optimize   yes
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog firefox = {
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/
-        regex     = (__VER__)
+        regex     = (\d+\.\d+(\.\d+)+)
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/__NEWVER__/source/
         regex     = firefox-(__VER__)-source\.tar\.bz2
     }

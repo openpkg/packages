@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.7.12
-Release:      20051006
+Release:      20051007
 
 #   package options
 %option       with_optimize   yes
@@ -81,7 +81,7 @@ AutoReqProv:  no
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/
         regex     = mozilla(1\.\d+(\.\d+)*)\b
-        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla__NEWVER__/src/
+        url       = ftp://ftp.mozilla.org/pub/mozilla.org/mozilla/releases/mozilla__NEWVER__/source/
         regex     = mozilla-(__VER__)-source\.tar\.bz2
     }
 
