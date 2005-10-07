@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/thunderbird/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      MPL
 Version:      1.0.7
-Release:      20051006
+Release:      20051007
 
 #   package options
 %option       with_optimize   yes
@@ -76,7 +76,7 @@ AutoReqProv:  no
     prog thunderbird = {
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/thunderbird/releases/
-        regex     = (__VER__)
+        regex     = (\d+\.\d+(\.\d+)+)
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/thunderbird/releases/__NEWVER__/source/
         regex     = thunderbird-(__VER__)-source\.tar\.bz2
     }
