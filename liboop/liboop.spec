@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      1.0
-Release:      20041209
+Release:      20051007
 
 #   list of sources
 Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog liboop = {
+        comment   = "rse: website partly broken"
         version   = %{version}
         url       = http://download.ofb.net/liboop/
         regex     = liboop-(__VER__)\.tar\.gz
