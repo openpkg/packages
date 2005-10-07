@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_dist 3.5.3
-%define       V_opkg 3.5.3
-
 #   package information
 Name:         dspam
 Summary:      Statistical Anti-Spam Filter
@@ -36,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      %{V_opkg}
-Release:      20051006
+Version:      3.4.9
+Release:      20051007
 
 #   list of sources
-Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{V_dist}.tar.gz
+Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,19 +61,17 @@ AutoReqProv:  no
 
 %track
     prog dspam = {
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://www.nuclearelephant.com/projects/dspam/sources/
         regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n dspam-%{V_dist}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
