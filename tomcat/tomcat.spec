@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      5.5.11
-Release:      20050822
+Version:      5.5.12
+Release:      20051007
 
 #   list of sources
-Source0:      http://www.apache.org/dist/jakarta/tomcat-5/v%{version}/bin/jakarta-tomcat-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/jakarta/tomcat-5/v%{version}/bin/apache-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
 
 #   build information
@@ -57,11 +57,11 @@ AutoReqProv:  no
         url       = http://www.apache.org/dist/jakarta/tomcat-5/
         regex     = (v\d+\.\d+\.\d+)
         url       = http://www.apache.org/dist/jakarta/tomcat-5/__NEWVER__/bin/
-        regex     = jakarta-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = apache-tomcat-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n jakarta-tomcat-%{version}
+    %setup -q -n apache-tomcat-%{version}
 
 %build
 
