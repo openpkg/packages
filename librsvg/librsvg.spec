@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   2.12
-%define       V_minor   0
+%define       V_minor   6
 
 #   package information
 Name:         librsvg
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050917
+Release:      20051007
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog librsvg = {
         version   = %{version}
         url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/
-        regex     = (\d+\.\d+)
+        regex     = (\d+\.\d+)/
         url       = http://ftp.gnome.org/pub/GNOME/sources/librsvg/__NEWVER__/
         regex     = librsvg-(__VER__)\.tar\.bz2
     }

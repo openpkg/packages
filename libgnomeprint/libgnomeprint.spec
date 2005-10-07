@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.12
-%define       V_minor 0
+%define       V_minor 1
 
 #   package information
 Name:         libgnomeprint
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051006
+Release:      20051007
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
 Patch0:       libgnomeprint.patch
 
 #   build information
@@ -62,9 +62,9 @@ AutoReqProv:  no
 %track
     prog libgnomeprint = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/gnome/sources/libgnomeprint/
-        regex     = (__VER__)
-        url       = ftp://ftp.gnome.org/pub/gnome/sources/libgnomeprint/__NEWVER__/
+        url       = http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/
+        regex     = (\d+\.\d+(\.\d+)*)/
+        url       = http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/__NEWVER__/
         regex     = libgnomeprint-(__VER__)\.tar\.gz
     }
 
