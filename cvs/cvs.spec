@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20051006
+Release:      20051007
 
 #   package options
 %option       with_fsl         yes

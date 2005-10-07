@@ -1439,7 +1439,7 @@ RCS file: /v/ossp/pkg/tool/cvs/cvs/cvs/src/main.c,v
 retrieving revision 1.1.1.19
 diff -u -d -r1.1.1.19 main.c
 --- src/main.c	2 Oct 2005 15:17:21 -0000	1.1.1.19
-+++ src/main.c	6 Oct 2005 06:49:24 -0000
++++ src/main.c	7 Oct 2005 11:08:15 -0000
 @@ -28,6 +28,10 @@
  const char *program_path;
  const char *cvs_cmd_name;
@@ -2076,7 +2076,7 @@ diff -u -d -r1.1.1.19 main.c
  	       read_cvsrc and other such places or vice versa.  That sort
  	       of thing probably needs more thought.  */
 +#if defined(RSE_PATCH_CVSROOT) || defined(RSE_PATCH_CUSTOMCMD)
-+	    if (!server_active && !current_parsed_root->isremote && !standalone_command)
++	    if (!server_active && !standalone_command && !current_parsed_root->isremote)
 +#else
  	    if (!server_active && !current_parsed_root->isremote)
 +#endif
