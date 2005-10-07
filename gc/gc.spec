@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.6
-Release:      20050930
+Release:      20051007
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
