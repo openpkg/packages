@@ -22,21 +22,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.1
+%define       V_minor 9.2
+
 #   package information
 Name:         mono
 Summary:      Unix .NET Development Framework
-URL:          http://www.go-mono.com/
+URL:          http://go-mono.com/
 Vendor:       The Mono Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.0.6
-Release:      20050420
+Version:      %{V_major}.%{V_minor}
+Release:      20051007
 
 #   list of sources
-Source0:      http://www.go-mono.com/archive/%{version}/mono-%{version}.tar.gz
+Source0:      http://go-mono.com/sources/mono-%{V_major}/mono-%{version}.tar.gz
 Patch0:       mono.patch
 
 #   build information
@@ -61,8 +65,8 @@ Conflicts:    pnet
 %track
     prog mono = {
         version   = %{version}
-        url       = http://www.go-mono.com/download.html
-        regex     = /mono-(\d+\.[02468](\.\d+)*)\.tar\.gz
+        url       = http://go-mono.com/sources/
+        regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep

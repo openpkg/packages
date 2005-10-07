@@ -1,8 +1,8 @@
 Index: configure
---- configure.orig	2004-06-25 01:28:02 +0200
-+++ configure	2004-06-26 09:30:14 +0200
-@@ -14005,6 +14005,11 @@
- JIT_SUPPORTED=no
+--- configure.orig	2005-10-05 18:43:26 +0200
++++ configure	2005-10-07 09:05:24 +0200
+@@ -34527,6 +34527,11 @@
+ INTERP_SUPPORTED=no
  LIBC="libc.so.6"
  INTL="libc.so.6"
 +case "$host" in
@@ -10,54 +10,35 @@ Index: configure
 +        LIBC="libc.so"
 +        ;;
 +esac
- 
- jit_wanted=false
- case "$host" in
-Index: libc/include/private/gcconfig.h
-diff -Nau libgc/include/private/gcconfig.h.orig libgc/include/private/gcconfig.h
---- libgc/include/private/gcconfig.h.orig	2004-05-18 20:43:11 +0200
-+++ libgc/include/private/gcconfig.h	2004-06-16 20:17:58 +0200
-@@ -1186,8 +1186,8 @@
- #	ifndef GC_FREEBSD_THREADS
- #	    define MPROTECT_VDB
- #	endif
--#	define SIG_SUSPEND SIGUSR1
--#	define SIG_THR_RESTART SIGUSR2
-+#	define SIG_SUSPEND SIGTSTP
-+#	define SIG_THR_RESTART SIGCONT
- #	define FREEBSD_STACKBOTTOM
- #	ifdef __ELF__
- #	    define DYNAMIC_LOADING
-@@ -1501,8 +1501,8 @@
- #   ifdef FREEBSD
- #	define OS_TYPE "FREEBSD"
- /* MPROTECT_VDB is not yet supported at all on FreeBSD/alpha. */
--#	define SIG_SUSPEND SIGUSR1
--#	define SIG_THR_RESTART SIGUSR2
-+#	define SIG_SUSPEND SIGTSTP
-+#	define SIG_THR_RESTART SIGCONT
- #	define FREEBSD_STACKBOTTOM
- #	ifdef __ELF__
- #	    define DYNAMIC_LOADING
+ SQLITE="libsqlite.so.0"
+ SQLITE3="libsqlite3.so.0"
+ X11="libX11.so"
 Index: mono/Makefile.in
-diff -Nau mono/Makefile.in.orig mono/Makefile.in
---- mono/Makefile.in.orig	2004-06-14 19:28:59 +0200
-+++ mono/Makefile.in	2004-06-16 20:17:58 +0200
-@@ -126,7 +126,7 @@
- @PLATFORM_WIN32_TRUE@	arch monograph interpreter mini tests benchmark profiler
+--- mono/Makefile.in.orig	2005-10-05 18:43:16 +0200
++++ mono/Makefile.in	2005-10-07 09:10:21 +0200
+@@ -56,7 +56,7 @@
+ ETAGS = etags
+ CTAGS = ctags
+ DIST_SUBDIRS = utils io-layer monoburg os cil metadata arch \
+-	interpreter mini dis monograph tests benchmark handles \
++	interpreter mini dis monograph benchmark handles \
+ 	profiler
+ DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
+ ACLOCAL = @ACLOCAL@
+@@ -259,7 +259,7 @@
+ # the handles dir doesn't apply to windows
+ @PLATFORM_WIN32_FALSE@HANDLES = handles
+ SUBDIRS = utils io-layer monoburg os cil metadata \
+-      arch interpreter mini dis monograph tests benchmark $(HANDLES) profiler
++      arch interpreter mini dis monograph benchmark $(HANDLES) profiler
  
- @PLATFORM_WIN32_FALSE@SUBDIRS = utils io-layer monoburg os metadata cil dis \
--@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini tests benchmark handles profiler
-+@PLATFORM_WIN32_FALSE@	arch monograph interpreter mini benchmark handles profiler
+ all: all-recursive
  
- subdir = mono
- mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
 Index: mono/mini/mini-x86.c
-diff -Nau mono/mini/mini-x86.c.orig mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2004-05-27 05:06:43 +0200
-+++ mono/mini/mini-x86.c	2004-06-16 20:17:58 +0200
-@@ -47,6 +47,34 @@
- 	return "unknown";
+--- mono/mini/mini-x86.c.orig	2005-08-25 11:14:53 +0200
++++ mono/mini/mini-x86.c	2005-10-07 09:05:01 +0200
+@@ -388,6 +388,34 @@
+ 	return cinfo;
  }
  
 +#ifndef signbit
