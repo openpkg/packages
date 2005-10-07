@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.2.1
-Release:      20050111
+Release:      20051007
 
 #   package options
 %option       with_legacy  no
@@ -59,12 +59,16 @@ AutoReqProv:  no
     three have been combined into a single set of utilities call the
     coreutils.
 
-    The provided GNU utilities are: basename, chroot, date, dirname,
-    echo, env, expr, factor, false, groups, hostid, hostname, id
-    logname, nice, nohup, pathchk, pinky, printenv, printf, pwd, seq,
-    sleep, stty, tee, test, true, tty, uname, users, who, whoami, yes,
-    chgrp, chmod, chown, cp, dd, df, dir, dircolors, du, install, ln,
-    ls, mkdir, mkfifo, mknod, mv, rm, rmdir, shred, sync, touch, vdir.
+    The provided GNU utilities are: basename, cat, chgrp, chmod, chown,
+    chroot, cksum, comm, cp, csplit, cut, date, dd, df, dir, dircolors,
+    dirname, du, echo, env, expand, expr, factor, false, fmt, fold,
+    groups, head, hostid, hostname, id, install, join, kill, link, ln,
+    logname, ls, md5sum, mkdir, mkfifo, mknod, mv, nice, nl, nohup,
+    nupr, od, paste, pathchk, pinky, printenv, printf, ptx, pwd,
+    readlink, rm, rmdir, seq, sha1sum, shred, sleep, sort, split, stat,
+    stty, su, sum, sync, tac, tail, tee, test, touch, tr, true, tsort,
+    tty, uname, unexpand, uniq, unlink, uptime, users, vdir, wc, who,
+    whoami, yes.
 
 %track
     prog coreutils:release = {
