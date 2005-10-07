@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051006
+Release:      20051007
 
 #   package options
 %option       with_sqlite  yes
@@ -46,7 +46,7 @@ Release:      20051006
 %option       with_ldap    no
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{version}.tar.gz
 Patch0:       libgda.patch
 
 #   build information
@@ -91,9 +91,7 @@ AutoReqProv:  no
 %track
     prog libgda = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libgda/
-        regex     = (\d+.\d+)
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/libgda/__NEWVER__/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/
         regex     = libgda-(__VER__)\.tar\.gz
     }
 
