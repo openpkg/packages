@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.2.7
-Release:      20050925
+Version:      1.2.8
+Release:      20051008
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/pub/gnutls/gnutls-%{version}.tar.bz2
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
-PreReq:       gcrypt >= 1.1.94, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
+BuildPreReq:  gcrypt >= 1.2.2, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
+PreReq:       gcrypt >= 1.2.2, opencdk >= 0.5.2, libtasn1, lzo, zlib, getopt
 AutoReq:      no
 AutoReqProv:  no
 

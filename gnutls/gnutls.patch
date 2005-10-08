@@ -1,20 +1,7 @@
-Index: lib/gnutls_global.c
---- lib/gnutls_global.c.orig	2005-08-30 16:14:24 +0200
-+++ lib/gnutls_global.c	2005-09-25 19:40:30 +0200
-@@ -39,9 +39,6 @@
- ASN1_TYPE _gnutls_pkix1_asn;
- ASN1_TYPE _gnutls_gnutls_asn;
- 
--/* To shut up missing symbols from error module. */
--char *program_name = "gnutls";
--
- /**
-   * gnutls_global_set_log_function - This function sets the logging function
-   * @log_func: it's a log function
 Index: src/Makefile.in
---- src/Makefile.in.orig	2005-09-08 15:41:09 +0200
-+++ src/Makefile.in	2005-09-25 19:31:43 +0200
-@@ -186,7 +186,7 @@
+--- src/Makefile.in.orig	2005-10-07 13:26:34 +0200
++++ src/Makefile.in	2005-10-08 09:19:49 +0200
+@@ -188,7 +188,7 @@
  CCDEPMODE = @CCDEPMODE@
  CFLAGS = @CFLAGS@
  CPP = @CPP@
