@@ -33,11 +33,11 @@ URL:          http://www.ircd-ratbox.org/
 Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20050908
+Release:      20051008
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
@@ -145,6 +145,7 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/libexec/ratbox \
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox \
           $RPM_BUILD_ROOT%{l_prefix}/var/ratbox
+      chmod a+x install-sh
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/convert*
       for bin in ircd mkpasswd servlink viconf viklines vimotd; do
@@ -164,6 +165,7 @@ AutoReqProv:  no
 
     #   install IRC services
     ( cd ratbox-services-%{V_services}
+      chmod a+x autoconf/install-sh
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
       find $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services -type d -print | xargs chmod 755
       mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
