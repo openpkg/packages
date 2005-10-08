@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      2.1pre18
-Release:      20050824
+Version:      2.1pre19
+Release:      20051008
 
 #   list of sources
-Source0:      ftp://atrey.karlin.mff.cuni.cz/pub/local/clock/links/links-%{version}.tar.gz
+Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
 Patch0:       links.patch
 
 #   build information
