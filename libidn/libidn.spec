@@ -29,11 +29,11 @@ URL:          http://josefsson.org/libidn/
 Vendor:       Simon Josefsson
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.5.19
-Release:      20050919
+Release:      20051008
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
