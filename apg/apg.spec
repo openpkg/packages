@@ -29,11 +29,11 @@ URL:          http://www.adel.nursat.kz/apg/
 Vendor:       Adel I. Mirzazhanov
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20050726
+Release:      20051008
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -48,12 +48,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Automated Password Generator is a set of tools for random
-    password generation including a standalone password generator,
-    an RFC972 password generation server, and a client for the password
-    generation server. These feature a built-in X9.17 random
-    number generator, and 35 modes of password generation, including
-    pronounceable password generation.
+    Automated Password Generator is a set of tools for random password
+    generation including a standalone password generator, an RFC972
+    password generation server, and a client for the password generation
+    server. These feature a built-in X9.17 random number generator, and
+    35 modes of password generation, including pronounceable password
+    generation.
 
 %track
     prog apg = {

@@ -34,11 +34,11 @@ URL:          http://www.snort.org/
 Vendor:       B. Caswell, M. Roesch
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20050929
+Release:      20051008
 
 #   package options
 %option       with_fsl    yes
