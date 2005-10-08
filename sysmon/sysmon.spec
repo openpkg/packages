@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.92
-Release:      20041006
+Version:      0.92.1
+Release:      20051008
 
 #   package options
 %option       with_snmp no
