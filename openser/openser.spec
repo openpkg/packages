@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: dbtext default database not sufficient?!
+
 #   package information
 Name:         openser
 Summary:      Open SIP Express Router
