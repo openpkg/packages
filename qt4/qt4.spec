@@ -57,7 +57,7 @@ AutoReqProv:  no
     templates in C++, but with influences from component technology.
 
 %track
-    prog qt = {
+    prog qt4 = {
         version   = %{version}
         url       = ftp://ftp.trolltech.com/pub/qt/source/
         regex     = qt-x11-opensource-src-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
