@@ -1,0 +1,12 @@
+Index: Makefile.defs
+--- Makefile.defs.orig	2005-07-01 14:13:43 +0200
++++ Makefile.defs	2005-10-09 18:37:26 +0200
+@@ -982,6 +982,8 @@
+ 		found_lock_method=yes
+ endif
+ 
++LDFLAGS += -L$(prefix)/lib
++LIBS    += -lfsl
+ 
+ 
+ 

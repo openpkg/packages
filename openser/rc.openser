@@ -1,0 +1,57 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.openser -- Run-Commands
+##
+
+%config
+    openser_enable="$openpkg_rc_def"
+    openser_flags=""
+    openser_log_prolog="true"
+    openser_log_epilog="true"
+    openser_log_numfiles="10"
+    openser_log_minsize="1M"
+    openser_log_complevel="9"
+
+%common
+    openser_pidfile="@l_prefix@/var/openser/openser.pid"
+
+%status -u @l_susr@ -o
+    openser_usable="no"
+    openser_active="no"
+    if [ ".`@l_prefix@/sbin/openser -c 2>/dev/null | grep 'config file ok'`" != . ]; then
+        openser_usable="yes"
+    fi
+    if @l_prefix@/sbin/openserctl ps >/dev/null 2>&1; then
+        openser_active="yes"
+    fi
+    echo "openser_enable=\"$openser_enable\""
+    echo "openser_usable=\"$openser_usable\""
+    echo "openser_active=\"$openser_active\""
+
+%start -p 100 -u @l_susr@
+    rcService openser enable yes || exit 0
+    rcService openser active yes && exit 0
+    @l_prefix@/sbin/openser \
+        -P $openser_pidfile \
+        ${openser_flags}
+
+%stop -p 900 -u @l_susr@
+    rcService openser enable yes || exit 0
+    rcService openser active no  && exit 0
+    @l_prefix@/sbin/openserctl stop
+    sleep 2
+
+%restart -p 100 -u @l_susr@
+    rcService openser enable yes || exit 0
+    rcService openser active no  && exit 0
+    rc openser stop start
+
+%daily -u @l_susr@
+    rcService openser enable yes || exit 0
+    shtool rotate -f \
+        -n ${openser_log_numfiles} -s ${openser_log_minsize} -d \
+        -z ${openser_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${openser_log_prolog}" \
+        -E "${openser_log_epilog}; rc openser reload" \
+        @l_prefix@/var/openser/openser.log
+
