@@ -29,11 +29,11 @@ URL:          http://ibm.com/software/globalization/icu
 Vendor:       IBM
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Converter
 License:      IBM Open Source
 Version:      3.4
-Release:      20051006
+Release:      20051010
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz

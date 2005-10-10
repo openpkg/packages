@@ -34,11 +34,11 @@ URL:          http://www.ecartis.org/
 Vendor:       Noderunner Computing
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20051005
+Release:      20051010
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz
