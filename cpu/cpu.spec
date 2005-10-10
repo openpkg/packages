@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20040628
+Release:      20051011
 
 #   package options
 %option       with_crack   no
