@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.76
-Release:      20050831
+Release:      20051010
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -63,8 +63,10 @@ AutoReqProv:  no
 
 %build
     cd lsof_%{version}_src
+    export PATH="/bin:/usr/bin:$PATH"
+    export LSOF_CC="%{l_cc}"
     case "%{l_platform -t}" in
-        *-freebsd* ) platform="freebsd" ;;
+        *-freebsd* ) platform="freebsd"; LSOF_CC="/usr/bin/cc" ;;
         *-linux*   ) platform="linux"   ;;
         *-sunos*   ) platform="solaris" ;;
         *-netbsd*  ) platform="netbsd"  ;;
@@ -72,7 +74,7 @@ AutoReqProv:  no
         *-aix*     ) platform="aixgcc" ;;
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
-    PATH=/bin:/usr/bin:$PATH LSOF_CC="%{l_cc}" ./Configure -n $platform
+    ./Configure -n $platform
     %{l_make} %{l_mflags}
 
 %install
