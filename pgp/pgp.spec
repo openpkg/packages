@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20051003
+Release:      20051010
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/%{V_long}/pgpsrc%{V_strip}unix.tar.gz
@@ -78,16 +78,16 @@ AutoReqProv:  no
     cd pgpsrc
     ( cd libs/pfl
       CC="%{l_cc}" CFLAGS="%{l_cflags -O}" ./configure
-      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
+      %{l_make} %{l_mflags} DEBUG=0
     ) || exit $?
     ( cd libs/pgpcdk
       CC="%{l_cc}" CFLAGS="%{l_cflags -O} -trigraphs" ./configure
       %{l_make} %{l_mflags} headers
-      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
+      %{l_make} %{l_mflags} DEBUG=0
     ) || exit $?
     ( cd clients/pgp/shared
       CC="%{l_cc}" CFLAGS="%{l_cflags -O} -trigraphs" ./configure
-      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
+      %{l_make} %{l_mflags} DEBUG=0
     ) || exit $?
     ( cd clients/pgp/cmdline
       CFLAGS="%{l_cflags -O} -trigraphs"
@@ -95,7 +95,7 @@ AutoReqProv:  no
           *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
       esac
       CC="%{l_cc}" CFLAGS="$CFLAGS" LIBS="$LIBS" ./configure
-      %{l_make} %{l_mflags} OPT="$CFLAGS" DEBUG=0
+      %{l_make} %{l_mflags} DEBUG=0
     ) || exit $?
 
 %install
