@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.5.19
-Release:      20051009
+Release:      20051010
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
@@ -86,6 +86,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/libidn \
