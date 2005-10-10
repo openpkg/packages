@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2.1
-Release:      20050927
+Release:      20051010
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -81,11 +81,19 @@ AutoReqProv:  no
         -e 's;/etc/bochsrc;%{l_prefix}/etc/bochs/bochsrc;' \
         config.cc
 
+    #   fix installation procedure
+    %{l_shtool} subst \
+        -e 's;\(then\|else\|do\|=install\) install;\1 %{l_shtool} install -c;g' \
+        -e 's;^\(.\)install;\1%{l_shtool} install -c;' \
+        Makefile.in
+
     #   configure the sources
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x11 \
