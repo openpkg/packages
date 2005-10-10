@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050929
+Release:      20051010
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
@@ -72,6 +72,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
+        INSTALL_DATA="%{l_shtool} install -m 644 -c" \
+        INSTALL_PROGRAM="%{l_shtool} install -m 755 -c" \
         data_dir=$RPM_BUILD_ROOT%{l_prefix}/share/highlight/ \
         bin_dir=$RPM_BUILD_ROOT%{l_prefix}/bin/ \
         man_dir=$RPM_BUILD_ROOT%{l_prefix}/man/man1/ \
