@@ -83,7 +83,7 @@ AutoReqProv:  no
 
     #   fix installation procedure
     %{l_shtool} subst \
-        -e 's;\(then\|else\|do\|=install\) install;\1 %{l_shtool} install -c;g' \
+        -e 's; install ; %{l_shtool} install -c ;g' \
         -e 's;^\(.\)install;\1%{l_shtool} install -c;' \
         Makefile.in
 
