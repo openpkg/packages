@@ -35,7 +35,7 @@ URL:          http://invisible-island.net/vile/vile.html
 Vendor:       Jim Dickey
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
