@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
 Version:      0.3.0
-Release:      20051002
+Release:      20051011
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/L/LT/LTOETSCH/parrot-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       parrot.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, flex, bison, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gmp, icu
 PreReq:       gmp, icu
