@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20050929
+Release:      20051011
 
 #   package options
 %option       with_sqlite  yes
@@ -47,6 +47,7 @@ Release:      20050929
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdbi/libdbi-%{V_dbi}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/libdbi-drivers/libdbi-drivers-%{V_dbi_drivers}.tar.gz
+Patch0:       libdbi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -90,6 +91,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
+    %patch -p0
 
 %build
     ( cd libdbi-%{V_dbi}
