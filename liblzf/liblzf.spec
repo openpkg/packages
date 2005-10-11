@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD-style
 Version:      1.51
-Release:      20051003
+Release:      20051011
 
 #   list of sources
 Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
