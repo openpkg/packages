@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      0.1.2
-Release:      20051006
+Version:      0.1.3
+Release:      20051011
 
 #   list of sources
 Source0:      http://members.surfeu.fi/tjsa/bbe/dist/bbe-%{version}.tar.gz
