@@ -29,11 +29,11 @@ URL:          http://qdbm.sourceforge.net/
 Vendor:       Mikio Hirabayashi
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      1.8.33
-Release:      20050910
+Release:      20051011
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz

@@ -35,11 +35,11 @@ URL:          http://invisible-island.net/vile/vile.html
 Vendor:       Jim Dickey
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20051003
+Release:      20051011
 
 #   package options
 %option       with_x11   no
@@ -55,6 +55,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, flex
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses
+PreReq:       ncurses
 AutoReq:      no
 AutoReqProv:  no
 
