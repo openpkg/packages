@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20050917
+Release:      20051011
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       max.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, gcc, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, gcc, X11, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
