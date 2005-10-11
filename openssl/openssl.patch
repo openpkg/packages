@@ -20,4 +20,3 @@ Index: doc/crypto/des_modes.pod
 +des_modes - the variants of DES and other crypto algorithms of OpenSSL
  
  =head1 DESCRIPTION
- 
