@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      STLport
-Version:      5.0RC5
-Release:      20051006
+Version:      5.0RC6
+Release:      20051011
 
 #   package options
 %option       with_debug  yes
