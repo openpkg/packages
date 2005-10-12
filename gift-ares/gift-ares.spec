@@ -35,11 +35,12 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.2
-Release:      20051002
+Release:      20051012
 
 #   list of sources
 #   Source0:  http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
-Source0:      ftp://ftp.openpkg.org/sources/CPY/gift/gift-ares-CVS-20051002.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/gift/gift-ares-CVS-20051012.tar.gz
+Patch0:       gift-ares.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +70,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gift-ares
+    %patch -p0
     %{l_shtool} subst \
         -e 's;@GIFT_LIBS@;;' \
         lib/Makefile.in
