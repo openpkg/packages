@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      4.1.4
-Release:      20050820
+Release:      20051012
 
 #   list of sources
 Source0:      http://www.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
