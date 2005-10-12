@@ -16,7 +16,6 @@
     postgresql_log_minsize="1M"
     postgresql_log_complevel="9"
     postgresql_slony1="no"
-    postgresql_pgpool="no"
 
 %common
     postgresql_opts="-h $postgresql_socket_inet -k $postgresql_socket_unix"
@@ -58,9 +57,6 @@
     if rcVarIsYes postgresql_slony1; then
         postgresql_slony1_start
     fi
-    if rcVarIsYes postgresql_pgpool; then
-        @l_prefix@/bin/pgpool
-    fi
 
 %stop -p 600 -u @l_rusr@
     rcService postgresql enable yes || exit 0
@@ -68,9 +64,6 @@
     @l_prefix@/bin/pg_ctl stop -l $postgresql_log_file -D $postgresql_datadir -m $postgresql_shut_mode
     if rcVarIsYes postgresql_slony1; then
         postgresql_slony1_stop
-    fi
-    if rcVarIsYes postgresql_pgpool; then
-        @l_prefix@/bin/pgpool stop
     fi
 
 %restart -p 400 -u @l_rusr@
@@ -80,10 +73,6 @@
     if rcVarIsYes postgresql_slony1; then
         postgresql_slony1_stop
         postgresql_slony1_start
-    fi
-    if rcVarIsYes postgresql_pgpool; then
-        @l_prefix@/bin/pgpool stop
-        @l_prefix@/bin/pgpool
     fi
 
 %reload -p 400 -u @l_rusr@
