@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Commercial
-Version:      8.00s
-Release:      20050823
+Version:      8.00t
+Release:      20051012
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz
@@ -42,6 +42,7 @@ Source2:      http://www.gimpel.com/html/pub80/lib-nstd.lnt
 Source3:      flexelint.sh
 Source4:      flexelint.lnt
 Source5:      flexelint.txt
+Patch0:       flexelint.patch
 %NoSource     0
 
 #   build information
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
     #   fixup directory permissions, so RPM can remove the files later on
     find . -type d -print | xargs chmod u+w
