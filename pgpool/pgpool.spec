@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      2.6.3
-Release:      20051011
+Release:      20051012
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/426/pgpool-%{version}.tar.gz
