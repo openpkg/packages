@@ -29,7 +29,7 @@ URL:          http://pgpool.projects.postgresql.org/
 Vendor:       Tatsuo Ishii
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      2.6.3
