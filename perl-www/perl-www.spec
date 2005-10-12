@@ -33,7 +33,7 @@
 %define       V_cgi_echo             1.04
 %define       V_cgi_lite             2.02
 %define       V_cgi_panel            0.97
-%define       V_cgi_application      4.03
+%define       V_cgi_application      4.04
 %define       V_cgi_formbuilder      3.0202
 %define       V_cgi_formmagick       0.89
 %define       V_cgi_minimal          1.24
@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051006
+Release:      20051012
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
