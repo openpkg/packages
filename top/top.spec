@@ -22,11 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: missing support for FreeBSD 5
-
 #   package version
-%define       V_dist  3.6beta1
-%define       V_opkg  3.6b1
+%define       V_dist  3.6beta2
+%define       V_opkg  3.6b2
 
 #   package information
 Name:         top
@@ -39,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20050930
+Release:      20051013
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
