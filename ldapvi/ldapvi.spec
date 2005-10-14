@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.1
-Release:      20040211
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, openldap, openssl, pkgconfig, glib2, popt, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openldap, openssl, glib2, popt, ncurses
+PreReq:       openldap, openssl, glib2, popt, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +70,7 @@ AutoReqProv:  no
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lssl -lcrypto" \
     ./configure \
