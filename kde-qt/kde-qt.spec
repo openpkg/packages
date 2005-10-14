@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      3.3.5
-Release:      20050928
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -119,11 +119,6 @@ AutoReqProv:  no
         *-sunos*   ) oscomp="solaris-g++"  ;;
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
-
-    #   put in proper search paths for dynamic libraries
-    rflags=`echo '%{l_ldflags}' | %{l_shtool} subst \
-        -e 's;%{l_prefix}/lib;%{l_prefix}/lib/qtdyn;g' \
-        -e 's;-L;-R;g'`
 
     #   calculate X11 paths in advance
     l_x11_incdir=`%{l_rc} --query x11_incdir`
