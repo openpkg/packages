@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2002
-Release:      20040829
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/imap-utils-%{version}.tar.Z
@@ -76,6 +76,7 @@ AutoReqProv:  no
         *-sunos*    ) LIBS="$LIBS -lnsl -lsocket" ;;
         *-linux*    ) LIBS="$LIBS -lcrypt" ;;
         *-freebsd*  ) LIBS="$LIBS -lcrypt" ;;
+        *-netbsd*   ) LIBS="$LIBS -lcrypt" ;;
         * ) echo "Sorry, platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
     for util in *; do

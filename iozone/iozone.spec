@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20050827
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -73,6 +73,7 @@ AutoReqProv:  no
     defs=""
     case "%{l_platform -t}" in
         *-freebsd*  ) platform="freebsd"  ;;
+        *-netbsd*   ) platform="netbsd"   ;;
         *-linux2.2* ) platform="linux"
                       defs="-DNO_MADVISE" ;;
         *-linux*    ) platform="linux"    ;;
