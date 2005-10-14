@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.20
-Release:      20050211
+Release:      20051014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libnet, libpcap, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libnet, libpcap, make, gcc, config
 PreReq:       OpenPKG, openpkg >= 20040130, libnet, libpcap
 AutoReq:      no
 AutoReqProv:  no
@@ -61,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_prefix}/bin/config install .
 
 %build
     define="LIBNET_LIL_ENDIAN"
