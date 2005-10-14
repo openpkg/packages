@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      %{V_main}.%{V_snap}
-Release:      20051006
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
@@ -65,6 +65,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n libedit-%{V_snap}-%{V_main}
     %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
