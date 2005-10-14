@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.5
-Release:      20050503
+Version:      0.6
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
