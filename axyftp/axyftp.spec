@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20040207
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
@@ -63,6 +63,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-gui=gtk \
