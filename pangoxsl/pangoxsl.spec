@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.1
-Release:      20050814
+Release:      20051014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       pangoxsl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, pango
 PreReq:       glib2, pango
