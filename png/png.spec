@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.8
-Release:      20050216
+Release:      20051014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} \
         -f scripts/makefile.std \
         CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
         ZLIBINC=%{l_prefix}/include \
         ZLIBLIB=%{l_prefix}/lib \
         libpng.a
