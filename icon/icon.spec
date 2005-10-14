@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -72,6 +72,7 @@ AutoReqProv:  no
 %build
     case "%{l_platform -t}" in
         *-freebsd*      ) name="freebsd"       ;;
+        *-netbsd*       ) name="openbsd"       ;;
         *-linux*        ) name="linux"         ;;
         i?86-sunos*     ) name="intel_solaris" ;;
         sun*-sunos*     ) name="sun_gcc"       ;;
