@@ -335,3 +335,28 @@ Index: tcpd.h
  }
  #endif 
  
+Index: rfc931.c
+--- rfc931.c.orig	2003-03-10 21:57:13 +0100
++++ rfc931.c	2005-10-14 20:04:35 +0200
+@@ -36,6 +36,8 @@
+ #define RFC931_BUFSZ	512
+ #define SA_PORT(s) ADDR_FAM(s) == AF_INET ? \
+ 	(s)->sa_in.sin_port : (s)->sa_in6.sin6_port
++#define SA_PORT_SET(s,v) if (ADDR_FAM(s) == AF_INET) \
++	(s)->sa_in.sin_port = (v); else (s)->sa_in6.sin6_port = (v)
+ 
+ int rfc931_timeout = RFC931_TIMEOUT;
+ static int safe_select(int, fd_set *, fd_set *, fd_set *, struct timeval *);
+@@ -98,10 +100,10 @@
+ 	 * addresses from the query socket.
+ 	 */
+ 	memcpy(&our_query, our_sa, sizeof(our_query));
+-	SA_PORT(&our_query) = htons(ANY_PORT);
++	SA_PORT_SET(&our_query, htons(ANY_PORT));
+ 	
+ 	memcpy(&rmt_query, rmt_sa, sizeof(rmt_query));
+-	SA_PORT(&rmt_query) = htons(RFC931_PORT);
++	SA_PORT_SET(&rmt_query, htons(RFC931_PORT));
+ 
+ 	do { 
+ 	    ret_val = bind(sock, &our_query.sa, sizeof(our_query.sa));
