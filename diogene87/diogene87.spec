@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_diogene87  1.0.0pre1
+%define       V_narcisse81 0.0.4
+
 #   package information
 Name:         diogene87
 Summary:      Job Scheduling System
@@ -32,16 +36,19 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.0.0pre1
-Release:      20050911
+Version:      %{V_diogene87}
+Release:      20051014
 
 #   package options
 %option       with_fsl  yes
+%option       with_x11  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/diogene87/diogene87-%{version}.tar.gz
-Source1:      rc.diogene87
-Source2:      fsl.diogene87
+Source0:      http://osdn.dl.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/narcisse81/narcisse81-%{V_narcisse81}.tar.gz
+Source2:      rc.diogene87
+Source3:      fsl.diogene87
+Patch0:       diogene87.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,6 +58,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11, gtk
+PreReq:       X11, gtk
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -63,13 +74,22 @@ AutoReqProv:  no
 
 %track
     prog diogene87 = {
-        version   = %{version}
+        version   = %{V_diogene87}
         url       = http://prdownloads.sourceforge.net/diogene87/
         regex     = diogene87-(__VER__)\.tar\.gz
+    }
+    prog diogene87:narcisse81 = {
+        version   = %{V_narcisse81}
+        url       = http://prdownloads.sourceforge.net/narcisse81/
+        regex     = narcisse81-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+%if "%{with_x11}" == "yes"
+    %setup -q -T -D -a 1
+    %patch -p0 -d narcisse81-%{V_narcisse81}
+%endif
 
 %build
     #   configure program
@@ -90,10 +110,24 @@ AutoReqProv:  no
     #   build program
     %{l_make} %{l_mflags -O}
 
+%if "%{with_x11}" == "yes"
+    #   build GUI
+    ( cd narcisse81-%{V_narcisse81}/src
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
+
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+
+%if "%{with_x11}" == "yes"
+    #   install GUI
+    %{l_shtool} install -c -s -m 755 \
+        narcisse81-%{V_narcisse81}/src/narcisse81 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+%endif
 
     #   strip down installation files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/diogene87

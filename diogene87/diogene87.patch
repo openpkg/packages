@@ -1,0 +1,41 @@
+Index: src/Makefile
+--- src/Makefile.orig	2005-10-12 20:37:57 +0200
++++ src/Makefile	2005-10-14 21:28:04 +0200
+@@ -1,6 +1,6 @@
+ CC=gcc
+ LDLIBS=`gtk-config --libs`
+-CFLAGS=-Wall -Werror -g `gtk-config --cflags`
++CFLAGS=`gtk-config --cflags`
+ 
+ OBJECTS = main.o mainmenu.o global.o icon.o command.o \
+ 	ref_view.o ref_edit.o ref_dele.o ref_copy.o ref_plan.o \
+@@ -24,7 +24,7 @@
+ 	user_view.o user_edit.o user_dele.o \
+ 	monitor.o connection.o about.o graph.o message.o
+ 
+-all: run 
++all: narcisse81 
+ 
+ run: narcisse81
+ 	./narcisse81 -s
+@@ -33,7 +33,7 @@
+ 	$(CC) $(CFLAGS) -c $< -o $@ 
+ 	
+ narcisse81: $(OBJECTS) 
+-	$(CC) $(LDLIBS) $(OBJECTS) -o narcisse81
++	$(CC) $(OBJECTS) -o narcisse81 $(LDLIBS)
+ 
+ main.o: main.c global.h icon.h
+ mainmenu.o: mainmenu.c global.h icon.h
+Index: src/main.c
+--- src/main.c.orig	2005-10-11 20:38:40 +0200
++++ src/main.c	2005-10-14 21:28:09 +0200
+@@ -27,7 +27,7 @@
+ #include "global.h"
+ #include "icon.h"
+ 
+-static GtkWidget *main_window;
++GtkWidget *main_window;
+ static GtkWidget *actual_form = NULL;
+ static GtkWidget *form_container;
+ static GtkWidget *menu_item_edit;
