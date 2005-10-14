@@ -74,7 +74,8 @@ AutoReqProv:  no
         builds/unix/configure
 
 %build
-    CFLAGS="%{l_cflags}" \
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
     %{l_make} %{l_mflags} setup \
         CFG="--prefix=%{l_prefix} --disable-shared --without-zlib"
     %{l_make} %{l_mflags}
