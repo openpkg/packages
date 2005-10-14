@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2.1
-Release:      20051010
+Release:      20051014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -88,10 +88,13 @@ AutoReqProv:  no
         Makefile.in
 
     #   configure the sources
-    CC="%{l_cc}" \
+    case "%{l_platform -t}" in
+        *-netbsd* ) NIC="--disable-ne2000" ;;
+                * ) NIC="--enable-ne2000" ;;
+    esac
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags} %{l_ldflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
@@ -102,7 +105,7 @@ AutoReqProv:  no
         --enable-cpu-level=5 \
         --enable-all-optimizations \
         --enable-cdrom \
-        --enable-ne2000 \
+        $NIC \
         --enable-compressed-hd \
         --disable-shared
 
