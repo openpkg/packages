@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.4
-Release:      20051008
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -68,7 +68,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    rm -rf mpn/sparc*
 
 %build
     CC="%{l_cc}" \
