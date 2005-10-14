@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20051004
+Release:      20051014
 
 #   package options
 %option       with_mysql  no
@@ -94,9 +94,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;exec perl;exec %{l_prefix}/bin/perl;' \
         tools/jabberd.in
-    %{l_shtool} subst \
-        -e 's;\(trimedcc=.*CC\).*\(}"\)$;\1\2;' \
-        ltmain.sh
 
 %build
     #   configure program
