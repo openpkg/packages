@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.6.2
-Release:      20040705
+Release:      20051014
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz
+Patch0:       giftcurs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,11 +63,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n giFTcurs-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
