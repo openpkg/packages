@@ -1,0 +1,16 @@
+##
+##  fsl.crossroads -- OSSP fsl configuration
+##
+
+ident (crossroads)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/crossroads/crossroads.log",
+            perm=0664
+        )
+    }
+};
+
