@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20051006
+Release:      20051014
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2
@@ -72,6 +72,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %patch -p0
     %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         -e 's;echo \$RENDER_PKG_ERRORS;succeeded=yes;g' \
         libXrender-%{V_xrender}/configure
 
