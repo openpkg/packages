@@ -33,13 +33,10 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.5
-Release:      20050927
+Release:      20051014
 
-#   package library options (each 'yes' builds more libraries)
-%option       with_shared   no
+#   package options
 %option       with_threads  yes
-
-#   package extra options (additional non-library components)
 %option       with_pgsql    no
 %option       with_mysql    no
 %option       with_tools    no
@@ -65,17 +62,17 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Qt is a GUI (graphical user interface) software toolkit which simplifies
-    the task of writing and maintaining GUIs, and allows the developer to
-    create prototypes and feature-rich applications quickly. Offering C++
-    library bindings, Qt enables development in an object-oriented
-    environment and appeals to developers with portability in mind. Qt's
-    portable C++ library bindings allow for error-free recompiling on at
-    least the three major platforms Unix (and Linux), Apple Macintosh, and
-    Microsoft Windows. Its API architecture is designed to reduce complexity
-    and increase reliability through a signal and slot mechanism, which is
-    similar to templates in C++, but with influences from component
-    technology.
+    Qt is a GUI (graphical user interface) software toolkit which
+    simplifies the task of writing and maintaining GUIs, and allows
+    the developer to create prototypes and feature-rich applications
+    quickly. Offering C++ library bindings, Qt enables development
+    in an object-oriented environment and appeals to developers with
+    portability in mind. Qt's portable C++ library bindings allow
+    for error-free recompiling on at least the three major platforms
+    Unix (and Linux), Apple Macintosh, and Microsoft Windows. Its
+    API architecture is designed to reduce complexity and increase
+    reliability through a signal and slot mechanism, which is similar to
+    templates in C++, but with influences from component technology.
 
 %track
     prog qt = {
@@ -89,7 +86,6 @@ AutoReqProv:  no
     %patch -p0
 
     #   avoid dependencies external to OpenPKG instance
-    cp -r mkspecs mkspecs.fresh
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/include;;g' \
         -e 's;[ \t]*/usr/local/lib;;g' \
@@ -136,88 +132,10 @@ AutoReqProv:  no
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1 ;;
     esac
 
-    #   put in proper search paths for dynamic libraries
-    rflags=`echo '%{l_ldflags}' | %{l_shtool} subst \
-        -e 's;%{l_prefix}/lib;%{l_prefix}/lib/qtdyn;g' \
-        -e 's;-L;-R;g'`
-
     #   calculate X11 paths in advance
     l_x11_incdir=`%{l_rc} --query x11_incdir`
     l_x11_libdir=`%{l_rc} --query x11_libdir`
 
-%if "%{with_shared}" == "yes"
-    #   special trolltech configuration
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    echo "yes" | ./configure \
-%if "%{with_pgsql}" == "yes"
-        -qt-sql-psql \
-%endif
-%if "%{with_mysql}" == "yes"
-        -qt-sql-mysql \
-%endif
-        -platform $oscomp \
-        -prefix %{l_prefix} \
-        -docdir %{l_prefix}/share/qt/doc \
-        -datadir %{l_prefix}/share/qt/data \
-        -plugindir %{l_prefix}/share/qt/plugins \
-        -translationdir %{l_prefix}/share/qt/translations \
-        -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm -xrender -xft -no-dlopen-opengl \
-        -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
-        -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
-        -R$rflags \
-        -no-thread
-
-    #   make shared libs, but tools will be built statically later
-    %{l_make} %{l_mflags -O} \
-        MAKE="%{l_make} %{l_mflags -O}" \
-        LD_LIBRARY_PATH=$QTDIR/lib \
-        sub-src sub-plugins
-
-%if "%{with_threads}" == "yes"
-    #   run configure a second time to get threaded libs as well
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    echo "yes" | ./configure \
-%if "%{with_pgsql}" == "yes"
-        -qt-sql-psql \
-%endif
-%if "%{with_mysql}" == "yes"
-        -qt-sql-mysql \
-%endif
-        -platform $oscomp \
-        -prefix %{l_prefix} \
-        -docdir %{l_prefix}/share/qt/doc \
-        -datadir %{l_prefix}/share/qt/data \
-        -plugindir %{l_prefix}/share/qt/plugins \
-        -translationdir %{l_prefix}/share/qt/translations \
-        -sysconfdir %{l_prefix}/etc/qt \
-        -release -shared -stl -sm -xrender -xft -no-dlopen-opengl \
-        -qt-zlib -qt-libpng -qt-libjpeg -qt-libmng -qt-gif \
-        -I$QTDIR/include %{l_cppflags} -I${l_x11_incdir} \
-        -L$QTDIR/lib %{l_ldflags} -L${l_x11_libdir} \
-        -R$rflags \
-        -thread
-
-    #   make our targets a second time to get threaded libs, too
-    %{l_make} %{l_mflags -O} \
-        MAKE="%{l_make} %{l_mflags -O}" \
-        LD_LIBRARY_PATH=$QTDIR/lib \
-        sub-src sub-plugins
-%endif
-
-    #   already install our shared libs, and clear out the rest
-    cp -rf lib dyn
-    rm -f lib/*
-%endif
-
-    #   start of static lib build
     #   special trolltech configuration
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -306,9 +224,6 @@ AutoReqProv:  no
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-%if "%{with_shared}" == "yes"
-        $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn \
-%endif
 %if "%{with_tools}" == "yes"
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/templates \
         $RPM_BUILD_ROOT%{l_prefix}/share/qt/phrasebooks \
@@ -332,7 +247,7 @@ AutoReqProv:  no
 %endif
 
     #   copy mkspecs directory for later portable use of qmake
-    cp -rp mkspecs.fresh $RPM_BUILD_ROOT%{l_prefix}/share/qt/mkspecs
+    cp -rp mkspecs $RPM_BUILD_ROOT%{l_prefix}/share/qt/mkspecs
 
     #   correct man suffix
     for man in doc/man/man3/*.3qt; do
@@ -369,10 +284,6 @@ AutoReqProv:  no
         -e "s;\(\-l\);\-lqt\-mt \1;" \
         lib/qt-mt.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
 %endif
-%if "%{with_shared}" == "yes"
-    %{l_shtool} install -c -m 644 \
-        dyn/lib*.s[ol]* dyn/*.prl dyn/*.pc $RPM_BUILD_ROOT%{l_prefix}/lib/qtdyn/
-%endif
 %if "%{with_tools}" == "yes"
     %{l_shtool} install -c -m 644 \
         tools/designer/templates/*.ui $RPM_BUILD_ROOT%{l_prefix}/share/qt/templates/
@@ -384,13 +295,14 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         doc/man/man3/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_shtool} install -c -m 644 \
-        doc/man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/man/man1/moc.1 doc/man/man1/uic.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
         doc/html/* $RPM_BUILD_ROOT%{l_prefix}/share/qt/doc/html/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%doc %{l_prefix}/share/qt/doc/html/*' \
         '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
