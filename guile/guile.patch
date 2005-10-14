@@ -51,3 +51,15 @@ Index: libguile/gc_os_dep.c
  #  include <machine/trap.h>
  #endif
  
+Index: libguile/guile.c
+--- libguile/guile.c.orig	2002-12-07 23:41:32 +0100
++++ libguile/guile.c	2005-10-14 15:49:54 +0200
+@@ -88,7 +88,7 @@
+ {
+ #ifdef DYNAMIC_LINKING
+   /* libtool automagically inserts this variable into your executable... */
+-  extern const scm_lt_dlsymlist lt_preloaded_symbols[];
++  extern const scm_lt_dlsymlist *lt_preloaded_symbols;
+   scm_lt_dlpreload_default (lt_preloaded_symbols);
+ #endif
+   scm_boot_guile (argc, argv, inner_main, 0);
