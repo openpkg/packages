@@ -2,6 +2,8 @@
 2005
 ====
 
+20051014 **** RELEASE AS PART OF OPENPKG 2.5.0 ***
+20051014 upgrade to cURL 7.15.0
 20051007 on Solaris 10 switch from legacy rcX.d init scripts to SMF manifest
 20051002 upgrade to GNU shtool 2.0.3
 20051002 upgrade to GNU config.* scripts as of 20050102
