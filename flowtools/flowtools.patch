@@ -543,3 +543,74 @@ Index: flow-tools-0.68/lib/ftchash.c
        return ret;
  
      } else {
+Index: flow-tools-0.68/lib/ftxlate.c
+--- flow-tools-0.68/lib/ftxlate.c.orig	2005-05-11 16:03:30.000000000 +0200
++++ flow-tools-0.68/lib/ftxlate.c	2005-10-14 11:30:05.597516466 +0200
+@@ -66,15 +66,15 @@
+ #endif
+ 
+ struct cryptopan {
+-  u_int8_t m_key[16]; /* 128 bit secret key */
+-  u_int8_t m_pad[16]; /* 128 bit secret pad */
++  u_int8 m_key[16]; /* 128 bit secret key */
++  u_int8 m_pad[16]; /* 128 bit secret pad */
+ #ifdef HAVE_OPENSSL
+   EVP_CIPHER_CTX *cipher_ctx; /* openssl cipher context */
+ #endif /* HAVE_OPENSSL */
+ };
+ 
+-static int cryptopan_anon(struct cryptopan *cp, u_int32_t orig_addr,
+-  u_int32_t *new_addr);
++static int cryptopan_anon(struct cryptopan *cp, u_int32 orig_addr,
++  u_int32 *new_addr);
+ static int cryptopan_free(struct cryptopan *cp);
+ static int cryptopan_init(struct cryptopan *cp, unsigned char *key);
+ 
+@@ -2095,12 +2095,12 @@
+  * returns: 0 okay
+  *         -1 fail
+  */
+-static int cryptopan_anon(struct cryptopan *cp, u_int32_t orig_addr, u_int32_t *new_addr)
++static int cryptopan_anon(struct cryptopan *cp, u_int32 orig_addr, u_int32 *new_addr)
+ {
+-  u_int8_t rin_output[16];
+-  u_int8_t rin_input[16];
+-  u_int8_t *m_pad;
+-  u_int32_t result, first4bytes_pad, first4bytes_input;
++  u_int8 rin_output[16];
++  u_int8 rin_input[16];
++  u_int8 *m_pad;
++  u_int32 result, first4bytes_pad, first4bytes_input;
+   int i, pos;
+ 
+   result = 0;
+@@ -2108,10 +2108,10 @@
+ 
+   bcopy(m_pad, rin_input, 16);
+ 
+-  first4bytes_pad = (((u_int32_t) m_pad[0]) << 24) +
+-                    (((u_int32_t) m_pad[1]) << 16) +
+-                    (((u_int32_t) m_pad[2]) << 8) +
+-                    (u_int32_t) m_pad[3]; 
++  first4bytes_pad = (((u_int32) m_pad[0]) << 24) +
++                    (((u_int32) m_pad[1]) << 16) +
++                    (((u_int32) m_pad[2]) << 8) +
++                    (u_int32) m_pad[3]; 
+ 
+   /*
+    * For each prefixes with length from 0 to 31, generate a bit using the
+@@ -2134,10 +2134,10 @@
+       first4bytes_input = ((orig_addr >> (32-pos)) << (32-pos)) |
+         ((first4bytes_pad<<pos) >> pos);
+ 
+-    rin_input[0] = (u_int8_t) (first4bytes_input >> 24);
+-    rin_input[1] = (u_int8_t) ((first4bytes_input << 8) >> 24);
+-    rin_input[2] = (u_int8_t) ((first4bytes_input << 16) >> 24);
+-    rin_input[3] = (u_int8_t) ((first4bytes_input << 24) >> 24);
++    rin_input[0] = (u_int8) (first4bytes_input >> 24);
++    rin_input[1] = (u_int8) ((first4bytes_input << 8) >> 24);
++    rin_input[2] = (u_int8) ((first4bytes_input << 16) >> 24);
++    rin_input[3] = (u_int8) ((first4bytes_input << 24) >> 24);
+ 
+     /*
+      * Encryption: The Rijndael cipher is used as pseudorandom function.
