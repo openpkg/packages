@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Converter
 License:      IBM Open Source
 Version:      3.4
-Release:      20051010
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz
@@ -42,7 +42,7 @@ Patch0:       icu.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
