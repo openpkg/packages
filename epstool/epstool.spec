@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      3.08
-Release:      20050615
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/epstool-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/epstool-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
