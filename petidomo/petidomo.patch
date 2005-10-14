@@ -1,0 +1,21 @@
+Index: Makefile.in
+--- Makefile.in.orig	2004-03-09 16:59:49 +0100
++++ Makefile.in	2005-10-14 16:50:28 +0200
+@@ -39,7 +39,7 @@
+ 		  version.o
+ LIBS		= librfc822/librfc822.a libmpools/libmpools.a              \
+ 		  liblists/liblists.a libargv/libargv.a                    \
+-		  libconfigfile/libconfigfile.a libtext/libtext.a @LIBS@
++		  libconfigfile/libconfigfile.a libtext/libtext.a
+ 
+ .SUFFIXES:
+ .SUFFIXES:	.c .o
+@@ -50,7 +50,7 @@
+ all: petidomo petidomo.1
+ 
+ petidomo:	$(OBJS) $(LIBS)
+-	$(CC) $(OBJS) -o $@ $(LDFLAGS) $(LIBS)
++	$(CC) $(OBJS) -o $@ $(LDFLAGS) $(LIBS) @LIBS@
+ 
+ petidomo.1:	petidomo.pod
+ 	V=`$(SHTOOL) version -lc -dlong version.c`; \
