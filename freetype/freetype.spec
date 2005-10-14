@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.10
-Release:      20050725
+Release:      20051014
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/freetype/freetype-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         builds/unix/configure
 
 %build
+    CFLAGS="%{l_cflags}" \
     %{l_make} %{l_mflags} setup \
         CFG="--prefix=%{l_prefix} --disable-shared --without-zlib"
     %{l_make} %{l_mflags}
