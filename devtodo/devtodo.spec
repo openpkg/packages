@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.1.19
-Release:      20050926
+Release:      20051014
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
@@ -68,8 +68,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags} %{l_cppflags}" \
-    CXXFLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated" \
+    CFLAGS="%{l_cflags} %{l_cppflags ncurses .}" \
+    CXXFLAGS="%{l_cxxflags} %{l_cppflags ncurses .} -Wno-deprecated" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
