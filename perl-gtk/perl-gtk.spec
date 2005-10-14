@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051004
+Release:      20051014
 
 #   package options
 %option       with_gtk1          yes
@@ -57,7 +57,7 @@ Source4:      http://osdn.dl.sourceforge.net/sourceforge/gtk2-perl/Gtk2-%{V_gtk2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
 %if "%{with_gtk1}" == "yes"
 BuildPreReq:  gtk, perl-xml
