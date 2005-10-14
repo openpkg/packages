@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.98.5
-Release:      20050926
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -47,7 +47,7 @@ Source6:      vtysh.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline
 PreReq:       readline
@@ -89,10 +89,8 @@ Conflicts:    zebra
     #   configure package
     ISISD=""
     case "%{l_platform -t}" in
-        *-netbsd* )
-            ISISD="--disable-isisd" ;;
-        *-sunos* )
-            ISISD="--disable-isisd" ;;
+        *-netbsd* ) ISISD="--disable-isisd" ;;
+        *-sunos*  ) ISISD="--disable-isisd" ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
