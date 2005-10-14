@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      1.12
-Release:      20051006
+Release:      20051014
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
