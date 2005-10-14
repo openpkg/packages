@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20040706
+Release:      20051014
 
 #   package options
 %option       with_tools  no
@@ -80,18 +80,22 @@ AutoReqProv:  no
 
 %build
     ( cd giflib-%{V_giflib}
+      echo "ac_cv_lib_X11_main=no" >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --without-x \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
     ( cd libungif-%{V_libungif}
+      echo "ac_cv_lib_X11_main=no" >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --without-x \
           --disable-shared
