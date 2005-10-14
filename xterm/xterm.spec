@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20050928
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -109,7 +109,6 @@ AutoReqProv:  no
           --with-x \
           --x-includes=`%{l_rc} --query x11_incdir` \
           --x-libraries=`%{l_rc} --query x11_libdir` \
-          --with-Xaw3d \
           --disable-tek4014 \
           --disable-vt52 \
           --disable-i18n
