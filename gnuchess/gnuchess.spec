@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Games
 License:      GPL
 Version:      5.07
-Release:      20040207
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
+Patch0:       gnuchess.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
