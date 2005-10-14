@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20040920
+Release:      20051014
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, X11, config
 PreReq:       OpenPKG, openpkg >= 20040130, glib, X11
 AutoReq:      no
 AutoReqProv:  no
@@ -60,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gtk+-%{version}
+    %{l_prefix}/bin/config install .
 
 %build
     %{l_shtool} subst -e "s;/gtk-1.2;/gtk;g" \
