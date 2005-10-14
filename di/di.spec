@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      4.1
-Release:      20050807
+Release:      20051014
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
@@ -44,6 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gettext, libiconv
+PreReq:       gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
