@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20051003
+Release:      20051014
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz
@@ -48,7 +48,7 @@ Patch0:       tsocks.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
