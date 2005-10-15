@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.4.5
-Release:      20051007
+Release:      20051015
 
 #   package options
 %option       with_server      no
@@ -204,7 +204,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/amanda/DailySet1/*' \
+        '%config %{l_prefix}/etc/amanda/*' \
         '%not %dir %{l_prefix}/etc/xinetd/xinetd.d' \
         '%config(noreplace) %{l_prefix}/etc/xinetd/xinetd.d/*' \
         '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/etc/amanda/.amandahosts' \
