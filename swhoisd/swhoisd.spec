@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.0.5
-Release:      20050926
+Release:      20051015
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz

@@ -181,3 +181,14 @@ Index: src/sysutils.c
  
  	/* Must call AFTER privledged whois port has been opened as root: */
  	(void) initialize2();
+Index: src/snprintf.c
+--- src/snprintf.c.orig	2001-07-04 08:15:04 +0200
++++ src/snprintf.c	2005-10-15 10:15:23 +0200
+@@ -37,7 +37,6 @@
+  */
+ 
+ #include "config.h"
+-#include "in.swhoisd.h"
+ #include <stdarg.h>		/* ANSI C header file */
+ #include <stdlib.h>		/* exit() */
+ #include <string.h>		/* strlen() */
