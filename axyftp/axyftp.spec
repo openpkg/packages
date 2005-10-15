@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20051014
+Release:      20051015
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, gtk
 AutoReq:      no
 AutoReqProv:  no
