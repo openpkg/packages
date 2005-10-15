@@ -37,10 +37,11 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_real}
-Release:      20051014
+Release:      20051015
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
+Patch0:       lame.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +71,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n lame-%{V_logic}
-    ln -s acm ACM
+    %patch -p0
+    mv acm ACM
+    ln -s ACM acm
 
 %build
     CC="%{l_cc}" \
