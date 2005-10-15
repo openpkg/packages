@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      6.2.1
-Release:      20050611
+Release:      20051015
 
 #   package options
 %option       with_demos  no
@@ -84,22 +84,12 @@ AutoReqProv:  no
 
 %build
     case "%{l_platform -t}" in
-        *-freebsd* )
-            plat="freebsd"
-            ;;
-        *-linux* )
-            plat="linux"
-            ;;
-        i?86*-sunos* )
-            plat="solaris-x86-gcc"
-            ;;
-        sun*-sunos* )
-            plat="sunos5-gcc"
-            ;;
-        * )
-            echo "platform %{l_platform -t} not supported" 2>&1;
-            exit 1;
-            ;;
+        *-freebsd*   ) plat="freebsd"         ;;
+        *-netbsd*    ) plat="netbsd"          ;;
+        *-linux*     ) plat="linux"           ;;
+        i?86*-sunos* ) plat="solaris-x86-gcc" ;;
+        sun*-sunos*  ) plat="sunos5-gcc"      ;;
+        * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1; ;;
     esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
