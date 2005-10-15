@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      3.6.1
-Release:      20050823
+Release:      20051015
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -68,14 +68,16 @@ AutoReqProv:  no
     libs="-lpanel -lncurses -lm"
     case "%{l_platform -t}" in
         *-freebsd* )
-                   libs="$libs -lutil"
-                   %{l_shtool} subst \
-                       -e 's;off64_t;off_t;g' \
-                       -e 's;stat64;stat;g' \
-                       -e 's;open64;open;g' \
-                       utils.c utils.h mt.c
-                   ;;
-        *-linux* ) libs="$libs -lutil" ;;
+            libs="$libs -lutil"
+            %{l_shtool} subst \
+                -e 's;off64_t;off_t;g' \
+                -e 's;stat64;stat;g' \
+                -e 's;open64;open;g' \
+                utils.c utils.h mt.c
+            ;;
+        *-linux* | *-netbsd* )
+            libs="$libs -lutil"
+            ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
