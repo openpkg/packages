@@ -1,15 +1,15 @@
 The following patch adjust the RPM .spec syntax highlighting
 a little bit to better highlight OpenPKG RPM .spec files.
 
-Index: vim63/runtime/syntax/spec.vim
---- vim63/runtime/syntax/spec.vim.orig	2003-05-11 20:20:37.000000000 +0200
-+++ vim63/runtime/syntax/spec.vim	2004-02-02 16:43:25.000000000 +0100
+Index: vim64/runtime/syntax/spec.vim
+--- vim64/runtime/syntax/spec.vim.orig	2004-12-31 18:29:22 +0100
++++ vim64/runtime/syntax/spec.vim	2005-10-15 20:21:09 +0200
 @@ -83,7 +83,7 @@
  
  "One line macros - valid in all ScriptAreas
- "tip: remember do include new itens on specScriptArea's skip section
--syn region specSectionMacroArea oneline matchgroup=specSectionMacro start='^%\(define\|patch\d*\|setup\|configure\|GNUconfigure\|find_lang\|makeinstall\)\>' end='$' contains=specCommandOpts,specMacroIdentifier
-+syn region specSectionMacroArea oneline matchgroup=specSectionMacro start='^%\(option\|define\|undefine\|patch\d*\|setup\|configure\|GNUconfigure\|find_lang\|makeinstall\)\>' end='$' contains=specCommandOpts,specMacroIdentifier
+ "tip: remember do include new items on specScriptArea's skip section
+-syn region specSectionMacroArea oneline matchgroup=specSectionMacro start='^%\(define\|patch\d*\|setup\|configure\|GNUconfigure\|find_lang\|makeinstall\|include\)\>' end='$' contains=specCommandOpts,specMacroIdentifier
++syn region specSectionMacroArea oneline matchgroup=specSectionMacro start='^%\(option\|define\|undefine\|patch\d*\|setup\|configure\|GNUconfigure\|find_lang\|makeinstall\|include\)\>' end='$' contains=specCommandOpts,specMacroIdentifier
  syn region specSectionMacroBracketArea oneline matchgroup=specSectionMacro start='^%{\(configure\|GNUconfigure\|find_lang\|makeinstall\)}' end='$' contains=specCommandOpts,specMacroIdentifier
  
  "%% Files Section %%
