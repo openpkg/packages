@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20051014
+Release:      20051015
 
 #   package options
 %option       with_mysql  no
@@ -52,7 +52,7 @@ Patch0:       jabberd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, config
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, config, sed
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  pth, openssl, libidn, libiconv
 PreReq:       pth, openssl, libidn, libiconv
