@@ -1,6 +1,15 @@
---- gup.h.orig	Sat Nov 24 20:23:54 2001
-+++ gup.h	Sat Nov 24 20:23:44 2001
-@@ -13,6 +13,7 @@
+Index: gup.h
+--- gup.h.orig	2002-12-29 19:25:36 +0100
++++ gup.h	2005-10-15 08:56:19 +0200
+@@ -3,6 +3,7 @@
+ #else
+ #define _XOPEN_SOURCE
+ #define _BSD_SOURCE
++#define _NETBSD_SOURCE
+ #endif
+ 
+ #include <stdlib.h>
+@@ -13,6 +14,7 @@
  #include <ctype.h>		/* isspace */
  #include <errno.h>		/* Needed for errno */
  #include <stdarg.h>
@@ -8,7 +17,7 @@
  
  #include <sys/file.h>
  #include <sys/stat.h>		/* umask */
-@@ -31,7 +32,7 @@
+@@ -35,7 +37,7 @@
  #define	MAX_LINE_SIZE		512
  #define	MODEST_SIZE		128
  

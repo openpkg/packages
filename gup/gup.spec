@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Converter
 License:      Public Domain
 Version:      0.5.11
-Release:      20050128
+Release:      20051015
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
