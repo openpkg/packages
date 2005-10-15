@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.8
-Release:      20050206
+Release:      20051015
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_prefix}/bin/config install
+    %{l_prefix}/bin/config install autoconf
     %{l_shtool} subst \
         -e 's;case "$host_os" in;case "NO$host_os" in;' \
         configure
