@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.69
-Release:      20050613
+Release:      20051015
 
 #   package options
 %option       with_x11   no
