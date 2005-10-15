@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      3.3.0
-Release:      20050824
+Version:      3.3.1
+Release:      20051015
 
 #   list of sources
-Source0:      http://ftp.yars.free.net/pub/software/unix/net/ftp/client/lftp/lftp-%{version}.tar.bz2
+Source0:      http://ftp.yars.free.net/pub/source/lftp/lftp-%{version}.tar.bz2
 Patch0:       lftp.patch
 
 #   build information
