@@ -1,10 +1,11 @@
---- display.c.orig	Mon Jan 24 01:39:03 2000
-+++ display.c	Sun Mar 18 12:39:45 2001
+Index: display.c
+--- display.c.orig	2000-01-24 01:39:03 +0100
++++ display.c	2005-10-16 10:07:32 +0200
 @@ -45,7 +45,9 @@
  
  #include <stdio.h>
  #include <sys/stat.h>
-+#if !defined(__FreeBSD__) && !defined(__Linux__)
++#if !defined(__FreeBSD__) && !defined(__Linux__) && !defined(__NetBSD__)
  #include <sys/sysmacros.h>
 +#endif
  #include <unistd.h>

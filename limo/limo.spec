@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.3.2
-Release:      20040203
+Release:      20051016
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz
