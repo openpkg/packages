@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Algorithm
 License:      LGPL
 Version:      4.1.4
-Release:      20051014
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -68,10 +68,14 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    rm -rf mpn/sparc*
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    case "%{l_platform -p}" in
+        sparc*-* ) CFLAGS="$CFLAGS -DNO_ASM" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
