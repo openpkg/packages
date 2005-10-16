@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20051014
+%define       V_openpkg  20051016
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -432,8 +432,8 @@ Provides:     OpenPKG
         *         ) l_build_path="/bin:/sbin:/usr/bin:/usr/sbin" ;;
     esac
     case $plid in
-        FreeBSD/* ) l_build_ldlp="/usr/lib" ;;
-        NetBSD/*  ) l_build_ldlp="/usr/lib" ;;
+        FreeBSD/* ) l_build_ldlp="/lib:/usr/lib" ;;
+        NetBSD/*  ) l_build_ldlp="/lib:/usr/lib" ;;
         Linux/*   ) l_build_ldlp="/lib:/usr/lib" ;;
         SunOS/*   ) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
         UnixWare/*) l_build_ldlp="/usr/lib:/usr/ccs/lib" ;;
