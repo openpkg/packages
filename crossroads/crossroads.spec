@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      0.08
-Release:      20051014
+Release:      20051016
 
 #   package options
 %option       with_fsl  yes
@@ -96,7 +96,9 @@ AutoReqProv:  no
         src/crossroads $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         doc/crossroads.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    l_shmkey=`%{l_uuid} -v3 ns:URL "file://%{l_prefix}" | sed -e 's;^.*\(........\)$;\1;'`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_shmkey@;$l_shmkey;" \
         %{SOURCE crossroads.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/crossroads/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.crossroads} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
