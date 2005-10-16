@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/radius/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.3
-Release:      20050603
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
