@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.7
-Release:      20040706
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gawk
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
