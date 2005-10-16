@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.3.5
-Release:      20041214
+Release:      20051016
 
 #   list of sources
 Source0:      http://www.nongnu.org/ifile/ifile-%{version}.tar.gz
+Patch0:       ifile.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     echo "ac_cv_func_getopt_long=no" >config.cache
