@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        System
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20051005
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz
+Patch0:       xds.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
