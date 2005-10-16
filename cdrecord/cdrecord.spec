@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      2.01
-Release:      20040909
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
@@ -61,6 +61,8 @@ AutoReqProv:  no
 %prep
     %setup -q -n cdrtools-%{version}
     %patch -p0
+    ln -s i386-freebsd-cc.rul  RULES/amd64-freebsd-cc.rul
+    ln -s i386-freebsd-gcc.rul RULES/amd64-freebsd-gcc.rul
 
 %build
     %{l_make} %{l_mflags -O} \
