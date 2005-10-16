@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      MIT-style
 Version:      4.1
-Release:      20051014
+Release:      20051016
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lintl -liconv" \
     prefix=%{l_prefix} \
     ./Build
     %{l_make} %{l_mflags -O}
