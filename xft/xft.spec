@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.6
-Release:      20051006
+Release:      20051016
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2
@@ -64,6 +64,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n libXft-%{version}
     %patch -p0
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
