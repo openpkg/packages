@@ -2,9 +2,8 @@
 2005
 ====
 
+20051016 **** RELEASE AS PART OF OPENPKG 2.5.0 ***
 20051016 be pendantic and add /lib also to LD_LIBRARY_PATH under NetBSD & FreeBSD
-
-20051014 **** RELEASE AS PART OF OPENPKG 2.5.0 ***
 20051014 upgrade to cURL 7.15.0
 20051007 on Solaris 10 switch from legacy rcX.d init scripts to SMF manifest
 20051002 upgrade to GNU shtool 2.0.3
