@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.2.5
-Release:      20050722
+Release:      20051016
 
 #   package options
 %option       with_fsl  yes
@@ -142,6 +142,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
 
     #   install nessus-core part
     ( cd nessus-core
