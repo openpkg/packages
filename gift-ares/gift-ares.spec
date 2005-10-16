@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.2
-Release:      20051012
+Release:      20051016
 
 #   list of sources
 #   Source0:  http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
