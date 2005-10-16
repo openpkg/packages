@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.17.8
-Release:      20050822
+Release:      20051016
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -66,11 +66,14 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags getopt}" \
-    CPPFLAGS="%{l_cppflags getopt}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags getopt}"
+    export CPPFLAGS="%{l_cppflags getopt}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS="-lgetopt"
+    case "%{l_platform -p}" in
+        *-netbsd* ) LIBS="$LIBS -lossaudio" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
