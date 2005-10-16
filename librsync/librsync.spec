@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.9.5
-Release:      20050707
+Release:      20051016
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
+Patch0:       librsync.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
