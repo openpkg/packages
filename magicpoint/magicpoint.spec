@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      1.11a
-Release:      20050615
+Release:      20051016
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
