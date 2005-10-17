@@ -33,7 +33,10 @@ Class:        BASE
 Group:        Text
 License:      LGPL
 Version:      6.4
-Release:      20050912
+Release:      20051017
+
+#   package options
+%option       with_utf8  no
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
@@ -67,6 +70,9 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_utf8}" == "yes"
+        --enable-utf8 \
+%endif
         --disable-cpp \
         --disable-shared
     %{l_make} %{l_mflags}
