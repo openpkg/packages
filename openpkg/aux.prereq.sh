@@ -41,28 +41,31 @@ case "$platform_prod:$product_tech" in
         support=forecasted
         ;;
     #   official "tentative" platforms
-    amd64-freebsd5.4:*    |\
     ia64-freebsd5.4:*     |\
-    ix86-freebsd6.0:*     |\
-    ix86-gentoo1.6.12:*   |\
-    ix86-mandriva10.2:*   )
+    ix86-gentoo1.12.0:*   |\
+    ix86-mandriva10.2:*   |\
+    ix86-freebsd7.0:*     )
         support=tentative
         ;;
     #   official "supported" platforms
-    ix86-debian3.1:*      |\
-    ix86-fedora3:*        |\
     ix86-freebsd5.4:*     |\
-    ix86-netbsd2.0.2:*    |\
-    ix86-solaris10:*      |\
+    ix86-debian3.1:*      |\
     ix86-solaris9:*       |\
-    ix86-suse9.3:*        |\
-    sparc64-solaris9:*    )
+    amd64-freebsd5.4:*    |\
+    sparc64-solaris9:*    |\
+    ix86-netbsd2.0.2:*    |\
+    ix86-fedora4:*        |\
+    ix86-suse10.0:*       |\
+    sparc64-solaris10:*   |\
+    ix86-solaris10:*      |\
+    ix86-freebsd6.0:*     |\
+    ix86-rhel4:*          )
         support=supported
         ;;
     #   official "obsolete" platforms
-    ix86-freebsd4.11:*    |\
-    ix86-rhel3:*          |\
-    sparc64-solaris8:*    )
+    sparc64-solaris8:*    |\
+    ix86-suse9.3:*        |\
+    ix86-freebsd4.11:*    )
         support=obsolete
         ;;
     #   official "deprecated" platforms

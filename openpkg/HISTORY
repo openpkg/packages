@@ -3,6 +3,7 @@
 ====
 
 20051016 **** RELEASE AS PART OF OPENPKG 2.5.0 ***
+20051016 adjust aux.prereq.sh for the official set of platforms in OpenPKG 2.5
 20051016 be pendantic and add /lib also to LD_LIBRARY_PATH under NetBSD & FreeBSD
 20051014 upgrade to cURL 7.15.0
 20051007 on Solaris 10 switch from legacy rcX.d init scripts to SMF manifest
