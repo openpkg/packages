@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      3.4.9
-Release:      20051014
+Version:      3.6.0
+Release:      20051017
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{version}.tar.gz
