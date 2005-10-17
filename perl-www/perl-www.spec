@@ -47,6 +47,7 @@
 %define       V_cgi_builder_session  1.26
 %define       V_cgi_builder_htmltmpl 1.21
 %define       V_cgi_builder_tt2      0.03
+%define       V_cgi_ajax             0.591
 %define       V_fcgi                 0.67
 %define       V_rpc_xml              0.58
 %define       V_soap_lite            0.60a
@@ -83,7 +84,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051012
+Release:      20051017
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -132,6 +133,7 @@ Source42:     http://www.cpan.org/modules/by-module/WDDX/WDDX-%{V_wddx}.tar.gz
 Source43:     http://www.cpan.org/modules/by-module/WWW/WWW-OpenSearch-%{V_www_opensearch}.tar.gz
 Source44:     http://www.cpan.org/modules/by-module/WWW/WWW-Wikipedia-%{V_www_wikipedia}.tar.gz
 Source45:     ftp://ftp.dev.ecos.de/pub/perl/embperl/Embperl-%{V_embperl}.tar.gz
+Source46:     http://www.cpan.org/modules/by-module/CGI/CGI-Ajax-%{V_cgi_ajax}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -288,6 +290,11 @@ AutoReqProv:  no
         version   = %{V_cgi_builder_htmltmpl}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Builder-HTMLtmpl-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Ajax = {
+        version   = %{V_cgi_ajax}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Ajax-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI.pm = {
         version   = %{V_cgi}
@@ -472,6 +479,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 43
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
+    %setup -q -T -D -a 46
     %patch -p0
 
 %build
@@ -525,6 +533,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE43} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
