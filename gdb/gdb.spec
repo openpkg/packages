@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      6.3
-Release:      20041210
+Release:      20051018
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
