@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_snort      2.4.2
+%define       V_snort      2.4.3
 %define       V_rules      2.4
 %define       V_oinkmaster 1.2
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20051008
+Release:      20051019
 
 #   package options
 %option       with_fsl    yes
