@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_main      4.1.3
-%define       V_giflib    4.1.3
-%define       V_libungif  4.1.3
+%define       V_main      4.1.4
+%define       V_giflib    4.1.4
+%define       V_libungif  4.1.4
 
 #   package information
 Name:         giflib
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20051014
+Release:      20051019
 
 #   package options
 %option       with_tools  no
