@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl            5.8.7
-%define       V_curses          1.06
+%define       V_curses          1.13
 %define       V_curses_ui       0.95
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
@@ -42,10 +42,10 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050603
+Release:      20051021
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
 Source1:      http://www.cpan.org/modules/by-module/Curses/Curses-UI-%{V_curses_ui}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Curses/Curses-UI-DelimitedTextViewer-%{V_curses_ui_dtv}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Curses/CursesWidgets-%{V_curses_widgets}.tar.gz
@@ -81,7 +81,7 @@ AutoReqProv:  no
     prog perl-curses:Curses = {
         version   = %{V_curses}
         url       = http://www.cpan.org/modules/by-module/Curses/
-        regex     = Curses-(__VER__)\.tar\.gz
+        regex     = Curses-(__VER__)\.tgz
     }
     prog perl-curses:Curses-UI = {
         version   = %{V_curses_ui}
