@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major   1.6
-%define       V_minor   2
+%define       V_major   1.7
+%define       V_minor   10
 
 #   package information
 Name:         tin
@@ -37,17 +37,19 @@ Class:        BASE
 Group:        News
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050905
+Release:      20051021
 
 #   list of sources
-Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2
+Source0:      ftp://ftp.tin.org/pub/news/clients/tin/unstable/tin-%{version}.tar.bz2
 Patch0:       tin.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses, libiconv, pcre
+PreReq:       ncurses, libiconv, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,7 +59,7 @@ AutoReqProv:  no
 %track
     prog tin = {
         version   = %{version}
-        url       = ftp://ftp.tin.org/pub/news/clients/tin/stable/
+        url       = ftp://ftp.tin.org/pub/news/clients/tin/unstable/
         regex     = tin-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
@@ -72,6 +74,7 @@ AutoReqProv:  no
     LIBS="-liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-pcre=%{l_prefix} \
         --with-inews-dir=%{l_prefix}/bin \
         --enable-nntp-only \
         --with-nntp-default-server=news \
@@ -82,7 +85,8 @@ AutoReqProv:  no
         --disable-pgp-gpg \
         --with-gpg=%{l_prefix}/bin/gpg \
         --enable-break-long-lines \
-        --disable-nls
+        --disable-nls \
+        --without-x
     %{l_make} %{l_mflags -O} build
 
 %install
