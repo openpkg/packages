@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major   2.12
-%define       V_minor   7
+%define       V_major   2.13
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051014
+Release:      20051022
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libxml, libart, glib2, gtk2, pango, popt
-PreReq:       libxml, libart, glib2, gtk2, pango, popt
+BuildPreReq:  libxml, libart, cairo, libcroco, libgsf, glib2, gtk2, pango, popt
+PreReq:       libxml, libart, cairo, libcroco, libgsf, glib2, gtk2, pango, popt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,13 +68,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;^\(SUBDIRS =.*\) moz-plugin\(.*\)$;\1\2;' \
-        Makefile.in
 
 %build
-    ( echo "ac_cv_path_MOZILLA_CONFIG=no"
-    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -82,8 +77,15 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --with-cairo \
+        --with-art \
+        --with-svgz \
+        --with-croco \
+        --disable-gtk-theme \
+        --disable-pixbuf-loader \
+        --disable-mozilla-plugin \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -91,6 +93,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtk-2.0
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
