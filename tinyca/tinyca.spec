@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Misc
 License:      GPL
-Version:      0.7.0
-Release:      20050809
+Version:      0.7.1
+Release:      20051022
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca2-%{version}.tar.gz
