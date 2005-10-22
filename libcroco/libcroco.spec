@@ -36,7 +36,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      0.6.0
+Version:      %{V_major}.%{V_minor}
 Release:      20051022
 
 #   list of sources
