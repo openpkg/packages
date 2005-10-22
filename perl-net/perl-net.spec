@@ -33,7 +33,7 @@
 %define       V_libnet                1.19
 %define       V_net_netmask           1.9012
 %define       V_net_ftp_common        5.2g
-%define       V_net_snmp              5.1.0
+%define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051019
+Release:      20051022
 
 #   package options
 %option       with_curl   no
