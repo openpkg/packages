@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      0.100
-Release:      20051007
+Version:      0.101
+Release:      20051023
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
