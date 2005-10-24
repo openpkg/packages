@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_linkchecker 3.2
+%define       V_linkchecker 3.3
 %define       V_pydns       2.3.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20050804
+Release:      20051024
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
