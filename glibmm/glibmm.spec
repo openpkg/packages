@@ -25,8 +25,8 @@
 #   FIXME: msvb: still needs renaming of versioned libs
 
 #   package version
-%define       V_glibmm         2.6.1
-%define       V_glibmm_major   2.6
+%define       V_glibmm         2.8.1
+%define       V_glibmm_major   2.8
 
 #   package information
 Name:         glibmm
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20050420
+Release:      20051024
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
@@ -59,7 +59,9 @@ AutoReqProv:  no
 %track
     prog glibmm = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/
+        regex     = (\d+\.\d+)/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/__NEWVER__/
         regex     = glibmm-(__VER__)\.tar\.bz2
     }
 
