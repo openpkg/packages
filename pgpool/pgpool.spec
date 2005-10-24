@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_pgpool       2.6.4
+%define       V_download     485
+
 #   package information
 Name:         pgpool
 Summary:      PostgreSQL Connection Pooling
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      2.6.3
-Release:      20051012
+Version:      %{V_pgpool}
+Release:      20051024
 
 #   list of sources
-Source0:      http://pgfoundry.org/frs/download.php/426/pgpool-%{version}.tar.gz
+Source0:      http://pgfoundry.org/frs/download.php/%{V_download}/pgpool-%{version}.tar.gz
 Source1:      rc.pgpool
 
 #   build information
@@ -61,9 +65,14 @@ AutoReqProv:  no
 
 %track
     prog pgpool = {
-        version   = %{version}
+        version   = %{V_pgpool}
         url       = http://pgpool.projects.postgresql.org/
-        regex     = pgpool-(__VER__)\.tar\.gz
+        regex     = /\d+/pgpool-(__VER__)\.tar\.gz
+    }
+    prog pgpool::download = {
+        version   = %{V_download}
+        url       = http://pgpool.projects.postgresql.org/
+        regex     = /(__VER__)/pgpool-([\d\.]+)\.tar\.gz
     }
 
 %prep
