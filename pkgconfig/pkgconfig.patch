@@ -22,9 +22,9 @@ diff -Nau parse.c.orig parse.c
      }
  #endif
  }
-diff -Nau main.c.orig main.c
---- main.c.orig	2005-04-12 13:08:13 +0200
-+++ main.c	2005-04-20 18:04:10 +0200
+Index: main.c
+--- main.c.orig	2005-10-16 20:04:50 +0200
++++ main.c	2005-10-24 15:13:44 +0200
 @@ -182,7 +182,8 @@
    int want_I_cflags = 0;
    int want_other_cflags = 0;
@@ -32,10 +32,10 @@ diff -Nau main.c.orig main.c
 -  int want_static_lib_list = ENABLE_INDIRECT_DEPS;
 +  int want_static_lib_list = 0;
 +  int want_shared_lib_list = 0;
+   int want_short_errors = 0;
    int result;
    int want_uninstalled = 0;
-   char *variable_name = NULL;
-@@ -217,7 +218,9 @@
+@@ -218,7 +219,9 @@
      { "libs", 0, POPT_ARG_NONE, &want_libs, 0,
        "output all linker flags" },
      { "static", 0, POPT_ARG_NONE, &want_static_lib_list, 0,
@@ -43,10 +43,10 @@ diff -Nau main.c.orig main.c
 +      "output explicit linker flags for static linking" },
 +    { "shared", 0, POPT_ARG_NONE, &want_shared_lib_list, 0,
 +      "output implicit linker flags for dynamic linking" },
+     { "short-errors", 0, POPT_ARG_NONE, &want_short_errors, 0,
+       "print short errors" },
      { "libs-only-l", 0, POPT_ARG_NONE, &want_l_libs, 0,
-       "output -l flags" },
-     { "libs-only-other", 0, POPT_ARG_NONE, &want_other_libs, 0,
-@@ -592,6 +595,17 @@
+@@ -621,6 +624,17 @@
        need_newline = TRUE;
      }
  
@@ -63,4 +63,4 @@ diff -Nau main.c.orig main.c
 +
    if (want_l_libs)
      {
-       char *str = packages_get_l_libs (packages, want_static_lib_list);
+       char *str = packages_get_l_libs (packages);
