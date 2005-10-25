@@ -118,7 +118,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 644 \
           *.OBJ/libjs.a $RPM_BUILD_ROOT%{l_prefix}/lib/
       for h in *.OBJ/jsautocfg.h jsapi.h jscompat.h \
-               jslong.h jsosdep.h jsotypes.h jspubtd.h jstypes.h; do
+          jslong.h jsosdep.h jsotypes.h jspubtd.h jstypes.h; do
           %{l_shtool} install -c -m 644 \
               $h $RPM_BUILD_ROOT%{l_prefix}/include/js/
       done
