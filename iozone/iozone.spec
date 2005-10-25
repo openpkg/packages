@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_logic  3.248
-%define       V_real   3_248
+%define       V_logic  3.249
+%define       V_real   3_249
 
 #   package information
 Name:         iozone
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20051014
+Release:      20051025
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
