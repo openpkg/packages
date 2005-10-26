@@ -1,23 +1,11 @@
 Index: librsvg-2.0.pc.in
---- librsvg-2.0.pc.in.orig	2005-07-21 02:46:07 +0200
-+++ librsvg-2.0.pc.in	2005-10-22 13:54:27 +0200
+--- librsvg-2.0.pc.in.orig	2005-10-22 18:52:15 +0200
++++ librsvg-2.0.pc.in	2005-10-26 10:21:10 +0200
 @@ -6,6 +6,6 @@
  Name: librsvg
  Description: library that renders svg files
  Version: @VERSION@
 -Requires: glib-2.0 gdk-pixbuf-2.0
-+Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 libart-2.0
- Libs: -L${libdir} -lrsvg-2 -lrsvg-2-libart
++Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 cairo
+ Libs: -L${libdir} -lrsvg-2
  Cflags: -I${includedir}/librsvg-2
-Index: rsvg-art-composite.c
---- rsvg-art-composite.c.orig	2005-08-07 21:38:44 +0200
-+++ rsvg-art-composite.c	2005-10-22 13:58:21 +0200
-@@ -293,7 +293,7 @@
- 			GdkPixbuf * temp;
- 			out = get_next_out(&operationsleft, in, tos, nos, intermediate);
- 			temp = rsvg_filter_render (filter, in, insidebg, ctx, 
--									   (RsvgIRect *)&render->bbox);
-+									   &render->bbox, "2103");
- 			if (render->clippath)
- 				rsvg_art_clip_image(temp, render->clippath);
- 			rsvg_alpha_blt (temp, render->bbox.x0, render->bbox.y0, 
