@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.4.5
-Release:      20051015
+Version:      2.4.5p1
+Release:      20051026
 
 #   package options
 %option       with_server      no
