@@ -32,14 +32,13 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      2.3.13
-Release:      20050923
+Version:      2.3.14
+Release:      20051026
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
 Source1:      xinetd.conf
 Source2:      rc.xinetd
-Patch0:       xinetd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
