@@ -29,7 +29,7 @@
 %define       V_set_intspan       1.08
 %define       V_set_array         0.11
 %define       V_set_object        1.14
-%define       V_io_string         1.06
+%define       V_io_string         1.07
 %define       V_io_stringy        2.110
 %define       V_tie_ixhash        1.21
 %define       V_tree_dag_node     1.05
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050929
+Release:      20051026
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
