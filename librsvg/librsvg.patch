@@ -6,6 +6,6 @@ Index: librsvg-2.0.pc.in
  Description: library that renders svg files
  Version: @VERSION@
 -Requires: glib-2.0 gdk-pixbuf-2.0
-+Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 cairo
++Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 cairo libgsf-1 libcroco-0.6
  Libs: -L${libdir} -lrsvg-2
  Cflags: -I${includedir}/librsvg-2
