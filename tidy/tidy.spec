@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 20051025
-%define       V_src  051025
+%define       V_opkg 20051026
+%define       V_src  051026
 %define       V_doc  051020
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051026
+Release:      20051027
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_src}.tgz
