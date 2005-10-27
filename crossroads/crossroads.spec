@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      0.08
-Release:      20051016
+Version:      0.10
+Release:      20051027
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/crossroads/crossroads-%{version}.tar.gz
+Source0:      http://public.e-tunity.com/crossroads/crossroads-%{version}.tar.gz
 Source1:      crossroads.conf
 Source2:      fsl.crossroads
 Source3:      rc.crossroads
@@ -67,8 +67,10 @@ AutoReqProv:  no
 
 %track
     prog crossroads = {
+        disabled
+        comment   = "rse: still no link to versioned tarball available"
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/crossroads/
+        url       = http://public.e-tunity.com/crossroads/crossroads.html
         regex     = crossroads-(__VER__)\.tar\.gz
     }
 
