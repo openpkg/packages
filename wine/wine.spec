@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      20050930
-Release:      20050930
+Version:      0.9
+Release:      20051027
 
 #   list of sources
-Source0:      http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/Wine-%{version}.tar.gz
+Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2
 Source1:      winesetup.sh
 Patch0:       wine.patch
 
@@ -63,12 +63,13 @@ AutoReqProv:  no
 %track
     prog wine = {
         version   = %{version}
-        url       = http://www.ibiblio.org/pub/Linux/ALPHA/wine/development/
-        regex     = Wine-(__VER__)\.tar\.gz
+        url       = http://ibiblio.org/pub/linux/system/emulators/wine/
+        regex     = wine-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
+    exit 0
     %patch -p0
 
     #   pre-check the build platform in advance

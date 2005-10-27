@@ -1,47 +1,7 @@
-Index: Makefile.in
---- Makefile.in.orig	Wed Apr  9 08:10:49 2003
-+++ Makefile.in	Wed Apr  9 08:14:06 2003
-@@ -82,8 +82,7 @@
- install-dev:: $(INSTALLDEVSUBDIRS:%=%/__install__) $(INSTALLBOTHSUBDIRS:%=%/__install-dev__) install-aclocal
- 
- install:: install-lib install-dev install-aclocal
--	-$(LDCONFIG)
--	@if test -n "`LANG=C $(LDD) $(bindir)/wine|grep not.found`";	\
-+	@if false ; \
- 	then								\
- 		echo "*************************************************" ; \
- 		echo "*************************************************" ; \
-Index: programs/Makefile.in
---- programs/Makefile.in.orig	2004-08-11 22:59:09 +0200
-+++ programs/Makefile.in	2004-08-14 08:41:56 +0200
-@@ -32,7 +32,6 @@
- 	winemenubuilder \
- 	winemine \
- 	winepath \
--	winetest \
- 	winevdm \
- 	winhelp \
- 	winver
-@@ -63,7 +62,6 @@
- 	winemenubuilder \
- 	winemine \
- 	winepath \
--	winetest \
- 	winevdm \
- 	winhelp \
- 	winver
-@@ -116,7 +114,6 @@
- 	winemenubuilder.exe$(DLLEXT) \
- 	winemine.exe$(DLLEXT) \
- 	winepath.exe$(DLLEXT) \
--	winetest.exe$(DLLEXT) \
- 	winevdm.exe$(DLLEXT) \
- 	winhelp.exe$(DLLEXT) \
- 	winver.exe$(DLLEXT)
 Index: dlls/ntdll/virtual.c
---- dlls/ntdll/virtual.c	11 Oct 2004 20:59:06 -0000	1.41
-+++ dlls/ntdll/virtual.c	3 Dec 2004 04:06:42 -0000
-@@ -119,6 +119,12 @@ static CRITICAL_SECTION csVirtual = { &c
+--- dlls/ntdll/virtual.c.orig	2005-09-26 11:57:38 +0200
++++ dlls/ntdll/virtual.c	2005-10-27 10:21:46 +0200
+@@ -118,6 +118,12 @@
  /* Note: these are Windows limits, you cannot change them. */
  # define ADDRESS_SPACE_LIMIT  ((void *)0xc0000000)  /* top of the total available address space */
  # define USER_SPACE_LIMIT     ((void *)0x80000000)  /* top of the user address space */
@@ -53,8 +13,8 @@ Index: dlls/ntdll/virtual.c
 +
  #else
  static UINT page_shift;
- static UINT page_mask;
-@@ -600,7 +606,7 @@ static NTSTATUS map_view( struct file_vi
+ static UINT page_size;
+@@ -619,7 +625,7 @@
  
          for (;;)
          {
@@ -63,3 +23,30 @@ Index: dlls/ntdll/virtual.c
              {
                  if (errno == ENOMEM) return STATUS_NO_MEMORY;
                  return STATUS_INVALID_PARAMETER;
+Index: programs/Makefile.in
+--- programs/Makefile.in.orig	2005-07-12 22:41:52 +0200
++++ programs/Makefile.in	2005-10-27 10:21:46 +0200
+@@ -33,7 +33,6 @@
+ 	winemenubuilder \
+ 	winemine \
+ 	winepath \
+-	winetest \
+ 	winevdm \
+ 	winhelp \
+ 	winver
+@@ -65,7 +64,6 @@
+ 	winemenubuilder \
+ 	winemine \
+ 	winepath \
+-	winetest \
+ 	winevdm \
+ 	winhelp \
+ 	winver
+@@ -120,7 +118,6 @@
+ 	winemenubuilder.exe$(DLLEXT) \
+ 	winemine.exe$(DLLEXT) \
+ 	winepath.exe$(DLLEXT) \
+-	winetest.exe$(DLLEXT) \
+ 	winevdm.exe$(DLLEXT) \
+ 	winhelp.exe$(DLLEXT) \
+ 	winver.exe$(DLLEXT)
