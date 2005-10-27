@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_server   2.1.5
+%define       V_server   2.1.7
 %define       V_services 1.0.1
 
 #   package information
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20051008
+Release:      20051027
 
 #   list of sources
-Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/ircd-ratbox-%{V_server}.tgz
+Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
 Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
 Source2:      rc.ratbox
 Source3:      ratbox-server.conf
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog ratbox = {
         version   = %{V_server}
-        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/testing/
+        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/
         regex     = ircd-ratbox-(__VER__)\.tgz
     }
     prog ratbox:services = {
@@ -92,7 +92,7 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
+      LDFLAGS="-L`pwd`/adns %{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
           --with-confdir=%{l_prefix}/etc/ratbox \
