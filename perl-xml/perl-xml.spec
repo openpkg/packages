@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl                    5.8.7
-%define       V_html_parser             3.45
+%define       V_html_parser             3.46
 %define       V_html_simpleparse        0.12
 %define       V_html_table              2.02
 %define       V_html_tagreader          1.08
@@ -51,7 +51,7 @@
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.03
 %define       V_xml_rss                 1.05
-%define       V_xml_sax                 0.12
+%define       V_xml_sax                 0.13
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.37
 %define       V_xml_simple              2.14
@@ -81,7 +81,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051022
+Release:      20051027
 
 #   package options
 %option       with_libxml            no
