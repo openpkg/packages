@@ -77,6 +77,9 @@ AutoReqProv:  no
         -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
         -e 's;read perlexe;exit 1;' \
         src/sorter/install src/timeline/config-perl
+    %{l_shtool} subst \
+        -e 's;\(MAGIC = \)\$(pkgdatadir)/magic;\1%{l_prefix}/share/sleuthkit/file/magic;' \
+        src/file/src/Makefile.in
 
 %build
     #   build programs
