@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.2.3
-Release:      20051003
+Release:      20051027
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog pdnsd = {
         version   = %{version}
-        url       = http://www.phys.uu.nl/~rombouts/pdnsd.html
+        url       = http://www.phys.uu.nl/~rombouts/pdnsd/dl.html
         regex     = pdnsd-(__VER__)-par\.src\.rpm
     }
 
