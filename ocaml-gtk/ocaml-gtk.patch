@@ -1,8 +1,8 @@
 Index: src/Makefile
---- src/Makefile.orig	2003-10-10 08:30:46 +0200
-+++ src/Makefile	2004-05-21 12:00:10 +0200
-@@ -201,7 +201,7 @@
- 	rm -f testcc.ml
+--- src/Makefile.orig	2005-10-17 13:52:03 +0200
++++ src/Makefile	2005-10-27 20:16:43 +0200
+@@ -246,7 +246,7 @@
+ 	cp $(CLIBS:lib%$(XA)=dll%$(XS)) "$(DLLDIR)"
  
  install:
 -	mkdir -p "$(INSTALLDIR)" "$(BINDIR)" "$(DLLDIR)"
@@ -10,3 +10,17 @@ Index: src/Makefile
  	cp $(ALLOBJS:.cmo=.cmi) $(THOBJS:.cmo=.cmi) "$(INSTALLDIR)"
  	cp -p *.mli "$(INSTALLDIR)"
  	cp -p $(ALLOBJS:.cmo=.ml) $(ALLTHOBJS:.cmo=.ml) "$(INSTALLDIR)"
+Index: src/ml_rsvg.c
+--- src/ml_rsvg.c.orig	2005-08-18 14:45:29 +0200
++++ src/ml_rsvg.c	2005-10-27 20:20:55 +0200
+@@ -79,8 +79,8 @@
+ ML_1(rsvg_handle_get_pixbuf, RsvgHandle_val, Val_GdkPixbuf_new)
+ 
+ #if (LIBRSVG_MAJOR_VERSION == 2) && (LIBRSVG_MINOR_VERSION >= 2)
+-ML_2(rsvg_handle_set_dpi, RsvgHandle_val, Double_val, Unit)
+-ML_1(rsvg_set_default_dpi, Double_val, Unit)
++ML_3(rsvg_handle_set_dpi, RsvgHandle_val, Double_val, Double_val, Unit)
++ML_2(rsvg_set_default_dpi, Double_val, Double_val, Unit)
+ #else
+ Unsupported(rsvg_handle_set_dpi)
+ Unsupported(rsvg_set_default_dpi)
