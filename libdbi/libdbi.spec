@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_dbi         0.8.1
-%define       V_dbi_drivers 0.8.1
+%define       V_dbi_drivers 0.8.1a
 
 #   package information
 Name:         libdbi
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20051011
+Release:      20051027
 
 #   package options
 %option       with_sqlite  yes
@@ -94,7 +94,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ( cd libdbi-%{V_dbi}
+    ( cd libdbi-[0-9]*
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
@@ -104,7 +104,7 @@ AutoReqProv:  no
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd libdbi-drivers-%{V_dbi_drivers}
+    ( cd libdbi-drivers-*
       LIBS=""
 %if "%{with_mysql}" == "yes"
       LIBS="$LIBS -lssl -lcrypto -lm"
@@ -148,12 +148,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/libdbi
-    ( cd libdbi-%{V_dbi}
+    ( cd libdbi-[0-9]*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-*/*.pdf \
          $RPM_BUILD_ROOT%{l_prefix}/share/libdbi/
     ) || exit $?
-    ( cd libdbi-drivers-%{V_dbi_drivers}
+    ( cd libdbi-drivers-*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-drivers-*/*.pdf \
          $RPM_BUILD_ROOT%{l_prefix}/share/libdbi/
