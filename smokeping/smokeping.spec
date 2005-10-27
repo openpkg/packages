@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.4
-Release:      20051012
+Release:      20051027
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
@@ -142,7 +142,7 @@ AutoReqProv:  no
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} smokeping status 2>/dev/null`
-    [ ".$lighttpd_active" = .yes ] && %{l_rc} smokeping restart
+    [ ".$smokeping_active" = .yes ] && %{l_rc} smokeping restart
     exit 0
 
 %preun
