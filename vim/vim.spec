@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20051018
+Release:      20051027
 
 #   package options
 %option       with_x11        no
@@ -97,7 +97,7 @@ AutoReqProv:  no
 
 %track
     prog vim:patchlevel = {
-        version   = %{V_vl}.0%{V_pl}
+        version   = %{V_vl}.00%{V_pl}
         url       = ftp://ftp.de.vim.org/patches/%{V_vl}/
         regex     = (\d+\.\d+\.\d+)
     }
