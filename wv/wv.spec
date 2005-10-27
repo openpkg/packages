@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      GPL
-Version:      1.0.3
-Release:      20050210
+Version:      1.2.0
+Release:      20051027
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
-Patch0:       wv.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
