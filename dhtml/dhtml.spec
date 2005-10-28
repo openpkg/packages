@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_prototype     1.3.1
-%define       V_scriptaculous 1.5_rc3
+%define       V_scriptaculous 1.5_rc4
 %define       V_rico          1.1b2
 %define       V_mktree        20051017
 %define       V_dol           20050215
@@ -42,8 +42,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20051017
-Release:      20051017
+Version:      20051028
+Release:      20051028
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
