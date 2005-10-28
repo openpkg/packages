@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD-style
 Version:      1.51
-Release:      20051011
+Release:      20051028
 
 #   list of sources
 Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog liblzf = {
         version   = %{version}
-        url       = ftp://ftp.liblzf.org/pub/liblzf/
+        url       = http://www.goof.com/pcg/marc/liblzf.html
         regex     = liblzf-(__VER__)\.tar\.gz
     }
 
