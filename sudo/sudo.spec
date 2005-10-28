@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      BSD
-Version:      1.6.8p9
-Release:      20051024
+Version:      1.6.8p10
+Release:      20051028
 
 #   package options
 %option       with_fsl    yes
