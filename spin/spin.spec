@@ -77,9 +77,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
-    cd Spin
-    mv * ..
+    %setup -q -n Spin
 
 %build
     #   build spin
