@@ -37,7 +37,7 @@
 %define       V_locale_maketext_simple       0.12
 %define       V_locale_codes                 2.07
 %define       V_locale_subcountry            1.36
-%define       V_locale_keyedtext             1.05
+%define       V_locale_keyedtext             1.6_3
 
 #   package information
 Name:         perl-locale
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20050929
+Release:      20051028
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
@@ -66,7 +66,7 @@ Source9:      http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-Lexic
 Source10:     http://www.cpan.org/modules/by-module/Locale/Locale-Maketext-Simple-%{V_locale_maketext_simple}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Locale/Locale-Codes-%{V_locale_codes}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Locale/Locale-SubCountry-%{V_locale_subcountry}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Locale/Locale-KeyedText-%{V_locale_keyedtext}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Locale/DUNCAND/Locale-KeyedText-v%{V_locale_keyedtext}.tar.gz
 Patch0:       perl-locale.patch
 
 #   build information
@@ -164,8 +164,8 @@ AutoReqProv:  no
     }
     prog perl-locale:Locale-KeyedText = {
         version   = %{V_locale_keyedtext}
-        url       = http://www.cpan.org/modules/by-module/Locale/
-        regex     = Locale-KeyedText-(__VER__)\.tar\.gz
+        url       = http://www.cpan.org/modules/by-module/Locale/DUNCAND/
+        regex     = Locale-KeyedText-v(__VER__)\.tar\.gz
     }
 
 %prep
