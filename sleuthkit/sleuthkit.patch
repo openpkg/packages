@@ -1,7 +1,13 @@
 Index: Makefile
---- Makefile.orig	2005-04-08 22:10:03 +0200
-+++ Makefile	2005-07-07 13:43:43 +0200
-@@ -14,13 +14,13 @@
+--- Makefile.orig	2005-10-13 19:26:28 +0200
++++ Makefile	2005-10-29 14:44:05 +0200
+@@ -9,18 +9,18 @@
+ $(DIRS):
+ 	mkdir -p $@
+ 
+-compile: no-perl mactime sorter file test 
++compile: no-perl mactime sorter test 
+ 
  compile-static: no-perl-static mactime sorter file test
  
  no-perl:
@@ -22,28 +28,19 @@ Index: Makefile
  
  no-perl-static:
  	cd src/auxtools; make "CC=$(CC)" OPT=-static MAKELEVEL=
-Index: TSK.install
---- src/file/TSK.install.orig	2005-10-13 19:26:28 +0200
-+++ src/file/TSK.install	2005-10-27 10:51:26 +0200
-@@ -8,17 +8,11 @@
- if (test -f './Makefile') then
- 	true
- else
--	if [ "x${CC}" = "x" ]; then
--		./configure             \
--          --prefix=`cd ../..; pwd`    \
--          --exec-prefix=`cd ../..; pwd`   \
-+    ./configure             \
-+      --prefix=`cd ../..; pwd`    \
-+      --exec-prefix=`cd ../..; pwd` \
-+      --disable-shared \
-       || exit $?
--	else
--		CC="${CC}" ./configure          \
--          --prefix=`cd ../..; pwd`    \
--          --exec-prefix=`cd ../..; pwd`   \
--      || exit $?
--	fi
+Index: check-install
+--- check-install.orig	2005-10-13 19:26:28 +0200
++++ check-install	2005-10-29 14:51:36 +0200
+@@ -45,12 +45,6 @@
+   echo "ERROR: Missing diskstat tool";
  fi
- make
- make install
+ 
+-if (test -x "bin/file") then
+-  blah=1;
+-else
+-  echo "ERROR: Missing 'file' command";
+-fi
+-
+ if (test -x "bin/mactime") then
+   blah=1;
+ else

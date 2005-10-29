@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.03
-Release:      20051027
+Release:      20051029
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       sleuthkit.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-time
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-time
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-time, file
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,9 +77,6 @@ AutoReqProv:  no
         -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
         -e 's;read perlexe;exit 1;' \
         src/sorter/install src/timeline/config-perl
-    %{l_shtool} subst \
-        -e 's;\(MAGIC = \)\$(pkgdatadir)/magic;\1%{l_prefix}/share/sleuthkit/file/magic;' \
-        src/file/src/Makefile.in
 
 %build
     #   build programs
@@ -102,7 +99,6 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/file \
         $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/sorter
     %{l_shtool} install -c -m 755 \
         bin/* $RPM_BUILD_ROOT%{l_prefix}/bin/
@@ -110,8 +106,6 @@ AutoReqProv:  no
         man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
         share/sorter/* $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/sorter/
-    %{l_shtool} install -c -m 644 \
-        share/file/* $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/file/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
