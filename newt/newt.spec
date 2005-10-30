@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 0.51.6
-%define       V_minor 8
+%define       V_major 0.52.1
+%define       V_minor 0
 
 #   package information
 Name:         newt
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050916
+Release:      20051030
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
@@ -47,8 +47,10 @@ Patch0:       newt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, slang, popt, gcc
-PreReq:       OpenPKG, openpkg >= 20050615, slang
+BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc
+PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  slang, gettext, libiconv, popt
+PreReq:       slang, gettext, libiconv, popt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,7 +75,6 @@ AutoReqProv:  no
     %{l_gzip} -d -c newt-%{V_major}.tar.gz | %{l_tar} xf -
     %patch -p0 -d newt-%{V_major}
     chmod u+r newt-%{V_major}/*.orig
-    cp %{l_shtool} ./newt-%{V_major}/shtool
 
 %build
     #   determine available terminal library
