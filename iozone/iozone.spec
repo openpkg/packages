@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_logic  3.252
-%define       V_real   3_252
+%define       V_logic  3.254
+%define       V_real   3_254
 
 #   package information
 Name:         iozone
