@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      %{V_real}
-Release:      20050611
+Release:      20051030
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  slang, zlib, openssl
-PreReq:       slang, zlib, openssl
+BuildPreReq:  slang >= 2.0, zlib, openssl
+PreReq:       slang >= 2.0, zlib, openssl
 AutoReq:      no
 AutoReqProv:  no
 
