@@ -37,10 +37,11 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051025
+Release:      20051030
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
+Patch0:       nano.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -72,6 +74,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-slang=%{l_prefix} \
+        --enable-utf8 \
         --disable-nls
     %{l_make} %{l_mflags -O}
 

@@ -1,0 +1,11 @@
+Index: configure
+--- configure.orig	2005-10-24 03:44:35 +0200
++++ configure	2005-10-30 09:31:17 +0100
+@@ -6385,6 +6385,7 @@
+ int main(void)
+ {
+     SLutf8_enable(TRUE);
++    SLcurses_start_color();
+     return 0;
+ }
+ _ACEOF
