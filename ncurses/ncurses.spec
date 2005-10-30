@@ -26,9 +26,10 @@
 %define       V_base    5.5
 %define       V_patch1  20051015
 %define       V_patch2  20051022
+%define       V_patch3  20051029
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch2}
-%define       V_patches 2
+%define       V_patchL  %{V_patch3}
+%define       V_patches 3
 
 #   package information
 Name:         ncurses
@@ -41,12 +42,13 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20051023
+Release:      20051030
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
 Patch1:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
 Patch2:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
+Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -76,6 +78,7 @@ AutoReqProv:  no
         regex     = ncurses-(__VER__)\.tar\.gz
     }
     prog ncurses:patchbase = {
+        disabled
         version   = %{V_patchB}
         url       = ftp://invisible-island.net/ncurses/
         regex     = (\d+\.\d+)
