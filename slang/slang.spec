@@ -76,7 +76,7 @@ AutoReqProv:  no
     ( cd src
       %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
