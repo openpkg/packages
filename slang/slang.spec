@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      1.4.9
-Release:      20040207
+Version:      2.0.5
+Release:      20051030
 
 #   list of sources
-Source0:      ftp://space.mit.edu/pub/davis/slang/v1.4/slang-%{version}.tar.bz2
+Source0:      ftp://space.mit.edu/pub/davis/slang/v2.0/slang-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog slang = {
         version   = %{version}
-        url       = ftp://space.mit.edu/pub/davis/slang/v1.4/
+        url       = ftp://space.mit.edu/pub/davis/slang/v2.0/
         regex     = slang-(__VER__)\.tar\.bz2
     }
 
