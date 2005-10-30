@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.4.2
-Release:      20050922
+Version:      1.4.3
+Release:      20051030
 
 #   list of sources
 Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz
@@ -94,10 +94,6 @@ AutoReqProv:  no
         orpie-curses-keys.opt $RPM_BUILD_ROOT%{l_prefix}/bin/orpie-curses-keys
     %{l_shtool} install -c -m 644 \
         orpierc $RPM_BUILD_ROOT%{l_prefix}/etc/orpie/
-    %{l_shtool} install -c -m 644 \
-        doc/orpie.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        doc/orpierc.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/orpie/orpierc'
