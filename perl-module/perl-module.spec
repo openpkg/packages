@@ -22,6 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   NOTICE: This is some sort of a Perl module bootstrapping package.
+#   Hence keep this package as small as possible and especially make
+#   sure that its modules do *NOT* depend on anything which is not
+#   shipped with the standard Perl distribution.
+
 #   versions of individual parts
 %define       V_perl                  5.8.7
 %define       V_extutils_depends      0.205
