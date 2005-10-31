@@ -41,7 +41,7 @@
 %define       V_curl_easy             1.35
 %define       V_net_imap_simple       0.93
 %define       V_net_bgp               0.08
-%define       V_net_pcap              0.05
+%define       V_net_pcap              0.09
 %define       V_net_radius            1.44
 %define       V_net_ip                1.24
 %define       V_class_gomor_hash      0.22
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051022
+Release:      20051031
 
 #   package options
 %option       with_curl   no
@@ -87,10 +87,10 @@ Source14:     http://www.cpan.org/modules/by-module/RPC/PlRPC-%{V_plrpc}.tar.gz
 Source15:     http://curl.haxx.se/libcurl/perl/Curl-easy-%{V_curl_easy}.tar.gz
 Source16:     http://www.cpan.org/modules/by-module/Net/Net-IMAP-Simple-%{V_net_imap_simple}.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/Net/Net-BGP-%{V_net_bgp}.tar.gz
-Source18:     http://www.cpan.org/authors/id/K/KC/KCARNUT/Net-Pcap-%{V_net_pcap}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/Net/Net-Pcap-%{V_net_pcap}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Class/Class-Gomor-Hash-%{V_class_gomor_hash}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Net/Net-Packet-%{V_net_packet}.tar.gz
-Source21:     http://www.cpan.org/authors/id/M/MA/MANU/Net-IP-%{V_net_ip}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Net/Net-IP-%{V_net_ip}.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Net/Net-XMPP-%{V_net_xmpp}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Net/Net-Jabber-%{V_net_jabber}.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/Net/Net-Patricia-%{V_net_patricia}.tar.gz
@@ -231,7 +231,7 @@ AutoReqProv:  no
     }
     prog perl-net:Net-Pcap = {
         version   = %{V_net_pcap}
-        url       = http://www.cpan.org/authors/id/K/KC/KCARNUT/
+        url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Pcap-(__VER__)\.tar\.gz
     }
     prog perl-net:Net-Radius = {
