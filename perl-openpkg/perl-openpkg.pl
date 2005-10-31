@@ -389,9 +389,11 @@ if (grep { $_ eq "configure" } @steps_run) {
 
     #   execute Makefile.PL
     if (-f "Build.PL") {
+        &verbose("configuring module via Module::Build environment");
         &runcmd("$perlwrap ./Build.PL $perl_args");
     }
     elsif (-f "Makefile.PL") {
+        &verbose("configuring module via ExtUtils::MakeMaker environment");
         &runcmd("$perlwrap ./Makefile.PL $perl_args");
     }
 }
@@ -402,10 +404,12 @@ if (grep { $_ eq "build" } @steps_run) {
 
     if (-f "Build.PL" and -f "Build") {
         #   execute Build script
+        &verbose("building module via Module::Build environment");
         &runcmd("$perlwrap Build build");
     }
     elsif (-f "Makefile.PL" and -f "Makefile") {
         #   execute Makefile procedure
+        &verbose("building module via ExtUtils::MakeMaker environment");
         my $make = `$CF->{prog_rpm} --eval '\%{l_make} \%{l_mflags}'`;
         $make =~ s|\n+$||s;
         my $make_args = "PERL=$perlwrap FULLPERL=$perlwrap";
@@ -422,11 +426,13 @@ if (grep { $_ eq "install" } @steps_run) {
 
     if (-f "Build.PL") {
         #   execute Build script
+        &verbose("installing module via Module::Build environment");
         &runcmd("$perlwrap Build install");
         &runcmd("rm -rf $CF->{path_buildroot}$CF->{path_prefix}/remove-me-later");
     }
     elsif (-f "Makefile.PL") {
         #   execute Makefile procedure
+        &verbose("installing module via ExtUtils::MakeMaker environment");
         my $make = `$CF->{prog_rpm} --eval '\%{l_make} \%{l_mflags}'`;
         $make =~ s|\n+$||s;
         my $make_args = "PERL=$perlwrap FULLPERL=$perlwrap";
