@@ -36,13 +36,13 @@
 %define       V_tree_nary         1.3
 %define       V_tree_simple       1.15
 %define       V_tree_trie         1.1
-%define       V_tree_bptree       1.06
+%define       V_tree_bptree       1.07
 %define       V_array_window      0.4
 %define       V_array_each        0.02
 %define       V_scalar_list_utils 1.17
 %define       V_heap              0.71
 %define       V_graph             0.67
-%define       V_graph_easy        0.30
+%define       V_graph_easy        0.31
 
 #   package information
 Name:         perl-ds
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051026
+Release:      20051031
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
@@ -83,6 +83,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  perl-module
+PreReq:       perl-module
 AutoReq:      no
 AutoReqProv:  no
 
@@ -172,8 +174,6 @@ AutoReqProv:  no
         regex     = Tree-Trie-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-BPTree = {
-        disabled
-        comment   = "rse: 1.07: requires Module::Build, no Makefile.PL provided"
         version   = %{V_tree_bptree}
         url       = http://www.cpan.org/modules/by-module/Tree/
         regex     = Tree-BPTree-(__VER__)\.tar\.gz
