@@ -26,6 +26,7 @@
 %define       V_opkg 20051026
 %define       V_src  051026
 %define       V_doc  051020
+%define       V_perl 1.06
 
 #   package information
 Name:         tidy
@@ -38,17 +39,26 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051027
+Release:      20051031
+
+#   package options
+%option       with_perl  no
 
 #   list of sources
 Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_src}.tgz
 Source1:      http://tidy.sourceforge.net/docs/tidy_docs_%{V_doc}.tgz
+Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Tidy-%{V_perl}.tar.gz
+Patch0:       tidy.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, libxslt
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,10 +76,19 @@ AutoReqProv:  no
         url       = http://tidy.sourceforge.net/docs/
         regex     = tidy_docs_(__VER__)\.tgz
     }
+    prog tidy:perl = {
+        version   = %{V_perl}
+        url       = http://www.cpan.org/modules/by-module/HTML/
+        regex     = HTML-Tidy-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n tidy
     %setup -q -n tidy -T -D -a 1
+%if "%{with_perl}" == "yes"
+    %setup -q -n tidy -T -D -a 2
+%endif
+    %patch -p0
 
 %build
     ( cd build/gmake
@@ -81,6 +100,14 @@ AutoReqProv:  no
       ../../bin/tidy -xml-config >tidy-config.xml
       %{l_prefix}/bin/xsltproc tidy1.xsl tidy.xml >tidy.1
     ) || exit $?
+%if "%{with_perl}" == "yes"
+    %{l_shtool} subst \
+        -e "s;-L/sw/lib;-L`pwd`/../tidy/lib;" \
+        -e "s;-I/usr/include/tidy;-I`pwd`/../tidy/include;" \
+        HTML-Tidy-%{V_perl}/Makefile.PL
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d HTML-Tidy-%{V_perl} configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -97,7 +124,14 @@ AutoReqProv:  no
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/tidy/
     %{l_shtool} install -c -m 644 \
         tidy/htmldoc/tidy.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d HTML-Tidy-%{V_perl} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
