@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.7.5
-Release:      20051004
+Release:      20051102
 
 #   list of sources
 Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-        -e 's;#!/bin/sh;#!@l_prefix@/bin/ruby;' \
+        -e 's;#!/bin/sh;#!%{l_prefix}/bin/ruby;' \
         -e 's;exec ruby;#exec ruby;' \
         glark
 
