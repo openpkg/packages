@@ -36,7 +36,7 @@
 %define       V_mod_ssl            2.8.25-1.3.34
 %define       V_mod_perl           1.29
 %define       V_mod_php            4.4.1
-%define       V_mod_php_hardened   4.3.11-0.2.7
+%define       V_mod_php_hardened   4.4.1-0.4.5
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2.1
 %define       V_mod_macro          1.1.2
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20051031
+Release:      20051103
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -212,7 +212,7 @@ Source26:     php.ini
 Patch0:       apache.patch
 Patch1:       apache.patch.modowa
 Patch2:       apache.patch.php
-Patch3:       http://www.hardened-php.net/hardened-php-%{V_mod_php_hardened}.patch.gz
+Patch3:       http://www.hardened-php.net/hardening-patch-%{V_mod_php_hardened}.patch.gz
 Patch4:       apache.patch.suphp
 
 #   build information
@@ -451,8 +451,8 @@ AutoReqProv:  no
     }
     prog apache:mod_php_hardened = {
         version   = %{V_mod_php_hardened}
-        url       = http://www.hardened-php.net/download.php
-        regex     = hardened-php-(4\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
+        url       = http://www.hardened-php.net/downloads.13.html
+        regex     = hardening-patch-(4\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
     prog apache:mod_relocate = {
         version   = %{V_mod_relocate}
