@@ -22,9 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_mimedefang    2.53
-
 #   package information
 Name:         mimedefang
 Summary:      Mail Processing Filter for Sendmail
@@ -35,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      %{V_mimedefang}
-Release:      20050907
+Version:      2.54
+Release:      20051104
 
 #   package options
 %option       with_clamav    no
 
 #   list of sources
-Source0:      http://www.mimedefang.org/static/mimedefang-%{V_mimedefang}.tar.gz
+Source0:      http://www.mimedefang.org/static/mimedefang-%{version}.tar.gz
 Source1:      rc.mimedefang
 Patch0:       mimedefang.patch
 
@@ -67,7 +64,7 @@ AutoReqProv:  no
 
 %track
     prog mimedefang = {
-        version   = %{V_mimedefang}
+        version   = %{version}
         url       = http://www.mimedefang.org/node.php?id=1
         regex     = mimedefang-(\d+\.\d+)\.tar\.gz
     }
