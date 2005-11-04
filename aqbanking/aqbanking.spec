@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_aqbanking   1.2.0
-%define       V_gwenhywfar  1.19.0
+%define       V_aqbanking   1.6.1
+%define       V_gwenhywfar  1.19.1
 
 #   package information
 Name:         aqbanking
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqbanking}
-Release:      20051023
+Release:      20051104
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
@@ -115,6 +115,9 @@ AutoReqProv:  no
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
           --with-gwen-dir=$RPM_BUILD_ROOT%{l_prefix} \
+          --disable-chipcard-client \
+          --with-backends="aqhbci aqdtaus" \
+          --with-frontends="cbanking" \
           --disable-nls \
           --enable-shared \
           --enable-static
@@ -135,6 +138,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/gwen-public-ca.crt
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/aqbanking/plugins/0/*/*.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
     #   post-adjust installation
     %{l_shtool} subst \

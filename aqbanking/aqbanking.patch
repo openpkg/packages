@@ -1,36 +1,24 @@
 Index: src/libs/aqbanking/Makefile.in
---- src/libs/aqbanking/Makefile.in.orig	2005-04-08 02:18:00 +0200
-+++ src/libs/aqbanking/Makefile.in	2005-04-22 10:20:28 +0200
-@@ -320,7 +320,7 @@
-  provider.c \
-  wcb.c
+--- src/libs/aqbanking/Makefile.in.orig	2005-11-04 20:18:55 +0100
++++ src/libs/aqbanking/Makefile.in	2005-11-04 20:20:15 +0100
+@@ -515,7 +515,7 @@
+  wcb.c\
+  msgengine.c
  
--libaqbanking_la_LIBADD = @gwenhywfar_libs@ \
+-libaqbanking_la_LIBADD = $(gwenhywfar_libs) \
 +libaqbanking_la_LIBADD = \
   jobs/libjobs.la \
   types/libtypes.la
  
 Index: src/plugins/bankinfo/generic/Makefile.in
---- src/plugins/bankinfo/generic/Makefile.in.orig	2005-04-21 09:48:23 +0200
-+++ src/plugins/bankinfo/generic/Makefile.in	2005-04-25 08:47:41 +0200
-@@ -269,7 +269,7 @@
+--- src/plugins/bankinfo/generic/Makefile.in.orig	2005-11-04 20:18:55 +0100
++++ src/plugins/bankinfo/generic/Makefile.in	2005-11-04 20:20:43 +0100
+@@ -467,7 +467,7 @@
  libbankinfo_la_SOURCES = \
   generic.c
  
--libbankinfo_la_LIBADD = -L$(top_builddir)/src/libs/aqbanking -laqbanking $(gwenhywfar_libs)
-+libbankinfo_la_LIBADD = 
+-libbankinfo_la_LIBADD = -L$(top_builddir)/src/libs/aqbanking $(aqbanking_internal_libs) $(gwenhywfar_libs)
++libbankinfo_la_LIBADD =
  libbankinfo_la_LDFLAGS = $(STRIPALL)
  at_files = at/blz.idx at/bic.idx at/namloc.idx at/banks.data
- de_files = de/blz.idx de/bic.idx de/namloc.idx de/banks.data
-Index: src/tools/aqbanking-tool/Makefile.in
---- src/tools/aqbanking-tool/Makefile.in.orig	2005-05-20 01:03:06 +0200
-+++ src/tools/aqbanking-tool/Makefile.in	2005-05-26 19:13:12 +0200
-@@ -265,7 +265,7 @@
- aqbanking_tool_SOURCES = main.c cbanking.c progress.c \
-  listaccs.c request.c exec.c listtrans.c transfer.c
- 
--aqbanking_tool_LDADD = -L$(top_builddir)/src/libs/aqbanking -laqbanking $(gwenhywfar_libs) $(aqbanking_libs)
-+aqbanking_tool_LDADD = -L$(top_builddir)/src/libs/aqbanking -laqbanking $(aqbanking_libs) $(gwenhywfar_libs)
- all: all-am
- 
- .SUFFIXES:
+ ch_files = ch/blz.idx ch/bic.idx ch/namloc.idx ch/banks.data
