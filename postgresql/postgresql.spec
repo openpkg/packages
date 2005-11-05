@@ -22,8 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: pgcluster no longer applies after PostgreSQL 8.1 upgrade
+
 #   package versions
-%define       V_postgresql      8.0.4
+%define       V_postgresql      8.1.0
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_pgperl          2.0.2
@@ -42,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20051020
+Release:      20051105
 
 #   package options
 %option       with_server    yes
