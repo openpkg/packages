@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.6.2
-Release:      20050929
+Release:      20051106
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -96,7 +96,7 @@ AutoReqProv:  no
 
     #   build package
     %{l_make} %{l_mflags -O}
-    for contrib in stc; do
+    for contrib in stc ogl; do
         ( cd contrib/src/$contrib
           %{l_make} %{l_mflags -O}
         ) || exit $?
@@ -106,7 +106,7 @@ AutoReqProv:  no
     #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    for contrib in stc; do
+    for contrib in stc ogl; do
         ( cd contrib/src/$contrib
           %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
         ) || exit $?
