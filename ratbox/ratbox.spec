@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20051027
+Release:      20051106
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
