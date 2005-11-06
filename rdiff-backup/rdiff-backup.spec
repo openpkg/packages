@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.1.1
+Version:      1.1.2
 Release:      20051106
 
 #   list of sources
