@@ -47,6 +47,7 @@ Release:      20051107
 
 #   package options
 %option       with_ifsession  no
+%option       with_radius     no
 %option       with_pam        no
 %option       with_mysql      no
 %option       with_pgsql      no
@@ -247,6 +248,9 @@ AutoReqProv:  no
     MOD_LIB="%{l_prefix}/lib"
 %if "%{with_ifsession}" == "yes"
     MOD="$MOD:mod_ifsession"
+%endif
+%if "%{with_radius}" == "yes"
+    MOD="$MOD:mod_radius"
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes"
     MOD="$MOD:mod_sql"
