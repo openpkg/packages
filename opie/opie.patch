@@ -1,0 +1,35 @@
+Index: Makefile.in
+--- Makefile.in.orig	2005-11-07 19:38:27 +0100
++++ Makefile.in	2005-11-07 19:38:52 +0100
+@@ -152,7 +152,7 @@
+ 	@-for i in otp-md4 otp-md5; do ln -s opiekey.1 $(LOCALMAN)/man1/$$i.1; done
+ 	@if test ! -d $(LOCALMAN)/man1; then $(MKDIR) $(LOCALMAN)/man1; chmod 755 $(LOCALMAN)/man1; fi; cp opiekey.1 $(LOCALMAN)/man1/opiekey.1; $(CHOWN) $(OWNER) $(LOCALMAN)/man1/opiekey.1; chgrp $(GROUP) $(LOCALMAN)/man1/opiekey.1; chmod 644 $(LOCALMAN)/man1/opiekey.1
+ 
+-server:	libopie/libopie.a libmissing/libmissing.a opietest-passed opielogin opiesu opiepasswd opieinfo opieftpd opieserv
++server:	libopie/libopie.a libmissing/libmissing.a opietest-passed opielogin opiesu opiepasswd opieinfo opieserv
+ 
+ server-install: server
+ 	@echo "Installing OPIE server software..."
+Index: libopie/atob8.c
+--- libopie/atob8.c.orig	1999-03-11 03:09:57 +0100
++++ libopie/atob8.c	2005-11-07 19:39:30 +0100
+@@ -72,5 +72,5 @@
+     *out++ |= val;
+   }
+ 
+-  return out;
++  return (char *)out;
+ }
+Index: opie_cfg.h
+--- opie_cfg.h.orig	2001-11-20 17:23:37 +0100
++++ opie_cfg.h	2005-11-07 19:39:05 +0100
+@@ -69,6 +69,9 @@
+ #define DOUTMPX 0
+ #endif /* HAVE_GETUTXLINE && HAVE_UTMPX_H */
+ 
++#include <stdlib.h>
++#include <stdio.h>
++#include <string.h>
+ #include <sys/types.h>
+ /* Adapted from the Autoconf hypertext info pages */
+ #if HAVE_DIRENT_H
