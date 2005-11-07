@@ -33,11 +33,13 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p11
-Release:      20051030
+Release:      20051107
 
 #   package options
 %option       with_fsl    yes
 %option       with_pam    no
+%option       with_skey   no
+%option       with_opie   no
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -56,6 +58,14 @@ PreReq:       fsl >= 1.2.0
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
+%endif
+%if "%{with_skey}" == "yes"
+BuildPreReq:  skey
+PreReq:       skey
+%endif
+%if "%{with_opie}" == "yes"
+BuildPreReq:  opie
+PreReq:       opie
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -118,6 +128,15 @@ AutoReqProv:  no
         --with-ignore-dot \
 %if "%{with_pam}" == "yes"
         --with-pam \
+%endif
+%if "%{with_skey}" == "yes" || "%{with_opie}" == "yes"
+        --with-long-otp-prompt \
+%endif
+%if "%{with_skey}" == "yes"
+        --with-skey=%{l_prefix} \
+%endif
+%if "%{with_opie}" == "yes"
+        --with-opie=%{l_prefix} \
 %endif
         --enable-shell-sets-home \
         --disable-root-sudo \
