@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   1.13
-%define       V_minor   2
+%define       V_minor   3
 
 #   package information
 Name:         libgsf
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051022
+Release:      20051108
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
