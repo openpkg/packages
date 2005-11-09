@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051031
+Release:      20051109
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -62,6 +62,7 @@ Source5:      http://www.cpan.org/modules/by-module/Module/Module-Build-%{V_modu
 Source6:      http://www.cpan.org/modules/by-module/Module/Module-CoreList-%{V_module_corelist}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Module/Module-Info-%{V_module_info}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Module/Module-Locate-%{V_module_locate}.tar.gz
+Patch0:       perl-module.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -135,6 +136,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %patch -p0
 
 %build
 
