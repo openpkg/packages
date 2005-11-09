@@ -43,10 +43,11 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20051107
+Release:      20051109
 
 #   package options
 %option       with_ifsession  no
+%option       with_ctrls      no
 %option       with_radius     no
 %option       with_pam        no
 %option       with_mysql      no
@@ -243,11 +244,14 @@ AutoReqProv:  no
         include/default_paths.h
 
     #   configure the ProFTPd source tree
-    MOD="mod_ctrls_admin:mod_ratio:mod_readme:mod_exec:mod_shaper:mod_time:mod_vroot"
+    MOD="mod_ratio:mod_readme:mod_exec:mod_shaper:mod_time:mod_vroot"
     MOD_INC="%{l_prefix}/include"
     MOD_LIB="%{l_prefix}/lib"
 %if "%{with_ifsession}" == "yes"
     MOD="$MOD:mod_ifsession"
+%endif
+%if "%{with_ctrls}" == "yes"
+    MOD="$MOD:mod_ctrls_admin"
 %endif
 %if "%{with_radius}" == "yes"
     MOD="$MOD:mod_radius"
@@ -289,7 +293,9 @@ AutoReqProv:  no
         --with-modules="$MOD" \
         --with-includes="$MOD_INC" \
         --with-libraries="$MOD_LIB" \
+%if "%{with_ctrls}" == "yes"
         --enable-ctrls \
+%endif
         --without-getopt \
 %if "%{with_pam}" == "yes"
         --enable-auth-pam
