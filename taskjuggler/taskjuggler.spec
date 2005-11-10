@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.1.1
-Release:      20050808
+Release:      20051110
 
 #   list of sources
 Source0:      http://www.taskjuggler.org/download/taskjuggler-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
     prog taskjuggler = {
         version   = %{version}
         url       = http://www.taskjuggler.org/download/
-        regex     = taskjuggler-(__VER__)\.tar\.bz2
+        regex     = taskjuggler-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
