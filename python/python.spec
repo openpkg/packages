@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.4.2
-Release:      20050929
+Release:      20051111
 
 #   package options
 %option       with_readline      no
@@ -47,7 +47,7 @@ Release:      20050929
 %option       with_ssl           no
 
 #   list of sources
-Source0:      ftp://ftp.python.org/pub/python/%{version}/Python-%{version}.tar.bz2
+Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.bz2
 Patch0:       python.patch
 
 #   build information
@@ -109,9 +109,7 @@ AutoReqProv:  no
 %track
     prog python = {
         version   = %{version}
-        url       = ftp://ftp.python.org/pub/python/
-        regex     = (\d+(\.\d+)+)
-        url       = ftp://ftp.python.org/pub/python/__NEWVER__/
+        url       = http://www.python.org/download/
         regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
     }
 
