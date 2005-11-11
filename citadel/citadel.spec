@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      6.55
-Release:      20050915
+Version:      6.61
+Release:      20051111
 
 #   package options
 %option       with_ical   no
@@ -104,6 +104,8 @@ AutoReqProv:  no
         --without-ldap \
 %endif
         --without-kthread \
+        --enable-autologin \
+        --enable-chkpwd \
         --without-newt
     %{l_make} %{l_mflags -O}
 
