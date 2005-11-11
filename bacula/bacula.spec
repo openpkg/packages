@@ -25,7 +25,7 @@
 #   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
-%define       V_bacula     1.37.40
+%define       V_bacula     1.38.0
 %define       V_doc        20050823
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20051007
+Release:      20051111
 
 #   package options
 %option       with_server       yes
@@ -283,8 +283,7 @@ AutoReqProv:  no
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula/run' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula/run/subsys' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-freespace' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-writepart' \
+        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-handler' \
         '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/mtx-changer' \
         '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/make_catalog_backup' \
         '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/delete_catalog_backup'\
