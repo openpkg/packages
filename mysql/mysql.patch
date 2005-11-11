@@ -164,3 +164,36 @@ Index: libmysql_r/Makefile.in
  MYSQLDATAdir = $(localstatedir)
  MYSQLSHAREdir = $(pkgdatadir)
  MYSQLBASEdir = $(prefix)
+Index: bdb/mutex/mut_fcntl.c
+--- bdb/mutex/mut_fcntl.c.orig	2005-10-10 00:46:27 +0200
++++ bdb/mutex/mut_fcntl.c	2005-11-11 13:44:07 +0100
+@@ -101,7 +101,7 @@
+ 
+ 		/* Acquire an exclusive kernel lock. */
+ 		k_lock.l_type = F_WRLCK;
+-		if (fcntl(dbenv->lockfhp->fd, F_SETLKW, &k_lock))
++		if (fcntl(dbenv->lockfhp->fd, F_SETLKW, &k_lock) == -1)
+ 			return (__os_get_errno());
+ 
+ 		/* If the resource is still available, it's ours. */
+@@ -112,7 +112,7 @@
+ 
+ 		/* Release the kernel lock. */
+ 		k_lock.l_type = F_UNLCK;
+-		if (fcntl(dbenv->lockfhp->fd, F_SETLK, &k_lock))
++		if (fcntl(dbenv->lockfhp->fd, F_SETLK, &k_lock) == -1)
+ 			return (__os_get_errno());
+ 
+ 		/*
+Index: bdb/os/os_open.c
+--- bdb/os/os_open.c.orig	2005-10-10 00:46:27 +0200
++++ bdb/os/os_open.c	2005-11-11 13:44:07 +0100
+@@ -93,7 +93,7 @@
+ 	if (LF_ISSET(DB_OSO_TRUNC))
+ 		oflags |= O_TRUNC;
+ 
+-#ifdef HAVE_O_DIRECT
++#if defined(HAVE_O_DIRECT) && defined(__FreeBSD__)
+ 	if (LF_ISSET(DB_OSO_DIRECT))
+ 		oflags |= O_DIRECT;
+ #endif
