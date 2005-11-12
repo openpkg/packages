@@ -46,7 +46,7 @@
 %define       V_kwiki_image                 0.01
 %define       V_kwiki_mindmap               0.09
 %define       V_kwiki_newpage               0.12
-%define       V_kwiki_notify_mail           0.03
+%define       V_kwiki_notify_mail           0.04
 %define       V_kwiki_pageinclude           0.02
 %define       V_kwiki_paragraphblocks       0.12
 %define       V_kwiki_preformattedblocks    0.11
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20051110
+Release:      20051112
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
