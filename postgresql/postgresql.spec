@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20051105
+Release:      20051112
 
 #   package options
 %option       with_server    yes
