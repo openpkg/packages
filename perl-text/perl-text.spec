@@ -29,7 +29,7 @@
 %define       V_text_reform                  1.11
 %define       V_text_autoformat              1.13
 %define       V_text_quoted                  1.8
-%define       V_text_shellwords              1.07
+%define       V_text_shellwords              1.08
 %define       V_text_vimcolor                0.09
 %define       V_string_approx                3.25
 %define       V_string_format                1.13
