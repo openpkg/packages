@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051103
+Release:      20051113
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
     prog openvpn = {
         version   = %{V_dist}
         url       = http://openvpn.net/release/
-        regex     = openvpn-(__VER__)\.tar\.gz
+        regex     = openvpn-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
