@@ -158,12 +158,12 @@ AutoReqProv:  no
     prog perl-dbi:SQL-Builder = {
         version   = %{V_sql_builder}
         url       = http://www.cpan.org/modules/by-module/SQL/
-        regex     = SQL-Builder-v(__VER__)\.tar\.gz
+        regex     = SQL-Builder-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Interpolate = {
         version   = %{V_sql_interpolate}
         url       = http://www.cpan.org/modules/by-module/SQL/
-        regex     = SQL-Interpolate-v(__VER__)\.tar\.gz
+        regex     = SQL-Interpolate-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-Mock = {
         version   = %{V_dbd_mock}
@@ -178,7 +178,7 @@ AutoReqProv:  no
     prog perl-dbi:DBD-CSV = {
         version   = %{V_dbd_csv}
         url       = http://www.cpan.org/modules/by-module/DBD/
-        regex     = DBD-CSV-(__VER__)\.tar\.gz
+        regex     = DBD-CSV-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-dbi:DBD-mysql = {
         version   = %{V_dbd_mysql}
