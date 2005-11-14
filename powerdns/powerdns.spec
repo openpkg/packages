@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      2.9.18
-Release:      20050717
+Version:      2.9.19
+Release:      20051114
 
 #   package options
 %option       with_fsl   yes
@@ -51,8 +51,8 @@ Patch0:       powerdns.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, boost
+PreReq:       OpenPKG, openpkg >= 20040130, boost
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0

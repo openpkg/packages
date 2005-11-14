@@ -67,7 +67,7 @@ diff -Naur pdns/backends/gsql/gsqlbackend.cc.orig pdns/backends/gsql/gsqlbackend
 +  return lgsql;
 +}
 +
- void GSQLBackend::setNotified(u_int32_t domain_id, u_int32_t serial)
+ void GSQLBackend::setNotified(uint32_t domain_id, uint32_t serial)
  {
    char output[1024];
 diff -Naur pdns/randombackend.cc.orig pdns/randombackend.cc
