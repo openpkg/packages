@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
-Version:      1.0.4
-Release:      20050301
+Version:      1.2.5
+Release:      20051114
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz
+Patch0:       libspf2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog libspf2 = {
-        comment   = "ms: 1.2.5 depends on res_nclose(3), missing in FreeBSD"
         version   = %{version}
         url       = http://www.libspf2.org/download.html
         regex     = libspf2-(__VER__)\.tar\.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_lib_intl_gettext=no"
