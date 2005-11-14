@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20051007
+Release:      20051114
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -1050,6 +1050,9 @@ AutoReqProv:  no
           echo "   initialize the Drupal database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup"
+          echo "   But remember to configure your MySQL installation first."
+          echo "   At least set a MySQL administrator password in:"
+          echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
           echo "2. By default, Drupal is run by the OpenPKG cron jobs only every"
           echo "   15 minutes. To run Drupal every 5 minutes for more granular"
@@ -1061,8 +1064,8 @@ AutoReqProv:  no
           echo "     */5 * * * * %{l_rusr} $RPM_INSTALL_PREFIX/sbin/drupal-cron"
           echo ""
           echo "3. By default, Drupal runs its own Apache server on IPv4 address"
-          echo "   127.0.0.1, TCP port 8080. Please change this by editing the"
-          echo "   \"Port 8080\" and \"Listen 127.0.0.1:8080\" directives in"
+          echo "   127.0.0.1, TCP port 80. Please change this by editing the"
+          echo "   \"Port 80\" and \"Listen 127.0.0.1:80\" directives in"
           echo "   $RPM_INSTALL_PREFIX/etc/drupal/drupal-apache.conf"
           echo "   Also do not forget to adjust the \$base_url variable in:"
           echo "   $RPM_INSTALL_PREFIX/etc/drupal/default/settings.php"
@@ -1070,7 +1073,7 @@ AutoReqProv:  no
           echo "4. After this postinstallation, start Drupal by running"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/rc drupal start"
           echo "   and connect with a browser to:"
-          echo "     http://127.0.0.1:8080/"
+          echo "     http://127.0.0.1:80/"
           echo "   Create an account and login. The first account will"
           echo "   automatically become the main administrator account"
           echo "   with total control over your Drupal site."
@@ -1079,7 +1082,7 @@ AutoReqProv:  no
     if [ $1 -eq 2 ]; then
         #   display final hints on update installation
         ( echo "Please perform a Drupal database upgrade by visiting the"
-          echo "     http://127.0.0.1:8080/update.php"
+          echo "     http://127.0.0.1:80/update.php"
           echo "page on your Drupal website."
         ) | %{l_rpmtool} msg -b -t notice
 

@@ -18,3 +18,7 @@ EOF
 @l_prefix@/bin/mysql --user=root --password=$password drupal \
     <@l_prefix@/share/drupal/database/database.mysql
 
+#  configure /etc/drupal/default/settings.php accordingly
+@l_prefix@/lib/openpkg/shtool subst \
+    -e '/^\$db_url =/s;mysql://username:password@localhost/database;mysql://drupal:drupal@localhost/drupal;' \
+    @l_prefix@/etc/drupal/default/settings.php
