@@ -24,7 +24,8 @@
 
 #   package version
 %define       V_base 2.4
-%define       V_me   121
+%define       V_me   122
+%define       V_pl   e
 
 #   package information
 Name:         elm
@@ -36,11 +37,16 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      ELM License
-Version:      %{V_base}.%{V_me}
-Release:      20050926
+Version:      %{V_base}.%{V_me}%{V_pl}
+Release:      20051114
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
+Patch0:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}a.patch.gz
+Patch1:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}b.patch.gz
+Patch2:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}c.patch.gz
+Patch3:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}d.patch.gz
+Patch4:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}e.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,14 +65,20 @@ AutoReqProv:  no
 
 %track
     prog elm = {
-        comment   = "thl: 2.4ME+122 completely broken"
         version   = %{V_base}ME+%{V_me}
         url       = http://www.elmme-mailer.org/elm-2.4ME+.html
-        regex     = elm-(2.4ME\+1\d+S?)\.tar\.gz
+        regex     = elm-(2.4ME\+1\d+)\.tar\.gz
+    }
+    prog elm:patches = {
+        version   = %{V_base}ME+PL%{V_me}%{V_pl}
+        url       = http://www.elmme-mailer.org/elm-2.4ME+.html
+        regex     = elm-(2.4ME\+PL1\d+[a-z])\.patch\.gz
     }
 
 %prep
     %setup -q -n elm%{V_base}.ME+.%{V_me}
+    %patch -p1 -P 0 1 2 3 4
+    rm -f *.orig
 
 %build
     #   configure program
