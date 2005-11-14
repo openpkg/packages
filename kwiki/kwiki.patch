@@ -123,9 +123,9 @@ Index: Kwiki-0.38/lib/Kwiki/Theme/Basic.pm
  }
  
  h1, h2, h3, h4, h5, h6 {
-Index: Kwiki-Diff-0.02/lib/Kwiki/Diff.pm
---- Kwiki-Diff-0.02/lib/Kwiki/Diff.pm.orig	2005-01-30 15:44:26 +0100
-+++ Kwiki-Diff-0.02/lib/Kwiki/Diff.pm	2005-11-12 19:31:54 +0100
+Index: Kwiki-Diff-0.03/lib/Kwiki/Diff.pm
+--- Kwiki-Diff-0.03/lib/Kwiki/Diff.pm.orig	2005-01-30 15:44:26 +0100
++++ Kwiki-Diff-0.03/lib/Kwiki/Diff.pm	2005-11-12 19:31:54 +0100
 @@ -177,6 +177,11 @@
  <img src="icons/gnome/image/diff.png" alt="Differences" />
  <!-- END diff_button_icon.html -->
@@ -150,9 +150,9 @@ Index: Kwiki-Favorites-0.13/lib/Kwiki/Favorites.pm
  Favorite?
  <iframe height="0" width="0" frameborder="0"></iframe>
  </form>
-Index: Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm
---- Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm.orig	2004-08-26 16:59:17 +0200
-+++ Kwiki-ForeignLinkGlyphs-0.01/lib/Kwiki/ForeignLinkGlyphs.pm	2005-11-12 19:31:54 +0100
+Index: Kwiki-ForeignLinkGlyphs-0.02/lib/Kwiki/ForeignLinkGlyphs.pm
+--- Kwiki-ForeignLinkGlyphs-0.02/lib/Kwiki/ForeignLinkGlyphs.pm.orig	2004-08-26 16:59:17 +0200
++++ Kwiki-ForeignLinkGlyphs-0.02/lib/Kwiki/ForeignLinkGlyphs.pm	2005-11-12 19:31:54 +0100
 @@ -108,6 +108,6 @@
  Allow from all
  
