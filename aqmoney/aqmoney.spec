@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_aqmoney     1.9.3
-%define       V_ktoblzcheck 1.7
+%define       V_ktoblzcheck 1.8
 
 #   package information
 Name:         aqmoney
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqmoney}
-Release:      20050810
+Release:      20051115
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  aqbanking, aqhbci
-PreReq:       aqbanking, aqhbci
+BuildPreReq:  aqbanking
+PreReq:       aqbanking
 AutoReq:      no
 AutoReqProv:  no
 
@@ -117,8 +117,9 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    #   install programs
     rm -rf $RPM_BUILD_ROOT
+
+    #   install programs
     ( cd ktoblzcheck-%{V_ktoblzcheck}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
