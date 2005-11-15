@@ -78,7 +78,7 @@
 %define       V_http_proxy                            0.17
 %define       V_http_recorder                         0.05
 %define       V_wddx                                  1.02
-%define       V_embperl                               2.0.1
+%define       V_embperl                               2.1.0
 
 #   package information
 Name:         perl-www
@@ -91,7 +91,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051104
+Release:      20051115
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
