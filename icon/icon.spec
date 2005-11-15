@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real 942
-%define       V_here 9.4.2
+%define       V_real 943
+%define       V_here 9.4.3
 
 #   package information
 Name:         icon
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20051014
+Release:      20051115
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -71,11 +71,11 @@ AutoReqProv:  no
 
 %build
     case "%{l_platform -t}" in
-        *-freebsd*      ) name="freebsd"       ;;
-        *-netbsd*       ) name="openbsd"       ;;
+        *-freebsd*      ) name="bsd"           ;;
+        *-netbsd*       ) name="bsd"           ;;
         *-linux*        ) name="linux"         ;;
         i?86-sunos*     ) name="intel_solaris" ;;
-        sun*-sunos*     ) name="sun_gcc"       ;;
+        sun*-sunos*     ) name="solaris"       ;;
         * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_make} %{l_mflags} Configure name=$name
