@@ -26,7 +26,7 @@
 %status -u @l_susr@ -o
     openser_usable="no"
     openser_active="no"
-    if [ ".`@l_prefix@/sbin/openser -c 2>/dev/null | grep 'config file ok'`" != . ]; then
+    if @l_prefix@/sbin/openser -c >/dev/null 2>&1; then
         openser_usable="yes"
     fi
     if @l_prefix@/sbin/openserctl ps >/dev/null 2>&1; then
