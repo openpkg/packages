@@ -42,7 +42,7 @@
     rcService amavisd enable yes || exit 0
     rcService amavisd active no && exit 0
     rc amavisd stop
-    sleep 2
+    sleep 4
     rc amavisd start
 
 %daily -u @l_rusr@

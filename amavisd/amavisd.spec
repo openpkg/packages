@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20050822
+Release:      20051116
 
 #   package options
 %option       with_milter no
