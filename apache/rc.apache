@@ -53,7 +53,9 @@
     rcService apache enable yes || exit 0
     rcService apache active no  && exit 0
     @l_prefix@/sbin/apache -t || exit $?
-    rc apache stop start
+    rc apache stop
+    sleep 4
+    rc apache start
 
 %reload -u @l_susr@
     rcService apache enable yes || exit 0
