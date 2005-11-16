@@ -6,6 +6,7 @@
 %config
     openser_enable="$openpkg_rc_def"
     openser_flags=""
+    openser_rtpproxy="yes"
     openser_log_prolog="true"
     openser_log_epilog="true"
     openser_log_numfiles="10"
@@ -13,7 +14,14 @@
     openser_log_complevel="9"
 
 %common
+    openser_cfgfile="@l_prefix@/etc/openser/openser.cfg"
     openser_pidfile="@l_prefix@/var/openser/openser.pid"
+    openser_rtpproxy_pidfile="@l_prefix@/var/openser/openser_rtpproxy.pid"
+    openser_rtpproxy_socket="@l_prefix@/var/openser/openser_rtpproxy.sock"
+    openser_rtpproxy_listen=`grep '^listen=' $openser_cfgfile | sed -e 's/^listen="\(.*\)".*/\1/'`
+    openser_rtpproxy_signal () {
+        [ -f $openser_rtpproxy_pidfile ] && kill -$1 `cat $openser_rtpproxy_pidfile`
+    }
 
 %status -u @l_susr@ -o
     openser_usable="no"
@@ -31,6 +39,12 @@
 %start -p 100 -u @l_susr@
     rcService openser enable yes || exit 0
     rcService openser active yes && exit 0
+    if rcVarIsYes openser_rtpproxy; then
+        @l_prefix@/sbin/openser_rtpproxy \
+            -l $openser_rtpproxy_listen \
+            -s unix:$openser_rtpproxy_socket \
+            -p $openser_rtpproxy_pidfile
+    fi
     @l_prefix@/sbin/openser \
         -P $openser_pidfile \
         ${openser_flags}
@@ -39,6 +53,9 @@
     rcService openser enable yes || exit 0
     rcService openser active no  && exit 0
     @l_prefix@/sbin/openserctl stop
+    if rcVarIsYes openser_rtpproxy; then
+        openser_rtpproxy_signal TERM
+    fi
     sleep 2
 
 %restart -p 100 -u @l_susr@

@@ -22,7 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: dbtext default database not sufficient?!
+#   package options
+%define       V_openser  1.0.0
+%define       V_rtpproxy 20050711-062702
 
 #   package information
 Name:         openser
@@ -34,18 +36,19 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.0.0
-Release:      20051029
+Version:      %{V_openser}
+Release:      20051116
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://openser.org/pub/openser/%{version}/src/openser-%{version}_src.tar.gz
-Source1:      rc.openser
-Source2:      fsl.openser
-Source3:      openser.cfg
-Source4:      openser.schema-dbtext.txt
+Source0:      http://openser.org/pub/openser/%{version}/src/openser-%{V_openser}_src.tar.gz
+Source1:      http://openser.org/downloads/snapshots/rtpproxy/rtpproxy-cvs-%{V_rtpproxy}.tgz
+Source2:      rc.openser
+Source3:      fsl.openser
+Source4:      openser.cfg
+Source5:      openser.schema-dbtext.txt
 Patch0:       openser.patch
 
 #   build information
@@ -69,15 +72,21 @@ AutoReqProv:  no
 
 %track
     prog openser = {
-        version   = %{version}
+        version   = %{V_openser}
         url       = http://openser.org/pub/openser/
         regex     = (\d+\.\d+\.\d+)/
         url       = http://openser.org/pub/openser/__NEWVER__/src/
         regex     = openser-(__VER__)_src\.tar\.gz
     }
+    prog openser:rtpproxy = {
+        version   = %{V_rtpproxy}
+        url       = http://openser.org/downloads/snapshots/rtpproxy/
+        regex     = rtpproxy-cvs-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build
@@ -98,6 +107,14 @@ AutoReqProv:  no
         prefix=%{l_prefix} \
         modules \
         skip_modules="mysql jabber"
+
+    #   build rtpproxy extension
+    ( cd rtpproxy
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure
+      %{l_make} %{l_mflags}
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -123,8 +140,12 @@ AutoReqProv:  no
         install-modules \
         skip_modules="mysql jabber"
 
+    #   install rtpproxy extension
+    %{l_shtool} install -c -s -m 755 \
+        rtpproxy/rtpproxy $RPM_BUILD_ROOT%{l_prefix}/sbin/openser_rtpproxy
+
     #   strip down installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/openser_mysql.sh
 
     #   post-adjust installation
@@ -183,7 +204,7 @@ AutoReqProv:  no
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/openser/db
         chmod 755 $RPM_INSTALL_PREFIX/var/openser/db
         schema="$RPM_INSTALL_PREFIX/share/openser/openser.schema-dbtext.txt"
-        for table in `sed -e 's;\([^:]*\):.*;\1;' <$schema | sort -u`; do
+        for table in `sed -e '/^#.*/d' -e '/^$/d' -e 's;\([^:]*\):.*;\1;' <$schema | sort -u`; do
             grep "^${table}:" $schema | sed -e "s;^${table}: *;;" \
                 >$RPM_INSTALL_PREFIX/var/openser/db/$table
         done
