@@ -1,0 +1,12 @@
+Index: DB_File-1.814/Makefile.PL
+--- DB_File-1.814/Makefile.PL.orig	2005-11-16 20:34:27.731275036 +0100
++++ DB_File-1.814/Makefile.PL	2005-11-16 20:40:58.010193923 +0100
+@@ -29,7 +29,7 @@
+ }
+ 
+ # Solaris is special.
+-#$LIBS .= " -lthread" if $^O eq 'solaris' ;
++$LIBS .= " -lrt" if $^O eq 'solaris' ;
+ 
+ # AIX is special.
+ $LIBS .= " -lpthread" if $^O eq 'aix' ;
