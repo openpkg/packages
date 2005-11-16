@@ -61,7 +61,7 @@
 %define       V_object_lexical           0.02
 %define       V_params_validate          0.78
 %define       V_startup                  0.103
-%define       V_string_divert            0.95
+%define       V_string_divert            0.96
 %define       V_test                     1.25
 %define       V_test_harness             2.56
 %define       V_test_inline              2.002
