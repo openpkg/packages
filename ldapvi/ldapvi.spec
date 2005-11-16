@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      1.1
-Release:      20051014
+Version:      1.4
+Release:      20051116
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog ldapvi = {
         version   = %{version}
-        url       = http://www.lichteblau.com/src.html
+        url       = http://www.lichteblau.com/ldapvi.html
         regex     = ldapvi-(__VER__)\.tar\.gz
     }
 
