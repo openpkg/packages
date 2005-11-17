@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist  0.1.1.9-alpha
+%define       V_opkg  0.1.1.9
+
 #   package information
 Name:         tor
 Summary:      Anonymous Internet Communication System
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      LGPL
-Version:      0.1.0.15
-Release:      20051003
+Version:      %{V_opkg}
+Release:      20051117
 
 #   list of sources
-Source0:      http://tor.eff.org/dist/tor-%{version}.tar.gz
+Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
 Source1:      rc.tor
 Source2:      torrc
 
@@ -66,13 +70,13 @@ AutoReqProv:  no
 
 %track
     prog tor = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://tor.eff.org/dist/
-        regex     = tor-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta))?)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n tor-%{V_dist}
 
 %build
     CC="%{l_cc}" \
