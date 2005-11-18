@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist 6.2.9-rc9
+%define       V_opkg 6.2.9rc9
+
 #   package information
 Name:         fetchmail
 Summary:      Batch client for POP and IMAP protocols
@@ -32,11 +36,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      6.2.5
-Release:      20050728
+Version:      %{V_opkg}
+Release:      20051118
+
+#   package options
+%option       with_conf  no
 
 #   list of sources
-Source0:      http://www.catb.org/~esr/fetchmail/fetchmail-%{version}.tar.gz
+Source0:      http://download.berlios.de/fetchmail/fetchmail-%{V_dist}.tar.bz2
 Source1:      rc.fetchmail
 Source2:      fetchmail.master
 Source3:      fetchmail.users
@@ -49,6 +56,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, config
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl
 PreReq:       openssl
+%if "%{with_conf}" == "yes"
+PreReq:       python
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,24 +72,14 @@ AutoReqProv:  no
 
 %track
     prog fetchmail = {
-        version   = %{version}
-        url       = http://www.catb.org/~esr/fetchmail/
-        regex     = fetchmail-(__VER__)\.tar\.gz
+        version   = %{V_dist}
+        url       = http://download.berlios.de/fetchmail/
+        regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q
+    %setup -q -n fetchmail-%{V_dist}
     %patch -p0
-
-    #   upgrade config scripts for better platform support
-    %{l_prefix}/bin/config install
-
-    #   don't outguess configure parameters
-    %{l_shtool} subst \
-        -e 's;test -r $with_ssl/include/openssl/ssl.h;false;' \
-        -e 's;test -r /usr/include/ssl/ssl.h;false;' \
-        -e '/^#define PID_DIR /s;\$dir;%{l_prefix}/var/fetchmail;' \
-        configure
 
 %build
     CC="%{l_cc}" \
@@ -111,6 +111,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE rc.fetchmail} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+%if "%{with_conf}" != "yes"
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/fetchmailconf
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/fetchmailconf.1
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python
+%endif
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
