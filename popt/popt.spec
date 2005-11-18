@@ -61,6 +61,7 @@ AutoReqProv:  no
 
 %track
     prog popt = {
+        comment   = "rse: 1.10.3 has lots of files missing (depcomp, install.sh, ltmain, etc)"
         version   = %{V_popt}
         url       = ftp://jbj.org/pub/rpm-%{V_rpm}/
         regex     = popt-(__VER__)\.tar\.gz
