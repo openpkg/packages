@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20051116
+Release:      20051120
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1217,6 +1217,12 @@ AutoReqProv:  no
          %{SOURCE apache.sh} \
          $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
 
+%if "%{with_mod_fastcgi}" == "yes"
+    #   provide mod_fastcgi IPC directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/fastcgi
+%endif
+
 %if "%{with_mod_perl}" == "yes"
     #   cleanup for mod_perl
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/perl
@@ -1290,6 +1296,9 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/apache/ssl.csr/*.csr' \
         '%config %{l_prefix}/etc/apache/ssl.key/*.key' \
         '%config %{l_prefix}/etc/apache/ssl.prm/*.prm' \
+%endif
+%if "%{with_mod_fastcgi}" == "yes"
+        '%attr(750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/fastcgi' \
 %endif
         '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base'
 

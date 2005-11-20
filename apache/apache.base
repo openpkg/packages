@@ -215,6 +215,15 @@ DefaultType text/plain
     </Directory>
 </IfModule>
 
+#   mod_fastcgi support
+<IfModule mod_fastcgi.c>
+    FastCgiIpcDir "@l_prefix@/var/apache/fastcgi"
+    <Files ~ "\.fcgi$">
+        SetHandler fastcgi-script
+        Options    +ExecCGI
+    </Files>
+</IfModule>
+
 #   mod_perl support
 <IfModule mod_perl.c>
     #   default initializations
