@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.42.2
-Release:      20050914
+Version:      0.43
+Release:      20051120
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtkmm, xft, gc, perl-xml
-PreReq:       OpenPKG, openpkg >= 20040130, gtkmm, xft
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl-xml
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  glib2, gtk2, gtkmm, xft, gc, libsigcxx
+PreReq:       glib2, gtk2, gtkmm, xft, gc, libsigcxx
 AutoReq:      no
 AutoReqProv:  no
 
