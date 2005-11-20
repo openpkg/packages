@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20051007
+Release:      20051120
 
 #   package options
 %option       with_fsl         yes
@@ -45,7 +45,7 @@ Release:      20051007
 %option       with_rse_cvsuser cvs
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/non-gnu/cvs/cvs-%{V_cvs}.tar.bz2
+Source0:      ftp://ftp.gnu.org/non-gnu/cvs/source/feature/cvs-%{V_cvs}.tar.bz2
 Source1:      ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/cvslock-%{V_cvslock}.tar.gz
 Source2:      rc.cvs
 Source3:      fsl.cvs
@@ -86,7 +86,9 @@ AutoReqProv:  no
     prog cvs = {
         comment   = "rse: new versions require porting of the large RSE patch set by RSE itself"
         version   = %{version}
-        url       = ftp://ftp.gnu.org/non-gnu/cvs/
+        url       = ftp://ftp.gnu.org/non-gnu/cvs/source/feature/
+        regex     = (\d+\.\d+\.\d+)
+        url       = ftp://ftp.gnu.org/non-gnu/cvs/source/feature/__NEWVER__/
         regex     = cvs-(__VER__)\.tar\.bz2
     }
     prog cvs:cvslock = {
