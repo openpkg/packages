@@ -56,6 +56,7 @@
 %define       V_crypt_openssl_x509    0.3.1
 %define       V_crypt_rijndael        0.05
 %define       V_crypt_twofish2        1.01
+%define       V_crypt_ciphersaber     1.00
 %define       V_digest_crc            0.09
 %define       V_string_crc32          1.3
 %define       V_data_uuid             0.11
@@ -71,7 +72,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051116
+Release:      20051120
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
@@ -109,6 +110,7 @@ Source31:     http://www.cpan.org/modules/by-module/Digest/Digest-CRC-%{V_digest
 Source32:     http://www.cpan.org/modules/by-module/Digest/Digest-EMAC-%{V_digest_emac}.tar.gz
 Source33:     http://www.cpan.org/modules/by-module/Digest/Digest-Whirlpool-%{V_digest_whirlpool}.tar.gz
 Source34:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Twofish2-%{V_crypt_twofish2}.tar.gz
+Source35:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CipherSaber-%{V_crypt_ciphersaber}.tar.gz
 Patch0:       perl-crypto.patch
 
 #   build information
@@ -156,6 +158,7 @@ AutoReqProv:  no
     - Crypt::OpenSSL::X509 (%{V_crypt_openssl_x509})
     - Crypt::Rijndael (%{V_crypt_rijndael})
     - Crypt::Twofish2 (%{V_crypt_twofish2})
+    - Crypt::CipherSaber (%{V_crypt_ciphersaber})
     - String::CRC32 (%{V_string_crc32})
     - Data::UUID (%{V_data_uuid})
 
@@ -335,6 +338,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Crypt/
         regex     = Crypt-Twofish2-(__VER__)\.tar\.gz
     }
+    prog perl-crypto:Crypt-CipherSaber = {
+        version   = %{V_crypt_ciphersaber}
+        url       = http://www.cpan.org/modules/by-module/Crypt/
+        regex     = Crypt-CipherSaber-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -372,6 +380,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
     %setup -q -T -D -a 34
+    %setup -q -T -D -a 35
     %patch -p0
 
 %build
@@ -414,6 +423,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE33} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
