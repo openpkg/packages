@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_version  4.3.29
+%define       V_version  4.4.16
 %define       V_revision 0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20051001
+Release:      20051120
 
 #   package options
 %option       with_compat no
@@ -67,13 +67,13 @@ AutoReqProv:  no
 %track
     prog db = {
         version   = %{V_version}
-        url       = http://www.sleepycat.com/download/db/index.shtml
+        url       = http://dev.sleepycat.com/downloads/latestreleases.html
         regex     = db-(__VER__)\.tar\.gz
     }
     prog db:patch = {
         comment   = "thl: change tracking from hardcode to variable once a patch is available"
         version   = 4.3.28
-        url       = http://www.sleepycat.com/download/db/index.shtml
+        url       = http://dev.sleepycat.com/downloads/latestreleases.html
         regex     = patch\.(__VER__\.\d+)\.html
     }
 
