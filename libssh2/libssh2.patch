@@ -1,0 +1,65 @@
+Index: Makefile.in
+--- Makefile.in.orig	2005-07-13 01:46:56 +0200
++++ Makefile.in	2005-11-21 12:32:49 +0100
+@@ -8,7 +8,7 @@
+ 
+ CC = @CC@
+ CFLAGS = -c @CFLAGS@ -Iinclude/ -Wall -g
+-LIBS = -lssh2 -Lsrc/
++LIBS = @LDFLAGS@ -Lsrc -lssh2 -lcrypto -lz -lm
+ INSTALL = @INSTALL@
+ VERSION=@PACKAGE_VERSION@
+ DISTLIB=libssh2-$(VERSION)
+Index: Net-SSH2-0.05/Makefile.PL
+--- Net-SSH2-0.05/Makefile.PL.orig	2005-11-08 06:08:56 +0100
++++ Net-SSH2-0.05/Makefile.PL	2005-11-21 12:33:13 +0100
+@@ -6,8 +6,8 @@
+ use Config;
+ 
+ # override library and include directory here if desired
+-my $lib = '';
+-my $inc = '';
++my $lib = '../src';
++my $inc = '../include';
+ 
+ # try to find libSSH2 if we're not given a location
+ unless($lib and $inc) {
+@@ -35,7 +35,7 @@
+     die "Quitting since I can't find $missing";
+ }
+ 
+-$lib = "-L$lib -lssh2";
++$lib = "-L$lib -lssh2 -lcrypto -lz -lm";
+ $inc = "-I$inc";
+ print "Net::SSH2: using library $lib and include path $inc.\n";
+ 
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2005-07-12 23:46:08 +0200
++++ src/Makefile.in	2005-11-21 12:32:49 +0100
+@@ -7,7 +7,7 @@
+ incldir = @prefix@/include
+ 
+ CC = @CC@
+-CFLAGS = -c @CFLAGS@ -Wall -g -I../include/ -fPIC
++CFLAGS = -c @CFLAGS@ -I../include/
+ LDFLAGS = @LDFLAGS@
+ LIBS = @LIBS@
+ INSTALL = @INSTALL@
+@@ -51,7 +51,7 @@
+ userauth.o: userauth.c
+ 	$(CC) -o userauth.o userauth.c $(CFLAGS) $(LIBS)
+ 
+-all: libssh2.@SHLIB_SUFFIX_NAME@
++all: libssh2.a
+ 
+ libssh2.@SHLIB_SUFFIX_NAME@: $(OBJECTS)
+ 	$(CC) -o libssh2.@SHLIB_SUFFIX_NAME@ $(SHLIB_LDFLAGS) $(OBJECTS) $(LIBS) $(LDFLAGS) @SHLIB_LDFLAGS@
+@@ -60,7 +60,7 @@
+ 	ar q libssh2.a $(OBJECTS)
+ 	@RANLIB@ libssh2.a
+ install: all
+-	$(INSTALL) libssh2.@SHLIB_SUFFIX_NAME@ $(DESTDIR)$(libdir)
++	$(INSTALL) libssh2.a $(DESTDIR)$(libdir)
+ clean:
+ 	rm -f *~ libssh2.a libssh2.@SHLIB_SUFFIX_NAME@ *.o
+ 
