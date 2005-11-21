@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      1.2.2.1
-Release:      20050706
+Version:      1.3.1
+Release:      20051121
 
 #   list of sources
 Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2
@@ -61,6 +61,7 @@ AutoReqProv:  no
 
 %track
     prog scribus = {
+        comment   = "thl/1.3.1: scribus/libpostscript: No such file or directory"
         version   = %{version}
         url       = http://www.scribus.org.uk/modules.php?op=modload&name=Downloads&file=index
         regex     = (\d+\.\d+(\.\d+)*).Release
@@ -84,11 +85,9 @@ AutoReqProv:  no
         scribus/plugins/fontpreview/Makefile.in \
         scribus/plugins/psimport/Makefile.in \
         scribus/libpostscript/Makefile.in \
-        scribus/libpdf/Makefile.in
     %{l_shtool} subst \
         -e 's;\([^=] *\)$(prefix);\1$(DESTDIR)$(prefix);' \
         scribus/libpostscript/Makefile.in \
-        scribus/libpdf/Makefile.in
     %{l_shtool} subst \
         -e 's;\(LIBFREETYPE_LIBS =\).*;\1;' \
         `find . -name Makefile.in -print`
@@ -118,7 +117,7 @@ AutoReqProv:  no
         --with-qt-dir=%{l_prefix} \
         --with-qt-includes=%{l_prefix}/include/qt/ \
         --with-qt-libraries=%{l_prefix}/lib/
-    for buildir in libabout libpdf libpostscript libprefs
+    for buildir in libabout libpostscript libprefs
     do
         ( cd scribus/$buildir
           %{l_make} %{l_mflags -O} AM_LDFLAGS=""

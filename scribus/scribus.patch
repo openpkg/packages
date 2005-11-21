@@ -31,31 +31,21 @@ Index: admin/ltmain.sh
  
  	# Maybe install the static library, too.
  	test -n "$old_library" && staticlibs="$staticlibs $dir/$old_library"
-Index: scribus/scribus.cpp
---- scribus/scribus.cpp.orig	2005-07-02 23:38:36 +0200
-+++ scribus/scribus.cpp	2005-07-06 13:49:35 +0200
-@@ -605,10 +605,10 @@
- 			handler = SIG_DFL;
- 		sigset_t mask;
- 		sigemptyset(&mask);
+Index: scribus/main.cpp
+--- scribus/main.cpp.orig	2005-07-05 08:36:03 +0200
++++ scribus/main.cpp	2005-08-01 13:17:02 +0200
+@@ -80,10 +80,10 @@
+ 		handler = SIG_DFL;
+ 	sigset_t mask;
+ 	sigemptyset(&mask);
 -#ifdef SIGSEGV
--		signal (SIGSEGV, handler);
--		sigaddset(&mask, SIGSEGV);
+-	signal (SIGSEGV, handler);
+-	sigaddset(&mask, SIGSEGV);
 -#endif
 +//#ifdef SIGSEGV
-+//		signal (SIGSEGV, handler);
-+//		sigaddset(&mask, SIGSEGV);
++//	signal (SIGSEGV, handler);
++//	sigaddset(&mask, SIGSEGV);
 +//#endif
  #ifdef SIGFPE
- 		signal (SIGFPE, handler);
- 		sigaddset(&mask, SIGFPE);
-@@ -8157,7 +8157,8 @@
- 	}
- 	*idNr = (*demo1)();
- 	if (*typ < 4)
--		dlclose(mo);
-+//		dlclose(mo);
-+		0;
- 	else
- 	{
- 		dlerror();
+ 	signal (SIGFPE, handler);
+ 	sigaddset(&mask, SIGFPE);
