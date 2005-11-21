@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      Shareware
-Version:      8.1
-Release:      20050522
+Version:      8.4
+Release:      20051121
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/txt2pdf-%{version}.tar.gz
