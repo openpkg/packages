@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 0.9.3
-%define       V_opkg 0.9.3
+%define       V_dist 0.9.4-rc1
+%define       V_opkg 0.9.4rc1
 
 #   package information
 Name:         php-eaccelerator
@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050519
+Release:      20051121
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/eaccelerator/eaccelerator-%{V_dist}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/eaccelerator/eaccelerator-%{V_dist}.tar.bz2
 Patch0:       php-eaccelerator.patch
 
 #   build information
@@ -72,7 +72,7 @@ AutoReqProv:  no
     prog php-eaccelerator = {
         version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/eaccelerator/
-        regex     = eaccelerator-(__VER__)\.tar\.gz
+        regex     = eaccelerator-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
