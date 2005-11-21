@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
-Version:      0.55.3
-Release:      20041105
+Version:      0.57.2
+Release:      20051121
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
@@ -53,6 +53,7 @@ AutoReqProv:  no
 
 %track
     prog synaptic = {
+        comment   = "thl/0.57.2 requires apt with is broken"
         version   = %{version}
         url       = http://savannah.nongnu.org/files/?group=synaptic
         regex     = synaptic-(__VER__)\.tar\.gz

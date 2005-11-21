@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
 Version:      2.6.6
-Release:      20051026
+Release:      20051121
 
 #   package options
 %option       with_gui  yes
@@ -68,6 +68,7 @@ AutoReqProv:  no
 
 %track
     prog mldonkey = {
+        comment   = "thl/2.7.0: Unbound module Printf2"
         version   = %{version}
         url       = http://savannah.nongnu.org/download/mldonkey/
         regex     = mldonkey-(__VER__)\.tar\.bz2

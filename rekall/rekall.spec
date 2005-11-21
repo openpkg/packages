@@ -40,7 +40,7 @@ Class:        JUNK
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050626
+Release:      20051121
 
 #   package options
 %option       with_mysql  no
@@ -71,6 +71,7 @@ AutoReqProv:  no
 
 %track
     prog rekall = {
+        comment   = "thl/2.2.6: requires kde-config"
         version   = %{V_dist}
         url       = http://www.rekallrevealed.org/packages/
         regex     = rekall-(2\.2\.__VER__)\.tar\.gz

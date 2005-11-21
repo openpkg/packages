@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_base}
-Release:      20040920
+Release:      20051121
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2
@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %track
     prog kde-base = {
+        comment   = "thl/3.4.3: requires kde-arts which is currently broken"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+\.\d+)

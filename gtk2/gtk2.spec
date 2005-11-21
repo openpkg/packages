@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20051006
+Release:      20051121
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %track
     prog gtk2 = {
+        comment   = "thl/2.8.7: gtkcalendar.c:676: error: redeclaration of week_start with no linkage"
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
         regex     = (v2\.[2468])

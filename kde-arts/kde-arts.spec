@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20050928
+Release:      20051121
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %track
     prog kde-arts = {
+        comment   = "thl/1.4.3: configure Qt (>= Qt 3.3 and < 4.0) (library qt-mt) not found, although qt-3.3.5 installed"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+(\.\d+)?)
