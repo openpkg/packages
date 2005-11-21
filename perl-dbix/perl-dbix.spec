@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051004
+Release:      20051121
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -116,6 +116,7 @@ AutoReqProv:  no
         regex     = DBIx-DBSchema-(__VER__)\.tar\.gz
     }
     prog perl-dbix:DBIx-SearchBuilder = {
+        comment   = "thl/1.35 build broken, tries to download modules from CPAN"
         version   = %{V_dbix_searchbuilder}
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-SearchBuilder-(__VER__)\.tar\.gz
