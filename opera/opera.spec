@@ -46,7 +46,7 @@ Release:      20051122
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2
-Source1:      ftp://ftp.opera.com/pub/opera/linux/%{V_lnx_comp}/final/en/i386/static/opera-8.50-20050916.1-static-qt.i386-en.tar.bz2
+Source1:      ftp://ftp.opera.com/pub/opera/linux/%{V_lnx_comp}/final/en/i386/static/opera-%{V_lnx_real}-static-qt.i386-en.tar.bz2
 Source2:      ftp://ftp.opera.com/pub/opera/unix/solaris/%{V_sol_comp}/final/en/opera-%{V_sol_real}-static-qt-sol8-sparc-local-en.tar.bz2
 
 #   build information
