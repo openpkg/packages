@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Development
 License:      Development
 Version:      3.0.1
-Release:      20050830
+Release:      20051122
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog valgrind = {
         version   = %{version}
-        url       = http://www.valgrind.org/downloads/source_code.html
+        url       = http://www.valgrind.org/downloads/current.html
         regex     = valgrind-(__VER__)\.tar\.bz2
     }
 
