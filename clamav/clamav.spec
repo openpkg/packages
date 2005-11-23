@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.87.1
-Release:      20051104
+Release:      20051123
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -112,6 +112,7 @@ AutoReqProv:  no
         etc/clamd.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/clamav/
     %{l_shtool} install -c -m 644 \
+        -e 's;^\(Example\);#\1;' \
         -e 's;^#\(DatabaseDirectory\).*;\1 %{l_prefix}/share/clamav;' \
         -e 's;^#\(UpdateLogFile\).*;\1 %{l_prefix}/var/clamav/freshclam.log;' \
         -e 's;^#\(NotifyClamd\).*;\1 %{l_prefix}/etc/clamav/clamd.conf;' \
