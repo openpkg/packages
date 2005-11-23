@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Commercial/Free-Private-Use
 Version:      4.6.2
-Release:      20051020
+Release:      20051123
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz
@@ -106,6 +106,7 @@ AutoReqProv:  no
         -e 's;/usr/local/f-prot/;%{l_prefix}/share/fprot;' \
         -e 's;"unzip;"%{l_prefix}/bin/unzip;g' \
         -e 's;> /dev/null;>/dev/null 2>\&1;g' \
+        -e 's;\(signatureDirectory =\).*;\1 "%{l_prefix}/share/fprot/", 1;' \
         f-prot/tools/check-updates.pl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/f-prot-update
     %{l_shtool} install -c -m 644 \
