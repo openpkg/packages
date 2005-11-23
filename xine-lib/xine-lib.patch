@@ -285,24 +285,6 @@ diff -Nau src/video_out/libdha/libdha.h.orig src/video_out/libdha/libdha.h
  #endif
  
  #ifdef __cplusplus
-Index: src/video_out/video_out_xv.c
-diff -Nau src/video_out/video_out_xv.c.orig src/video_out/video_out_xv.c
---- src/video_out/video_out_xv.c.orig 2004-03-30 08:27:16.000000000 +0200
-+++ src/video_out/video_out_xv.c      2004-03-30 08:30:17.000000000 +0200
-@@ -46,8 +46,12 @@
- 
- #if defined (__SVR4) && defined (__sun)
- # include <sys/int_types.h>
--#else
-+#elif defined (__linux)
- # include <stdint.h>
-+#elif defined (__FreeBSD__)
-+# include <inttypes.h>
-+#else
-+# include<sys/types.h>
- #endif
- 
- #include <sys/types.h>
 Index: src/input/dvb/dmx.h
 diff -Nau src/input/dvb/dmx.h.orig src/input/dvb/dmx.h
 --- src/input/dvb/dmx.h.orig  2004-03-30 09:16:41.000000000 +0200
@@ -437,18 +419,19 @@ diff -Nau src/post/deinterlace/speedy.h.orig src/post/deinterlace/speedy.h
  
  #ifdef __cplusplus
 Index: src/xine-engine/Makefile.in
-diff -Nau src/xine-engine/Makefile.in.orig src/xine-engine/Makefile.in
---- src/xine-engine/Makefile.in.orig	2004-04-29 12:46:23.000000000 +0200
-+++ src/xine-engine/Makefile.in	2004-04-29 12:46:29.000000000 +0200
-@@ -542,7 +542,7 @@
+--- src/xine-engine/Makefile.in.orig	2005-11-15 12:40:21 +0100
++++ src/xine-engine/Makefile.in	2005-11-21 09:51:46 +0100
+@@ -547,8 +547,8 @@
  # FIXME: these are currently unused:
  EXTRA_DIST = lrb.c lrb.h accel_xvmc.h
  @INCLUDED_INTL_TRUE@INCLUDED_INTLLIBS = @INTLLIBS@
--libxine_la_DEPENDENCIES = $(INCLUDED_INTLLIBS) $(XINEUTILS_LIB) $(zlib_dep) \
+-libxine_la_DEPENDENCIES = $(INCLUDED_INTLLIBS) $(XINEUTILS_LIB) \
+-                          $(pthread_dep) $(LIBXINEPOSIX)
 +libxine_la_DEPENDENCIES = $(XINEUTILS_LIB) $(zlib_dep) \
-                           $(dirent_lib) $(pthread_dep) $(LIBXINEPOSIX)
++                          $(dirent_lib) $(pthread_dep) $(LIBXINEPOSIX)
  
  libxine_la_LIBADD = $(THREAD_LIBS) $(DYNAMIC_LD_LIBS) @INTLLIBS@ $(ZLIB_LIBS) \
+ 		    -lm $(XINEUTILS_LIB) $(LIBICONV) $(FT2_LIBS) \
 Index: src/input/input_plugin.h
 diff -Nau src/input/input_plugin.h.orig src/input/input_plugin.h
 --- src/input/input_plugin.h.orig	2004-09-27 00:54:52 +0200
