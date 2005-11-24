@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.22
-Release:      20051111
+Version:      1.23
+Release:      20051124
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
