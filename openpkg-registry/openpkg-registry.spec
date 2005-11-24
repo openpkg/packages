@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
-Version:      0.0.16
-Release:      20051119
+Version:      0.0.24
+Release:      20051124
 
 #   package options
 %option       with_client  yes
@@ -41,6 +41,7 @@ Release:      20051119
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-registry/openpkg-registry-%{version}.tar.gz
+Patch0:       openpkg-registry.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,7 +52,9 @@ PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       perl-dbi::with_dbd_sqlite, perl-dbi::with_dbd_pgsql
 PreReq:       postgresql
 PreReq:       apache::with_mod_perl
-PreReq:       perl-www, perl-xml
+PreReq:       perl-www >= perl-www-5.8.7-20051031
+PreReq:       perl-xml
+#   PreReq:       ase   FIXME production
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -68,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup
+    %patch
 
 %build
 
@@ -97,18 +101,24 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg-registry \
         $RPM_BUILD_ROOT%{l_prefix}/cgi/openpkg-registry \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openpkg-registry/db
+        $RPM_BUILD_ROOT%{l_prefix}/var/openpkg-registry/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openpkg-registry/ui
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         registry-ui.pl \
         $RPM_BUILD_ROOT%{l_prefix}/cgi/openpkg-registry/registry-ui.cgi
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         registry-db.pl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/openpkg-registry-setup
+    #   FIXME development
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        ase.pm \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/openpkg-registry/
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
 %if "%{with_server}" == "yes"
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/openpkg-registry/db' \
+        '%attr(775,%{l_musr},%{l_ngrp}) %dir %{l_prefix}/var/openpkg-registry/ui' \
 %endif
         %ghost %{l_prefix}/etc/openpkg/register.util \
         %ghost %{l_prefix}/etc/openpkg/register.tran \
@@ -133,7 +143,7 @@ AutoReqProv:  no
           echo "     # vi $RPM_INSTALL_PREFIX/etc/apache/apache.conf"
           echo "     # $RPM_INSTALL_PREFIX/etc/rc apache start"
           echo "   and connect with a browser to:"
-          echo " http://127.0.0.1:80/openpkg-cgi/openpkg-registry/registry-ui.cgi"
+          echo "     http://127.0.0.1:80/openpkg-cgi/openpkg-registry/registry-ui.cgi"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
