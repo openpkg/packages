@@ -41,6 +41,7 @@ Release:      20051126
 
 #   package options
 %option       with_calendar      no
+%option       with_sqlite        no
 %option       with_mysql         no
 %option       with_pgsql         no
 %option       with_gd            no
@@ -107,6 +108,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20050615, MTA
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
+%endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -295,16 +300,25 @@ AutoReqProv:  no
         --with-config-file-path=%{l_prefix}/etc/php5 \
         --libdir=%{l_prefix}/lib/php5 \
         --disable-all \
+        --enable-pdo \
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
+%if "%{with_sqlite}" == "yes"
+        --with-sqlite=%{l_prefix} \
+        --with-pdo-sqlite=%{l_prefix} \
+%else
+        --without-sqlite \
+%endif
 %if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
+        --with-pdo-mysql=%{l_prefix} \
 %else
         --without-mysql \
 %endif
 %if "%{with_pgsql}" == "yes"
         --with-pgsql=%{l_prefix} \
+        --with-pdo-pgsql=%{l_prefix} \
 %else
         --without-pgsql \
 %endif
@@ -403,6 +417,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_odbc}" == "yes"
         --with-unixODBC=%{l_prefix} \
+        --with-pdo-odbc=unixODBC,%{l_prefix} \
 %endif
 %if "%{with_mbregex}" == "yes"
         --enable-mbregex \
