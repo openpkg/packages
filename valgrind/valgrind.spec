@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Development
 License:      Development
-Version:      3.0.1
-Release:      20051122
+Version:      3.1.0
+Release:      20051126
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2
