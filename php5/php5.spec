@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_php              5.0.5
-%define       V_php_hardened     5.0.5-0.4.5
+%define       V_php              5.1.0
+%define       V_php_hardened     5.1.0-0.4.6
 
 #   package information
 Name:         php5
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20051103
+Release:      20051126
 
 #   package options
 %option       with_calendar      no
@@ -53,7 +53,6 @@ Release:      20051103
 %option       with_mm            no
 %option       with_pcre          no
 %option       with_ftp           no
-%option       with_oci7          no
 %option       with_oci8          no
 %option       with_freetype      no
 %option       with_gettext       no
@@ -101,8 +100,7 @@ Release:      20051103
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
 Source1:      php.ini
-Patch0:       php5.patch
-Patch1:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
+Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -200,7 +198,7 @@ PreReq:       libmcrypt
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
-%if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
+%if "%{with_oci8}" == "yes"
 BuildPreReq:  oracle
 PreReq:       oracle
 %endif
@@ -245,12 +243,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n php-%{version}
-    #   php5.patch is currently already part of the hardening patch, so
-    #   once it is taken over into the PHP distribution remove the %else clause.
 %if "%{with_hardened}" == "yes"
-    %patch -p1 -P 1
-%else
-    %patch -p0 -P 0
+    %patch -p1
 %endif
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
@@ -281,7 +275,7 @@ AutoReqProv:  no
 %if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
 %endif
-%if "%{with_oci7}" == "yes" || "%{with_oci8}" == "yes"
+%if "%{with_oci8}" == "yes"
     ORACLE_HOME="`%{l_rc} --query oracle_home`"
     export ORACLE_HOME
 %endif
@@ -348,9 +342,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_ftp}" == "yes"
         --enable-ftp \
-%endif
-%if "%{with_oci7}" == "yes"
-        --with-oracle \
 %endif
 %if "%{with_oci8}" == "yes"
         --with-oci8 \
