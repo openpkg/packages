@@ -33,13 +33,20 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.20b
-Release:      20051013
+Release:      20051126
 
 #   package options
-%option       with_pam  no
-%option       with_swat no
-%option       with_acl  no
-%option       with_ldap no
+%option       with_pam   no
+%option       with_swat  no
+%option       with_acl   no
+%option       with_ldap  no
+%option       with_ads   no
+
+#   option sanity
+%if "%{with_ads}" == "yes"
+%undefine     with_ldap
+%define       with_ldap  yes
+%endif
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
@@ -62,6 +69,10 @@ PreReq:       PAM
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
+%endif
+%if "%{with_ads}" == "yes"
+BuildPreReq:  kerberos
+PreReq:       kerberos
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -88,7 +99,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst \
-        -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/\.winbindd;' \
+        -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/.winbindd;' \
         source/nsswitch/winbindd_nss.h
 
 %build
@@ -97,9 +108,13 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     LDFLAGS="%{l_ldflags}"
+    LIBS=""
 %if "%{with_pam}" == "yes"
     CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query pam_incdir`"
     LDFLAGS="$LDFLAGS -L`%{l_rc} --query pam_libdir`"
+%endif
+%if "%{with_ldap}" == "yes"
+    LIBS="$LIBS -lssl -lcrypto"
 %endif
     options=""
     case "%{l_platform -t}" in
@@ -109,7 +124,9 @@ AutoReqProv:  no
     export CFLAGS
     export CPPFLAGS
     export LDFLAGS
+    export LIBS
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/samba \
         --localstatedir=%{l_prefix}/var/samba/run \
@@ -137,6 +154,12 @@ AutoReqProv:  no
         --with-ldap \
 %else
         --without-ldap \
+%endif
+%if "%{with_ads}" == "yes"
+        --with-ads \
+        --with-krb5=%{l_prefix} \
+%else
+        --without-ads \
 %endif
         --with-vfs \
         --disable-pie \
