@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.21
-Release:      20050923
+Release:      20051127
 
 #   package options
 %option       with_fsl    yes
@@ -44,6 +44,8 @@ Release:      20050923
 %option       with_pgsql  no
 %option       with_sqlite no
 %option       with_ntlm   no
+%option       with_otp    no
+%option       with_gss    no
 %option       with_sasldb no
 
 #   list of sources
@@ -83,6 +85,14 @@ PreReq:       postgresql
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
+%endif
+%if "%{with_otp}" == "yes"
+BuildPreReq:  opie
+PreReq:       opie
+%endif
+%if "%{with_gss}" == "yes"
+BuildPreReq:  kerberos
+PreReq:       kerberos
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -124,6 +134,13 @@ AutoReqProv:  no
         saslauthd/configure
 %endif
 
+    #   fix GSS/Kerberos support
+%if "%{with_gss}" == "yes"
+    %{l_shtool} subst \
+        -e 's;\(-lk5crypto\);\1 -lkrb5support;' \
+        configure
+%endif
+
     #   enforce disabled Kerberos 5 support in saslauthd
     echo 'ac_cv_header_krb5_h=no' >config.cache
 
@@ -141,6 +158,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mysql}" == "yes"
     libs="$libs -lz -lm"
+%endif
+%if "%{with_gss}" == "yes"
+    ldflags="$ldflags %{l_ldflags kerberos}"
 %endif
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt" ;;
@@ -178,6 +198,20 @@ AutoReqProv:  no
 %else
         --without-ldap \
 %endif
+%if "%{with_otp}" == "yes"
+        --enable-otp \
+        --with-opie=%{l_prefix} \
+%else
+        --disable-otp \
+        --without-opie \
+%endif
+%if "%{with_gss}" == "yes"
+        --enable-gssapi \
+        --with-gss_impl=mit \
+%else
+        --disable-gssapi \
+        --without-gss_impl \
+%endif
 %if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_pgsql}" == "yes"
         --enable-sql \
 %if "%{with_mysql}" == "yes"
@@ -210,10 +244,7 @@ AutoReqProv:  no
         --disable-java \
         --disable-sample \
         --disable-krb4 \
-        --disable-gssapi \
-        --disable-otp \
-        --without-des \
-        --without-opie
+        --without-des
 
     #   post adjustment: trust me, libtool, I know what I am doing
     %{l_shtool} subst \
