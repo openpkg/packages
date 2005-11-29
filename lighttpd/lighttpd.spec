@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      1.4.8
-Release:      20051124
+Release:      20051129
 
 #   package options
 %option       with_fsl    yes

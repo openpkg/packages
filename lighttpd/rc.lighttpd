@@ -26,8 +26,10 @@
     }
 
 %status -u @l_susr@ -o
-    lighttpd_usable="unknown"
+    lighttpd_usable="no"
     lighttpd_active="no"
+    @l_prefix@/sbin/lighttpd -f $lighttpd_conffile -t >/dev/null 2>&1 && \
+        lighttpd_usable="yes"
     rcService lighttpd enable yes && \
         lighttpd_signal 0 && lighttpd_active="yes"
     echo "lighttpd_enable=\"$lighttpd_enable\""
