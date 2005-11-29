@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
 Version:      0.2.1
-Release:      20051128
+Release:      20051129
 
 #   package options
 %option       with_client  yes
@@ -120,10 +120,10 @@ AutoReqProv:  no
         '%attr(700,%{l_rusr},%{l_rgrp}) %dir %{l_prefix}/var/openpkg-registry/db' \
         '%attr(775,%{l_musr},%{l_ngrp}) %dir %{l_prefix}/var/openpkg-registry/ui' \
 %endif
-        %ghost %{l_prefix}/etc/openpkg/register.util \
-        %ghost %{l_prefix}/etc/openpkg/register.tran \
-        %ghost %{l_prefix}/etc/openpkg/register.prep \
-        %config %{l_prefix}/etc/openpkg/register.conf
+        '%ghost %{l_prefix}/etc/openpkg/register.util' \
+        '%ghost %{l_prefix}/etc/openpkg/register.tran' \
+        '%ghost %{l_prefix}/etc/openpkg/register.prep' \
+        '%config %{l_prefix}/etc/openpkg/register.conf'
 
 %files -f files
 
