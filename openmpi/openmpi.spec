@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        System
 License:      BSD-style
 Version:      1.0
-Release:      20051120
+Release:      20051129
 
 #   package options
 %option       with_cxx     yes
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog openmpi = {
         version   = %{version}
         url       = http://www.open-mpi.org/software/
-        regex     = openmpi-(__VER__)\.tar\.bz2
+        regex     = openmpi-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
 %prep
