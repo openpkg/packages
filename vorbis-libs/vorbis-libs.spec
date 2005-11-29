@@ -25,8 +25,8 @@
 #   package version
 %define       V_whole     1.1.1
 %define       V_libao     0.8.6
-%define       V_libogg    1.1.2
-%define       V_libvorbis 1.1.1
+%define       V_libogg    1.1.3
+%define       V_libvorbis 1.1.2
 
 #   package information
 Name:         vorbis-libs
@@ -39,12 +39,13 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20050627
+Release:      20051129
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/ao/libao-%{V_libao}.tar.gz
 Source1:      http://downloads.xiph.org/releases/ogg/libogg-%{V_libogg}.tar.gz
 Source2:      http://downloads.xiph.org/releases/vorbis/libvorbis-%{V_libvorbis}.tar.gz
+Patch0:       vorbis-libs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,6 +79,7 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0
 
 %build
     #   build libao
