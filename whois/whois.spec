@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      GPL
-Version:      4.7.8
-Release:      20050916
+Version:      4.7.9
+Release:      20051129
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n whois-4.7.7
+    %setup -q
     %{l_shtool} subst \
         -e 's;^OPTS[ 	]*:*=.*$;OPTS=;' \
         Makefile
