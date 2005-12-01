@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_atk         1.10.1
+%define       V_atk         1.10.3
 %define       V_glib_major  2.8
 %define       V_gtk_major   2.8
 
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20050820
+Release:      20051201
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2
