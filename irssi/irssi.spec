@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  0.8.10-rc7
-%define       V_opkg  0.8.10rc7
+%define       V_dist  0.8.10-rc8
+%define       V_opkg  0.8.10rc8
 
 #   package information
 Name:         irssi
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051109
+Release:      20051201
 
 #   package options
 %option       with_perl  yes
