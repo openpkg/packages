@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      5.5.12
-Release:      20051007
+Version:      5.5.13
+Release:      20051201
 
 #   package options
 %option       with_eapi  no
 
 #   list of sources
-Source0:      http://www.apache.org/dist/jakarta/tomcat-5/v%{version}/src/apache-tomcat-%{version}-src.tar.gz
+Source0:      http://www.apache.org/dist/tomcat/tomcat-5/v%{version}/src/apache-tomcat-%{version}-src.tar.gz
 Source1:      tomcat-adapter.conf
 
 #   build information
@@ -70,7 +70,7 @@ AutoReqProv:  no
     %setup -q -n apache-tomcat-%{version}-src
 
 %build
-    ( cd jakarta-tomcat-connectors/jk/native
+    ( cd connectors/jk/native
       sh buildconf.sh
       ./configure \
           --prefix=%{l_prefix} \
@@ -100,7 +100,7 @@ AutoReqProv:  no
 
     #   install mod_jk DSO
     %{l_shtool} install -c -m 755 \
-        jakarta-tomcat-connectors/jk/native/apache-1.3/mod_jk.so.0 \
+        connectors/jk/native/apache-1.3/mod_jk.so.0 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter/mod_jk.so
 
     #   determine installation files
