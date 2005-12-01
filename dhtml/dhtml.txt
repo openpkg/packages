@@ -1,0 +1,48 @@
+
+To use these JavaScript libraries...
+
+1. In the Apache webserver configuration:
+
+   Alias /dhtml <prefix>/share/dhtml
+
+2. In your HTML code:
+
+   - for Prototype:
+     <script type="text/javascript" src="/dhtml/prototype/prototype.js"></script>
+
+   - for Rico/Prototype:
+     <script type="text/javascript" src="/dhtml/prototype/prototype.js"></script>
+     <script type="text/javascript" src="/dhtml/rico/rico.js"></script>
+
+   - for Scriptaculous (notice that it uses a different prototype.js!):
+     <script type="text/javascript" src="/dhtml/scriptaculous/prototype.js"></script>
+     <script type="text/javascript" src="/dhtml/scriptaculous/scriptaculous.js"></script>
+
+   - for IE7:
+     <!--[if lt IE 7]>
+     <script type="text/javascript">IE7_PNG_SUFFIX = "-T.png";</script>
+     <script type="text/javascript" src="/dhtml/ie7/ie7-standard-p.js"></script>
+     <![endif]-->
+
+   - for DHTML mktree:
+     <link rel="stylesheet" href="/dhtml/mktree/mktree.css" />
+     <script type="text/javascript" src="/dhtml/mktree/mktee.js"></script>
+
+   - for TinyMCE:
+     <script type="text/javascript" src="/dhtml/tinymce/tiny_mce_src.js"></script>
+
+   - for DOL:
+     <script type="text/javascript" src="/dhtml/dol/dol.js"></script>
+
+   - for OS3Grid:
+     <link type="text/css" rel="stylesheet" href="/dhtml/os3grid/os3grid.css"/>
+     <script type="text/javascript" src="/dhtml/os3grid/os3grid.js"></script>
+
+   - for Tool-Man:
+     <script type="text/javascript" src="/dhtml/toolman/core.js"></script>         
+     <script type="text/javascript" src="/dhtml/toolman/events.js"></script>       
+     <script type="text/javascript" src="/dhtml/toolman/css.js"></script>          
+     <script type="text/javascript" src="/dhtml/toolman/coordinates.js"></script>  
+     <script type="text/javascript" src="/dhtml/toolman/drag.js"></script>         
+     <script type="text/javascript" src="/dhtml/toolman/dragsort.js"></script>     
+
