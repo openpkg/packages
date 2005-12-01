@@ -232,15 +232,3 @@ Index: Net-Pcap-0.10/Pcap.xs
  
  #ifdef _WINPCAP
  #include <Win32-Extensions.h>
-Index: Net-Server-0.88/lib/Net/Server.pm
---- Net-Server-0.88/lib/Net/Server.pm.orig	2005-06-21 23:16:03 +0200
-+++ Net-Server-0.88/lib/Net/Server.pm	2005-11-02 11:37:05 +0100
-@@ -423,7 +423,7 @@
-     $self->log(1,"User Not Defined.  Defaulting to EUID '$>'\n");
-     $prop->{user}  = $>;
-   }else{
--    if( $prop->{user} =~ /^(\w+)$/ ){
-+    if( $prop->{user} =~ /^([\w-]+)$/ ){
-       $prop->{user} = eval{ get_uid( $1 ) };
-       $self->fatal( $@ ) if $@;
-     }else{
