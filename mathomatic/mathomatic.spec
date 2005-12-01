@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Algorithm
 License:      Open Source
-Version:      12.5.2
-Release:      20051122
+Version:      12.5.3
+Release:      20051201
 
 #   list of sources
-Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tgz
+Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
 Patch0:       mathomatic.patch
 
 #   build information
