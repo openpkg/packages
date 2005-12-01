@@ -29,7 +29,7 @@
 %define       V_digest_sha            5.31
 %define       V_digest_md2            2.03
 %define       V_digest_md4            1.5
-%define       V_digest_md5            2.35
+%define       V_digest_md5            2.36
 %define       V_digest_hmac           1.01
 %define       V_digest_emac           1.2
 %define       V_digest_whirlpool      1.0.3
