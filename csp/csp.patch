@@ -1,6 +1,17 @@
+Index: CSP.pm
+--- CSP.pm.orig	2005-09-22 18:02:58 +0200
++++ CSP.pm	2005-12-01 20:17:55 +0100
+@@ -151,7 +151,6 @@
+ 		my $expr = $1;
+ 		
+ 		$expr =~ s/%{([A-Za-z0-9_\.]+)}/\$vars->{$1}/g;
+-	        warn "EXPR: \"".$expr."\"\n";
+ 		my $result = eval $expr;
+ 		$self->die("$@") if $@;
+ 		$ctx->push($result);
 Index: ca/etc/extensions.conf
 --- ca/etc/extensions.conf.orig	2005-09-22 18:12:05 +0200
-+++ ca/etc/extensions.conf	2005-09-22 20:43:38 +0200
++++ ca/etc/extensions.conf	2005-12-01 20:17:41 +0100
 @@ -75,11 +75,10 @@
  [certpolicy]
  
@@ -16,7 +27,7 @@ Index: ca/etc/extensions.conf
  
 Index: csp
 --- csp.orig	2005-06-02 18:40:20 +0200
-+++ csp	2005-09-22 20:43:38 +0200
++++ csp	2005-12-01 20:17:41 +0100
 @@ -1,9 +1,14 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
