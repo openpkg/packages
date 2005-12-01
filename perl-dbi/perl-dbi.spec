@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl            5.8.7
-%define       V_dbi             1.48
+%define       V_dbi             1.49
 %define       V_sql_statement   1.14
 %define       V_sql_abstract    1.20
 %define       V_sql_routine     0.70.3
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051113
+Release:      20051201
 
 #   package options
 %option       with_dbd_sqlite  no
