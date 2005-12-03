@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      GPL
-Version:      4.7.9
-Release:      20051129
+Version:      4.7.10
+Release:      20051203
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
