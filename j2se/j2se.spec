@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_openpkg 1.5.0.05
-%define       V_sunjava 1_5_0_05
-%define       V_filesys 1.5.0_05
+%define       V_openpkg 1.5.0.06
+%define       V_sunjava 1_5_0_06
+%define       V_filesys 1.5.0_06
 %define       V_sunsupp 1_5_0
 %define       V_basever 1.5.0
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050916
+Release:      20051203
 
 #   package options
 %option       with_demo     no
