@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20040528
+Release:      20051204
 
 #   build information
 Prefix:       %{l_prefix}
@@ -44,6 +44,7 @@ PreReq:       clamav
 PreReq:       uvscan
 PreReq:       sav
 PreReq:       fprot
+PreReq:       bdc
 AutoReq:      no
 AutoReqProv:  no
 
@@ -53,7 +54,11 @@ AutoReqProv:  no
     with antivirus scanners are available on a particular platform.
 
     It references the following packages:
-    clamav, uvscan, sav, fprot
+    - clamav (Clam Anti-Virus)
+    - uvscan (McAfee Anti-Virus)
+    - sav    (Sophos Anti-Virus)
+    - fprot  (F-Prot Anti-Virus)
+    - bdc    (Bitdefender Anti-Virus)
 
 %track
     prog meta-antivirus = {
