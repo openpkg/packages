@@ -17,6 +17,12 @@
     apache_err_numfiles="10"
     apache_err_minsize="1M"
     apache_err_complevel="9"
+    apache_ssl_files="@l_prefix@/var/apache/log/ssl.log"
+    apache_ssl_prolog="true"
+    apache_ssl_epilog="true"
+    apache_ssl_numfiles="10"
+    apache_ssl_minsize="1M"
+    apache_ssl_complevel="9"
 
 %common
     apache_pidfile="@l_prefix@/var/apache/run/apache.pid"
@@ -80,5 +86,13 @@
             -P "${apache_err_prolog}" \
             -E "${apache_err_epilog} && rc apache reload" \
             $apache_err_files
+    fi
+    if [ ".$apache_ssl_files" != . ]; then
+        shtool rotate -f \
+            -n ${apache_ssl_numfiles} -s ${apache_ssl_minsize} -d \
+            -z ${apache_ssl_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+            -P "${apache_ssl_prolog}" \
+            -E "${apache_ssl_epilog} && rc apache reload" \
+            $apache_ssl_files
     fi
 
