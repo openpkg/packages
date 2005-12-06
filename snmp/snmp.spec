@@ -36,14 +36,15 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.2.2
-Release:      20051129
+Release:      20051206
 
 #   package options
-%option       with_fsl        yes
-%option       with_perl       no
-%option       with_mib_host   no
-%option       with_mib_smux   no
-%option       with_mib_tables no
+%option       with_fsl          yes
+%option       with_perl         no
+%option       with_mib_host     no
+%option       with_mib_smux     no
+%option       with_mib_tables   no
+%option       with_mib_sendmail no
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
@@ -138,6 +139,9 @@ AutoReqProv:  no
 %if "%{with_mib_smux}" == "yes"
     mibs="$mibs smux"
 %endif
+%if "%{with_mib_sendmail}" == "yes"
+    mibs="$mibs mibII/mta_sendmail"
+%endif
 
     #   use correct libraries for platform
     case "%{l_platform -t}" in
@@ -157,7 +161,7 @@ AutoReqProv:  no
         --with-openssl=%{l_prefix} \
         --enable-silent-libtool \
         --disable-shared \
-%if "%{with_mib_host}" == "yes" || "%{with_mib_smux}" == "yes"
+%if "%{with_mib_host}" == "yes" || "%{with_mib_smux}" == "yes" || "%{with_mib_sendmail}" == "yes"
         --with-mib-modules="$mibs" \
 %endif
 %if "%{with_mib_tables}" == "no"
