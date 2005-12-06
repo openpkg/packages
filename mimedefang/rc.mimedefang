@@ -5,6 +5,7 @@
 
 %config
     mimedefang_enable="$openpkg_rc_def"
+    mimedefang_flags="-X"
     mimedefang_filter="@l_prefix@/etc/mimedefang/mimedefang-filter"
     mimedefang_mx_socket="@l_prefix@/var/mimedefang/mimedefang-multiplexor.sock"
     mimedefang_socket="@l_prefix@/var/mimedefang/mimedefang.sock"
@@ -66,7 +67,7 @@
         -P $mimedefang_pidfile \
         -m $mimedefang_mx_socket \
         -p $mimedefang_socket \
-        -X
+        $mimedefang_flags
 
 %stop -u @l_rusr@
     rcService mimedefang enable yes || exit 0
