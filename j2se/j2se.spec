@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20051203
+Release:      20051206
 
 #   package options
 %option       with_demo     no
@@ -105,7 +105,7 @@ Conflicts:    j2se14
     cryptfile="%{SOURCE jce_policy-%{V_sunsupp}.zip}"
     pkgdir="%{V_filesys}"
     case "%{l_platform -t}" in
-        i?86-linux2.[2-6]* | i?86-freebsd[45]* )
+        i?86-linux2.[2-6]* | i?86-freebsd[456]* )
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="jdk%{V_filesys}"
             ;;
@@ -137,7 +137,7 @@ Conflicts:    j2se14
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
         HOME=$RPM_BUILD_ROOT%{l_prefix}/libexec/j2se
         case "%{l_platform -t}" in
-            i?86-linux2.[2-6]* | i?86-freebsd[45]* )
+            i?86-linux2.[2-6]* | i?86-freebsd[456]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
             sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
