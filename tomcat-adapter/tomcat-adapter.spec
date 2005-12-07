@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
-Version:      5.5.13
-Release:      20051201
+Version:      5.5.14
+Release:      20051207
 
 #   package options
 %option       with_eapi  no
