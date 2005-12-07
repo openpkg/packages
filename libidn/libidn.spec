@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.6.0
-Release:      20051203
+Release:      20051207
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
