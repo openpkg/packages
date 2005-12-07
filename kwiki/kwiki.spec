@@ -42,7 +42,7 @@
 %define       V_kwiki_gdgraphgenerator      0.04
 %define       V_kwiki_googlelink            0.01
 %define       V_kwiki_icons_crystal         0.12
-%define       V_kwiki_icons_gnome           0.14
+%define       V_kwiki_icons_gnome           0.15
 %define       V_kwiki_image                 0.01
 %define       V_kwiki_mindmap               0.09
 %define       V_kwiki_newpage               0.12
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20051114
+Release:      20051207
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
