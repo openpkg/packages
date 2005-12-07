@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.5.7
-Release:      20051113
+Release:      20051207
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
