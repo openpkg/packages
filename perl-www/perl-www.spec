@@ -26,7 +26,7 @@
 %define       V_perl                                  5.8.7
 %define       V_libwww_perl                           5.804
 %define       V_uri                                   1.35
-%define       V_cgi                                   3.13
+%define       V_cgi                                   3.15
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            0.077
