@@ -1,0 +1,53 @@
+Index: lib/stdfns.c
+--- lib/stdfns.c.orig	2005-12-07 04:09:46 +0100
++++ lib/stdfns.c	2005-12-08 20:03:28 +0100
+@@ -24,6 +24,7 @@
+  */
+ 
+ #include "libdefs.h"
++#include <limits.h>
+ 
+ /**
+  * Some of these are wrappers. The idea is to eventually produce an extremely
+@@ -184,11 +185,11 @@
+ 		{
+ 			return(0);
+ 		}
+-		return(-MAXINT);
++		return(-INT_MAX);
+ 	}
+ 	if (s2 == NULL)
+ 	{
+-		return(MAXINT);
++		return(INT_MAX);
+ 	}
+ 
+ 	return(memcmp(s1, s2, n));
+@@ -305,11 +306,11 @@
+ 		{
+ 			return(0);
+ 		}
+-		return(-MAXINT);
++		return(-INT_MAX);
+ 	}
+ 	if (src2 == NULL)
+ 	{
+-		return(MAXINT);
++		return(INT_MAX);
+ 	}
+ 	return(strcmp((char *) src1, (char *) src2));
+ }
+@@ -328,11 +329,11 @@
+ 		{
+ 			return(0);
+ 		}
+-		return(-MAXINT);
++		return(-INT_MAX);
+ 	}
+ 	if (src2 == NULL)
+ 	{
+-		return(MAXINT);
++		return(INT_MAX);
+ 	}
+ 	return(strncmp((char *) src1, (char *) src2, n));
+ }

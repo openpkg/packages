@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      0.9.2
-Release:      20050113
+Version:      0.9.3
+Release:      20051208
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
+Patch0:       mhash.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
