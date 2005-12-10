@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      4.30
-Release:      20051129
+Release:      20051210
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog p7zip = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/p7zip/
-        regex     = p7zip_(__VER__)_src\.tar\.bz2
+        regex     = p7zip_(__VER__)_src_all\.tar\.bz2
     }
 
 %prep
