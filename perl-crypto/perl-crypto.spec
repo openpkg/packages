@@ -37,7 +37,7 @@
 %define       V_crypt_enigma          1.3
 %define       V_crypt_unixcrypt       1.0
 %define       V_crypt_passwdmd5       1.3
-%define       V_crypt_des             2.03
+%define       V_crypt_des             2.05
 %define       V_crypt_des_ede3        0.01
 %define       V_crypt_rc4             2.02
 %define       V_crypt_rc5             2.00
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051204
+Release:      20051210
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
