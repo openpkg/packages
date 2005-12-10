@@ -72,3 +72,72 @@ Index: mono/mini/mini-x86.c
  /*
   * mono_arch_get_argument_info:
   * @csig:  a method signature
+Index: support/stdio.c
+--- support/stdio.c.orig	2005-10-14 13:58:02 +0200
++++ support/stdio.c	2005-11-10 08:05:13 +0100
+@@ -141,14 +141,14 @@
+ Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
+ {
+ 	mph_return_if_size_t_overflow (size);
+-	return setvbuf (stream, (char *) buf, mode, (size_t) size);
++	return setvbuf ((FILE *)stream, (char *) buf, mode, (size_t) size);
+ }
+ 
+ int 
+ Mono_Posix_Stdlib_setbuf (void* stream, void* buf)
+ {
+ 	errno = 0;
+-	setbuf (stream, buf);
++	setbuf ((FILE *)stream, buf);
+ 	return errno == 0 ? 0 : -1;
+ }
+ 
+@@ -157,13 +157,13 @@
+ {
+ 	mph_return_if_long_overflow (offset);
+ 
+-	return fseek (stream, offset, origin);
++	return fseek ((FILE *)stream, offset, origin);
+ }
+ 
+ gint64
+ Mono_Posix_Stdlib_ftell (void* stream)
+ {
+-	return ftell (stream);
++	return ftell ((FILE *)stream);
+ }
+ 
+ void*
+@@ -176,20 +176,20 @@
+ gint32
+ Mono_Posix_Stdlib_fgetpos (void* stream, void *pos)
+ {
+-	return fgetpos (stream, (fpos_t*) pos);
++	return fgetpos ((FILE *)stream, (fpos_t*) pos);
+ }
+ 
+ gint32
+ Mono_Posix_Stdlib_fsetpos (void* stream, void *pos)
+ {
+-	return fsetpos (stream, (fpos_t*) pos);
++	return fsetpos ((FILE *)stream, (fpos_t*) pos);
+ }
+ 
+ int
+ Mono_Posix_Stdlib_rewind (void* stream)
+ {
+ 	errno = 0;
+-	rewind (stream);
++	rewind ((FILE *)stream);
+ 	return errno == 0 ? 0 : -1;
+ }
+ 
+@@ -197,7 +197,7 @@
+ Mono_Posix_Stdlib_clearerr (void* stream)
+ {
+ 	errno = 0;
+-	clearerr (stream);
++	clearerr ((FILE *)stream);
+ 	return errno == 0 ? 0 : -1;
+ }
+ 

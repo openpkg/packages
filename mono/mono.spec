@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.1
-%define       V_minor 9.2
+%define       V_minor 10.1
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051121
+Release:      20051210
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono-%{V_major}/mono-%{version}.tar.gz
@@ -64,7 +64,6 @@ Conflicts:    pnet
 
 %track
     prog mono = {
-        comment   = "thl/1.1.10: stdio.c:200: error: request for member _flags in something not a structure or union"
         version   = %{version}
         url       = http://go-mono.com/sources/
         regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.gz
