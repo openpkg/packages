@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SGML
 License:      LGPL
 Version:      1.1.15
-Release:      20050905
+Release:      20051212
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt-%{version}.tar.gz
