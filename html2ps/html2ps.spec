@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      1.0b4
-Release:      20050305
+Version:      1.0b5
+Release:      20051212
 
 #   list of sources
 Source0:      http://user.it.uu.se/~jan/html2ps-%{version}.tar.gz
