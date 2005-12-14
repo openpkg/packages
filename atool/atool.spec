@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      0.31.0
-Release:      20050809
+Version:      0.32.0
+Release:      20051214
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/atool/atool-%{version}.tar.gz
+Source0:      http://download.savannah.nongnu.org/releases/atool/atool-%{version}.tar.gz
 Patch0:       atool.patch
 
 #   build information
