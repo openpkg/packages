@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.0
+%define       V_minor 1
+
 #   package information
 Name:         openmpi
 Summary:      Message Passing Interface (MPI) Toolkit
@@ -32,15 +36,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      BSD-style
-Version:      1.0
-Release:      20051129
+Version:      %{V_major}.%{V_minor}
+Release:      20051214
 
 #   package options
 %option       with_cxx     yes
 %option       with_fortran yes
 
 #   list of sources
-Source0:      http://www.open-mpi.org/software/v%{version}/downloads/openmpi-%{version}.tar.bz2
+Source0:      http://www.open-mpi.org/software/v%{V_major}/downloads/openmpi-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
