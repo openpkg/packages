@@ -88,3 +88,44 @@ Index: apache_1.3.34/src/main/util_script.c
      if (!(env_path = ap_pstrdup(r->pool, getenv("PATH")))) {
  	env_path = DEFAULT_PATH;
      }
+
+-----------------------------------------------------------------------------
+
+Security Fix (CVE-2005-3352)
+
+Index: apache_1.3.34/src/main/util.c
+--- apache_1.3.34/src/main/util.c.orig	2004-11-24 20:10:19 +0100
++++ apache_1.3.34/src/main/util.c	2005-12-14 21:06:57 +0100
+@@ -1722,6 +1722,8 @@
+ 	    j += 3;
+ 	else if (s[i] == '&')
+ 	    j += 4;
++	else if (s[i] == '"')
++	    j += 5;
+ 
+     if (j == 0)
+ 	return ap_pstrndup(p, s, i);
+@@ -1740,6 +1742,10 @@
+ 	    memcpy(&x[j], "&amp;", 5);
+ 	    j += 4;
+ 	}
++	else if (s[i] == '"') {
++	    memcpy(&x[j], "&quot;", 6);
++	    j += 5;
++	}
+ 	else
+ 	    x[j] = s[i];
+ 
+Index: apache_1.3.34/src/modules/standard/mod_imap.c
+--- apache_1.3.34/src/modules/standard/mod_imap.c.orig	2004-11-24 20:10:19 +0100
++++ apache_1.3.34/src/modules/standard/mod_imap.c	2005-12-14 21:06:57 +0100
+@@ -328,7 +328,7 @@
+     if (!strcasecmp(value, "referer")) {
+         referer = ap_table_get(r->headers_in, "Referer");
+         if (referer && *referer) {
+-	    return ap_pstrdup(r->pool, referer);
++	    return ap_escape_html(r->pool, referer);
+         }
+         else {
+ 	    /* XXX:  This used to do *value = '\0'; ... which is totally bogus
+
