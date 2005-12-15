@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.1.10
-Release:      20051014
+Release:      20051215
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/freetype/freetype-%{version}.tar.gz
