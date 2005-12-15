@@ -25,7 +25,7 @@
 #   package versions
 %define       V_engine      4.32
 %define       V_engine_comp 432
-%define       V_datfiles    4640
+%define       V_datfiles    4650
 
 #   package information
 Name:         uvscan
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20051201
+Release:      20051215
 
 #   list of sources
 Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
