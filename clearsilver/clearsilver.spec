@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Web
 License:      Neotonic ClearSilver License and others
-Version:      0.10.1
-Release:      20050729
+Version:      0.10.2
+Release:      20051215
 
 #   package options
 %option       with_perl           yes
