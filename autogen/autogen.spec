@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      5.7.3
-Release:      20051009
+Version:      5.8
+Release:      20051216
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
-Patch0:       autogen.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +67,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     case "%{l_platform -t}" in
         *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
     esac
