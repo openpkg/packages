@@ -10,8 +10,8 @@ To use these JavaScript libraries...
    - for Prototype:
      <script type="text/javascript" src="/dhtml/prototype/prototype.js"></script>
 
-   - for Rico/Prototype:
-     <script type="text/javascript" src="/dhtml/prototype/prototype.js"></script>
+   - for Rico/Prototype (notice that it uses a different prototype.js!):
+     <script type="text/javascript" src="/dhtml/rico/prototype.js"></script>
      <script type="text/javascript" src="/dhtml/rico/rico.js"></script>
 
    - for Scriptaculous (notice that it uses a different prototype.js!):
