@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.4.2
-Release:      20050727
+Release:      20051216
 
 #   package options
 %option       with_idea  no
@@ -42,6 +42,7 @@ Release:      20050727
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
 Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
+Patch0:       gnupg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +75,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 %if "%{with_idea}" == "yes"
     %{l_gzip} -d -c %{SOURCE idea.c.gz} >cipher/idea.c
 %endif
