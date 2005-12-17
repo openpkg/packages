@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.2.11
-Release:      20050725
+Release:      20051217
 
 #   package options
 %option       with_cgi  no
@@ -92,6 +92,8 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --disable-shared \
+        --disable-tcl \
+        --disable-python \
         --enable-local-libpng \
         --enable-local-zlib \
 %if "%{with_cgi}" == "yes"
