@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20051006
+Release:      20051218
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog freeradius = {
         version   = %{V_real}
         url       = ftp://ftp.freeradius.org/pub/radius/
-        regex     = freeradius-(__VER__)\.tar\.gz
+        regex     = freeradius-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
@@ -81,7 +81,11 @@ AutoReqProv:  no
 %build
     #   configure package
     CC="%{l_cc}" \
+<<<<<<< freeradius.spec
+    CFLAGS="-I`pwd`/src/include %{l_cflags -O} %{l_cppflags}" \
+=======
     CFLAGS="%{l_cflags -O} -I`pwd`/src/include %{l_cppflags}" \
+>>>>>>> 1.15
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-llber" \
