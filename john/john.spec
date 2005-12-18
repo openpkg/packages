@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.6.39
-Release:      20050913
+Version:      1.6.40
+Release:      20051218
 
 #   list of sources
 Source0:      http://www.openwall.com/john/c/john-%{version}.tar.gz
@@ -69,8 +69,8 @@ AutoReqProv:  no
     ( cd src
       platform="generic"
       case "%{l_platform -t}" in
-          i?86-freebsd* ) platform="freebsd-x86-any-elf" ;;
-          i?86-linux*   ) platform="linux-x86-any-elf"   ;;
+          i?86-freebsd* ) platform="freebsd-x86-any"     ;;
+          i?86-linux*   ) platform="linux-x86-any"       ;;
           sun4u-sunos*  ) platform="solaris-sparc64-gcc" ;;
       esac
       %{l_make} %{l_mflags} $platform CC="%{l_cc}"
