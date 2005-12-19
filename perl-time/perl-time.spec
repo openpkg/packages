@@ -26,7 +26,7 @@
 %define       V_perl               5.8.7
 %define       V_time_date          1.1301
 %define       V_time_hires         1.86
-%define       V_time_local         1.11
+%define       V_time_local         1.12
 %define       V_date_manip         5.44
 %define       V_date_calc          5.4
 %define       V_class_date         1.1.8
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051218
+Release:      20051219
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
