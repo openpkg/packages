@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  2.8.4
+%define       V_major  2.8.5
 %define       V_minor  final
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20051027
+Release:      20051220
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
