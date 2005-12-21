@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      ISC
-Version:      9.3.1
-Release:      20050923
+Version:      9.3.2
+Release:      20051221
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
