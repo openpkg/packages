@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      8.4.6
-Release:      20050718
+Version:      8.4.7
+Release:      20051221
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bind8/bind-%{version}-src.tar.gz
@@ -44,7 +44,6 @@ Source4:      db.localhost
 Source5:      db.127.0.0
 Source6:      named.conf
 Source7:      rc.bind8
-Patch0:       bind8.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +71,6 @@ Conflicts:    bind, powerdns
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %patch -p0
 
 %build
     cd src
