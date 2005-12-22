@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Database
 License:      LGPL
-Version:      1.8.35
-Release:      20051206
+Version:      1.8.36
+Release:      20051222
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
