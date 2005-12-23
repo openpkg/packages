@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.33
-Release:      20050615
+Release:      20051223
 
 #   package options
-%option       with_xpm  no
+%option       with_xpm         no
+%option       with_fontconfig  no
 
 #   list of sources
 Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
@@ -52,6 +53,10 @@ PreReq:       png, zlib, jpeg, freetype
 %if "%{with_xpm}" == "yes"
 BuildPreReq:  X11, xpm
 PreReq:       X11, xpm
+%endif
+%if "%{with_fontconfig}" == "yes"
+BuildPreReq:  fontconfig, pkgconfig
+PreReq:       fontconfig
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -94,7 +99,11 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags . libpng}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_fontconfig}" == "yes"
+    LIBS="`pkg-config --libs fontconfig` -lm" \
+%else
     LIBS="-lm" \
+%endif
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
@@ -108,8 +117,11 @@ AutoReqProv:  no
         --without-xpm \
 %endif
         --with-png=%{l_prefix} \
-        --with-freetype=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
+        --with-freetype=%{l_prefix} \
+%if "%{with_fontconfig}" == "yes"
+        --with-fontconfig=%{l_prefix} \
+%endif
         --disable-shared
     %{l_shtool} subst -e 's;-LNONE;;' Makefile
     %{l_make} %{l_mflags}
