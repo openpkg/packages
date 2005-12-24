@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.3
-%define       V_minor 9
+%define       V_minor 10
 
 #   package information
 Name:         nano
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051030
+Release:      20051224
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
