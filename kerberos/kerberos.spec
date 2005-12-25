@@ -29,7 +29,7 @@
 #   package information
 Name:         kerberos
 Summary:      Kerberos Network Authentication System
-URL:          http://web.mit.edu/kerberos/www/
+URL:          http://web.mit.edu/kerberos/
 Vendor:       MIT
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20051117
+Release:      20051225
 
 #   package options
 %option       with_fsl  yes
@@ -84,13 +84,14 @@ AutoReqProv:  no
     %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
     %patch -p0
     %{l_shtool} subst \
-        -e 's;/etc/krb5.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
-        -e 's;FILE:/etc/krb5.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
+        -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
+        -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
         -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
         -e 's;DEFAULT_KDC_PROFILE\t"@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
         src/include/krb5/stock/osconf.h
 
 %build
+    #   build toolkit
     cd src
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -108,14 +109,15 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
+    #   install toolkit
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos
     ( cd src
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit 1
+    ) || exit $?
 
-    #   polish installation
+    #   create additional directories
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
         $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc \
@@ -123,44 +125,38 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
-    #   include catalog compiler for libcomm
-    ( cd src/util/et
-      %{l_shtool} install -c -m 755 \
-        compile_et $RPM_BUILD_ROOT%{l_prefix}/libexec/kerberos/
-      %{l_shtool} install -c -m 644 \
-        compile_et.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    ) || exit 1
-
-    for i in telnet ftp rcp rlogin rsh uuclient ; do
-        mv \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/$i \
+    #   rename and move files
+    for i in telnet ftp rcp rlogin rsh uuclient; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$i \
             $RPM_BUILD_ROOT%{l_prefix}/bin/k$i
-        if test -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.1 ; then
-            mv \
-                $RPM_BUILD_ROOT%{l_prefix}/man/man1/$i.1 \
+        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$i.1 ]; then
+            mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$i.1 \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man1/k$i.1
         fi
     done
-
-    for i in ftpd telnetd uuserver ; do
-        if test -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ; then
-            mv \
-                $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
+    for i in ftpd telnetd uuserver; do
+        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ]; then
+            mv  $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man8/k$i.8
         fi
     done
 
+    #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
-    #   install run-command script, config files, and fsl configuration
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.kerberos} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install default configuration files
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE krb5.conf} \
-        %{SOURCE kdc.conf} \
+        %{SOURCE krb5.conf} %{SOURCE kdc.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos/
+
+    #   install OSSP fsl configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.kerberos} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
@@ -175,7 +171,9 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
-        '%config %{l_prefix}/etc/fsl/fsl.kerberos'
+        '%config %{l_prefix}/etc/fsl/fsl.kerberos' \
+        '%config %{l_prefix}/etc/kerberos/*.conf' \
+        '%doc %{l_prefix}/share/kerberos/doc/*.ps'
 
 %files -f files
 
@@ -190,11 +188,10 @@ AutoReqProv:  no
     exit 0
 
 %post
-    if [ $1 -eq 2 ]; then
-        #   after upgrade, restore status
-        eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
-        [ ".$kerberos_active" = .yes ] && %{l_rc} kerberos start
-    fi
+    #   after upgrade, restore status
+    [ $1 -eq 2 ] || exit 0
+    eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
+    [ ".$kerberos_active" = .yes ] && %{l_rc} kerberos start
     exit 0
 
 %preun

@@ -636,12 +636,12 @@ x0 y0 moveto
 (   @l_prefix@/etc/kerberos/kdc.conf) N
 () N
 ( Commands:) N
-(   @l_prefix@/libexec/kerberos/kdb5_util create -r EXAMPLE.OPENPKG.ORG -s) N
+(   @l_prefix@/libexec/kerberos/kdb5_util create -r EXAMPLE.COM -s) N
 (   aclfile=`grep 'acl_file = ' @l_prefix@/etc/kerberos/kdc.conf | \\) N
 (       sed -e 's/.*acl_file = //'`) N
-(   echo '*/admin@EXAMPLE.OPENPKG.ORG     *' >$aclfile) N
+(   echo '*/admin@EXAMPLE.COM *' >$aclfile) N
 (   chmod 600 $aclfile) N
-(   @l_prefix@/libexec/kerberos/kadmin.local -q "addprinc admin/admin@EXAMPLE.OPENPKG.ORG") N
+(   @l_prefix@/libexec/kerberos/kadmin.local -q "addprinc admin/admin@EXAMPLE.COM") N
 (   @l_prefix@/libexec/kerberos/kadmin.local -q \\) N
 (       "ktadd -k @l_prefix@/var/kerberos/kadm5.keytab kadmin/admin kadmin/changepw") N
 (   @l_prefix@/etc/rc kerberos start) N

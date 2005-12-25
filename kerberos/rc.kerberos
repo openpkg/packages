@@ -68,8 +68,6 @@
 
 %daily -u @l_susr@
     rcService kerberos enable yes || exit 0
-
-    #   rotate logfiles
     rcTmp -i
     hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
