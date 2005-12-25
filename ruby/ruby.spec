@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      1.8.3
-Release:      20050921
+Version:      1.8.4
+Release:      20051225
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz
