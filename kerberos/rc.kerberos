@@ -31,8 +31,8 @@
     kerberos_app_complevel="9"
 
 %common
-    krb5kdc_pidfile="@l_prefix@/var/kerberos/krb5kdc.pid"
-    kadmind_pidfile="@l_prefix@/var/kerberos/kadmind.pid"
+    krb5kdc_pidfile="@l_prefix@/var/kerberos/run/krb5kdc.pid"
+    kadmind_pidfile="@l_prefix@/var/kerberos/run/kadmind.pid"
     krb5kdc_signal () {
         [ -f $krb5kdc_pidfile ] && kill -$1 `cat $krb5kdc_pidfile`
     }

@@ -101,6 +101,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/kerberos \
         --libdir=%{l_prefix}/lib/kerberos \
+        --enable-dns-for-realm \
         --without-tcl \
         --without-krb4 \
         --enable-static \
@@ -119,28 +120,11 @@ AutoReqProv:  no
     #   create additional directories
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/run \
         $RPM_BUILD_ROOT%{l_prefix}/share/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-
-    #   rename and move files
-    for i in telnet ftp rcp rlogin rsh uuclient; do
-        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$i \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/k$i
-        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/$i.1 ]; then
-            mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$i.1 \
-                $RPM_BUILD_ROOT%{l_prefix}/man/man1/k$i.1
-        fi
-    done
-    for i in ftpd telnetd uuserver; do
-        mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/$i \
-            $RPM_BUILD_ROOT%{l_prefix}/sbin/k$i
-        if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ]; then
-            mv  $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
-                $RPM_BUILD_ROOT%{l_prefix}/man/man8/k$i.8
-        fi
-    done
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
@@ -170,7 +154,8 @@ AutoReqProv:  no
 
     #   install documentation
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        doc/*.ps $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/
+        doc/install-guide.ps doc/admin-guide.ps doc/user-guide.ps \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -199,7 +184,7 @@ AutoReqProv:  no
         ( echo "Before you can use Kerberos you have to choose the"
           echo "Kerberos realm (e.g. EXAMPLE.COM) and initialize the"
           echo "Kerberos database with the command:"
-          echo "  \$ $RPM_INSTALL_PREFIX/bin/kerberos-setup <realm>"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kerberos-setup <realm>"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     #   after upgrade, restore status
@@ -212,6 +197,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} kerberos stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid >/dev/null 2>&1 || true
     exit 0
 
