@@ -121,6 +121,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/db \
         $RPM_BUILD_ROOT%{l_prefix}/share/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -184,7 +185,9 @@ AutoReqProv:  no
         ( echo "Before you can use Kerberos you have to choose the"
           echo "Kerberos realm (e.g. EXAMPLE.COM) and initialize the"
           echo "Kerberos database with the command:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kerberos-setup <realm>"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kerberos-setup <realm> <domain>"
+          echo "where <domain> is the primary DNS zone of this setup and"
+          echo "<realm> by convention the upper-case version of <domain>."
         ) | %{l_rpmtool} msg -b -t notice
     fi
     #   after upgrade, restore status
@@ -199,5 +202,6 @@ AutoReqProv:  no
     %{l_rc} kerberos stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*      >/dev/null 2>&1 || true
     exit 0
 

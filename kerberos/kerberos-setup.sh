@@ -3,14 +3,14 @@
 ##  kerberos-setup -- Kerberos database setup procedure
 ##
 
-if [ $# -eq 0 ]; then
-    echo "USAGE: $0 <realm>"
-    echo "EXAMPLE: $0 EXAMPLE.COM"
+if [ $# -ne 2 ]; then
+    echo "USAGE: $0 <realm> <domain>"
+    echo "EXAMPLE: $0 EXAMPLE.COM example.com"
     exit 1
 fi
 
-realm=`echo "$1" | tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
-domain=`echo "$1" | tr 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' 'abcdefghijklmnopqrstuvwxyz'`
+realm=`echo "$1"  | tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
+domain=`echo "$2" | tr 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' 'abcdefghijklmnopqrstuvwxyz'`
 
 echo "++ configure Kerberos realm \"$realm\""
 sed <@l_prefix@/etc/kerberos/kdc.conf \
@@ -30,8 +30,8 @@ echo "++ initialize Kerberos database"
 @l_prefix@/sbin/kdb5_util create -r "$realm" -s
 
 echo "++ adding administrator \"admin@$realm\" to the ACL"
-echo "*/admin@$realm *" >@l_prefix@/var/kerberos/kadm5.acl
-chmod 600 @l_prefix@/var/kerberos/kadm5.acl
+echo "*/admin@$realm *" >@l_prefix@/var/kerberos/db/kadm5.acl
+chmod 600 @l_prefix@/var/kerberos/db/kadm5.acl
 
 echo "++ adding administrator \"admin@$realm\" to the Kerberos database"
 @l_prefix@/sbin/kadmin.local -q \
