@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: missing run-command support for kprop/kpropd based master/slave replication
+
 #   package version
 %define       V_major  1.4
 %define       V_minor  3
