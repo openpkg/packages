@@ -46,9 +46,9 @@
 %start -u @l_susr@
     rcService kerberos enable yes || exit 0
     rcService kerberos active yes && exit 0
-    @l_prefix@/libexec/kerberos/krb5kdc -n &
+    @l_prefix@/sbin/krb5kdc -n &
     echo $! >$krb5kdc_pidfile
-    @l_prefix@/libexec/kerberos/kadmind -nofork &
+    @l_prefix@/sbin/kadmind -nofork &
     echo $! >$kadmind_pidfile
 
 %stop -u @l_susr@

@@ -48,7 +48,7 @@ Source1:      rc.kerberos
 Source2:      fsl.kerberos
 Source3:      krb5.conf
 Source4:      kdc.conf
-Source5:      krb5quick.ps
+Source5:      kerberos-setup.sh
 Patch0:       kerberos.patch
 
 #   build information
@@ -101,7 +101,6 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/kerberos \
         --libdir=%{l_prefix}/lib/kerberos \
-        --sbindir=%{l_prefix}/libexec/kerberos \
         --without-tcl \
         --without-krb4 \
         --enable-static \
@@ -120,7 +119,7 @@ AutoReqProv:  no
     #   create additional directories
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
-        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
@@ -135,6 +134,8 @@ AutoReqProv:  no
         fi
     done
     for i in ftpd telnetd uuserver; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/$i \
+            $RPM_BUILD_ROOT%{l_prefix}/sbin/k$i
         if [ -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 ]; then
             mv  $RPM_BUILD_ROOT%{l_prefix}/man/man8/$i.8 \
                 $RPM_BUILD_ROOT%{l_prefix}/man/man8/k$i.8
@@ -145,6 +146,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+
+    #   install setup script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE kerberos-setup.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/kerberos-setup
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -163,9 +170,7 @@ AutoReqProv:  no
 
     #   install documentation
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        doc/*.ps \
-        %{SOURCE krb5quick.ps} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/doc/
+        doc/*.ps $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -173,7 +178,7 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.kerberos' \
         '%config %{l_prefix}/etc/kerberos/*.conf' \
-        '%doc %{l_prefix}/share/kerberos/doc/*.ps'
+        '%doc %{l_prefix}/share/kerberos/*.ps'
 
 %files -f files
 
@@ -188,6 +193,15 @@ AutoReqProv:  no
     exit 0
 
 %post
+    #   initial hints
+    if [ $1 -eq 1 ]; then
+        #   display information about next steps
+        ( echo "Before you can use Kerberos you have to choose the"
+          echo "Kerberos realm (e.g. EXAMPLE.COM) and initialize the"
+          echo "Kerberos database with the command:"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/kerberos-setup <realm>"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
     #   after upgrade, restore status
     [ $1 -eq 2 ] || exit 0
     eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}
