@@ -5,7 +5,6 @@
 
 %config
     ypanything_enable="$openpkg_rc_def"
-    ypanything_bind="127.0.0.1:110"
     ypanything_log_prolog="true"
     ypanything_log_epilog="true"
     ypanything_log_numfiles="10"
