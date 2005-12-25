@@ -203,8 +203,8 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} kerberos stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*      >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid  >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*       >/dev/null 2>&1 || true
     exit 0
 
