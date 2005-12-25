@@ -39,5 +39,5 @@ echo "++ adding administrator \"admin@$realm\" to the Kerberos database"
 
 echo "++ adding kadmind keytab file to the Kerberos database"
 @l_prefix@/sbin/kadmin.local -q \
-    "ktadd -k @l_prefix@/var/kerberos/kadm5.keytab kadmin/admin kadmin/changepw"
+    "ktadd -k @l_prefix@/var/kerberos/db/kadm5.keytab kadmin/admin kadmin/changepw"
 
