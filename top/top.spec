@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  3.6beta3
-%define       V_opkg  3.6b3
+%define       V_dist  3.6beta4
+%define       V_opkg  3.6b4
 
 #   package information
 Name:         top
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20051025
+Release:      20051227
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
