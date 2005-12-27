@@ -32,16 +32,17 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      4.2
-Release:      20050916
+Version:      5.1
+Release:      20051227
 
 #   list of sources
 Source0:      http://www.elude.ca/ragel/ragel-%{version}.tar.gz
+Patch0:       ragel.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, gperf
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -68,6 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -77,7 +79,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
-    ( cd doc && %{l_make} ragel.1 ) || exit $?
+    ( cd doc
+      %{l_make} %{l_mflags} ragel.1 rlcodegen.1
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -85,7 +89,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        ragel $RPM_BUILD_ROOT%{l_prefix}/bin/
+        ragel/ragel rlcodegen/rlcodegen \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         doc/ragel.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
