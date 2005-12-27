@@ -39,7 +39,7 @@
 %define       V_net_telnet_cisco      1.10
 %define       V_plrpc                 0.2018
 %define       V_curl_easy             1.35
-%define       V_net_imap_simple       0.93
+%define       V_net_imap_simple       1.14
 %define       V_net_bgp               0.08
 %define       V_net_pcap              0.10
 %define       V_net_radius            1.44
@@ -48,7 +48,7 @@
 %define       V_net_packet            2.04
 %define       V_net_xmpp              1.0
 %define       V_net_jabber            2.0
-%define       V_net_patricia          1.010
+%define       V_net_patricia          1.014
 %define       V_net_irc               0.75
 
 #   package information
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051207
+Release:      20051227
 
 #   package options
 %option       with_curl   no
