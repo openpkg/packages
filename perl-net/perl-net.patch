@@ -207,9 +207,9 @@ Index: Net-Patricia-1.014/libpatricia/patricia.h
     int num_active_node;		/* for debug purpose */
  } patricia_tree_t;
  
-Index: Net-Pcap-0.10/Makefile.PL
---- Net-Pcap-0.10/Makefile.PL.orig	2005-10-30 23:43:52 +0100
-+++ Net-Pcap-0.10/Makefile.PL	2005-12-27 19:29:33 +0100
+Index: Net-Pcap-0.11/Makefile.PL
+--- Net-Pcap-0.11/Makefile.PL.orig	2005-10-30 23:43:52 +0100
++++ Net-Pcap-0.11/Makefile.PL	2005-12-27 19:29:33 +0100
 @@ -15,7 +15,8 @@
  
  } else {
@@ -220,9 +220,9 @@ Index: Net-Pcap-0.10/Makefile.PL
  }
  
  for my $arg (@ARGV) {
-Index: Net-Pcap-0.10/Pcap.xs
---- Net-Pcap-0.10/Pcap.xs.orig	2005-10-30 12:20:35 +0100
-+++ Net-Pcap-0.10/Pcap.xs	2005-12-27 19:29:33 +0100
+Index: Net-Pcap-0.11/Pcap.xs
+--- Net-Pcap-0.11/Pcap.xs.orig	2005-10-30 12:20:35 +0100
++++ Net-Pcap-0.11/Pcap.xs	2005-12-27 19:29:33 +0100
 @@ -31,7 +31,7 @@
  #define NEED_sv_2pv_nolen 1
  #include "ppport.h"
