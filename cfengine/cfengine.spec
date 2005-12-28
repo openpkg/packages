@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.1.17
-Release:      20051028
+Version:      2.1.18
+Release:      20051228
 
 #   package options
 %option       with_fsl  yes
