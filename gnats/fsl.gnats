@@ -1,0 +1,16 @@
+##
+##  fsl.gnats -- OSSP fsl configuration
+##
+
+ident .*(gnatsd?)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/gnats/gnats.log",
+            perm=0664
+        )
+    }
+};
+
