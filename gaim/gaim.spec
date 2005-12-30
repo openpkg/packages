@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist 2.0.0beta1
+%define       V_opkg 2.0.0b1
+
 #   package information
 Name:         gaim
 Summary:      Graphical Instant Messaging Client
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5.0
-Release:      20050812
+Version:      %{V_opkg}
+Release:      20051230
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gaim/gaim-%{version}.tar.bz2
+Source0:      http://osdn.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,13 +60,13 @@ AutoReqProv:  no
 
 %track
     prog gaim = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/gaim/
         regex     = gaim-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n gaim-%{V_dist}
 
 %build
     CC="%{l_cc}" \
