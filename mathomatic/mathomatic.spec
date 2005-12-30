@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Algorithm
 License:      Open Source
-Version:      12.5.4
-Release:      20051217
+Version:      12.5.5
+Release:      20051230
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
@@ -82,10 +82,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         mathomatic.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 644 \
-        doc/manual.htm \
-        $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/manual.html
-    %{l_shtool} install -c -m 644 \
-        doc/am.htm $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/am.html
+        doc/manual.html doc/am.html \
+        $RPM_BUILD_ROOT%{l_prefix}/share/mathomatic/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
