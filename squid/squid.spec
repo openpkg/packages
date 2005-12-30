@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20051229
+Release:      20051230
 
 #   package options
 %option       with_fsl   yes
