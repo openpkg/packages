@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      1.4.5
-Release:      20051004
+Version:      1.4.6
+Release:      20051230
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz
