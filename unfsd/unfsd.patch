@@ -1,0 +1,46 @@
+Index: Extras/cluster.c
+--- Extras/cluster.c.orig	2004-12-29 21:06:37 +0100
++++ Extras/cluster.c	2005-12-31 17:13:12 +0100
+@@ -13,6 +13,7 @@
+ #include <sys/stat.h>
+ #include <sys/socket.h>
+ #include <rpc/rpc.h>
++#include <stdio.h>
+ #include <dirent.h>
+ #include <errno.h>
+ #include <libgen.h>
+Index: Makefile.in
+--- Makefile.in.orig	2005-01-08 11:44:01 +0100
++++ Makefile.in	2005-12-31 17:12:23 +0100
+@@ -11,7 +11,7 @@
+        md5.o mount.o nfs.o password.o readdir.o user.o xdr.o
+ CONFOBJ = Config/lib.a
+ EXTRAOBJ = @EXTRAOBJ@
+-LDFLAGS = @LDFLAGS@ @LIBS@@LEXLIB@
++LDFLAGS = @LDFLAGS@ @LEXLIB@ @LIBS@
+ 
+ prefix = @prefix@
+ exec_prefix = @exec_prefix@
+Index: configure
+--- configure.orig	2005-09-09 19:58:56 +0200
++++ configure	2005-12-31 17:12:23 +0100
+@@ -5132,7 +5132,7 @@
+ else
+    { { echo "$as_me:$LINENO: error: *** Cannot find librpcsoc. Install package SUNWscpu. ***" >&5
+ echo "$as_me: error: *** Cannot find librpcsoc. Install package SUNWscpu. ***" >&2;}
+-   { (exit 1); exit 1; }; }
++   }
+ 
+ fi
+ 
+@@ -5148,10 +5148,6 @@
+ 
+ 
+ 
+-  if test "$GCC" = "yes"
+-  then
+-    CFLAGS="$CFLAGS -Wall -W"
+-  fi
+ 
+ # Check whether --enable-cluster or --disable-cluster was given.
+ if test "${enable_cluster+set}" = set; then

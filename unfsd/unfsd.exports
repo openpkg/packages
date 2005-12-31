@@ -1,0 +1,6 @@
+##
+##  unfsd.exports -- UNFS Daemon Filesystem Exports
+##
+
+@l_prefix@/pub 127.0.0.1/8 (ro)
+
