@@ -1,7 +1,7 @@
 ##
 ##  freeradius.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2006 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2006 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20051218
+Release:      20060101
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -81,11 +81,7 @@ AutoReqProv:  no
 %build
     #   configure package
     CC="%{l_cc}" \
-<<<<<<< freeradius.spec
     CFLAGS="-I`pwd`/src/include %{l_cflags -O} %{l_cppflags}" \
-=======
-    CFLAGS="%{l_cflags -O} -I`pwd`/src/include %{l_cppflags}" \
->>>>>>> 1.15
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-llber" \
