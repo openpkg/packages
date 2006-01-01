@@ -1,7 +1,7 @@
 #!@l_prefix@/bin/perl
 ##
 ##  ircii.pl -- ircII command line wrapper (for optional SSL support)
-##  Copyright (c) 2005 Ralf S. Engelschall <rse@engelschall.com>
+##  Copyright (c) 2005-2006 Ralf S. Engelschall <rse@engelschall.com>
 ##
 
 require 5.008;

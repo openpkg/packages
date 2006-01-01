@@ -1,8 +1,8 @@
 #!@l_prefix@/lib/openpkg/bash
 ##
 ##  man -- OpenPKG Tool Chain "man" command
-##  Copyright (c) 2000-2005 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2005 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2006 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2006 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
