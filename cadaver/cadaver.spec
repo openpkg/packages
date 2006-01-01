@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.22.2
-Release:      20050815
+Version:      0.22.3
+Release:      20060101
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt
-PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt
+BuildPreReq:  ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
+PreReq:       ncurses, libxml, zlib, openssl, libiconv, readline, getopt, neon
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,14 +71,16 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="-Llibneon %{l_ldflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="-lgetopt -lssl -lcrypto" \
     XML2_CONFIG="%{l_prefix}/bin/xml2-config" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --with-included-neon \
-        --with-ssl=%{l_prefix}
+        --with-libxml2 \
+        --with-neon=%{l_prefix} \
+        --with-libs=%{l_prefix} \
+        --with-ssl
     %{l_shtool} subst -e 's;lib/getopt1;lib/getopt1.o lib/getopt;' Makefile
     %{l_make} %{l_mflags -O}
 
