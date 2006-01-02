@@ -23,10 +23,12 @@
 ##
 
 #   package version
-%define       V_dist    1.2.3
-%define       V_opkg    1.2.3
-%define       V_cvs2svn 1.3.0
-%define       V_svn2cvs 20051121
+%define       V_dist      1.3.0
+%define       V_opkg      1.3.0
+%define       V_cvs2svn   1.3.0
+%define       V_svn2cvs   20051121
+%define       V_book_html 20051222
+%define       V_book_pdf  20050525
 
 #   package information
 Name:         subversion
@@ -39,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20051121
+Release:      20060102
 
 #   package options
 %option       with_cvs2svn  no
@@ -51,9 +53,11 @@ Release:      20051121
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/subversion/cvs2svn-%{V_cvs2svn}.tar.gz
 Source2:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn2cvs.pl-%{V_svn2cvs}
-Source3:      subversion.config
-Source4:      subversion.servers
-Source5:      rc.subversion
+Source3:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_html}.html
+Source4:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_pdf}.pdf
+Source5:      subversion.config
+Source6:      subversion.servers
+Source7:      rc.subversion
 Patch0:       subversion.patch
 
 #   build information
@@ -137,12 +141,6 @@ AutoReqProv:  no
 
 %build
     #   configure package
-%if "%{with_perl}" == "yes"
-    bindings="${bindings}${bindings+,}perl"
-%endif
-%if "%{with_python}" == "yes"
-    bindings="${bindings}${bindings+,}python"
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
@@ -155,7 +153,12 @@ AutoReqProv:  no
         --enable-static \
 %if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
         --with-swig=%{l_prefix}/bin/swig \
-        --enable-swig-bindings="$bindings" \
+%endif
+%if "%{with_perl}" == "yes"
+        --with-perl=%{l_prefix}/bin/perl \
+%endif
+%if "%{with_python}" == "yes"
+        --with-python=%{l_prefix}/bin/python \
 %endif
         --disable-nls \
         --disable-shared \
@@ -168,15 +171,11 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     ( cd apr;      ln -s .libs/libapr-0.a .     ) || exit $?
     ( cd apr-util; ln -s .libs/libaprutil-0.a . ) || exit $?
-    %{l_shtool} mkdir -f -p -m 755 \
-        subversion/bindings/swig/perl/native/blib/arch/auto/SVN/{_Client,_Delta,_Fs,_Ra,_Repos,_Wc}
     %{l_make} %{l_mflags} swig-pl
 %endif
 
     #   build Python bindings
 %if "%{with_python}" == "yes"
-    mv libtool libtool.orig
-    ln -s %{l_prefix}/bin/libtool .
     %{l_make} %{l_mflags} swig-py
 %endif
 
@@ -197,6 +196,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install-swig-py DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_py*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.la
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python \
        $RPM_BUILD_ROOT%{l_prefix}/lib/python
 %endif
@@ -258,9 +258,11 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/subversion
     %{l_shtool} install -c -m 644 \
-        doc/book/svn-book.html \
-        doc/book/svn-book.pdf \
-        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/
+        %{SOURCE svn-book-%{V_book_pdf}.pdf} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.pdf
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE svn-book-%{V_book_html}.html} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/subversion/svn-book.html
 
 %if "%{with_cvs2svn}" == "yes"
     #   install cvs2svn(1) tool
