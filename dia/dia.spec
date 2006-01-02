@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}
-Release:      20050206
+Release:      20060102
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2
+Patch0:       dia.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dia-%{V_major}
+    %patch -p0
 
 %build
     %{l_shtool} subst \
