@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      1.0.0
-Release:      20051201
+Version:      1.0.1
+Release:      20060102
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
