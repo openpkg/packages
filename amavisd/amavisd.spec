@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20060103
+Release:      20060104
 
 #   package options
 %option       with_milter no
@@ -45,6 +45,7 @@ Release:      20060103
 Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/amavislogsumm-%{V_logsumm}
 Source2:      rc.amavisd
+Source3:      amavislogsumm-%{V_logsumm}.patch
 Patch0:       amavisd.patch
 
 #   build information
@@ -167,6 +168,9 @@ AutoReqProv:  no
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
         %{SOURCE amavislogsumm-%{V_logsumm}} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm
+
+    %{l_patch} $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm \
+        %{SOURCE amavislogsumm-%{V_logsumm}.patch}
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
