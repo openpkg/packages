@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.3.3
-Release:      20051011
+Version:      1.3.4
+Release:      20060105
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
