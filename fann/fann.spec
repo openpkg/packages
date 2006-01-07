@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.2.0
-Release:      20041010
+Version:      2.0.0
+Release:      20060107
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/fann/fann-%{version}.tar.bz2
