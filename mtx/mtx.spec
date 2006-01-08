@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.3.8
-Release:      20040513
+Release:      20060108
 
 #   list of sources
 Source0:      ftp://ftp.badtux.net/pub/storage/mtx/unstable/mtx-%{version}.tar.gz
+Patch0:       mtx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
