@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20051129
+Release:      20060108
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
@@ -97,7 +97,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-html-dir="%{l_prefix}/doc" \
+        --with-html-dir="%{l_prefix}/share/pango/doc" \
         --with-xml-catalog="%{l_prefix}/share/sgml/catalog.xml" \
         --disable-dependency-tracking \
         --disable-debug \
@@ -111,7 +111,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/doc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/pango
 
     #   supply pango.modules
@@ -126,6 +125,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pango/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/pango/*' \
