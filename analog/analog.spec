@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      6.0
-Release:      20050608
+Release:      20060109
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz
@@ -65,6 +65,17 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;^\(#define CONFIGDIR \).*$;\1"%{l_prefix}/etc/analog/";' \
+        -e 's;^\(#define LANGDIR \).*$;\1"%{l_prefix}/share/analog/lang/";' \
+        -e 's;^\(#define LOGSDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define CACHEDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define OUTDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define HEADERDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define DNSDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define LOCKDIR \).*$;\1"/tmp/";' \
+        -e 's;^\(#define ERRDIR \).*$;\1"/tmp/";' \
+        src/anlghead.h
 
 %build
     cd src
@@ -83,6 +94,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/analog \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/share/analog/image \
         $RPM_BUILD_ROOT%{l_prefix}/share/analog/lang
     %{l_shtool} install -c -s -m 755 \
@@ -92,6 +104,8 @@ AutoReqProv:  no
         -e 's;^# DOMAINSFILE ukdom.tab;DOMAINSFILE %{l_prefix}/share/analog/lang/ukdom.tab;' \
         -e 's;^# DESCFILE ukdesc.txt;DESCFILE %{l_prefix}/share/analog/lang/ukdesc.txt;' \
         examples/big.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/analog/analog.cfg
+    %{l_shtool} install -c -m 644 \
+        analog.man $RPM_BUILD_ROOT%{l_prefix}/man/man1/analog.1
     %{l_shtool} install -c -m 644 \
         images/* $RPM_BUILD_ROOT%{l_prefix}/share/analog/image/
     %{l_shtool} install -c -m 644 \
