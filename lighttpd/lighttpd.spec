@@ -33,12 +33,13 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      1.4.8
-Release:      20051129
+Release:      20060109
 
 #   package options
 %option       with_fsl    yes
 %option       with_ipv6   no
 %option       with_mysql  no
+%option       with_pcre   yes
 %option       with_ssl    no
 
 #   list of sources
@@ -59,6 +60,10 @@ PreReq:       fsl >= 1.5.0
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib
 PreReq:       mysql, zlib
+%endif
+%if "%{with_pcre}" == "yes"
+BuildPreReq:  pcre
+PreReq:       pcre
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
@@ -112,6 +117,11 @@ AutoReqProv:  no
         --with-mysql=%{l_prefix}/bin/mysql_config \
 %else
         --without-mysql \
+%endif
+%if "%{with_pcre}" == "yes"
+        --with-pcre \
+%else
+        --without-pcre \
 %endif
 %if "%{with_ssl}" == "yes"
         --with-openssl=%{l_prefix}
