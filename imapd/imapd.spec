@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.2.12
-Release:      20050924
+Version:      2.3.1
+Release:      20060110
 
 #   package options
 %option       with_fsl    yes
@@ -195,6 +195,8 @@ AutoReqProv:  no
         --with-statedir=%{l_prefix}/var/imapd \
         --with-auth=unix \
         --without-libwrap \
+        --disable-gssapi \
+        --without-gss_impl \
         --with-perl \
         --without-ucdsnmp \
         --with-cyrus-prefix=%{l_prefix} \
