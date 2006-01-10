@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Text
 License:      PD with exceptions
-Version:      0.3.9
-Release:      20050527
+Version:      0.4
+Release:      20060110
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/docutils/docutils-%{version}.tar.gz
