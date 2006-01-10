@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_vl  0.9.4
+%define       V_pl  a
+
 #   package information
 Name:         mhash
 Summary:      Thread-safe hash library
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      0.9.3
-Release:      20051208
+Version:      %{V_vl}%{V_pl}
+Release:      20060110
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/mhash/mhash-%{V_vl}%{V_pl}.tar.gz
 Patch0:       mhash.patch
 
 #   build information
@@ -57,13 +61,13 @@ AutoReqProv:  no
 
 %track
     prog mhash = {
-        version   = %{version}
+        version   = %{V_vl}%{V_pl}
         url       = http://prdownloads.sourceforge.net/mhash/
         regex     = (?<!-)mhash-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n mhash-%{V_vl}
     %patch -p0
 
 %build
