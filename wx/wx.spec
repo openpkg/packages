@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.6.2
-Release:      20051106
+Release:      20060111
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -114,6 +114,7 @@ AutoReqProv:  no
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
