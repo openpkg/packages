@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20060103
+Release:      20060111
 
 #   package options
-%option       with_threads  no
+%option       with_threads  yes
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
