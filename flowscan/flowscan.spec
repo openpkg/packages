@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_flowscan     1.006
-%define       V_cuflow       1.5
+%define       V_cuflow       1.7
 %define       V_configreader 0.5
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_flowscan}
-Release:      20041218
+Release:      20060111
 
 #   list of sources
 Source0:      http://net.doit.wisc.edu/~plonka/FlowScan/FlowScan-%{V_flowscan}.tar.gz
