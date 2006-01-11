@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.14.00
-Release:      20050910
+Release:      20060111
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
