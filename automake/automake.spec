@@ -42,7 +42,7 @@ Patch0:       automake.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, grep, autoconf >= 2.58
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58, grep
 PreReq:       OpenPKG, openpkg >= 20040130, perl, autoconf >= 2.58
 AutoReq:      no
 AutoReqProv:  no
