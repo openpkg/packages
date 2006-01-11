@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 06
-%define       V_minor 005
+%define       V_minor 010
 
 #   package information
 Name:         zoem
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060105
+Release:      20060111
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
