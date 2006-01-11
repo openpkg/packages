@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      1.9.6
-Release:      20050711
+Release:      20060111
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
@@ -69,7 +69,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info
     %{l_make} %{l_mflags}
 
 %install
