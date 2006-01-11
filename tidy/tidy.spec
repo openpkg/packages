@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051031
+Release:      20060111
 
 #   package options
 %option       with_perl  no
@@ -56,7 +56,7 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, libxslt
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 AutoReq:      no
