@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
 Version:      1.1.18
-Release:      20050909
+Release:      20060111
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog dante = {
         version   = %{version}
         url       = ftp://ftp.inet.no/pub/socks/
-        regex     = dante-(__VER__)\.tar\.gz
+        regex     = dante-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
