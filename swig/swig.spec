@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      BSD-style
-Version:      1.3.24
-Release:      20050815
+Version:      1.3.27
+Release:      20060111
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -56,15 +56,13 @@ AutoReqProv:  no
 
 %track
     prog swig = {
-        disabled
-        comment   = "ATTENTION: exactly SWIG version 1.3.24 is required by subversion::with_perl=yes!"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/swig/
         regex     = swig-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n SWIG-%{version}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
