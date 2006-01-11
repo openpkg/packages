@@ -1,0 +1,37 @@
+Index: svn.c
+--- svn.c.orig	2006-01-10 02:27:04 +0100
++++ svn.c	2006-01-11 11:56:57 +0100
+@@ -258,6 +258,7 @@
+   */
+   for(nRev=nBaseRevision+1; nRev<=nHeadRevision; nRev++){
+     int nAddChng = 1;
++    int isMsgEnd = 0;
+     /* Example output of "svnlook info" is as follows:
+     ** 
+     ** chorlya                                      <-Author
+@@ -312,6 +313,8 @@
+       }else if( nLine==2 ){
+         pRev->nMsgLength = atoi(zLine);
+         if( pRev->nMsgLength==0 ){
++          isMsgEnd = 1;
++          pRev->zMessage = "";
+           break; /* No comment here */
+         }else{
+           /* Allocate storage space for comment.
+@@ -332,7 +335,7 @@
+         /* Concat comment lines into one string */
+         strcat(pRev->zMessage, zLine);
+       }
+-      
++      if( isMsgEnd ) break;
+       nLine++;
+     }
+     pclose(in);
+@@ -357,6 +360,7 @@
+     **       If it deviates from it too much, abort.
+     */
+     if( nAddChng ){
++      if( pRev->zMessage==0 ) pRev->zMessage = "";
+       db_execute(
+         "INSERT INTO chng(cn, date, branch, milestone, user, message) "
+         "VALUES(%d,%d,'',0,'%q','%q');",

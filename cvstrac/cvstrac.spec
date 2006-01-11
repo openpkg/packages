@@ -32,12 +32,13 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.1.5
-Release:      20041217
+Version:      1.2.1
+Release:      20060111
 
 #   list of sources
-Source0:      http://www.cvstrac.org/cvstrac-src-%{version}.tar.gz
+Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz
 Source1:      cvstrac.cgi
+Patch0:       cvstrac.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,11 +60,12 @@ AutoReqProv:  no
     prog cvstrac = {
         version   = %{version}
         url       = http://www.cvstrac.org/cvstrac/wiki?p=DownloadCvstrac
-        regex     = cvstrac-src-(__VER__)\.tar\.gz
+        regex     = cvstrac-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs="-lsqlite -lcrypt -lm"
@@ -76,6 +78,12 @@ AutoReqProv:  no
         TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
         LIBSQLITE="%{l_ldflags} $libs" \
         E=""
+    %{l_make} %{l_mflags} -f main.mk \
+        SRCDIR=`pwd` \
+        BCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+        TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+        LIBSQLITE="%{l_ldflags} $libs" \
+        APPNAME="svntrac" E=""
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -84,9 +92,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/var/cvstrac
     %{l_shtool} install -c -s -m 755 \
-        cvstrac $RPM_BUILD_ROOT%{l_prefix}/bin/
+        cvstrac svntrac $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/cvstrac
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;bin/cvstrac;bin/svntrac;g' \
+        %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/svntrac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/cvstrac'
