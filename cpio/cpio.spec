@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.6
-Release:      20050206
+Release:      20060111
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/mt.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/rmt.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/cpio/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

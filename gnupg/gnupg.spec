@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.4.2
-Release:      20051216
+Release:      20060111
 
 #   package options
 %option       with_idea  no
@@ -119,6 +119,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/gnupg/* 2>/dev/null || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
