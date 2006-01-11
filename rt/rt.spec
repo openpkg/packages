@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20060107
+Release:      20060111
 
 #   package options
 %option       with_color_primary   336699
@@ -126,7 +126,7 @@ AutoReqProv:  no
         regex     = HTML-Format-(__VER__)\.tar\.gz
     }
     prog rt:html-mason = {
-        version   = %{V_html_mason}
+        version   = %{V_html_mason}00
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Mason-(__VER__)\.tar\.gz
         transform = "s/^(\\d+\\.\\d\\d)$/${1}00/; $_"
