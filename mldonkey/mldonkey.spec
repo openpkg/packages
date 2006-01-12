@@ -32,14 +32,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.6.6
-Release:      20051121
+Version:      2.7.2
+Release:      20060112
 
 #   package options
 %option       with_gui  yes
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/mldonkey/mldonkey-%{version}.tar.bz2
+Source0:      http://download.savannah.nongnu.org/releases/mldonkey/mldonkey-%{version}.tar.bz2
 Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 
@@ -68,7 +68,6 @@ AutoReqProv:  no
 
 %track
     prog mldonkey = {
-        comment   = "thl/2.7.0: Unbound module Printf2"
         version   = %{version}
         url       = http://savannah.nongnu.org/download/mldonkey/
         regex     = mldonkey-(__VER__)\.tar\.bz2
