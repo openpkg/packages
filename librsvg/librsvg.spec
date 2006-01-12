@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   2.13
-%define       V_minor   4
+%define       V_minor   5
 
 #   package information
 Name:         librsvg
