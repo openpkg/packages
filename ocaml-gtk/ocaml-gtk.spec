@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20051027
+Release:      20060112
 
 #   package options
 %option       with_gtk1  yes
@@ -60,8 +60,8 @@ BuildPreReq:  gtk
 PreReq:       gtk
 %endif
 %if "%{with_gtk2}" == "yes"
-BuildPreReq:  gtk2, librsvg
-PreReq:       gtk2, librsvg
+BuildPreReq:  gtk2, librsvg >= 2.13.5
+PreReq:       gtk2, librsvg >= 2.13.5
 %endif
 AutoReq:      no
 AutoReqProv:  no
