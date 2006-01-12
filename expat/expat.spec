@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      MIT/X11-style
-Version:      1.95.8
-Release:      20050113
+Version:      2.0.0
+Release:      20060112
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/expat/expat-%{version}.tar.gz
