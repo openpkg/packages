@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_version  4.4.16
+%define       V_version  4.4.20
 %define       V_revision 0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20051120
+Release:      20060113
 
 #   package options
 %option       with_compat no
