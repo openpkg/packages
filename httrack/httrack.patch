@@ -1,0 +1,47 @@
+Index: configure
+--- configure.orig	2005-06-04 14:17:32 +0200
++++ configure	2006-01-13 08:41:50 +0100
+@@ -8440,9 +8440,7 @@
+ 
+ ### Default CFLAGS
+ DEFAULT_CFLAGS=""
+-DEFAULT_CFLAGS="-O -g3 -Wall -Wcast-align -Wstrict-prototypes \
+--Wmissing-prototypes -Wmissing-declarations -Wpointer-arith \
+--Wnested-externs -D_REENTRANT"
++DEFAULT_CFLAGS="-D_REENTRANT"
+ 
+ 
+ 
+Index: html/Makefile.in
+--- html/Makefile.in.orig	2005-06-04 14:17:28 +0200
++++ html/Makefile.in	2006-01-13 08:43:55 +0100
+@@ -134,18 +134,18 @@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+ 
+-HelpHtmlrootdir = $(datadir)/doc/httrack
+-HelpHtmldir = $(datadir)/doc/httrack/html
+-HelpHtmlimgdir = $(datadir)/doc/httrack/html/img
+-HelpHtmldivdir = $(datadir)/doc/httrack/html/div
+-HelpHtmlimagesdir = $(datadir)/doc/httrack/html/images
+-HelpHtmlTxtdir = $(datadir)/doc/httrack/html
+-WebHtmldir = $(datadir)/doc/httrack/html/server
+-WebHtmlimagesdir = $(datadir)/doc/httrack/html/server/images
+-WebHtmlsfxdir = $(datadir)/doc/httrack/html/server/sfx
+-WebPixmapdir = $(datadir)/pixmaps
++HelpHtmlrootdir = $(datadir)/httrack/doc
++HelpHtmldir = $(datadir)/httrack/doc/html
++HelpHtmlimgdir = $(datadir)/httrack/doc/html/img
++HelpHtmldivdir = $(datadir)/httrack/doc/html/div
++HelpHtmlimagesdir = $(datadir)/httrack/doc/html/images
++HelpHtmlTxtdir = $(datadir)/httrack/doc/html
++WebHtmldir = $(datadir)/httrack/doc/html/server
++WebHtmlimagesdir = $(datadir)/httrack/doc/html/server/images
++WebHtmlsfxdir = $(datadir)/httrack/doc/html/server/sfx
++WebPixmapdir = $(datadir)/httrack/pixmaps
+ WebGPixmapdir = $(datadir)/httrack/icons
+-VFolderEntrydir = $(prefix)/share/applications
++VFolderEntrydir = $(datadir)/httrack/desktop
+ 
+ HelpHtmlroot_DATA = ../httrack-doc.html ../history.txt
+ HelpHtml_DATA = *.html

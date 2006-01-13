@@ -22,7 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_base  3.33
+#   package versions
+%define       V_major 3.33
 %define       V_minor 16
 
 #   package information
@@ -35,62 +36,59 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      %{V_base}.%{V_minor}
-Release:      20060111
+Version:      %{V_major}.%{V_minor}
+Release:      20060113
 
 #   list of sources
-Source0:      http://httrack.free.fr/mirror/httrack-%{V_base}.tar.gz
+Source0:      http://httrack.free.fr/mirror/httrack-%{V_major}.tar.gz
+Patch0:       httrack.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.5.0
-PreReq:       OpenPKG, openpkg >= 2.5.0
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     HTTrack is a free (GPL, libre/free software) and easy-to-use offline
-    browser utility.
-    It allows you to download a World Wide Web site from the Internet to
-    a local directory, building recursively all directories, getting HTML,
-    images, and other files from the server to your computer. HTTrack
-    arranges the original site's relative link-structure. Simply open a
-    page of the "mirrored" website in your browser, and you can browse the
-    site from link to link, as if you were viewing it online. HTTrack can
-    also update an existing mirrored site, and resume interrupted downloads.
-    HTTrack is fully configurable, and has an integrated help system.
+    browser utility. It allows you to download a World Wide Web site
+    from the Internet to a local directory, building recursively all
+    directories, getting HTML, images, and other files from the server
+    to your computer. HTTrack arranges the original site's relative
+    link-structure. Simply open a page of the "mirrored" website in
+    your browser, and you can browse the site from link to link, as if
+    you were viewing it online. HTTrack can also update an existing
+    mirrored site, and resume interrupted downloads. HTTrack is fully
+    configurable, and has an integrated help system.
 
 %track
     prog httrack = {
-        version = %{V_base}
+        version = %{V_major}
         url     = http://httrack.free.fr/mirror/
         regex   = httrack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n httrack-%{V_base}.%{V_minor}
+    %setup -q
+    %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's,$(datadir)/doc,%{l_prefix}/doc,' \
-        -e 's,$(datadir)/pixmaps,$(datadir)/httrack/pixmaps,' \
-        -e 's,$(prefix)/share/applications,$(datadir)/httrack/desktop,' \
-        html/Makefile.in
-    #   configure
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
     CPPFLAGS='-DHTS_ETCPATH=\"%{l_prefix}/etc/httrack\"' \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/httrack \
         --disable-shared
-    #   build
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/httrack
-    %{l_make} %{l_mflags} DESTDIR=$RPM_BUILD_ROOT install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
