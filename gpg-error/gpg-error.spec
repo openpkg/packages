@@ -25,18 +25,18 @@
 #   package information
 Name:         gpg-error
 Summary:      GnuPG Error Library
-URL:          ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/
+URL:          ftp://ftp.gnupg.org/gcrypt/libgpg-error/
 Vendor:       g10 Code GmbH
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      0.7
-Release:      20051016
+Version:      1.1
+Release:      20060113
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/libgpg-error-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog gpg-error = {
         version   = %{version}
-        url       = ftp://ftp.gnupg.org/gcrypt/alpha/libgpg-error/
+        url       = ftp://ftp.gnupg.org/gcrypt/libgpg-error/
         regex     = gpg-error-(__VER__)\.tar\.gz
     }
 
