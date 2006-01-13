@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: there is an etc/httrack/ directory but no default configuration files!?
+
 #   package versions
 %define       V_major 3.33
 %define       V_minor 16
