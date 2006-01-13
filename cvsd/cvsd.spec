@@ -25,21 +25,21 @@
 #   package information
 Name:         cvsd
 Summary:      CVS PServer Daemon
-URL:          http://tiefighter.et.tudelft.nl/~arthur/cvsd/
+URL:          http://ch.tudelft.nl/~arthur/cvsd/
 Vendor:       Arthur de Jong
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      1.0.8
-Release:      20050724
+Version:      1.0.10
+Release:      20060113
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://tiefighter.et.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz
+Source0:      http://ch.tudelft.nl/~arthur/cvsd/cvsd-%{version}.tar.gz
 Source1:      cvsd.conf
 Source2:      rc.cvsd
 Source3:      fsl.cvsd
@@ -78,7 +78,7 @@ AutoReqProv:  no
 %track
     prog cvsd = {
         version   = %{version}
-        url       = http://tiefighter.et.tudelft.nl/~arthur/cvsd/downloads.html
+        url       = http://ch.tudelft.nl/~arthur/cvsd/downloads.html
         regex     = cvsd-(__VER__)\.tar\.gz
     }
 
