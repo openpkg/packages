@@ -43,7 +43,7 @@
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.05
 %define       V_filehandle_unget    0.1621
-%define       V_spiffy              0.24
+%define       V_spiffy              0.25
 %define       V_io_all              0.33
 %define       V_io_multiplex        1.08
 %define       V_io_interface        0.98
