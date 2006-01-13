@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_pgpool       2.7.0
+%define       V_pgpool       2.7
 %define       V_subdir       2.7
 %define       V_download     572
 
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20060103
+Release:      20060113
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_download}/pgpool-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
         url       = http://pgpool.projects.postgresql.org/
         regex     = /\d+/pgpool-(__VER__)\.tar\.gz
     }
-    prog pgpool::download = {
+    prog pgpool:download = {
         version   = %{V_download}
         url       = http://pgpool.projects.postgresql.org/
         regex     = /(__VER__)/pgpool-([\d\.]+)\.tar\.gz
