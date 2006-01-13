@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.31.18
-Release:      20040615
+Release:      20060113
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog yodl = {
+        disabled
         comment   = "ms: 1.31.18, yodl completely discontinued and removed from servers"
         version   = %{version}
         url       = ftp://ftp.lilypond.org/pub/yodl/development/
