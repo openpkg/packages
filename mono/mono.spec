@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.1
-%define       V_minor 13
+%define       V_minor 13.1
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060110
+Release:      20060114
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono-%{V_major}/mono-%{version}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       mono.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, glib2::with_threads = yes
 PreReq:       glib2, glib2::with_threads = yes

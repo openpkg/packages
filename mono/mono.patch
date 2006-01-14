@@ -13,9 +13,18 @@ Index: configure
  SQLITE="libsqlite.so.0"
  SQLITE3="libsqlite3.so.0"
  X11="libX11.so"
+Index: mcs/class/Microsoft.VisualBasic/fixup/fixup.pl
+--- mcs/class/Microsoft.VisualBasic/fixup/fixup.pl.orig	2005-04-22 08:31:29 +0200
++++ mcs/class/Microsoft.VisualBasic/fixup/fixup.pl	2006-01-14 09:40:14 +0100
+@@ -1,4 +1,4 @@
+-#!/usr/bin/perl -w
++#!/usr/bin/env perl
+ #
+ # fixup.pl
+ #
 Index: mono/Makefile.in
---- mono/Makefile.in.orig	2005-10-05 18:43:16 +0200
-+++ mono/Makefile.in	2005-10-07 09:10:21 +0200
+--- mono/Makefile.in.orig	2006-01-12 20:34:40 +0100
++++ mono/Makefile.in	2006-01-14 09:27:13 +0100
 @@ -56,7 +56,7 @@
  ETAGS = etags
  CTAGS = ctags
@@ -25,7 +34,7 @@ Index: mono/Makefile.in
  	profiler
  DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
  ACLOCAL = @ACLOCAL@
-@@ -259,7 +259,7 @@
+@@ -266,7 +266,7 @@
  # the handles dir doesn't apply to windows
  @PLATFORM_WIN32_FALSE@HANDLES = handles
  SUBDIRS = utils io-layer monoburg os cil metadata \
@@ -35,9 +44,9 @@ Index: mono/Makefile.in
  all: all-recursive
  
 Index: mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2005-08-25 11:14:53 +0200
-+++ mono/mini/mini-x86.c	2005-10-07 09:05:01 +0200
-@@ -388,6 +388,34 @@
+--- mono/mini/mini-x86.c.orig	2005-11-11 18:51:24 +0100
++++ mono/mini/mini-x86.c	2006-01-14 09:27:13 +0100
+@@ -383,6 +383,34 @@
  	return cinfo;
  }
  
@@ -74,7 +83,7 @@ Index: mono/mini/mini-x86.c
   * @csig:  a method signature
 Index: support/stdio.c
 --- support/stdio.c.orig	2005-10-14 13:58:02 +0200
-+++ support/stdio.c	2005-11-10 08:05:13 +0100
++++ support/stdio.c	2006-01-14 09:27:13 +0100
 @@ -141,14 +141,14 @@
  Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
  {
