@@ -22,13 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: still doesn't link (feel free to fix ;-)
-
-#   package version
-%define       V_opkg   2.2.4.2
-%define       V_dist   2.2.4-2
-%define       V_subdir 2.2.4
-
 #   package information
 Name:         rekall
 Summary:      RDBM Frontend Form GUI
@@ -36,24 +29,27 @@ URL:          http://www.rekallrevealed.org/
 Vendor:       TheKompany
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      %{V_opkg}
-Release:      20051121
+Version:      2.4.0
+Release:      20060115
 
 #   package options
+%option       with_pgsql  yes
 %option       with_mysql  no
-%option       with_pgsql  no
 
 #   list of sources
-Source0:      http://www.rekallrevealed.org/packages/rekall-%{V_dist}.tar.gz
+Source0:      http://www.rekallrevealed.org/packages/rekall-%{version}.tar.gz
+Patch0:       rekall.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, qt, python
-PreReq:       OpenPKG, openpkg >= 20040130, X11, qt, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig, scons
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, qt, python
+PreReq:       X11, qt, python
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -71,66 +67,76 @@ AutoReqProv:  no
 
 %track
     prog rekall = {
-        comment   = "thl/2.2.6: requires kde-config"
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://www.rekallrevealed.org/packages/
-        regex     = rekall-(2\.2\.__VER__)\.tar\.gz
+        regex     = rekall-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rekall-%{V_subdir}
+    %setup -q
+    %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;/usr/include/python${SYSPYVER}/;%{l_prefix}/include/python/;g' \
-        configure
-    ( echo "ac_cv_have_kde=have_kde=no"
-      echo "kde_cv_uic_plugins=yes"
-      echo "ac_use_gui=qt3"
-    ) >config.cache
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags qt`" \
-    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags qt`" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="`%{l_prefix}/bin/pkg-config --libs qt`" \
-    DCOPIDL=true \
-    DCOPIDL2CPP=true \
-    MCOPIDL=true \
-    ARTSCCONFIG=true \
-    ./configure \
-        --cache-file=./config.cache \
-        --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-gui=qt3 \
-        --without-arts \
-        --with-qt-dir=%{l_prefix} \
-        --with-qt-includes=%{l_prefix}/include/qt \
-        --with-qt-libraries=%{l_prefix}/lib/qt \
+    #   workaround build-time problems
+    find . -name "*.orig" -print | xargs rm -f
+
+    #   configure program
+    ( echo "with-qt-includes=%{l_prefix}/include/qt"
+      echo "with-qt-libraries=%{l_prefix}/lib"
+      echo "with-qt-binaries=%{l_prefix}/bin"
+      echo "with-python-includes=%{l_prefix}/include/python"
+      echo "with-python-libraries=%{l_prefix}/lib/python/config"
+      echo "prefix=%{l_prefix}"
+      echo "enable-kjs=yes"
+      echo "enable-xbase=no"
 %if "%{with_mysql}" == "yes"
-        --enable-mysql \
-        --with-mysql-includes=%{l_prefix}/include \
-        --with-mysql-libraries=%{l_prefix}/lib \
+      echo "enable-mysql=yes"
+      echo "with-mysql-includes=%{l_prefix}/include/mysql"
+      echo "with-mysql-libraries=%{l_prefix}/lib/mysql"
+%else
+      echo "enable-mysql=no"
 %endif
 %if "%{with_pgsql}" == "yes"
-        --enable-pgsql \
-        --with-pgsql-includes=%{l_prefix}/include \
-        --with-pgsql-libraries=%{l_prefix}/lib \
+      echo "enable-pgsql=yes"
+      echo "with-pgsql-includes=%{l_prefix}/include/postgresql"
+      echo "with-pgsql-libraries=%{l_prefix}/lib"
+%else
+      echo "enable-pgsql=no"
 %endif
-        --disable-static \
-        --enable-shared \
-        --disable-threading \
-        --disable-docs
-    %{l_make} %{l_mflags -O}
+      echo "enable-debug=no"
+      echo "enable-tests=no"
+      echo "enable-rt=yes"
+      echo "libprefix=rekall"
+      echo "appname=rekall"
+      echo "mode=qt3"
+    ) >settings
+    cp scons/Makefile .
+    %{l_make} %{l_mflags} config
+
+    #   build program
+    %{l_make} %{l_mflags}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   post-adjust installation
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall
+    for bin in rekall rekallManual rekallrt; do
+        mv $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
+           $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall/$bin
+        strip $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall/$bin >/dev/null 2>&1 || true
+        ( echo "#!/bin/sh"
+          echo "LD_LIBRARY_PATH=\"%{l_prefix}/lib/rekall\""
+          echo "export LD_LIBRARY_PATH"
+          echo "exec %{l_prefix}/libexec/rekall/$bin \${1+\"$@\"}"
+        ) >$RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+        chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+    done
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
