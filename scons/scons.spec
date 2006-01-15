@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT-style
 Version:      0.96.91
-Release:      20060101
+Release:      20060115
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/scons/scons-%{version}.tar.gz
@@ -70,7 +70,8 @@ AutoReqProv:  no
         script/scons
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --install-lib=%{l_prefix}/lib/scons
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
