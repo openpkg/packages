@@ -36,7 +36,7 @@ Version:      2.4.0
 Release:      20060115
 
 #   package options
-%option       with_rt     no
+%option       with_rt     yes
 %option       with_kjs    yes
 %option       with_xbase  yes
 %option       with_pgsql  no
