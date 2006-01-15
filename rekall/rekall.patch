@@ -135,8 +135,8 @@ Index: libs/common/kb_locator_qt3.cpp
  
 -#define	DATAPATH	"/share/apps/rekallqt/"
 -#define	DOCPATH		"/share/doc/HTML/en/rekallqt/"
-+#define	DATAPATH	"/share/rekallqt/"
-+#define	DOCPATH		"/share/rekallqt/doc"
++#define	DATAPATH	"/share/rekall/"
++#define	DOCPATH		"/share/rekall/doc"
  
  /*  locateFile	: Locate a file of specified type			*/
  /*  type	: const char *	  : File type				*/
