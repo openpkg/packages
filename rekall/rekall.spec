@@ -144,7 +144,13 @@ AutoReqProv:  no
     #   post-adjust installation
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall
-    for bin in rekall rekallManual rekallrt; do
+    for bin in \
+        rekall \
+        rekallManual \
+%if "%{with_rt}" == "yes"
+        rekallrt \
+%endif
+    ; do
         mv $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
            $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall/$bin
         strip $RPM_BUILD_ROOT%{l_prefix}/libexec/rekall/$bin >/dev/null 2>&1 || true
