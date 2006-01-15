@@ -62,8 +62,8 @@ BuildPreReq:  php, autoconf, libtool
 PreReq:       php
 %endif
 %if "%{with_pgsql}" == "yes"
-BuildPreReq:  postgresql
-PreReq:       postgresql
+BuildPreReq:  postgresql >= 8.1.2-20060115
+PreReq:       postgresql >= 8.1.2-20060115
 %endif
 AutoReq:      no
 AutoReqProv:  no
