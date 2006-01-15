@@ -32,14 +32,15 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      MIT/X11-style
-Version:      1.3.2
-Release:      20051206
+Version:      1.4.0
+Release:      20060115
 
 #   package options
-%option       with_dce  no
-%option       with_cxx  no
-%option       with_perl no
-%option       with_php  no
+%option       with_dce   no
+%option       with_cxx   no
+%option       with_perl  no
+%option       with_php   no
+%option       with_pgsql no
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
@@ -59,6 +60,10 @@ PreReq:       perl
 %if "%{with_php}" == "yes"
 BuildPreReq:  php, autoconf, libtool
 PreReq:       php
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -105,6 +110,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_php}" == "yes"
         --with-php \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-pgsql \
 %endif
         --disable-shared
     %{l_make} %{l_mflags -O}
