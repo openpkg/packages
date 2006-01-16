@@ -11,6 +11,7 @@ fi
 
 realm=`echo "$1"  | tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
 domain=`echo "$2" | tr 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' 'abcdefghijklmnopqrstuvwxyz'`
+host=`@l_prefix@/lib/openpkg/shtool echo -e "%h.$domain"`
 
 echo "++ configure Kerberos realm \"$realm\""
 sed <@l_prefix@/etc/kerberos/kdc.conf \
@@ -21,6 +22,8 @@ cp -p @l_prefix@/etc/kerberos/kdc.conf.new @l_prefix@/etc/kerberos/kdc.conf
 rm -f @l_prefix@/etc/kerberos/kdc.conf.new
 sed <@l_prefix@/etc/kerberos/krb5.conf \
     >@l_prefix@/etc/kerberos/krb5.conf.new \
+    -e "s;kerberos1\.example\.com;$host;" \
+    -e "s;kerberos2\.example\.com;$host;" \
     -e "s;EXAMPLE\.COM;$realm;g" \
     -e "s;example\.com;$domain;g"
 cp -p @l_prefix@/etc/kerberos/krb5.conf.new @l_prefix@/etc/kerberos/krb5.conf
@@ -34,10 +37,18 @@ echo "*/admin@$realm *" >@l_prefix@/var/kerberos/db/kadm5.acl
 chmod 600 @l_prefix@/var/kerberos/db/kadm5.acl
 
 echo "++ adding administrator \"admin@$realm\" to the Kerberos database"
-@l_prefix@/sbin/kadmin.local -q \
+@l_prefix@/sbin/kadmin.local -p admin/admin -q \
     "addprinc admin/admin@$realm"
 
 echo "++ adding kadmind keytab file to the Kerberos database"
-@l_prefix@/sbin/kadmin.local -q \
+@l_prefix@/sbin/kadmin.local -p admin/admin -q \
     "ktadd -k @l_prefix@/var/kerberos/db/kadm5.keytab kadmin/admin kadmin/changepw"
+
+echo "++ adding local host \"host/$host\" to the Kerberos database"
+@l_prefix@/sbin/kadmin.local -p admin/admin -q \
+    "addprinc host/$host"
+
+echo "++ creating keytab file for local host \"host/$host\""
+@l_prefix@/sbin/kadmin.local -p admin/admin -q \
+    "ktadd host/$host"
 

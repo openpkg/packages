@@ -91,6 +91,10 @@ AutoReqProv:  no
         -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
         -e 's;DEFAULT_KDC_PROFILE."@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
         src/include/krb5/stock/osconf.h
+    %{l_shtool} subst \
+        -e 's;/etc/krb5\.keytab;%{l_prefix}/etc/kerberos/krb5.keytab;' \
+        src/kadmin/cli/k5srvutil.sh \
+        src/kadmin/cli/kadmin.c
 
 %build
     #   build toolkit
@@ -190,7 +194,25 @@ AutoReqProv:  no
           echo "Kerberos database with the command:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kerberos-setup <realm> <domain>"
           echo "where <domain> is the primary DNS zone of this setup and"
-          echo "<realm> by convention the upper-case version of <domain>."
+          echo "<realm> by convention is the upper-case version of <domain>."
+          echo "After this you should start the Kerberos server with:"
+          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc kerberos start"
+          echo ""
+          echo "Then you should add and attach all remote hosts to Kerberos"
+          echo "by running the following command on each remote host:"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
+          echo "    \"add_principal host/<hostname>.<domain>\""
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
+          echo "    \"ktadd host/<hostname>.<domain>\""
+          echo ""
+          echo "Then you should add all your users to Kerberos via:"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
+          echo "    \"add_principal <user>/<user>@<realm>\""
+          echo ""
+          echo "After this, your users can authenticate against"
+          echo "Kerberos on all attached hosts via:"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/kinit <user>/<user>"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/klist"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     #   after upgrade, restore status
