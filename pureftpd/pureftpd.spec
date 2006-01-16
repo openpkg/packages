@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.20
-Release:      20040920
+Release:      20060116
 
 #   package options
 %option       with_fsl        yes
@@ -137,7 +137,8 @@ AutoReqProv:  no
 %endif
         --with-ftpwho \
         --with-virtualhosts \
-        --with-language=english
+        --with-language=english \
+        --with-largefile
     #   workaround broken configure:
     #   "checking whether realpath likes unreadable directories"
     #   can leave a test directory, which is not removable.
