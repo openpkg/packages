@@ -63,3 +63,15 @@ Index: src/appl/configure
  
  
   ac_config_files="$ac_config_files ./Makefile:$krb5_pre_in:./Makefile.in:$krb5_post_in"
+Index: src/config/pre.in
+--- src/config/pre.in.orig	2004-11-19 22:47:51 +0100
++++ src/config/pre.in	2006-01-16 19:46:48 +0100
+@@ -180,7 +180,7 @@
+ INSTALL_SCRIPT=@INSTALL_PROGRAM@
+ INSTALL_DATA=@INSTALL_DATA@
+ INSTALL_SHLIB=@INSTALL_SHLIB@
+-INSTALL_SETUID=$(INSTALL) $(INSTALL_STRIP) -m 4755 -o root
++INSTALL_SETUID=$(INSTALL) $(INSTALL_STRIP) -m 755
+ ## This is needed because autoconf will sometimes define @exec_prefix@ to be
+ ## ${prefix}.
+ prefix=@prefix@

@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20051225
+Release:      20060116
 
 #   package options
 %option       with_fsl  yes
