@@ -32,15 +32,14 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.23
-Release:      20051124
+Version:      1.24
+Release:      20060117
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
 Source1:      rc.postgrey
 Source2:      whitelist.clients
 Source3:      whitelist.recipients
-Patch0:       postgrey.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +69,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   build manual page
