@@ -25,8 +25,8 @@
 #   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
-%define       V_bacula     1.38.3
-%define       V_doc        1.38.3
+%define       V_bacula     1.38.4
+%define       V_doc        1.38.4
 
 #   package information
 Name:         bacula
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060108
+Release:      20060119
 
 #   package options
 %option       with_server       yes
@@ -60,7 +60,7 @@ Release:      20060108
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/bacula/bacula-%{V_bacula}.tar.gz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bacula/bacula-doc-%{V_doc}.t.bz2
+Source1:      http://osdn.dl.sourceforge.net/bacula/bacula-docs-%{V_doc}.tar.gz
 Source2:      rc.bacula
 Source3:      bexec.sh
 Patch0:       bacula.patch
@@ -265,7 +265,7 @@ AutoReqProv:  no
     if %{l_odoc} -F; then
         echo "WARNING: will not package auxiliary documentation" 1>&2
     else
-        mv ../bacula-doc-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
+        mv ../bacula-docs-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
         %{l_odoc} -ame %{_specdir}/bacula.spec
     fi
 
@@ -275,18 +275,18 @@ AutoReqProv:  no
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula/run' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula/run/subsys' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-handler' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/mtx-changer' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/make_catalog_backup' \
-        '%attr(-,-,%{l_rgrp}) %{l_prefix}/libexec/bacula/delete_catalog_backup'\
+        '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-handler' \
+        '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/mtx-changer' \
+        '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/make_catalog_backup' \
+        '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/delete_catalog_backup'\
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-sd.conf' \
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-fd.conf' \
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-dir.conf' \
         '%config(noreplace) %{l_prefix}/etc/bacula/bconsole.conf' \
-        '%attr(640,-,%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-sd.conf' \
-        '%attr(640,-,-)             %{l_prefix}/etc/bacula/bacula-fd.conf' \
-        '%attr(640,-,%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-dir.conf' \
-        '%attr(640,-,-)             %{l_prefix}/etc/bacula/bconsole.conf'
+        '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-sd.conf' \
+        '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bacula-fd.conf' \
+        '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-dir.conf' \
+        '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bconsole.conf'
 
 %files -f files
     %docdir %{l_docdir}
