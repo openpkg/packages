@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      1.41
-Release:      20050901
+Version:      1.42
+Release:      20060122
 
 #   list of sources
 Source0:      http://ne.dsi.unimi.it/ne-%{version}.tar.gz
