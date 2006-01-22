@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_libssh2    0.12
-%define       V_net_ssh2   0.05
+%define       V_net_ssh2   0.06
 
 #   package information
 Name:         libssh2
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20051121
+Release:      20060122
 
 #   package options
 %option       with_perl  no

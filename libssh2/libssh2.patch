@@ -10,9 +10,9 @@ Index: Makefile.in
  INSTALL = @INSTALL@
  VERSION=@PACKAGE_VERSION@
  DISTLIB=libssh2-$(VERSION)
-Index: Net-SSH2-0.05/Makefile.PL
---- Net-SSH2-0.05/Makefile.PL.orig	2005-11-08 06:08:56 +0100
-+++ Net-SSH2-0.05/Makefile.PL	2005-11-21 12:33:13 +0100
+Index: Net-SSH2-0.06/Makefile.PL
+--- Net-SSH2-0.06/Makefile.PL.orig	2005-11-08 06:08:56 +0100
++++ Net-SSH2-0.06/Makefile.PL	2005-11-21 12:33:13 +0100
 @@ -6,8 +6,8 @@
  use Config;
  
