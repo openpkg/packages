@@ -52,10 +52,10 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051216
+Release:      20060122
 
 #   package options
-%option       with_dbd_sqlite  no
+%option       with_dbd_sqlite  yes
 %option       with_dbd_mysql   no
 %option       with_dbd_pgsql   no
 %option       with_dbd_oracle  no
