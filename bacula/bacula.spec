@@ -25,8 +25,8 @@
 #   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
-%define       V_bacula     1.38.4
-%define       V_doc        1.38.4
+%define       V_bacula     1.38.5
+%define       V_doc        1.38.5
 
 #   package information
 Name:         bacula
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060119
+Release:      20060122
 
 #   package options
 %option       with_server       yes
