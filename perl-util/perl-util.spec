@@ -54,7 +54,7 @@
 %define       V_data_compare             0.13
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.21
-%define       V_exception_class          1.22
+%define       V_exception_class          1.23
 %define       V_geography_countries      1.4
 %define       V_object_realize_later     0.15
 %define       V_object_multitype         0.05
@@ -99,7 +99,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060114
+Release:      20060122
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
