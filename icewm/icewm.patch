@@ -70,3 +70,27 @@ Index: src/ylocale.cc
      size_t inlen(lLen), outlen(4 * lLen);
  
      if (0 > (int) iconv(instance->toUnicode, &inbuf, &inlen, &outbuf, &outlen))
+Index: src/wmapp.cc
+--- src/wmapp.cc.orig	2006-01-23 09:04:55 +0100
++++ src/wmapp.cc	2006-01-23 13:35:48 +0100
+@@ -345,7 +345,7 @@
+                                    0, PATH_MAX, False, XA_STRING,
+                                    &r_type, &r_format,
+                                    &count, &bytes_remain,
+-                                   (char **) &icewmFontPath) ==
++                                   (unsigned char **)&icewmFontPath) ==
+                 Success && icewmFontPath) {
+                 if (r_type == XA_STRING && r_format == 8) {
+                     for (int n(ndirs - 1); n > 0; --n) // ---- remove death paths ---
+Index: src/yinput.cc
+--- src/yinput.cc.orig	2006-01-23 09:04:55 +0100
++++ src/yinput.cc	2006-01-23 13:36:20 +0100
+@@ -418,7 +418,7 @@
+                            selection.target, &type, &format,
+                            (unsigned long *)&nitems,
+                            (unsigned long *)&extra,
+-                           (char **)&data);
++                           (unsigned char **)&data);
+ 
+         if (nitems > 0 && data != NULL) {
+             replaceSelection(data, nitems);
