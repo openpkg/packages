@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 0.99
-%define       V_patch c3
-
 #   package information
 Name:         bs
 Summary:      Big Sister
@@ -36,8 +32,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      GNU
-Version:      %{V_major}%{V_patch}
-Release:      20050615
+Version:      1.02
+Release:      20060123
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -68,7 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n big-sister-%{version}
 
 %build
 
@@ -77,14 +73,11 @@ AutoReqProv:  no
 
     #   patch sources
     %{l_shtool} subst \
-        -e '33s# *-I\([^ |]*\)#\\nuse lib q{\1};#g' \
-        Makefile
-    %{l_shtool} subst \
         -e 's;chmod;true;' \
         -e 's;chown;true;' \
         install.sh
     %{l_shtool} subst \
-        -e 's;main::root/adm/;main::root/var/;' \
+        -e 's;common::root/adm;common::root/var;' \
         common.pm
 
     #   create installation hierarchie
