@@ -66,3 +66,15 @@ To use these JavaScript libraries...
      <script type="text/javascript" src="/dhtml/wikiwyg/Wikiwyg/Toolbar.js"></script>
      <script type="text/javascript" src="/dhtml/wikiwyg/Wikiwyg/Wikitext.js"></script>
 
+   - JSAN
+     <!-- JSAN (http://openjsan.org/) -->
+     <script type="text/javascript" src="/dhtml/jsan/JSAN.js"></script>
+     [<script>JSAN.use('Digest.MD5');</script>]
+     [<script>JSAN.use('List.Utils');</script>]
+     [<script>JSAN.use('DOM.Events');</script>]
+     [<script>JSAN.use('DOM.Utils);</script>]
+     [<script>JSAN.use('DOM.Element);</script>]
+     [<script>JSAN.use('DOM.Insert');</script>]
+     [<script>JSAN.use('Function.bind');</script>]
+     [<script>JSAN.use('File.Basename');</script>]
+
