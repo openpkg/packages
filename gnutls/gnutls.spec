@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.3.3
-Release:      20060113
+Release:      20060124
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/pub/gnutls/devel/gnutls-%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnutls.org/pub/gnutls/
+        url       = ftp://ftp.gnutls.org/pub/gnutls/devel/
         regex     = gnutls-(__VER__)\.tar\.bz2
     }
 
