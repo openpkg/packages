@@ -59,3 +59,10 @@ To use these JavaScript libraries...
      <!-- Behaviour (http://bennolan.com/behaviour/) -->
      <script type="text/javascript" src="/dhtml/behaviour/behaviour.js"></script>     
 
+   - Wikiwyg
+     <!-- Wikiwyg (http://www.wikiwyg.net/) -->
+     <link rel="stylesheet" type="text/css" href="/dhtml/wikiwyg/wikiwyg.css"/>
+     <script type="text/javascript" src="/dhtml/wikiwyg/Wikiwyg.js"></script>
+     <script type="text/javascript" src="/dhtml/wikiwyg/Wikiwyg/Toolbar.js"></script>
+     <script type="text/javascript" src="/dhtml/wikiwyg/Wikiwyg/Wikitext.js"></script>
+
