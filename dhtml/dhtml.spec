@@ -30,7 +30,7 @@
 %define       V_mktree            20051017
 %define       V_dol               20050215
 %define       V_ie7               0_9
-%define       V_tinymce           2_0_1
+%define       V_tinymce           2_0_2
 %define       V_os3grid           0.6
 %define       V_toolman           0.2
 %define       V_behaviour         1.1
@@ -43,7 +43,7 @@
 %define       V_jsan_domelement   0.02
 %define       V_jsan_dominsert    0.02
 %define       V_jsan_functionbind 0.02
-%define       V_jsan_filebasename 0.02
+%define       V_jsan_filebasename 0.03
 
 #   package information
 Name:         dhtml
