@@ -70,9 +70,9 @@ Index: configure
  /* confdefs.h.  */
  _ACEOF
 Index: epan/dissectors/Makefile.in
---- epan/dissectors/Makefile.in.orig	2005-05-04 23:32:03 +0200
-+++ epan/dissectors/Makefile.in	2005-06-13 19:46:45 +0200
-@@ -2228,7 +2228,7 @@
+--- epan/dissectors/Makefile.in.orig	2005-12-27 20:26:59 +0100
++++ epan/dissectors/Makefile.in	2006-01-26 10:09:21 +0100
+@@ -2389,12 +2389,12 @@
  # All subsequent arguments are the files to scan.
  #
  register.c: $(plugin_src) $(DISSECTOR_SRC) $(srcdir)/make-reg-dotc $(srcdir)/make-reg-dotc.py
@@ -81,6 +81,12 @@ Index: epan/dissectors/Makefile.in
  		echo Making register.c with python ; \
  		$(PYTHON) $(srcdir)/make-reg-dotc.py $(srcdir) $(DISSECTOR_SRC) ; \
  	else \
+ 		echo Making register.c with shell script ; \
+-		$(srcdir)/make-reg-dotc register.c $(srcdir) \
++		$(SHELL) $(srcdir)/make-reg-dotc register.c $(srcdir) \
+ 			$(plugin_src) $(DISSECTOR_SRC) ; \
+ 	fi
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
 
 -----------------------------------------------------------------------------
 
