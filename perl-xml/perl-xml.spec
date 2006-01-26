@@ -26,7 +26,7 @@
 %define       V_perl                    5.8.7
 %define       V_html_parser             3.48
 %define       V_html_simpleparse        0.12
-%define       V_html_table              2.03
+%define       V_html_table              2.04
 %define       V_html_tagreader          1.08
 %define       V_html_tagset             3.10
 %define       V_html_tree               3.1901
@@ -57,7 +57,7 @@
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.37
 %define       V_xml_simple              2.14
-%define       V_xml_twig                3.22
+%define       V_xml_twig                3.23
 %define       V_xml_writer              0.600
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
@@ -83,7 +83,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060122
+Release:      20060126
 
 #   package options
 %option       with_libxml            no
