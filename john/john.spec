@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.6.40
-Release:      20051218
+Version:      1.7
+Release:      20060127
 
 #   list of sources
-Source0:      http://www.openwall.com/john/c/john-%{version}.tar.gz
+Source0:      http://www.openwall.com/john/d/john-%{version}.tar.gz
 Patch0:       john.patch
 
 #   build information
