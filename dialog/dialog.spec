@@ -24,7 +24,7 @@
 
 #   version information
 %define       V_maj 1.0
-%define       V_min 20060119
+%define       V_min 20060126
 
 #   package information
 Name:         dialog
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20060122
+Release:      20060127
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
