@@ -25,7 +25,7 @@
 #   package version
 %define       V_mutt                  1.5.11
 %define       V_mutt_patches          1.5.11
-%define       V_mutt_patches_sidebar  1.5.10i.sidebar.20050816
+%define       V_mutt_patches_sidebar  1.5.11.sidebar.20060127
 
 #   package information
 Name:         mutt
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20050930
+Release:      20060128
 
 #   build options
 %option       with_comp      no
@@ -117,7 +117,7 @@ AutoReqProv:  no
     prog mutt:patch_sidebar = {
         version   = %{V_mutt_patches_sidebar}
         url       = http://thomer.com/mutt/
-        regex     = patch-(.+?i.sidebar.__VER__)\.txt
+        regex     = patch-(.+?.sidebar.__VER__)\.txt
     }
 
 %prep
