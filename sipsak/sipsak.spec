@@ -22,6 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   0.9.6.1
+%define       V_dist   0.9.6-1
+%define       V_subdir 0.9.6
+
 #   package information
 Name:         sipsak
 Summary:      SIP Swiss Army Knife
@@ -32,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.9.5
-Release:      20051121
+Version:      %{V_opkg}
+Release:      20060129
 
 #   list of sources
-Source0:      http://download.berlios.de/sipsak/sipsak-%{version}.tar.gz
+Source0:      http://download.berlios.de/sipsak/sipsak-%{V_dist}.tar.gz
 Patch0:       sipsak.patch
 
 #   build information
@@ -58,13 +63,13 @@ AutoReqProv:  no
 
 %track
     prog sipsak = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.berlios.de/sipsak/
         regex     = sipsak-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n sipsak-%{V_subdir}
     %patch -p0
 
 %build
