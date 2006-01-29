@@ -4,7 +4,7 @@ libdir=${exec_prefix}/lib
 includedir=${prefix}/include/js
 
 Name: js
-Description: JavaScript (JS) Library
+Description: Mozilla JavaScript (JS) Library
 Version: @version@
 Libs: -L${libdir} -ljs -ljsfdlibm -lm
 Cflags: -DXP_UNIX -I${includedir}

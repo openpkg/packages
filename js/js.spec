@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      1.5
-Release:      20051025
+Release:      20060129
 
 #   package options
 %option       with_perl  no
