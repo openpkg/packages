@@ -25,7 +25,7 @@
 #   package versions
 %define       V_perl               5.8.7
 %define       V_gtk_perl           0.7009
-%define       V_cairo              0.02
+%define       V_cairo              0.03
 %define       V_glib               1.114
 %define       V_gtk2               1.114
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060117
+Release:      20060130
 
 #   package options
 %option       with_gtk1          yes
