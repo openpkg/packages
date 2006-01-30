@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041228
+Release:      20060130
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
+Patch0:       gq.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gq-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
