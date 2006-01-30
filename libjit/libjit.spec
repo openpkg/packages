@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      0.0.4
-Release:      20050217
+Version:      0.0.6
+Release:      20060130
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz
