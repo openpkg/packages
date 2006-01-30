@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20050929
+Release:      20060130
 
 #   package options
 %option       with_cxx       yes
@@ -274,10 +274,6 @@ Provides:     gcc = %{version}-%{release}
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/include/ \
            >/dev/null 2>&1 || true
-%if "%{with_java}" == "yes"
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/java \
-       $RPM_BUILD_ROOT%{l_prefix}/share/gcc
-%endif
 
     #   strip installation tree
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/${triple}
