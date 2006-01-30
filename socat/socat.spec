@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  1.4
-%define       V_minor  3.0
+%define       V_minor  3.1
 
 #   package information
 Name:         socat
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050911
+Release:      20060130
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
