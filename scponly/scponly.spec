@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      4.3
-Release:      20051228
+Version:      4.4
+Release:      20060131
 
 #   package options
 %option       with_fsl     yes
