@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   0.8.10a
+%define       V_subdir 0.8.10
+
 #   package information
 Name:         irssi
 Summary:      Modular Internet Relay Chat (IRC) Client
@@ -32,14 +36,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.8.10
-Release:      20051211
+Version:      %{V_dist}
+Release:      20060201
 
 #   package options
 %option       with_perl  yes
 
 #   list of sources
-Source0:      http://www.irssi.org/files/irssi-%{version}.tar.bz2
+Source0:      http://mirror.irssi.org/irssi-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,13 +65,13 @@ AutoReqProv:  no
 
 %track
     prog irssi = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.irssi.org/files/
         regex     = irssi-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n irssi-%{V_subdir}
 
 %build
     CC="%{l_cc}" \
