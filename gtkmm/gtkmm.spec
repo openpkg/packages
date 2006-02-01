@@ -25,7 +25,7 @@
 #   FIXME: msvb: Still needs renaming of versioned libs
 
 #   package version
-%define       V_gtkmm        2.8.2
+%define       V_gtkmm        2.8.3
 %define       V_gtkmm_major  2.8
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20051231
+Release:      20060201
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
