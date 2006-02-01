@@ -23,7 +23,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.8.7
+%define       V_perl                  5.8.8
 %define       V_math_base85           0.2
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20051228
+Release:      20060201
 
 #   package options
 %option       with_curl   no

@@ -4,8 +4,8 @@ the "vendor" area, so make sure it is created the same way the "site"
 area is.
 
 Index: installperl
---- installperl.orig	2003-09-02 15:40:21.000000000 +0200
-+++ installperl	2003-09-26 09:23:15.000000000 +0200
+--- installperl.orig	2006-01-28 16:35:28 +0100
++++ installperl	2006-02-01 20:00:56 +0100
 @@ -189,6 +189,8 @@
  my $installarchlib = "$destdir$Config{installarchlib}";
  my $installsitelib = "$destdir$Config{installsitelib}";
@@ -15,7 +15,7 @@ Index: installperl
  my $installman1dir = "$destdir$Config{installman1dir}";
  my $man1ext = $Config{man1ext};
  my $libperl = $Config{libperl};
-@@ -379,6 +381,8 @@
+@@ -381,6 +383,8 @@
  mkpath($installarchlib, $verbose, 0777);
  mkpath($installsitelib, $verbose, 0777) if ($installsitelib);
  mkpath($installsitearch, $verbose, 0777) if ($installsitearch);
@@ -36,9 +36,9 @@ the search order to a more reasonable one for OpenPKG: "use lib, -I,
 PERL[5]LIB, site, vendor, perl, other".
 
 Index: perl.c
---- perl.c.orig	2003-09-11 23:42:33.000000000 +0200
-+++ perl.c	2003-09-26 09:25:11.000000000 +0200
-@@ -3978,39 +3978,6 @@
+--- perl.c.orig	2006-01-31 13:34:47 +0100
++++ perl.c	2006-02-01 20:00:56 +0100
+@@ -4776,39 +4776,6 @@
      incpush(APPLLIB_EXP, TRUE, TRUE, TRUE);
  #endif
  
@@ -78,7 +78,7 @@ Index: perl.c
  #ifdef SITEARCH_EXP
      /* sitearch is always relative to sitelib on Windows for
       * DLL-based path intuition to work correctly */
-@@ -4052,6 +4019,39 @@
+@@ -4850,6 +4817,39 @@
      incpush(PERL_VENDORLIB_STEM, FALSE, TRUE, TRUE);
  #endif
  
@@ -135,8 +135,8 @@ Port to [Open]Darwin 6.6.2:
    related to the non-standard "__private_extern__" attribute.
 
 Index: hints/darwin.sh
---- hints/darwin.sh.orig	2004-05-25 22:52:21 +0200
-+++ hints/darwin.sh	2004-11-08 20:52:45 +0100
+--- hints/darwin.sh.orig	2005-09-18 17:13:41 +0200
++++ hints/darwin.sh	2006-02-01 20:00:56 +0100
 @@ -120,9 +120,6 @@
    *-2147483648) ccflags="${ccflags} -DINT32_MIN_BROKEN -DINT64_MIN_BROKEN" ;;
  esac
@@ -147,7 +147,7 @@ Index: hints/darwin.sh
  # This is necessary because perl's build system doesn't
  # apply cppflags to cc compile lines as it should.
  ccflags="${ccflags} ${cppflags}"
-@@ -162,8 +159,7 @@
+@@ -182,8 +179,7 @@
  esac
  ldlibpthname='DYLD_LIBRARY_PATH';
  
@@ -158,9 +158,9 @@ Index: hints/darwin.sh
  cat > UU/archname.cbu <<'EOCBU'
  # This script UU/archname.cbu will get 'called-back' by Configure 
 Index: perlio.c
---- perlio.c.orig	2003-09-24 22:50:22.000000000 +0200
-+++ perlio.c	2003-10-28 17:03:59.000000000 +0100
-@@ -432,7 +432,14 @@
+--- perlio.c.orig	2006-01-06 23:42:20 +0100
++++ perlio.c	2006-02-01 20:00:56 +0100
+@@ -448,7 +448,14 @@
  #include <unistd.h>
  #endif
  #ifdef HAS_MMAP
@@ -174,10 +174,10 @@ Index: perlio.c
 +#endif
  #endif
  
- /*
+ void
 Index: ext/DynaLoader/dl_dyld.xs
---- ext/DynaLoader/dl_dyld.xs.orig	2003-09-02 15:39:27.000000000 +0200
-+++ ext/DynaLoader/dl_dyld.xs	2003-10-28 17:07:31.000000000 +0100
+--- ext/DynaLoader/dl_dyld.xs.orig	2005-04-18 19:04:24 +0200
++++ ext/DynaLoader/dl_dyld.xs	2006-02-01 20:00:56 +0100
 @@ -45,7 +45,13 @@
  
  #undef environ
@@ -204,9 +204,9 @@ really don't need any more optimization because we are already happy if
 it works at all.
 
 Index: hints/dec_osf.sh
---- hints/dec_osf.sh.orig	2004-03-24 23:59:53.000000000 +0100
-+++ hints/dec_osf.sh	2004-04-22 09:58:40.000000000 +0200
-@@ -237,15 +237,6 @@
+--- hints/dec_osf.sh.orig	2006-01-08 10:53:29 +0100
++++ hints/dec_osf.sh	2006-02-01 20:00:56 +0100
+@@ -279,15 +279,6 @@
  *)            if $test "X$optimize" = "X$undef"; then
                        lddlflags="$lddlflags -msym"
                else
@@ -221,7 +221,7 @@ Index: hints/dec_osf.sh
 -		  esac
  		  # -msym: If using a sufficiently recent /sbin/loader,
  		  # keep the module symbols with the modules.
-                   lddlflags="$lddlflags -msym -std"
+                   lddlflags="$lddlflags -msym $_lddlflags_strict_ansi"
 
 -----------------------------------------------------------------------------
 
@@ -230,9 +230,10 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
     through 2.1, and possibly other operating systems, allows local
     users to overwrite files via a symlink attack on temporary files.
 
---- lib/CGI/Cookie.pm	2001-03-04 06:53:20.000000000 +1100
-+++ lib/CGI/Cookie.pm	2004-12-22 22:29:46.000000000 +1100
-@@ -363,7 +363,7 @@
+Index: lib/CGI/Cookie.pm
+--- lib/CGI/Cookie.pm.orig	2005-12-05 17:30:25 +0100
++++ lib/CGI/Cookie.pm	2006-02-01 20:00:56 +0100
+@@ -407,7 +407,7 @@
  You may also retrieve cookies that were stored in some external
  form using the parse() class method:
  
@@ -240,22 +241,10 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
 +       $COOKIES = `cat /var/run/www/Cookie_stash`;
         %cookies = parse CGI::Cookie($COOKIES);
  
- =head2 Manipulating Cookies
-
---- lib/ExtUtils/MakeMaker.pm	2001-02-23 13:57:55.000000000 +1100
-+++ lib/ExtUtils/MakeMaker.pm	2004-12-22 22:33:57.000000000 +1100
-@@ -898,7 +898,7 @@
- The Makefile to be produced may be altered by adding arguments of the
- form C<KEY=VALUE>. E.g.
- 
--  perl Makefile.PL PREFIX=/tmp/myperl5
-+  perl Makefile.PL PREFIX=~/myperl5
- 
- Other interesting targets in the generated Makefile are
- 
-
+ If you are in a mod_perl environment, you can save some overhead by
+Index: lib/Shell.pm
 --- lib/Shell.pm.orig	2004-06-01 11:42:17 +0200
-+++ lib/Shell.pm	2005-01-11 15:07:37 +0100
++++ lib/Shell.pm	2006-02-01 20:00:56 +0100
 @@ -127,7 +127,7 @@
     use Shell qw(cat ps cp);
     $passwd = cat('</etc/passwd');
@@ -266,11 +255,12 @@ http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-0976
     # object oriented 
     my $sh = Shell->new;
 
+-----------------------------------------------------------------------------
 
 Index: Configure
---- Configure.orig	2005-09-21 10:56:01.133363000 +0000
-+++ Configure	2005-09-21 12:15:36.836486000 +0000
-@@ -7630,7 +7630,7 @@
+--- Configure.orig	2006-01-08 15:51:03 +0100
++++ Configure	2006-02-01 20:00:56 +0100
+@@ -7663,7 +7663,7 @@
  			      ;;	
  			linux|irix*|gnu*)	dflt='-shared' ;;
  			next)  dflt='none' ;;
@@ -279,41 +269,15 @@ Index: Configure
  			sunos) dflt='-assert nodefinitions' ;;
  			svr4*|esix*|nonstopux) dflt="-G $ldflags" ;;
  	        *)     dflt='none' ;;
-Index: utils/h2ph.PL
---- utils/h2ph.PL.orig	2005-04-04 23:47:17 +0200
-+++ utils/h2ph.PL	2005-09-21 17:08:46 +0200
-@@ -734,8 +734,9 @@
- # non-GCC?) C compilers, but gcc uses an additional include directory.
- sub inc_dirs
- {
--    my $from_gcc    = `$Config{cc} -v 2>&1`;
-+    my $from_gcc    = `$Config{cc} -v 2>&1; $Config{cc} -print-search-dirs 2>&1`;
-     $from_gcc       =~ s:^Reading specs from (.*?)/specs\b.*:$1/include:s;
-+    $from_gcc       =~ s;^install:\s+([^\n\s]+).*;$1/include;s;
- 
-     length($from_gcc) ? ($from_gcc, $Config{usrinc}) : ($Config{usrinc});
- }
-Index: hints/solaris_2.sh
---- hints/solaris_2.sh.orig	2005-04-04 22:03:12 +0200
-+++ hints/solaris_2.sh	2005-09-21 16:59:42 +0200
-@@ -211,7 +211,7 @@
- 	# Indent to avoid propagation to config.sh
- 	verbose=`${cc:-cc} -v -o try try.c 2>&1`
- 
--if echo "$verbose" | grep '^Reading specs from' >/dev/null 2>&1; then
-+if echo "$verbose" | egrep '^(Reading specs from|Using built-in specs)' >/dev/null 2>&1; then
- 	#
- 	# Using gcc.
- 	#
 
 -----------------------------------------------------------------------------
 
 Security Fix (CVE-2005-3962, OpenPKG-SA-2005.025-perl)
 
 Index: sv.c
---- sv.c.orig	2005-05-27 12:38:11 +0200
-+++ sv.c	2005-12-03 13:49:26 +0100
-@@ -8519,7 +8519,10 @@
+--- sv.c.orig	2006-01-16 13:22:21 +0100
++++ sv.c	2006-02-01 20:00:56 +0100
+@@ -8650,7 +8650,10 @@
  	if (EXPECT_NUMBER(q, width)) {
  	    if (*q == '$') {
  		++q;
@@ -325,4 +289,3 @@ Index: sv.c
  	    } else {
  		goto gotwidth;
  	    }
-

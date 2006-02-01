@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_perl              5.8.7
+%define       V_perl              5.8.8
 %define       V_bit_vector        6.4
 %define       V_set_scalar        1.20
 %define       V_set_intspan       1.09
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060109
+Release:      20060201
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz

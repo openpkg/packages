@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Language
 License:      GPL/Artistic
-Version:      5.8.7
-Release:      20051203
+Version:      5.8.8
+Release:      20060201
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
