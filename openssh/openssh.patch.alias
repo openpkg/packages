@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2005-07-17 09:26:44 +0200
-+++ auth1.c	2005-09-01 20:05:23 +0200
++++ auth1.c	2006-02-01 19:40:30 +0100
 @@ -26,6 +26,9 @@
  #include "uidswap.h"
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2005-07-17 09:26:44 +0200
-+++ auth2.c	2005-09-01 20:05:23 +0200
+--- auth2.c.orig	2005-09-24 04:43:51 +0200
++++ auth2.c	2006-02-01 19:40:30 +0100
 @@ -36,6 +36,9 @@
  #include "pathnames.h"
  #include "monitor_wrap.h"
@@ -99,21 +99,21 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2005-08-12 14:11:37 +0200
-+++ servconf.c	2005-09-01 20:05:23 +0200
-@@ -101,6 +101,9 @@
- 	options->authorized_keys_file = NULL;
+--- servconf.c.orig	2005-12-13 09:33:20 +0100
++++ servconf.c	2006-02-01 19:41:07 +0100
+@@ -102,6 +102,9 @@
  	options->authorized_keys_file2 = NULL;
  	options->num_accept_env = 0;
+ 	options->permit_tun = -1;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  
  	/* Needs to be accessable in many places */
  	use_privsep = -1;
-@@ -272,6 +275,9 @@
+@@ -275,6 +278,9 @@
  	sClientAliveCountMax, sAuthorizedKeysFile, sAuthorizedKeysFile2,
- 	sGssAuthentication, sGssCleanupCreds, sAcceptEnv,
+ 	sGssAuthentication, sGssCleanupCreds, sAcceptEnv, sPermitTunnel,
  	sUsePrivilegeSeparation,
 +#ifdef USE_ALIAS
 +	sAlias,
@@ -121,17 +121,17 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -373,6 +379,9 @@
- 	{ "authorizedkeysfile2", sAuthorizedKeysFile2 },
+@@ -377,6 +383,9 @@
  	{ "useprivilegeseparation", sUsePrivilegeSeparation},
  	{ "acceptenv", sAcceptEnv },
+ 	{ "permittunnel", sPermitTunnel },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption }
  };
  
-@@ -969,6 +978,26 @@
+@@ -995,6 +1004,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2005-01-20 00:57:56 +0100
-+++ servconf.h	2005-09-01 20:05:23 +0200
-@@ -134,6 +134,14 @@
- 	char   *authorized_keys_file;	/* File containing public keys */
- 	char   *authorized_keys_file2;
+--- servconf.h.orig	2005-12-13 09:29:03 +0100
++++ servconf.h	2006-02-01 19:41:39 +0100
+@@ -137,6 +137,14 @@
  	int	use_pam;		/* Enable auth via PAM */
+ 
+ 	int	permit_tun;
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -177,8 +177,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2005-07-26 13:54:57 +0200
-+++ sshd_config.5	2005-09-01 20:05:23 +0200
+--- sshd_config.5.orig	2006-01-03 08:47:31 +0100
++++ sshd_config.5	2006-02-01 19:40:30 +0100
 @@ -94,6 +94,15 @@
  (use IPv6 only).
  The default is

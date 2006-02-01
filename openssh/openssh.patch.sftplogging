@@ -1,9 +1,9 @@
 Index: servconf.c
---- servconf.c.orig	2005-08-12 14:11:37 +0200
-+++ servconf.c	2005-09-01 20:09:58 +0200
-@@ -102,6 +102,15 @@
- 	options->authorized_keys_file2 = NULL;
+--- servconf.c.orig	2005-12-13 09:33:20 +0100
++++ servconf.c	2006-02-01 19:44:14 +0100
+@@ -103,6 +103,15 @@
  	options->num_accept_env = 0;
+ 	options->permit_tun = -1;
  
 +	options->log_sftp = LOG_SFTP_NOT_SET;
 +        options->sftp_log_facility = SYSLOG_FACILITY_NOT_SET;
@@ -17,9 +17,9 @@ Index: servconf.c
  	/* Needs to be accessable in many places */
  	use_privsep = -1;
  }
-@@ -230,6 +239,24 @@
- 	if (options->authorized_keys_file == NULL)
- 		options->authorized_keys_file = _PATH_SSH_USER_PERMITTED_KEYS;
+@@ -233,6 +242,24 @@
+ 	if (options->permit_tun == -1)
+ 		options->permit_tun = SSH_TUNMODE_NO;
  
 +	/* Turn sftp-server logging off by default */
 +	if (options->log_sftp == LOG_SFTP_NOT_SET)
@@ -42,9 +42,9 @@ Index: servconf.c
  	/* Turn privilege separation on by default */
  	if (use_privsep == -1)
  		use_privsep = 1;
-@@ -272,6 +299,9 @@
+@@ -275,6 +302,9 @@
  	sClientAliveCountMax, sAuthorizedKeysFile, sAuthorizedKeysFile2,
- 	sGssAuthentication, sGssCleanupCreds, sAcceptEnv,
+ 	sGssAuthentication, sGssCleanupCreds, sAcceptEnv, sPermitTunnel,
  	sUsePrivilegeSeparation,
 +	sLogSftp, sSftpLogFacility, sSftpLogLevel,
 +	sSftpUmask,
@@ -52,7 +52,7 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -281,6 +311,12 @@
+@@ -284,6 +314,12 @@
  	ServerOpCodes opcode;
  } keywords[] = {
  	/* Portable-specific options */
@@ -65,7 +65,7 @@ Index: servconf.c
  #ifdef USE_PAM
  	{ "usepam", sUsePAM },
  #else
-@@ -442,6 +478,8 @@
+@@ -446,6 +482,8 @@
  	ServerOpCodes opcode;
  	u_short port;
  	u_int i;
@@ -74,7 +74,7 @@ Index: servconf.c
  
  	cp = line;
  	arg = strdelim(&cp);
-@@ -928,6 +966,58 @@
+@@ -932,6 +970,58 @@
  	case sBanner:
  		charptr = &options->banner;
  		goto parse_filename;
@@ -134,8 +134,8 @@ Index: servconf.c
  	 * These options can contain %X options expanded at
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
---- servconf.h.orig	2005-01-20 00:57:56 +0100
-+++ servconf.h	2005-09-01 20:09:17 +0200
+--- servconf.h.orig	2005-12-13 09:29:03 +0100
++++ servconf.h	2006-02-01 19:45:29 +0100
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -156,13 +156,13 @@ Index: servconf.h
  #define DEFAULT_AUTH_FAIL_MAX	6	/* Default for MaxAuthTries */
  
  typedef struct {
-@@ -134,6 +147,13 @@
- 	char   *authorized_keys_file;	/* File containing public keys */
- 	char   *authorized_keys_file2;
+@@ -137,6 +150,13 @@
  	int	use_pam;		/* Enable auth via PAM */
+ 
+ 	int	permit_tun;
 +	int	log_sftp;		/* perform sftp-server logging */
-+        SyslogFacility sftp_log_facility;    /* Facility for sftp subsystem logging. */
-+        LogLevel sftp_log_level;     /* Level for sftp subsystem logging. */
++	SyslogFacility sftp_log_facility;    /* Facility for sftp subsystem logging. */
++	LogLevel sftp_log_level;     /* Level for sftp subsystem logging. */
 +	char	sftp_umask[SFTP_UMASK_LENGTH];		/* Sftp Umask */
 +	int	sftp_permit_chmod;
 +	int	sftp_permit_chown;
@@ -171,8 +171,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
---- session.c.orig	2005-08-31 18:59:49 +0200
-+++ session.c	2005-09-01 20:09:17 +0200
+--- session.c.orig	2005-12-24 04:59:12 +0100
++++ session.c	2006-02-01 19:44:14 +0100
 @@ -113,6 +113,15 @@
  
  static int is_child = 0;
@@ -189,7 +189,7 @@ Index: session.c
  /* Name and directory of socket for authentication agent forwarding. */
  static char *auth_sock_name = NULL;
  static char *auth_sock_dir = NULL;
-@@ -984,6 +993,7 @@
+@@ -975,6 +984,7 @@
  	env = xmalloc(envsize * sizeof(char *));
  	env[0] = NULL;
  
@@ -197,7 +197,7 @@ Index: session.c
  #ifdef HAVE_CYGWIN
  	/*
  	 * The Windows environment contains some setting which are
-@@ -1144,6 +1154,67 @@
+@@ -1135,6 +1145,67 @@
  		child_set_env(&env, &envsize, SSH_AUTHSOCKET_ENV_NAME,
  		    auth_sock_name);
  
@@ -267,7 +267,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2003-10-15 07:50:43 +0200
-+++ sftp-server.8	2005-09-01 20:09:17 +0200
++++ sftp-server.8	2006-02-01 19:44:14 +0100
 @@ -41,6 +41,20 @@
  .Cm Subsystem
  option.
@@ -290,9 +290,9 @@ Index: sftp-server.8
  for more information.
  .Sh SEE ALSO
 Index: sftp-server.c
---- sftp-server.c.orig	2005-06-17 04:59:35 +0200
-+++ sftp-server.c	2005-09-01 20:09:17 +0200
-@@ -31,6 +31,13 @@
+--- sftp-server.c.orig	2006-01-02 13:40:51 +0100
++++ sftp-server.c	2006-02-01 19:44:14 +0100
+@@ -32,6 +32,13 @@
  #define get_string(lenp)		buffer_get_string(&iqueue, lenp);
  #define TRACE				debug
  
@@ -306,7 +306,7 @@ Index: sftp-server.c
  extern char *__progname;
  
  /* input and output queue */
-@@ -381,6 +388,14 @@
+@@ -382,6 +389,14 @@
  	a = get_attrib();
  	flags = flags_from_portable(pflags);
  	mode = (a->flags & SSH2_FILEXFER_ATTR_PERMISSIONS) ? a->perm : 0666;
@@ -321,7 +321,7 @@ Index: sftp-server.c
  	TRACE("open id %u name %s flags %d mode 0%o", id, name, pflags, mode);
  	fd = open(name, flags, mode);
  	if (fd < 0) {
-@@ -394,6 +409,8 @@
+@@ -395,6 +410,8 @@
  			status = SSH2_FX_OK;
  		}
  	}
@@ -330,15 +330,15 @@ Index: sftp-server.c
  	if (status != SSH2_FX_OK)
  		send_status(id, status);
  	xfree(name);
-@@ -430,6 +447,7 @@
- 	    (u_int64_t)off, len);
+@@ -431,6 +448,7 @@
+ 	    (unsigned long long)off, len);
  	if (len > sizeof buf) {
  		len = sizeof buf;
 +		if ( permit_logging == 1 )
  		logit("read change len %d", len);
  	}
  	fd = handle_to_fd(handle);
-@@ -449,6 +467,8 @@
+@@ -450,6 +468,8 @@
  			}
  		}
  	}
@@ -347,7 +347,7 @@ Index: sftp-server.c
  	if (status != SSH2_FX_OK)
  		send_status(id, status);
  }
-@@ -483,10 +503,13 @@
+@@ -484,10 +504,13 @@
  			} else if ((size_t)ret == len) {
  				status = SSH2_FX_OK;
  			} else {
@@ -361,7 +361,7 @@ Index: sftp-server.c
  	send_status(id, status);
  	xfree(data);
  }
-@@ -579,24 +602,46 @@
+@@ -580,24 +603,46 @@
  	a = get_attrib();
  	TRACE("setstat id %u name %s", id, name);
  	if (a->flags & SSH2_FILEXFER_ATTR_SIZE) {
@@ -408,7 +408,7 @@ Index: sftp-server.c
  	}
  	send_status(id, status);
  	xfree(name);
-@@ -611,6 +656,9 @@
+@@ -612,6 +657,9 @@
  	int status = SSH2_FX_OK;
  	char *name;
  
@@ -418,7 +418,7 @@ Index: sftp-server.c
  	id = get_int();
  	handle = get_handle();
  	a = get_attrib();
-@@ -621,11 +669,14 @@
+@@ -622,11 +670,14 @@
  		status = SSH2_FX_FAILURE;
  	} else {
  		if (a->flags & SSH2_FILEXFER_ATTR_SIZE) {
@@ -433,7 +433,7 @@ Index: sftp-server.c
  #ifdef HAVE_FCHMOD
  			ret = fchmod(fd, a->perm & 0777);
  #else
-@@ -633,8 +684,18 @@
+@@ -634,8 +685,18 @@
  #endif
  			if (ret == -1)
  				status = errno_to_portable(errno);
@@ -452,7 +452,7 @@ Index: sftp-server.c
  #ifdef HAVE_FUTIMES
  			ret = futimes(fd, attrib_to_tv(a));
  #else
-@@ -644,6 +705,7 @@
+@@ -645,6 +706,7 @@
  				status = errno_to_portable(errno);
  		}
  		if (a->flags & SSH2_FILEXFER_ATTR_UIDGID) {
@@ -460,7 +460,7 @@ Index: sftp-server.c
  #ifdef HAVE_FCHOWN
  			ret = fchown(fd, a->uid, a->gid);
  #else
-@@ -651,6 +713,14 @@
+@@ -652,6 +714,14 @@
  #endif
  			if (ret == -1)
  				status = errno_to_portable(errno);
@@ -475,7 +475,7 @@ Index: sftp-server.c
  		}
  	}
  	send_status(id, status);
-@@ -680,6 +750,8 @@
+@@ -681,6 +751,8 @@
  		}
  
  	}
@@ -484,7 +484,7 @@ Index: sftp-server.c
  	if (status != SSH2_FX_OK)
  		send_status(id, status);
  	xfree(path);
-@@ -753,6 +825,8 @@
+@@ -754,6 +826,8 @@
  	TRACE("remove id %u name %s", id, name);
  	ret = unlink(name);
  	status = (ret == -1) ? errno_to_portable(errno) : SSH2_FX_OK;
@@ -493,7 +493,7 @@ Index: sftp-server.c
  	send_status(id, status);
  	xfree(name);
  }
-@@ -770,9 +844,19 @@
+@@ -771,9 +845,19 @@
  	a = get_attrib();
  	mode = (a->flags & SSH2_FILEXFER_ATTR_PERMISSIONS) ?
  	    a->perm & 0777 : 0777;
@@ -513,7 +513,7 @@ Index: sftp-server.c
  	send_status(id, status);
  	xfree(name);
  }
-@@ -789,6 +873,8 @@
+@@ -790,6 +874,8 @@
  	TRACE("rmdir id %u name %s", id, name);
  	ret = rmdir(name);
  	status = (ret == -1) ? errno_to_portable(errno) : SSH2_FX_OK;
@@ -522,7 +522,7 @@ Index: sftp-server.c
  	send_status(id, status);
  	xfree(name);
  }
-@@ -815,6 +901,8 @@
+@@ -816,6 +902,8 @@
  		s.name = s.long_name = resolvedname;
  		send_names(id, 1, &s);
  	}
@@ -531,7 +531,7 @@ Index: sftp-server.c
  	xfree(path);
  }
  
-@@ -870,6 +958,8 @@
+@@ -871,6 +959,8 @@
  			status = SSH2_FX_OK;
  	}
  	send_status(id, status);
@@ -540,7 +540,7 @@ Index: sftp-server.c
  	xfree(oldpath);
  	xfree(newpath);
  }
-@@ -895,6 +985,8 @@
+@@ -896,6 +986,8 @@
  		s.name = s.long_name = buf;
  		send_names(id, 1, &s);
  	}
@@ -549,7 +549,7 @@ Index: sftp-server.c
  	xfree(path);
  }
  
-@@ -913,6 +1005,8 @@
+@@ -914,6 +1006,8 @@
  	ret = symlink(oldpath, newpath);
  	status = (ret == -1) ? errno_to_portable(errno) : SSH2_FX_OK;
  	send_status(id, status);
@@ -558,7 +558,7 @@ Index: sftp-server.c
  	xfree(oldpath);
  	xfree(newpath);
  }
-@@ -1034,6 +1128,8 @@
+@@ -1035,6 +1129,8 @@
  {
  	fd_set *rset, *wset;
  	int in, out, max;
@@ -566,8 +566,8 @@ Index: sftp-server.c
 +	char *umask_env;
  	ssize_t len, olen, set_size;
  
- 	/* XXX should use getopt */
-@@ -1041,6 +1137,16 @@
+ 	/* Ensure that fds 0, 1 and 2 are open or directed to /dev/null */
+@@ -1045,6 +1141,16 @@
  	__progname = ssh_get_progname(av[0]);
  	handle_init();
  
@@ -584,7 +584,7 @@ Index: sftp-server.c
  #ifdef DEBUG_SFTP_SERVER
  	log_init("sftp-server", SYSLOG_LEVEL_DEBUG1, SYSLOG_FACILITY_AUTH, 0);
  #endif
-@@ -1048,6 +1154,39 @@
+@@ -1052,6 +1158,39 @@
  	in = dup(STDIN_FILENO);
  	out = dup(STDOUT_FILENO);
  
@@ -624,7 +624,7 @@ Index: sftp-server.c
  #ifdef HAVE_CYGWIN
  	setmode(in, O_BINARY);
  	setmode(out, O_BINARY);
-@@ -1087,6 +1226,8 @@
+@@ -1091,6 +1230,8 @@
  			len = read(in, buf, sizeof buf);
  			if (len == 0) {
  				debug("read eof");
@@ -634,8 +634,8 @@ Index: sftp-server.c
  			} else if (len < 0) {
  				error("read error");
 Index: sshd_config.5
---- sshd_config.5.orig	2005-07-26 13:54:57 +0200
-+++ sshd_config.5	2005-09-01 20:09:17 +0200
+--- sshd_config.5.orig	2006-01-03 08:47:31 +0100
++++ sshd_config.5	2006-02-01 19:44:14 +0100
 @@ -426,6 +426,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
@@ -647,7 +647,7 @@ Index: sshd_config.5
  .It Cm MACs
  Specifies the available MAC (message authentication code) algorithms.
  The MAC algorithm is used in protocol version 2
-@@ -585,6 +589,37 @@
+@@ -597,6 +601,37 @@
  .It Cm ServerKeyBits
  Defines the number of bits in the ephemeral protocol version 1 server key.
  The minimum value is 512, and the default is 768.
@@ -686,9 +686,9 @@ Index: sshd_config.5
  Specifies whether
  .Nm sshd
 Index: sshd_config
---- sshd_config.orig	2005-07-26 13:54:57 +0200
-+++ sshd_config	2005-09-01 20:09:17 +0200
-@@ -102,3 +102,14 @@
+--- sshd_config.orig	2005-12-13 09:29:03 +0100
++++ sshd_config	2006-02-01 19:44:14 +0100
+@@ -103,3 +103,14 @@
  
  # override default of no subsystems
  Subsystem	sftp	/usr/libexec/sftp-server

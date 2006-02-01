@@ -1,14 +1,6 @@
-This patch provides a workaround for the nasty issue that scp(1) is
-found on the server side only if it is in $PATH (due to a ~/.bashrc,
-/etc/profile, etc). The default $PATH is out of scope for OpenPKG and is
-different across platforms anyway. Nevertheless we want to ensure that
-with OpenPKG on the server side, scp(1) is always usable (on the client
-side) without having to adjust the system and/or user environment (on
-the server side).
-
 Index: session.c
---- session.c.orig	2005-08-31 18:59:49 +0200
-+++ session.c	2005-09-01 20:06:43 +0200
+--- session.c.orig	2005-12-24 04:59:12 +0100
++++ session.c	2006-02-01 19:43:26 +0100
 @@ -67,6 +67,10 @@
  #include "ssh-gss.h"
  #endif
@@ -20,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -660,6 +664,21 @@
+@@ -651,6 +655,21 @@
  void
  do_exec(Session *s, const char *command)
  {
@@ -42,7 +34,7 @@ Index: session.c
  	if (forced_command) {
  		original_command = command;
  		command = forced_command;
-@@ -684,6 +703,8 @@
+@@ -675,6 +694,8 @@
  		do_exec_no_pty(s, command);
  
  	original_command = NULL;
