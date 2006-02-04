@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      Non-Profit
-Version:      4.18.1p
-Release:      20050923
+Version:      4.18.2
+Release:      20060204
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
-Patch0:       glimpse.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +54,6 @@ AutoReqProv:  no
 
 %track
     prog glimpse = {
-        comment   = "rse: website still does not show latest version"
         version   = %{version}
         url       = http://webglimpse.net/download.php
         regex     = Glimpse.(__VER__)
@@ -63,11 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst \
-        -e 's;__STRICT_ANSI__;__STDC__;g' \
-        libtemplate/util/log.c \
-        libtemplate/include/util.h
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
