@@ -1,6 +1,6 @@
 Index: lib/getline.c
---- lib/getline.c.orig	2003-08-26 11:11:17.000000000 +0200
-+++ lib/getline.c	2003-10-23 22:19:20.000000000 +0200
+--- lib/getline.c.orig	2005-06-21 16:09:37 +0200
++++ lib/getline.c	2006-02-04 10:09:00 +0100
 @@ -23,6 +23,7 @@
  
  #include <limits.h>
@@ -9,3 +9,27 @@ Index: lib/getline.c
  
  /* Read up to (and including) a '\n' from STREAM into *LINEPTR
     (and null-terminate it). *LINEPTR is a pointer returned from malloc (or
+Index: lib/getopt.c
+--- lib/getopt.c.orig	2005-06-21 16:09:37 +0200
++++ lib/getopt.c	2006-02-04 10:11:57 +0100
+@@ -43,6 +43,7 @@
+ #endif
+ 
+ #include <stdio.h>
++#include <string.h>
+ 
+ /* Comment out all this code if we are using the GNU C Library, and are not
+    actually compiling the library itself.  This code is part of the GNU C
+Index: lib/regex_internal.h
+--- lib/regex_internal.h.orig	2005-12-06 09:50:56 +0100
++++ lib/regex_internal.h	2006-02-04 10:13:09 +0100
+@@ -410,7 +410,9 @@
+ #define re_string_skip_bytes(pstr,idx) ((pstr)->cur_idx += (idx))
+ #define re_string_set_index(pstr,idx) ((pstr)->cur_idx = (idx))
+ 
++#ifdef HAVE_ALLOCA_H
+ #include <alloca.h>
++#endif
+ 
+ #ifndef _LIBC
+ # if HAVE_ALLOCA
