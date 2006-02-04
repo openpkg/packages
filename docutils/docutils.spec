@@ -29,11 +29,11 @@ URL:          http://docutils.sourceforge.net/
 Vendor:       David Goodger et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Text
 License:      PD with exceptions
 Version:      0.4
-Release:      20060110
+Release:      20060204
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/docutils/docutils-%{version}.tar.gz
@@ -63,12 +63,14 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    :
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT
+    for py in $RPM_BUILD_ROOT%{l_prefix}/bin/*.py; do
+        mv $py `echo $py | sed -e 's;\.py$;;'`
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
