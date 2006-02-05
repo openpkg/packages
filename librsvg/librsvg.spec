@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   2.13
-%define       V_minor   90
+%define       V_minor   91
 
 #   package information
 Name:         librsvg
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060204
+Release:      20060205
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
