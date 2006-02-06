@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      2.0.5
-Release:      20051030
+Version:      2.0.6
+Release:      20060206
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v2.0/slang-%{version}.tar.bz2
