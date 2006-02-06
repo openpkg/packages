@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.93
-Release:      20060205
+Release:      20060206
 
 #   package options
 %option       with_legacy  no
@@ -114,11 +114,11 @@ AutoReqProv:  no
       for i in g*; do
           ln -s $i `echo "$i" | sed -e 's;^g;;'`
       done
-    #   These cause problems on SuSE 8.x and Darwin.
-    #   configure determines system type using these.
-      for p in hostname uname ; do
-        rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$p
-        rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/${p}*
+      #   These cause problems on SuSE 8.x and Darwin.
+      #   configure determines system type using these.
+      for p in hostname uname; do
+          rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/$p
+          rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/${p}*
       done
       cd $RPM_BUILD_ROOT%{l_prefix}/man/man1
       for i in g*; do
