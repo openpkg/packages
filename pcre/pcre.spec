@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      LGPL
-Version:      6.5
-Release:      20060204
+Version:      6.6
+Release:      20060206
 
 #   package options
 %option       with_utf8  no
