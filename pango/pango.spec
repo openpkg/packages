@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_pango       1.10.2
+%define       V_pango       1.10.3
 %define       V_glib_major  2.8
 %define       V_gtk_major   2.8
 
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20060108
+Release:      20060206
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
