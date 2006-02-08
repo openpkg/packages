@@ -54,20 +54,20 @@
 %define       V_cgi_builder_session                   1.26
 %define       V_cgi_builder_htmltmpl                  1.21
 %define       V_cgi_builder_tt2                       0.03
-%define       V_cgi_ajax                              0.683
+%define       V_cgi_ajax                              0.684
 %define       V_fcgi                                  0.67
 %define       V_rpc_xml                               0.58
 %define       V_soap_lite                             0.67
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
-%define       V_www_mechanize                         1.16
+%define       V_www_mechanize                         1.18
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.05
 %define       V_www_mechanize_shell                   0.36
 %define       V_www_mechanize_sleepy                  0.5
 %define       V_www_mechanize_timed                   0.42
-%define       V_www_search                            2.485
+%define       V_www_search                            2.486
 %define       V_www_search_google                     0.22
 %define       V_www_search_yahoo                      2.404
 %define       V_www_search_lycos                      2.221
@@ -91,7 +91,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060208
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
