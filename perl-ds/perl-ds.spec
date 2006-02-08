@@ -34,7 +34,7 @@
 %define       V_tie_ixhash        1.21
 %define       V_tree_dag_node     1.05
 %define       V_tree_nary         1.3
-%define       V_tree_simple       1.15
+%define       V_tree_simple       1.16
 %define       V_tree_trie         1.1
 %define       V_tree_bptree       1.07
 %define       V_array_window      0.4
@@ -42,7 +42,7 @@
 %define       V_scalar_list_utils 1.18
 %define       V_heap              0.71
 %define       V_graph             0.69
-%define       V_graph_easy        0.39
+%define       V_graph_easy        0.41
 
 #   package information
 Name:         perl-ds
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060208
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
