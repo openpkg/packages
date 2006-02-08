@@ -111,8 +111,9 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    #   before erase, stop service
+    #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} dcron stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/dcron/dcron.log* >/dev/null 2>&1 || true
     exit 0
 

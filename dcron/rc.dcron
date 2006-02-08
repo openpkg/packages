@@ -5,7 +5,7 @@
 
 %config
     dcron_enable="$openpkg_rc_def"
-    dcron_loglevel=8
+    dcron_loglevel="8"
     dcron_log_prolog="true"
     dcron_log_epilog="true"
     dcron_log_numfiles="10"
@@ -30,7 +30,8 @@
 %start -u @l_susr@
     rcService dcron enable yes || exit 0
     rcService dcron active yes && exit 0
-    @l_prefix@/sbin/crond -l${dcron_loglevel} >> @l_prefix@/var/dcron/dcron.log 2>&1
+    @l_prefix@/sbin/crond -l${dcron_loglevel} \
+        >>@l_prefix@/var/dcron/dcron.log 2>&1
 
 %stop -u @l_susr@
     rcService dcron enable yes || exit 0
