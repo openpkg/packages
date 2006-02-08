@@ -43,7 +43,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060201
+Release:      20060208
 
 #   package options
 %option       with_fsl          yes
@@ -58,6 +58,7 @@ Release:      20060201
 %option       with_wrap         no
 %option       with_x11          no
 %option       with_trysetpath   no
+%option       with_libedit      no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -108,6 +109,10 @@ PreReq:       openldap
 %if "%{with_wrap}" == "yes"
 BuildPreReq:  tcpwrappers
 PreReq:       tcpwrappers
+%endif
+%if "%{with_libedit}" == "yes"
+BuildPreReq:  libedit
+PreReq:       libedit
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -224,6 +229,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_ldap}" == "yes"
         --with-ldap=%{l_prefix} \
+%endif
+%if "%{with_libedit}" == "yes"
+        --with-libedit=%{l_prefix} \
 %endif
         --with-md5-passwords \
         --with-zlib=%{l_prefix} \
