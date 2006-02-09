@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.60
-Release:      20051129
+Release:      20060209
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -48,6 +48,7 @@ Release:      20051129
 %option       with_sqlite         no
 %option       with_ssl            no
 %option       with_wrap           no
+%option       with_content_scan   no
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
@@ -151,6 +152,11 @@ Conflicts:    postfix, sendmail, ssmtp
       #   dynamically loading support
 %if "%{with_dlfunc}" == "yes"
       echo 'EXPAND_DLFUNC=yes'
+%endif
+
+      #   content scanning support
+%if "%{with_content_scan}" == "yes"
+      echo 'WITH_CONTENT_SCAN=yes'
 %endif
 
       #   helper applications
