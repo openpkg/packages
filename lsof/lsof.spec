@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      4.76
-Release:      20051010
+Release:      20060210
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
+Patch0:       lsof.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n lsof_%{version}
     %{l_tar} xf lsof_%{version}_src.tar
+    %patch -p0
 
 %build
     cd lsof_%{version}_src
