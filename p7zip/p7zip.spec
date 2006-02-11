@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      LGPL
-Version:      4.30
-Release:      20051210
+Version:      4.33
+Release:      20060211
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
