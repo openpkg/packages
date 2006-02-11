@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.98.5
-Release:      20051014
+Version:      0.99.3
+Release:      20060211
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -43,6 +43,7 @@ Source3:      ospfd.conf
 Source4:      ripd.conf
 Source5:      zebra.conf
 Source6:      vtysh.conf
+Patch0:       quagga.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,21 +70,12 @@ Conflicts:    zebra
     prog quagga = {
         version   = %{version}
         url       = http://www.quagga.net/download/
-        regex     = quagga-(\d+\.[0-9]?[02468]\.\d+)\.tar\.gz
+        regex     = quagga-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        vtysh/extract.pl
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            %{l_shtool} subst \
-                -e 's;UINT32_MAX;UINT_MAX;' \
-                bgpd/bgp_routemap.c
-            ;;
-    esac
+    %patch -p0
 
 %build
     #   configure package
