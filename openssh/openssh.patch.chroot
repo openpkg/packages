@@ -1,6 +1,6 @@
 Index: scp.c
 --- scp.c.orig	2006-01-31 12:11:38 +0100
-+++ scp.c	2006-02-01 19:42:17 +0100
++++ scp.c	2006-02-11 09:27:20 +0100
 @@ -102,6 +102,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -58,8 +58,8 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2005-12-24 04:59:12 +0100
-+++ session.c	2006-02-01 19:42:17 +0100
+--- session.c.orig	2006-02-08 00:18:55 +0100
++++ session.c	2006-02-11 09:27:20 +0100
 @@ -1301,6 +1301,26 @@
  			exit(1);
  		}
@@ -89,7 +89,7 @@ Index: session.c
  			temporarily_use_uid(pw);
 Index: sftp-server.c
 --- sftp-server.c.orig	2006-01-02 13:40:51 +0100
-+++ sftp-server.c	2006-02-01 19:42:17 +0100
++++ sftp-server.c	2006-02-11 09:27:20 +0100
 @@ -1049,6 +1049,38 @@
  	log_init("sftp-server", SYSLOG_LEVEL_DEBUG1, SYSLOG_FACILITY_AUTH, 0);
  #endif

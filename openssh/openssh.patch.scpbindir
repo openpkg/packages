@@ -1,6 +1,6 @@
 Index: session.c
---- session.c.orig	2005-12-24 04:59:12 +0100
-+++ session.c	2006-02-01 19:43:26 +0100
+--- session.c.orig	2006-02-08 00:18:55 +0100
++++ session.c	2006-02-11 09:27:54 +0100
 @@ -67,6 +67,10 @@
  #include "ssh-gss.h"
  #endif

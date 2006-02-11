@@ -1,6 +1,6 @@
 Index: servconf.c
 --- servconf.c.orig	2005-12-13 09:33:20 +0100
-+++ servconf.c	2006-02-01 19:44:14 +0100
++++ servconf.c	2006-02-11 09:28:21 +0100
 @@ -103,6 +103,15 @@
  	options->num_accept_env = 0;
  	options->permit_tun = -1;
@@ -135,7 +135,7 @@ Index: servconf.c
  	 * connect time, so that you can specify paths like:
 Index: servconf.h
 --- servconf.h.orig	2005-12-13 09:29:03 +0100
-+++ servconf.h	2006-02-01 19:45:29 +0100
++++ servconf.h	2006-02-11 09:28:21 +0100
 @@ -35,6 +35,19 @@
  #define	PERMIT_NO_PASSWD	2
  #define	PERMIT_YES		3
@@ -171,8 +171,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: session.c
---- session.c.orig	2005-12-24 04:59:12 +0100
-+++ session.c	2006-02-01 19:44:14 +0100
+--- session.c.orig	2006-02-08 00:18:55 +0100
++++ session.c	2006-02-11 09:28:21 +0100
 @@ -113,6 +113,15 @@
  
  static int is_child = 0;
@@ -267,7 +267,7 @@ Index: session.c
  		snprintf(buf, sizeof buf, "%.200s/.ssh/environment",
 Index: sftp-server.8
 --- sftp-server.8.orig	2003-10-15 07:50:43 +0200
-+++ sftp-server.8	2006-02-01 19:44:14 +0100
++++ sftp-server.8	2006-02-11 09:28:22 +0100
 @@ -41,6 +41,20 @@
  .Cm Subsystem
  option.
@@ -291,7 +291,7 @@ Index: sftp-server.8
  .Sh SEE ALSO
 Index: sftp-server.c
 --- sftp-server.c.orig	2006-01-02 13:40:51 +0100
-+++ sftp-server.c	2006-02-01 19:44:14 +0100
++++ sftp-server.c	2006-02-11 09:28:22 +0100
 @@ -32,6 +32,13 @@
  #define get_string(lenp)		buffer_get_string(&iqueue, lenp);
  #define TRACE				debug
@@ -635,7 +635,7 @@ Index: sftp-server.c
  				error("read error");
 Index: sshd_config.5
 --- sshd_config.5.orig	2006-01-03 08:47:31 +0100
-+++ sshd_config.5	2006-02-01 19:44:14 +0100
++++ sshd_config.5	2006-02-11 09:28:22 +0100
 @@ -426,6 +426,10 @@
  DEBUG and DEBUG1 are equivalent.
  DEBUG2 and DEBUG3 each specify higher levels of debugging output.
@@ -687,7 +687,7 @@ Index: sshd_config.5
  .Nm sshd
 Index: sshd_config
 --- sshd_config.orig	2005-12-13 09:29:03 +0100
-+++ sshd_config	2006-02-01 19:44:14 +0100
++++ sshd_config	2006-02-11 09:28:22 +0100
 @@ -103,3 +103,14 @@
  
  # override default of no subsystems
