@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Development
 License:      BSD-style
-Version:      1.3.27
-Release:      20060111
+Version:      1.3.28
+Release:      20060212
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
