@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20051008
+Release:      20060213
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
@@ -80,6 +80,12 @@ AutoReqProv:  no
         *-sunos5.6* ) libs="-lnsl -lsocket"; defs="-DNEED_SOCKLEN_T" ;;
         *-sunos5*   ) libs="-lnsl -lsocket" ;;
         *-irix*     ) libs="-lnsl -lsocket"; defs="-DNEED_SOCKLEN_T" ;;
+        *-darwin*   )
+            libs=""
+            %{l_shtool} subst \
+                -e '/^LIBS =/s/-lcrypt//' \
+                Makefile
+            ;;
     esac
     %{l_make} %{l_mflags -O} all \
         CC="%{l_cc}" \
