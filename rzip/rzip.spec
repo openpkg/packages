@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      2.0
-Release:      20040329
+Version:      2.1
+Release:      20060214
 
 #   list of sources
 Source0:      http://rzip.samba.org/ftp/rzip/rzip-%{version}.tar.gz
