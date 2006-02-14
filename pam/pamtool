@@ -138,6 +138,12 @@ if [ ".$add" = .yes ]; then
               echo "password required   ${pam_modpfx}pam_unix.so" 
               echo "session  required   ${pam_modpfx}pam_unix.so" 
               ;;
+          *-aix* ) 
+              echo "auth     required   ${pam_modpfx}pam_aix try_first_pass"
+              echo "account  required   ${pam_modpfx}pam_aix"
+              echo "password required   ${pam_modpfx}pam_aix" 
+              echo "session  required   ${pam_modpfx}pam_aix" 
+              ;;
           * ) 
               echo "auth     required   ${pam_modpfx}pam_unix.so try_first_pass"
               echo "account  required   ${pam_modpfx}pam_unix.so"

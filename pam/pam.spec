@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040809
+Release:      20060214
 
 #   list of sources
 Source0:      pamtool
