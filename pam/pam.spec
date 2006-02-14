@@ -76,9 +76,9 @@ Provides:     PAM
 
     #   search for module prefix
     if [ -d $pam_cfgloc ]; then
-        mod=`cat $pam_cfgloc/* 2>/dev/null | grep '^#*[ 	]*other' | head -1 | awk '{ print $3; }'`
+        mod=`cat $pam_cfgloc/* 2>/dev/null | grep -i '^#*[ 	]*other' | head -1 | awk '{ print $3; }'`
     elif [ -f $pam_cfgloc ]; then
-        mod=`cat $pam_cfgloc 2>/dev/null | grep '^#*[ 	]*other' | head -1 | awk '{ print $4; }'`
+        mod=`cat $pam_cfgloc 2>/dev/null | grep -i '^#*[ 	]*other' | head -1 | awk '{ print $4; }'`
     else
         mod=""
     fi
@@ -86,10 +86,6 @@ Provides:     PAM
         pam_*    ) pam_modpfx="" ;;
         /*/pam_* ) pam_modpfx=`echo $mod | sed 's;^\(/.*/\)pam_[^/]*$;\1;'` ;;
     esac
-    if [ ".$pam_modpfx" = . -a -d /usr/lib/security ]; then
-        #   extra hack for AIX
-        pam_modpfx="/usr/lib/security"
-    fi
 
     #   search for include directory
     for incdir in \
