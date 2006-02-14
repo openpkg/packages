@@ -25,7 +25,7 @@
 #   package version
 %define       V_prototype                1.4.0
 %define       V_prototype_snap           1.4.20051216
-%define       V_scriptaculous            1.5.1
+%define       V_scriptaculous            1.5.2
 %define       V_rico                     1.1.0
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
