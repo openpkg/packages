@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      0.6
-Release:      20050615
+Version:      0.7
+Release:      20060215
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
