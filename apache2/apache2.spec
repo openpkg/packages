@@ -25,7 +25,7 @@
 #   FIXME: with_mod_perl broken
 
 #   package version
-%define       V_apache       2.0.55
+%define       V_apache       2.2.0
 %define       V_mod_perl     2.0.2
 
 #   package information
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20051021
+Release:      20060216
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -158,6 +158,8 @@ Conflicts:    apache
 
     #   configure package
     ( cd httpd-%{V_apache}
+      ( echo "ac_cv_func_uuid_create=no"
+      ) >config.cache
       export CC="%{l_cc}"
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS="%{l_cppflags}"
@@ -169,7 +171,9 @@ Conflicts:    apache
 %if "%{with_mod_ldap}" == "yes"
       LIBS="$LIBS -lssl -lcrypto"
 %endif
+      USE_BUNDLED_APR=YES \
       ./configure \
+          --cache-file=./config.cache \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/apache2 \
