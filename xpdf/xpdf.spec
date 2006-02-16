@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_base       3.01
-%define       V_patchlevel 1
+%define       V_patchlevel 2
 
 #   package information
 Name:         xpdf
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20051203
+Release:      20060216
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
