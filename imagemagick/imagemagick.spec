@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060131
+Release:      20060216
 
 #   package options
 %option       with_perl   no
@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep, sed
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml
-PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml
+BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
+PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
@@ -88,6 +88,7 @@ AutoReqProv:  no
     %setup -q -n ImageMagick-%{V_major}
     %{l_shtool} subst \
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
+        -e 's/\(-lxml2\)/\1 -liconv/' \
         configure
     %{l_shtool} subst \
         -e 's;\(-L@MAGICKLIBDIR@\);-L../magick/.libs \1;g' \
