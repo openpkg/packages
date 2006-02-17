@@ -27,7 +27,7 @@
 %define       V_math_base85           0.2
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
-%define       V_net_daemon            0.38
+%define       V_net_daemon            0.39
 %define       V_net_server            0.90
 %define       V_net_ext               1.011
 %define       V_libnet                1.19
@@ -62,7 +62,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060217
 
 #   package options
 %option       with_curl   no
