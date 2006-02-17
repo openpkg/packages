@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  3.6beta4
-%define       V_opkg  3.6b4
+%define       V_dist  3.6beta5
+%define       V_opkg  3.6b5
 
 #   package information
 Name:         top
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20051227
+Release:      20060217
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
@@ -66,41 +66,10 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    case "%{l_platform -t}" in
-        *-freebsd[45]* ) module="freebsd" ;;
-        *-linux2*      ) module="linux"   ;;
-        *-sunos4*      ) module="sunos4"  ;;
-        *-sunos5*      ) module="sunos5"  ;;
-        * ) echo "platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
-    esac
-    cdefs="%{l_cflags -O}"
-    if [ ".$module" = .linux ]; then
-        if [ -f /usr/include/linux/tasks.h ]; then
-            cdefs="$cdefs -DHAVE_LINUX_TASKS_H"
-        fi
-    fi
-    ( echo "set module = '$module'"
-      echo "set LoadMax = '4.0'"
-      echo "set topn = '-1'"
-      echo "set NominalTopn = '100'"
-      echo "set delay = '4'"
-      echo "set owner = '-'"
-      echo "set group = '-'"
-      echo "set mode = '-'"
-      echo "set random = '1'"
-      echo "set TableSize = '53'"
-      echo "set bindir = '%{l_prefix}/bin'"
-      echo "set mandir = '%{l_prefix}/man/man1'"
-      echo "set manext = '1'"
-      echo "set mansty = 'man'"
-      echo "set Cmdshell = '/bin/sh'"
-      echo "set Cmdcc = '%{l_cc}'"
-      echo "set Cmdawk = 'awk'"
-      echo "set Cmdinstall = './install'"
-      echo "set cdefs = '$cdefs'"
-      echo "set ColourDef = 'yes'"
-    ) >.defaults
-    ./configure </dev/null
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
 
     #   build program
     %{l_make} %{l_mflags}
