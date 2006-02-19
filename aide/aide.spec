@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Security
 License:      GPL
-Version:      0.10
-Release:      20051006
+Version:      0.11
+Release:      20060219
 
 #   package options
 %option       with_fsl  yes
@@ -73,22 +73,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            %{l_shtool} subst -e 's;^\(#define AIDE_BLKCNT_TYPE\) blkcnt_t.*$;\1 int64_t;' config.h.in
-            echo "#define HAVE_STRNSTR 1" >>config.h.in
-            ;;
-        *-sunos* )
-            %{l_shtool} subst -e 's;LD_STATIC_FLAG=.-static.;LD_STATIC_FLAG="";' configure
-            ;;
-    esac
 
 %build
-    #   marvelling about its beauty
-    %{l_shtool} subst \
-        -e 's;//\(.*\);/*\1*/;g' \
-        src/*.c
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
