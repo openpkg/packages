@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.1
-Release:      20050726
+Release:      20060219
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
+Patch0:       w3m.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -105,8 +107,6 @@ AutoReqProv:  no
         --disable-unicode \
         --disable-m17n \
         --disable-nls
-    %{l_shtool} subst \
-        -e 's; [^ ]*po$;;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install

@@ -1,0 +1,24 @@
+Index: Makefile.in
+--- Makefile.in.orig	2004-04-26 19:04:48 +0200
++++ Makefile.in	2006-02-19 09:17:44 +0100
+@@ -117,7 +117,7 @@
+ 
+ DEFUNS=$(top_srcdir)/main.c $(top_srcdir)/menu.c
+ SCRIPTSUBDIRS= scripts
+-SUBDIRS = $(SCRIPTSUBDIRS) w3mimg libwc po
++SUBDIRS = $(SCRIPTSUBDIRS) w3mimg libwc
+ .PHONY: $(SUBDIRS)
+ 
+ all: $(TARGETS) all-scripts $(NLSTARGET)
+Index: file.c
+--- file.c.orig	2004-04-16 20:47:19 +0200
++++ file.c	2006-02-19 09:16:54 +0100
+@@ -7891,7 +7892,7 @@
+ 	    uf->scheme = SCM_LOCAL;
+     }
+     UFhalfclose(uf);
+-    uf->stream = newFileStream(f1, (void (*)())pclose);
++    uf->stream = newFileStream(f1, (void (*)())fclose);
+ }
+ 
+ static FILE *
