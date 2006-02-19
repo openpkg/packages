@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Specific
-Version:      1.1
-Release:      20041110
+Version:      1.2
+Release:      20060219
 
 #   package options
 %option       with_fsl  yes
@@ -80,39 +80,14 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;u_int\([0-9]*\)_t;uint\1_t;g' \
-        src/ip_carp.h \
-        src/ucarp.h \
-        src/carp.c
-    case "%{l_platform -t}" in
-        *-sunos* )
-            %{l_shtool} subst \
-                -e 's;\(->ether_.host\)\(\[[0-9]*\]\);\1.ether_addr_octet\2;g' \
-                src/carp.c
-            %{l_shtool} subst \
-                -e 's;\(->ether_.host\),;\1.ether_addr_octet,;g' \
-                src/garp.c
-            ;;
-    esac
 
 %build
-    #   compensate for nonportable constructs
-    DEFFLAGS=
-    LIBFLAGS=
-    case "%{l_platform -t}" in
-        *-sunos* )
-            DEFFLAGS="-DETHER_ADDR_LEN=6"
-            LIBFLAGS="-lresolv"
-            ;;
-    esac
-
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags} $DEFFLAGS" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs} -lpcap $LIBFLAGS" \
+    LIBS="%{l_fsl_libs} -lpcap" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/ucarp \
