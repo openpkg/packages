@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.5
-Release:      20050917
+Release:      20060219
 
 #   package options
 %option       with_fsl       yes
@@ -145,7 +145,8 @@ Conflicts:    exim, postfix, ssmtp
     esac
 
     #   configure Sendmail
-    (   echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
+    (   echo "define(\`confCC', \`%{l_cc} %{l_cflags}')dnl"
+        echo "define(\`confMAPDEF', \`-DMAP_REGEX')dnl"
         echo "define(\`confSBINOWN', \`%{l_musr}')dnl"
         echo "define(\`confSBINGRP', \`%{l_mgrp}')dnl"
         echo "define(\`confUBINOWN', \`%{l_musr}')dnl"
