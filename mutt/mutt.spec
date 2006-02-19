@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20060128
+Release:      20060219
 
 #   build options
 %option       with_comp      no
@@ -57,6 +57,7 @@ Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mu
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
 Patch4:       http://thomer.com/mutt/patch-%{V_mutt_patches_sidebar}.txt
+Patch5:       mutt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -144,6 +145,7 @@ AutoReqProv:  no
 %if "%{with_sidebar}" == "yes"
     %patch -p1 -P 4
 %endif
+    %patch -p0 -P 5
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
         sendlib.c
