@@ -25,7 +25,7 @@
 #   package version
 %define       V_snort      2.4.3
 %define       V_rules      2.4
-%define       V_oinkmaster 1.2
+%define       V_oinkmaster 2.0
 
 #   package information
 Name:         snort
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20051019
+Release:      20060219
 
 #   package options
 %option       with_fsl    yes
@@ -206,7 +206,7 @@ AutoReqProv:  no
       %{l_shtool} install -c -m 644 \
           -e 's;^\(path = \);\1%{l_prefix}/bin:;' \
           -e 's;^# tmpdir = /home/oinkmaster/tmp/;tmpdir = %{l_prefix}/var/snort/tmp;' \
-          -e 's;^# \(use_external_bins = 0\);\1;' \
+          -e 's;^\(use_external_bins = 0\);\1;' \
           -e 's;^\(skipfile snort\.conf\);# \1;' \
           oinkmaster.conf $RPM_BUILD_ROOT%{l_prefix}/etc/snort/
     ) || exit $?
