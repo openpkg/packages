@@ -1,6 +1,18 @@
+Index: include/Makefile.in
+--- include/Makefile.in.orig	2006-01-10 05:44:15 +0100
++++ include/Makefile.in	2006-02-19 11:18:48 +0100
+@@ -174,7 +174,7 @@
+ target_cpu = @target_cpu@
+ target_os = @target_os@
+ target_vendor = @target_vendor@
+-nobase_include_HEADERS = mhash.h mutils/mhash.h mutils/mglobal.h mutils/mtypes.h mutils/mutils.h mutils/mhash_config.h
++nobase_include_HEADERS = mhash.h mutils/mhash.h mutils/mglobal.h mutils/mtypes.h mutils/mutils.h mutils/mhash_config.h mutils/mincludes.h
+ all: all-am
+ 
+ .SUFFIXES:
 Index: lib/stdfns.c
---- lib/stdfns.c.orig	2005-12-07 04:09:46 +0100
-+++ lib/stdfns.c	2005-12-08 20:03:28 +0100
+--- lib/stdfns.c.orig	2006-01-10 04:47:18 +0100
++++ lib/stdfns.c	2006-02-19 11:16:56 +0100
 @@ -24,6 +24,7 @@
   */
  
@@ -9,7 +21,7 @@ Index: lib/stdfns.c
  
  /**
   * Some of these are wrappers. The idea is to eventually produce an extremely
-@@ -184,11 +185,11 @@
+@@ -222,11 +223,11 @@
  		{
  			return(0);
  		}
@@ -23,7 +35,7 @@ Index: lib/stdfns.c
  	}
  
  	return(memcmp(s1, s2, n));
-@@ -305,11 +306,11 @@
+@@ -343,11 +344,11 @@
  		{
  			return(0);
  		}
@@ -37,7 +49,7 @@ Index: lib/stdfns.c
  	}
  	return(strcmp((char *) src1, (char *) src2));
  }
-@@ -328,11 +329,11 @@
+@@ -366,11 +367,11 @@
  		{
  			return(0);
  		}

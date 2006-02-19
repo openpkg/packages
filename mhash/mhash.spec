@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      %{V_vl}%{V_pl}
-Release:      20060110
+Release:      20060219
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mhash/mhash-%{V_vl}%{V_pl}.tar.gz
