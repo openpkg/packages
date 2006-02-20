@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20050916
+Release:      20060220
 
 #   package options
 %option       with_fsl  yes
@@ -142,6 +142,8 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.spamassassin' \
         '%config %{l_prefix}/etc/spamassassin/*' \
+        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/spamassassin' \
+        '%attr(4755,%{l_rusr},%{l_mgrp}) %{l_prefix}/bin/spamc' \
         `cat perl-openpkg-files`
 
 %files -f files
@@ -160,6 +162,7 @@ AutoReqProv:  no
     #   before erase, stop service
     [ $1 -eq 0 ] || exit 0
     %{l_rc} spamassassin stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/spamassassin/*.pid >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/spamassassin/*.log* >/dev/null 2>&1 || true
     exit 0
 

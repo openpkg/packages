@@ -16,6 +16,7 @@
 
 %common
     spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
+    spamassassin_logfile="@l_prefix@/var/spamassassin/spamassassin.log"
     spamassassin_signal () {
         [ -f $spamassassin_pidfile ] && kill -$1 `cat $spamassassin_pidfile`
     }
@@ -35,6 +36,7 @@
     @l_prefix@/bin/spamd \
         --daemonize \
         --pidfile="${spamassassin_pidfile}" \
+        --syslog="${spamassassin_logfile}" \
         --listen-ip="${spamassassin_bind}" \
         --port="${spamassassin_port}" \
         ${spamassassin_flags}
@@ -58,5 +60,5 @@
         -z ${spamassassin_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${spamassassin_log_prolog}" \
         -E "${spamassassin_log_epilog}" \
-        @l_prefix@/var/spamassassin/spamassassin.log
+        $spamassassin_logfile
 
