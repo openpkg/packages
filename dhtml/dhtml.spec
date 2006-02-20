@@ -54,6 +54,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-01-09
+%define       V_yui                      20060214
 
 #   package information
 Name:         dhtml
@@ -65,8 +66,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060214
-Release:      20060214
+Version:      20060220
+Release:      20060220
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -100,7 +101,8 @@ Source27:     http://openjsan.org/dist/t/th/theory/HTTP.Query-%{V_jsan_httpquery
 Source28:     http://openjsan.org/dist/t/ty/typester/CSS.Change-%{V_jsan_csschange}.tar.gz
 Source29:     http://openjsan.org/dist/a/ad/adamk/Display-%{V_jsan_display}.tar.gz
 Source30:     http://jsolait.net/download/jsolait.%{V_jsolait}.small.zip
-Source31:     dhtml.txt
+Source31:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/yui-%{V_yui}.zip
+Source32:     dhtml.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -271,6 +273,11 @@ AutoReqProv:  no
         url       = http://jsolait.net/download/
         regex     = jsolait\.(__VER__)\.small\.zip
     }
+    prog dhtml:yui = {
+        version   = %{V_yui}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        regex     = yui-(__VER__)\.js
+    }
 
 %prep
     %setup -q -c
@@ -300,6 +307,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/unzip -q -x %{SOURCE6}
     %{l_prefix}/bin/unzip -q -x %{SOURCE9}
     %{l_prefix}/bin/unzip -q -x %{SOURCE30}
+    ( mkdir yui && cd yui
+      %{l_prefix}/bin/unzip -q -x %{SOURCE31}
+    ) || exit $?
 
 %build
 
@@ -325,7 +335,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsan/HTTP \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsan/Widget \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsan/CSS \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsolait
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsolait \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/yui
     %{l_shtool} install -c -m 644 \
         prototype-%{V_prototype}/dist/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype/
@@ -418,6 +429,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsan/
     cp -rp jsolait/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jsolait/
+    %{l_shtool} install -c -m 644 \
+        yui/*/build/*.js \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/yui/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

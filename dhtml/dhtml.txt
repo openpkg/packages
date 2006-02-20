@@ -78,3 +78,23 @@ To use these JavaScript libraries...
      [<script>JSAN.use('Function.bind');</script>]
      [<script>JSAN.use('File.Basename');</script>]
 
+   - Jsolait
+     <!-- JavaScript O Lait (http://jsolait.net/) -->
+     <script type="text/javascript" src="/dhtml/jsolait/jsolait.js"></script>
+     <script type="text/javascript">jsolait.baseURI='/dhtml/jsolait';</script>
+   
+   - Yahoo! User Interface Library
+     <!-- Yahoo! User Interface Library (http://developer.yahoo.net/yui/) -->
+     <script type="text/javascript" src="/dhtml/yui/YAHOO.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/animation.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/calendar.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/connection.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/dom.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/dragdrop-debug.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/dragdrop.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/event.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/slider-debug.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/slider.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/treeview-debug.js"></script>
+     <script type="text/javascript" src="/dhtml/yui/treeview.js"></script>
+
