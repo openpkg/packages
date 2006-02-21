@@ -67,7 +67,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      20060220
-Release:      20060220
+Release:      20060221
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -276,7 +276,7 @@ AutoReqProv:  no
     prog dhtml:yui = {
         version   = %{V_yui}
         url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
-        regex     = yui-(__VER__)\.js
+        regex     = yui-(__VER__)\.zip
     }
 
 %prep
