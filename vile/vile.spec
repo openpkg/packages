@@ -29,7 +29,8 @@
 %define       V_patch3  c
 %define       V_patch4  d
 %define       V_patch5  e
-%define       V_patchL  %{V_patch5}
+%define       V_patch6  f
+%define       V_patchL  %{V_patch6}
 
 #   package information
 Name:         vile
@@ -42,7 +43,7 @@ Class:        PLUS
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20060111
+Release:      20060221
 
 #   package options
 %option       with_x11   no
@@ -55,6 +56,7 @@ Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.
 Patch3:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch3}.patch.gz
 Patch4:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.patch.gz
 Patch5:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch5}.patch.gz
+Patch6:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch6}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -90,7 +92,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n vile-%{V_base}
     %patch -p0 -P 0
-    %patch -p1 -P 1 2 3 4 5
+    %patch -p1 -P 1 2 3 4 5 6
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
         -e 's;= LEAD;= 0;' \
