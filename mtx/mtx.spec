@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.3.8
-Release:      20060108
+Version:      1.3.9
+Release:      20060221
 
 #   list of sources
 Source0:      ftp://ftp.badtux.net/pub/storage/mtx/unstable/mtx-%{version}.tar.gz
