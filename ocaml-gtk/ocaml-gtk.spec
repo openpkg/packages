@@ -24,12 +24,12 @@
 
 #   package version
 %define       V_gtk2  2.6.0
-%define       V_gtk1  1.2.6
+%define       V_gtk1  1.2.7
 
 #   package information
 Name:         ocaml-gtk
 Summary:      Gtk/X11 Interface for OCaml
-URL:          http://www.ocaml-gtk.org/
+URL:          http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/
 Vendor:       Jacques Garrigue
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20060112
+Release:      20060221
 
 #   package options
 %option       with_gtk1  yes
