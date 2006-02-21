@@ -43,7 +43,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060211
+Release:      20060221
 
 #   package options
 %option       with_fsl          yes
@@ -75,7 +75,7 @@ Patch0:       openssh.patch
 Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
-Patch4:       http://www.opendarwin.org/en/projects/openssh-lpk/files/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
+Patch4:       http://www.opendarwin.org/projects/openssh-lpk/files/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
 
@@ -141,7 +141,7 @@ AutoReqProv:  no
     }
     prog openssh:ldap = {
         version   = %{V_ldap_base}-%{V_ldap_vers}
-        url       = http://www.opendarwin.org/en/projects/openssh-lpk/
+        url       = http://www.opendarwin.org/projects/openssh-lpk/
         regex     = openssh-lpk-(__VER__)\.patch
     }
 
