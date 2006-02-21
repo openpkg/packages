@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl                           5.8.8
 %define       V_ole_storage                    0.386
-%define       V_ole_storage_light              0.14
+%define       V_ole_storage_lite               0.14
 %define       V_spreadsheet_writeexcel         2.16
 %define       V_spreadsheet_writeexcel_simple  1.04
 %define       V_spreadsheet_writeexcel_fromxml 1.02
@@ -46,11 +46,11 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060221
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage_Lite-%{V_ole_storage_light}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage_Lite-%{V_ole_storage_lite}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-%{V_spreadsheet_writeexcel}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-Simple-%{V_spreadsheet_writeexcel_simple}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-WriteExcel-FromXML-%{V_spreadsheet_writeexcel_fromxml}.tar.gz
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %description
     Perl modules for use with OLE documents:
     - OLE::Storage (%{V_ole_storage})
-    - OLE::Storage::Light (%{V_ole_storage_light})
+    - OLE::Storage::Light (%{V_ole_storage_lite})
     - Spreadsheet::WriteExcel (%{V_spreadsheet_writeexcel})
     - Spreadsheet::WriteExcel::Simple (%{V_spreadsheet_writeexcel_simple})
     - Spreadsheet::WriteExcel::FromXML (%{V_spreadsheet_writeexcel_fromxml})
@@ -90,7 +90,7 @@ AutoReqProv:  no
         regex     = OLE-Storage-(__VER__)\.tar\.gz
     }
     prog perl-ole:OLE-Storage-Lite = {
-        version   = %{V_ole_storage_light}
+        version   = %{V_ole_storage_lite}
         url       = http://www.cpan.org/modules/by-module/OLE/
         regex     = OLE-Storage_Lite-(__VER__)\.tar\.gz
     }
