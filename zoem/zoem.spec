@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 06
-%define       V_minor 046
+%define       V_minor 053
 
 #   package information
 Name:         zoem
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060215
+Release:      20060222
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
@@ -85,7 +85,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT docdir=%{l_prefix}/share/zoem"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/zoem/doc/*'
 
 %files -f files
 
