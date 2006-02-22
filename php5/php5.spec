@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060113
+Release:      20060222
 
 #   package options
 %option       with_calendar      no
@@ -55,6 +55,7 @@ Release:      20060113
 %option       with_pcre          no
 %option       with_ftp           no
 %option       with_oci8          no
+%option       with_fastcgi       no
 %option       with_freetype      no
 %option       with_gettext       no
 %option       with_hardened      no
@@ -326,6 +327,11 @@ AutoReqProv:  no
         --with-gd=%{l_prefix} \
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
+%endif
+%if "%{with_fastcgi}" == "yes"
+         --enable-fastcgi \
+%else
+         --disable-fastcgi \
 %endif
 %if "%{with_freetype}" == "yes"
         --enable-gd-native-ttf \
