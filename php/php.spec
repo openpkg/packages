@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060119
+Release:      20060222
 
 #   package options
 %option       with_bc                   no
@@ -48,6 +48,7 @@ Release:      20060119
 %option       with_debug                no
 %option       with_dom                  no
 %option       with_exif                 no
+%option       with_fastcgi              no
 %option       with_freetype             no
 %option       with_ftp                  no
 %option       with_gdbm                 no
@@ -329,6 +330,11 @@ AutoReqProv:  no
         --with-gd=%{l_prefix} \
         --with-jpeg-dir=%{l_prefix} \
         --with-png-dir=%{l_prefix} \
+%endif
+%if "%{with_fastcgi}" == "yes"
+         --enable-fastcgi \
+%else
+         --disable-fastcgi \
 %endif
 %if "%{with_freetype}" == "yes"
         --enable-gd-imgstrttf \
