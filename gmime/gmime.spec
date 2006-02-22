@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_major 2.1
-%define       V_minor 19
+%define       V_major  2.1
+%define       V_minor  19
+%define       V_perl   1.6
 
 #   package information
 Name:         gmime
@@ -39,8 +40,12 @@ License:      GPL
 Version:      %{V_major}.%{V_minor}
 Release:      20060222
 
+#   package options
+%option       with_perl  no
+
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar.gz
 Patch0:       gmime.patch
 
 #   build information
@@ -50,6 +55,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, libiconv, zlib
 PreReq:       glib2, libiconv, zlib
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,12 +75,20 @@ AutoReqProv:  no
         url       = http://spruce.sourceforge.net/gmime/sources/__NEWVER__/
         regex     = gmime-(__VER__)\.tar\.gz
     }
+    prog gmime:MIME-Fast = {
+        version   = %{V_perl}
+        url       = http://www.cpan.org/modules/by-module/MIME/
+        regex     = MIME-Fast-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
+    %setup -q -D -T -a 1
     %patch -p0
 
 %build
+    %{l_shtool} subst %{l_value -s -a} \
+        MIME-Fast-%{V_perl}/Makefile.PL
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -85,6 +102,10 @@ AutoReqProv:  no
         --disable-mono \
         --disable-shared
     %{l_make} %{l_mflags -O}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d MIME-Fast-%{V_perl} configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -92,6 +113,12 @@ AutoReqProv:  no
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         datadir=$RPM_BUILD_ROOT%{l_prefix}/share/gmime
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d MIME-Fast-%{V_perl} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/uu*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gmime
     mv $RPM_BUILD_ROOT%{l_prefix}/include/gmime-*/gmime \
@@ -104,7 +131,7 @@ AutoReqProv:  no
         -e 's;includedir}/gmime-[0-9.]*;includedir};g' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/gmime*.pc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
