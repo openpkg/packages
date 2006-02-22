@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060221
+Release:      20060222
 
 #   list of sources
 Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
@@ -72,13 +72,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    case "%{l_platform -t}" in
-        *-freebsd* ) CPPFLAGS="%{l_cppflags} -U_POSIX_SOURCE" ;;
-        *          ) CPPFLAGS="%{l_cppflags}" ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="$CPPFLAGS" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -92,7 +88,6 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst -e 's;gtkdoc-fixxref;true;g' doc/Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
