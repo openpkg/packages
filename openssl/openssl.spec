@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Cryptography
 License:      BSD-style
 Version:      0.9.8a
-Release:      20051011
+Release:      20060222
 
 #   package options
 %option       with_zlib     no
@@ -93,7 +93,6 @@ AutoReqProv:  no
 
 %build
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
-    PERL=%{l_prefix}/bin/perl \
     options="no-shared no-dso"
 %if "%{with_pic}" == "yes"
     options="$options -fPIC"
@@ -119,6 +118,7 @@ AutoReqProv:  no
 %else
     options="$options no-threads"
 %endif
+    PERL=%{l_prefix}/bin/perl \
     ./config \
         --prefix=%{l_prefix} \
         --openssldir=%{l_prefix}/etc/openssl \
