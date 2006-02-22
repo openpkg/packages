@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.12.5
-Release:      20041215
+Release:      20060222
 
 #   list of sources
 Source0:      http://clueful.shagged.org/apachetop/files/apachetop-%{version}.tar.gz
@@ -64,12 +64,16 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses .}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    export CXX="%{l_cxx}"
+    export CFLAGS="%{l_cflags -O}"
+    export CXXFLAGS="%{l_cxxflags -O}"
+    export CPPFLAGS="%{l_cppflags ncurses .}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lresolv" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --with-pcre=%{l_prefix} \
