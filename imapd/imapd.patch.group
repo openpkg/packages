@@ -13,7 +13,7 @@ Index: lib/auth_unix.c
  #include "libcyr_cfg.h"
  #include "xmalloc.h"
  
-+#ifdef __FreeBSD__
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
 +/*
 + * __getgrent.c - This file is part of the libc-8086/grp package for ELKS,
 + * Copyright (C) 1995, 1996 Nat Friedman <ndf@linux.mit.edu>.
