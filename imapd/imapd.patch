@@ -1,7 +1,7 @@
 Index: et/com_err.c
---- et/com_err.c.orig	2003-06-04 05:27:50.000000000 +0200
-+++ et/com_err.c	2004-02-02 19:56:00.000000000 +0100
-@@ -50,7 +50,7 @@
+--- et/com_err.c.orig	2004-05-25 03:28:00 +0200
++++ et/com_err.c	2006-02-22 19:10:03 +0100
+@@ -51,7 +51,7 @@
  #include <string.h>
  #include "mit-sipb-copyright.h"
  
@@ -10,9 +10,33 @@ Index: et/com_err.c
  #include <stdarg.h>
  #else
  #include <varargs.h>
+Index: imap/mboxname.c
+--- imap/mboxname.c.orig	2005-02-14 07:43:17 +0100
++++ imap/mboxname.c	2006-02-22 19:10:03 +0100
+@@ -128,7 +128,11 @@
+ 		sprintf(result, "%s!", cp);
+ 	    }
+ 	}
++#ifdef ATVDOM /* allow '@' being a regular character in mboxname even when using virtual domains */
++	else if ((cp = strrchr(name, '@'))) {
++#else
+ 	if ((cp = strrchr(name, '@'))) {
++#endif /* ATVDOM */
+ 	    /* mailbox specified as mbox@domain */
+ 	    namelen = cp - name;
+ 
+Index: imap/xversion.sh
+--- imap/xversion.sh.orig	2003-10-22 20:03:00 +0200
++++ imap/xversion.sh	2006-02-22 19:10:35 +0100
+@@ -22,4 +22,4 @@
+ 	match ($0, pattern) {
+ 	    printf "\"%s\"\n", substr($0, RSTART, RLENGTH)
+ 	}' pattern="$DATEPAT $TIMEPAT" | \
+-	sort | tail -1 >> xversion.h
++	sort | tail -n 1 >> xversion.h
 Index: lib/cyrusdb_skiplist.c
---- lib/cyrusdb_skiplist.c.orig	2003-12-15 17:04:35.000000000 +0100
-+++ lib/cyrusdb_skiplist.c	2004-02-02 19:56:00.000000000 +0100
+--- lib/cyrusdb_skiplist.c.orig	2004-06-09 21:42:47 +0200
++++ lib/cyrusdb_skiplist.c	2006-02-22 19:10:03 +0100
 @@ -71,6 +71,11 @@
  
  #define PROB (0.5)
@@ -26,8 +50,8 @@ Index: lib/cyrusdb_skiplist.c
   *
   * disk format; all numbers in network byte order
 Index: lib/prot.h
---- lib/prot.h.orig	2003-10-22 20:50:12.000000000 +0200
-+++ lib/prot.h	2004-02-02 19:58:47.000000000 +0100
+--- lib/prot.h.orig	2005-05-04 21:25:44 +0200
++++ lib/prot.h	2006-02-22 19:10:03 +0100
 @@ -49,6 +49,7 @@
  #include <time.h>
  #include <stdio.h>
@@ -36,23 +60,9 @@ Index: lib/prot.h
  
  #include <sasl/sasl.h>
  
-Index: perl/sieve/lib/isieve.c
---- perl/sieve/lib/isieve.c.orig	2003-10-22 20:50:25.000000000 +0200
-+++ perl/sieve/lib/isieve.c	2004-02-02 20:01:21.000000000 +0100
-@@ -41,9 +41,7 @@
- 
- /* $Id: imapd.patch,v 1.12 2004/11/13 14:53:34 rse Exp $ */
- 
--#ifdef HAVE_CONFIG_H
--#include <config.h>
--#endif
-+#include "../../../config.h"
- 
- #ifdef HAVE_UNISTD_H
- #include <unistd.h>
 Index: perl/Makefile.in
---- perl/Makefile.in.orig	2003-10-22 20:50:17.000000000 +0200
-+++ perl/Makefile.in	2004-02-02 21:23:32.000000000 +0100
+--- perl/Makefile.in.orig	2003-10-22 20:50:17 +0200
++++ perl/Makefile.in	2006-02-22 19:10:03 +0100
 @@ -82,7 +82,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
@@ -64,8 +74,8 @@ Index: perl/Makefile.in
  			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
  	done
 Index: perl/sieve/Makefile.in
---- perl/sieve/Makefile.in.orig	2003-10-22 20:50:24.000000000 +0200
-+++ perl/sieve/Makefile.in	2004-02-02 21:41:22.000000000 +0100
+--- perl/sieve/Makefile.in.orig	2003-10-22 20:50:24 +0200
++++ perl/sieve/Makefile.in	2006-02-22 19:10:03 +0100
 @@ -84,7 +84,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
@@ -76,19 +86,17 @@ Index: perl/sieve/Makefile.in
  			fi; \
  			$(MAKE) $(MFLAGS) DESTDIR=$(DESTDIR) all) || exit 1; \
  	done
-Index: imap/mboxname.c
---- imap/mboxname.c.orig	2004-03-17 10:03:40.000000000 +0200
-+++ imap/mboxname.c	2004-03-17 10:03:40.000000000 +0200
-@@ -129,7 +129,11 @@
- 		domainlen = strlen(result);
- 	    }
- 	}
-+#ifdef ATVDOM /* allow '@' being a regular character in mboxname even when using virtual domains */
-+	else if ((cp = strrchr(name, '@'))) {
-+#else
- 	if ((cp = strrchr(name, '@'))) {
-+#endif /* ATVDOM */
- 	    /* mailbox specified as mbox@domain */
- 	    namelen = cp - name;
+Index: perl/sieve/lib/isieve.c
+--- perl/sieve/lib/isieve.c.orig	2005-04-21 23:04:50 +0200
++++ perl/sieve/lib/isieve.c	2006-02-22 19:10:03 +0100
+@@ -41,9 +41,7 @@
  
-
+ /* $Id: isieve.c,v 1.27.2.2 2005/04/21 21:04:50 shadow Exp $ */
+ 
+-#ifdef HAVE_CONFIG_H
+-#include <config.h>
+-#endif
++#include "../../../config.h"
+ 
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>

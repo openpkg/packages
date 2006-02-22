@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.1
-Release:      20060110
+Release:      20060222
 
 #   package options
 %option       with_fsl    yes
@@ -202,7 +202,8 @@ AutoReqProv:  no
         --with-cyrus-prefix=%{l_prefix} \
         --with-cyrus-user=%{l_rusr} \
         --with-cyrus-group=%{l_rgrp} \
-        --with-pidfile=%{l_prefix}/var/imapd/cyrus-master.pid
+        --with-pidfile=%{l_prefix}/var/imapd/cyrus-master.pid \
+        --without-krb
 
     #   redirect the hard coded file paths
     %{l_shtool} subst \
@@ -223,6 +224,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/tmp \
+        $RPM_BUILD_ROOT%{l_prefix}/var/imapd/sieve \
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/spool \
         $RPM_BUILD_ROOT%{l_prefix}/bin
 

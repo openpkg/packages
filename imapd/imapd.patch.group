@@ -1,5 +1,6 @@
---- lib/auth_unix.c.orig	Wed Oct 22 20:50:12 2003
-+++ lib/auth_unix.c	Fri Jan 16 15:24:05 2004
+Index: lib/auth_unix.c
+--- lib/auth_unix.c.orig	2005-02-16 22:06:50 +0100
++++ lib/auth_unix.c	2005-12-12 09:56:53 +0100
 @@ -48,6 +48,7 @@
  #include <stdlib.h>
  #include <pwd.h>
@@ -16,7 +17,7 @@
 +/*
 + * __getgrent.c - This file is part of the libc-8086/grp package for ELKS,
 + * Copyright (C) 1995, 1996 Nat Friedman <ndf@linux.mit.edu>.
-+ * 
++ *
 + *  This library is free software; you can redistribute it and/or
 + *  modify it under the terms of the GNU Library General Public
 + *  License as published by the Free Software Foundation; either
@@ -118,7 +119,7 @@
 +    group.gr_mem = members;
 +    return &group;
 +}
-+    
++
 +static char *line_buff = NULL;
 +static char **members  = NULL;
 +
@@ -132,10 +133,10 @@
 +}
 +#endif /* __FreeBSD__ */
 +
- const char *auth_method_desc = "unix";
- 
  struct auth_state {
-@@ -144,6 +265,25 @@
+     char userid[81];
+     char **group;
+@@ -142,6 +263,25 @@
      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
  };
  
@@ -161,7 +162,7 @@
  /*
   * Convert 'identifier' into canonical form.
   * Returns a pointer to a static buffer containing the canonical form
-@@ -179,7 +319,7 @@
+@@ -177,7 +317,7 @@
       */
      
      if (!strncmp(retbuf, "group:", 6)) {
@@ -176,7 +177,7 @@
      char **mem;
 +    FILE *groupfile;
  
-     identifier = auth_canonifyid(identifier, 0);
+     identifier = mycanonifyid(identifier, 0);
      if (!identifier) return 0;
 @@ -240,20 +381,23 @@
  
