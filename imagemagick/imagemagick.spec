@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060216
+Release:      20060222
 
 #   package options
 %option       with_perl   no
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
 PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 %if "%{with_x11}" == "yes"
