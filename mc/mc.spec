@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.6.1
-Release:      20050724
+Release:      20060223
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/mc \
         --with-glib-prefix=%{l_prefix} \
         --with-ncurses=%{l_prefix} \
+        --with-screen=ncurses \
         --without-x \
         --without-gnome \
         --without-edit \
