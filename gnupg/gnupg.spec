@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.4.2.1
-Release:      20060215
+Release:      20060223
 
 #   package options
 %option       with_idea  no
@@ -99,6 +99,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
+        --with-readline=%{l_prefix} \
         --enable-exec \
         --enable-keyserver-helpers \
 %if "%{with_ldap}" == "yes"
