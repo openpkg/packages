@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        DNS
 License:      BSD
 Version:      1.8
-Release:      20041008
+Release:      20060223
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz
@@ -65,8 +65,10 @@ AutoReqProv:  no
 
 %build
     opts=""
+    ldflags=""
     case "%{l_platform -t}" in
-        *-sunos* ) opts="--disable-ipv6" ;;
+        *-sunos*  ) opts="--disable-ipv6" ;;
+        *-darwin* ) ldflags="-lresolv"    ;;
     esac
     ACLOCAL=true \
     AUTOCONF=true \
@@ -74,6 +76,7 @@ AutoReqProv:  no
     AUTOHEADER=true \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags} $ldflags" \
     ./configure \
         --prefix=%{l_prefix} \
         $opts
