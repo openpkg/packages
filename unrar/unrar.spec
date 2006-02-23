@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Archiver
 License:      freely distributable
 Version:      3.5.4
-Release:      20051011
+Release:      20060223
 
 #   list of sources
 Source0:      http://files3.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
         sparc*-* ) defines="$defines -DBIG_ENDIAN"    ;;
     esac
     %{l_make} %{l_mflags -O} -f makefile.unix \
-        CXX="%{l_prefix}/bin/g++" \
+        CXX="%{l_cxx}" \
         CXXFLAGS="$cxxflags" \
         DEFINES="$defines"
 
