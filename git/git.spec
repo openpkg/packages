@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_git       1.2.2
+%define       V_git       1.2.3
 %define       V_cogito    0.17rc2
 %define       V_stgit     0.8.1
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20060220
+Release:      20060223
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
