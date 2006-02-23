@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20051111
+Release:      20060223
 
 #   package options
 %option       with_fsl  yes
@@ -74,6 +74,7 @@ AutoReqProv:  no
 
 %track
     prog diogene87 = {
+        comment   = "rse: 1.0.0pre3: truncated tarball"
         version   = %{V_diogene87}
         url       = http://prdownloads.sourceforge.net/diogene87/
         regex     = diogene87-(__VER__)\.tar\.gz
