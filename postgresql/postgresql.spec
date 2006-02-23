@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20060213
+Release:      20060223
 
 #   package options
 %option       with_server       yes
@@ -394,7 +394,7 @@ AutoReqProv:  no
     #   namespace adjustments to installation
     for prog in \
         createdb createlang createuser dropdb droplang clusterdb \
-        dropuser initdb ipcclean vacuumdb; do
+        dropuser initdb ipcclean vacuumdb reindexdb; do
 %if "%{with_compat}" == "yes"
         cmd="ln"
 %else
