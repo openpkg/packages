@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_new        2.5.31
+%define       V_new        2.5.33
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
 
@@ -38,10 +38,10 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_new}
-Release:      20050216
+Release:      20060223
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/lex/flex-%{V_new}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/non-gnu/flex/flex-%{V_old}.tar.gz
 Patch0:       flex.patch
 
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog flex:new = {
         version   = %{V_new}
-        url       = http://prdownloads.sourceforge.net/lex/
+        url       = http://prdownloads.sourceforge.net/flex/
         regex     = flex-(__VER__)\.tar\.gz
     }
     prog flex:old = {
