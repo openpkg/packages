@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.69
-Release:      20051015
+Release:      20060223
 
 #   package options
 %option       with_x11   no
@@ -80,10 +80,14 @@ AutoReqProv:  no
         -e 's;autoheader;true;g' \
         configure
     echo 'ac_cv_lib_termcap_tgetent=no' >config.cache
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+    case "%{l_platform -t}" in
+        *freebsd* | *-darwin* ) LIBS="$LIBS -lresolv"; CPPFLAGS="$CPPFLAGS -DNEED_NAMESER8_COMPAT" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_x11}" == "yes"

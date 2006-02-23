@@ -49,3 +49,18 @@ Index: net.c
        BSDfix = 1;
      }
    }
+Index: dns.c
+--- dns.c.orig 2005-01-11 09:32:42 +0100
++++ dns.c      2006-02-09 18:04:13 +0100
+@@ -33,6 +33,11 @@
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
+ #include <arpa/nameser.h>
++
++#ifdef NEED_NAMESER8_COMPAT
++#include <arpa/nameser8_compat.h>
++#endif
++
+ #include <netdb.h>
+ #include <resolv.h>
+ #include <unistd.h>
