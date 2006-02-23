@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.4.9
-Release:      20060115
+Version:      1.4.10
+Release:      20060223
 
 #   package options
 %option       with_fsl    yes
@@ -47,6 +47,7 @@ Source0:      http://www.lighttpd.net/download/lighttpd-%{version}.tar.gz
 Source1:      lighttpd.conf
 Source2:      rc.lighttpd
 Source3:      fsl.lighttpd
+Patch0:       lighttpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,9 +80,8 @@ AutoReqProv:  no
     care of cpu-load. Its advanced feature-set (FastCGI, CGI, Auth,
     output compression, URL-rewriting and many more) make lighttpd the
     perfect web-server software for every server that is suffering load
-    problems.
-
-    As lighttpd is hard to pronounce you might call it lighty instead.
+    problems. As lighttpd is hard to pronounce you might call it lighty
+    instead.
 
 %track
     prog lighttpd = {
@@ -92,12 +92,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\(/etc/lighttpd/lighttpd.conf\);%{l_prefix}\1;' \
         doc/lighttpd.1
 
 %build
     #   configure program
+    case "%{l_platform -t}" in
+        *-freebsd* ) %{l_shtool} subst -e 's;-D_XOPEN_SOURCE=600;;' configure ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
