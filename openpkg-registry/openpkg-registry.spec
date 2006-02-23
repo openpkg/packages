@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
-Version:      0.2.6
-Release:      20060212
+Version:      0.2.7
+Release:      20060223
 
 #   package options
 %option       with_client  yes
@@ -105,7 +105,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/openpkg-registry/ui
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         registry-ui.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/openpkg-registry/registry-ui.cgi
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/openpkg-registry/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         registry-db.pl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/openpkg-registry-setup
@@ -143,7 +143,7 @@ AutoReqProv:  no
           echo "     # vi $RPM_INSTALL_PREFIX/etc/apache/apache.conf"
           echo "     # $RPM_INSTALL_PREFIX/etc/rc apache start"
           echo "   and connect with a browser to:"
-          echo "     http://127.0.0.1:80/openpkg-cgi/openpkg-registry/registry-ui.cgi"
+          echo "     http://127.0.0.1:80/openpkg-cgi/openpkg-registry/registry-ui.pl"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
