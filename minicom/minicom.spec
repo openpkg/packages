@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      2.1
-Release:      20050923
+Release:      20060223
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
@@ -71,9 +71,10 @@ AutoReqProv:  no
     device="/dev/modem"
     lockdir="/var/lock"
     case "%{l_platform -t}" in
-        *-freebsd* ) device=/dev/cuaa0; lockdir=/var/spool/lock  ;;
-        *-linux*   ) device=/dev/ttyS0; lockdir=/var/lock        ;;
-        *-sunos*   ) device=/dev/cua/a; lockdir=/var/spool/locks ;;
+        *-freebsd* ) device=/dev/cuaa0;    lockdir=/var/spool/lock  ;;
+        *-linux*   ) device=/dev/ttyS0;    lockdir=/var/lock        ;;
+        *-sunos*   ) device=/dev/cua/a;    lockdir=/var/spool/locks ;;
+        *-darwin*  ) device=/dev/cu.modem; lockdir=/var/tmp         ;;
     esac
 
     #   configure sources
@@ -139,6 +140,10 @@ AutoReqProv:  no
         *-sunos* )
             attr_cfg="644,uucp,%{l_mgrp}"
             attr_dev="4755,uucp,%{l_mgrp}"
+            ;;
+        *-darwin* )
+            attr_cfg="644,%{l_musr},%{l_mgrp}"
+            attr_dev="2755,%{l_musr},wheel"
             ;;
     esac
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
