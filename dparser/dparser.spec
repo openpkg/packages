@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.13
-Release:      20050217
+Version:      1.14
+Release:      20060224
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
