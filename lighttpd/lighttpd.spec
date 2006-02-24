@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      1.4.10
-Release:      20060223
+Release:      20060224
 
 #   package options
 %option       with_fsl    yes
@@ -100,7 +100,7 @@ AutoReqProv:  no
 %build
     #   configure program
     case "%{l_platform -t}" in
-        *-freebsd* ) %{l_shtool} subst -e 's;-D_XOPEN_SOURCE=600;;' configure ;;
+        *-sunos* | *-freebsd* ) %{l_shtool} subst -e 's;-D_XOPEN_SOURCE=600;;' configure ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
