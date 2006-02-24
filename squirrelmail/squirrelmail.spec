@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqmail              1.4.5
+%define       V_sqmail              1.4.6
 %define       V_locale              1.4.6-20060221
 %define       V_plugin_compat       2.0.4
 %define       V_plugin_logger       1.4.0-1.0.6
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060223
+Release:      20060224
 
 #   package options
 %option       with_plugins  no
