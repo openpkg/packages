@@ -39,6 +39,13 @@
 %define       V_user_identity           0.90
 %define       V_email_address           1.80
 %define       V_email_valid             0.15
+%define       V_email_simple            1.92
+%define       V_email_messageid         1.31
+%define       V_email_mime_contenttype  1.01
+%define       V_email_mime_encodings    1.3
+%define       V_email_mime              1.82
+%define       V_email_mime_modifier     1.42
+%define       V_email_mime_creator      1.41
 
 #   package information
 Name:         perl-mail
@@ -51,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060213
+Release:      20060225
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -69,6 +76,13 @@ Source11:     http://www.cpan.org/modules/by-module/Mail/Mail-Sendmail-%{V_mail_
 Source12:     http://www.cpan.org/modules/by-module/Mail/Mail-Sender-%{V_mail_sender}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Email/Email-Address-%{V_email_address}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Email/Email-Valid-%{V_email_valid}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/Email/Email-Simple-%{V_email_simple}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/Email/Email-MessageID-%{V_email_messageid}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Email/Email-MIME-ContentType-%{V_email_mime_contenttype}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Encodings-%{V_email_mime_encodings}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/Email/Email-MIME-%{V_email_mime}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Modifier-%{V_email_mime_modifier}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Creator-%{V_email_mime_creator}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -97,6 +111,13 @@ AutoReqProv:  no
     - User::Identity (%{V_user_identity})
     - Email::Address (%{V_email_address})
     - Email::Valid (%{V_email_valid})
+    - Email::Simple (%{V_email_simple})
+    - Email::MessageID (%{V_email_messageid})
+    - Email::MIME::ContentType (%{V_email_mime_contenttype})
+    - Email::MIME::Encodings (%{V_email_mime_encodings})
+    - Email::MIME (%{V_email_mime})
+    - Email::MIME::Modifier (%{V_email_mime_modifier})
+    - Email::MIME::Creator (%{V_email_mime_creator})
 
 %track
     prog perl-mail:Mail-Box = {
@@ -174,6 +195,41 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Email/
         regex     = Email-Valid-(__VER__)\.tar\.gz
     }
+    prog perl-mail:Email-Simple = {
+        version   = %{V_email_simple}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-Simple-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MessageID = {
+        version   = %{V_email_messageid}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MessageID-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MIME-ContentType = {
+        version   = %{V_email_mime_contenttype}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MIME-ContentType-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MIME-Encodings = {
+        version   = %{V_email_mime_encodings}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MIME-Encodings-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MIME = {
+        version   = %{V_email_mime}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MIME-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MIME-Modifier = {
+        version   = %{V_email_mime_modifier}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MIME-Modifier-(__VER__)\.tar\.gz
+    }
+    prog perl-mail:Email-MIME-Creator = {
+        version   = %{V_email_mime_creator}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-MIME-Creator-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -191,6 +247,13 @@ AutoReqProv:  no
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
+    %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
+    %setup -q -T -D -a 18
+    %setup -q -T -D -a 19
+    %setup -q -T -D -a 20
+    %setup -q -T -D -a 21
     %{l_shtool} subst \
         -e 's/\(has_readkey\) =[^;]*/\1 = 0/' \
         Mail-Box-*/Makefile.PL
@@ -215,6 +278,13 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
