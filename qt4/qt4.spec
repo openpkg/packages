@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.0.1
-Release:      20051009
+Version:      4.1.1
+Release:      20060225
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
@@ -95,10 +95,11 @@ AutoReqProv:  no
         -release -static \
         -stl -qt-zlib -qt-libpng -qt-libjpeg -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I`%{l_rc} --query x11_incdir` \
-        -L$QTDIR/lib %{l_ldflags} -L`%{l_rc} --query x11_libdir`
+        -L$QTDIR/lib %{l_ldflags} -L`%{l_rc} --query x11_libdir` \
+        -lfreetype -liconv
 
     #   make components
-    %{l_make} %{l_mflags -O} #\ MAKE="%{l_make} %{l_mflags -O}"
+    %{l_make} %{l_mflags -O} MAKE="%{l_make} %{l_mflags -O}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -122,7 +123,8 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig' \
-        '%doc %{l_prefix}/share/qt/doc/html/*'
+        '%doc %{l_prefix}/share/qt/doc/html/*' \
+        '%doc %{l_prefix}/share/qt/doc/html/*/*'
 
 %files -f files
 
