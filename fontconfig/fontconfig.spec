@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.3.93
-Release:      20051221
+Version:      2.3.94
+Release:      20060225
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
+Patch0:       fontconfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,10 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
+    %patch -p0
 
 %build
     x11inc=`%{l_rc} --query x11_incdir`
@@ -73,7 +71,8 @@ AutoReqProv:  no
 
     #   make configure look only in our path
     %{l_shtool} subst \
-        -e "s;/usr/X11R6/lib/X11;$x11lib/X11;"g \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e "s;/usr/X11R6/lib/X11;$x11lib/X11;g" \
         -e 's;/usr/X11/lib/X11;;g' \
         -e 's;/usr/lib/X11;;g' \
         configure
@@ -83,12 +82,14 @@ AutoReqProv:  no
         -e '/^Libs:/s;$; -liconv -lfreetype -lexpat;' \
         fontconfig.pc.in
 
+    echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-liconv" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-x \
         --x-includes=$x11inc \
