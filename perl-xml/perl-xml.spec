@@ -38,6 +38,7 @@
 %define       V_css                     1.07
 %define       V_css_tiny                1.11
 %define       V_xml_dom                 1.44
+%define       V_xml_dom_lite            0.02
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
 %define       V_xml_gdome               0.86
@@ -83,7 +84,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060217
+Release:      20060226
 
 #   package options
 %option       with_libxml            no
@@ -148,6 +149,7 @@ Source43:     http://www.cpan.org/modules/by-module/XML/XML-DT-%{V_xml_dt}.tar.g
 Source44:     http://www.cpan.org/modules/by-module/SVG/SVG-%{V_svg}.tar.gz
 Source45:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-%{V_html_prototype}.tar.gz
 Source46:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
+Source47:     http://www.cpan.org/modules/by-module/XML/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -195,6 +197,7 @@ AutoReqProv:  no
 %endif
     - XML::RegExp (%{V_xml_regexp})
     - XML::DOM (%{V_xml_dom})
+    - XML::DOM::Lite (%{V_xml_dom_lite})
     - XML::Simple (%{V_xml_simple})
     - XML::NamespaceSupport (%{V_xml_namespacesupport})
     - XML::SAX (%{V_xml_sax})
@@ -285,6 +288,11 @@ AutoReqProv:  no
         version   = %{V_xml_dom}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-DOM-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:XML-DOM-Lite = {
+        version   = %{V_xml_dom_lite}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-DOM-Lite-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-DTDParser = {
         version   = %{V_xml_dtdparser}
@@ -515,6 +523,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 44
     %setup -q -T -D -a 45
     %setup -q -T -D -a 46
+    %setup -q -T -D -a 47
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
 
@@ -581,6 +590,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE44} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE47} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
