@@ -22,3 +22,46 @@ Index: Embperl-2.1.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
+Index: URI-Fetch-0.05/Makefile.PL
+--- URI-Fetch-0.05/Makefile.PL.orig	2005-05-26 00:52:11 +0200
++++ URI-Fetch-0.05/Makefile.PL	2006-02-26 20:39:07 +0100
+@@ -12,7 +12,6 @@
+ 
+ include('ExtUtils::AutoInstall');
+ 
+-requires('Class::ErrorHandler');
+ requires('LWP');
+ requires('URI');
+ requires('Storable'),
+Index: URI-Fetch-0.05/lib/URI/Fetch.pm
+--- URI-Fetch-0.05/lib/URI/Fetch.pm.orig	2006-02-24 22:18:38 +0100
++++ URI-Fetch-0.05/lib/URI/Fetch.pm	2006-02-26 20:39:07 +0100
+@@ -2,7 +2,6 @@
+ 
+ package URI::Fetch;
+ use strict;
+-use base qw( Class::ErrorHandler );
+ 
+ use LWP::UserAgent;
+ use Carp qw( croak );
+@@ -16,6 +15,20 @@
+     $HAS_ZLIB = eval "use Compress::Zlib (); 1;";
+ }
+ 
++sub error {
++    my $msg = $_[1] || '';
++    if (ref($_[0])) {
++        $_[0]->{_errstr} = $msg;
++    } else {
++        $ERROR = $msg;
++    }
++    return;
++}
++
++sub errstr {
++    ref($_[0]) ? $_[0]->{_errstr} : $ERROR
++}
++
+ use constant URI_OK                => 200;
+ use constant URI_MOVED_PERMANENTLY => 301;
+ use constant URI_NOT_MODIFIED      => 304;

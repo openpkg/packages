@@ -26,6 +26,7 @@
 %define       V_perl                                  5.8.8
 %define       V_libwww_perl                           5.805
 %define       V_uri                                   1.35
+%define       V_uri_fetch                             0.05
 %define       V_cgi                                   3.17
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
@@ -80,6 +81,8 @@
 %define       V_http_recorder                         0.05
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.1.0
+%define       V_net_openid_consumer                   0.12
+%define       V_net_openid_server                     0.10
 
 #   package information
 Name:         perl-www
@@ -92,7 +95,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060225
+Release:      20060226
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -150,6 +153,9 @@ Source51:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-D
 Source52:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Session-%{V_cgi_application_plugin_session}.tar.gz
 Source53:     http://www.cpan.org/modules/by-module/CGI/CGI-Application-Plugin-Stream-%{V_cgi_application_plugin_stream}.tar.gz
 Source54:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Request-Params-%{V_http_request_params}.tar.gz
+Source55:     http://www.cpan.org/modules/by-module/URI/URI-Fetch-%{V_uri_fetch}.tar.gz
+Source56:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Consumer-%{V_net_openid_consumer}.tar.gz
+Source57:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Server-%{V_net_openid_server}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -166,6 +172,7 @@ AutoReqProv:  no
     Various Perl modules related to World Wide Web (WWW):
     - libwww-perl (%{V_libwww_perl})
     - URI (%{V_uri})
+    - URI::Fetch (%{V_uri_fetch})
     - CGI (%{V_cgi})
     - CGI::Application (%{V_cgi_application})
     - CGI::FormBuilder (%{V_cgi_formbuilder})
@@ -211,6 +218,8 @@ AutoReqProv:  no
     - HTTP::Request::Params (%{V_http_request_params})
     - WDDX (%{V_wddx})
     - Embperl (%{V_embperl})
+    - Net::OpenID::Consumer (%{V_net_openid_consumer})
+    - Net::OpenID::Server (%{V_net_openid_server})
 
 %track
     prog perl-www:CGI-Application = {
@@ -353,6 +362,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/URI/
         regex     = URI-(__VER__)\.tar\.gz
     }
+    prog perl-www:URI-Fetch = {
+        version   = %{V_uri_fetch}
+        url       = http://www.cpan.org/modules/by-module/URI/
+        regex     = URI-Fetch-(__VER__)\.tar\.gz
+    }
     prog perl-www:Net-Google = {
         version   = %{V_net_google}
         url       = http://www.cpan.org/modules/by-module/Net/
@@ -453,6 +467,16 @@ AutoReqProv:  no
         url       = ftp://ftp.dev.ecos.de/pub/perl/embperl/
         regex     = Embperl-(__VER__)\.tar\.gz
     }
+    prog perl-net:Net-OpenID-Consumer = {
+        version   = %{V_net_openid_consumer}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-OpenID-Consumer-(__VER__)\.tar\.gz
+    }
+    prog perl-net:Net-OpenID-Server = {
+        version   = %{V_net_openid_server}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-OpenID-Server-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -510,6 +534,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 52
     %setup -q -T -D -a 53
     %setup -q -T -D -a 54
+    %setup -q -T -D -a 55
+    %setup -q -T -D -a 56
+    %setup -q -T -D -a 57
     %patch -p0
 
 %build
@@ -572,6 +599,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
