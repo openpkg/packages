@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060216
+Release:      20060226
 
 #   package options
 %option       with_apache  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
     prog php-eaccelerator = {
         version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/eaccelerator/
-        regex     = eaccelerator-(__VER__)\.tar\.(gz|bz2)
+        regex     = eaccelerator-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
 %prep
