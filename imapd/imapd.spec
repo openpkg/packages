@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.1
-Release:      20060222
+Version:      2.3.2
+Release:      20060227
 
 #   package options
 %option       with_fsl    yes
