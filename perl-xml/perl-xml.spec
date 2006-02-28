@@ -63,6 +63,7 @@
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
+%define       V_xml_xpathengine         0.03
 %define       V_xml_xsh                 1.8.2
 %define       V_xml_xslt                0.48
 %define       V_xml_xupdate_libxml      0.6.0
@@ -84,7 +85,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060226
+Release:      20060228
 
 #   package options
 %option       with_libxml            no
@@ -150,6 +151,7 @@ Source44:     http://www.cpan.org/modules/by-module/SVG/SVG-%{V_svg}.tar.gz
 Source45:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-%{V_html_prototype}.tar.gz
 Source46:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
 Source47:     http://www.cpan.org/modules/by-module/XML/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
+Source48:     http://www.cpan.org/modules/by-module/XML/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -207,6 +209,7 @@ AutoReqProv:  no
     - XML::Twig (%{V_xml_twig})
     - XML::XPath (%{V_xml_xpath})
     - XML::XPath::Simple (%{V_xml_xpath_simple})
+    - XML::XPathEngine (%{V_xml_xpathengine})
     - XML::EasyOBJ (%{V_xml_easyobj})
     - XML::RSS (%{V_xml_rss})
     - XML::DTDParser (%{V_xml_dtdparser})
@@ -409,6 +412,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XPath-Simple-(__VER__)\.tar\.gz
     }
+    prog perl-xml:XML-XPathEngine = {
+        version   = %{V_xml_xpathengine}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-XPathEngine-(__VER__)\.tar\.gz
+    }
     prog perl-xml:XML-XSH = {
         version   = %{V_xml_xsh}
         url       = http://prdownloads.sourceforge.net/xsh/
@@ -524,6 +532,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 45
     %setup -q -T -D -a 46
     %setup -q -T -D -a 47
+    %setup -q -T -D -a 48
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
 
@@ -591,6 +600,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE45} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE47} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE48} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
