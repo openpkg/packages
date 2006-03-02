@@ -645,8 +645,9 @@ AutoReqProv:  no
           echo "you should immediately change this with the following command:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1 \\"
           echo "      -c \"ALTER USER $l_pguser WITH PASSWORD '<new-password>'\""
-          echo "Then you usually create a database for a user <user> with"
-          echo "password <password> under path /u/<user>/rdbms with the commands:"
+          echo "Then you usually create a database for a user <user> (assuming that"
+          echo "his home directory is /u/<user>) with password <password> under"
+          echo "path /u/<user>/rdbms with the commands:"
           echo "    \$ mkdir /u/<user>/rdbms"
           echo "    \$ chmod 700 /u/<user>/rdbms"
           echo "    \$ chown %{l_rusr}:%{l_rgrp} /u/<user>/rdbms"
@@ -657,8 +658,10 @@ AutoReqProv:  no
           echo "    template1=> CREATE TABLESPACE <user> OWNER <user>"
           echo "                LOCATION '/u/<user>/rdbms';"
           echo "    template1=> CREATE DATABASE <user>"
-          echo "    \$ echo 'localhost:*:<user>:<user>:<password>'"
-          echo "       >/home/<user>/.pgpass"
+          echo "    \$ echo 'localhost:*:<user>:<user>:<password>' >>/u/<user>/.pgpass"
+          echo "    \$ chmod 600 <user> /u/<user>/.pgpass; chown <user> /u/<user>/.pgpass"
+          echo "After this the user <user> will be able to connect to his RDBMS with:"
+          echo "    \$ psql"
         ) | %{l_rpmtool} msg -b -t notice
 
         #   optionally link into unixODBC
