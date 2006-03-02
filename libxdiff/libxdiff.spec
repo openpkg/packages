@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      LGPL
-Version:      0.14
-Release:      20050913
+Version:      0.15
+Release:      20060302
 
 #   list of sources
 Source0:      http://www.xmailserver.org/libxdiff-%{version}.tar.gz
