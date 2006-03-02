@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20060223
+Release:      20060302
 
 #   package options
 %option       with_server       yes
@@ -654,7 +654,7 @@ AutoReqProv:  no
           echo "    template1=> CREATE USER <user>"
           echo "                ENCRYPTED PASSWORD '<password>'"
           echo "                NOCREATEDB NOCREATEUSER;"
-          echo "    template1=> CREATE TABLESPACE dss OWNER dss"
+          echo "    template1=> CREATE TABLESPACE <user> OWNER <user>"
           echo "                LOCATION '/u/<user>/rdbms';"
           echo "    template1=> CREATE DATABASE <user>"
           echo "    \$ echo 'localhost:*:<user>:<user>:<password>'"
