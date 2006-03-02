@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_proftpd         1.3.0rc3
+%define       V_proftpd         1.3.0rc4
 %define       V_mod_exec        0.9
 %define       V_mod_exec        0.9
 %define       V_mod_otp         0.9
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20051109
+Release:      20060302
 
 #   package options
 %option       with_ifsession  no
@@ -224,10 +224,12 @@ AutoReqProv:  no
 
     #   prepare optional add-on modules
     cp mod_exec/mod_exec.c contrib/
-    cp mod_shaper/mod_shaper.c contrib/
     cp mod_sql_sqlite/mod_sql_sqlite.c contrib/
     cp mod_time/mod_time.c contrib/
     cp mod_vroot/mod_vroot.c contrib/
+%if "%{with_ctrls}" == "yes"
+    cp mod_shaper/mod_shaper.c contrib/
+%endif
 
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
@@ -244,13 +246,14 @@ AutoReqProv:  no
         include/default_paths.h
 
     #   configure the ProFTPd source tree
-    MOD="mod_ratio:mod_readme:mod_exec:mod_shaper:mod_time:mod_vroot"
+    MOD="mod_ratio:mod_readme:mod_exec:mod_time:mod_vroot"
     MOD_INC="%{l_prefix}/include"
     MOD_LIB="%{l_prefix}/lib"
 %if "%{with_ifsession}" == "yes"
     MOD="$MOD:mod_ifsession"
 %endif
 %if "%{with_ctrls}" == "yes"
+    MOD="$MOD:mod_shaper"
     MOD="$MOD:mod_ctrls_admin"
 %endif
 %if "%{with_radius}" == "yes"
