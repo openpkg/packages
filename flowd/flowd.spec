@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      0.9
-Release:      20060226
+Release:      20060302
 
 #   package options
 %option       with_fsl   yes

@@ -45,6 +45,11 @@
     rcService flowd active no  && exit 0
     rc flowd stop start
 
+%reload -u @l_susr@
+    rcService flowd enable yes || exit 0
+    rcService flowd active no  && exit 0
+    flowd_signal HUP
+
 %daily -u @l_susr@
     rcService flowd enable yes || exit 0
     shtool rotate -f \
