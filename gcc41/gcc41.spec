@@ -23,9 +23,8 @@
 ##
 
 #   package version
-%define       V_full         4.1
+%define       V_full         4.1.0
 %define       V_comp         41
-%define       V_snap         20060224
 
 #   package information
 Name:         gcc41
@@ -37,8 +36,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20060225
+Version:      %{V_full}
+Release:      20060302
 
 #   package options
 %option       with_cxx       yes
@@ -52,7 +51,7 @@ Release:      20060225
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
 Patch0:       gcc41.patch
 
 #   build information
@@ -84,15 +83,15 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc41 = {
-        version   = %{V_full}-%{V_snap}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
+        version   = %{V_full}
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = (4\.1(\.\d+)?)
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
