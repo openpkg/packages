@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_api_c   0.5
+%define       V_api_c   0.6
 %define       V_api_pl  1.05
 %define       V_api_js  20060207
 %define       V_draft   01
@@ -38,8 +38,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Open Source
-Version:      20060221
-Release:      20060221
+Version:      20060302
+Release:      20060302
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
