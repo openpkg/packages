@@ -25,19 +25,18 @@
 #   package information
 Name:         librsync
 Summary:      Delta Compression of Octet Streams
-URL:          http://rproxy.samba.org/
+URL:          http://librsync.sourceforge.net/
 Vendor:       Martin Pool
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      LGPL
-Version:      0.9.5
-Release:      20051016
+Version:      0.9.7
+Release:      20060302
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/rproxy/librsync-%{version}.tar.gz
-Patch0:       librsync.patch
+Source0:      http://osdn.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,13 +60,12 @@ AutoReqProv:  no
 %track
     prog librsync = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/rproxy/
+        url       = http://prdownloads.sourceforge.net/librsync/
         regex     = librsync-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
