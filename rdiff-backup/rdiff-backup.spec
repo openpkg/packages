@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.1.5
-Release:      20060102
+Release:      20060302
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
@@ -42,7 +42,9 @@ Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-ba
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, librsync, python
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  python, librsync
+PreReq:       python, librsync
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,22 +72,18 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    #   use plain sed(1) instead of shtool subst, because
-    #   currently shtool still has problems with the sticks.
-    sed -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;' \
-        -e "s;'rdiff';'%{l_prefix}/bin/rdiff';g" \
-        <rdiff-backup >rdiff-backup.n
-    mv rdiff-backup.n rdiff-backup
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;' \
+        rdiff-backup
+    %{l_prefix}/bin/python setup.py build \
+        --librsync-dir=%{l_prefix}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 755 \
-        rdiff-backup $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        rdiff-backup.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_prefix}/bin/python setup.py install \
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
