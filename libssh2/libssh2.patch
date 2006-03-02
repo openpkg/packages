@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2005-07-13 01:46:56 +0200
-+++ Makefile.in	2005-11-21 12:32:49 +0100
+--- Makefile.in.orig	2006-02-24 00:04:38 +0100
++++ Makefile.in	2006-03-02 08:24:28 +0100
 @@ -8,7 +8,7 @@
  
  CC = @CC@
@@ -11,10 +11,10 @@ Index: Makefile.in
  VERSION=@PACKAGE_VERSION@
  DISTLIB=libssh2-$(VERSION)
 Index: Net-SSH2-0.06/Makefile.PL
---- Net-SSH2-0.06/Makefile.PL.orig	2005-11-08 06:08:56 +0100
-+++ Net-SSH2-0.06/Makefile.PL	2005-11-21 12:33:13 +0100
-@@ -6,8 +6,8 @@
- use Config;
+--- Net-SSH2-0.06/Makefile.PL.orig	2005-11-19 19:03:08 +0100
++++ Net-SSH2-0.06/Makefile.PL	2006-03-02 08:24:28 +0100
+@@ -10,8 +10,8 @@
+ my @define = $win32 ? (DEFINE => '-DLIBSSH2_WIN32') : ();
  
  # override library and include directory here if desired
 -my $lib = '';
@@ -24,7 +24,7 @@ Index: Net-SSH2-0.06/Makefile.PL
  
  # try to find libSSH2 if we're not given a location
  unless($lib and $inc) {
-@@ -35,7 +35,7 @@
+@@ -39,7 +39,7 @@
      die "Quitting since I can't find $missing";
  }
  
@@ -34,18 +34,18 @@ Index: Net-SSH2-0.06/Makefile.PL
  print "Net::SSH2: using library $lib and include path $inc.\n";
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2005-07-12 23:46:08 +0200
-+++ src/Makefile.in	2005-11-21 12:32:49 +0100
-@@ -7,7 +7,7 @@
- incldir = @prefix@/include
+--- src/Makefile.in.orig	2006-02-24 00:10:25 +0100
++++ src/Makefile.in	2006-03-02 08:25:16 +0100
+@@ -8,7 +8,7 @@
  
  CC = @CC@
+ LDCC = @LDCC@
 -CFLAGS = -c @CFLAGS@ -Wall -g -I../include/ -fPIC
 +CFLAGS = -c @CFLAGS@ -I../include/
  LDFLAGS = @LDFLAGS@
+ SHLIB_LDFLAGS = @SHLIB_LDFLAGS@
  LIBS = @LIBS@
- INSTALL = @INSTALL@
-@@ -51,7 +51,7 @@
+@@ -53,7 +53,7 @@
  userauth.o: userauth.c
  	$(CC) -o userauth.o userauth.c $(CFLAGS) $(LIBS)
  
@@ -53,8 +53,8 @@ Index: src/Makefile.in
 +all: libssh2.a
  
  libssh2.@SHLIB_SUFFIX_NAME@: $(OBJECTS)
- 	$(CC) -o libssh2.@SHLIB_SUFFIX_NAME@ $(SHLIB_LDFLAGS) $(OBJECTS) $(LIBS) $(LDFLAGS) @SHLIB_LDFLAGS@
-@@ -60,7 +60,7 @@
+ 	$(LDCC) -o libssh2.@SHLIB_SUFFIX_NAME@ $(SHLIB_LDFLAGS) $(OBJECTS) $(LIBS) $(LDFLAGS)
+@@ -62,7 +62,7 @@
  	ar q libssh2.a $(OBJECTS)
  	@RANLIB@ libssh2.a
  install: all
