@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl          5.8.8
-%define       V_image_info    1.17
+%define       V_image_info    1.18
 %define       V_image_size    2.992
 %define       V_ps_simple     0.07
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060303
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
