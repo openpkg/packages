@@ -8,7 +8,7 @@ ident (nagios)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/nagios/nagios.log",
+            path="@l_prefix@/var/nagios/log/nagios.log",
             perm=0644, jitter=1, monitor=3600
         )
     }

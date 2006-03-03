@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20060208
+Release:      20060303
 
 #   package options
 %option       with_eperl  yes
@@ -100,6 +100,7 @@ AutoReqProv:  no
         nagios-plugins-%{V_nagios_plugins}/configure
 
 %build
+    #   configure and build Nagios
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
@@ -123,10 +124,10 @@ AutoReqProv:  no
         --enable-embedded-perl \
 %endif
         --without-init-dir
+    %{l_make} %{l_mflags} all \
+        GDLIBS="-lgd -lm -lpng -lz -ljpeg"
 
-    %{l_make} %{l_mflags} all GDLIBS="-lgd -lm -lpng -lz -ljpeg"
-
-    #   configure and build plugins
+    #   configure and build Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -150,6 +151,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nagios \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -157,9 +159,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/nagios/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/nagios/rw
 
+    #   install Nagios
     %{l_make} install DESTDIR="$RPM_BUILD_ROOT" INSTALL_OPTS="" COMMAND_OPTS=""
 
-    #   install plugins
+    #   install Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
       %{l_make} install DESTDIR="$RPM_BUILD_ROOT"
     ) || exit $?
@@ -168,12 +171,13 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
 
-    #   install start script
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.nagios} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.nagios} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
