@@ -30,7 +30,9 @@
 %define       V_psqlodbc        08.01.0200
 %define       V_slony1          1.1.5
 %define       V_pgcluster       1.5.0rc7
+%define       V_pgcluster_dir   721
 %define       V_mysqlcompat     1.0b3
+%define       V_mysqlcompat_dir 548
 
 #   package information
 Name:         postgresql
@@ -64,8 +66,8 @@ Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
 Source4:      ftp://ftp.postgresql.org/pub/odbc/versions/src/psqlodbc-%{V_psqlodbc}.tar.gz
 Source5:      http://developer.postgresql.org/~wieck/slony1/download/slony1-%{V_slony1}.tar.bz2
-Source6:      http://pgfoundry.org/frs/download.php/621/pgcluster-%{V_pgcluster}-patch.tar.gz
-Source7:      http://pgfoundry.org/frs/download.php/548/mysqlcompat-%{V_pgcluster}.tar.gz
+Source6:      http://pgfoundry.org/frs/download.php/%{V_pgcluster_dir}/pgcluster-%{V_pgcluster}-patch.tar.gz
+Source7:      http://pgfoundry.org/frs/download.php/%{V_mysqlcompat_dir}/mysqlcompat-%{V_mysqlcompat}.tar.gz
 Source8:      rc.postgresql
 Source9:      pg_migrate
 Patch0:       postgresql.patch
@@ -149,16 +151,16 @@ AutoReqProv:  no
         regex     = slony1-(\d+\.\d+\.\d+)\.tar\.bz2
     }
     prog postgresql:pgcluster = {
-        comment   = "rse: beside the filename also the path changes for new versions"
-        version   = %{V_pgcluster}
+        version   = %{V_pgcluster}.%{V_pgcluster_dir}
         url       = http://pgfoundry.org/frs/?group_id=1000072&release_id=168
-        regex     = pgcluster-(__VER__)-patch\.tar\.gz
+        regex     = /(\d+/pgcluster-__VER__)-patch\.tar\.gz
+        transform = "s/^(\\d+)\/pgcluster-(.+)$/$2.$1/; $_"
     }
     prog postgresql:mysqlcompat = {
-        comment   = "rse: beside the filename also the path changes for new versions"
-        version   = %{V_mysqlcompat}
+        version   = %{V_mysqlcompat}.%{V_mysqlcompat_dir}
         url       = http://pgfoundry.org/frs/?group_id=1000154&release_id=379
-        regex     = mysqlcompat-(__VER__)\.tar\.gz
+        regex     = (\d+/mysqlcompat-__VER__)\.tar\.gz
+        transform = "s/^(\\d+)\/mysqlcompat-(.+)$/$2.$1/; $_"
     }
 
 %prep
