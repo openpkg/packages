@@ -41,13 +41,14 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20060102
+Release:      20060303
 
 #   package options
 %option       with_cvs2svn  no
 %option       with_svn2cvs  no
 %option       with_perl     no
 %option       with_python   no
+%option       with_ruby     no
 
 #   list of sources
 Source0:      http://subversion.tigris.org/tarballs/subversion-%{V_dist}.tar.gz
@@ -84,6 +85,10 @@ PreReq:       perl
 %if "%{with_python}" == "yes"
 BuildPreReq:  python, swig
 PreReq:       python
+%endif
+%if "%{with_ruby}" == "yes"
+BuildPreReq:  ruby
+PreReq:       ruby
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -160,6 +165,9 @@ AutoReqProv:  no
 %if "%{with_python}" == "yes"
         --with-python=%{l_prefix}/bin/python \
 %endif
+%if "%{with_ruby}" == "yes"
+        --with-ruby=%{l_prefix}/bin/ruby \
+%endif
         --disable-nls \
         --disable-shared \
         --without-apxs
@@ -177,6 +185,11 @@ AutoReqProv:  no
     #   build Python bindings
 %if "%{with_python}" == "yes"
     %{l_make} %{l_mflags} swig-py
+%endif
+
+    #   build Ruby bindings
+%if "%{with_ruby}" == "yes"
+    %{l_make} %{l_mflags} swig-rb
 %endif
 
 %install
@@ -199,6 +212,12 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python/libsvn/_*.la
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/svn-python \
        $RPM_BUILD_ROOT%{l_prefix}/lib/python
+%endif
+
+    #   install Ruby bindings
+%if "%{with_ruby}" == "yes"
+    %{l_make} %{l_mflags} install-swig-rb DESTDIR=$RPM_BUILD_ROOT
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsvn_swig_ruby*
 %endif
 
     #   adjust APR installation for SVN local namespace
