@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20060302
+Release:      20060303
 
 #   package options
 %option       with_server       yes
@@ -659,12 +659,13 @@ AutoReqProv:  no
           echo "    \$ chmod 700 /u/<user>/rdbms"
           echo "    \$ chown %{l_rusr}:%{l_rgrp} /u/<user>/rdbms"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1"
-          echo "    template1=> CREATE USER <user>"
+          echo "    template1=> CREATE ROLE <user> LOGIN"
           echo "                ENCRYPTED PASSWORD '<password>'"
-          echo "                NOCREATEDB NOCREATEUSER;"
+          echo "                NOCREATEDB NOCREATEROLE;"
           echo "    template1=> CREATE TABLESPACE <user> OWNER <user>"
           echo "                LOCATION '/u/<user>/rdbms';"
-          echo "    template1=> CREATE DATABASE <user>"
+          echo "    template1=> CREATE DATABASE <user> OWNER <user>"
+          echo "                TABLESPACE <user>;"
           echo "    \$ echo 'localhost:*:<user>:<user>:<password>' >>/u/<user>/.pgpass"
           echo "    \$ chmod 600 <user> /u/<user>/.pgpass; chown <user> /u/<user>/.pgpass"
           echo "After this the user <user> will be able to connect to his RDBMS with:"
