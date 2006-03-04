@@ -1,6 +1,6 @@
-Index: URPM-1.36/Makefile.PL
---- URPM-1.36/Makefile.PL.orig	2006-01-19 13:44:43 +0100
-+++ URPM-1.36/Makefile.PL	2006-02-28 21:47:03 +0100
+Index: URPM-1.37/Makefile.PL
+--- URPM-1.37/Makefile.PL.orig	2006-03-01 12:42:07 +0100
++++ URPM-1.37/Makefile.PL	2006-03-04 09:48:14 +0100
 @@ -3,28 +3,8 @@
  
  # where to find the rpm utility
@@ -32,25 +32,24 @@ Index: URPM-1.36/Makefile.PL
  
  sub MY::postamble {
      <<"**MM**";
-@@ -51,11 +31,11 @@
+@@ -51,10 +31,11 @@
      PREREQ_PM	=> {
  	'MDV::Packdrakeng' => '1.00',
      },
 -    CCFLAGS	=> '-Wall',
--    OPTIMIZE	=> '-O3 -fomit-frame-pointer -fno-exceptions -pipe -s -ffast-math -fexpensive-optimizations',
+-    OPTIMIZE	=> '-O3 -fomit-frame-pointer -fno-exceptions -pipe -s -ffast-math -fexpensive-optimizations -fno-strict-aliasing',
 +    CCFLAGS	=> '',
-+    OPTIMIZE	=> '-O2 -fomit-frame-pointer -fno-exceptions -pipe -s -ffast-math -fexpensive-optimizations',
++    OPTIMIZE	=> '-O2 -fomit-frame-pointer -fno-exceptions -pipe -s -ffast-math -fexpensive-optimizations -fno-strict-aliasing',
      VERSION_FROM	=> 'URPM.pm',
 -    LIBS	=> [ '-lrpm -lrpmio -lrpmdb -lrpmbuild -lpopt -lz' ],
--    INC		=> '-I/usr/include/rpm',
 +    LIBS	=> [ `openpkg rpm-config --ldflags --libs` ],
 +    INC		=> `openpkg rpm-config --cflags --cppflags`,
+     INC		=> '-I/usr/include/rpm',
      dist	=> { COMPRESS => "bzip2", SUFFIX => ".bz2" },
      realclean	=> { FILES => "t/RPMS/noarch/*" },
- );
-Index: URPM-1.36/URPM.xs
---- URPM-1.36/URPM.xs.orig	2006-02-13 11:22:51 +0100
-+++ URPM-1.36/URPM.xs	2006-02-28 21:46:20 +0100
+Index: URPM-1.37/URPM.xs
+--- URPM-1.37/URPM.xs.orig	2006-03-03 16:05:49 +0100
++++ URPM-1.37/URPM.xs	2006-03-04 09:47:35 +0100
 @@ -22,6 +22,7 @@
  #include <fcntl.h>
  #include <unistd.h>
