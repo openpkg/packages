@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.1.19
-Release:      20060226
+Version:      2.1.19p1
+Release:      20060305
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
     prog cfengine = {
         version   = %{version}
         url       = ftp://ftp.iu.hio.no/pub/cfengine/
-        regex     = \bcfengine-(\d+.\d+\.\d+)\.tar\.gz
+        regex     = \bcfengine-(\d+.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
 %prep
