@@ -1,6 +1,6 @@
 Index: lib/Makefile.inc.in
---- lib/Makefile.inc.in.orig	2005-10-11 22:46:32 +0200
-+++ lib/Makefile.inc.in	2006-02-21 10:48:02 +0100
+--- lib/Makefile.inc.in.orig	2006-02-20 23:44:09 +0100
++++ lib/Makefile.inc.in	2006-03-05 09:55:05 +0100
 @@ -24,30 +24,12 @@
  # Libraries.  librxar is created such that it's possible to run xar without
  # first installing libxar.
@@ -41,7 +41,7 @@ Index: lib/Makefile.inc.in
  $(LIBRXAR_S) : $(LIBXAR_SRCS:@srcroot@%.c=@objroot@%.o)
  	@mkdir -p $(@D)
 -ifeq (elf, @abi@)
--	$(CC) -shared -Wl,-soname,$(LIBXAR_SNAME) -o $@ $+
+-	$(CC) -shared -Wl,-soname,$(LIBXAR_SNAME) -o $@ $+ @LIBS@
 -endif
 -ifeq (macho, @abi@)
 -	$(CC) -dynamiclib -compatibility_version @LIB_REV@ -current_version @LIB_REV@ -install_name @abs_objroot@$(LIBRXAR_S) -o $@ $+ $(LDFLAGS) @LIBS@
@@ -58,7 +58,7 @@ Index: lib/Makefile.inc.in
  $(LIBXAR_S) : $(LIBXAR_SRCS:@srcroot@%.c=@objroot@%.o)
  	@mkdir -p $(@D)
 -ifeq (elf, @abi@)
--	$(CC) -shared -Wl,-soname,$(LIBXAR_SNAME) -o $@ $+
+-	$(CC) -shared -Wl,-soname,$(LIBXAR_SNAME) -o $@ $+ @LIBS@
 -endif
 -ifeq (macho, @abi@)
 -	$(CC) -dynamiclib -compatibility_version @LIB_REV@ -current_version @LIB_REV@ -install_name $(LIBDIR)/$(LIBXAR_SNAME) -o $@ $+ $(LDFLAGS) @LIBS@
@@ -71,9 +71,9 @@ Index: lib/Makefile.inc.in
  	rm -f $(LIBXAR_L)
  	ln -s $(LIBXAR_SNAME) $(LIBXAR_L)
 Index: lib/archive.c
---- lib/archive.c.orig	2005-10-09 07:15:25 +0200
-+++ lib/archive.c	2006-02-21 10:43:39 +0100
-@@ -38,6 +38,7 @@
+--- lib/archive.c.orig	2006-02-20 23:44:09 +0100
++++ lib/archive.c	2006-03-05 09:52:26 +0100
+@@ -39,6 +39,7 @@
  #include <fcntl.h>
  #include <libgen.h>
  #include <errno.h>

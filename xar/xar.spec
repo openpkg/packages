@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      BSD
-Version:      1.3
-Release:      20060221
+Version:      1.4
+Release:      20060305
 
 #   list of sources
 Source0:      http://www.opendarwin.org/projects/xar/xar-%{version}.tar.gz
