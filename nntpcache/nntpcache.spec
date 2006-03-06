@@ -25,21 +25,21 @@
 #   package information
 Name:         nntpcache
 Summary:      NNTP Caching Proxy
-URL:          http://www.nntpcache.org/
+URL:          http://www.nntpcache.com/
 Vendor:       Julian Assange, Luke Bowker
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        News
 License:      BSD
-Version:      3.0.1
-Release:      20040920
+Version:      3.0.2
+Release:      20060306
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.nntpcache.org/pub/nntpcache/nntpcache-%{version}.tar.gz
+Source0:      http://www.nntpcache.com/pub/nntpcache/nntpcache-%{version}.tar.gz
 Source1:      rc.nntpcache
 Source2:      fsl.nntpcache
 Patch0:       nntpcache.patch
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog nntpcache = {
         version   = %{version}
-        url       = ftp://ftp.cs.tu-berlin.de/pub/net/news/nntpcache/
+        url       = http://www.nntpcache.com/source.html
         regex     = nntpcache-(__VER__)\.tar\.gz
     }
 
