@@ -1,6 +1,92 @@
-Index: jsapi.c
---- jsapi.c.orig	2005-10-22 12:19:14 +0200
-+++ jsapi.c	2006-01-29 22:17:08 +0100
+Index: JavaScript-0.55/JavaScript.xs
+--- JavaScript-0.55/JavaScript.xs.orig	2005-06-29 21:07:06 +0200
++++ JavaScript-0.55/JavaScript.xs	2006-03-06 22:39:04 +0100
+@@ -6,7 +6,7 @@
+ #else
+ #include <jsapi.h>
+ #endif
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ #define _IS_UNDEF(a) (SvANY(a) == SvANY(&PL_sv_undef))
+ 
+Index: JavaScript-0.55/Makefile.PL
+--- JavaScript-0.55/Makefile.PL.orig	2005-06-28 23:49:03 +0200
++++ JavaScript-0.55/Makefile.PL	2006-03-06 22:39:04 +0100
+@@ -10,30 +10,13 @@
+ 	$define .= " -DXP_UNIX";
+ }
+ 
+-my $inc = '';
+-
+-if(-f "/etc/gentoo-release") {
+-	# Gentoo puts libjs in a slightly hidden spot.
+-	$inc = '-I/usr/lib/MozillaFirefox/include/js/ -I/usr/lib/MozillaFirefox/';
+-}
+-
+-#test for debian type include files...
+-if (-f "/usr/include/smjs/jsapi.h" or -f "/usr/local/include/smjs/jsapi.h") {
+-    $define .= " -DINCLUDES_IN_SMJS"
+-}
++my $inc = '-I../js/src';
+ 
+ if($ENV{JS_THREADSAFE}) {
+   $define .= " -DJS_THREADSAFE";
+ }
+ 
+-my $lib = "-ljs";
+-#test for debian type libsmjs
+-#this could probably be done better, but I'm not sure how to
+-#get this platform independant
+-if (-f "/usr/lib/libsmjs.so" or -f "/usr/local/lib/libsmjs.so") {
+-    $lib = "-lsmjs";
+-}
+-
++my $lib = "-L../js/src -ljs";
+ 
+ WriteMakefile(
+     'NAME'		=> 'JavaScript',
+Index: JavaScript-SpiderMonkey-0.15/Makefile.PL
+--- JavaScript-SpiderMonkey-0.15/Makefile.PL.orig	2006-02-28 18:13:08 +0100
++++ JavaScript-SpiderMonkey-0.15/Makefile.PL	2006-03-06 22:39:27 +0100
+@@ -108,7 +108,6 @@
+     'NAME'		=> 'JavaScript::SpiderMonkey',
+     'VERSION_FROM'	=> 'SpiderMonkey.pm', # finds $VERSION
+     'PREREQ_PM'		=> {
+-        'Log::Log4perl' => 0,
+         'Data::Dumper'  => 0,
+                            }, # e.g., Module::Name => 1.1
+     ($] >= 5.005 ?    ## Add these new keywords supported since 5.005
+Index: JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm
+--- JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm.orig	2006-03-06 17:48:27 +0100
++++ JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm	2006-03-06 22:39:04 +0100
+@@ -75,7 +75,6 @@
+ use strict;
+ use warnings;
+ use Data::Dumper;
+-use Log::Log4perl qw(:easy);
+ 
+ require Exporter;
+ require DynaLoader;
+@@ -555,14 +554,7 @@
+ ##################################################
+ sub debug_enabled {
+ ##################################################
+-    my $logger = Log::Log4perl::get_logger("JavaScript::SpiderMonkey");
+-    if(Log::Log4perl->initialized() and $logger->is_debug()) {
+-        # print "DEBUG IS ENABLED\n";
+-        return 1;
+-    } else {
+-        # print "DEBUG IS DISABLED\n";
+-        return 0;
+-    }
++    return 0;
+ }
+ 
+ 1;
+Index: js/src/jsapi.c
+--- js/src/jsapi.c.orig	2005-10-22 12:19:14 +0200
++++ js/src/jsapi.c	2006-03-06 22:39:04 +0100
 @@ -125,7 +125,7 @@
  
  static JSBool
@@ -39,9 +125,9 @@ Index: jsapi.c
          atom = NULL;
          attrs &= ~JSPROP_INDEX;
      } else {
-Index: jscntxt.c
---- jscntxt.c.orig	2004-08-19 19:57:36 +0200
-+++ jscntxt.c	2006-01-29 22:17:08 +0100
+Index: js/src/jscntxt.c
+--- js/src/jscntxt.c.orig	2004-08-19 19:57:36 +0200
++++ js/src/jscntxt.c	2006-03-06 22:39:04 +0100
 @@ -334,7 +334,7 @@
  {
      const JSResolvingKey *key = (const JSResolvingKey *)ptr;
@@ -51,9 +137,9 @@ Index: jscntxt.c
  }
  
  JS_PUBLIC_API(JSBool)
-Index: jsdtoa.c
---- jsdtoa.c.orig	2004-04-04 00:11:11 +0200
-+++ jsdtoa.c	2006-01-29 22:17:08 +0100
+Index: js/src/jsdtoa.c
+--- js/src/jsdtoa.c.orig	2004-04-04 00:11:11 +0200
++++ js/src/jsdtoa.c	2006-03-06 22:39:04 +0100
 @@ -257,7 +257,7 @@
  #define word1(x)        JSDOUBLE_LO32(x)
  #define set_word1(x, y) JSDOUBLE_SET_LO32(x, y)
@@ -90,9 +176,9 @@ Index: jsdtoa.c
          set_word0(rv0, Exp_1 - P*Exp_msk1);
          set_word1(rv0, 0);
          if ((word0(rv) & Exp_mask) <= P*Exp_msk1
-Index: jsinterp.c
---- jsinterp.c.orig	2004-09-24 04:16:49 +0200
-+++ jsinterp.c	2006-01-29 22:17:08 +0100
+Index: js/src/jsinterp.c
+--- js/src/jsinterp.c.orig	2004-09-24 04:16:49 +0200
++++ js/src/jsinterp.c	2006-03-06 22:39:04 +0100
 @@ -1741,11 +1741,11 @@
      void *mark;
      jsbytecode *pc, *pc2, *endpc;
@@ -132,9 +218,9 @@ Index: jsinterp.c
          goto out;
      }
      sp = newsp + depth;
-Index: jsosdep.h
---- jsosdep.h.orig	2003-11-15 01:10:59 +0100
-+++ jsosdep.h	2006-01-29 22:17:08 +0100
+Index: js/src/jsosdep.h
+--- js/src/jsosdep.h.orig	2003-11-15 01:10:59 +0100
++++ js/src/jsosdep.h	2006-03-06 22:39:04 +0100
 @@ -101,7 +101,7 @@
  #elif defined(SOLARIS)
  #define JS_HAVE_LONG_LONG
@@ -144,9 +230,9 @@ Index: jsosdep.h
  #define JS_HAVE_LONG_LONG
  
  #elif defined(SUNOS4)
-Index: jspubtd.h
---- jspubtd.h.orig	2004-06-15 18:38:43 +0200
-+++ jspubtd.h	2006-01-29 22:17:08 +0100
+Index: js/src/jspubtd.h
+--- js/src/jspubtd.h.orig	2004-06-15 18:38:43 +0200
++++ js/src/jspubtd.h	2006-03-06 22:39:04 +0100
 @@ -531,7 +531,7 @@
  typedef JSBool
  (* JS_DLL_CALLBACK JSArgumentFormatter)(JSContext *cx, const char *format,
@@ -156,9 +242,9 @@ Index: jspubtd.h
  #endif
  
  typedef JSBool
-Index: jstypes.h
---- jstypes.h.orig	2003-11-15 01:11:04 +0100
-+++ jstypes.h	2006-01-29 22:17:08 +0100
+Index: js/src/jstypes.h
+--- js/src/jstypes.h.orig	2003-11-15 01:11:04 +0100
++++ js/src/jstypes.h	2006-03-06 22:39:04 +0100
 @@ -203,6 +203,19 @@
  #define JS_BITMASK(n)   (JS_BIT(n) - 1)
  
@@ -179,9 +265,21 @@ Index: jstypes.h
  ** MACROS:      JS_HOWMANY
  **              JS_ROUNDUP
  **              JS_MIN
-Index: rules.mk
---- rules.mk.orig	2003-11-15 01:11:04 +0100
-+++ rules.mk	2006-01-29 22:17:08 +0100
+Index: js/src/perlconnect/JS.xs
+--- js/src/perlconnect/JS.xs.orig	2005-02-12 21:10:34 +0100
++++ js/src/perlconnect/JS.xs	2006-03-06 22:39:04 +0100
+@@ -61,7 +61,7 @@
+ 
+ #include <jsapi.h>
+ #include "jsperlpvt.h"
+-#include <malloc.h>
++#include <stdlib.h>
+ 
+ /* __REMOVE__ */
+ /* #include <stdio.h>  */
+Index: js/src/rules.mk
+--- js/src/rules.mk.orig	2003-11-15 01:11:04 +0100
++++ js/src/rules.mk	2006-03-06 22:39:04 +0100
 @@ -58,7 +58,7 @@
  # TARGETS = $(LIBRARY)   # $(PROGRAM) not supported for MSVC yet
  TARGETS += $(SHARED_LIBRARY) $(PROGRAM)  # it is now

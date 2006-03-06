@@ -22,6 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_js                      1.5
+%define       V_javascript              0.55
+%define       V_javascript_spidermonkey 0.15
+
 #   package information
 Name:         js
 Summary:      Mozilla JavaScript (JS)
@@ -32,15 +37,17 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
-Version:      1.5
-Release:      20060129
+Version:      %{V_js}
+Release:      20060306
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://ftp.mozilla.org/pub/mozilla.org/js/js-%{version}.tar.gz
-Source1:      js.pc
+Source0:      http://ftp.mozilla.org/pub/mozilla.org/js/js-%{V_js}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-%{V_javascript}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
+Source3:      js.pc
 Patch0:       js.patch
 
 #   build information
@@ -61,45 +68,73 @@ AutoReqProv:  no
     Netscape-developed object scripting language used in millions of web
     pages and server applications worldwide. Netscape's JavaScript is a
     superset of the ECMA-262 Edition 3 (ECMAScript) standard scripting
-    language.
+    language. This package also optionally provides Perl bindings.
 
 %track
     prog js = {
-        version   = %{version}
+        version   = %{V_js}
         url       = http://ftp.mozilla.org/pub/mozilla.org/js/
         regex     = js-(__VER__)\.tar\.gz
+    }
+    prog js:JavaScript = {
+        version   = %{V_javascript}
+        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        regex     = JavaScript-(__VER__)\.tar\.gz
+    }
+    prog js:JavaScript-SpiderMonkey = {
+        version   = %{V_javascript_spidermonkey}
+        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        regex     = JavaScript-SpiderMonkey-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
-    %patch -p0 -d js/src
+    %setup -q -D -T -a 1
+    %setup -q -D -T -a 2
+    %patch -p0
 
 %build
-    cd js/src
-
     #   build components
-    cp Makefile.ref Makefile
-    case "%{l_platform -t}" in
-        *-freebsd* ) cp config/Linux_All.mk config/`uname -s``uname -r`.mk ;;
-    esac
-    touch config/`uname -s``uname -r`.mk
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        XCFLAGS="%{l_cppflags} %{l_cflags -O}" \
-        XLDFLAGS="%{l_ldflags}" \
-        BUILD_OPT=1 \
-        JS_EDITLINE=1
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+%endif
+    ( cd js/src
+      cp Makefile.ref Makefile
+      case "%{l_platform -t}" in
+          *-freebsd* ) cp config/Linux_All.mk config/`uname -s``uname -r`.mk ;;
+      esac
+      touch config/`uname -s``uname -r`.mk
+      %{l_make} %{l_mflags} \
+          CC="%{l_cc}" \
+          XCFLAGS="%{l_cppflags} %{l_cflags -O}" \
+          XLDFLAGS="%{l_ldflags}" \
+          BUILD_OPT=1 \
+          JS_EDITLINE=1
 
 %if "%{with_perl}" == "yes"
-    #   build Perl API
-    objdir="`echo *.OBJ`"
-    %{l_shtool} subst \
-        -e "s:\\(\$inc.=.\"\\).*\\(\";\\):\\1-I../$objdir -I..\\2:g" \
-        -e "s:\\(\$libpath.=.\"\\).*\\(\";\\):\\1-L../$objdir\\2:g" \
-        perlconnect/Makefile.PL
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d perlconnect -A "-c" configure
-    %{l_prefix}/bin/perl-openpkg -d perlconnect build
+      #   build Perl API
+      objdir="`echo *.OBJ`"
+      %{l_shtool} subst \
+          -e "s:\\(\$inc.=.\"\\).*\\(\";\\):\\1-I../$objdir -I..\\2:g" \
+          -e "s:\\(\$libpath.=.\"\\).*\\(\";\\):\\1-L../$objdir\\2:g" \
+          perlconnect/Makefile.PL
+      %{l_prefix}/bin/perl-openpkg -d perlconnect -A "-c" configure
+      %{l_prefix}/bin/perl-openpkg -d perlconnect build
+%endif
+    ) || exit $?
+
+%if "%{with_perl}" == "yes"
+    #   build add-on Perl bindings
+    ( cd JavaScript-%{V_javascript}
+      ln ../js/src/`uname -s``uname -r`_OPT.OBJ/libjs.a ../js/src/
+      ln ../js/src/`uname -s``uname -r`_OPT.OBJ/jsautocfg.h ../js/src/
+      %{l_prefix}/bin/perl-openpkg configure build
+      rm -f ../js/src/libjs.a
+      rm -f ../js/src/jsautocfg.h
+    ) || exit $?
+    ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
 %endif
 
 %install
@@ -130,6 +165,17 @@ AutoReqProv:  no
       %{l_prefix}/bin/perl-openpkg -d perlconnect install
 %endif
     ) || exit $?
+
+%if "%{with_perl}" == "yes"
+    #   install add-on Perl bindings
+    ( cd JavaScript-%{V_javascript}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+%endif
+
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
