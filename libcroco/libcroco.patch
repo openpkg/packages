@@ -1,6 +1,6 @@
 Index: libcroco-0.6.pc
---- libcroco-0.6.pc.orig	2004-06-09 01:12:35 +0200
-+++ libcroco-0.6.pc	2005-10-22 13:26:26 +0200
+--- libcroco-0.6.pc.orig	2006-03-05 23:14:56 +0100
++++ libcroco-0.6.pc	2006-03-06 07:46:06 +0100
 @@ -8,5 +8,5 @@
  Description: a CSS2 Parsing and manipulation Library in C.
  Requires: glib-2.0 libxml-2.0
@@ -9,14 +9,14 @@ Index: libcroco-0.6.pc
 +Cflags: -I${prefix}/include
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2004-06-09 02:12:18 +0200
-+++ src/Makefile.in	2005-10-22 13:26:52 +0200
-@@ -110,7 +110,7 @@
- VERSION = @VERSION@
+--- src/Makefile.in.orig	2006-03-05 23:14:36 +0100
++++ src/Makefile.in	2006-03-06 07:48:49 +0100
+@@ -170,7 +170,7 @@
  
+ #Headers files to be distributed
  INSTALL_DIR_NAME = @PACKAGE@-@LIBCROCO_MAJOR_VERSION@.@LIBCROCO_MINOR_VERSION@
 -crocoincdir = $(includedir)/$(INSTALL_DIR_NAME)/libcroco
 +crocoincdir = $(includedir)/libcroco
- crocoinc_HEADERS = libcroco.h cr-additional-sel.h cr-attr-sel.h cr-cascade.h cr-declaration.h cr-doc-handler.h cr-enc-handler.h cr-input.h cr-num.h cr-om-parser.h cr-parser.h cr-pseudo.h cr-rgb.h cr-selector.h cr-simple-sel.h cr-statement.h cr-stylesheet.h cr-term.h cr-tknzr.h cr-token.h cr-utils.h cr-fonts.h cr-sel-eng.h cr-style.h cr-prop-list.h cr-parsing-location.h cr-string.h libcroco-config.h
- 
- 
+ crocoinc_HEADERS = libcroco.h \
+ cr-additional-sel.h \
+ cr-attr-sel.h \
