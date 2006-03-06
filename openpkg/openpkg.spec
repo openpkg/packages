@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060227
+%define       V_openpkg  20060306
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -569,6 +569,8 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e 's;@l_openpkg_release@;OpenPKG;' \
           version.c
+      sleep 1
+      touch y.tab.[ch]
     ) || exit $?
     ( cd beecrypt-%{V_beecrypt}
       ${l_patch} -p0 <`SOURCE beecrypt.patch`
