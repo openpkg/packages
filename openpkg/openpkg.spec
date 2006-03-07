@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060306
+%define       V_openpkg  20060307
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -616,10 +616,6 @@ Provides:     OpenPKG
 
     #   build GNU bash tool
     ( cd bash-%{V_bash}
-      #   remove dependency to size(1) during bash build
-      sh $shtool subst \
-          -e 's;\(size $(Program)\);\1 || true;' \
-          Makefile.in
       ( #   force disabled wide-character support
         echo "ac_cv_header_wchar_h=no"
         echo "ac_cv_header_wctype_h=no"

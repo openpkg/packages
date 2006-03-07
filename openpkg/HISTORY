@@ -2,7 +2,8 @@
 2005
 ====
 
-20060306 fixed building of Bash by reducing dependency to Bison/Yacc
+20060307 cleanup building of GNU Bash
+20060306 fixed building of GNU Bash by reducing dependency to Bison/Yacc
 20060227 upgrade to cURL 7.15.2
 20060207 upgrade to OSSP uuid 1.4.1
 20060207 upgrade to GNU shtool 2.0.5
