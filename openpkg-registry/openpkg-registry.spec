@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
-Version:      0.2.7
-Release:      20060223
+Version:      0.3.0
+Release:      20060307
 
 #   package options
 %option       with_client  yes
@@ -71,7 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup
-    %patch
+    %patch -p0
 
 %build
 
