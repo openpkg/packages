@@ -1,0 +1,24 @@
+Index: src/color.c
+--- src/color.c.orig	2003-12-15 00:23:04 +0100
++++ src/color.c	2006-03-07 15:19:52 +0100
+@@ -66,7 +66,7 @@
+ 
+ 
+ void
+-init_color()
++gnuplot_init_color()
+ {
+   /* initialize global palette */
+   sm_palette.colorFormulae = 37;  /* const */
+Index: src/plot.c
+--- src/plot.c.orig	2004-04-14 17:26:21 +0200
++++ src/plot.c	2006-03-07 15:19:58 +0100
+@@ -525,7 +525,7 @@
+ 	 * initialized arrays any more, this is now necessary... */
+ 	reset_command();
+ #ifdef PM3D
+-	init_color();  /*  Initialization of color  */
++	gnuplot_init_color();  /*  Initialization of color  */
+ #endif /* PM3D */
+ 	load_rcfile();
+ 	init_fit();		/* Initialization of fitting module */
