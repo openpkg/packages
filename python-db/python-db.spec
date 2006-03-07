@@ -22,7 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: SQLite module still has some install problems
 #   FIXME: rse: Oracle module was blindly packaged
 
 #   package version
@@ -30,7 +29,6 @@
 %define       V_pysqlite_major 2.1
 %define       V_pysqlite       2.1.3
 %define       V_psycopg2       2.0b8
-%define       V_setuptools     0.6a9
 %define       V_dcoracle2      1.2
 %define       V_mysql_python   1.2.1c7
 
@@ -48,7 +46,7 @@ Version:      %{V_python}
 Release:      20060307
 
 #   package options
-%option       with_sqlite     no
+%option       with_sqlite     yes
 %option       with_pgsql      no
 %option       with_mysql      no
 %option       with_oracle     no
@@ -58,7 +56,6 @@ Source0:      http://initd.org/pub/software/pysqlite/releases/%{V_pysqlite_major
 Source1:      http://initd.org/pub/software/psycopg/psycopg2-%{V_psycopg2}.tar.gz
 Source2:      http://www.zope.org/Members/matt/dco2/%{V_dcoracle2}/DCOracle2-%{V_dcoracle2}.tgz
 Source3:      http://osdn.dl.sourceforge.net/mysql-python/MySQL-python-%{V_mysql_python}.tar.gz
-Source4:      http://cheeseshop.python.org/packages/%{V_python}/s/setuptools/setuptools-%{V_setuptools}-py%{V_python}.egg
 Patch0:       python-db.patch
 
 #   build information
@@ -126,7 +123,6 @@ AutoReqProv:  no
 %build
 %if "%{with_sqlite}" == "yes"
     ( cd pysqlite-%{V_pysqlite}
-      cp %{SOURCE setuptools-%{V_setuptools}-py%{V_python}.egg} .
       %{l_shtool} subst \
           -e 's;/usr/local/include;%{l_prefix}/include;' \
           -e 's;/usr/local/lib;%{l_prefix}/lib;' \
@@ -166,6 +162,7 @@ AutoReqProv:  no
           --skip-build \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/pysqlite2-doc
     ) || exit $?
 %endif
 %if "%{with_pgsql}" == "yes"
