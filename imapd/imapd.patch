@@ -33,7 +33,7 @@ Index: imap/xversion.sh
  	    printf "\"%s\"\n", substr($0, RSTART, RLENGTH)
  	}' pattern="$DATEPAT $TIMEPAT" | \
 -	sort | tail -1 >> xversion.h
-+	sort | tail -n 1 >> xversion.h
++	sort | sed -n -e '$p' >> xversion.h
 Index: lib/cyrusdb_skiplist.c
 --- lib/cyrusdb_skiplist.c.orig	2004-06-09 21:42:47 +0200
 +++ lib/cyrusdb_skiplist.c	2006-02-22 19:10:03 +0100
