@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      0.6.0
-Release:      20060131
+Version:      0.6.1
+Release:      20060307
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
