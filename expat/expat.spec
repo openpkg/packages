@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Converter
 License:      MIT/X11-style
 Version:      2.0.0
-Release:      20060112
+Release:      20060307
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/expat/expat-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://osdn.dl.sourceforge.net/expat/expat-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib
+PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,9 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;\(XML_STATUS_SUSPENDED = 2\),;\1;' \
-        lib/expat.h
 
 %build
     CC="%{l_cc}" \
