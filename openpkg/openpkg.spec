@@ -1809,7 +1809,7 @@ Provides:     OpenPKG
                     #   install SMF manifest
                     ( echo "<?xml version=\"1.0\"?>"
                       echo "<!DOCTYPE service_bundle SYSTEM \"/usr/share/lib/xml/dtd/service_bundle.dtd.1\">"
-                      echo "<service_bundle type='manifest' name='OpenPKG:usropkg'>"
+                      echo "<service_bundle type='manifest' name='OpenPKG:${name}'>"
                       echo "    <service"
                       echo "        name='openpkg/${name}'"
                       echo "        type='service'"

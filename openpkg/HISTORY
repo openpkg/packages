@@ -2,6 +2,7 @@
 2006
 ====
 
+20060307 fixed Solaris 10 svc manifest
 20060307 cleanup building of GNU Bash
 20060306 fixed building of GNU Bash by reducing dependency to Bison/Yacc
 20060227 upgrade to cURL 7.15.2
