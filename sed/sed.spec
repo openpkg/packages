@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      4.1.5
-Release:      20060204
+Release:      20060307
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
