@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.6.2
-Release:      20060207
+Release:      20060307
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
@@ -101,6 +101,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/emacs
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/Libidn.dll
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
