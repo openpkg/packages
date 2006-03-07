@@ -63,9 +63,12 @@ AutoReqProv:  no
 
 %build
     #   configure package
+    %{l_shtool} subst \
+        -e 's;grep ggrep;grep ggrep egrep;g' \
+        -e 's;-e .-(cannot match)-.;;g' \
+        `find . -name configure -print`
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    GREP=`shtool path egrep grep` \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
