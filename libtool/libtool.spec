@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Development
 License:      GPL
 Version:      1.5.22
-Release:      20060111
+Release:      20060307
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP=`shtool path egrep grep` \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
