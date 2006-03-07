@@ -14,15 +14,15 @@ Index: psycopg2-2.0b8/psycopg/config.h
  #endif
  
  /* postgresql < 7.4 does not have PQfreemem */
-Index: psycopg2-2.0b8/setup.py
 --- psycopg2-2.0b8/setup.py.orig	2006-02-11 19:58:38 +0100
 +++ psycopg2-2.0b8/setup.py	2006-03-07 17:44:25 +0100
-@@ -143,6 +143,8 @@
+@@ -143,6 +143,9 @@
  
          self.include_dirs.append(".")        
          self.libraries.append("pq")
 +        self.libraries.append("ssl")
 +        self.libraries.append("crypto")
++        self.libraries.append("crypt")
          
          try:
              self.library_dirs.append(self.get_pg_config("libdir"))
