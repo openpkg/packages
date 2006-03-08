@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      0.29
-Release:      20040807
+Version:      0.30
+Release:      20060308
 
 #   list of sources
 Source0:      ftp://ftp.wspse.de/pub/linux/wspse/mp3c-%{version}.tar.bz2
