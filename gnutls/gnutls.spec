@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.3.4
-Release:      20060209
+Version:      1.3.5
+Release:      20060309
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/pub/gnutls/devel/gnutls-%{version}.tar.bz2
