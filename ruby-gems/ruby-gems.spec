@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20060308
+Release:      20060309
 
 #   list of sources
 Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
@@ -74,8 +74,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/ruby setup.rb install --prefix=$RPM_BUILD_ROOT || true
     %{l_shtool} subst \
-        -e 's;#!/usr/bin/env ruby;%{l_prefix}/bin/ruby;' \
-        $RPM_BUILD_ROOT%{l_prefix}/*
+        -e 's;#!/usr/bin/env ruby;#!%{l_prefix}/bin/ruby;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
