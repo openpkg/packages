@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060302
+Release:      20060309
 
 #   package options
 %option       with_cxx       yes
@@ -87,7 +87,7 @@ Provides:     gcc = %{version}-%{release}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = (4\.1(\.\d+)?)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
-        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
+        regex     = gcc-(__VER__)\.tar\.bz2
     }
 
 %prep
