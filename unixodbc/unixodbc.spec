@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.11
-Release:      20060303
+Release:      20060309
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -46,6 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     ODBC
+Conflicts:    iodbc
 
 %description
     UnixODBC is a full-featured ODBC solution for Unix.
