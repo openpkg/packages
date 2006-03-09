@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
-Version:      0.2.11
-Release:      20060207
+Version:      0.2.12
+Release:      20060309
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
