@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      3.52.4
-Release:      20060303
+Release:      20060309
 
 #   list of sources
 Source0:      http://www.iodbc.org/downloads/iODBC/libiodbc-%{version}.tar.gz
@@ -46,6 +46,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 Provides:     ODBC
+Conflicts:    unixodbc
 
 %description
     ODBC is the acronym for Open DataBase Connectivity, a Microsoft
