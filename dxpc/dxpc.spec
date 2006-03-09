@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      BSD-style
-Version:      3.8.2
-Release:      20040920
+Version:      3.9.0
+Release:      20060309
 
 #   list of sources
-Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tar.gz
+Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,10 +55,9 @@ AutoReqProv:  no
 
 %track
     prog dxpc = {
-        comment   = "rse: domain vigor.nu disappeared on the Internet. No new location known."
         version   = %{version}
         url       = http://www.vigor.nu/dxpc/
-        regex     = dxpc-(__VER__)\.tar\.gz
+        regex     = dxpc-(__VER__)\.tgz
     }
 
 %prep
@@ -68,7 +67,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CXX="%{l_cxx} -Wno-deprecated" \
     CFLAGS="%{l_cflags -O} %{l_cppflags lzo}" \
-    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags lzo}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags lzo} -I`%{l_rc} --query x11_incdir`" \
     CPPFLAGS="%{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
