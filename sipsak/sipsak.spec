@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060129
+Release:      20060309
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{V_dist}.tar.gz
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog sipsak = {
         version   = %{V_dist}
-        url       = http://download.berlios.de/sipsak/
+        url       = http://developer.berlios.de/project/showfiles.php?group_id=485
         regex     = sipsak-(__VER__)\.tar\.gz
     }
 
