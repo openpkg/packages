@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      20060206
-Release:      20060206
+Version:      20060310
+Release:      20060310
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{version}.tar.gz
