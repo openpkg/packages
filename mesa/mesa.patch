@@ -1,7 +1,6 @@
 Index: configs/default
-diff -Nau configs/default.orig configs/default
---- configs/default.orig	2004-12-05 19:25:38 +0100
-+++ configs/default	2005-03-23 19:32:03 +0100
+--- configs/default.orig	2006-02-01 18:47:36 +0100
++++ configs/default	2006-03-10 12:29:34 +0100
 @@ -21,7 +21,7 @@
  GLU_CFLAGS = 
  
@@ -9,13 +8,13 @@ diff -Nau configs/default.orig configs/default
 -MKLIB_OPTIONS = 
 +MKLIB_OPTIONS = -static
  MKDEP = makedepend
- MKDEP_OPTIONS = -Y -fdepend
+ MKDEP_OPTIONS = -fdepend
  MAKE = make
-@@ -63,6 +63,6 @@
- GL_LIB_DEPS = -lX11 -lXext -lm -lpthread
+@@ -69,6 +69,6 @@
+ GL_LIB_DEPS = $(EXTRA_LIB_PATH) -lX11 -lXext -lm -lpthread
  OSMESA_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB)
  GLU_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB) -lm
--GLUT_LIB_DEPS = -L$(LIB_DIR) -l$(GLU_LIB) -l$(GL_LIB) -lX11 -lXmu -lXt -lXi -lm
-+GLUT_LIB_DEPS = -L$(LIB_DIR) -L$(X11LIB_DIR) -l$(GLUT_LIB) -l$(GLU_LIB) -l$(GL_LIB) -lX11 -lXmu -lXt -lXi -lm
- GLW_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB) -lXt -lX11
+-GLUT_LIB_DEPS = -L$(LIB_DIR) -l$(GLU_LIB) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lX11 -lXmu -lXt -lXi -lm
++GLUT_LIB_DEPS = -L$(LIB_DIR) -L$(X11LIB_DIR) -l$(GLU_LIB) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lX11 -lXmu -lXt -lXi -lm
+ GLW_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lXt -lX11
  APP_LIB_DEPS = -L$(LIB_DIR) -l$(GLUT_LIB) -l$(GLU_LIB) -l$(GL_LIB) -lm

@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      6.2.1
-Release:      20051015
+Version:      6.4.2
+Release:      20060310
 
 #   package options
 %option       with_demos  no
