@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      1.3.1
-Release:      20051121
+Version:      1.3.2
+Release:      20060310
 
 #   list of sources
 Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2
@@ -50,92 +50,32 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Scribus is a Layout program similar to QuarkXPress, Adobe® PageMaker,
-    or Adobe® InDesign. It has the ability to layout newsletters, create
-    corporate stationery, small posters and other documents which need
-    flexible layout and/or the ability to output to professional quality
-    imagesetting equipment. Graphic formats which can be placed include
-    EPS, JPEG, PNG, and XPM. Scribus also offers more advanced professional
-    publishing features, such as CMYK color, easy PDF creation, Encapsulated
-    Postscript import/export and creation of color separations.
+    Scribus is a Layout program similar to QuarkXPress, Adobe®
+    PageMaker, or Adobe® InDesign. It has the ability to layout
+    newsletters, create corporate stationery, small posters and other
+    documents which need flexible layout and/or the ability to output
+    to professional quality imagesetting equipment. Graphic formats
+    which can be placed include EPS, JPEG, PNG, and XPM. Scribus also
+    offers more advanced professional publishing features, such as CMYK
+    color, easy PDF creation, Encapsulated Postscript import/export and
+    creation of color separations.
 
 %track
     prog scribus = {
-        comment   = "thl/1.3.1: scribus/libpostscript: No such file or directory"
         version   = %{version}
         url       = http://www.scribus.org.uk/modules.php?op=modload&name=Downloads&file=index
-        regex     = (\d+\.\d+(\.\d+)*).Release
+        regex     = (1\.\d+(\.\d+)*).Release
     }
 
 %prep
     %setup -q
     %patch -p0
     %{l_shtool} subst \
-        -e 's;$(prefix);$(DESTDIR)$(prefix);' \
-        scribus/Makefile.in \
-        scribus/dicts/Makefile.in \
-        scribus/icons/Makefile.in \
-        scribus/profiles/Makefile.in \
-        scribus/qm/Makefile.in \
-        scribus/plugins/psimport/Makefile.in \
-        scribus/plugins/fontpreview/Makefile.in \
-        scribus/plugins/scriptplugin/doc/en/Makefile.in
-    %{l_shtool} subst \
-        -e 's;\(pluginsdir = \)$(DESTDIR)\($(prefix)\);\1\2;' \
-        scribus/plugins/fontpreview/Makefile.in \
-        scribus/plugins/psimport/Makefile.in \
-        scribus/libpostscript/Makefile.in \
-    %{l_shtool} subst \
-        -e 's;\([^=] *\)$(prefix);\1$(DESTDIR)$(prefix);' \
-        scribus/libpostscript/Makefile.in \
-    %{l_shtool} subst \
-        -e 's;\(LIBFREETYPE_LIBS =\).*;\1;' \
-        `find . -name Makefile.in -print`
-    %{l_shtool} subst \
         -e 's; ! -f $libstdcpp;;g' \
         -e 's;^\(jpeg_incdirs="\)[^"]*\("\);\1%{l_prefix}/include\2;' \
         configure
 
 %build
-    #   make dynamic plugins, but build statically again later
-    mkdir libsdyn plugdyn
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
-    CXXFLAGS="%{l_cxxflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
-    CPPFLAGS="%{l_cppflags tiff} `%{l_prefix}/bin/pkg-config --cflags-only-I qt`" \
-    LDFLAGS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs-only-L qt`" \
-    LIBS="$LIBS `%{l_prefix}/bin/pkg-config --libs-only-l --libs-only-other qt`" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-threading \
-        --enable-shared \
-        --disable-static \
-        --with-x \
-        --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir`\
-        --with-qt-dir=%{l_prefix} \
-        --with-qt-includes=%{l_prefix}/include/qt/ \
-        --with-qt-libraries=%{l_prefix}/lib/
-    for buildir in libabout libpostscript libprefs
-    do
-        ( cd scribus/$buildir
-          %{l_make} %{l_mflags -O} AM_LDFLAGS=""
-          cp -f .libs/*.s[ol] ../../libsdyn
-          %{l_make} %{l_mflags} distclean
-        ) || exit $?
-    done
-    for buildir in fontpreview libchar pixmapexport \
-                   printpreview psimport svgexplugin svgimplugin
-    do
-        ( cd scribus/plugins/$buildir
-          %{l_make} %{l_mflags -O} AM_LDFLAGS=""
-          cp -f .libs/*.s[ol] ../../../plugdyn
-          %{l_make} %{l_mflags} distclean
-        ) || exit $?
-    done
-
-    #   now make everything statically as we normally do
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} `%{l_prefix}/bin/pkg-config --cflags-only-other qt`" \
@@ -159,12 +99,6 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    %{l_shtool} install -c -m 755 \
-        libsdyn/*.s[ol] \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/scribus/libs
-    %{l_shtool} install -c -m 755 \
-        plugdyn/*.s[ol] \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/scribus/plugins
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/cr
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/fr
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/scribus/doc/pl

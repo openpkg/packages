@@ -1,6 +1,6 @@
 Index: admin/ltmain.sh
---- admin/ltmain.sh.orig	2004-11-14 14:14:52 +0100
-+++ admin/ltmain.sh	2005-07-06 13:49:28 +0200
+--- admin/ltmain.sh.orig	2004-11-14 14:12:17 +0100
++++ admin/ltmain.sh	2006-03-10 19:48:46 +0100
 @@ -1175,6 +1175,7 @@
  	;;
  
@@ -31,21 +31,3 @@ Index: admin/ltmain.sh
  
  	# Maybe install the static library, too.
  	test -n "$old_library" && staticlibs="$staticlibs $dir/$old_library"
-Index: scribus/main.cpp
---- scribus/main.cpp.orig	2005-07-05 08:36:03 +0200
-+++ scribus/main.cpp	2005-08-01 13:17:02 +0200
-@@ -80,10 +80,10 @@
- 		handler = SIG_DFL;
- 	sigset_t mask;
- 	sigemptyset(&mask);
--#ifdef SIGSEGV
--	signal (SIGSEGV, handler);
--	sigaddset(&mask, SIGSEGV);
--#endif
-+//#ifdef SIGSEGV
-+//	signal (SIGSEGV, handler);
-+//	sigaddset(&mask, SIGSEGV);
-+//#endif
- #ifdef SIGFPE
- 	signal (SIGFPE, handler);
- 	sigaddset(&mask, SIGFPE);
