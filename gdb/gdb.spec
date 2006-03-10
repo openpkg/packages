@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      6.3
-Release:      20051018
+Version:      6.4
+Release:      20060310
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -42,8 +42,10 @@ Patch0:       gdb.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, libiconv, make, flex, m4
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, m4
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses, libiconv
+PreReq:       ncurses, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,31 +64,18 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;\(\$(CC) -c \$(INTERNAL_CFLAGS) \)\(\$(srcdir)\);\1$(CPPFLAGS) \2;g' \
-        gdb/Makefile.in
 
 %build
     CC="%{l_cc} %{l_ldflags}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="%{l_ldflags} -liconv" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-nls
-    cd gdb
-    CC="%{l_cc} %{l_ldflags}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses .}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="%{l_ldflags} -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-nls
-    cd ..
-    %{l_make} %{l_mflags} configure-gdb all
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
