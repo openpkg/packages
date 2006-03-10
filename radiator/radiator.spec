@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Commercial
-Version:      3.13
-Release:      20060106
+Version:      3.14
+Release:      20060310
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
