@@ -24,6 +24,13 @@
         #   load custom environment
         . @l_prefix@/etc/jboss/jboss.sh
 
+        #   remove state which is left over from last execution. This is
+        #   strongly recommended as otherwise strange effects may occur
+        #   (mainly in combination with Tomcat).
+        rm -rf @l_prefix@/var/jboss/$jboss_config/work/* \
+               @l_prefix@/var/jboss/$jboss_config/tmp/* \
+               >/dev/null 2>&1 || true
+
         #   startup JBoss as a background process
         ( nohup $jboss_bindir/run.sh -c $jboss_config \
               -D jboss.server.base.url=file:@l_prefix@/var/jboss \

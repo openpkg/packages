@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.2.8
-Release:      20060223
+Release:      20060310
 
 #   package options
 %option       with_compat no
