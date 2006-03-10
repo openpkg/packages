@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060122
+Release:      20060310
 
 #   package options
 %option       with_server       yes
@@ -120,7 +120,7 @@ AutoReqProv:  no
     prog bacula = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/bacula/
-        regex     = bacula-(__VER__)\.tar\.gz
+        regex     = bacula-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
