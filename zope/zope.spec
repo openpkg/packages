@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major  2.8.5
-%define       V_minor  final
+%define       V_major  2.9.1
+%define       V_minor  %nil
 
 #   package information
 Name:         zope
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20051220
+Release:      20060310
 
 #   list of sources
-Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-%{V_minor}.tgz
+Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}.tar.gz
 Source1:      rc.zope
 Source2:      zoperun
 Source3:      zopectl
@@ -72,7 +72,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n Zope-%{V_major}-%{V_minor}
+    %setup -q -n Zope-%{V_major}
 
 %build
     #   build package
@@ -86,15 +86,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   install package
-    INSTALL_FLAGS="--install-purelib=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
-    INSTALL_FLAGS="$INSTALL_FLAGS --install-platlib=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
-    INSTALL_FLAGS="$INSTALL_FLAGS --install-data=$RPM_BUILD_ROOT%{l_prefix}/lib/zope"
-    INSTALL_FLAGS="$INSTALL_FLAGS --install-headers=$RPM_BUILD_ROOT%{l_prefix}/include"
-    INSTALL_FLAGS="$INSTALL_FLAGS --install-scripts=$RPM_BUILD_ROOT%{l_prefix}/libexec/zope"
-    INSTALL_FLAGS="$INSTALL_FLAGS --no-compile"
-    %{l_make} %{l_mflags} install \
-        PREFIX=%{l_prefix} \
-        INSTALL_FLAGS="$INSTALL_FLAGS"
+    %{l_prefix}/bin/python install.py \
+        -q install --skip-build --home $RPM_BUILD_ROOT%{l_prefix}
 
     #   install addon utilities
     %{l_shtool} mkdir -f -p -m 755 \
@@ -121,13 +114,9 @@ AutoReqProv:  no
 
     #   strip down and adjust installation
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/README.txt
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/skel
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/zopeskel
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/zope
-    mv  $RPM_BUILD_ROOT%{l_prefix}/doc \
-        $RPM_BUILD_ROOT%{l_prefix}/share/zope/doc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/import \
-        $RPM_BUILD_ROOT%{l_prefix}/share/zope/import
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
