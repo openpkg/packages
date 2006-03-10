@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.3.1
-Release:      20040920
+Release:      20060310
 
 #   package options
 %option       with_x11  yes
@@ -61,6 +61,7 @@ AutoReqProv:  no
 
 %track
     prog pearpc = {
+        comment   = "rse: 0.4: broken ppc_cpu.h?!"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/pearpc/
         regex     = pearpc-(__VER__)\.tar\.bz2
