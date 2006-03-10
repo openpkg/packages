@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.22.3
-Release:      20060101
+Release:      20060310
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -81,7 +81,6 @@ AutoReqProv:  no
         --with-neon=%{l_prefix} \
         --with-libs=%{l_prefix} \
         --with-ssl
-    %{l_shtool} subst -e 's;lib/getopt1;lib/getopt1.o lib/getopt;' Makefile
     %{l_make} %{l_mflags -O}
 
 %install
