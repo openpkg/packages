@@ -26,3 +26,24 @@ Index: site/Makefile
  
  ##  Remove files that are unchanged from the release version.
  clean:
+Index: frontends/ovdb_stat.c
+--- frontends/ovdb_stat.c.orig	2004-12-22 05:21:19 +0100
++++ frontends/ovdb_stat.c	2006-03-10 22:14:12 +0100
+@@ -266,13 +266,17 @@
+  { INT32, F(st_nobjects),      -1, -1,           "Current objects" },
+  { INT32, F(st_maxnobjects),   -1, -1,           "Maximum objects" },
+ #endif
++#if !(DB_VERSION_MAJOR >= 4 && DB_VERSION_MINOR >= 4)
+  { INT32, F(st_nconflicts),    -1, -1,           "Lock conflicts" },
++#endif
+  { INT32, F(st_nrequests),     -1, -1,           "Lock requests" },
+  { INT32, F(st_nreleases),     -1, -1,           "Lock releases" },
+  { DIFF32, F(st_nrequests), F(st_nreleases), F(st_ndeadlocks), "Outstanding locks" },
+ #if DB_VERSION_MAJOR >= 4 || (DB_VERSION_MAJOR == 3 && DB_VERSION_MINOR > 0)
++#if !(DB_VERSION_MAJOR >= 4 && DB_VERSION_MINOR >= 4)
+  { INT32, F(st_nnowaits),      -1, -1,           "Lock requests that would have waited" },
+ #endif
++#endif
+  { INT32, F(st_ndeadlocks),    -1, -1,           "Deadlocks" },
+ #if DB_VERSION_MAJOR >= 4
+  { INT32, F(st_nlocktimeouts), -1, -1,           "Lock timeouts" },
