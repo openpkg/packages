@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.1
-Release:      20060113
+Version:      1.2
+Release:      20060310
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz
+Patch0:       gpg-error.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libgpg-error-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
