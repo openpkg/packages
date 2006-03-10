@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.4.0
-Release:      20051208
+Version:      0.4.2
+Release:      20060310
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/L/LT/LTOETSCH/parrot-%{version}.tar.gz
@@ -90,11 +90,12 @@ AutoReqProv:  no
     #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        BUILDPREFIX=$RPM_BUILD_ROOT \
+        DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}/share/parrot \
         EXEC_PREFIX=%{l_prefix}/share/parrot \
         BIN_DIR=%{l_prefix}/bin \
         LIB_DIR=%{l_prefix}/lib \
+        DOC_DIR=%{l_prefix}/share/parrot/doc \
         INCLUDE_DIR=%{l_prefix}/include
 
     #   install headers (are not installed by default)
@@ -105,6 +106,7 @@ AutoReqProv:  no
 
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} install -c -m 644 \
         blib/lib/libparrot.a $RPM_BUILD_ROOT%{l_prefix}/lib/
