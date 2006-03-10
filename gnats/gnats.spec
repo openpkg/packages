@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_gnats}
-Release:      20051229
+Release:      20060310
 
 #   package options
 %option       with_fsl  yes
@@ -55,7 +55,7 @@ Patch0:       gnats.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
