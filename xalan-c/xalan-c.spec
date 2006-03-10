@@ -22,11 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: mlelstv: - does not build with newer xerces-c
+#   FIXME: rse: does no longer build under GCC 4.x
 
 #   package version
-%define       V_opkg    1.6
-%define       V_dist    1_6
+%define       V_opkg    1.10.0
+%define       V_dist    1_10_0
 
 #   package information
 Name:         xalan-c
@@ -39,7 +39,7 @@ Class:        JUNK
 Group:        Web
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20050102
+Release:      20060310
 
 #   package options
 %option       with_threads  no
@@ -52,9 +52,9 @@ Patch0:       xalan-c.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 1.2.0, autoconf, gcc >= 3.2.2, make
+PreReq:       OpenPKG, openpkg >= 1.2.0
 BuildPreReq:  xerces-c >= 2.1.0, xerces-c::with_cpp_namespace = no
-PreReq:       OpenPKG, openpkg >= 1.2.0, xerces-c >= 2.1.0
-PreReq:       xerces-c::with_cpp_namespace = no
+PreReq:       xerces-c >= 2.1.0, xerces-c::with_cpp_namespace = no
 %if "%{with_threads}" == "yes"
 BuildPreReq:  xerces-c::with_threads = yes
 PreReq:       xerces-c::with_threads = yes
@@ -71,53 +71,51 @@ AutoReqProv:  no
 
 %track
     prog xalan-c = {
+        disabled
         version   = %{V_dist}
         url       = http://www.apache.org/dist/xml/xalan-c/
         regex     = \bXalan-C_(__VER__)-src\.tar\.gz
     }
 
 %prep
-    %setup -q -n xml-xalan
+    %setup -q -n xml-xalan/c
     %patch -p0
 
 %build
     rm -rf $RPM_BUILD_ROOT
-    ( XALANCROOT=`pwd`/c
+    ( XALANCROOT=`pwd`
       XERCESCROOT=%{l_prefix}
       export XALANCROOT XERCESCROOT
-      cd c/src
-      %{l_shtool} subst \
-          -e 's;@l_ar@;ar cru;' \
-          -e 's;@l_ranlib@;ranlib;' \
-          Makefile.in
       pf=LINUX
       cf=""
       lf=""
 %if "%{with_threads}" == "yes"
       case "%{l_platform -t}" in
-          *-freebsd*) pf=LINUX; cf="-pthread"; lf="" ;;
-          *-linux*)   pf=LINUX; cf="-pthread"; lf="" ;;
-          *-hpux*)    pf=LINUX; cf="-pthread"; lf="" ;;
-          *-sunos*)   pf=LINUX; cf=""; lf="-lpthread -lsocket -lnsl" ;;
-          *-aix*)     pf=AIX;   cf="-pthread"; lf="" ;;
+          *-freebsd*) pf=freebsd; cf="-pthread"; lf="" ;;
+          *-linux*)   pf=linux;   cf="-pthread"; lf="" ;;
+          *-hpux*)    pf=hp-11;   cf="-pthread"; lf="" ;;
+          *-sunos*)   pf=solaris; cf=""; lf="-lpthread -lsocket -lnsl" ;;
+          *-aix*)     pf=aix;     cf="-pthread"; lf="" ;;
       esac
 %else
       case "%{l_platform -t}" in
-          *-freebsd*) pf=LINUX; cf=""; lf="" ;;
-          *-linux*)   pf=LINUX; cf=""; lf="" ;;
-          *-hpux*)    pf=LINUX; cf=""; lf="" ;;
-          *-sunos*)   pf=LINUX; cf=""; lf="-lsocket -lnsl" ;;
-          *-aix*)     pf=AIX;   cf=""; lf="" ;;
+          *-freebsd*) pf=freebsd; cf=""; lf="" ;;
+          *-linux*)   pf=linux;   cf=""; lf="" ;;
+          *-hpux*)    pf=hp-11;   cf=""; lf="" ;;
+          *-sunos*)   pf=solaris; cf=""; lf="-lsocket -lnsl" ;;
+          *-aix*)     pf=aix;     cf=""; lf="" ;;
       esac
 %endif
-      CC="%{l_cc}" \
-      CXX="%{l_cxx}" \
-      CFLAGS="%{l_cflags -O}" \
-      CXXFLAGS="%{l_cxxflags -O}" \
+      chmod a+x configure
+      CFLAGS="%{l_cflags} %{l_cppflags}" \
+      CXXFLAGS="%{l_cxxflags} %{l_cppflags}" \
       LDFLAGS="%{l_ldflags} $lf" \
-      ./configure \
-          --prefix=%{l_prefix}
-      %{l_make} %{l_mflags -O} PLATFORM="$pf"
+      sh runConfigure \
+          -p "$pf" \
+          -c "%{l_cc}" \
+          -x "%{l_cxx}" \
+          -P "%{l_prefix}"
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
