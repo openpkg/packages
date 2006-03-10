@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      LGPL
-Version:      2.0.5
-Release:      20041011
+Version:      2.0.6
+Release:      20060310
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz
-Patch0:       p0f.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n p0f
-    %patch -p0
 
 %build
     %{l_shtool} subst \
