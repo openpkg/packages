@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      GPL
-Version:      3.42
-Release:      20050924
+Version:      3.43
+Release:      20060310
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
+Patch0:       pstoedit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

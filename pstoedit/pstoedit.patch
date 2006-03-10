@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2006-03-05 21:55:30 +0100
++++ configure	2006-03-10 19:53:49 +0100
+@@ -22360,7 +22360,7 @@
+   else
+     echo "$as_me:$LINENO: result: GNU" >&5
+ echo "${ECHO_T}GNU" >&6
+-    SPECIAL_CXXFLAGS="-DBUGGYGPP -pedantic -Wall -Wwrite-strings -Wcast-qual -Wpointer-arith "
++    SPECIAL_CXXFLAGS="-DBUGGYGPP"
+   fi
+   CXXFLAGS="-g"
+ elif test `echo "$CXX" | egrep -c 'xlC$'` -eq 1; then
