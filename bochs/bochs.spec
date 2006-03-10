@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Misc
 License:      LGPL
-Version:      2.2.1
-Release:      20051014
+Version:      2.2.6
+Release:      20060310
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
@@ -105,6 +105,7 @@ AutoReqProv:  no
         --enable-cpu-level=5 \
         --enable-all-optimizations \
         --enable-cdrom \
+        --disable-vde \
         $NIC \
         --enable-compressed-hd \
         --disable-shared

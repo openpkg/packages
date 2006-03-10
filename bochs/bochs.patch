@@ -10,3 +10,34 @@ Index: Makefile.in
  GUI_LINK_OPTS_SDL = `sdl-config --cflags --libs`
  GUI_LINK_OPTS_SVGA =  -lvga -lvgagl
  GUI_LINK_OPTS_BEOS = -lbe
+Index: iodev/eth_vde.cc
+--- iodev/eth_vde.cc.orig	2005-12-10 19:37:35 +0100
++++ iodev/eth_vde.cc	2006-03-10 10:04:14 +0100
+@@ -41,13 +41,17 @@
+ #include <sys/poll.h>
+ #include <sys/time.h>
+ #include <sys/resource.h>
++#if defined(__linux__)
+ #include <asm/types.h>
++#endif
+ #include <sys/socket.h>
+ #include <sys/uio.h>
+ #include <sys/wait.h>
+ #include <sys/un.h>
++#if defined(__linux__)
+ #include <linux/netlink.h>
+ #include <linux/if.h>
++#endif
+ #include <assert.h>
+ #include <fcntl.h>
+ #include <errno.h>
+@@ -111,6 +115,9 @@
+   //if (strncmp (netif, "vde", 3) != 0) {
+    // BX_PANIC (("eth_vde: interface name (%s) must be vde", netif));
+   //}
++#ifndef IFNAMSIZ
++#define IFNAMSIZ 1024
++#endif
+   char intname[IFNAMSIZ];
+   if (netif == NULL || strcmp(netif,"") == 0) 
+ 	  strcpy(intname,"/tmp/vde.ctl");
