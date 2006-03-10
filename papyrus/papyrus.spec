@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.4.4
-Release:      20050301
+Version:      1.6.0
+Release:      20060310
 
 #   list of sources
 Source0:      http://papyrus.treshna.com/papyrus-%{version}.tar.gz
@@ -70,6 +70,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;pkg-config libgda;pkg-config libgda-2.0;g' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -84,7 +87,7 @@ AutoReqProv:  no
     chmod 755 depcomp
     rm -f libtool
     ln -s %{l_prefix}/bin/libtool .
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
