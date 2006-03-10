@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      AFL/GPL
 Version:      0.61
-Release:      20060225
+Release:      20060310
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz
@@ -44,7 +44,7 @@ Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml
 PreReq:       libxml
