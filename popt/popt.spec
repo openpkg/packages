@@ -23,8 +23,9 @@
 ##
 
 #   package versions
-%define       V_rpm  4.4.x
-%define       V_popt 1.10.2
+%define       V_rpm_class  4.4.x
+%define       V_rpm        4.4.5
+%define       V_popt       1.10.4
 
 #   package information
 Name:         popt
@@ -37,10 +38,10 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      %{V_popt}
-Release:      20051118
+Release:      20060310
 
 #   list of sources
-Source0:      ftp://jbj.org/pub/rpm-%{V_rpm}/popt-%{V_popt}.tar.gz
+Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz
 Source1:      popt.pc
 Patch0:       popt.patch
 
@@ -61,14 +62,13 @@ AutoReqProv:  no
 
 %track
     prog popt = {
-        comment   = "rse: 1.10.3 has lots of files missing (depcomp, install.sh, ltmain, etc)"
-        version   = %{V_popt}
-        url       = ftp://jbj.org/pub/rpm-%{V_rpm}/
-        regex     = popt-(__VER__)\.tar\.gz
+        version   = %{V_rpm}
+        url       = ftp://jbj.org/pub/rpm-%{V_rpm_class}/
+        regex     = rpm-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n rpm-%{V_rpm}/popt
     %patch -p0
 
 %build
