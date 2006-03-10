@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.1.19p1
-Release:      20060305
+Release:      20060310
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,10 @@ Patch0:       cfengine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, db, openssl, openssl::with_threads = yes, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, db, openssl, openssl::with_threads = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  db, openssl
+PreReq:       db, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
