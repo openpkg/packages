@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20060309
+Release:      20060310
 
 #   list of sources
 Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
@@ -72,7 +72,12 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_prefix}/bin/ruby setup.rb install --prefix=$RPM_BUILD_ROOT || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/ruby/gems/1.8
+    %{l_shtool} subst \
+        -e "s;Gem.dir;\"${RPM_BUILD_ROOT}/\" + Gem.dir;" \
+        post-install.rb
+    %{l_prefix}/bin/ruby setup.rb install --prefix=$RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env ruby;#!%{l_prefix}/bin/ruby;' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/*
