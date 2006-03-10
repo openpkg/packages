@@ -1,0 +1,25 @@
+Index: PAR-0.92/Makefile.PL
+--- PAR-0.92/Makefile.PL.orig	2006-03-10 16:15:32 +0100
++++ PAR-0.92/Makefile.PL	2006-03-10 16:16:59 +0100
+@@ -20,21 +20,6 @@
+             'Win32::Exe'        => 0.04;
+ }
+ 
+-if (can_use('Crypt::OpenPGP') or can_run('gpg')) {
+-    my $has_sha1 = (
+-        can_use('Digest::SHA1') or
+-        can_use('Digest::SHA')  or
+-        can_use('Digest::SHA::PurePerl')
+-    );
+-
+-    feature 'Digital signature support',
+-    recommends
+-            'Digest',
+-            ($has_sha1 ? () : (can_cc() ? 'Digest::SHA'
+-                                        : 'Digest::SHA::PurePerl')),
+-            'Module::Signature';
+-}
+-
+ include_deps        'Test::More';
+ no_index            directory => 'contrib';
+ auto_install_now    -default => 0;
