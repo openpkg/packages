@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20051207
+Release:      20060310
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
 
 %track
     prog expect:expect = {
+        comment   = "rse: 5.44.0-5.44.1: has optional X11/Tk support but fails to build without it"
         version   = %{version}
         url       = http://expect.nist.gov/src/
         regex     = expect-(__VER__)\.tar\.gz
