@@ -1,22 +1,26 @@
 Index: Makefile.in
---- Makefile.in.orig	2004-12-31 20:13:47 +0100
-+++ Makefile.in	2005-01-06 10:37:07 +0100
-@@ -659,7 +659,7 @@
- 		-rpath $(libdir)/honeyd $(LIBHONEYDFILES) $(LIBS) $(LDFLAGS) \
- 		-module -avoid-version -nostdlib @LIBDL@
- 	rm -f libtmp$@.la tmp$@.so* $@
--	cp .libs/libtmp$@.so $@ || cp .libs/libtmp$@ $@
-+	cp .libs/libtmp$@.a $@ || cp .libs/libtmp$@ $@
- 	rm -f .libs/libtmp$@.*
+--- Makefile.in.orig	2006-03-01 07:34:47 +0100
++++ Makefile.in	2006-03-01 14:19:35 +0100
+@@ -1318,9 +1318,9 @@
  
  install-data-local:
+ 	(cd $(top_srcdir) && tar -cf - $(top_srcdir)/webserver) | \
+-	(cd $(honeyddatadir) && tar -xf -)
+-	find $(honeyddatadir)/webserver -type f | xargs chmod a+r
+-	find $(honeyddatadir)/webserver -type d | xargs chmod a+xr
++	(cd $(DESTDIR)$(honeyddatadir) && tar -xf -)
++	find $(DESTDIR)$(honeyddatadir)/webserver -type f | xargs chmod a+r
++	find $(DESTDIR)$(honeyddatadir)/webserver -type d | xargs chmod a+xr
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ # Otherwise a system limit (for SysV at least) may be exceeded.
+ .NOEXPORT:
 Index: command.c
---- command.c.orig	2004-12-31 20:13:37 +0100
-+++ command.c	2005-01-06 10:37:07 +0100
-@@ -69,6 +69,9 @@
- #include "fdpass.h"
- #include "osfp.h"
+--- command.c.orig	2005-09-22 05:34:04 +0200
++++ command.c	2006-03-01 14:20:03 +0100
+@@ -47,6 +47,9 @@
  #include "pyextend.h"
+ #include "honeyd_overload.h"
+ #include "util.h"
 +#ifndef HAVE_SETENV
 +#include "setenv.h"
 +#endif
@@ -24,8 +28,8 @@ Index: command.c
  ssize_t atomicio(ssize_t (*)(), int, void *, size_t);
  
 Index: compat/getopt.h
---- compat/getopt.h.orig	2004-12-31 20:13:36 +0100
-+++ compat/getopt.h	2005-01-06 10:37:07 +0100
+--- compat/getopt.h.orig	2003-05-31 17:56:25 +0200
++++ compat/getopt.h	2006-03-01 07:34:47 +0100
 @@ -40,7 +40,11 @@
  #ifndef _GETOPT_H_
  #define _GETOPT_H_
@@ -39,8 +43,8 @@ Index: compat/getopt.h
  /*
   * GNU-like getopt_long() and 4.4BSD getsubopt()/optreset extensions
 Index: compat/sha1.h
---- compat/sha1.h.orig	2004-12-31 20:13:36.000000000 +0100
-+++ compat/sha1.h	2005-01-07 13:53:01.066282520 +0100
+--- compat/sha1.h.orig	2004-04-25 05:54:23 +0200
++++ compat/sha1.h	2006-03-01 07:34:47 +0100
 @@ -15,7 +15,11 @@
      unsigned char buffer[64];
  } SHA1_CTX;
@@ -54,10 +58,10 @@ Index: compat/sha1.h
  __BEGIN_DECLS
  void SHA1Transform(u_int32_t [5], const unsigned char [64])
 Index: config.h.in
---- config.h.in.orig	2004-12-06 04:17:14 +0100
-+++ config.h.in	2005-01-06 10:37:07 +0100
-@@ -210,6 +210,9 @@
- /* Define if you have the `strtoul' function. */
+--- config.h.in.orig	2006-02-19 23:39:06 +0100
++++ config.h.in	2006-03-01 14:20:27 +0100
+@@ -222,6 +222,9 @@
+ /* Define to 1 if you have the `strtoul' function. */
  #undef HAVE_STRTOUL
  
 +/* Define to 1 if you have the `setenv' function. */
@@ -66,163 +70,41 @@ Index: config.h.in
  /* Define if your system defines struct sockaddr_storage */
  #undef HAVE_STRUCT_SOCKADDR_STORAGE
  
-@@ -240,6 +243,9 @@
- /* Define if you have the <sys/types.h> header file. */
+@@ -255,6 +258,9 @@
+ /* Define to 1 if you have the <sys/types.h> header file. */
  #undef HAVE_SYS_TYPES_H
  
 +/* Define to 1 if you have the <sys/cdefs.h> header file. */
 +#undef HAVE_SYS_CDEFS_H
 +
- /* Define if you have <sys/wait.h> that is POSIX.1 compatible. */
+ /* Define to 1 if you have <sys/wait.h> that is POSIX.1 compatible. */
  #undef HAVE_SYS_WAIT_H
  
 Index: configure
---- configure.orig	2004-12-31 20:13:48 +0100
-+++ configure	2005-01-06 10:37:40 +0100
-@@ -4631,7 +4631,7 @@
+--- configure.orig	2006-02-19 23:38:31 +0100
++++ configure	2006-03-01 14:21:13 +0100
+@@ -22332,7 +22332,7 @@
  
- fi
  
--for ac_header in stdarg.h errno.h fcntl.h paths.h stdlib.h string.h time.h sys/ioctl.h sys/param.h sys/socket.h sys/time.h sys/ioccom.h syslog.h unistd.h assert.h
-+for ac_header in stdarg.h errno.h fcntl.h paths.h stdlib.h string.h time.h sys/ioctl.h sys/param.h sys/socket.h sys/time.h sys/ioccom.h syslog.h unistd.h assert.h sys/cdefs.h
+ 
+-for ac_header in stdarg.h errno.h fcntl.h paths.h stdlib.h string.h time.h sys/ioctl.h sys/param.h sys/socket.h sys/time.h sys/ioccom.h sys/file.h syslog.h unistd.h assert.h
++for ac_header in stdarg.h errno.h fcntl.h paths.h stdlib.h string.h time.h sys/ioctl.h sys/param.h sys/socket.h sys/time.h sys/ioccom.h sys/file.h syslog.h unistd.h assert.h sys/cdefs.h
  do
  as_ac_Header=`echo "ac_cv_header_$ac_header" | $as_tr_sh`
- echo "$as_me:4637: checking for $ac_header" >&5
-@@ -5593,7 +5593,7 @@
- fi
- done
+ if eval "test \"\${$as_ac_Header+set}\" = set"; then
+@@ -23485,7 +23485,7 @@
  
--for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid
-+for ac_func in dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid setenv
+ 
+ 
+-for ac_func in asprintf dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid kqueue
++for ac_func in asprintf dup2 fgetln gettimeofday memmove memset strcasecmp strchr strdup strncasecmp strtoul strspn getaddrinfo getnameinfo freeaddrinfo setgroups sendmsg recvmsg setregid setruid setenv kqueue
  do
  as_ac_var=`echo "ac_cv_func_$ac_func" | $as_tr_sh`
- echo "$as_me:5599: checking for $ac_func" >&5
-Index: honeyd.c
---- honeyd.c.orig	2004-12-31 20:13:37 +0100
-+++ honeyd.c	2005-01-06 10:38:13 +0100
-@@ -98,6 +98,9 @@
- #include "rrdtool.h"
- #include "histogram.h"
- #include "update.h"
-+#ifndef HAVE_SETENV
-+#include "setenv.h"
-+#endif
- 
- #ifdef HAVE_PYTHON
- #include "pyextend.h"
-Index: honeyd_overload.c
---- honeyd_overload.c.orig	2004-12-31 20:13:44 +0100
-+++ honeyd_overload.c	2005-01-06 10:37:07 +0100
-@@ -252,7 +252,7 @@
- 	struct fd *nfd;
- 	int pair[2];
- 
--	if (socketpair(AF_LOCAL, type, 0, pair) == -1) {
-+	if (socketpair(AF_UNIX, type, 0, pair) == -1) {
- 		warn("%s: socketpair", __func__);
- 		return (NULL);
- 	}
-@@ -530,7 +530,7 @@
- 	}
- 
- 	/* Get another socketpair */
--	if (socketpair(AF_LOCAL, SOCK_STREAM, 0, pair) == -1) {
-+	if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == -1) {
- 		DPRINTF((stderr, "%s: socketpair failed", __func__));
- 		errno = ETIMEDOUT; /* XXX */
- 		return (-1);
-@@ -637,6 +637,7 @@
- }
- #endif /* !__FreeBSD__ */
- 
-+#ifndef sun
- ssize_t
- recvfrom(int sock, void *buf, size_t len, int flags, struct sockaddr *from,
-     socklen_t *fromlen)
-@@ -664,6 +665,7 @@
-  out:
- 	return (ret);
- }
-+#endif /* !sun */
- 
- ssize_t
- sendto(int sock, const void *buf, size_t len, int flags,
-@@ -688,6 +690,7 @@
- 	return (ret);
- }
- 
-+#ifndef sun
- int
- getsockname(int sock, struct sockaddr *to, socklen_t *tolen)
- {
-@@ -713,6 +716,7 @@
- 
- 	return (0);
- }
-+#endif /* !sun */
- 
- ssize_t
- sendmsg(int sock, const struct msghdr *msg, int flags)
-@@ -805,6 +809,7 @@
- 	return (ret);
- }
- 
-+#ifndef sun
- int
- accept(int sock, struct sockaddr *addr, socklen_t *addrlen)
- {
-@@ -843,3 +848,4 @@
- 
- 	return (fd);
- }
-+#endif /* !sun */
-Index: personality.c
---- personality.c.orig	2004-12-31 20:13:38 +0100
-+++ personality.c	2005-01-06 10:37:07 +0100
-@@ -32,6 +32,9 @@
- 
- #include <sys/param.h>
- #include <sys/types.h>
-+#ifndef UINT_MAX
-+#define UINT_MAX    4294967295U
-+#endif
- 
- #include "config.h"
- 
-Index: pf_osfp.c
---- pf_osfp.c.orig	2004-12-31 20:13:43 +0100
-+++ pf_osfp.c	2005-01-06 10:37:07 +0100
-@@ -50,6 +50,10 @@
- #  define DPFPRINTF(format, x...)	((void)0)
- # endif /* PFDEBUG */
- 
-+#ifndef MAX
-+# define MAX(a,b)  (((a) > (b)) ? (a) : (b))
-+#endif
-+
- SLIST_HEAD(pf_osfp_list, pf_os_fingerprint) pf_osfp_list;
- pool_t pf_osfp_entry_pl;
- pool_t pf_osfp_pl;
-Index: Makefile.in
---- Makefile.in.orig	2005-01-06 10:38:41 +0100
-+++ Makefile.in	2005-01-06 10:40:54 +0100
-@@ -664,9 +664,9 @@
- 
- install-data-local:
- 	(cd $(top_srcdir) && tar -cf - $(top_srcdir)/webserver) | \
--	(cd $(honeyddatadir) && tar -xf -)
--	find $(honeyddatadir)/webserver -type f | xargs chmod a+r
--	find $(honeyddatadir)/webserver -type d | xargs chmod a+xr
-+	(cd $(DESTDIR)$(honeyddatadir) && tar -xf -)
-+	find $(DESTDIR)$(honeyddatadir)/webserver -type f | xargs chmod a+r
-+	find $(DESTDIR)$(honeyddatadir)/webserver -type d | xargs chmod a+xr
- 
- dist-hook:
- 	./distribute.py $(distdir)/
+ echo "$as_me:$LINENO: checking for $ac_func" >&5
 Index: dhcpclient.c
---- dhcpclient.c.orig	2005-01-07 13:06:46.552453044 +0100
-+++ dhcpclient.c	2005-01-07 13:06:48.391812793 +0100
-@@ -94,6 +94,13 @@
+--- dhcpclient.c.orig	2005-09-22 05:17:47 +0200
++++ dhcpclient.c	2006-03-01 07:34:47 +0100
+@@ -69,6 +69,13 @@
  
  #define NTRIES 10
  
@@ -236,3 +118,112 @@ Index: dhcpclient.c
  static int  _pack_request(struct dhcpclient_req *, void *, size_t *);
  static int  _pack_release(struct dhcpclient_req *, void *, size_t *);
  static int  _bcast(struct template *,
+Index: honeyd.c
+--- honeyd.c.orig	2006-02-19 23:35:25 +0100
++++ honeyd.c	2006-03-01 14:21:32 +0100
+@@ -76,6 +76,9 @@
+ #include "histogram.h"
+ #include "update.h"
+ #include "util.h"
++#ifndef HAVE_SETENV
++#include "setenv.h"
++#endif
+ 
+ #ifdef HAVE_PYTHON
+ #include <Python.h>
+Index: honeyd_overload.c
+--- honeyd_overload.c.orig	2006-02-19 23:35:25 +0100
++++ honeyd_overload.c	2006-03-01 14:22:11 +0100
+@@ -270,7 +270,7 @@
+ 	struct fd *nfd;
+ 	int pair[2];
+ 
+-	if (socketpair(AF_LOCAL, type, 0, pair) == -1) {
++	if (socketpair(AF_UNIX, type, 0, pair) == -1) {
+ 		warn("%s: socketpair", __func__);
+ 		return (NULL);
+ 	}
+@@ -600,7 +600,7 @@
+ 	}
+ 
+ 	/* Get another socketpair */
+-	if (socketpair(AF_LOCAL, SOCK_STREAM, 0, pair) == -1) {
++	if (socketpair(AF_UNIX, SOCK_STREAM, 0, pair) == -1) {
+ 		DPRINTF((stderr, "%s: socketpair failed", __func__));
+ 		errno = ETIMEDOUT; /* XXX */
+ 		return (-1);
+@@ -707,6 +707,7 @@
+ }
+ #endif /* !__FreeBSD__ */
+ 
++#ifndef sun
+ ssize_t
+ recvfrom(int sock, void *buf, size_t len, int flags, struct sockaddr *from,
+     socklen_t *fromlen)
+@@ -734,6 +735,7 @@
+  out:
+ 	return (ret);
+ }
++#endif /* !sun */
+ 
+ ssize_t
+ sendto(int sock, const void *buf, size_t len, int flags,
+@@ -770,6 +772,7 @@
+ 	return (ret);
+ }
+ 
++#ifndef sun
+ int
+ getsockname(int sock, struct sockaddr *to, socklen_t *tolen)
+ {
+@@ -807,6 +810,7 @@
+ 
+ 	return (0);
+ }
++#endif /* !sun */
+ 
+ ssize_t
+ recvmsg(int sock, struct msghdr *msg, int flags)
+@@ -1095,6 +1099,7 @@
+ 	return (ret);
+ }
+ 
++#ifndef sun
+ int
+ accept(int sock, struct sockaddr *addr, socklen_t *addrlen)
+ {
+@@ -1144,6 +1149,7 @@
+ 
+ 	return (fd);
+ }
++#endif /* !sun */
+ 
+ #if 0
+ 
+Index: personality.c
+--- personality.c.orig	2004-12-10 04:09:22 +0100
++++ personality.c	2006-03-01 07:34:47 +0100
+@@ -7,6 +7,9 @@
+ 
+ #include <sys/param.h>
+ #include <sys/types.h>
++#ifndef UINT_MAX
++#define UINT_MAX    4294967295U
++#endif
+ 
+ #include "config.h"
+ 
+Index: pf_osfp.c
+--- pf_osfp.c.orig	2003-11-23 05:52:31 +0100
++++ pf_osfp.c	2006-03-01 07:34:47 +0100
+@@ -50,6 +50,10 @@
+ #  define DPFPRINTF(format, x...)	((void)0)
+ # endif /* PFDEBUG */
+ 
++#ifndef MAX
++# define MAX(a,b)  (((a) > (b)) ? (a) : (b))
++#endif
++
+ SLIST_HEAD(pf_osfp_list, pf_os_fingerprint) pf_osfp_list;
+ pool_t pf_osfp_entry_pl;
+ pool_t pf_osfp_pl;

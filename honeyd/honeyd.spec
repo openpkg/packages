@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_honeyd    1.5a
+%define       V_libdnsres 0.1a
+
 #   package information
 Name:         honeyd
 Summary:      Creates a Virtual Host on Network
@@ -32,15 +36,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Security
 License:      BSD
-Version:      1.0
-Release:      20050729
+Version:      %{V_honeyd}
+Release:      20060310
 
 #   package options
 %option       with_fsl  yes
 %option       with_gui  no
 
 #   list of sources
-Source0:      http://niels.xtdnet.nl/honeyd/honeyd-%{version}.tar.gz
+Source0:      http://www.citi.umich.edu/u/provos/honeyd/honeyd-%{V_honeyd}.tar.gz
 Source1:      http://www.citi.umich.edu/u/provos/honeyd/contrib/mael/ftp.sh
 Source2:      http://www.citi.umich.edu/u/provos/honeyd/contrib/mael/pop3.sh
 Source3:      http://www.citi.umich.edu/u/provos/honeyd/contrib/mael/smtp.sh
@@ -57,13 +61,16 @@ Source13:     setenv.h
 Source14:     setenv.c
 Source15:     vasprintf.c
 Source16:     vasprintf.h
+Source17:     http://www.monkey.org/~provos/libdnsres-%{V_libdnsres}.tar.gz
 Patch0:       honeyd.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent, libedit, make
-PreReq:       OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent, libedit
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libdnet, libpcap, libevent, libedit, zlib, pcre
+PreReq:       libdnet, libpcap, libevent, libedit, zlib, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -88,14 +95,20 @@ AutoReqProv:  no
     requirement for this package.
 
 %track
-    prog honeyd = {
-        version   = %{version}
+    prog honeyd:honeyd = {
+        version   = %{V_honeyd}
         url       = http://www.citi.umich.edu/u/provos/honeyd/
         regex     = honeyd-(__VER__)\.tar\.gz
+    }
+    prog honeyd:libdnsres = {
+        version   = %{V_libdnsres}
+        url       = http://www.monkey.org/~provos/libdnsres/
+        regex     = libdnres-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %setup -q -D -T -a 17
     %patch -p0
     %{l_shtool} subst \
         -e 's;AF_LOCAL;AF_UNIX;' \
@@ -129,15 +142,28 @@ AutoReqProv:  no
     esac
 
 %build
+    ( cd libdnsres-%{V_libdnsres}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      ./configure \
+          --with-libevent=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags}
+      ln .libs/libdnsres.a .
+    ) || exit $?
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags} -DREPLACE_GETOPT" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
-        --disable-shared \
-        --without-python \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --with-libevent=%{l_prefix} \
+        --with-libdnet=%{l_prefix} \
+        --with-libdnsres=`pwd`/libdnsres-%{V_libdnsres} \
+        --with-libpcre=%{l_prefix} \
+        --without-python
     %{l_make} %{l_mflags}
 
 %install
@@ -193,6 +219,7 @@ AutoReqProv:  no
 
     #   remove unwanted files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/honeyd
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/honeyd/README
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/honeyd/config.sample
 
