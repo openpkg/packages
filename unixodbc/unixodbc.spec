@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.11
-Release:      20060309
+Release:      20060310
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
@@ -62,6 +62,7 @@ Conflicts:    iodbc
     %setup -q -n unixODBC-%{version}
 
 %build
+    #   configure toolkit
     %{l_shtool} subst \
         -e 's;\(--mode=link $(CCLD)\);\1 -static;' \
         exe/Makefile.in
@@ -78,11 +79,14 @@ Conflicts:    iodbc
         --with-pic \
         --enable-shared \
         --without-pth
+
+    #   build toolkit
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
+    #   install toolkit
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
