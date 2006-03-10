@@ -32,24 +32,24 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.10.3
-Release:      20051114
+Version:      2.0
+Release:      20060310
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ganttproject/ganttproject-%{version}-src.zip
+Source0:      http://osdn.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
 Source1:      http://svn.weird-birds.org/wbc/gan2svg/gan2svg.xsl
 Patch0:       ganttproject.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, JDK, ant, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
 PreReq:       OpenPKG, openpkg >= 20040130, JRE
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The ganttproject is a project management tool with a comfortable gui
+    The ganttproject is a project management tool with a comfortable GUI
     and several output options. A typical manager uses ganttproject for
     building project plans and tracking progress. Gantt charts can be
     saved in a variety of formats, due to a flexible theme based XSLT
@@ -59,36 +59,33 @@ AutoReqProv:  no
     prog ganttproject = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ganttproject/
-        regex     = ganttproject-((?:1\.10\.\d+|2\.\d+(\.\d+)*))-src\.zip
+        regex     = ganttproject-(__VER__)\.zip
     }
 
 %prep
-    rm -rf ganttproject-%{version}
-    unzip -qq %{SOURCE0}
-    cd ganttproject-%{version}
+    %setup -c -T
+    (cd .. && unzip -q %{SOURCE0}) || exit $?
     %patch -p0
 
 %build
-    cd ganttproject-%{version}
-    ant -Dsource=1.4 -Dnowarn=on -Ddebug=off -Doptimize=on
 
 %install
-    ( cd ganttproject-%{version}
-      rm -rf $RPM_BUILD_ROOT
-      %{l_shtool} mkdir -f -p -m 755 \
-          $RPM_BUILD_ROOT%{l_prefix}/bin \
-          $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
-      rm data/MANIFEST*
-      mv data $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
-      mv lib $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
-      %{l_shtool} install -c -m 644 \
-          build/ganttproject*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/lib
-      %{l_shtool} install -c -m 644 \
-          %{SOURCE gan2svg.xsl} $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/data/resources/xslt
-      echo '%{l_prefix}/bin/java -jar %{l_prefix}/libexec/ganttproject/lib/ganttproject-%{version}.jar $@' \
-          >$RPM_BUILD_ROOT%{l_prefix}/bin/ganttproject
-      chmod +x $RPM_BUILD_ROOT%{l_prefix}/bin/ganttproject
-    ) || exit $?
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ganttproject \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
+    cp -rp eclipsito.jar plugins \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/
+    %{l_shtool} install -c -m 644 \
+        ganttproject-eclipsito-config.xml \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ganttproject/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        ganttproject.sh \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ganttproject
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE gan2svg.xsl} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
