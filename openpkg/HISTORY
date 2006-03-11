@@ -2,6 +2,7 @@
 2006
 ====
 
+20060311 upgrade to GNU config 20060310
 20060307 fixed Solaris 10 svc manifest
 20060307 cleanup building of GNU Bash
 20060306 fixed building of GNU Bash by reducing dependency to Bison/Yacc
