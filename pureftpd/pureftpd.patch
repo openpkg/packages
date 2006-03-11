@@ -1,0 +1,11 @@
+Index: src/bsd-getopt_long.c
+--- src/bsd-getopt_long.c.orig	2006-02-15 19:35:21.000000000 +0100
++++ src/bsd-getopt_long.c	2006-03-11 13:58:04.840806113 +0100
+@@ -474,6 +474,7 @@
+ 		    *nargv[pure_optind + 1] != '-') {
+ 		    pure_optarg = nargv[++pure_optind];
+ 		}
++            }
+         }
+         pure_place = EMSG;
+         ++pure_optind;
