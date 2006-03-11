@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      4.33
-Release:      20060211
+Release:      20060311
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
@@ -42,7 +42,7 @@ Patch0:       p7zip.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
