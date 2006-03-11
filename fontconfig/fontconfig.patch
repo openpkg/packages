@@ -1,6 +1,6 @@
 Index: fc-cat/fc-cat.c
---- fc-cat/fc-cat.c.orig	2006-02-21 15:10:42 +0100
-+++ fc-cat/fc-cat.c	2006-02-25 09:35:29 +0100
+--- fc-cat/fc-cat.c.orig	2006-02-21 15:10:42.000000000 +0100
++++ fc-cat/fc-cat.c	2006-03-11 14:01:53.936785255 +0100
 @@ -377,6 +377,7 @@
      return FcFalse;
  }
@@ -17,3 +17,14 @@ Index: fc-cat/fc-cat.c
  
  int
  main (int argc, char **argv)
+Index: src/fcint.h
+--- src/fcint.h.orig	2006-02-17 15:46:43.000000000 +0100
++++ src/fcint.h	2006-03-11 14:05:12.991880256 +0100
+@@ -27,7 +27,6 @@
+ 
+ #include <stdlib.h>
+ #include <stdio.h>
+-#include <stdint.h>
+ #include <string.h>
+ #include <ctype.h>
+ #include <errno.h>

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.3.94
-Release:      20060225
+Release:      20060311
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
