@@ -1,8 +1,8 @@
 Index: src/params.h
---- src/params.h.orig	2005-12-16 16:47:25 +0100
-+++ src/params.h	2005-12-18 20:29:41 +0100
-@@ -22,15 +22,15 @@
-  * will probably want to set this to 1 for their builds of John.
+--- src/params.h.orig	2006-03-05 02:06:48 +0100
++++ src/params.h	2006-03-11 08:47:22 +0100
+@@ -49,15 +49,15 @@
+  * notes above.
   */
  #ifndef JOHN_SYSTEMWIDE
 -#define JOHN_SYSTEMWIDE			0
@@ -10,7 +10,7 @@ Index: src/params.h
  #endif
  
  #if JOHN_SYSTEMWIDE
- #ifndef JOHN_SYSTEMWIDE_EXEC
+ #ifndef JOHN_SYSTEMWIDE_EXEC /* please refer to the notes above */
 -#define JOHN_SYSTEMWIDE_EXEC		"/usr/libexec/john"
 +#define JOHN_SYSTEMWIDE_EXEC		"@l_prefix@/libexec/john"
  #endif
