@@ -1,8 +1,0 @@
-##
-##  my.pwd -- MySQL configuration (administrator password only)
-##
-
-[mysqladmin]
-user     = root
-password = 
-
