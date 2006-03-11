@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major   4.1
-%define       V_minor   18
+%define       V_major   5.0
+%define       V_minor   19
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060208
+Release:      20060311
 
 #   package options
 %option       with_server    yes
@@ -90,6 +90,10 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   patch file search path
+    %{l_shtool} subst %{l_value -s -a} \
+        mysys/default.c
+
     #   determine additional configure options
     case "%{l_platform -t}" in
         *-freebsd* ) opt="--with-client-ldflags=-static --with-mysqld-ldflags=-static" ;;
