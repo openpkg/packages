@@ -80,8 +80,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-dbi, perl-util, perl-sys, perl-cache, perl-devel
-PreReq:       perl-dbi, perl-util, perl-sys, perl-cache, perl-devel
+BuildPreReq:  perl-module, perl-dbi, perl-util, perl-sys, perl-cache, perl-devel
+PreReq:       perl-module, perl-dbi, perl-util, perl-sys, perl-cache, perl-devel
 AutoReq:      no
 AutoReqProv:  no
 
