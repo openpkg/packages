@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.14
-Release:      20060221
+Release:      20060311
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
@@ -63,6 +63,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;@SHELL@;%{l_bash};g' \
         Makefile.in */Makefile.in
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
