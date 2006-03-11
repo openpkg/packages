@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060302
+Release:      20060311
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono-%{V_major}/mono-%{version}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       mono.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, glib2::with_threads = yes
 PreReq:       glib2, glib2::with_threads = yes
@@ -83,7 +83,7 @@ Conflicts:    pnet
       echo "ac_cv_lib_sunmath_aintl=no"
     ) >config.cache
     %{l_shtool} subst \
-        -e 's;trunc(0\.0);notexisting();' \
+        -e 's/trunc;/notexisting;/' \
         configure
 
     #   configure program
