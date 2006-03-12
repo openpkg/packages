@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Converter
 License:      GPL
-Version:      1.2.0
-Release:      20051027
+Version:      1.2.1
+Release:      20060312
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
