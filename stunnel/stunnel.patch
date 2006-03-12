@@ -1,0 +1,12 @@
+Index: tools/Makefile.in
+--- tools/Makefile.in.orig	2006-03-06 22:02:39 +0100
++++ tools/Makefile.in	2006-03-12 10:51:43 +0100
+@@ -389,7 +389,7 @@
+ 		${INSTALL} -m 600 stunnel.pem $(DESTDIR)$(confdir)/stunnel.pem; \
+ 		rm stunnel.pem; \
+ 	fi
+-	${INSTALL} -d -m 1770 -g nogroup $(DESTDIR)$(prefix)/var/lib/stunnel
++	${INSTALL} -d $(DESTDIR)$(prefix)/var/lib/stunnel
+ 	if uname | grep SunOS; then \
+ 		${INSTALL} -d -m 755 $(DESTDIR)$(prefix)/var/lib/stunnel/dev; \
+ 		mknod $(DESTDIR)$(prefix)/var/lib/stunnel/dev/zero c 13 12; \

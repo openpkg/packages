@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      GPL
-Version:      4.14
-Release:      20051103
+Version:      4.15
+Release:      20060312
 
 #   package options
 %option       with_fsl  yes
@@ -45,6 +45,7 @@ Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
 Source4:      stunnel.conf
+Patch0:       stunnel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,6 +83,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -107,6 +109,7 @@ AutoReqProv:  no
         tools/Makefile
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} </dev/null
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/stunnel.*.8
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/stunnel/stunnel.conf-sample
