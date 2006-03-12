@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20060308
+Release:      20060312
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RG/RGARCIA/urpmi-%{V_urpmi}.tar.gz
@@ -54,12 +54,12 @@ Patch0:       urpmi.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-locale
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    URPMI is...
+    URPMI is a frontend for the RedHat Package Manager (RPM).
 
 %track
     prog urpmi:urpmi = {
@@ -94,6 +94,11 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    ( cd urpmi-%{V_urpmi}
+      %{l_shtool} subst \
+          -e "s;/etc/urpmi;%{l_prefix}/etc/urpmi;" \
+          urpmq urpm/cfg.pm urpm.pm
+    ) || exit $?
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d MDV-Distribconf-%{V_mdv_distribconf} configure build install
     %{l_prefix}/bin/perl-openpkg -d MDV-Packdrakeng-%{V_mdv_packdrakeng} configure build install
