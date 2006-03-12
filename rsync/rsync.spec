@@ -32,13 +32,12 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.6
-Release:      20050729
+Version:      2.6.7
+Release:      20060312
 
 #   package options
 %option       with_lastmatch  no
 %option       with_timelimit  no
-%option       with_chmod      no
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -76,13 +75,10 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
 %if "%{with_lastmatch}" == "yes"
-    %{l_patch} -p0 <patches/last-match.diff
+    %{l_patch} -p1 <patches/last-match.diff
 %endif
 %if "%{with_timelimit}" == "yes"
-    %{l_patch} -p0 <patches/time-limit.diff
-%endif
-%if "%{with_chmod}" == "yes"
-    %{l_patch} -p0 <patches/chmod-option.diff
+    %{l_patch} -p1 <patches/time-limit.diff
 %endif
 
 %build

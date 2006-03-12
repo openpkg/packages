@@ -1,6 +1,6 @@
 Index: compat.c
---- compat.c.orig	2005-03-09 19:53:55 +0100
-+++ compat.c	2005-03-31 17:41:51 +0200
+--- compat.c.orig	2006-02-24 17:43:44 +0100
++++ compat.c	2006-03-12 10:05:18 +0100
 @@ -57,19 +57,21 @@
  		rprintf(FINFO, "(%s) Protocol versions: remote=%d, negotiated=%d\n",
  			am_server? "Server" : "Client", remote_protocol, protocol_version);
@@ -31,8 +31,8 @@ Index: compat.c
  	}
  	if (protocol_version > PROTOCOL_VERSION) {
 Index: rsync.h
---- rsync.h.orig	2005-03-28 19:08:47 +0200
-+++ rsync.h	2005-03-31 17:28:54 +0200
+--- rsync.h.orig	2006-02-27 22:11:56 +0100
++++ rsync.h	2006-03-12 10:05:18 +0100
 @@ -85,9 +85,12 @@
   * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
   * MAX_PROTOCOL_VERSION. */
