@@ -24,21 +24,21 @@
 
 #   package information
 Name:         clearsilver
-Summary:      Language-neutral HTML template system
+Summary:      Language-Neutral HTML Template System
 URL:          http://www.clearsilver.net/
 Vendor:       Brandon Long et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Web
 License:      Neotonic ClearSilver License and others
-Version:      0.10.2
-Release:      20051215
+Version:      0.10.3
+Release:      20060313
 
 #   package options
-%option       with_perl           yes
-%option       with_python         yes
-%option       with_zlib           yes
+%option       with_perl           no
+%option       with_python         no
+%option       with_zlib           no
 
 #   list of sources
 Source0:      http://www.clearsilver.net/downloads/clearsilver-%{version}.tar.gz
