@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060222
+Release:      20060313
 
 #   package options
 %option       with_calendar      no
@@ -474,9 +474,11 @@ AutoReqProv:  no
         -e 's;/include/php;/include/php5;g' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/phpize \
         $RPM_BUILD_ROOT%{l_prefix}/bin/php-config
-    for bin in php php-config phpize; do
+    for bin in php-config phpize; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
             $RPM_BUILD_ROOT%{l_prefix}/bin/`echo $bin | sed -e 's;^php;php5;'`
+        mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/$bin.1 \
+            $RPM_BUILD_ROOT%{l_prefix}/man/man1/`echo $bin.1 | sed -e 's;^php;php5;'`
     done
 
     #   install default configuration file
