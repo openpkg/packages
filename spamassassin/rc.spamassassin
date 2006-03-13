@@ -15,6 +15,7 @@
     spamassassin_log_complevel="9"
 
 %common
+    spamassassin_etcdir="@l_prefix@/etc/spamassassin"
     spamassassin_pidfile="@l_prefix@/var/spamassassin/spamassassin.pid"
     spamassassin_logfile="@l_prefix@/var/spamassassin/spamassassin.log"
     spamassassin_signal () {
@@ -35,6 +36,7 @@
     rcService spamassassin active yes && exit 0
     @l_prefix@/bin/spamd \
         --daemonize \
+        --siteconfigpath="${spamassassin_etcdir}" \
         --pidfile="${spamassassin_pidfile}" \
         --syslog="${spamassassin_logfile}" \
         --listen-ip="${spamassassin_bind}" \
