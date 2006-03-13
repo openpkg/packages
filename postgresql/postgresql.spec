@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20060303
+Release:      20060313
 
 #   package options
 %option       with_server       yes
@@ -58,6 +58,7 @@ Release:      20060303
 %option       with_pgcluster    no
 %option       with_kerberos     no
 %option       with_mysqlcompat  no
+%option       with_int_datetime no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
@@ -262,6 +263,9 @@ AutoReqProv:  no
 %if "%{with_kerberos}" == "yes"
         --with-krb5 \
         --with-krb-srvnam=postgresql \
+%endif
+%if "%{with_int_datetime}" == "yes"
+        --enable-integer-datetimes \
 %endif
         --disable-syslog \
         --disable-shared
