@@ -25,18 +25,18 @@
 #   package information
 Name:         apachetop
 Summary:      Apache Realtime Monitoring
-URL:          http://clueful.shagged.org/apachetop/
+URL:          http://www.webta.org/projects/apachetop/
 Vendor:       Chris Elsworth
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
-License:      GPL
-Version:      0.12.5
-Release:      20060222
+License:      BSD
+Version:      0.12.6
+Release:      20060314
 
 #   list of sources
-Source0:      http://clueful.shagged.org/apachetop/files/apachetop-%{version}.tar.gz
+Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog apachetop = {
         version   = %{version}
-        url       = http://clueful.shagged.org/apachetop/files/
+        url       = http://www.webta.org/projects/apachetop/wiki/Download
         regex     = apachetop-(__VER__)\.tar\.gz
     }
 
