@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_drupal_major               4.6
-%define       V_drupal                     4.6.5
+%define       V_drupal                     4.6.6
 %define       V_module_adminblock          4.6.0
 %define       V_module_adsense             4.6.0
 %define       V_module_article             4.6.0
@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20051214
+Release:      20060314
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
