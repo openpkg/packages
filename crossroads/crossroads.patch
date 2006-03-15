@@ -1,18 +1,6 @@
-Index: src/Makefile
---- src/Makefile.orig	2005-11-17 19:11:27 +0100
-+++ src/Makefile	2005-11-18 08:20:07 +0100
-@@ -55,7 +55,7 @@
- 	$(CC) $(DEFS) -c -g -Wall $<
- 
- crossroads: libcrossroads.a
--	$(CC) -g -L. -lcrossroads $(LIBS) -o $@
-+	$(CC) -g -L. -lcrossroads $(LDFLAGS) $(LIBS) -o $@
- 
- libcrossroads.a: $(OBJ)
- 	ar rs libcrossroads.a $(OBJ)
 Index: src/crossroads.h
---- src/crossroads.h.orig	2005-11-17 19:11:27 +0100
-+++ src/crossroads.h	2005-11-18 08:19:44 +0100
+--- src/crossroads.h.orig	2006-03-15 12:24:11 +0100
++++ src/crossroads.h	2006-03-15 21:48:27 +0100
 @@ -4,9 +4,7 @@
  #include <errno.h>
  #include <fcntl.h>

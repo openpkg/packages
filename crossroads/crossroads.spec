@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      0.18
-Release:      20051129
+Version:      0.29
+Release:      20060315
 
 #   package options
 %option       with_fsl  yes
@@ -48,7 +48,7 @@ Patch0:       crossroads.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -79,6 +79,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        tools/*
     %{l_make} %{l_mflags} local \
         DEFAULT_CONF="%{l_prefix}/etc/crossroads/crossroads.conf" \
         CC="%{l_cc} %{l_cflags -O}" \
