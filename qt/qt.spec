@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      3.3.5
-Release:      20051014
+Version:      3.3.6
+Release:      20060315
 
 #   package options
 %option       with_threads  yes
