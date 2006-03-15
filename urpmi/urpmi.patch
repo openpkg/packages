@@ -1,6 +1,6 @@
-Index: URPM-1.39/Makefile.PL
---- URPM-1.39/Makefile.PL.orig	2006-03-07 11:29:12 +0100
-+++ URPM-1.39/Makefile.PL	2006-03-08 21:09:58 +0100
+Index: URPM-1.40/Makefile.PL
+--- URPM-1.40/Makefile.PL.orig	2006-03-13 17:53:51 +0100
++++ URPM-1.40/Makefile.PL	2006-03-15 22:07:24 +0100
 @@ -3,28 +3,8 @@
  
  # where to find the rpm utility
@@ -32,12 +32,21 @@ Index: URPM-1.39/Makefile.PL
  
  sub MY::postamble {
      <<"**MM**";
-@@ -51,10 +31,10 @@
-     PREREQ_PM	=> {
- 	'MDV::Packdrakeng' => '1.00',
+@@ -46,10 +26,7 @@
+ **MM**
+ }
+ 
+-my $ccflags = '-Wall -fno-strict-aliasing';
+-if ($version =~ /^4\.(4\.[5-9]$|4\.\d\d|[5-9]\.|\d\d)/) {
+-    $ccflags .= ' -DRPM_CALLBACK_LONGLONG';
+-}
++my $ccflags = '-fno-strict-aliasing';
+ 
+ WriteMakefile(
+     NAME	=> 'URPM',
+@@ -58,8 +35,8 @@
      },
--    CCFLAGS	=> '-Wall -fno-strict-aliasing',
-+    CCFLAGS	=> '-fno-strict-aliasing',
+     CCFLAGS	=> $ccflags,
      VERSION_FROM	=> 'URPM.pm',
 -    LIBS	=> [ '-lrpm -lrpmio -lrpmdb -lrpmbuild -lpopt -lz' ],
 -    INC		=> '-I/usr/include/rpm',
@@ -46,9 +55,9 @@ Index: URPM-1.39/Makefile.PL
      dist	=> { COMPRESS => "bzip2", SUFFIX => ".bz2" },
      realclean	=> { FILES => "t/RPMS/noarch/*" },
  );
-Index: URPM-1.39/URPM.xs
---- URPM-1.39/URPM.xs.orig	2006-03-07 11:21:12 +0100
-+++ URPM-1.39/URPM.xs	2006-03-08 20:52:29 +0100
+Index: URPM-1.40/URPM.xs
+--- URPM-1.40/URPM.xs.orig	2006-03-13 17:37:43 +0100
++++ URPM-1.40/URPM.xs	2006-03-15 22:07:16 +0100
 @@ -22,6 +22,7 @@
  #include <fcntl.h>
  #include <unistd.h>
