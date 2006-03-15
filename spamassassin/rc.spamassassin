@@ -61,6 +61,6 @@
         -n ${spamassassin_log_numfiles} -s ${spamassassin_log_minsize} -d \
         -z ${spamassassin_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \
         -P "${spamassassin_log_prolog}" \
-        -E "${spamassassin_log_epilog}" \
+        -E "${spamassassin_log_epilog}; rc spamassassin restart" \
         $spamassassin_logfile
 
