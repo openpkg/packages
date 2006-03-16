@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl          5.8.8
-%define       V_image_info    1.18
+%define       V_image_info    1.20
 %define       V_image_size    2.992
 %define       V_ps_simple     0.07
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060310
+Release:      20060316
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -65,7 +65,6 @@ AutoReqProv:  no
 
 %track
     prog perl-gfx:Image-Info = {
-        comment   = "rse: 1.19: broken Makefile.PL/Build.PL"
         version   = %{V_image_info}
         url       = http://www.cpan.org/modules/by-module/Image/
         regex     = Image-Info-(__VER__)\.tar\.gz
