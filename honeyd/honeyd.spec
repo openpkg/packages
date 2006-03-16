@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20060310
+Release:      20060316
 
 #   package options
 %option       with_fsl  yes
@@ -103,7 +103,7 @@ AutoReqProv:  no
     prog honeyd:libdnsres = {
         version   = %{V_libdnsres}
         url       = http://www.monkey.org/~provos/libdnsres/
-        regex     = libdnres-(__VER__)\.tar\.gz
+        regex     = libdnsres-(__VER__)\.tar\.gz
     }
 
 %prep
