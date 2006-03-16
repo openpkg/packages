@@ -25,8 +25,8 @@
 #   package version
 %define       V_base_real 5.1
 %define       V_base_comp 51
-%define       V_plvl_raw  2
-%define       V_plvl_pad  002
+%define       V_plvl_raw  4
+%define       V_plvl_pad  004
 
 #   package information
 Name:         readline
@@ -39,13 +39,15 @@ Class:        BASE
 Group:        Converter
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20060205
+Release:      20060316
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
 Patch0:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
 Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
+Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-003
+Patch3:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-004
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n readline-%{V_base_real}
-    %patch -p0 -P 0 1
+    %patch -p0 -P 0 1 2 3
 
 %build
     #   configure package
