@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      1.0.14
-Release:      20060311
+Version:      1.0.15
+Release:      20060317
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
