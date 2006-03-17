@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   9.1.0-pre2
+%define       V_opkg   9.1.0pre2
+
 #   package information
 Name:         delegate
 Summary:      Multi-purpose Application-Level Network Gateway
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      Freely distributable
-Version:      9.0.5
-Release:      20051208
+Version:      %{V_opkg}
+Release:      20060317
 
 #   list of sources
-Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/alpha/delegate%{version}.tar.gz
+Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{V_dist}.tar.gz
 Source1:      rc.delegate
 Source2:      delegated.cf
 Patch0:       delegate.patch
@@ -62,12 +66,12 @@ AutoReqProv:  no
 %track
     prog delegate = {
         version   = %{version}
-        url       = ftp://ftp.delegate.org/pub/DeleGate/alpha/
-        regex     = delegate(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
+        url       = ftp://ftp.delegate.org/pub/DeleGate/
+        regex     = delegate(\d+\.\d+\.\d+(-pre\d+)?)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q -n delegate%{version}
+    %setup -q -n delegate%{V_dist}
     %patch -p0
     %{l_shtool} subst \
         -e 's;^\(const char \*DELEGATE_OWNER *=\) *.*$;\1 "%{l_rusr}/%{l_rgrp}"\;;' \
