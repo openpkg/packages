@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_full 2005.1
+%define       V_full 2005.2
 %define       V_dist r05.2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_full}
-Release:      20051121
+Release:      20060317
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_full}.tar.bz2
