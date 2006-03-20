@@ -48,12 +48,12 @@
         if [ $? -ne 0 -a ".$openldap_url" != . ]; then
             flags="$flags -h \"$openldap_url\""
         fi
-        eval @l_prefix@/libexec/openldap/slapd $flags
+        eval @l_prefix@/libexec/openldap/slapd $flags || exit $?
     fi
     openldap_slurpd_needed || exit 0
     openldap_slurpd_signal 0
     if [ $? -ne 0 ]; then
-        @l_prefix@/libexec/openldap/slurpd
+        @l_prefix@/libexec/openldap/slurpd || exit $?
     fi
 
 %stop -p 700 -u @l_susr@

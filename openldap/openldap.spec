@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.3.20
-Release:      20060219
+Release:      20060320
 
 #   package options
 %option       with_fsl   yes
