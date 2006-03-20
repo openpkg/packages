@@ -39,14 +39,14 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060311
+Release:      20060320
 
 #   package options
 %option       with_server    yes
 %option       with_bdb       yes
-%option       with_innodb    no
-%option       with_ssl       no
+%option       with_innodb    yes
 %option       with_ndb       no
+%option       with_ssl       no
 %option       with_embedded  no
 
 #   list of sources
