@@ -36,11 +36,12 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.2.2
-Release:      20051206
+Release:      20060321
 
 #   package options
 %option       with_fsl          yes
 %option       with_perl         no
+%option       with_shared       no
 %option       with_mib_host     no
 %option       with_mib_smux     no
 %option       with_mib_tables   no
@@ -160,7 +161,9 @@ AutoReqProv:  no
         --with-persistent-directory=%{l_prefix}/var/snmp \
         --with-openssl=%{l_prefix} \
         --enable-silent-libtool \
+%if "%{with_shared}" == "no"
         --disable-shared \
+%endif
 %if "%{with_mib_host}" == "yes" || "%{with_mib_smux}" == "yes" || "%{with_mib_sendmail}" == "yes"
         --with-mib-modules="$mibs" \
 %endif
