@@ -1,6 +1,6 @@
 Index: popper/Makefile.in
---- popper/Makefile.in.orig	2005-04-26 05:14:37 +0200
-+++ popper/Makefile.in	2005-04-28 12:41:52 +0200
+--- popper/Makefile.in.orig	2006-03-09 23:32:37 +0100
++++ popper/Makefile.in	2006-03-21 09:44:34 +0100
 @@ -192,11 +192,10 @@
  popper: ${OBJS} mangler_library common_library
  	${CC}   ${OBJS} -o popper ${mmangle_dir}/libmangle.a \
@@ -16,8 +16,8 @@ Index: popper/Makefile.in
  poppassd: common_library
  	cd ${password_dir} && ${MAKE} all
 Index: popper/main.c
---- popper/main.c.orig	2005-04-26 05:14:37 +0200
-+++ popper/main.c	2005-04-28 12:41:52 +0200
+--- popper/main.c.orig	2006-03-09 23:32:37 +0100
++++ popper/main.c	2006-03-21 09:44:34 +0100
 @@ -277,12 +277,6 @@
      err_out = msg_out  = fopen ( "/dev/null", "w+" ); /* until we get set up */
  
@@ -156,8 +156,8 @@ Index: popper/main.c
  
      TRACE ( trace_file, POP_DEBUG, HERE,
 Index: popper/pop_dropcopy.c
---- popper/pop_dropcopy.c.orig	2005-04-26 05:14:39 +0200
-+++ popper/pop_dropcopy.c	2005-04-28 12:41:52 +0200
+--- popper/pop_dropcopy.c.orig	2006-03-09 23:32:37 +0100
++++ popper/pop_dropcopy.c	2006-03-21 09:44:34 +0100
 @@ -1232,6 +1232,10 @@
              return pop_msg ( p, POP_FAILURE, HERE,
                               "[SYS/TEMP] Unable to get temp drop name" );
