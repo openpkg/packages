@@ -1,6 +1,6 @@
 Index: Make.inc.in
---- Make.inc.in.orig	2004-01-23 18:08:43 +0100
-+++ Make.inc.in	2005-10-05 23:17:12 +0200
+--- Make.inc.in.orig	2006-01-24 22:02:20 +0100
++++ Make.inc.in	2006-03-21 09:27:22 +0100
 @@ -14,7 +14,7 @@
  sbindir		= @sbindir@
  mandir		= @mandir@
@@ -10,7 +10,7 @@ Index: Make.inc.in
  logdir		= @logdir@
  raddbdir	= @raddbdir@
  radacctdir	= @radacctdir@
-@@ -45,7 +45,7 @@
+@@ -46,7 +46,7 @@
  
  LOGDIR		= ${logdir}
  RADDBDIR	= ${raddbdir}
@@ -20,8 +20,8 @@ Index: Make.inc.in
  RADIR		= ${radacctdir}
  
 Index: raddb/radiusd.conf.in
---- raddb/radiusd.conf.in.orig	2005-06-12 00:20:40 +0200
-+++ raddb/radiusd.conf.in	2005-10-05 23:17:12 +0200
+--- raddb/radiusd.conf.in.orig	2006-02-10 16:12:02 +0100
++++ raddb/radiusd.conf.in	2006-03-21 09:27:22 +0100
 @@ -31,7 +31,7 @@
  
  #  Location of config and logfiles.
@@ -31,30 +31,17 @@ Index: raddb/radiusd.conf.in
  
  #
  #  The logging messages for the server are appended to the
-Index: src/modules/rlm_ldap/rlm_ldap.c
---- src/modules/rlm_ldap/rlm_ldap.c.orig	2005-08-29 18:09:56 +0200
-+++ src/modules/rlm_ldap/rlm_ldap.c	2005-10-05 23:17:12 +0200
-@@ -193,6 +193,7 @@
-  *      every use of the pthread functions.
-  */
- #define pthread_mutex_lock(a)
-+#define pthread_mutex_trylock(a) 0
- #define pthread_mutex_unlock(a)
- #define pthread_mutex_init(a,b)
- #define pthread_mutex_destroy(a)
 Index: src/modules/rlm_sql/drivers/Makefile.in
---- src/modules/rlm_sql/drivers/Makefile.in.orig	2005-04-11 23:18:28 +0200
-+++ src/modules/rlm_sql/drivers/Makefile.in	2005-10-05 23:17:12 +0200
-@@ -18,10 +18,10 @@
+--- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-02-10 20:47:19 +0100
++++ src/modules/rlm_sql/drivers/Makefile.in	2006-03-21 09:39:59 +0100
+@@ -13,8 +13,8 @@
  
- common: 
+ common:
  	@[ -d lib/ ] || mkdir lib
 -	@for mod in $(SQL_MODULES); do \
 +	@for mod in $(SQL_MODULES) NOOP; do \
  		what=$(WHAT_TO_MAKE); \
- 		[ "$$what" = "all" ] && what="$(TARGET_LIBS)"; \
  		echo "Making $$what in $$mod..."; \
 -		(cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit $?;\
 +		[ -d $$mod ] || exit 0; (cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit $?;\
  	done
- 

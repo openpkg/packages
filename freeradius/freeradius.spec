@@ -26,8 +26,8 @@
 #   FIXME: rse: still not run-time tested
 
 #   package version
-%define       V_real 1.0.5
-%define       V_here 1.0.5
+%define       V_real 1.1.1
+%define       V_here 1.1.1
 
 #   package information
 Name:         freeradius
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20060101
+Release:      20060321
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -75,7 +75,7 @@ AutoReqProv:  no
     %setup -q -n freeradius-%{V_real}
     %patch -p0
     %{l_shtool} subst \
-        -e 's;\(LIBS *=.*  *-lldap\)";\1 -llber -lssl -lcrypto";' \
+        -e 's;\(LIBS *=.*  *-lldap\);\1 -llber -lssl -lcrypto;' \
         src/modules/rlm_ldap/configure
 
 %build
@@ -84,7 +84,7 @@ AutoReqProv:  no
     CFLAGS="-I`pwd`/src/include %{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-llber" \
+    LIBS="-llber -lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/freeradius \
@@ -110,6 +110,9 @@ AutoReqProv:  no
         --without-rlm_sql \
         --without-rlm_sql_postgresql \
         --without-rlm_dbm \
+        --without-rlm_otp \
+        --without-rlm_pam \
+        --without-rlm_perl \
         --enable-strict-dependencies \
         --with-ltdl-lib=%{l_prefix}/lib \
         --with-ltdl-include=%{l_prefix}/include \
