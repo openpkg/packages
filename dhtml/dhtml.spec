@@ -30,7 +30,7 @@
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
 %define       V_ie7                      0_9
-%define       V_tinymce                  2_0_4
+%define       V_tinymce                  2_0_5
 %define       V_os3grid                  0.6
 %define       V_toolman                  0.2
 %define       V_behaviour                1.1
@@ -67,8 +67,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060316
-Release:      20060316
+Version:      20060322
+Release:      20060322
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
