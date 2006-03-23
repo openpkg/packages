@@ -1,6 +1,21 @@
+Index: dns.c
+--- dns.c.orig	2006-03-23 06:45:58 +0100
++++ dns.c	2006-03-23 18:48:41 +0100
+@@ -33,6 +33,11 @@
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
+ #include <arpa/nameser.h>
++
++#ifdef NEED_NAMESER8_COMPAT
++#include <arpa/nameser8_compat.h>
++#endif
++
+ #include <netdb.h>
+ #include <resolv.h>
+ #include <unistd.h>
 Index: getopt.c
---- getopt.c.orig	2005-10-15 09:31:20.000000000 +0200
-+++ getopt.c	2005-10-15 09:33:02.301074518 +0200
+--- getopt.c.orig	2005-01-11 09:33:10 +0100
++++ getopt.c	2006-03-23 18:48:41 +0100
 @@ -49,7 +49,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
@@ -18,8 +33,8 @@ Index: getopt.c
  #ifdef TEST
  
 Index: getopt1.c
---- getopt1.c.orig	2005-10-15 09:31:20.000000000 +0200
-+++ getopt1.c	2005-10-15 09:32:46.232317910 +0200
+--- getopt1.c.orig	2004-08-26 09:56:53 +0200
++++ getopt1.c	2006-03-23 18:48:41 +0100
 @@ -40,7 +40,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
@@ -36,31 +51,3 @@ Index: getopt1.c
  
  #ifdef TEST
  
-Index: net.c
---- net.c.orig	2005-01-13 09:13:53.000000000 +0100
-+++ net.c	2005-10-15 09:31:20.240275000 +0200
-@@ -305,7 +305,9 @@
-     rv = sendto(sendsock, packet, abs(packetsize), 0, 
- 		remotesockaddr, salen);
-     if (rv >= 0) {
-+#if 0
-       fprintf (stderr, "You've got a broken (FreeBSD?) system\n");
-+#endif
-       BSDfix = 1;
-     }
-   }
-Index: dns.c
---- dns.c.orig 2005-01-11 09:32:42 +0100
-+++ dns.c      2006-02-09 18:04:13 +0100
-@@ -33,6 +33,11 @@
- #include <netinet/in.h>
- #include <arpa/inet.h>
- #include <arpa/nameser.h>
-+
-+#ifdef NEED_NAMESER8_COMPAT
-+#include <arpa/nameser8_compat.h>
-+#endif
-+
- #include <netdb.h>
- #include <resolv.h>
- #include <unistd.h>

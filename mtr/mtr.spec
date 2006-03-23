@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.69
-Release:      20060223
+Version:      0.70
+Release:      20060323
 
 #   package options
 %option       with_x11   no
@@ -86,7 +86,7 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
     case "%{l_platform -t}" in
-        *freebsd* | *-darwin* ) LIBS="$LIBS -lresolv"; CPPFLAGS="$CPPFLAGS -DNEED_NAMESER8_COMPAT" ;;
+        *-darwin* ) LIBS="$LIBS -lresolv"; CPPFLAGS="$CPPFLAGS -DNEED_NAMESER8_COMPAT" ;;
     esac
     ./configure \
         --prefix=%{l_prefix} \
