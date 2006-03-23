@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, openssl
+PreReq:       zlib, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,6 +72,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/cgi-bin/htsearch;/openpkg-cgi/htsearch;g' \
+        installdir/search.html
     CC="%{l_cc}" \
     CXX="%{l_cxx} -Wno-deprecated" \
     CPPFLAGS="%{l_cppflags}" \
@@ -85,10 +88,11 @@ AutoReqProv:  no
         --with-default-config-file=%{l_prefix}/etc/htdig/htdig.conf \
         --with-cgi-bin-dir=%{l_prefix}/cgi \
         --with-image-dir=%{l_prefix}/share/htdig/image \
-        --with-image-url-prefix=/openpkg/htdig/image \
+        --with-image-url-prefix=/openpkg-htdig/image \
         --with-search-dir=%{l_prefix}/share/htdig \
-        --with-search-form=/openpkg/htdig/search.html \
+        --with-search-form=index.html \
         --with-zlib=%{l_prefix} \
+        --with-ssl=%{l_prefix} \
         --with-apache=%{l_prefix}/bin/apache \
         --disable-bigfile \
         --disable-shared
@@ -111,17 +115,34 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
+        #   add hook to Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            ( echo "Alias /openpkg-htdig $RPM_INSTALL_PREFIX/share/htdig"
+            ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:htdig" $apacheconf
+        fi
+
         #   display final hints on initial installation
         ( echo "To complete this installation of ht://Dig please edit"
-          echo "the configuration file and run it once to create the database"
+          echo "the configuration file, run ht://Dig once to initially"
+          echo "create the database and then access the search form:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/htdig/htdig.conf"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/rundig"
+          echo "    http://localhost/openpkg-htdig/"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     exit 0
 
 %preun
     if [ $1 -eq 0 ]; then
+        #   remove hook from Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:htdig" $apacheconf
+        fi
+
         #   before erase, remove data
         rm -f $RPM_INSTALL_PREFIX/var/htdig/* >/dev/null 2>&1 || true
     fi
