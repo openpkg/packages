@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD
 Version:      1.1p4
-Release:      20040604
+Release:      20060323
 
 #   package options
 %option       with_ipv6  no
