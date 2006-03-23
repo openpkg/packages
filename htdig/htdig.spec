@@ -33,11 +33,11 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.2.0b6
-Release:      20040603
+Release:      20060323
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
-Source1:      htdig.patch.pl
+Patch0:       htdig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_prefix}/bin/perl %{SOURCE htdig.patch.pl} htcommon/defaults.cc
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -108,4 +108,22 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   display final hints on initial installation
+        ( echo "To complete this installation of ht://Dig please edit"
+          echo "the configuration file and run it once to create the database"
+          echo "    \$ vi $RPM_INSTALL_PREFIX/etc/htdig/htdig.conf"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/rundig"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   before erase, remove data
+        rm -f $RPM_INSTALL_PREFIX/var/htdig/* >/dev/null 2>&1 || true
+    fi
+    exit 0
 
