@@ -19,12 +19,6 @@
         @l_prefix@/bin/rundig $htdig_flags >>$htdig_logfile
     }
 
-%quarterly -u @l_rusr@
-    rcService htdig enable yes || exit 0
-    if [ ".$htdig_update" = .quarterly ]; then
-        htdig_update || exit $?
-    fi
-
 %hourly -u @l_rusr@
     rcService htdig enable yes || exit 0
     if [ ".$htdig_update" = .hourly ]; then
