@@ -36,7 +36,7 @@
 %define       V_kwiki_cache                 0.11
 %define       V_kwiki_revisions             0.15
 %define       V_kwiki_diff                  0.03
-%define       V_kwiki_recentchanges         0.13
+%define       V_kwiki_recentchanges         0.14
 %define       V_kwiki_recentchangesrss      0.07
 %define       V_kwiki_search                0.12
 %define       V_kwiki_gdgraphgenerator      0.04
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20060303
+Release:      20060324
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
