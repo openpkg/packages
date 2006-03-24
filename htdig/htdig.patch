@@ -335,7 +335,7 @@ Index: installdir/htdig.conf
  #
  bad_extensions:		.wav .gz .z .sit .au .zip .tar .hqx .exe .com .gif \
 -	.jpg .jpeg .aiff .class .map .ram .tgz .bin .rpm .mpg .mov .avi .css
-+	.jpg .jpeg .aiff .class .map .ram .tgz .bin .rpm .mpg .mov .avi .css *.js *.png
++	.jpg .jpeg .aiff .class .map .ram .tgz .bin .rpm .mpg .mov .avi .css .js .png .ico
  
  #
  # The string htdig will send in every request to identify the robot.  Change
