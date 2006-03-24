@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.9
-%define       V_minor 100
+%define       V_minor 102
 
 #   package information
 Name:         libgda
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051027
+Release:      20060324
 
 #   package options
 %option       with_sqlite  yes
