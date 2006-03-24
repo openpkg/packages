@@ -318,3 +318,24 @@ Index: installdir/rundig
  else
      echo "Config file $conffile cannot be found"
      exit 1
+Index: installdir/htdig.conf
+--- installdir/htdig.conf.orig	2004-02-08 11:19:33 +0100
++++ installdir/htdig.conf	2006-03-24 10:30:15 +0100
+@@ -47,7 +47,7 @@
+ # long list of URLs, it may be wise to replace it with something like
+ # http://www.  or comment this out and use the compiled-in default.
+ #
+-common_url_parts:	${limit_urls_to} .html .htm .shtml
++common_url_parts:	${limit_urls_to} .html .htm .shtml .php
+ 
+ #
+ # If there are particular pages that you definitely do NOT want to index, you
+@@ -70,7 +70,7 @@
+ # actual strings.
+ #
+ bad_extensions:		.wav .gz .z .sit .au .zip .tar .hqx .exe .com .gif \
+-	.jpg .jpeg .aiff .class .map .ram .tgz .bin .rpm .mpg .mov .avi .css
++	.jpg .jpeg .aiff .class .map .ram .tgz .bin .rpm .mpg .mov .avi .css *.js *.png
+ 
+ #
+ # The string htdig will send in every request to identify the robot.  Change

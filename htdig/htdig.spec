@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.2.0b6
-Release:      20060323
+Release:      20060324
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
