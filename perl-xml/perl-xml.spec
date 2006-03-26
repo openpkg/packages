@@ -73,6 +73,13 @@
 %define       V_xml_stream              1.22
 %define       V_xml_dt                  0.42
 %define       V_svg                     2.33
+%define       V_xml_elemental           2.0
+%define       V_xml_rss_parser          4.0
+%define       V_xml_rai                 1.301
+%define       V_xml_atom                0.19
+%define       V_xml_atom_filter         0.06
+%define       V_xml_atom_syndication    0.901
+%define       V_xml_rss_fromatom        0.02
 
 #   package information
 Name:         perl-xml
@@ -85,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060322
+Release:      20060326
 
 #   package options
 %option       with_libxml            no
@@ -152,6 +159,13 @@ Source45:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-%{V_html
 Source46:     http://www.cpan.org/modules/by-module/HTML/HTML-Prototype-Useful-%{V_html_prototype_useful}.tar.gz
 Source47:     http://www.cpan.org/modules/by-module/XML/XML-DOM-Lite-%{V_xml_dom_lite}.tar.gz
 Source48:     http://www.cpan.org/modules/by-module/XML/XML-XPathEngine-%{V_xml_xpathengine}.tar.gz
+Source49:     http://www.cpan.org/modules/by-module/XML/XML-Elemental-%{V_xml_elemental}.tar.gz
+Source50:     http://www.cpan.org/modules/by-module/XML/XML-RSS-Parser-%{V_xml_rss_parser}.tar.gz
+Source51:     http://www.cpan.org/modules/by-module/XML/XML-RAI-%{V_xml_rai}.tar.gz
+Source52:     http://www.cpan.org/modules/by-module/XML/XML-Atom-%{V_xml_atom}.tar.gz
+Source53:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Filter-%{V_xml_atom_filter}.tar.gz
+Source54:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
+Source55:     http://www.cpan.org/modules/by-module/XML/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -159,8 +173,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-util >= %{V_perl}-20031202, perl-parse
-PreReq:       perl-util >= %{V_perl}-20031202, perl-parse
+BuildPreReq:  perl-util >= %{V_perl}-20031202, perl-parse, perl-time
+PreReq:       perl-util >= %{V_perl}-20031202, perl-parse, perl-time
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_libxml}" == "yes"
@@ -533,6 +547,13 @@ AutoReqProv:  no
     %setup -q -T -D -a 46
     %setup -q -T -D -a 47
     %setup -q -T -D -a 48
+    %setup -q -T -D -a 49
+    %setup -q -T -D -a 50
+    %setup -q -T -D -a 51
+    %setup -q -T -D -a 52
+    %setup -q -T -D -a 53
+    %setup -q -T -D -a 54
+    %setup -q -T -D -a 55
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
 
@@ -601,6 +622,13 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE46} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE47} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE48} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE49} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE50} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE51} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE52} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE53} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE54} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
