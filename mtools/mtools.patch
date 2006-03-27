@@ -1,0 +1,30 @@
+Index: config.c
+--- config.c.orig	2004-02-28 18:40:23 +0100
++++ config.c	2006-03-27 19:48:21 +0200
+@@ -679,13 +679,7 @@
+ 	memcpy(devices, const_devices,
+ 	       nr_const_devices*sizeof(struct device));
+ 
+-    (void) ((parse(CONF_FILE,1) | 
+-	     parse(LOCAL_CONF_FILE,1) |
+-	     parse(SYS_CONF_FILE,1)) ||
+-	    (parse(OLD_CONF_FILE,1) | 
+-	     parse(OLD_LOCAL_CONF_FILE,1)));
+-    /* the old-name configuration files only get executed if none of the
+-     * new-name config files were used */
++    (void) parse(SYS_CONF_FILE, 1);
+ 
+     homedir = get_homedir();
+     if ( homedir ){
+Index: mdel.c
+--- mdel.c.orig	2005-02-13 15:49:22 +0100
++++ mdel.c	2006-03-27 19:43:36 +0200
+@@ -125,7 +125,7 @@
+ 	fprintf(stderr, 
+ 		"Mtools version %s, dated %s\n", mversion, mdate);
+ 	fprintf(stderr, 
+-		"Usage: %s [-v] msdosfile [msdosfiles...]", progname);
++		"Usage: %s [-v] msdosfile [msdosfiles...]\n", progname);
+ 	exit(1);
+ }
+ 

@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      3.9.10
-Release:      20050303
+Release:      20060327
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
+Patch0:       mtools.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,12 +62,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/mtools \
         --without-x
     %{l_make} %{l_mflags -O}
 
@@ -78,7 +81,14 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mtools
+    %{l_shtool} install -c -m 644 \
+        -e '1,3d' \
+        mtools.conf $RPM_BUILD_ROOT%{l_prefix}/etc/mtools/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/mtools/*'
 
 %files -f files
 
