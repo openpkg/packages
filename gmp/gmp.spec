@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Algorithm
 License:      LGPL
-Version:      4.1.4
-Release:      20051016
+Version:      4.2
+Release:      20060327
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
+        --enable-cxx \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
