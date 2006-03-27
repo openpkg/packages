@@ -38,7 +38,7 @@
 %define       V_ipc_filter          0.001
 %define       V_file_tail           0.99.3
 %define       V_freezethaw          0.43
-%define       V_authen_sasl         2.09
+%define       V_authen_sasl         2.10
 %define       V_weakref             0.01
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.05
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060326
+Release:      20060327
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
@@ -241,7 +241,7 @@ AutoReqProv:  no
     prog perl-sys:IO = {
         version   = %{V_io}
         url       = http://www.cpan.org/modules/by-module/IO/
-        regex     = IO-(__VER__)\.tar\.gz
+        regex     = \bIO-(__VER__)\.tar\.gz
     }
     prog perl-sys:IO-All = {
         version   = %{V_io_all}
