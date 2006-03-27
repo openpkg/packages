@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060326
+Release:      20060327
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Date/TimeDate-%{V_time_date}.tar.gz
@@ -136,12 +136,12 @@ AutoReqProv:  no
     prog perl-time:DateTime = {
         version   = %{V_datetime}
         url       = http://www.cpan.org/modules/by-module/DateTime/
-        regex     = DateTime-(__VER__)\.tar\.gz
+        regex     = DateTime-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-time:DateTime-TimeZone = {
         version   = %{V_datetime_timezone}
         url       = http://www.cpan.org/modules/by-module/DateTime/
-        regex     = DateTime-TimeZone-(__VER__)\.tar\.gz
+        regex     = DateTime-TimeZone-(\d+\.\d\d)\.tar\.gz
     }
 
 %prep
