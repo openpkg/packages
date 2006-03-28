@@ -30,7 +30,7 @@
 %define       V_pysqlite       2.1.3
 %define       V_psycopg2       2.0b8
 %define       V_dcoracle2      1.2
-%define       V_mysql_python   1.2.1c7
+%define       V_mysql_python   1.2.1c8
 
 #   package information
 Name:         python-db
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060307
+Release:      20060328
 
 #   package options
 %option       with_sqlite     yes
