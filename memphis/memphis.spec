@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      1.6
-Release:      20040207
+Version:      1.9
+Release:      20060328
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz
@@ -83,7 +83,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         libmemphis.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        doc/*.ps $RPM_BUILD_ROOT%{l_prefix}/share/memphis/
+        doc/*.pdf $RPM_BUILD_ROOT%{l_prefix}/share/memphis/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
