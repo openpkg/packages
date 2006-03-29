@@ -25,18 +25,18 @@
 #   package information
 Name:         ragel
 Summary:      Ragel State Machine Compiler
-URL:          http://www.elude.ca/ragel/
+URL:          http://www.cs.queensu.ca/home/thurston/ragel/
 Vendor:       Adrian Thurston
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      5.4
-Release:      20060313
+Version:      5.5
+Release:      20060329
 
 #   list of sources
-Source0:      http://www.elude.ca/ragel/ragel-%{version}.tar.gz
+Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz
 Patch0:       ragel.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog ragel = {
         version   = %{version}
-        url       = http://www.essemage.com/ragel/
+        url       = http://www.cs.queensu.ca/home/thurston/ragel/
         regex     = ragel-(__VER__)\.tar\.gz
     }
 
