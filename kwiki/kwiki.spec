@@ -105,7 +105,7 @@
 %define       V_kwiki_keywords              0.14
 %define       V_kwiki_blog                  0.10
 %define       V_kwiki_listpages             0.11
-%define       V_kwiki_printerfriendly       0.12
+%define       V_kwiki_printerfriendly       0.13
 %define       V_kwiki_username_cookie       0.01
 
 #   package information
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20060324
+Release:      20060329
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
