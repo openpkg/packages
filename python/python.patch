@@ -1,6 +1,6 @@
 Index: Include/pyport.h
---- Include/pyport.h.orig	2004-09-23 21:11:21.000000000 +0200
-+++ Include/pyport.h	2005-08-04 05:58:11.804844000 +0200
+--- Include/pyport.h.orig	2005-09-14 19:54:39 +0200
++++ Include/pyport.h	2006-03-30 08:26:07 +0200
 @@ -251,8 +251,12 @@
   * config to #define Py_HUGE_VAL to something that works on your platform.
   */
@@ -14,15 +14,3 @@ Index: Include/pyport.h
  
  /* Py_OVERFLOWED(X)
   * Return 1 iff a libm function overflowed.  Set errno to 0 before calling
-Index: configure
---- configure.orig	2005-08-04 05:58:11.943306000 +0200
-+++ configure	2005-08-04 05:59:12.634748000 +0200
-@@ -1524,7 +1524,7 @@
-   # On Solaris w/ g++ it appears that _XOPEN_SOURCE has to be
-   # defined precisely as g++ defines it
-   case $ac_sys_system/$ac_sys_release in
--    SunOS/5.8|SunOS/5.9)
-+    SunOS/5.8|SunOS/5.9|SunOS/5.10)
- 
- cat >>confdefs.h <<\_ACEOF
- #define _XOPEN_SOURCE 500
