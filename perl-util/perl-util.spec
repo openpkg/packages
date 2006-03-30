@@ -88,7 +88,7 @@
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.00
 %define       V_data_page_pageset        1.02
-%define       V_want                     0.09
+%define       V_want                     0.10
 
 #   package information
 Name:         perl-util
@@ -101,7 +101,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060326
+Release:      20060330
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
