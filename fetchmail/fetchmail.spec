@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 6.3.2
-%define       V_opkg 6.3.2
+%define       V_dist 6.3.3
+%define       V_opkg 6.3.3
 
 #   package information
 Name:         fetchmail
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060123
+Release:      20060331
 
 #   package options
 %option       with_conf  no
