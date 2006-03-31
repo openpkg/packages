@@ -845,8 +845,8 @@ AutoReqProv:  no
 
     #   install administration helper script
     ( echo "#!/bin/sh"
-      echo "cd %{l_prefix}/var/kwiki && \\ "
-      echo "%{l_prefix}/bin/kwiki -update_all && \\ "
+      echo "cd %{l_prefix}/var/kwiki && \\%nil"
+      echo "%{l_prefix}/bin/kwiki -update_all && \\%nil"
       echo "chown -R %{l_nusr}:%{l_ngrp} %{l_prefix}/var/kwiki/*"
     ) >kwiki-update
     %{l_shtool} install -c -m 755 \
