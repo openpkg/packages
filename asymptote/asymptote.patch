@@ -1,0 +1,57 @@
+Index: Makefile.in
+--- Makefile.in.orig	2006-03-10 20:19:57 +0100
++++ Makefile.in	2006-03-31 13:08:05 +0200
+@@ -20,8 +20,8 @@
+ NAME = asy
+ XNAME = x$(NAME)
+ 
+-CXX = @CXX@ -Wall -ansi
+-CC = @CC@ -Wall -ansi
++CXX = @CXX@ @CPPFLAGS@ @CXXFLAGS@
++CC = @CC@ @CPPFLAGS@ @CFLAGS@
+ MAKEDEPEND = $(OPTS) -O0 -M -DDEPEND
+ BISON = bison
+ LEX = @LEX@
+@@ -88,9 +88,9 @@
+ 
+ install: install-asy install-man
+ 
+-install-all: install-asy install-doc
++install-all: install-asy
+ 
+-install-asy: asy
++install-asy:
+ 	${INSTALL} -d $(bindir) $(asydir) $(exampledir) $(animationsdir)
+ 	-${INSTALL} -d $(latexdir)
+ 	${INSTALL} -s $(NAME) $(bindir)
+@@ -100,7 +100,6 @@
+ 		doc/*.asy doc/*.csv doc/*.dat doc/latexusage.tex $(exampledir)
+ 	${INSTALL} -m644 examples/animations/*.asy $(animationsdir)
+ 	-${INSTALL} -m644 doc/asymptote.sty $(latexdir)
+-	-texhash
+ 
+ install-doc: doc
+ 	cd doc; $(MAKE) install
+Index: doc/Makefile
+--- doc/Makefile.orig	2005-11-16 09:36:10 +0100
++++ doc/Makefile	2006-03-31 13:08:45 +0200
+@@ -4,7 +4,7 @@
+ 
+ doc:	asymptote.dvi asymptote.info html man
+ 
+-man:	asymptote.pdf
++man:
+ 
+ %.png:	%.asy
+ 	../asy -f png $<
+@@ -51,9 +51,8 @@
+ 	rm -f asymptote.{aux,cp,cps,dvi,fn,info,ky,log,pg,pdf,toc,tp,vr}
+ 	rm -rf asymptote
+ 
+-install-man: man
++install-man:
+ 	${INSTALL} -d $(docdir) $(mandir)/man1
+-	${INSTALL} -m 644 asymptote.pdf $(docdir)
+ 	${INSTALL} -m 644 $(MANFILES) $(mandir)/man1
+ 
+ install: doc install-man
