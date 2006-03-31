@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      4.24
-Release:      20060209
+Release:      20060331
 
 #   package options
 %option       with_pam  no
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog xscreensaver = {
         version   = %{version}
         url       = http://www.jwz.org/xscreensaver/download.html
-        regex     = xscreensaver-(__VER__)\.tar\.gz
+        regex     = xscreensaver-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
