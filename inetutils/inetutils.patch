@@ -128,3 +128,25 @@ Index: ftp/ftp_var.h
  
  FTP_EXTERN int macnum;			/* number of defined macros */
  FTP_EXTERN struct macel macros[16];
+--- libinetutils/revoke.c.orig	2006-03-30 16:00:38.000000000 -0500
++++ libinetutils/revoke.c	2006-03-30 16:00:44.000000000 -0500
+@@ -10,6 +10,14 @@
+ extern int errno;
+ #endif
+ 
++#ifdef __linux__
++#include <linux/version.h>
++#if LINUX_VERSION_CODE < KERNEL_VERSION(2, 6, 0)
++#define NO_REVOKE 1
++#endif
++#endif
++
++#ifndef NO_REVOKE
+ int
+ revoke (char *path)
+ {
+@@ -21,3 +29,4 @@
+ #endif
+   return -1;
+ }
++#endif
