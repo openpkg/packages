@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Development
 License:      GPL
-Version:      3.80
-Release:      20050726
+Version:      3.81
+Release:      20060401
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
