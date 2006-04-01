@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl                     5.8.8
 %define       V_devel_callstack          0.19
-%define       V_devel_stacktrace         1.12
+%define       V_devel_stacktrace         1.13
 %define       V_devel_size               0.64
 %define       V_devel_size_report        0.10
 %define       V_devel_trace              0.10
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060401
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Devel/Devel-CallStack-%{V_devel_callstack}.tar.gz
