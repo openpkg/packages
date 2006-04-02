@@ -1,0 +1,24 @@
+Index: Makefile.in
+--- Makefile.in.orig	2006-03-22 15:04:25 +0100
++++ Makefile.in	2006-04-02 13:33:44 +0200
+@@ -57,8 +57,6 @@
+ 		$(includedir)/xcurses/curspriv.h
+ 	$(INSTALL) -c -m 644 $(pdcursesdir)/libXCurses.a $(libdir)/libXCurses.a
+ 	-$(RANLIB) $(libdir)/libXCurses.a
+-	-$(INSTALL) -c -m 755 $(pdcursesdir)/$(SHLPRE)$(SHLFILE)$(SHLPST) \
+-		$(libdir)/$(SHLPRE)$(SHLFILE)$(SHLPST)
+ 	$(INSTALL) -c -m 644 $(paneldir)/libpanel.a $(libdir)/libXpanel.a
+ 	-$(RANLIB) $(libdir)/libXpanel.a
+ 	$(INSTALL) -c -m 755 ./xcurses-config $(bindir)/xcurses-config
+Index: pdcurses/Makefile.in
+--- pdcurses/Makefile.in.orig	2006-03-27 19:09:49 +0200
++++ pdcurses/Makefile.in	2006-04-02 13:33:13 +0200
+@@ -58,7 +58,7 @@
+ SHLFILE = XCurses
+ 
+ ################################################################################
+-all :	$(LIBRARIES) $(SHL_TARGETS)
++all :	$(LIBRARIES)
+ 
+ install :
+ 	echo Does nothing at the moment
