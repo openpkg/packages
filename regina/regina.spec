@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.3
-Release:      20040706
+Release:      20060402
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://osdn.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -64,7 +64,7 @@ AutoReqProv:  no
     %setup -q -n Regina-%{version}
 
 %build
-    CC="%{l_cc}" \
+    CC="gcc" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
