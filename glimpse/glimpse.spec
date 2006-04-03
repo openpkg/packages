@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      Non-Profit
-Version:      4.18.2
-Release:      20060204
+Version:      4.18.5
+Release:      20060403
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
