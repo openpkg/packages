@@ -32,17 +32,17 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      1.4.2.2
-Release:      20060309
+Version:      1.4.3
+Release:      20060403
 
 #   package options
+%option       with_curl  no
 %option       with_idea  no
 %option       with_ldap  no
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
 Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
-Patch0:       gnupg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,6 +51,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, bzip2, readline
 PreReq:       zlib, bzip2, readline
+%if "%{with_curl}" == "yes"
+BuildPreReq:  curl, openssl
+PreReq:       curl, openssl
+%endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
@@ -75,7 +79,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 %if "%{with_idea}" == "yes"
     %{l_gzip} -d -c %{SOURCE idea.c.gz} >cipher/idea.c
 %endif
@@ -87,8 +90,11 @@ AutoReqProv:  no
         rc=0; %{l_cc} -o dummy dummy.c -l$lib >/dev/null 2>&1 || rc=1
         if [ $rc -eq 0 ]; then LIBS="$LIBS -l$lib"; break; fi
     done
-%if "%{with_ldap}" == "yes"
+%if "%{with_ldap}" == "yes" || "%{with_curl}" == "yes"
     LIBS="$LIBS -lssl -lcrypto"
+%endif
+%if "%{with_curl}" == "yes"
+    LIBS="$LIBS -lz"
 %endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -100,8 +106,14 @@ AutoReqProv:  no
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
         --with-readline=%{l_prefix} \
+%if "%{with_curl}" == "yes"
+        --with-libcurl=%{l_prefix} \
+%else
+        --without-libcurl \
+%endif
         --enable-exec \
         --enable-keyserver-helpers \
+        --with-mailprog="%{l_prefix}/sbin/sendmail" \
 %if "%{with_ldap}" == "yes"
         --enable-ldap \
 %else
