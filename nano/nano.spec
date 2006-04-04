@@ -28,7 +28,7 @@
 
 #   package information
 Name:         nano
-Summary:      GNU clone of the PICO text editor
+Summary:      GNU Clone of the PICO Text Editor
 URL:          http://www.nano-editor.org/
 Vendor:       Chris Allegretta
 Packager:     OpenPKG
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060331
+Release:      20060404
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog nano = {
         version   = %{version}
-        url       = http://www.nano-editor.org/download.html
+        url       = http://www.nano-editor.org/download.php
         regex     = nano-(__VER__)\.tar\.gz
     }
 
