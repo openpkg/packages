@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      1.0.1
-Release:      20050926
+Release:      20060404
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog boxes = {
         version   = %{version}
-        url       = http://boxes.thomasjensen.com/download/
+        url       = http://boxes.thomasjensen.com/download.shtml
         regex     = boxes-(__VER__)\.src\.tar.gz
     }
 
