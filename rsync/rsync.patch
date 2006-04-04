@@ -1,6 +1,27 @@
+Index: clientserver.c
+--- clientserver.c.orig	2006-02-24 02:56:26 +0100
++++ clientserver.c	2006-04-04 09:29:20 +0200
+@@ -733,8 +733,6 @@
+ 	char *host = client_name(f_in);
+ 	int i;
+ 
+-	rprintf(FLOG, "connect from %s (%s)\n", host, addr);
+-
+ 	io_set_sock_fds(f_in, f_out);
+ 
+ 	if (!lp_load(config_file, 0))
+@@ -742,6 +740,8 @@
+ 
+ 	log_init();
+ 
++	rprintf(FLOG, "connect from %s (%s)\n", host, addr);
++
+ 	if (!am_server) {
+ 		set_socket_options(f_in, "SO_KEEPALIVE");
+ 		if (sockopts)
 Index: compat.c
 --- compat.c.orig	2006-02-24 17:43:44 +0100
-+++ compat.c	2006-03-12 10:05:18 +0100
++++ compat.c	2006-04-04 09:29:20 +0200
 @@ -57,19 +57,21 @@
  		rprintf(FINFO, "(%s) Protocol versions: remote=%d, negotiated=%d\n",
  			am_server? "Server" : "Client", remote_protocol, protocol_version);
@@ -32,7 +53,7 @@ Index: compat.c
  	if (protocol_version > PROTOCOL_VERSION) {
 Index: rsync.h
 --- rsync.h.orig	2006-02-27 22:11:56 +0100
-+++ rsync.h	2006-03-12 10:05:18 +0100
++++ rsync.h	2006-04-04 09:29:20 +0200
 @@ -85,9 +85,12 @@
   * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
   * MAX_PROTOCOL_VERSION. */
