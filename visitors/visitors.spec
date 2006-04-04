@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.61
-Release:      20051027
+Version:      0.7
+Release:      20060404
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
@@ -60,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n visitors_%{version}
-    %{l_gzip} -d visitors.1.gz
 
 %build
     %{l_make} %{l_mflags -O} \
