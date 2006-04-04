@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      0.8
-Release:      20040207
+Version:      20060330
+Release:      20060404
 
 #   list of sources
-Source0:      http://accent.compilertools.net/accent-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/accent-%{version}.tar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,30 +55,31 @@ AutoReqProv:  no
 %track
     prog accent = {
         version   = %{version}
-        url       = http://accent.compilertools.net/distribution.html
-        regex     = accent-(__VER__)\.tar\.gz
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/
+        regex     = accent-(__VER__)\.tar
     }
 
 %prep
-    %setup -q
+    %setup -q -n accent
     %{l_shtool} subst -e 's;CC=cc;CC="%{l_cc} %{l_cflags -O}";' accent/build
-    %{l_shtool} subst -e 's;CC=.*;CC="%{l_cc} %{l_cflags -O} -c";' art/build
 
 %build
     ( cd accent && ./build ) || exit $?
-    ( cd art    && ./build ) || exit $?
-    ar cr libaccent.a art/art.o
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/share/accent
     %{l_shtool} install -c -s -m 755 \
         accent/accent $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 \
-        libaccent.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} install -c -m 644 \
+        *.html amber/amber.c entire/entire.c \
+        $RPM_BUILD_ROOT%{l_prefix}/share/accent/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/accent/*.html'
 
 %files -f files
 
