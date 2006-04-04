@@ -22,21 +22,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major   3.2.5
+%define       V_minor   5
+
 #   package information
 Name:         xfig
 Summary:      Interactive Drawing Tool
-URL:          http://www.xfig.org/
+URL:          http://xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
-Version:      3.2.4
-Release:      20050224
+Version:      %{V_major}a%{V_minor}
+Release:      20060404
 
 #   list of sources
-Source0:      http://www.xfig.org/xfigdist/xfig.%{version}.code_only.tar.gz
+Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/xfig.%{V_major}-alpha%{V_minor}.code_only.tar.gz
 Source1:      xfig.sh
 Patch0:       xfig.patch
 
@@ -59,13 +63,13 @@ AutoReqProv:  no
 
 %track
     prog xfig = {
-        version   = %{version}
-        url       = http://www.xfig.org/xfigdist/
-        regex     = xfig\.(__VER__)\.code_only\.tar\.gz
+        version   = %{V_major}_alpha%{V_minor}
+        url       = http://www.xfig.org/art4.html
+        regex     = xfig\.(__VER__[_-]alpha\d+)\.code_only\.tar\.gz
     }
 
 %prep
-    %setup -q -n xfig.%{version}
+    %setup -q -n xfig.%{V_major}-alpha%{V_minor}
     %patch -p0
 
 %build

@@ -22,29 +22,33 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major   3.2.5
+%define       V_minor   7
+
 #   package information
 Name:         transfig
 Summary:      Translate Fig Format Files
-URL:          http://www.xfig.org/
+URL:          http://xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
-Version:      3.2.4
-Release:      20040920
+Version:      %{V_major}a%{V_minor}
+Release:      20060404
 
 #   list of sources
-Source0:      http://www.xfig.org/xfigdist/transfig.%{version}.tar.gz
+Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/transfig.%{V_major}_alpha%{V_minor}.tar.gz
 Patch0:       transfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
-BuildPreReq:  zlib, jpeg, png, xpm
 PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  zlib, jpeg, png, xpm
 PreReq:       zlib, jpeg, png, xpm
 AutoReq:      no
 AutoReqProv:  no
@@ -55,13 +59,13 @@ AutoReqProv:  no
 
 %track
     prog transfig = {
-        version   = %{version}
-        url       = http://www.xfig.org/xfigdist/
-        regex     = transfig\.(__VER__)\.tar\.gz
+        version   = %{V_major}_alpha%{V_minor}
+        url       = http://www.xfig.org/art4.html
+        regex     = transfig\.(__VER__[_-]alpha\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n transfig.%{version}
+    %setup -q -n transfig.%{V_major}_alpha%{V_minor}
     %patch -p0
 
 %build
