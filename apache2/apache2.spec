@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060216
+Release:      20060404
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -123,9 +123,6 @@ Conflicts:    apache
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 1
 %endif
-    #   incompatible API change in OpenSSL 0.9.8
-    %{l_shtool} subst -e 's,PEM_F_DEF_CALLBACK,PEM_F_PEM_DEF_CALLBACK,g' \
-        `find . -type f | xargs grep -l PEM_F_DEF_CALLBACK`
 
 %build
     #   optionally prepare mod_perl
