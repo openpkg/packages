@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base  3.9.10
+%define       V_patch 20060228b
+
 #   package information
 Name:         mtools
 Summary:      Access MS-DOS disks from Unix without mounting
@@ -32,12 +36,13 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      3.9.10
-Release:      20060327
+Version:      %{V_base}
+Release:      20060404
 
 #   list of sources
-Source0:      http://mtools.linux.lu/mtools-%{version}.tar.gz
-Patch0:       mtools.patch
+Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz
+Patch0:       http://mtools.linux.lu/mtools-%{V_base}-%{V_patch}.diff.gz
+Patch1:       mtools.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,14 +60,20 @@ AutoReqProv:  no
 
 %track
     prog mtools = {
-        version   = %{version}
+        version   = %{V_base}
         url       = http://mtools.linux.lu/download.html
         regex     = mtools-(__VER__)\.tar\.gz
+    }
+    prog mtools:patch = {
+        version   = %{V_patch}
+        url       = http://mtools.linux.lu/download.html
+        regex     = mtools-%{V_base}-(__VER__)\.diff\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
+    %patch -p1 -P 0
+    %patch -p0 -P 1
 
 %build
     CC="%{l_cc}" \
