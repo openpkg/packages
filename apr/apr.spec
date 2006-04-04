@@ -33,10 +33,12 @@ Class:        PLUS
 Group:        System
 License:      Apache
 Version:      1.2.6
-Release:      20060324
+Release:      20060404
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
+Source1:      http://www.apache.org/dist/apr/apr-util-%{version}.tar.gz
+Patch0:       apr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,24 +62,49 @@ Conflicts:    apache2
         url       = http://www.apache.org/dist/apr/
         regex     = apr-(__VER__)\.tar\.gz
     }
+    prog apr:apr-util = {
+        version   = %{version}
+        url       = http://www.apache.org/dist/apr/
+        regex     = apr-util-(__VER__)\.tar\.gz
+    }
 
 %prep
-    %setup -q
+    %setup -q -c
+    %setup -q -D -T -a 1
+    %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/apr \
-        --enable-layout=GNU \
-        --disable-threads \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    ( cd apr-%{version}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --includedir=%{l_prefix}/include/apr \
+          --enable-layout=GNU \
+          --disable-threads \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+    ( cd apr-util-%{version}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --with-apr=`pwd`/../apr-%{version} \
+          --prefix=%{l_prefix} \
+          --includedir=%{l_prefix}/include/apr \
+          --enable-layout=GNU \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ( cd apr-%{version}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+    ( cd apr-util-%{version}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/apr.exp
