@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060403
+Release:      20060404
 
 #   list of sources
 Source0:      http://www.winterdrache.de/freeware/png2ico/data/png2ico-src-%{V_dist}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog png2ico = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.winterdrache.de/freeware/png2ico/
         regex     = png2ico-src-(__VER__)\.tar\.gz
     }
