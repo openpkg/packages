@@ -1,7 +1,7 @@
 Index: amavisd.conf
---- amavisd.conf.orig	2005-06-29 12:26:05.000000000 +0200
-+++ amavisd.conf	2005-08-17 16:51:05.325957000 +0200
-@@ -285,14 +285,14 @@
+--- amavisd.conf.orig	2006-04-03 16:32:25 +0200
++++ amavisd.conf	2006-04-04 08:33:40 +0200
+@@ -295,14 +295,14 @@
  # ### http://www.csupomona.edu/~henson/www/projects/SAVI-Perl/
  # ['Sophos SAVI', \&sophos_savi ],
  
@@ -24,3 +24,15 @@ Index: amavisd.conf
  
  # ### http://www.clamav.net/ and CPAN  (memory-hungry! clamd is preferred)
  # ['Mail::ClamAV', \&ask_clamav, "*", [0], [1], qr/^INFECTED: (.+)/],
+Index: amavislogsumm
+--- amavislogsumm.orig	2006-04-04 08:33:40 +0200
++++ amavislogsumm	2006-04-04 08:33:40 +0200
+@@ -309,7 +309,7 @@
+     if ($spamCount > 0) {
+         printf "\tSPAM : %5.2f\n", ($spamHitSum / $spamCount); 
+     }
+-    if (($timeLineCount - $spamCount) > 0) { 
++    if (($timeLineCount - $spamCount - $unscoredMail) > 0) { 
+         printf "\tHAM  : %5.2f\n", ($noneSpamHitSum / ($timeLineCount - $spamCount - $unscoredMail)); 
+         print "\n";
+     }

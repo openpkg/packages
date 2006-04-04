@@ -22,7 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
-%define       V_amavis  2.3.3
+#   package versions
+%define       V_amavis  2.4.0
 %define       V_logsumm 0.6
 
 #   package information
@@ -36,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20060104
+Release:      20060404
 
 #   package options
 %option       with_milter no
@@ -45,7 +46,6 @@ Release:      20060104
 Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
 Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/amavislogsumm-%{V_logsumm}
 Source2:      rc.amavisd
-Source3:      amavislogsumm-%{V_logsumm}.patch
 Patch0:       amavisd.patch
 
 #   build information
@@ -84,6 +84,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n amavisd-new-%{version}
+    cp %{SOURCE amavislogsumm-%{V_logsumm}} amavislogsumm
     %patch -p0
 
 %build
@@ -166,14 +167,12 @@ AutoReqProv:  no
 
     %{l_shtool} install -c -m 755 \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;g' \
-        %{SOURCE amavislogsumm-%{V_logsumm}} \
+        amavislogsumm \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm
-
-    %{l_patch} $RPM_BUILD_ROOT%{l_prefix}/sbin/amavislogsumm \
-        %{SOURCE amavislogsumm-%{V_logsumm}.patch}
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
+        '%doc %{l_prefix}/share/amavisd/docs/*' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/db' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/tmp' \
