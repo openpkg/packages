@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_gtk         2.8.16
+%define       V_gtk         2.8.17
 %define       V_gtk_major   2.8
 %define       V_glib_major  2.8
 %define       V_pango_major 1.10
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20060316
+Release:      20060408
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
