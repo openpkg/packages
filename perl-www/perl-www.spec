@@ -80,7 +80,7 @@
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
 %define       V_wddx                                  1.02
-%define       V_embperl                               2.1.0
+%define       V_embperl                               2.2.0
 %define       V_net_openid_consumer                   0.12
 %define       V_net_openid_server                     0.10
 
@@ -95,7 +95,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060407
+Release:      20060408
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
