@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  1.0beta2
-%define       V_opkg  1.0b2
+%define       V_dist  1.0rc1
+%define       V_opkg  1.0rc1
 
 #   package information
 Name:         gq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060405
+Release:      20060410
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
