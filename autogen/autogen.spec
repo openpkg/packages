@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      5.8.3
-Release:      20060204
+Version:      5.8.4
+Release:      20060410
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
