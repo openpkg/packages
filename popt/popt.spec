@@ -24,8 +24,8 @@
 
 #   package versions
 %define       V_rpm_class  4.4.x
-%define       V_rpm        4.4.5
-%define       V_popt       1.10.4
+%define       V_rpm        4.4.6
+%define       V_popt       1.10.6
 
 #   package information
 Name:         popt
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        System
 License:      LGPL
 Version:      %{V_popt}
-Release:      20060310
+Release:      20060410
 
 #   list of sources
 Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz
