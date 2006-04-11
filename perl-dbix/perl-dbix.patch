@@ -1,6 +1,6 @@
-Index: DBIx-SearchBuilder-1.40/Makefile.PL
---- DBIx-SearchBuilder-1.40/Makefile.PL.orig	2006-01-04 09:48:34 +0100
-+++ DBIx-SearchBuilder-1.40/Makefile.PL	2006-01-04 10:01:18 +0100
+Index: DBIx-SearchBuilder-1.42/Makefile.PL
+--- DBIx-SearchBuilder-1.42/Makefile.PL.orig	2006-01-04 09:48:34 +0100
++++ DBIx-SearchBuilder-1.42/Makefile.PL	2006-01-04 10:01:18 +0100
 @@ -7,7 +7,7 @@
  requires('Want');
  requires('Encode');
@@ -10,9 +10,9 @@ Index: DBIx-SearchBuilder-1.40/Makefile.PL
  requires('Clone');
  build_requires('Test::More' => 0.52);
  build_requires('DBD::SQLite');
-Index: DBIx-SearchBuilder-1.40/SearchBuilder/Record/Cachable.pm
---- DBIx-SearchBuilder-1.40/SearchBuilder/Record/Cachable.pm.orig	2005-07-15 23:24:29 +0200
-+++ DBIx-SearchBuilder-1.40/SearchBuilder/Record/Cachable.pm	2006-01-04 10:00:29 +0100
+Index: DBIx-SearchBuilder-1.42/SearchBuilder/Record/Cachable.pm
+--- DBIx-SearchBuilder-1.42/SearchBuilder/Record/Cachable.pm.orig	2005-07-15 23:24:29 +0200
++++ DBIx-SearchBuilder-1.42/SearchBuilder/Record/Cachable.pm	2006-01-04 10:00:29 +0100
 @@ -7,7 +7,7 @@
  use DBIx::SearchBuilder::Handle;
  @ISA = qw (DBIx::SearchBuilder::Record);
