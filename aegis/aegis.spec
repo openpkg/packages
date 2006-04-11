@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      4.21
-Release:      20060310
+Version:      4.22
+Release:      20060411
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
