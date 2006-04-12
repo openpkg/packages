@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      3.8.10
-Release:      20060327
+Version:      4.0.0
+Release:      20060412
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
+Patch0:       multitail.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     libs="-lpanel -lncurses -lm"
@@ -78,11 +80,14 @@ AutoReqProv:  no
         *-linux* | *-netbsd* )
             libs="$libs -lutil"
             ;;
+        *-sunos* )
+            libs="$libs -lsocket -lnsl"
+            ;;
     esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} %{l_cppflags ncurses} -DVERSION=\\\"%{version}\\\"" \
-        LDFLAGS="%{l_ldflags} $libs"
+        OPENPKG_CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+        OPENPKG_LDFLAGS="%{l_ldflags} $libs"
 
 %install
     rm -rf $RPM_BUILD_ROOT
