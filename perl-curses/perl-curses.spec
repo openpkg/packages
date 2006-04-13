@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060413
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
@@ -129,11 +129,15 @@ AutoReqProv:  no
       if [ -f hints/c-$hint.h ]; then
           cp hints/c-$hint.h c-config.h
       fi
-      %{l_shtool} subst \
-          -e 's:my $inc;:my $inc = "%{l_cppflags ncurses}";:' \
-          -e 's:my $libs;:my $libs = "%{l_ldflags} -lpanel -lmenu -lform -lncurses";:' \
-          Makefile.PL
     ) || exit $?
+    CURSES_CFLAGS="%{l_cppflags ncurses}" \
+    CURSES_LDFLAGS="%{l_ldflags} -lncurses" \
+    CURSES_PANEL_CFLAGS="%{l_cppflags ncurses}" \
+    CURSES_PANEL_LDFLAGS="%{l_ldflags} -lncurses" \
+    CURSES_MENU_CFLAGS="%{l_cppflags ncurses}" \
+    CURSES_MENU_LDFLAGS="%{l_ldflags} -lncurses" \
+    CURSES_FORM_CFLAGS="%{l_cppflags ncurses}" \
+    CURSES_FORM_LDFLAGS="%{l_ldflags} -lncurses" \
     %{l_prefix}/bin/perl-openpkg -d Curses-%{V_curses} \
         --args "PANELS MENUS FORMS" \
         configure build install
