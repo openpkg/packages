@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  0.1.1.14-alpha
-%define       V_opkg  0.1.1.14
+%define       V_dist  0.1.1.18-rc
+%define       V_opkg  0.1.1.18
 
 #   package information
 Name:         tor
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20060221
+Release:      20060413
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
     prog tor = {
         version   = %{V_dist}
         url       = http://tor.eff.org/dist/
-        regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta))?)\.tar\.gz
+        regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta|rc))?)\.tar\.gz
     }
 
 %prep
