@@ -24,7 +24,7 @@
 
 #   package options
 %define       V_openser  1.0.1
-%define       V_rtpproxy 20060412-063427
+%define       V_rtpproxy 20060413-062855
 
 #   package information
 Name:         openser
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_openser}
-Release:      20060412
+Release:      20060413
 
 #   package options
 %option       with_fsl  yes
