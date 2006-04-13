@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060404
+Release:      20060413
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -60,6 +60,9 @@ Release:      20060404
 Source0:      http://www.apache.org/dist/httpd/httpd-%{V_apache}.tar.gz
 Source1:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 Source2:      rc.apache2
+Source3:      apache2.base
+Source4:      apache2.conf
+Source5:      apache2.sh
 Patch0:       apache2.patch
 
 #   build information
@@ -81,10 +84,6 @@ PreReq:       openssl >= 0.9.8
 BuildPreReq:  openldap, openssl >= 0.9.8
 PreReq:       openldap, openssl >= 0.9.8
 %endif
-%if "%{with_mod_perl}" == "yes"
-BuildPreReq:  perl
-PreReq:       perl
-%endif
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    apache
@@ -100,10 +99,10 @@ Conflicts:    apache
     of users have contributed ideas, code, and documentation to the
     project.
 
-    NOTICE: This is Apache 2.0, a complete work-off of the old Apache
-    1.3 code-base, now based on the Apache Portable Runtime (APR). It
-    is mostly configuration compatible to Apache 1.3, but the C API is
-    completely incompatible.
+    NOTICE: This is Apache 2.2, which is the sucessor of Apache 2.0, a
+    complete work-off of the old Apache 1.3 code-base, now based on the
+    Apache Portable Runtime (APR). It is mostly configuration compatible
+    to Apache 1.3, but the C API is completely incompatible.
 
 %track
     prog apache2 = {
@@ -173,6 +172,7 @@ Conflicts:    apache
           --cache-file=./config.cache \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
+          --with-program-name=apache2 \
           --sysconfdir=%{l_prefix}/etc/apache2 \
           --libexecdir=%{l_prefix}/libexec/apache2 \
           --with-mpm=prefork \
@@ -181,7 +181,7 @@ Conflicts:    apache
           --with-suexec-bin=%{l_prefix}/sbin/suexec \
           --with-suexec-caller=%{with_suexec_caller} \
           --with-suexec-userdir=%{with_suexec_userdir} \
-          --with-suexec-logfile=%{l_prefix}/var/apache/log/suexec.log \
+          --with-suexec-logfile=%{l_prefix}/var/apache2/log/suexec.log \
 %endif
 %if "%{with_mod_deflate}" == "yes"
           --enable-deflate \
@@ -233,22 +233,39 @@ Conflicts:    apache
     ) || exit $?
 
 %install
-    #   install package
+    #   install Apache
     rm -rf $RPM_BUILD_ROOT
     ( cd httpd-%{V_apache}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/apache2.conf
+      rm -fr $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/{extra,original}
     ) || exit $?
-
-    #   adjust configuration
-    %{l_shtool} subst \
-        -e 's;^\(Listen\).*;\1 127.0.0.1:80;' \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/httpd.conf
 
 %if "%{with_shared_core}" == "yes"
     %{l_shtool} subst \
         -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
         $RPM_BUILD_ROOT%{l_prefix}/share/apache2/build/libtool
 %endif
+
+    #   install shell environment script
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+         -e 's;@l_path@;%{l_build_path};' \
+         -e 's;@l_ld_library_path@;%{l_build_ldlp};' \
+         %{SOURCE apache2.sh} \
+         $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/
+
+    #   create default configuration
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@l_hostname@;$l_hostname;g" \
+        -e "s;@l_domainname@;$l_domainname;g" \
+        %{SOURCE apache2.base} \
+        %{SOURCE apache2.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/
+    mv $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/magic \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/mime.magic
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/apache2.d
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -281,7 +298,8 @@ Conflicts:    apache
 %if "%{with_suexec}" == "yes"
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suexec' \
 %endif
-        '%config %{l_prefix}/etc/apache2/*'
+        '%config %{l_prefix}/etc/apache2/*' \
+        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache2/apache2.base'
 
 %files -f files
 

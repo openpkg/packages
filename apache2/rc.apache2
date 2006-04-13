@@ -5,13 +5,13 @@
 
 %config
     apache2_enable="$openpkg_rc_def"
-    apache2_log_files="@l_prefix@/var/apache2/log/access_log"
+    apache2_log_files="@l_prefix@/var/apache2/log/access.log"
     apache2_log_rotsteps="10"
     apache2_log_rotminsize="10M"
     apache2_log_rotcomplevel="9"
     apache2_log_rotprolog="true"
     apache2_log_rotepilog="true"
-    apache2_err_files="@l_prefix@/var/apache2/log/error_log"
+    apache2_err_files="@l_prefix@/var/apache2/log/error.log"
     apache2_err_rotsteps="10"
     apache2_err_rotminsize="1M"
     apache2_err_rotcomplevel="9"
@@ -19,7 +19,7 @@
     apache2_err_rotepilog="true"
 
 %common
-    apache2_pidfile="@l_prefix@/var/apache2/run/httpd.pid"
+    apache2_pidfile="@l_prefix@/var/apache2/run/apache2.pid"
     apache2_signal () {
         [ -f $apache2_pidfile ] && kill -$1 `cat $apache2_pidfile`
     }
@@ -27,7 +27,7 @@
 %status -u @l_susr@ -o
     apache2_usable="no"
     apache2_active="no"
-    @l_prefix@/sbin/apachectl configtest 2>/dev/null && apache2_usable="yes"
+    @l_prefix@/sbin/apache2 -t 2>/dev/null && apache2_usable="yes"
     rcService apache2 enable yes && \
         apache2_signal 0 && apache2_active="yes"
     echo "apache2_enable=\"$apache2_enable\""
@@ -37,18 +37,23 @@
 %start -u @l_susr@
     rcService apache2 enable yes || exit 0
     rcService apache2 active yes && exit 0
-    @l_prefix@/sbin/apachectl start
+    @l_prefix@/sbin/apache2 -k start
 
 %stop -u @l_susr@
     rcService apache2 enable yes || exit 0
     rcService apache2 active no && exit 0
-    @l_prefix@/sbin/apachectl stop
+    @l_prefix@/sbin/apache2 -k stop
     sleep 2
 
 %restart -u @l_susr@
     rcService apache2 enable yes || exit 0
     rcService apache2 active no && exit 0
-    @l_prefix@/sbin/apachectl restart
+    @l_prefix@/sbin/apache2 -k restart
+
+%reload -u @l_susr@
+    rcService apache2 enable yes || exit 0
+    rcService apache2 active no && exit 0
+    @l_prefix@/sbin/apache2 -k graceful
 
 %daily -u @l_susr@
     rcService apache2 enable yes || exit 0
@@ -67,7 +72,7 @@
         -E "$apache2_err_rotepilog; echo 1 >$hintfile" \
         ${apache2_err_files}
     if [ -s $hintfile ]; then
-        @l_prefix@/sbin/apachectl restart
+        @l_prefix@/sbin/apache2 -k graceful
     fi
     rcTmp -k
 
