@@ -51,7 +51,7 @@
 %define       V_crypt_cbc             2.17
 %define       V_crypt_openssl_bignum  0.03
 %define       V_crypt_openssl_dsa     0.13
-%define       V_crypt_openssl_rsa     0.22
+%define       V_crypt_openssl_rsa     0.23
 %define       V_crypt_openssl_random  0.03
 %define       V_crypt_openssl_x509    0.3.1
 %define       V_crypt_rijndael        0.05
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060321
+Release:      20060414
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
