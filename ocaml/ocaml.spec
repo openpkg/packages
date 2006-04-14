@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 3.09
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         ocaml
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060105
+Release:      20060414
 
 #   list of sources
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
