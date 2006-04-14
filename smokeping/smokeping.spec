@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.0.7
-Release:      20060216
+Version:      2.0.8
+Release:      20060414
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     %setup -q
 
     #   clean-up source tree
-    find . -type f -name .#\* -exec rm -f {} \;
+    find . -type f -name '.#*' -exec rm -f {} \;
 
     #   fix paths
     %{l_shtool} subst \
