@@ -1,6 +1,6 @@
-Index: apr-util-1.2.6/crypto/getuuid.c
---- apr-util-1.2.6/crypto/getuuid.c.orig	2005-02-04 21:45:35 +0100
-+++ apr-util-1.2.6/crypto/getuuid.c	2006-04-04 19:49:37 +0200
+Index: apr-util-1.2.7/crypto/getuuid.c
+--- apr-util-1.2.7/crypto/getuuid.c.orig	2005-02-04 21:45:35 +0100
++++ apr-util-1.2.7/crypto/getuuid.c	2006-04-04 19:49:37 +0200
 @@ -131,7 +131,7 @@
  
      /* crap. this isn't crypto quality, but it will be Good Enough */

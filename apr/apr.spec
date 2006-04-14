@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      Apache
-Version:      1.2.6
-Release:      20060404
+Version:      1.2.7
+Release:      20060414
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
