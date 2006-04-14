@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.2
-%define       V_minor 10
+%define       V_minor 11
 
 #   package information
 Name:         gimp
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051228
+Release:      20060414
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
