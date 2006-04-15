@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.3.14
+%define       V_api_c   1.3.15
 %define       V_api_pl  1.27
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      %{V_api_c}
-Release:      20050909
+Release:      20060415
 
 #   package options
 %option       with_perl   no
