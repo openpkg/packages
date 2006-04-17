@@ -1,0 +1,47 @@
+Index: Makefile.in
+--- Makefile.in.orig	2004-11-19 19:23:36 +0100
++++ Makefile.in	2006-04-17 15:32:42 +0200
+@@ -95,7 +95,7 @@
+ 
+ 
+ # Sgrep needs to know its share directory
+-INCLUDES = -DDATADIR="\"${datadir}\""
++INCLUDES = -DDATADIR="\"${sysconfdir}\""
+ 
+ bin_PROGRAMS = sgrep
+ libsgrep_SOURCES = main.c preproc.c common.c parser.c optimize.c pmatch.c \
+@@ -310,20 +310,20 @@
+ dataDATA_INSTALL = $(INSTALL_DATA)
+ install-dataDATA: $(data_DATA)
+ 	@$(NORMAL_INSTALL)
+-	$(mkinstalldirs) $(DESTDIR)$(datadir)
++	$(mkinstalldirs) $(DESTDIR)$(sysconfdir)
+ 	@list='$(data_DATA)'; for p in $$list; do \
+ 	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+ 	  f="`echo $$p | sed -e 's|^.*/||'`"; \
+-	  echo " $(dataDATA_INSTALL) $$d$$p $(DESTDIR)$(datadir)/$$f"; \
+-	  $(dataDATA_INSTALL) $$d$$p $(DESTDIR)$(datadir)/$$f; \
++	  echo " $(dataDATA_INSTALL) $$d$$p $(DESTDIR)$(sysconfdir)/$$f"; \
++	  $(dataDATA_INSTALL) $$d$$p $(DESTDIR)$(sysconfdir)/$$f; \
+ 	done
+ 
+ uninstall-dataDATA:
+ 	@$(NORMAL_UNINSTALL)
+ 	@list='$(data_DATA)'; for p in $$list; do \
+ 	  f="`echo $$p | sed -e 's|^.*/||'`"; \
+-	  echo " rm -f $(DESTDIR)$(datadir)/$$f"; \
+-	  rm -f $(DESTDIR)$(datadir)/$$f; \
++	  echo " rm -f $(DESTDIR)$(sysconfdir)/$$f"; \
++	  rm -f $(DESTDIR)$(sysconfdir)/$$f; \
+ 	done
+ 
+ ETAGS = etags
+@@ -454,7 +454,7 @@
+ all-am: Makefile $(PROGRAMS) $(MANS) $(DATA) config.h all-local
+ 
+ installdirs:
+-	$(mkinstalldirs) $(DESTDIR)$(bindir) $(DESTDIR)$(man1dir) $(DESTDIR)$(datadir)
++	$(mkinstalldirs) $(DESTDIR)$(bindir) $(DESTDIR)$(man1dir) $(DESTDIR)$(sysconfdir)
+ 
+ install: install-am
+ install-exec: install-exec-am
