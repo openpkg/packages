@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060320
+%define       V_openpkg  20060417
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -46,7 +46,7 @@
 %define       V_bzip2    1.0.3
 %define       V_beecrypt 4.1.2
 %define       V_curl     7.15.3
-%define       V_make     3.80
+%define       V_make     3.81
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
 %define       V_tar      1.15.1
@@ -1847,7 +1847,7 @@ Provides:     OpenPKG
                       echo "            type='method'"
                       echo "            name='start'"
                       echo "            exec='${prefix}/etc/rc all start'"
-                      echo "            timeout_seconds='60'>"
+                      echo "            timeout_seconds='180'>"
                       echo "            <method_context>"
                       echo "                <method_credential user='root' group='root' />"
                       echo "            </method_context>"
@@ -1856,7 +1856,7 @@ Provides:     OpenPKG
                       echo "            type='method'"
                       echo "            name='stop'"
                       echo "            exec='${prefix}/etc/rc all stop'"
-                      echo "            timeout_seconds='60'>"
+                      echo "            timeout_seconds='180'>"
                       echo "        </exec_method>"
                       echo "        <property_group name='startd' type='framework'>"
                       echo "            <propval"

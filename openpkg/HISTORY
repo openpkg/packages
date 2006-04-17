@@ -2,6 +2,8 @@
 2006
 ====
 
+20060417 increase Solaris SMF timeout from 60 to 180 seconds
+20060417 upgrade to GNU make 3.81
 20060320 upgrade to cURL 7.15.3
 20060313 upgrade to OSSP uuid 1.4.2
 20060311 upgrade to GNU config 20060310
