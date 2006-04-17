@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.17
-Release:      20060413
+Release:      20060417
 
 #   list of sources
 Source0:      http://www.ex-parrot.com/~pdw/iftop/download/iftop-%{version}.tar.gz
+Patch0:       iftop.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,12 +63,22 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    cf=""
+    lf=""
+    case "%{l_platform -t}" in
+        *-freebsd*) pf=freebsd; cf="-pthread"; lf="" ;;
+        *-linux*)   pf=linux;   cf="-pthread"; lf="" ;;
+        *-hpux*)    pf=hp-11;   cf="-pthread"; lf="" ;;
+        *-sunos*)   pf=solaris; cf="%{l_cppflags ncurses}"; lf="-lpthread" ;;
+        *-aix*)     pf=aix;     cf="-pthread"; lf="" ;;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} $cf" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} $lf" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
