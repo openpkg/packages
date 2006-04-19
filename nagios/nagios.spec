@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_nagios          2.2
-%define       V_nagios_plugins  1.4.2
+%define       V_nagios_plugins  1.4.3
 
 #   package information
 Name:         nagios
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20060408
+Release:      20060419
 
 #   package options
 %option       with_eperl  yes
