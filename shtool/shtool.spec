@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Development
 License:      GPL
-Version:      2.0.5
-Release:      20060207
+Version:      2.0.6
+Release:      20060419
 
 #   package options
 %option       with_shtoolize  yes
