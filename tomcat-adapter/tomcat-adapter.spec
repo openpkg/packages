@@ -31,9 +31,9 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
-License:      Apache Software License 1.1
+License:      Apache Software License 2.0
 Version:      5.5.17
-Release:      20060415
+Release:      20060419
 
 #   package options
 %option       with_eapi  no
@@ -54,7 +54,7 @@ AutoReqProv:  no
 
 %description
     Apache Jakarta Tomcat webserver adapter is a glue code between the
-    Apache HTTO server and Apache Tomcat. This package contains the
+    Apache HTTP server and Apache Tomcat. This package contains the
     mod_jk connector for Apache 1.3 only.
 
 %track
