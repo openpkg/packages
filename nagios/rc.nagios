@@ -65,8 +65,6 @@
 
 %daily -u @l_musr@
     rcService nagios enable yes || exit 0
-
-    #   rotate logfiles
     shtool rotate -f \
         -n ${nagios_nagios_numfiles} -s ${nagios_nagios_minsize} -d \
         -z ${nagios_nagios_complevel} -o @l_musr@ -g @l_mgrp@ -m 644 \

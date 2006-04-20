@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20060419
+Release:      20060420
 
 #   package options
 %option       with_eperl  yes
@@ -135,7 +135,7 @@ AutoReqProv:  no
       PATH_TO_PING="%{l_prefix}/bin/gping" \
       PING_PACKETS_FIRST="yes" \
       PATH_TO_SSH="%{l_prefix}/bin/ssh" \
-      LIBS="-lssl -lcrypto"
+      LIBS="-lssl -lcrypto" \
       ./configure \
           --prefix=%{l_prefix}/libexec/nagios \
           --libexecdir=%{l_prefix}/libexec/nagios \
