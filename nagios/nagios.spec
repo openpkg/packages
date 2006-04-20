@@ -40,7 +40,7 @@ Version:      %{V_nagios}
 Release:      20060420
 
 #   package options
-%option       with_eperl  yes
+%option       with_perl   yes
 %option       with_fsl    yes
 %option       with_ldap   yes
 
@@ -55,12 +55,12 @@ Patch0:       nagios.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, traceroute, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, traceroute, apache, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, apache, MTA
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
-BuildPreReq:  openssl, openssh, coreutils, inetutils, fping
-PreReq:       openssl, openssh, coreutils, inetutils, fping
+BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail
+PreReq:       traceroute, openssl, openssh, coreutils, inetutils, fping, nail
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
@@ -104,7 +104,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs} -lpng -ljpeg" \
+    LIBS="%{l_fsl_libs} -lpng -lz -ljpeg" \
     PATH_TO_TRACEROUTE="%{l_prefix}/sbin/traceroute" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -112,20 +112,25 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/nagios \
         --libexecdir=%{l_prefix}/libexec/nagios \
         --localstatedir=%{l_prefix}/var/nagios \
-        --datadir=%{l_prefix}/web/nagios \
+        --datadir=%{l_prefix}/share/nagios \
         --with-cgiurl=/nagios/cgi \
         --with-htmurl=/nagios \
-        --with-nagios-user=%{l_musr} \
-        --with-nagios-grp=%{l_mgrp} \
+        --with-nagios-user=%{l_rusr} \
+        --with-nagios-group=%{l_rgrp} \
+        --with-command-user=%{l_nusr} \
+        --with-command-group=%{l_ngrp} \
         --with-gd-lib=%{l_prefix}/lib \
         --with-gd-inc=%{l_prefix}/include \
-        --with-lockfile=%{l_prefix}/var/nagios/nagios.pid \
-%if "%{with_eperl}" == "yes"
+        --with-lockfile=%{l_prefix}/var/nagios/run/nagios.pid \
+%if "%{with_perl}" == "yes"
         --enable-embedded-perl \
+        --with-perlcache \
 %endif
         --without-init-dir
-    %{l_make} %{l_mflags} all \
-        GDLIBS="-lgd -lm -lpng -lz -ljpeg"
+    %{l_make} %{l_mflags} all
+    ( cd contrib
+      %{l_make} %{l_mflags} convertcfg
+    ) || exit $?
 
     #   configure and build Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
@@ -142,11 +147,22 @@ AutoReqProv:  no
           --with-openssl=%{l_prefix} \
           --with-df-command=%{l_prefix}/bin/gdf \
           --with-ping-command="%{l_prefix}/bin/gping -n -c %d %s" \
-          --with-nagios-user=%{l_musr} \
-          --with-nagios-group=%{l_mgrp} \
+          --with-nagios-user=%{l_rusr} \
+          --with-nagios-group=%{l_rgrp} \
           --with-cgiurl=/nagios/cgi
-       %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags}
     ) || exit $?
+
+    #   generate Nagios plugin configuration
+    sed -e '1,/These are some example service/d' \
+        <nagios-plugins-%{V_nagios_plugins}/command.cfg \
+        >plugins.txt
+    ./contrib/convertcfg plugins.txt commands | \
+          expand -4 | \
+          sed -e 's;command[{];command {;' -e 's;^ *\};};' -e '/^$/d' | \
+          sed -e 's;%{l_prefix}/libexec/nagios;$USER1$;' | \
+          grep -v '^#' \
+          >>etc/plugins.cfg
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -157,10 +173,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios \
         $RPM_BUILD_ROOT%{l_prefix}/var/nagios/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/nagios/rw
+        $RPM_BUILD_ROOT%{l_prefix}/var/nagios/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/nagios/cmd
 
     #   install Nagios
     %{l_make} install DESTDIR="$RPM_BUILD_ROOT" INSTALL_OPTS="" COMMAND_OPTS=""
+%if "%{with_perl}" == "yes"
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/p1.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/p1.pl
+%endif
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/var/nagios/archives
 
     #   install Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
@@ -187,7 +209,10 @@ AutoReqProv:  no
         %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nagios' \
-        '%config %{l_prefix}/etc/nagios/*'
+        '%config %{l_prefix}/etc/nagios/*' \
+        '%attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'
 
 %files -f files
 
@@ -195,17 +220,45 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} nagios status 2>/dev/null`
-    [ ".$nagios_active" = .yes ] && %{l_rc} nagios restart
+    if [ $1 -eq 1 ]; then
+        #   add hook to Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            ( echo "Include $RPM_INSTALL_PREFIX/etc/nagios/apache.conf"
+            ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -a -i "$RPM_INSTALL_PREFIX:nagios" $apacheconf
+        fi
+
+        #   display final hints on initial installation
+        ( echo "To complete this installation of Nagios please start the"
+          echo "Nagios daemon (backend) Apache webserver (frontend) with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc nagios start"
+          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "After this you can connect to the Nagios frontend via URL"
+          echo "    http://127.0.0.1/nagios/"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
+    if [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} nagios status 2>/dev/null`
+        [ ".$nagios_active" = .yes ] && %{l_rc} nagios restart
+    fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} nagios stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/nagios/log/*.log* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/nagios/status.sav >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   remove hook from Apache configuration
+        apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
+        if [ -f $apacheconf ]; then
+            $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
+                -r -i "$RPM_INSTALL_PREFIX:nagios" $apacheconf
+        fi
+
+        #   before erase, stop service and remove log files
+        %{l_rc} nagios stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/nagios/log/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/nagios/run/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/nagios/cmd/* >/dev/null 2>&1 || true
+    fi
     exit 0
 
