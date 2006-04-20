@@ -42,7 +42,6 @@ Release:      20060420
 #   package options
 %option       with_perl   yes
 %option       with_fsl    yes
-%option       with_ldap   yes
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
@@ -59,12 +58,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, apache, MTA
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
-BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail
-PreReq:       traceroute, openssl, openssh, coreutils, inetutils, fping, nail
-%if "%{with_ldap}" == "yes"
-BuildPreReq:  openldap
-PreReq:       openldap
-%endif
+BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
+PreReq:       traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
@@ -94,10 +89,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;LDAPLIBS=.*-lldap.*;LDAPLIBS="-lldap -llber -lssl -lcrypto";' \
-        -e 's;LDAPINCLUDE=.*-I.*;LDAPINCLUDE="-I/%{l_prefix}/include";' \
-        nagios-plugins-%{V_nagios_plugins}/configure
 
 %build
     #   configure and build Nagios
@@ -128,41 +119,32 @@ AutoReqProv:  no
 %endif
         --without-init-dir
     %{l_make} %{l_mflags} all
-    ( cd contrib
-      %{l_make} %{l_mflags} convertcfg
-    ) || exit $?
 
     #   configure and build Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
+      ( echo "ac_cv_ping_packets_first=yes"
+        echo "ac_cv_ping_has_timeout=no"
+      ) >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-      PATH_TO_PING="%{l_prefix}/bin/gping" \
-      PING_PACKETS_FIRST="yes" \
-      PATH_TO_SSH="%{l_prefix}/bin/ssh" \
       LIBS="-lssl -lcrypto" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix}/libexec/nagios \
           --libexecdir=%{l_prefix}/libexec/nagios \
-          --with-openssl=%{l_prefix} \
-          --with-df-command=%{l_prefix}/bin/gdf \
-          --with-ping-command="%{l_prefix}/bin/gping -n -c %d %s" \
+          --with-cgiurl=/nagios/cgi \
           --with-nagios-user=%{l_rusr} \
           --with-nagios-group=%{l_rgrp} \
-          --with-cgiurl=/nagios/cgi
+          --with-openssl=%{l_prefix} \
+          --with-perl=%{l_prefix} \
+          --with-df-command="%{l_prefix}/bin/gdf" \
+          --with-ping-command="%{l_prefix}/bin/gping -n -c %d %s" \
+          --with-ssh-command="%{l_prefix}/bin/ssh" \
+          --with-snmpget-command="%{l_prefix}/bin/snmpget" \
+          --with-snmpgetnext-command="%{l_prefix}/bin/snmpgetnext"
       %{l_make} %{l_mflags}
     ) || exit $?
-
-    #   generate Nagios plugin configuration
-    sed -e '1,/These are some example service/d' \
-        <nagios-plugins-%{V_nagios_plugins}/command.cfg \
-        >plugins.txt
-    ./contrib/convertcfg plugins.txt commands | \
-          expand -4 | \
-          sed -e 's;command[{];command {;' -e 's;^ *\};};' -e '/^$/d' | \
-          sed -e 's;%{l_prefix}/libexec/nagios;$USER1$;' | \
-          grep -v '^#' \
-          >>etc/plugins.cfg
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -178,16 +160,19 @@ AutoReqProv:  no
 
     #   install Nagios
     %{l_make} install DESTDIR="$RPM_BUILD_ROOT" INSTALL_OPTS="" COMMAND_OPTS=""
-%if "%{with_perl}" == "yes"
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/p1.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/p1.pl
-%endif
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/var/nagios/archives
 
     #   install Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
       %{l_make} install DESTDIR="$RPM_BUILD_ROOT"
     ) || exit $?
+
+    #   post-adjust installation
+%if "%{with_perl}" == "yes"
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/p1.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/p1.pl
+%endif
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/nagios/archives
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/share
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \

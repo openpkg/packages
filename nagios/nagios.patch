@@ -1,6 +1,6 @@
 Index: base/logging.c
 --- base/logging.c.orig	2005-12-13 01:42:45 +0100
-+++ base/logging.c	2006-04-20 09:45:56 +0200
++++ base/logging.c	2006-04-20 20:13:22 +0200
 @@ -208,6 +208,7 @@
  
  /* write something to the syslog facility */
@@ -22,3 +22,35 @@ Index: base/logging.c
  	/* write the buffer to the syslog facility */
  	syslog(LOG_USER|LOG_INFO,"%s",buffer);
  
+Index: nagios-plugins-1.4.3/configure
+--- nagios-plugins-1.4.3/configure.orig	2006-04-19 05:52:19 +0200
++++ nagios-plugins-1.4.3/configure	2006-04-20 20:14:05 +0200
+@@ -25122,8 +25122,8 @@
+ fi
+ 
+ if test "$ac_cv_lib_ldap_main" = "yes"; then
+-  LDAPLIBS="-lldap -llber"\
+-  LDAPINCLUDE="-I/usr/include/ldap"
++  LDAPLIBS="-lldap -llber -lssl -lcrypto"
++  LDAPINCLUDE="-I$prefix/include"
+ 
+ 
+ 
+@@ -29844,17 +29844,10 @@
+ 
+ echo "$as_me:$LINENO: checking for ICMP ping syntax" >&5
+ echo $ECHO_N "checking for ICMP ping syntax... $ECHO_C" >&6
+-ac_cv_ping_packets_first=no
+-ac_cv_ping_has_timeout=no
+ if test -n "$with_ping_command"
+ then
+ 	echo "$as_me:$LINENO: result: (command-line) $with_ping_command" >&5
+ echo "${ECHO_T}(command-line) $with_ping_command" >&6
+-	if test -n "$ac_cv_ping_packets_first"
+-	then
+-		ac_cv_ping_packets_first=yes
+-		ac_cv_ping_has_timeout=yes
+-	fi
+ 
+ elif [ "z$ac_cv_uname_s" = "zUnixWare" ] && \
+ 	$PATH_TO_PING -n -s 127.0.0.1 56 1 2>/dev/null | \
