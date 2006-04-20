@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.21
-Release:      20060311
+Release:      20060420
 
 #   package options
 %option       with_fsl        yes
@@ -48,7 +48,6 @@ Release:      20060311
 Source0:      ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-%{version}.tar.gz
 Source1:      rc.pureftpd
 Source2:      fsl.pureftpd
-Patch0:       pureftpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -98,7 +97,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pure-ftpd-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
