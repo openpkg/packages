@@ -59,7 +59,7 @@
 %define       V_crypt_ciphersaber     1.00
 %define       V_crypt_dh              0.06
 %define       V_digest_crc            0.10
-%define       V_string_crc32          1.3
+%define       V_string_crc32          1.4
 %define       V_data_uuid             0.14
 
 #   package information
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060414
+Release:      20060421
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
