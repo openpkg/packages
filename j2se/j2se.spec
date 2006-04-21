@@ -32,7 +32,7 @@
 #   package information
 Name:         j2se
 Summary:      Java 2 Platform, Standard Edition (J2SE)
-URL:          http://java.sun.com/j2se/
+URL:          http://java.sun.com/javase/
 Vendor:       Sun Microsystems, Inc.
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20051206
+Release:      20060421
 
 #   package options
 %option       with_demo     no
@@ -109,7 +109,7 @@ Conflicts:    j2se14
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="jdk%{V_filesys}"
             ;;
-        sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
+        sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-solaris-sparc.sh}"
             pkgfile2="%{SOURCE jdk-%{V_sunjava}-solaris-sparcv9.sh}"
             pkgdir="jdk%{V_filesys}"
@@ -140,7 +140,7 @@ Conflicts:    j2se14
             i?86-linux2.[2-6]* | i?86-freebsd[456]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
-            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
+            sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
                 echo "yes" | sh $pkgfile1 >COPYING.32 && \
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
@@ -165,7 +165,7 @@ Conflicts:    j2se14
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jre/bin
         find . -type f -print | xargs chmod u+w
         case "%{l_platform -t}" in
-            sun4u-sunos5.[6-9]* | sun4u-sunos5.10 )
+            sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/bin/sparcv9
                 find . -type f -print | xargs chmod u+w
                 cd $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/jre/bin/sparcv9
