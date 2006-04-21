@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_nagios}
-Release:      20060420
+Release:      20060421
 
 #   package options
 %option       with_perl   yes
