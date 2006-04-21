@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20040207
+Release:      20060421
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
@@ -54,6 +54,7 @@ AutoReqProv:  no
 
 %track
     prog dlint = {
+        comment   = "rse: domtools.com is no longer active?"
         version   = %{version}
         url       = http://www.domtools.com/pub/
         regex     = dlint(__VER__)\.tar\.gz
