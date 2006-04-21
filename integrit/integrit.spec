@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 3
-%define       V_minor 05
+%define       V_major 4
+%define       V_minor 0
 
 #   package information
 Name:         integrit
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050915
+Release:      20060421
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz
