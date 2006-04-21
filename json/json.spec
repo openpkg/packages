@@ -24,7 +24,8 @@
 
 #   package version
 %define       V_api_c   0.6
-%define       V_api_pl  1.05
+%define       V_api_pl1 1.05
+%define       V_api_pl2 0.01
 %define       V_api_js  20060310
 %define       V_draft   01
 
@@ -38,14 +39,15 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Open Source
-Version:      20060310
-Release:      20060310
+Version:      20060421
+Release:      20060421
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
-Source1:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl}.tar.gz
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/json-%{V_api_js}.js
-Source3:      http://www.json.org/draft-crockford-jsonorg-json-%{V_draft}.txt
+Source1:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl1}.tar.gz
+Source2:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-PC-%{V_api_pl2}.tar.gz
+Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/json-%{V_api_js}.js
+Source4:      http://www.json.org/draft-crockford-jsonorg-json-%{V_draft}.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,10 +73,15 @@ AutoReqProv:  no
         url       = http://oss.metaparadigm.com/json-c/
         regex     = json-c-(__VER__)\.tar\.gz
     }
-    prog json:json-pl = {
-        version   = %{V_api_pl}
+    prog json:json-pl1 = {
+        version   = %{V_api_pl1}
         url       = http://www.cpan.org/authors/id/M/MA/MAKAMAKA/
         regex     = JSON-(__VER__)\.tar\.gz
+    }
+    prog json:json-pl2 = {
+        version   = %{V_api_pl2}
+        url       = http://www.cpan.org/authors/id/M/MA/MAKAMAKA/
+        regex     = JSON-PC-(__VER__)\.tar\.gz
     }
     prog json:json-js = {
         version   = %{V_api_js}
@@ -85,6 +92,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
     ( cd json-c-%{V_api_c}
@@ -96,7 +104,8 @@ AutoReqProv:  no
       %{l_make} %{l_mflags -O}
     ) || exit $?
     %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d JSON-%{V_api_pl} configure build
+    %{l_prefix}/bin/perl-openpkg -d JSON-%{V_api_pl1} configure build
+    %{l_prefix}/bin/perl-openpkg -d JSON-PC-%{V_api_pl2} configure build
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -111,7 +120,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE draft-crockford-jsonorg-json-%{V_draft}.txt} \
         $RPM_BUILD_ROOT%{l_prefix}/share/json/json.txt
-    %{l_prefix}/bin/perl-openpkg -d JSON-%{V_api_pl} install
+    %{l_prefix}/bin/perl-openpkg -d JSON-%{V_api_pl1} install
+    %{l_prefix}/bin/perl-openpkg -d JSON-PC-%{V_api_pl2} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files`
