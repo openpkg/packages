@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060417
+Release:      20060421
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -122,6 +122,8 @@ AutoReqProv:  no
         regex     = Module-CoreList-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Info = {
+        disabled
+        comment   = "rse: disappeared from CPAN?"
         version   = %{V_module_info}
         url       = http://www.cpan.org/modules/by-module/Module/
         regex     = Module-Info-(__VER__)\.tar\.gz
