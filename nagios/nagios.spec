@@ -35,7 +35,7 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
-License:      GNU
+License:      GPL
 Version:      %{V_nagios}
 Release:      20060421
 
