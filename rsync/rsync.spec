@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.7
-Release:      20060404
+Version:      2.6.8
+Release:      20060422
 
 #   package options
 %option       with_lastmatch  no
