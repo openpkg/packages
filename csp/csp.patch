@@ -1,17 +1,6 @@
-Index: CSP.pm
---- CSP.pm.orig	2005-09-22 18:02:58 +0200
-+++ CSP.pm	2005-12-01 20:17:55 +0100
-@@ -151,7 +151,6 @@
- 		my $expr = $1;
- 		
- 		$expr =~ s/%{([A-Za-z0-9_\.]+)}/\$vars->{$1}/g;
--	        warn "EXPR: \"".$expr."\"\n";
- 		my $result = eval $expr;
- 		$self->die("$@") if $@;
- 		$ctx->push($result);
 Index: ca/etc/extensions.conf
---- ca/etc/extensions.conf.orig	2005-09-22 18:12:05 +0200
-+++ ca/etc/extensions.conf	2005-12-01 20:17:41 +0100
+--- ca/etc/extensions.conf.orig	2006-04-21 09:15:26 +0200
++++ ca/etc/extensions.conf	2006-04-22 08:35:39 +0200
 @@ -75,11 +75,10 @@
  [certpolicy]
  
@@ -26,8 +15,8 @@ Index: ca/etc/extensions.conf
 +explicitText            = "Limited Liability, see http://ca.example.com/CP"
  
 Index: csp
---- csp.orig	2005-06-02 18:40:20 +0200
-+++ csp	2005-12-01 20:17:41 +0100
+--- csp.orig	2006-04-21 09:18:10 +0200
++++ csp	2006-04-22 08:35:39 +0200
 @@ -1,9 +1,14 @@
 -#!/usr/bin/perl
 +#!@l_prefix@/bin/perl
@@ -45,7 +34,7 @@ Index: csp
  
  sub list_csp
    {
-@@ -175,6 +180,9 @@
+@@ -176,6 +181,9 @@
  
  my $home = $ENV{CSPHOME} || 'ca';
  
