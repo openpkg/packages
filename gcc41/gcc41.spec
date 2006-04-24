@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060309
+Release:      20060424
 
 #   package options
 %option       with_cxx       yes
@@ -212,8 +212,8 @@ Provides:     gcc = %{version}-%{release}
     l_cflags="$l_cflags -O"
     l_boot_cflags="$l_boot_cflags -O2 -fomit-frame-pointer"
     case "%{l_platform -t}" in
-        *i?86-*  ) l_boot_cflags="$l_boot_cflags -mtune=pentium3" ;;
-        *sun4u-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"       ;;
+        *i?86-*     ) l_boot_cflags="$l_boot_cflags -mtune=pentium3" ;;
+        *sun4[uv]-* ) l_boot_cflags="$l_boot_cflags -mtune=v9"       ;;
     esac
     l_libcxxflags="$l_libcxxflags -O2 -fno-implicit-templates"
 %else
