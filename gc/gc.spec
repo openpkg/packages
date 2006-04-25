@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT-style
 Version:      6.7
-Release:      20060304
+Release:      20060425
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
@@ -91,6 +91,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/gc/gc.man \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3/gc.3
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/gc/README.*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/gc/*'
