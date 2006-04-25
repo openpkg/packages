@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      1.03
-Release:      20060331
+Version:      1.04
+Release:      20060425
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/asymptote/asymptote-%{version}.tar.gz
