@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060421
+Release:      20060425
 
 #   package options
 %option       with_perl   yes
@@ -197,7 +197,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/nagios/*' \
         '%attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*' \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'
+        '%attr(-,%{l_rusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'
 
 %files -f files
 
@@ -221,6 +221,10 @@ AutoReqProv:  no
           echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
           echo "After this you can connect to the Nagios frontend via URL"
           echo "    http://127.0.0.1/nagios/"
+          echo "and login with username \"nagios\" and password \"nagios\"."
+          echo "You can change the password with:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/htpasswd \\ "
+          echo "      $RPM_INSTALL_PREFIX/etc/nagios/apache.passwd nagios"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
