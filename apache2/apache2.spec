@@ -256,7 +256,7 @@ Conflicts:    apache
       #   are not acceptable
       if ! grep '^MPM_NAME = %{with_mpm}$' build/config_vars.mk >/dev/null 2>&1; then
           ( echo "The Multi-Processing Module (MPM) '%{with_mpm}' requested using the 'with_mpm'"
-            echo "option doesn't seem to be availble on this particular platform."
+            echo "option doesn't seem to be available on this particular platform."
             echo "Please check corresponding 'config.log' for details."
           ) | %{l_rpmtool} msg -b -t error
           exit 1
