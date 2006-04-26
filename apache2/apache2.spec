@@ -39,7 +39,10 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060413
+Release:      20060426
+
+#   package options (generic)
+%option       with_mpm                  prefork
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -117,8 +120,24 @@ Conflicts:    apache
     }
 
 %prep
+    #   some pre-flight checks on options specified
+%if "%{with_mpm}" != "prefork" && "%{with_mpm}" != "worker"
+    ( echo "Invalid value specified for option 'with_mpm'. Currently the"
+      echo "only supported Multi-Processing Modules (MPMs) are ..."
+      echo "- 'prefork' -- non-threaded, pre-forking web server (default)"
+      echo "- 'worker'  -- hybrid multi-threaded multi-process web server"
+    ) | %{l_rpmtool} msg -b -t error
+    exit 1
+%endif
+
+    #   unpack Apache distribution
     %setup -q -c
     %patch -p0 -d httpd-%{V_apache}
+    %{l_shtool} subst \
+        -e 's;(" PLATFORM ");(%{l_openpkg_release -F "OpenPKG/%%s"});g' \
+        httpd-%{V_apache}/server/core.c
+
+    #   unpack optional extension modules
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 1
 %endif
@@ -175,7 +194,12 @@ Conflicts:    apache
           --with-program-name=apache2 \
           --sysconfdir=%{l_prefix}/etc/apache2 \
           --libexecdir=%{l_prefix}/libexec/apache2 \
-          --with-mpm=prefork \
+          --with-mpm=%{with_mpm} \
+%if "%{with_mpm}" == "worker"
+          --enable-threads \
+%else
+          --disable-threads \
+%endif
 %if "%{with_suexec}" == "yes"
           --enable-suexec \
           --with-suexec-bin=%{l_prefix}/sbin/suexec \
@@ -222,11 +246,21 @@ Conflicts:    apache
           --enable-vhost-alias \
           --enable-auth-dbm \
           --disable-shared \
-          --disable-threads \
           --with-dbm=db42 \
           --with-berkeley-db=%{l_prefix} \
           --with-expat=%{l_prefix} \
           --with-iconv=%{l_prefix}
+
+      #   check whether requested MPM '%{with_mpm}' has been actually selected
+      #   setting might affect package dependencies, therefore fallbacks
+      #   are not acceptable
+      if ! grep '^MPM_NAME = %{with_mpm}$' build/config_vars.mk >/dev/null 2>&1; then
+          ( echo "The Multi-Processing Module (MPM) '%{with_mpm}' requested using the 'with_mpm'"
+            echo "option doesn't seem to be availble on this particular platform."
+            echo "Please check corresponding 'config.log' for details."
+          ) | %{l_rpmtool} msg -b -t error
+          exit 1
+      fi
 
       #   build package
       %{l_make} %{l_mflags}

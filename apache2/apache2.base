@@ -33,6 +33,15 @@ KeepAliveTimeout        15
     MaxClients          150
     MaxRequestsPerChild 0
 </IfModule>
+<IfModule mpm_worker_module>
+    MinSpareThreads     25
+    MaxSpareThreads     75
+    ThreadsPerChild     25
+    StartServers        2
+    ServerLimit         16
+    MaxClients          150
+    MaxRequestsPerChild 0
+</IfModule>
 HostnameLookups         off
 UseCanonicalName        on
 
