@@ -25,7 +25,7 @@
 #   package information
 Name:         data-timezone
 Summary:      Data: Timezones
-URL:          ftp://elsie.nci.nih.gov/pub/
+URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
 Packager:     OpenPKG
 Distribution: OpenPKG
