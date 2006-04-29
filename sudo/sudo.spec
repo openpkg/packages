@@ -33,13 +33,14 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p12
-Release:      20051109
+Release:      20060429
 
 #   package options
 %option       with_fsl    yes
 %option       with_pam    no
 %option       with_skey   no
 %option       with_opie   no
+%option       with_ldap   no
 
 #   list of sources
 Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
@@ -66,6 +67,10 @@ PreReq:       skey
 %if "%{with_opie}" == "yes"
 BuildPreReq:  opie
 PreReq:       opie
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -137,6 +142,10 @@ AutoReqProv:  no
 %endif
 %if "%{with_opie}" == "yes"
         --with-opie=%{l_prefix} \
+%endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap=%{l_prefix} \
+        --with-ldap-conf-file=%{l_prefix}/etc/sudo/ldap.conf \
 %endif
         --enable-shell-sets-home \
         --disable-root-sudo \
