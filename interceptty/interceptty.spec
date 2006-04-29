@@ -24,7 +24,7 @@
 
 #   package information
 Name:         interceptty
-Summary:      Tty interceptor and network serial port client/server daemon
+Summary:      TTY Interceptor and Network Serial Port Client/Server Daemon
 URL:          http://www.suspectclass.com/interceptty/
 Vendor:       Scott Gifford
 Packager:     OpenPKG
@@ -48,11 +48,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    interceptty is a program that can sit between a real (or fake!)
+    IntercepTTY is a program that can sit between a real (or fake)
     serial port and an application, recording any communications
-    between the application and the device. It can also be used as
-    a network serial server or client, to provide an emulated serial
-    port connected to a program, and for various other tasks.
+    between the application and the device. It can also be used as a
+    network serial server or client, to provide an emulated serial port
+    connected to a program, and for various other tasks.
 
 %track
     prog interceptty = {
@@ -67,9 +67,7 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
