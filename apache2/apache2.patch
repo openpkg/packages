@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2005-11-29 09:19:59 +0100
-+++ configure	2006-02-15 20:52:55 +0100
-@@ -2674,6 +2674,11 @@
+--- configure.orig	2006-04-22 05:54:22 +0200
++++ configure	2006-04-30 09:59:39 +0200
+@@ -2682,6 +2682,11 @@
     { (exit 1); exit 1; }; }
  fi
  
@@ -13,7 +13,7 @@ Index: configure
  if test "$apr_found" = "reconfig"; then
  
    # save our work to this point; this allows the sub-package to use it
-@@ -3002,6 +3007,11 @@
+@@ -3010,6 +3015,11 @@
     { (exit 1); exit 1; }; }
  fi
  
@@ -26,8 +26,8 @@ Index: configure
  case ${apr_found}.${apu_found} in
  reconfig.yes)
 Index: server/Makefile.in
---- server/Makefile.in.orig	2005-02-11 13:00:41 +0100
-+++ server/Makefile.in	2006-02-15 20:52:55 +0100
+--- server/Makefile.in.orig	2006-03-09 22:29:55 +0100
++++ server/Makefile.in	2006-04-30 09:59:39 +0200
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -37,103 +37,10 @@ Index: server/Makefile.in
 +	    ls $$abs_dir/*.h >> $$tmp; \
  	done; \
  	for dir in $(EXPORT_DIRS_APR); do \
- 	    ls $$dir/ap[ru].h >> $$tmp; \
-Index: srclib/apr-util/dbd/apr_dbd_sqlite3.c
---- srclib/apr-util/dbd/apr_dbd_sqlite3.c.orig	2005-08-11 10:51:16 +0200
-+++ srclib/apr-util/dbd/apr_dbd_sqlite3.c	2006-02-16 19:48:25 +0100
-@@ -39,7 +39,9 @@
- struct apr_dbd_t {
-     sqlite3 *conn;
-     apr_dbd_transaction_t *trans;
-+#if APR_HAS_THREADS
-     apr_thread_mutex_t *mutex;
-+#endif
-     apr_pool_t *pool;
- };
- 
-@@ -92,11 +94,15 @@
-         return sql->trans->errnum;
-     }
- 
-+#if APR_HAS_THREADS
-     apr_thread_mutex_lock(sql->mutex);
-+#endif
- 
-     ret = sqlite3_prepare(sql->conn, query, strlen(query), &stmt, &tail);
-     if (!dbd_sqlite3_is_success(ret)) {
-+#if APR_HAS_THREADS
-         apr_thread_mutex_unlock(sql->mutex);
-+#endif
-         return ret;
-     } else {
-         int column_count;
-@@ -115,7 +121,9 @@
-                 if (retry_count++ > MAX_RETRY_COUNT) {
-                     ret = SQLITE_ERROR;
-                 } else {
-+#if APR_HAS_THREADS
-                     apr_thread_mutex_unlock(sql->mutex);
-+#endif
-                     apr_sleep(MAX_RETRY_SLEEP);
-                 }
-             } else if (ret == SQLITE_ROW) {
-@@ -170,7 +178,9 @@
-         } while (ret == SQLITE_ROW || ret == SQLITE_BUSY);
-     }
-     ret = sqlite3_finalize(stmt);
-+#if APR_HAS_THREADS
-     apr_thread_mutex_unlock(sql->mutex);
-+#endif
- 
-     if (sql->trans) {
-         sql->trans->errnum = ret;
-@@ -240,7 +250,9 @@
-         return SQLITE_ERROR;
-     }
-     length = strlen(query);
-+#if APR_HAS_THREADS
-     apr_thread_mutex_lock(sql->mutex);
-+#endif
- 
-     do {
-         ret = sqlite3_prepare(sql->conn, query, length, &stmt, &tail);
-@@ -259,7 +271,9 @@
-     if (dbd_sqlite3_is_success(ret)) {
-         res = 0;
-     }
-+#if APR_HAS_THREADS
-     apr_thread_mutex_unlock(sql->mutex);
-+#endif
-     apr_pool_destroy(pool);
-     if (sql->trans) {
-         sql->trans->errnum = res;
-@@ -367,11 +381,13 @@
-     sql->pool = pool;
-     sql->trans = NULL;
-     /* Create a mutex */
-+#if APR_HAS_THREADS
-     res = apr_thread_mutex_create(&sql->mutex, APR_THREAD_MUTEX_DEFAULT,
-                                   pool);
-     if (res != APR_SUCCESS) {
-         return NULL;
-     }
-+#endif
- 
-     return sql;
- }
-@@ -379,7 +395,9 @@
- static apr_status_t dbd_sqlite3_close(apr_dbd_t *handle)
- {
-     sqlite3_close(handle->conn);
-+#if APR_HAS_THREADS
-     apr_thread_mutex_destroy(handle->mutex);
-+#endif
-     return APR_SUCCESS;
- }
- 
+ 	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: srclib/apr-util/crypto/getuuid.c
 --- srclib/apr-util/crypto/getuuid.c.orig	2005-02-04 21:45:35 +0100
-+++ srclib/apr-util/crypto/getuuid.c	2006-04-04 21:06:48 +0200
++++ srclib/apr-util/crypto/getuuid.c	2006-04-30 09:59:39 +0200
 @@ -131,7 +131,7 @@
  
      /* crap. this isn't crypto quality, but it will be Good Enough */
@@ -187,3 +94,100 @@ Index: srclib/apr-util/crypto/getuuid.c
 +    /* UUID field: node */
      memcpy(&d[10], uuid_state_node, NODE_LENGTH);
  }
+Index: srclib/apr-util/dbd/apr_dbd_sqlite3.c
+--- srclib/apr-util/dbd/apr_dbd_sqlite3.c.orig	2006-03-15 07:04:54 +0100
++++ srclib/apr-util/dbd/apr_dbd_sqlite3.c	2006-04-30 10:02:32 +0200
+@@ -39,7 +39,9 @@
+ struct apr_dbd_t {
+     sqlite3 *conn;
+     apr_dbd_transaction_t *trans;
++#if APR_HAS_THREADS
+     apr_thread_mutex_t *mutex;
++#endif
+     apr_pool_t *pool;
+ };
+ 
+@@ -93,11 +95,15 @@
+         return sql->trans->errnum;
+     }
+ 
++#if APR_HAS_THREADS
+     apr_thread_mutex_lock(sql->mutex);
++#endif
+ 
+     ret = sqlite3_prepare(sql->conn, query, strlen(query), &stmt, &tail);
+     if (!dbd_sqlite3_is_success(ret)) {
++#if APR_HAS_THREADS
+         apr_thread_mutex_unlock(sql->mutex);
++#endif
+         return ret;
+     } else {
+         int column_count;
+@@ -118,9 +124,13 @@
+                 if (retry_count++ > MAX_RETRY_COUNT) {
+                     ret = SQLITE_ERROR;
+                 } else {
++#if APR_HAS_THREADS
+                     apr_thread_mutex_unlock(sql->mutex);
++#endif
+                     apr_sleep(MAX_RETRY_SLEEP);
++#if APR_HAS_THREADS
+                     apr_thread_mutex_lock(sql->mutex);
++#endif
+                 }
+             } else if (ret == SQLITE_ROW) {
+                 int length;
+@@ -179,7 +189,9 @@
+         } while (ret == SQLITE_ROW || ret == SQLITE_BUSY);
+     }
+     ret = sqlite3_finalize(stmt);
++#if APR_HAS_THREADS
+     apr_thread_mutex_unlock(sql->mutex);
++#endif
+ 
+     if (sql->trans) {
+         sql->trans->errnum = ret;
+@@ -242,7 +254,9 @@
+     }
+ 
+     length = strlen(query);
++#if APR_HAS_THREADS
+     apr_thread_mutex_lock(sql->mutex);
++#endif
+ 
+     do {
+         ret = sqlite3_prepare(sql->conn, query, length, &stmt, &tail);
+@@ -260,7 +274,9 @@
+     if (dbd_sqlite3_is_success(ret)) {
+         ret =  0;
+     }
++#if APR_HAS_THREADS
+     apr_thread_mutex_unlock(sql->mutex);
++#endif
+     if (sql->trans) {
+         sql->trans->errnum = ret;
+     }
+@@ -367,11 +383,13 @@
+     sql->pool = pool;
+     sql->trans = NULL;
+     /* Create a mutex */
++#if APR_HAS_THREADS
+     res = apr_thread_mutex_create(&sql->mutex, APR_THREAD_MUTEX_DEFAULT,
+                                   pool);
+     if (res != APR_SUCCESS) {
+         return NULL;
+     }
++#endif
+ 
+     return sql;
+ }
+@@ -379,7 +397,9 @@
+ static apr_status_t dbd_sqlite3_close(apr_dbd_t *handle)
+ {
+     sqlite3_close(handle->conn);
++#if APR_HAS_THREADS
+     apr_thread_mutex_destroy(handle->mutex);
++#endif
+     return APR_SUCCESS;
+ }
+ 
