@@ -32,7 +32,7 @@
 %define       V_spreadsheet_writeexcelxml      0.10
 %define       V_spreadsheet_parseexcel         0.2603
 %define       V_spreadsheet_parseexcel_simple  1.03
-%define       V_spreadsheet_basicread          1.09
+%define       V_spreadsheet_basicread          1.10
 %define       V_spreadsheet_convertaa          0.05
 
 #   package information
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060305
+Release:      20060430
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
