@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.70
-Release:      20060323
+Version:      0.71
+Release:      20060501
 
 #   package options
 %option       with_x11   no
@@ -88,7 +88,7 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-darwin* ) LIBS="$LIBS -lresolv"; CPPFLAGS="$CPPFLAGS -DNEED_NAMESER8_COMPAT" ;;
     esac
-    ./configure \
+    ./configure -C \
         --prefix=%{l_prefix} \
 %if "%{with_x11}" == "yes"
         --with-x \

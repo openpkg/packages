@@ -51,3 +51,14 @@ Index: getopt1.c
  
  #ifdef TEST
  
+--- configure.orig	2006-05-01 11:32:33 +0200
++++ configure	2006-05-01 11:33:04 +0200
+@@ -6965,7 +6965,7 @@
+ 
+ fi
+ 
+-LIBS="$LIBS -lresolv"
++### LIBS="$LIBS -lresolv"
+ 
+ echo "$as_me:$LINENO: checking for herror" >&5
+ echo $ECHO_N "checking for herror... $ECHO_C" >&6
