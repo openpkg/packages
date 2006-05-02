@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.3.94
-Release:      20060311
+Version:      2.3.95
+Release:      20060502
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
-Patch0:       fontconfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     x11inc=`%{l_rc} --query x11_incdir`
