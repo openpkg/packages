@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_lyx    1.3.7
+%define       V_lyx    1.4.1
 %define       V_xforms 1.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20060118
+Release:      20060502
 
 #   package options
 %option       with_xforms no
@@ -97,6 +97,14 @@ AutoReqProv:  no
         -e 's;\([ \t]*\)PC[ \t]*,;\1LYX_PC,;g' \
         -e 's;\([ \t]*\)SP[ \t]*,;\1LYX_SP,;g' \
         src/lyxlength.h
+    %{l_shtool} subst \
+        -e 's;\(LyXLength::\)\(PC[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        -e 's;\(LyXLength::\)\(SP[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        src/insets/insetgraphics.C
+    %{l_shtool} subst \
+        -e 's;\(LyXLength::\)\(PC[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        -e 's;\(LyXLength::\)\(SP[^_a-zA-Z0-9]\);\1LYX_\2;g' \
+        src/tex2lyx/text.C
 
 %build
     x11_bin=`%{l_rc} --query x11_bindir`
