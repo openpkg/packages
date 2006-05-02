@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2006-02-10 18:21:44 +0100
-+++ configure	2006-02-11 09:44:47 +0100
+--- configure.orig	2006-04-24 09:39:25 +0200
++++ configure	2006-05-02 14:13:49 +0200
 @@ -2074,8 +2074,7 @@
  
  pf_argv_set=""
@@ -20,7 +20,7 @@ Index: configure
  
  
  cat >>confdefs.h <<_ACEOF
-@@ -24088,13 +24087,13 @@
+@@ -24113,13 +24112,13 @@
  
  fi
  
@@ -37,7 +37,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -24157,7 +24156,7 @@
+@@ -24182,7 +24181,7 @@
  #define HAVE_LIBGNUGETOPT 1
  _ACEOF
  
@@ -46,7 +46,7 @@ Index: configure
  
  fi
  
-@@ -36982,7 +36981,6 @@
+@@ -36949,7 +36948,6 @@
  	# We had to eliminate -Wnested-externs because of libtool changes
          WARNLIST="all missing-prototypes
  		missing-declarations
@@ -54,11 +54,11 @@ Index: configure
  		pointer-arith
  		write-strings
  		cast-qual cast-align
-@@ -41519,7 +41517,7 @@
+@@ -41494,7 +41492,7 @@
+ _ACEOF
  
  
- 
--HB_RC_DIR=$sysconfdir/ha.d/rc.d
+-HB_RC_DIR=$HB_HA_DIR/rc.d
 +HB_RC_DIR=$sysconfdir/rc.d
  
  

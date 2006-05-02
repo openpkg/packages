@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      2.0.4
-Release:      20060310
+Version:      2.0.5
+Release:      20060502
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
