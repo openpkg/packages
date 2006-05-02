@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.10
-Release:      20050610
+Release:      20060502
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -56,6 +56,7 @@ AutoReqProv:  no
 
 %track
     prog libdnet = {
+        comment   = "tho:92.05.06: configure script broken in 1.11"
         version   = %{version}
         url       = http://libdnet.sourceforge.net/
         regex     = libdnet-(__VER__)\.tar\.gz
