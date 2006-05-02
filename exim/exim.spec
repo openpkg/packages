@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.61
-Release:      20060411
+Version:      4.62
+Release:      20060502
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -122,7 +122,6 @@ Conflicts:    postfix, sendmail, ssmtp
     EXTRALIBS="%{l_ldflags} -liconv"
     case "%{l_platform -t}" in
         *-sunos* ) EXTRALIBS="$EXTRALIBS -lrt" ;;
-        *-freebsd* ) EXTRALIBS="$EXTRALIBS -lutil" ;;
     esac
 %if "%{with_dlfunc}" == "yes"
     EXTRALIBS="$EXTRALIBS -export-dynamic -shared"
