@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_php              5.1.2
+%define       V_php              5.1.3
 %define       V_php_hardened     5.1.2-0.4.8
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060313
+Release:      20060502
 
 #   package options
 %option       with_calendar      no
