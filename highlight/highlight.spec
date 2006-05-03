@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.4.5
-%define       V_dist 2.4.5
+%define       V_opkg 2.4.6
+%define       V_dist 2.4.6
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060322
+Release:      20060503
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
