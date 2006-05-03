@@ -31,9 +31,9 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
-License:      LGPL
-Version:      1.1.15
-Release:      20060404
+License:      MIT-style
+Version:      1.1.16
+Release:      20060503
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
@@ -65,6 +65,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
+    %{l_shtool} subst \
+        -e 's;^\(	$(mkinstalldirs) "\)\($(libdir).*\)$;\1$(DESTDIR)\2;' \
+        libxslt/Makefile.{am,in}
 
 %build
     CC="%{l_cc}" \
