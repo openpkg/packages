@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      1.0.4
-Release:      20060316
+Release:      20060503
 
 #   package options
 %option       with_pdf   yes
@@ -104,9 +104,9 @@ AutoReqProv:  no
     CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query x11_incdir`"
     LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
 %endif
-    export LIBS=""
 %if "%{with_png}" == "yes"
-    LIBS="$LIBS -lpng -lz"
+    export PNG_CFLAGS="%{l_cppflags}"
+    export PNG_LIBS="%{l_ldflags} -lpng -lz"
 %endif
     export PKG_CONFIG="%{l_prefix}/bin/pkg-config"
     ./configure \
