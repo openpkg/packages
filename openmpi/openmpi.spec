@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.0
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         openmpi
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        System
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20051214
+Release:      20060503
 
 #   package options
 %option       with_cxx     yes
 %option       with_fortran yes
 
 #   list of sources
-Source0:      http://www.open-mpi.org/software/v%{V_major}/downloads/openmpi-%{version}.tar.bz2
+Source0:      http://www.open-mpi.org/software/ompi/v%{V_major}/downloads/openmpi-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog openmpi = {
         version   = %{version}
-        url       = http://www.open-mpi.org/software/
+        url       = http://www.open-mpi.org/software/ompi/
         regex     = openmpi-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
