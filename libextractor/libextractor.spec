@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.7
-Release:      20051207
+Version:      0.5.11
+Release:      20060504
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -66,10 +66,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;@LIBICONV@;;' \
-        -e 's;@LTLIBINTL@ @LIBS@;@LIBS@;' \
-        src/plugins/Makefile.in src/plugins/*/Makefile.in
 
 %build
     CC="%{l_cc}" \
