@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.8.5
-Release:      20050618
+Version:      0.8.6
+Release:      20060504
 
 #   list of sources
 Source0:      http://www.dillo.org/download/dillo-%{version}.tar.bz2
@@ -78,6 +78,7 @@ AutoReqProv:  no
         --enable-gif \
         --enable-ssl \
         --enable-cookies \
+        --disable-dlgui \
         --disable-rtfl
     %{l_make} %{l_mflags -O}
 
