@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      4.4.0
-Release:      20060201
+Release:      20060504
 
 #   list of sources
 Source0:      http://www.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
@@ -53,6 +53,7 @@ AutoReqProv:  no
 
 %track
     prog bittorrent = {
+        comment   = "rse: 4.9.x is still beta quality"
         version   = %{version}
         url       = http://www.bittorrent.com/dl/
         regex     = BitTorrent-(__VER__)\.tar\.gz
