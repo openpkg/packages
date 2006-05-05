@@ -1,7 +1,7 @@
 Index: config
---- config.orig	2005-06-26 20:10:20 +0200
-+++ config	2005-07-06 08:53:56 +0200
-@@ -471,6 +471,7 @@
+--- config.orig	2005-09-20 14:16:30 +0200
++++ config	2006-04-07 19:17:06 +0200
+@@ -469,6 +469,7 @@
  
  if [ "${SYSTEM}" = "AIX" ]; then	# favor vendor cc over gcc
      (cc) 2>&1 | grep -iv "not found" > /dev/null && CC=cc
@@ -9,9 +9,18 @@ Index: config
  fi
  
  CCVER=${CCVER:-0}
+@@ -640,7 +641,7 @@
+   sun4*-*-solaris2)	OUT="solaris-sparcv7-$CC" ;;
+   *86*-*-solaris2)
+ 	ISA64=`(isalist) 2>/dev/null | grep amd64`
+-	if [ "$ISA64" != "" ]; then
++	if [ "$ISA64" != "" -a "$CC" = "gcc" -a "$GCC_ARCH" = "-m64" ]; then
+ 	    OUT="solaris64-x86_64-$CC"
+ 	else
+ 	    OUT="solaris-x86-$CC"
 Index: doc/crypto/des_modes.pod
 --- doc/crypto/des_modes.pod.orig	2004-11-25 18:47:30 +0100
-+++ doc/crypto/des_modes.pod	2005-07-06 08:54:01 +0200
++++ doc/crypto/des_modes.pod	2006-04-07 19:15:27 +0200
 @@ -4,7 +4,7 @@
  
  =head1 NAME
