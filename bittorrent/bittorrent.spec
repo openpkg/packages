@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      4.4.0
-Release:      20060504
+Version:      4.9.2
+Release:      20060507
 
 #   list of sources
-Source0:      http://www.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
+Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
 Source1:      rc.bittorrent
 Source2:      apache.conf
 
@@ -53,9 +53,8 @@ AutoReqProv:  no
 
 %track
     prog bittorrent = {
-        comment   = "rse: 4.9.x is still beta quality"
         version   = %{version}
-        url       = http://www.bittorrent.com/dl/
+        url       = http://download.bittorrent.com/dl/
         regex     = BitTorrent-(__VER__)\.tar\.gz
     }
 
