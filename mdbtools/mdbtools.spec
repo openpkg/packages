@@ -42,8 +42,10 @@ Patch0:       mdbtools.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline, ncurses
+PreReq:       readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
