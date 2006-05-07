@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2003-01-19 02:55:48 +0100
++++ configure	2006-05-07 11:03:45 +0200
+@@ -8862,7 +8862,7 @@
+ echo "${ECHO_T}$ac_cv_lib_readline_add_history" >&6
+ if test $ac_cv_lib_readline_add_history = yes; then
+ 
+-	READLINE_LIBS="$READLINE_LIBS -lreadline"
++	READLINE_LIBS="-lreadline $READLINE_LIBS"
+ 
+ cat >>confdefs.h <<\_ACEOF
+ #define HAVE_READLINE 1
