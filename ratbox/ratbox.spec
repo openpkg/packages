@@ -25,6 +25,7 @@
 #   package version
 %define       V_server   2.1.7
 %define       V_services 1.0.3
+%define       V_respond  1.0
 
 #   package information
 Name:         ratbox
@@ -37,15 +38,16 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20060314
+Release:      20060507
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
 Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
-Source2:      rc.ratbox
-Source3:      ratbox-server.conf
-Source4:      ratbox-services.conf
-Source5:      ratbox-resv.conf
+Source2:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-respond/ratbox-respond-%{V_respond}.tgz
+Source3:      rc.ratbox
+Source4:      ratbox-server.conf
+Source5:      ratbox-services.conf
+Source6:      ratbox-resv.conf
 Patch0:       ratbox.patch
 
 #   build information
@@ -75,10 +77,16 @@ AutoReqProv:  no
         url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/
         regex     = ratbox-services-(__VER__)\.tgz
     }
+    prog ratbox:respond = {
+        version   = %{V_respond}
+        url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-respond/
+        regex     = ratbox-respond-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
 
 %build
@@ -131,6 +139,17 @@ AutoReqProv:  no
       %{l_make} %{l_mflags}
     ) || exit $?
 
+    #   build IRC challenge/response client
+    ( cd ratbox-respond-%{V_respond}/ratbox-respond
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix}
+      %{l_make} %{l_mflags}
+    ) || exit $?
+
 %install
     rm -rf $RPM_BUILD_ROOT
 
@@ -173,6 +192,14 @@ AutoReqProv:  no
       mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/schema.txt \
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
       chmod a+r $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
+    ) || exit $?
+
+    #   install IRC challenge/response client
+    ( cd ratbox-respond-%{V_respond}
+      %{l_shtool} install -c -m 755 \
+          makekeypair $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-makekeypair
+      %{l_shtool} install -c -s -m 755 \
+          ratbox-respond/ratbox-respond $RPM_BUILD_ROOT%{l_prefix}/bin/
     ) || exit $?
 
     #   post-adjust installation

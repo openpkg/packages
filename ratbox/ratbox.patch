@@ -22,3 +22,15 @@ Index: ratbox-services-1.0.3/include/config.h
  
  /* SMALL_NETWORK
   * If your network is fairly small, enable this to save some memory.
+Index: ratbox-respond-1.0/ratbox-respond/configure
+--- ratbox-respond-1.0/ratbox-respond/configure.orig	2006-01-11 22:52:17 +0100
++++ ratbox-respond-1.0/ratbox-respond/configure	2006-05-07 08:55:33 +0200
+@@ -2889,8 +2889,6 @@
+ fi
+ 
+ 
+-CPPFLAGS="-I /usr/include"
+-LIBS="-L /usr/lib"
+ 
+ echo "$as_me:$LINENO: checking for OpenSSL" >&5
+ echo $ECHO_N "checking for OpenSSL... $ECHO_C" >&6
