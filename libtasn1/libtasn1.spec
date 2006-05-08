@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Converter
 License:      LGPL
-Version:      0.3.2
-Release:      20060321
+Version:      0.3.3
+Release:      20060508
 
 #   list of sources
 Source0:      ftp://ftp.gnutls.org/pub/gnutls/libtasn1/libtasn1-%{version}.tar.gz
