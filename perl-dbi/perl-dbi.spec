@@ -36,7 +36,7 @@
 %define       V_dbd_sprite      0.56
 %define       V_dbd_sqlite      1.12
 %define       V_dbd_mysql       3.0003
-%define       V_dbd_pgsql       1.48
+%define       V_dbd_pgsql       1.49
 %define       V_dbd_oracle      1.17
 %define       V_dbd_sybase      1.07_01
 %define       V_dbd_odbc        1.13
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060505
+Release:      20060508
 
 #   package options
 %option       with_dbd_sqlite  yes
@@ -233,7 +233,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
-    %patch -p0 -d DBD-SQLite-%{V_dbd_sqlite}
+    %patch -p0
 
 %build
 
