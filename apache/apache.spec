@@ -33,7 +33,7 @@
 
 #   package component versions
 %define       V_apache             1.3.35
-%define       V_mod_ssl            2.8.25-1.3.34
+%define       V_mod_ssl            2.8.26-1.3.35
 %define       V_mod_perl           1.29
 %define       V_mod_php            4.4.2
 %define       V_mod_php_hardened   4.4.2-0.4.9
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060503
+Release:      20060508
 
 #   package options (suexec related)
 %option       with_suexec               yes
