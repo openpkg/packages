@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_server   2.1.7
+%define       V_server   2.1.8
 %define       V_services 1.0.3
 %define       V_respond  1.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_server}
-Release:      20060507
+Release:      20060508
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
