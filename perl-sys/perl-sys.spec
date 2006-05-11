@@ -32,7 +32,7 @@
 %define       V_ipc_sharelite       0.09
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
-%define       V_ipc_run             0.79
+%define       V_ipc_run             0.80
 %define       V_ipc_run3            0.034
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.001
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060510
+Release:      20060511
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
