@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060505
+Release:      20060512
 
 #   package options
 %option       with_perl   yes
@@ -55,7 +55,7 @@ Patch0:       nagios.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, apache, MTA
+PreReq:       OpenPKG, openpkg >= 20040130, apache, MTA, perl, perl-net
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
 BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
@@ -137,7 +137,7 @@ AutoReqProv:  no
           --with-nagios-user=%{l_rusr} \
           --with-nagios-group=%{l_rgrp} \
           --with-openssl=%{l_prefix} \
-          --with-perl=%{l_prefix} \
+          --with-perl=%{l_prefix}/bin/perl \
           --with-df-command="%{l_prefix}/bin/gdf" \
           --with-ping-command="%{l_prefix}/bin/gping -n -c %d %s" \
           --with-ssh-command="%{l_prefix}/bin/ssh" \
