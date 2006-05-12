@@ -53,7 +53,7 @@
 %define       V_bash     3.1
 %define       V_uuid     1.4.2
 %define       V_config   20060310
-%define       V_registry 0.4.0
+%define       V_registry 0.4.1
 
 #   package information
 Name:         openpkg
