@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
-Version:      0.4.0
+Version:      0.4.1
 Release:      20060512
 
 #   package options
