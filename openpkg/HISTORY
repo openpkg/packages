@@ -2,6 +2,7 @@
 2006
 ====
 
+20060512 add a bootstrap wrapper for "openpkg build" command similar to "openpkg install"
 20060512 fix "openpkg install" command under OpenPKG Registry world order by using RDF index files
 20060512 include a copy of the OpenPKG Registry client ("openpkg register")
 20060419 upgrade to GNU shtool 2.0.6

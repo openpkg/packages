@@ -133,6 +133,7 @@ Source60:     uuid.8
 Source61:     uuid.pod
 Source62:     uuid.sh
 Source63:     ftp://ftp.openpkg.org/sources/CPY/openpkg-registry/openpkg-registry-%{V_registry}.tar.gz
+Source64:     build.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -1082,6 +1083,9 @@ Provides:     OpenPKG
         <`SOURCE install.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/install
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/install
     sed -e "s;@l_prefix@;%{l_prefix};g" \
+        <`SOURCE build.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE man.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/man
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/man
 
@@ -1303,6 +1307,7 @@ Provides:     OpenPKG
     %{l_prefix}/libexec/openpkg/uuid
     %{l_prefix}/libexec/openpkg/uuid.8
     %{l_prefix}/libexec/openpkg/man
+    %{l_prefix}/libexec/openpkg/build
     %{l_prefix}/libexec/openpkg/install
     %{l_prefix}/libexec/openpkg/lsync
     %{l_prefix}/libexec/openpkg/lsync.8
