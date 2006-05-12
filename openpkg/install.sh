@@ -70,11 +70,12 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
         if [ ".$url" = . ]; then
             continue
         fi
-        pkg_name=`$OPENPKG_PREFIX/lib/openpkg/curl -s -l "$url/" |\
-            egrep "^${pkg}-[0-9]" |\
+        pkg_name=`$OPENPKG_PREFIX/lib/openpkg/curl -s "$url/00INDEX.rdf.bz2" |\
+            $OPENPKG_PREFIX/lib/openpkg/bzip2 -d |\
+            egrep "rdf:Description about=\"${pkg}-[0-9]" |\
+            sed -e 's;^.*rdf:Description about="\([^"]*\)".*$;\1;' |\
             sed -e "s;^;X;" \
-                -e "s;^X${pkg}-\\([0-9][^-]*\\)-\\([^-][^-]*\\)\\.src\\.rpm.*;\\2:\\1;" \
-                -e "s;^X${pkg}-\\([0-9][^-]*\\)-\\([^-][^-]*\\)\\.src\\.sh.*;\\2:\\1;" \
+                -e "s;^X${pkg}-\\([0-9][^-]*\\)-\\([^-][^-]*\\);\\2:\\1;" \
                 -e "s;^X.*;;" |\
             sort -r | sed -e 'q' |\
             sed -e "s;^\\([^:]*\\):\\(.*\\);${pkg}-\\2-\\1;"`
