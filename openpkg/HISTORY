@@ -2,15 +2,17 @@
 2006
 ====
 
+20060512 **** RELEASE AS PART OF OPENPKG 2.5.2 ***
+20060512 upgrade to OpenPKG Registry 0.4.0
 20060512 add a bootstrap wrapper for "openpkg build" command similar to "openpkg install"
 20060512 fix "openpkg install" command under OpenPKG Registry world order by using RDF index files
 20060512 include a copy of the OpenPKG Registry client ("openpkg register")
 20060419 upgrade to GNU shtool 2.0.6
 20060417 increase Solaris SMF timeout from 60 to 180 seconds
-20060417 upgrade to GNU make 3.81
+20060417 upgrade to GNU make 3.81 (excluded in 2.5.2)
 20060320 upgrade to cURL 7.15.3
 20060313 upgrade to OSSP uuid 1.4.2
-20060311 upgrade to GNU config 20060310
+20060311 upgrade to GNU config 20060310 (excluded in 2.5.2)
 20060307 fixed Solaris 10 svc manifest
 20060307 cleanup building of GNU Bash
 20060306 fixed building of GNU Bash by reducing dependency to Bison/Yacc
@@ -27,7 +29,8 @@
 2005
 ====
 
-20051209 upgrade to GNU Bash 3.1
+20051210 **** RELEASE AS PART OF OPENPKG 2.5.1 ***
+20051209 upgrade to GNU Bash 3.1 (excluded in 2.5.2)
 20051207 upgrade to cURL 7.15.1
 20051206 upgrade to OSSP uuid 1.3.2
 20051017 cleanup the source tree by removing trailing blanks from HISTORY
