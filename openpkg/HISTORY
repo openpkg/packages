@@ -2,6 +2,10 @@
 2006
 ====
 
+20060513 build cURL with SSL support to allow it to fetch from HTTPS URLs
+20060513 major change: build and install OpenSSL 0.9.8b (for adding SSL support to cURL)
+20060513 major change: build and install Perl 5.8.8 miniperl (for building OpenSSL, rpmtool files, etc)
+
 20060512 **** RELEASE AS PART OF OPENPKG 2.5.2 ***
 20060512 upgrade to OpenPKG Registry 0.4.0
 20060512 add a bootstrap wrapper for "openpkg build" command similar to "openpkg install"

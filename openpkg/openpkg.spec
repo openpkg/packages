@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060512
+%define       V_openpkg  20060513
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -54,6 +54,8 @@
 %define       V_uuid     1.4.2
 %define       V_config   20060310
 %define       V_registry 0.4.1
+%define       V_perl     5.8.8
+%define       V_openssl  0.9.8b
 
 #   package information
 Name:         openpkg
@@ -134,6 +136,10 @@ Source61:     uuid.pod
 Source62:     uuid.sh
 Source63:     ftp://ftp.openpkg.org/sources/CPY/openpkg-registry/openpkg-registry-%{V_registry}.tar.gz
 Source64:     build.sh
+Source65:     ftp://ftp.openpkg.org/sources/CPY/perl/perl-%{V_perl}-mini.tar.gz
+Source66:     ftp://ftp.openssl.org/source/openssl-%{V_openssl}.tar.gz
+Source67:     perl.patch
+Source68:     openssl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -158,7 +164,8 @@ Provides:     OpenPKG
         RedHat RPM %{V_rpm}, ZLib %{V_zlib}, GNU Bzip2 %{V_bzip2},
         GNU Gzip %{V_gzip}, GNU Tar %{V_tar}, GNU Patch %{V_patch},
         GNU Make %{V_make}, GNU Bash %{V_bash}, cURL %{V_curl},
-        OSSP uuid %{V_uuid}, BeeCrypt %{V_beecrypt}
+        OSSP uuid %{V_uuid}, BeeCrypt %{V_beecrypt},
+        OpenSSL %{V_openssl}, Perl %{V_perl}
 
 %track
     prog openpkg:bash = {
@@ -229,6 +236,16 @@ Provides:     OpenPKG
         version   = %{V_registry}
         url       = ftp://ftp.openpkg.org/sources/CPY/openpkg-registry/
         regex     = openpkg-registry-(__VER__)\.tar\.gz
+    }
+    prog openpkg:perl = {
+        version   = %{V_perl}
+        url       = ftp://ftp.openpkg.org/sources/CPY/perl/
+        regex     = perl-(__VER__)-mini\.tar\.gz
+    }
+    prog openpkg:openssl = {
+        version   = %{V_openssl}
+        url       = ftp://ftp.openssl.org/source/
+        regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
     }
 
 %prep
@@ -550,6 +567,8 @@ Provides:     OpenPKG
     ${l_gzip} -dc `SOURCE uuid-%{V_uuid}.tar.gz`         | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE beecrypt-%{V_beecrypt}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE openpkg-registry-%{V_registry}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE perl-%{V_perl}-mini.tar.gz`    | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE openssl-%{V_openssl}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
 
     #   update config.guess/config.sub
     for dir in rpm-%{V_rpm} rpm-%{V_rpm}/popt beecrypt-%{V_beecrypt} \
@@ -595,6 +614,12 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
           configure
+    ) || exit $?
+    ( cd perl-%{V_perl}
+      ${l_patch} -p0 <`SOURCE perl.patch`
+    ) || exit $?
+    ( cd openssl-%{V_openssl}
+      ${l_patch} -p0 <`SOURCE openssl.patch`
     ) || exit $?
 
     #   display verbosity header
@@ -696,6 +721,65 @@ Provides:     OpenPKG
     ) || exit $?
 
     #   display verbosity header
+    set +x; VERBOSE "BUILD: Build Perl (Programming Language)"; set -x
+
+    #   build Perl tool
+    ( cd perl-%{V_perl}
+      chmod -R u+w .
+      sh $shtool subst \
+          -e 's;\(.*for thislib in $libswanted.*\);libswanted=`echo " $libswanted " | sed -e "s/ bind / /g" -e "s/ db / /g" -e "s/ gdbm / /g" -e "s/ iconv / /g"`\; \1;' \
+          -e 's;package=perl5;package=perl;' \
+          Configure
+      sh $shtool subst \
+          -e 's; */usr/local/lib;;' \
+          hints/freebsd.sh hints/netbsd.sh
+      ./Configure \
+          -d -e -s \
+          -Dprefix=%{l_prefix} \
+          -Dvendorprefix=%{l_prefix} \
+          -Dinstallprefix=%{l_prefix} \
+          -Dinstallstyle="lib/perl5" \
+          -Dman1dir=%{l_prefix}/man/man1 \
+          -Dman3dir=%{l_prefix}/man/man3 \
+          -Dcc="${l_cc}" -Doptimize="" \
+          -Dlocincpth="%{l_prefix}/include" \
+          -Dloclibpth="%{l_prefix}/lib" \
+          -Dldflags="%{l_ldflags}" \
+          -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
+          -Dglibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
+          -Dscriptdir="%{l_prefix}/bin" \
+          -Uinstallusrbinperl \
+          -Ui_malloc -Ui_iconv -Ui_db
+      ${l_make} miniperl || exit $?
+      rm -f *.o >/dev/null 2>&1 || true
+    ) || exit $?
+    l_perl="`pwd`/perl-%{V_perl}/miniperl"; export l_perl
+    echo "l_perl=\"$l_perl\"; export l_perl" >>.buildenv
+
+    #   display verbosity header
+    set +x; VERBOSE "BUILD: Build OpenSSL (Crypography and SSL/TLS Toolkit)"; set -x
+
+    #   build OpenSSL toolkit
+    ( cd openssl-%{V_openssl}
+      sh $shtool subst \
+          -e 's;-m486;-march=i486;g' \
+          -e 's;BN_LLONG *;;' \
+          Configure
+      sh $shtool subst \
+          -e 's;test "$OSTYPE" = msdosdjgpp;true;' \
+          util/point.sh
+      $l_perl util/perlpath.pl $l_perl
+      PERL=$l_perl \
+      ./config \
+          --prefix=%{l_prefix} \
+          -fPIC no-asm \
+          no-shared no-dso \
+          no-zlib no-idea no-threads no-krb5 no-hw
+      ${l_make} build_libs build_apps || exit $?
+      ( mkdir lib; cd lib; ln -s ../lib*.a . ) || exit $?
+    ) || exit $?
+
+    #   display verbosity header
     set +x; VERBOSE "BUILD: Build cURL (URL Fetching Tool)"; set -x
 
     #   build cURL tool
@@ -713,12 +797,13 @@ Provides:     OpenPKG
       LDFLAGS="-L`pwd`/../zlib-%{V_zlib}" \
       ./configure \
           --cache-file=./config.cache \
-          --without-ssl \
           --without-libidn \
           --disable-shared \
           --disable-thread \
           --disable-ipv6 \
-          --with-zlib=`pwd`/../zlib-%{V_zlib}
+          --with-zlib=`pwd`/../zlib-%{V_zlib} \
+          --with-ssl=`pwd`/../openssl-%{V_openssl} \
+          --with-ca-bundle=%{l_prefix}/etc/openpkg/openpkg.x509
       ${l_make} || exit $?
       ( mv src/curl ..; ${l_make} clean || true; mv ../curl ./src ) || exit $?
     ) || exit $?
@@ -1026,6 +1111,14 @@ Provides:     OpenPKG
       cp file/file $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/file
       ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/file
     ) || exit $?
+    ( cd perl-%{V_perl}
+      cp miniperl $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/miniperl
+      ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/miniperl
+    ) || exit $?
+    ( cd openssl-%{V_openssl}
+      cp apps/openssl $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/openssl
+      ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/openssl
+    ) || exit $?
     ( cd curl-%{V_curl}
       cp src/curl $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/curl
       ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/curl
@@ -1266,6 +1359,8 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/bash
     %{l_prefix}/lib/openpkg/bzip2
     %{l_prefix}/lib/openpkg/uuid
+    %{l_prefix}/lib/openpkg/miniperl
+    %{l_prefix}/lib/openpkg/openssl
     %{l_prefix}/lib/openpkg/curl
     %{l_prefix}/lib/openpkg/file
     %{l_prefix}/lib/openpkg/gzip

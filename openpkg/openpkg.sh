@@ -241,7 +241,7 @@ for dir in ${openpkg_tools_cmdpath}; do
         if [ -x ${openpkg_prefix}/bin/perl ]; then
             cmd_shell="${openpkg_prefix}/bin/perl"
         else
-            cmd_shell=`${openpkg_prefix}/lib/openpkg/shtool path -m perl 2>&1`
+            cmd_shell=`${openpkg_prefix}/lib/openpkg/shtool path -p "$PATH:$openpkg_prefix/lib/openpkg" -m perl 2>&1`
             if [ ".${cmd_shell}" = . ]; then
                 echo "openpkg:ERROR: No Perl interpreter found in \${PATH}" 1>&2
                 exit 1

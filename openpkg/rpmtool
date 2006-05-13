@@ -545,7 +545,7 @@ case $tool in
         #   with it because Perl is a magnitude (factor 10!) faster than
         #   what we can do here in Bourne-Shell.
         perl=''
-        for dir in `echo $PATH | sed -e 's/:/ /g'` .; do
+        for dir in `echo "$PATH:@l_prefix@/lib/openpkg" | sed -e 's/:/ /g'` .; do
             [ ".$dir" = .. -o ".$dir" = . ] && continue
             for tool in perl5 perl miniperl; do
                 if [ -f "$dir/$tool" ]; then
