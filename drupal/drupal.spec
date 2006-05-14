@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060314
+Release:      20060514
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -264,481 +264,577 @@ AutoReqProv:  no
         regex     = drupal-(__VER__)\.tar\.gz
     }
     prog drupal:adminblock = {
+        disabled
         version   = %{V_module_adminblock}
         url       = http://drupal.org/project/Modules
         regex     = adminblock-(__VER__)\.tar\.gz
     }
     prog drupal:adsense = {
+        disabled
         version   = %{V_module_adsense}
         url       = http://drupal.org/project/Modules
         regex     = adsense-(__VER__)\.tar\.gz
     }
     prog drupal:article = {
+        disabled
         version   = %{V_module_article}
         url       = http://drupal.org/project/Modules
         regex     = article-(__VER__)\.tar\.gz
     }
     prog drupal:attachment = {
+        disabled
         version   = %{V_module_attachment}
         url       = http://drupal.org/project/Modules
         regex     = attachment-(__VER__)\.tar\.gz
     }
     prog drupal:banner = {
+        disabled
         version   = %{V_module_banner}
         url       = http://drupal.org/project/Modules
         regex     = banner-(__VER__)\.tar\.gz
     }
     prog drupal:blogtheme = {
+        disabled
         version   = %{V_module_blogtheme}
         url       = http://drupal.org/project/Modules
         regex     = blogtheme-(__VER__)\.tar\.gz
     }
     prog drupal:bookmarks = {
+        disabled
         version   = %{V_module_bookmarks}
         url       = http://drupal.org/project/Modules
         regex     = bookmarks-(__VER__)\.tar\.gz
     }
     prog drupal:buddylist = {
+        disabled
         version   = %{V_module_buddylist}
         url       = http://drupal.org/project/Modules
         regex     = buddylist-(__VER__)\.tar\.gz
     }
     prog drupal:codefilter = {
+        disabled
         version   = %{V_module_codefilter}
         url       = http://drupal.org/project/Modules
         regex     = codefilter-(__VER__)\.tar\.gz
     }
     prog drupal:commentcloser = {
+        disabled
         version   = %{V_module_commentcloser}
         url       = http://drupal.org/project/Modules
         regex     = commentcloser-(__VER__)\.tar\.gz
     }
     prog drupal:customerror = {
+        disabled
         version   = %{V_module_customerror}
         url       = http://drupal.org/project/Modules
         regex     = customerror-(__VER__)\.tar\.gz
     }
     prog drupal:contextlinks = {
+        disabled
         version   = %{V_module_contextlinks}
         url       = http://drupal.org/project/Modules
         regex     = contextlinks-(__VER__)\.tar\.gz
     }
     prog drupal:daily = {
+        disabled
         version   = %{V_module_daily}
         url       = http://drupal.org/project/Modules
         regex     = daily-(__VER__)\.tar\.gz
     }
     prog drupal:diff = {
+        disabled
         version   = %{V_module_diff}
         url       = http://drupal.org/project/Modules
         regex     = diff-(__VER__)\.tar\.gz
     }
     prog drupal:event = {
+        disabled
         version   = %{V_module_event}
         url       = http://drupal.org/project/Modules
         regex     = event-(__VER__)\.tar\.gz
     }
     prog drupal:excerpt = {
+        disabled
         version   = %{V_module_excerpt}
         url       = http://drupal.org/project/Modules
         regex     = excerpt-(__VER__)\.tar\.gz
     }
     prog drupal:feedback = {
+        disabled
         version   = %{V_module_feedback}
         url       = http://drupal.org/project/Modules
         regex     = feedback-(__VER__)\.tar\.gz
     }
     prog drupal:filemanager = {
+        disabled
         version   = %{V_module_filemanager}
         url       = http://drupal.org/project/Modules
         regex     = filemanager-(__VER__)\.tar\.gz
     }
     prog drupal:filestore2 = {
+        disabled
         version   = %{V_module_filestore2}
         url       = http://drupal.org/project/Modules
         regex     = filestore2-(__VER__)\.tar\.gz
     }
     prog drupal:flexinode = {
+        disabled
         version   = %{V_module_flexinode}
         url       = http://drupal.org/project/Modules
         regex     = flexinode-(__VER__)\.tar\.gz
     }
     prog drupal:forms = {
+        disabled
         version   = %{V_module_forms}
         url       = http://drupal.org/project/Modules
         regex     = forms-(__VER__)\.tar\.gz
     }
     prog drupal:form_mail = {
+        disabled
         version   = %{V_module_form_mail}
         url       = http://drupal.org/project/Modules
         regex     = form_mail-(__VER__)\.tar\.gz
     }
     prog drupal:front = {
+        disabled
         version   = %{V_module_front}
         url       = http://drupal.org/project/Modules
         regex     = front-(__VER__)\.tar\.gz
     }
     prog drupal:fscache = {
+        disabled
         version   = %{V_module_fscache}
         url       = http://drupal.org/project/Modules
         regex     = fscache-(__VER__)\.tar\.gz
     }
     prog drupal:freelinking = {
+        disabled
         version   = %{V_module_freelinking}
         url       = http://drupal.org/project/Modules
         regex     = freelinking-(__VER__)\.tar\.gz
     }
     prog drupal:glossary = {
+        disabled
         version   = %{V_module_glossary}
         url       = http://drupal.org/project/Modules
         regex     = glossary-(__VER__)\.tar\.gz
     }
     prog drupal:hof = {
+        disabled
         version   = %{V_module_hof}
         url       = http://drupal.org/project/Modules
         regex     = hof-(__VER__)\.tar\.gz
     }
     prog drupal:helpedit = {
+        disabled
         version   = %{V_module_helpedit}
         url       = http://drupal.org/project/Modules
         regex     = helpedit-(__VER__)\.tar\.gz
     }
     prog drupal:highlight = {
+        disabled
         version   = %{V_module_highlight}
         url       = http://drupal.org/project/Modules
         regex     = highlight-(__VER__)\.tar\.gz
     }
     prog drupal:htmlarea = {
+        disabled
         version   = %{V_module_htmlarea}
         url       = http://drupal.org/project/Modules
         regex     = htmlarea-(__VER__)\.tar\.gz
     }
     prog drupal:image = {
+        disabled
         version   = %{V_module_image}
         url       = http://drupal.org/project/Modules
         regex     = image-(__VER__)\.tar\.gz
     }
     prog drupal:indexpage = {
+        disabled
         version   = %{V_module_indexpage}
         url       = http://drupal.org/project/Modules
         regex     = indexpage-(__VER__)\.tar\.gz
     }
     prog drupal:interwiki = {
+        disabled
         version   = %{V_module_interwiki}
         url       = http://drupal.org/project/Modules
         regex     = interwiki-(__VER__)\.tar\.gz
     }
     prog drupal:jsdomenu = {
+        disabled
         version   = %{V_module_jsdomenu}
         url       = http://drupal.org/project/Modules
         regex     = jsdomenu-(__VER__)\.tar\.gz
     }
     prog drupal:legal = {
+        disabled
         version   = %{V_module_legal}
         url       = http://drupal.org/project/Modules
         regex     = legal-(__VER__)\.tar\.gz
     }
     prog drupal:livediscussions = {
+        disabled
         version   = %{V_module_livediscussions}
         url       = http://drupal.org/project/Modules
         regex     = livediscussions-(__VER__)\.tar\.gz
     }
     prog drupal:mail = {
+        disabled
         version   = %{V_module_mail}
         url       = http://drupal.org/project/Modules
         regex     = mail-(__VER__)\.tar\.gz
     }
     prog drupal:mailalias = {
+        disabled
         version   = %{V_module_mailalias}
         url       = http://drupal.org/project/Modules
         regex     = mailalias-(__VER__)\.tar\.gz
     }
     prog drupal:mailhandler = {
+        disabled
         version   = %{V_module_mailhandler}
         url       = http://drupal.org/project/Modules
         regex     = mailhandler-(__VER__)\.tar\.gz
     }
     prog drupal:members = {
+        disabled
         version   = %{V_module_members}
         url       = http://drupal.org/project/Modules
         regex     = members-(__VER__)\.tar\.gz
     }
     prog drupal:menu_otf = {
+        disabled
         version   = %{V_module_menu_otf}
         url       = http://drupal.org/project/Modules
         regex     = menu_otf-(__VER__)\.tar\.gz
     }
     prog drupal:nodewords = {
+        disabled
         version   = %{V_module_nodewords}
         url       = http://drupal.org/project/Modules
         regex     = nodewords-(__VER__)\.tar\.gz
     }
     prog drupal:nmoderation = {
+        disabled
         version   = %{V_module_nmoderation}
         url       = http://drupal.org/project/Modules
         regex     = nmoderation-(__VER__)\.tar\.gz
     }
     prog drupal:nodevote = {
+        disabled
         version   = %{V_module_nodevote}
         url       = http://drupal.org/project/Modules
         regex     = nodevote-(__VER__)\.tar\.gz
     }
     prog drupal:node_import = {
+        disabled
         version   = %{V_module_node_import}
         url       = http://drupal.org/project/Modules
         regex     = node_import-(__VER__)\.tar\.gz
     }
     prog drupal:notify = {
+        disabled
         version   = %{V_module_notify}
         url       = http://drupal.org/project/Modules
         regex     = notify-(__VER__)\.tar\.gz
     }
     prog drupal:og = {
+        disabled
         version   = %{V_module_og}
         url       = http://drupal.org/project/Modules
         regex     = og-(__VER__)\.tar\.gz
     }
     prog drupal:paypal_framework = {
+        disabled
         version   = %{V_module_paypal_framework}
         url       = http://drupal.org/project/Modules
         regex     = paypal_framework-(__VER__)\.tar\.gz
     }
     prog drupal:paypal_subscription = {
+        disabled
         version   = %{V_module_paypal_subscription}
         url       = http://drupal.org/project/Modules
         regex     = paypal_subscription-(__VER__)\.tar\.gz
     }
     prog drupal:print = {
+        disabled
         version   = %{V_module_print}
         url       = http://drupal.org/project/Modules
         regex     = print-(__VER__)\.tar\.gz
     }
     prog drupal:project = {
+        disabled
         version   = %{V_module_project}
         url       = http://drupal.org/project/Modules
         regex     = project-(__VER__)\.tar\.gz
     }
     prog drupal:quotes = {
+        disabled
         version   = %{V_module_quotes}
         url       = http://drupal.org/project/Modules
         regex     = quotes-(__VER__)\.tar\.gz
     }
     prog drupal:rsvp = {
+        disabled
         version   = %{V_module_rsvp}
         url       = http://drupal.org/project/Modules
         regex     = rsvp-(__VER__)\.tar\.gz
     }
     prog drupal:scheduler = {
+        disabled
         version   = %{V_module_scheduler}
         url       = http://drupal.org/project/Modules
         regex     = scheduler-(__VER__)\.tar\.gz
     }
     prog drupal:securesite = {
+        disabled
         version   = %{V_module_securesite}
         url       = http://drupal.org/project/Modules
         regex     = securesite-(__VER__)\.tar\.gz
     }
     prog drupal:series = {
+        disabled
         version   = %{V_module_series}
         url       = http://drupal.org/project/Modules
         regex     = series-(__VER__)\.tar\.gz
     }
     prog drupal:shoutbox = {
+        disabled
         version   = %{V_module_shoutbox}
         url       = http://drupal.org/project/Modules
         regex     = shoutbox-(__VER__)\.tar\.gz
     }
     prog drupal:sidecontent = {
+        disabled
         version   = %{V_module_sidecontent}
         url       = http://drupal.org/project/Modules
         regex     = sidecontent-(__VER__)\.tar\.gz
     }
     prog drupal:simplenews = {
+        disabled
         version   = %{V_module_simplenews}
         url       = http://drupal.org/project/Modules
         regex     = simplenews-(__VER__)\.tar\.gz
     }
     prog drupal:sitemap = {
+        disabled
         version   = %{V_module_sitemap}
         url       = http://drupal.org/project/Modules
         regex     = site_map-(__VER__)\.tar\.gz
     }
     prog drupal:sitemenu = {
+        disabled
         version   = %{V_module_sitemenu}
         url       = http://drupal.org/project/Modules
         regex     = sitemenu-(__VER__)\.tar\.gz
     }
     prog drupal:smartypants = {
+        disabled
         version   = %{V_module_smartypants}
         url       = http://drupal.org/project/Modules
         regex     = smartypants-(__VER__)\.tar\.gz
     }
     prog drupal:smileys = {
+        disabled
         version   = %{V_module_smileys}
         url       = http://drupal.org/project/Modules
         regex     = smileys-(__VER__)\.tar\.gz
     }
     prog drupal:spam = {
+        disabled
         version   = %{V_module_spam}
         url       = http://drupal.org/project/Modules
         regex     = spam-(__VER__)\.tar\.gz
     }
     prog drupal:subscriptions = {
+        disabled
         version   = %{V_module_subscriptions}
         url       = http://drupal.org/project/Modules
         regex     = subscriptions-(__VER__)\.tar\.gz
     }
     prog drupal:summary = {
+        disabled
         version   = %{V_module_summary}
         url       = http://drupal.org/project/Modules
         regex     = summary-(__VER__)\.tar\.gz
     }
     prog drupal:survey = {
+        disabled
         version   = %{V_module_survey}
         url       = http://drupal.org/project/Modules
         regex     = survey-(__VER__)\.tar\.gz
     }
     prog drupal:syndication = {
+        disabled
         version   = %{V_module_syndication}
         url       = http://drupal.org/project/Modules
         regex     = syndication-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_block = {
+        disabled
         version   = %{V_module_taxonomy_block}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_block-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_browser = {
+        disabled
         version   = %{V_module_taxonomy_browser}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_browser-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_context = {
+        disabled
         version   = %{V_module_taxonomy_context}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_context-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_dhtml = {
+        disabled
         version   = %{V_module_taxonomy_dhtml}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_dhtml-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_xml = {
+        disabled
         version   = %{V_module_taxonomy_xml}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_xml-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_menu = {
+        disabled
         version   = %{V_module_taxonomy_menu}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_menu-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_multi_edit = {
+        disabled
         version   = %{V_module_taxonomy_multi_edit}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_multi_edit-(__VER__)\.tar\.gz
     }
     prog drupal:taxonomy_theme = {
+        disabled
         version   = %{V_module_taxonomy_theme}
         url       = http://drupal.org/project/Modules
         regex     = taxonomy_theme-(__VER__)\.tar\.gz
     }
     prog drupal:textile = {
+        disabled
         version   = %{V_module_textile}
         url       = http://drupal.org/project/Modules
         regex     = textile-(__VER__)\.tar\.gz
     }
     prog drupal:theme_editor = {
+        disabled
         version   = %{V_module_theme_editor}
         url       = http://drupal.org/project/Modules
         regex     = theme_editor-(__VER__)\.tar\.gz
     }
     prog drupal:tinymce = {
+        disabled
         version   = %{V_module_tinymce}
         url       = http://drupal.org/project/Modules
         regex     = tinymce-(__VER__)\.tar\.gz
     }
     prog drupal:trackback = {
+        disabled
         version   = %{V_module_trackback}
         url       = http://drupal.org/project/Modules
         regex     = trackback-(__VER__)\.tar\.gz
     }
     prog drupal:troll = {
+        disabled
         version   = %{V_module_troll}
         url       = http://drupal.org/project/Modules
         regex     = troll-(__VER__)\.tar\.gz
     }
     prog drupal:urlfilter = {
+        disabled
         version   = %{V_module_urlfilter}
         url       = http://drupal.org/project/Modules
         regex     = urlfilter-(__VER__)\.tar\.gz
     }
     prog drupal:variable = {
+        disabled
         version   = %{V_module_variable}
         url       = http://drupal.org/project/Modules
         regex     = variable-(__VER__)\.tar\.gz
     }
     prog drupal:vimcolor = {
+        disabled
         version   = %{V_module_vimcolor}
         url       = http://drupal.org/project/Modules
         regex     = vimcolor-(__VER__)\.tar\.gz
     }
     prog drupal:webform = {
+        disabled
         version   = %{V_module_webform}
         url       = http://drupal.org/project/Modules
         regex     = webform-(__VER__)\.tar\.gz
     }
     prog drupal:weblink = {
+        disabled
         version   = %{V_module_weblink}
         url       = http://drupal.org/project/Modules
         regex     = weblink-(__VER__)\.tar\.gz
     }
     prog drupal:webserver_auth = {
+        disabled
         version   = %{V_module_webserver_auth}
         url       = http://drupal.org/project/Modules
         regex     = webserver_auth-(__VER__)\.tar\.gz
     }
     prog drupal:week = {
+        disabled
         version   = %{V_module_week}
         url       = http://drupal.org/project/Modules
         regex     = week-(__VER__)\.tar\.gz
     }
     prog drupal:wiki = {
+        disabled
         version   = %{V_module_wiki}
         url       = http://drupal.org/project/Modules
         regex     = wiki-(__VER__)\.tar\.gz
     }
     prog drupal:wordfilter = {
+        disabled
         version   = %{V_module_wordfilter}
         url       = http://drupal.org/project/Modules
         regex     = wordfilter-(__VER__)\.tar\.gz
     }
     prog drupal:workspace = {
+        disabled
         version   = %{V_module_workspace}
         url       = http://drupal.org/project/Modules
         regex     = workspace-(__VER__)\.tar\.gz
     }
     prog drupal:phptemplate = {
+        disabled
         version   = %{V_engine_phptemplate}
         url       = http://drupal.org/project/Theme%20engines
         regex     = phptemplate-(__VER__)\.tar\.gz
     }
     prog drupal:spreadfirefox = {
+        disabled
         version   = %{V_theme_spreadfirefox}
         url       = http://drupal.org/project/Themes
         regex     = spreadfirefox-(__VER__)\.tar\.gz
     }
     prog drupal:democratica = {
+        disabled
         version   = %{V_theme_democratica}
         url       = http://drupal.org/project/Themes
         regex     = democratica-(__VER__)\.tar\.gz
     }
     prog drupal:friendselectric = {
+        disabled
         version   = %{V_theme_friendselectric}
         url       = http://drupal.org/project/Themes
         regex     = friendselectric-(__VER__)\.tar\.gz
     }
     prog drupal:kubrick = {
+        disabled
         version   = %{V_theme_kubrick}
         url       = http://drupal.org/project/Themes
         regex     = kubrick-(__VER__)\.tar\.gz
