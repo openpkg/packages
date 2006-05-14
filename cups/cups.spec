@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
-Version:      1.1.23
-Release:      20050917
+Version:      1.2.0
+Release:      20060514
 
 #   package options
 %option       with_ssl   no
@@ -88,14 +88,13 @@ AutoReqProv:  no
         -e 's;/spool/cups;/spool;g' \
         config-scripts/cups-directories.m4 \
         configure
-    %{l_shtool} subst \
-        -e 's;^\(	$(LN)\) ../sbin/\(accept $(BINDIR)/.*\)$;\1 \2;' \
-        systemv/Makefile
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags} -DPID_FILE='\"%{l_prefix}/var/cups/cupsd.pid\"'" \
     CPPFLAGS="%{l_cppflags} -DPID_FILE='\"%{l_prefix}/var/cups/cupsd.pid\"'" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/cups \
@@ -116,7 +115,12 @@ AutoReqProv:  no
         --disable-ssl \
 %endif
         --disable-pam \
-        --disable-shared
+        --disable-shared \
+        --without-java \
+        --without-perl \
+        --without-php \
+        --without-python
+
     %{l_make} %{l_mflags -O}
 
 %install
