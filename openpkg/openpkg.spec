@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060513
+%define       V_openpkg  20060514
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -768,7 +768,9 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e 's;test "$OSTYPE" = msdosdjgpp;true;' \
           util/point.sh
-      $l_perl util/perlpath.pl $l_perl
+      sh $shtool subst \
+          -e "1s;^.*\$;#!$l_perl;" \
+          Configure `find . -name "*.pl" -print`
       PERL=$l_perl \
       ./config \
           --prefix=%{l_prefix} \

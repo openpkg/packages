@@ -18,3 +18,14 @@ Index: config
  	    OUT="solaris64-x86_64-$CC"
  	else
  	    OUT="solaris-x86-$CC"
+Index: Configure
+--- Configure.orig	2006-05-14 23:03:51 +0200
++++ Configure	2006-05-14 23:05:46 +0200
+@@ -6,7 +6,6 @@
+ ##
+ 
+ require 5.000;
+-use strict;
+ 
+ # see INSTALL for instructions.
+ 
