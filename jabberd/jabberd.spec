@@ -29,7 +29,7 @@
 #   package information
 Name:         jabberd
 Summary:      Jabber Instant Messaging Daemon
-URL:          http://jabberstudio.org/
+URL:          http://jabberd.jabberstudio.org/
 Vendor:       Jabber Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20060309
+Release:      20060514
 
 #   package options
 %option       with_mysql  no
@@ -83,7 +83,7 @@ AutoReqProv:  no
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://files.jabberstudio.org/jabberd2/
+        url       = http://jabberstudio.org/projects/jabberd2/releases/
         regex     = jabberd-(\d+\.\d+(\.\d+|s\d+))\.tar\.gz
     }
 
