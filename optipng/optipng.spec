@@ -25,18 +25,18 @@
 #   package information
 Name:         optipng
 Summary:      Advanced PNG Format File Optimizer
-URL:          http://www.cs.toronto.edu/~cosmin/pngtech/optipng/
+URL:          http://optipng.sourceforge.net/
 Vendor:       Cosmin Truta
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      0.5
-Release:      20060320
+Version:      0.5.2
+Release:      20060514
 
 #   list of sources
-Source0:      http://www.cs.toronto.edu/~cosmin/pngtech/optipng/optipng-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog optipng = {
         version   = %{version}
-        url       = http://www.cs.toronto.edu/~cosmin/pngtech/optipng/
+        url       = http://prdownloads.sourceforge.net/optipng/
         regex     = optipng-(__VER__)\.tar\.gz
     }
 
