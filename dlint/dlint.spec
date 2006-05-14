@@ -24,7 +24,7 @@
 
 #   package information
 Name:         dlint
-Summary:      A domain name server zone verification utility
+Summary:      DNS Zone Verification Utility
 URL:          http://www.domtools.com/dns/dlint.shtml
 Vendor:       Paul A. Balyoz
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20060421
+Release:      20060514
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
