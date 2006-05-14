@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.1.10
-Release:      20051215
+Version:      2.2.1
+Release:      20060514
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/freetype/freetype-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
 Patch0:       freetype.patch
 
 #   build information
