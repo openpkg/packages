@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.0
-Release:      20060310
+Release:      20060514
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog ganttproject = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ganttproject/
-        regex     = ganttproject-(__VER__)\.zip
+        regex     = ganttproject-(\d+\.\d+(\.\d+)*)\.zip
     }
 
 %prep
