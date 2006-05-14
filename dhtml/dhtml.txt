@@ -98,3 +98,15 @@ To use these JavaScript libraries...
      <script type="text/javascript" src="/dhtml/yui/treeview-debug.js"></script>
      <script type="text/javascript" src="/dhtml/yui/treeview.js"></script>
 
+   - Google AJAXSLT
+     <!-- Google AJAXSLT (http://goog-ajaxslt.sourceforge.net/) -->
+     <script type="text/javascript" src="/dhtml/ajaxslt/dom.js"></script>
+     <script type="text/javascript" src="/dhtml/ajaxslt/misc.js"></script>
+     <script type="text/javascript" src="/dhtml/ajaxslt/xpath.js"></script>
+     <script type="text/javascript" src="/dhtml/ajaxslt/xslt.js"></script>
+
+   - Adobe Spry
+     <!-- Adobe Spry (http://labs.adobe.com/technologies/spry/) -->
+     <script type="text/javascript" src="/dhtml/spry/xpath.js"></script>
+     <script type="text/javascript" src="/dhtml/spry/SpryData.js"></script>
+
