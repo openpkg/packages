@@ -22,21 +22,28 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_rrdtool        1.2.13
+%define       V_rrdtool_oo     0.13
+%define       V_rrd_simple     1.31
+
 #   package information
 Name:         rrdtool
 Summary:      Round Robin Database
-URL:          http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/
+URL:          http://www.rrdtool.org/
 Vendor:       Tobias Oetiker
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      LGPL
-Version:      1.2.12
-Release:      20051219
+Version:      %{V_rrdtool}
+Release:      20060514
 
 #   list of sources
-Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{version}.tar.gz
+Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz
+Source1:      http://www.cpan.org/authors/id/M/MS/MSCHILLI/RRDTool-OO-%{V_rrdtool_oo}.tar.gz
+Source2:      http://www.cpan.org/authors/id/N/NI/NICOLAW/RRD-Simple-%{V_rrd_simple}.tar.gz
 Patch0:       rrdtool.patch
 
 #   build information
@@ -61,15 +68,27 @@ AutoReqProv:  no
 
 %track
     prog rrdtool = {
-        version   = %{version}
+        version   = %{V_rrdtool}
         url       = http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/
         regex     = rrdtool-(__VER__)\.tar\.gz
+    }
+    prog rrdtool:RRDTool-OO = {
+        version   = %{V_rrdtool_oo}
+        url       = http://www.cpan.org/authors/id/M/MS/MSCHILLI/
+        regex     = RRDTool-OO-(__VER__)\.tar\.gz
+    }
+    prog rrdtool:RRD-Simple = {
+        version   = %{V_rrd_simple}
+        url       = http://www.cpan.org/authors/id/N/NI/NICOLAW/
+        regex     = RRD-Simple-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %setup -q -D -T -a 1
+    %setup -q -D -T -a 2
     %patch -p0
-    rm -f perl-shared/ntmake.pl
+    rm -f bindings/perl-shared/ntmake.pl
 
 %build
     #   configure package
@@ -98,6 +117,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  configure build
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared configure build
+    %{l_prefix}/bin/perl-openpkg -d RRDTool-OO-%{V_rrdtool_oo} configure build
+    %{l_prefix}/bin/perl-openpkg -d RRD-Simple-%{V_rrd_simple} configure build
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -112,6 +133,8 @@ AutoReqProv:  no
     #   install Perl part
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  install
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared install
+    %{l_prefix}/bin/perl-openpkg -d RRDTool-OO-%{V_rrdtool_oo} install
+    %{l_prefix}/bin/perl-openpkg -d RRD-Simple-%{V_rrd_simple} install
 
     #   strip down installation hierarchy
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
