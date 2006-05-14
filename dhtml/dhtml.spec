@@ -297,7 +297,7 @@ AutoReqProv:  no
     prog dhtml:spry = {
         version   = %{V_spry}
         url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
-        regex     = Spry-(__VER__)\.zip
+        regex     = Spry_(__VER__)\.zip
     }
 
 %prep
