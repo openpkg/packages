@@ -24,12 +24,12 @@
 
 #   package version
 %define       V_v1   1.1.3
-%define       V_v3   30d
+%define       V_v3   30e
 
 #   package information
 Name:         xdelta
 Summary:      Binary Difference Tool
-URL:          http://xdelta.org/
+URL:          http://xdelta.sourceforge.net/
 Vendor:       Joshua P. MacDonald
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_v1}
-Release:      20060219
+Release:      20060514
 
 #   package options
 %option       with_v3  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/xdelta/xdelta-%{V_v1}.tar.gz
-Source1:      http://xdelta.org/xdelta%{V_v3}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/xdelta/xdelta-%{V_v1}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/xdelta/xdelta%{V_v3}.tar.gz
 Patch0:       xdelta.patch
 
 #   build information
@@ -68,7 +68,7 @@ AutoReqProv:  no
     }
     prog xdelta:v3 = {
         version   = %{V_v3}
-        url       = http://xdelta.org/
+        url       = http://prdownloads.sourceforge.net/xdelta/
         regex     = xdelta(__VER__)\.tar\.gz
     }
 
