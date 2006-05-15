@@ -27,7 +27,7 @@
 %define       V_gtk_perl           0.7009
 %define       V_cairo              0.03
 %define       V_glib               1.120
-%define       V_gtk2               1.121
+%define       V_gtk2               1.130
 
 #   package information
 Name:         perl-gtk
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060409
+Release:      20060515
 
 #   package options
 %option       with_gtk1          yes
