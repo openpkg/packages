@@ -29,3 +29,16 @@ Index: Configure
  
  # see INSTALL for instructions.
  
+Index: crypto/objects/obj_dat.pl
+--- crypto/objects/obj_dat.pl.orig	2005-08-29 01:20:47 +0200
++++ crypto/objects/obj_dat.pl	2006-05-15 08:03:44 +0200
+@@ -1,9 +1,5 @@
+ #!/usr/local/bin/perl
+ 
+-# fixes bug in floating point emulation on sparc64 when
+-# this script produces off-by-one output on sparc64
+-use integer;
+-
+ sub obj_cmp
+ 	{
+ 	local(@a,@b,$_,$r);
