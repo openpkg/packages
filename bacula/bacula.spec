@@ -25,8 +25,8 @@
 #   FIXME: rse: "odoc" support still not in final shape
 
 #   package component versions
-%define       V_bacula     1.38.5
-%define       V_doc        1.38.5
+%define       V_bacula     1.38.9
+%define       V_doc        1.38.9
 
 #   package information
 Name:         bacula
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060310
+Release:      20060515
 
 #   package options
 %option       with_server       yes
@@ -59,8 +59,8 @@ Release:      20060310
 %endif
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/bacula/bacula-%{V_bacula}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/bacula/bacula-docs-%{V_doc}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/bacula/bacula-%{V_bacula}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/bacula/bacula-docs-%{V_doc}.tar.gz
 Source2:      rc.bacula
 Source3:      bexec.sh
 Patch0:       bacula.patch
@@ -68,7 +68,7 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc, odoc
+BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc
 PreReq:       OpenPKG, openpkg >= 20040712
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
@@ -262,12 +262,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's,/usr/share/doc/bacula-<version>,%{l_prefix}/doc/bacula,' \
         scripts/bacula.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/bacula.8
-    if %{l_odoc} -F; then
-        echo "WARNING: will not package auxiliary documentation" 1>&2
-    else
-        mv ../bacula-docs-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
-        %{l_odoc} -ame %{_specdir}/bacula.spec
-    fi
+    #   mv ../bacula-docs-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
+    #   %{l_odoc} -ame %{_specdir}/bacula.spec
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
