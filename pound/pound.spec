@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.0.5
-Release:      20060514
+Release:      20060515
 
 #   package options
 %option       with_fsl  yes
@@ -97,7 +97,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/usr/local/etc/pound/pound.cfg;%{l_prefix}/etc/pound/pound.cfg;' \
         -e 's;/var/run/pound.pid;%{l_prefix}/var/pound/pound.pid;' \
-        Makefile.in pound.8 pound.c
+        Makefile.in pound.8 pound.c pound.h
 
 %build
     #   configure package
