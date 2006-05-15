@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_dist}
-Release:      20060201
+Release:      20060515
 
 #   package options
 %option       with_perl  yes
@@ -48,7 +48,7 @@ Source0:      http://mirror.irssi.org/irssi-%{V_dist}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, gc, openssl, ncurses
 PreReq:       glib2, gc, openssl, ncurses
