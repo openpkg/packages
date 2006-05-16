@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.1.7
-Release:      20060327
+Release:      20060516
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, jikes, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, jikes, infozip, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv, gmp, libffi
 PreReq:       libiconv, gmp, libffi
