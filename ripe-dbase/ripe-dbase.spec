@@ -29,11 +29,11 @@ URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20050218
+Release:      20060516
 
 #   package options
 %option       with_extobjs  no
