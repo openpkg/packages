@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      0.2.5
-Release:      20060321
+Release:      20060516
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libxml
-PreReq:       libxml
+BuildPreReq:  libxml, libxslt
+PreReq:       libxml, libxslt
 AutoReq:      no
 AutoReqProv:  no
 
