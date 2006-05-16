@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      BSD-style
 Version:      3.9.0
-Release:      20060309
+Release:      20060516
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz
@@ -41,7 +41,7 @@ Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  lzo >= 1.08-20021122
 PreReq:       lzo >= 1.08-20021122
