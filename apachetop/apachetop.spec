@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      0.12.6
-Release:      20060314
+Release:      20060516
 
 #   list of sources
 Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, readline, pcre, adns
 PreReq:       ncurses, readline, pcre, adns
