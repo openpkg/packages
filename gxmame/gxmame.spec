@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050411
+Release:      20060516
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz
@@ -45,7 +45,7 @@ Source0:      http://osdn.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, xmame >= 0.87
 BuildPreReq:  X11, gtk2
 PreReq:       X11, gtk2
