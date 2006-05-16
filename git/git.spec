@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_git       1.3.2
+%define       V_git       1.3.3
 %define       V_cogito    0.17.2
 %define       V_stgit     0.9
 
