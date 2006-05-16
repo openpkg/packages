@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060306
+Release:      20060516
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.bz2
@@ -46,7 +46,7 @@ Patch0:       libcroco.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml, glib2
 PreReq:       libxml, glib2
