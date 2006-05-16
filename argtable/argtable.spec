@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060212
+Release:      20060516
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
@@ -64,6 +64,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n argtable%{V_major}-%{V_minor}
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
