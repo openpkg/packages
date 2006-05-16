@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      4.22
-Release:      20060411
+Release:      20060516
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib, gettext, libiconv, uuid, curl, libxml
-PreReq:       zlib, gettext, libiconv, uuid, curl, libxml
+BuildPreReq:  zlib, bzip2, gettext, libiconv, uuid, curl, libxml
+PreReq:       zlib, bzip2, gettext, libiconv, uuid, curl, libxml
 AutoReq:      no
 AutoReqProv:  no
 
