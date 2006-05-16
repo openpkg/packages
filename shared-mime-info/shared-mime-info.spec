@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.15
-Release:      20050405
+Release:      20060516
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/shared-mime-info/shared-mime-info-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       shared-mime-info.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, libxml
 PreReq:       glib2, libxml
