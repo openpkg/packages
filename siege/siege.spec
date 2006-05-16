@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      GPL
 Version:      2.64
-Release:      20051103
+Release:      20060516
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
