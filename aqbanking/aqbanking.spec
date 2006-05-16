@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20060412
+Release:      20060516
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
@@ -54,6 +54,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 
