@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.11
-Release:      20060504
+Version:      0.5.12
+Release:      20060516
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -42,8 +42,10 @@ Patch0:       libextractor.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gettext, libiconv, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gettext, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gettext, libiconv
+PreReq:       gettext, libiconv
 AutoReq:      no
 AutoReqProv:  no
 

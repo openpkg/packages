@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      4.8
-Release:      20060225
+Release:      20060516
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/gsview-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       gsview.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk

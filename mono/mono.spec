@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060415
+Release:      20060516
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       mono.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl, bison, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, glib2::with_threads = yes
 PreReq:       glib2, glib2::with_threads = yes

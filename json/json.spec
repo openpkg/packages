@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Open Source
-Version:      20060510
-Release:      20060510
+Version:      20060516
+Release:      20060516
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
@@ -52,7 +52,7 @@ Source4:      http://www.json.org/draft-crockford-jsonorg-json-%{V_draft}.txt
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 AutoReq:      no
 AutoReqProv:  no
