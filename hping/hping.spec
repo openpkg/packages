@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20051106
+Release:      20060516
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
@@ -47,8 +47,10 @@ Patch0:       hping.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap
-PreReq:       OpenPKG, openpkg >= 20040130, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libpcap
+PreReq:       libpcap
 AutoReq:      no
 AutoReqProv:  no
 
