@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20060221
+Release:      20060516
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -49,7 +49,7 @@ Source3:      rc.memcached
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libevent
 PreReq:       libevent
