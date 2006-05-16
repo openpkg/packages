@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      2.0.5
-Release:      20060502
+Release:      20060516
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       heartbeat.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, python, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl, python
 BuildPreReq:  libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 PreReq:       libnet, libxml, uuid, glib, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 AutoReq:      no
