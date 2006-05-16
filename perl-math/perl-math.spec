@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060430
+Release:      20060516
 
 #   package options
 %option       with_gmp    no
@@ -72,8 +72,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-util
-PreReq:       perl-util
+BuildPreReq:  perl-util, perl-parse
+PreReq:       perl-util, perl-parse
 %if "%{with_gmp}" == "yes"
 BuildPreReq:  gmp
 PreReq:       gmp
