@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      1.04
-Release:      20060425
+Release:      20060516
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/asymptote/asymptote-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       asymptote.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, tetex
 BuildPreReq:  gc, ncurses, readline
 PreReq:       gc, ncurses, readline

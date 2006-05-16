@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      0.29
-Release:      20060315
+Release:      20060516
 
 #   package options
 %option       with_fsl  yes
@@ -48,7 +48,7 @@ Patch0:       crossroads.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make, perl, make
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
