@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC/BSD
 Version:      3.0.4
-Release:      20060506
+Release:      20060516
 
 #   package options
 %option       with_fsl  yes
@@ -43,6 +43,7 @@ Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
+Patch0:       dhcpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,15 +70,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dhcp-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(MANCAT.*\)[a-zA-Z0-9\.\-\/]*;\1man;' \
         Makefile.conf
     %{l_shtool} subst \
         -e 's;nroff;true;g' \
         `find . -name "Makefile.dist" -print`
-    %{l_shtool} subst \
-        -e 's;__u16;uint16_t;g' \
-        common/tr.c
 
 %build
     #   configure program
