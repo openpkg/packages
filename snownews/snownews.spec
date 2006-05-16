@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.5.7
-Release:      20051006
+Release:      20060516
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       snownews.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  ncurses, libxml, gettext, libiconv
 PreReq:       ncurses, libxml, gettext, libiconv
@@ -66,7 +66,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ./configure
+    %{l_prefix}/bin/perl ./configure
     %{l_shtool} subst \
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
         -e 's;^\(MAKE=\).*$;\1%{l_make};' \
