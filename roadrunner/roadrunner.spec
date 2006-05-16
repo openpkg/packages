@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20040207
+Release:      20060516
 
 #   list of sources
 Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunner-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunn
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2, libxml, libiconv
 PreReq:       glib2, libxml, libiconv
