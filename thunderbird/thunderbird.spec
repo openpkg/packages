@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/thunderbird/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      1.0.7
-Release:      20051007
+Release:      20060516
 
 #   package options
 %option       with_optimize   yes
