@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 3
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         dcron
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060430
+Release:      20060517
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
