@@ -111,11 +111,11 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
     fi
 
     #   output build commands
-    echo ":::: $pkg_srpm ::::"
+    echo "echo :::: $pkg_srpm ::::"
     if [ ! -f "$rpmdir/$pkg_name.$rpmtag.rpm" ]; then
         echo "$OPENPKG_PREFIX/bin/openpkg rpm --rebuild $pkg_srpm || exit \$?"
     fi
     echo "$OPENPKG_PREFIX/bin/openpkg rpm -Uvh $rpmdir/$pkg_name.$rpmtag.rpm || exit \$?"
-    echo ":::: $pkg_srpm = \$? ::::"
+    echo "echo :::: $pkg_srpm = \$? ::::"
 done
 
