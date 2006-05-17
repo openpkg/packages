@@ -89,6 +89,10 @@ AutoReqProv:  no
     #   install program files
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/
 
+    #   create additional uploads directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/uploads
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.wordpress} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -111,7 +115,8 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/wordpress/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/wordpress/*' \
+        '%attr(-,%{l_rusr},%{l_ngrp}) %{l_prefix}/libexec/wordpress/wp-content/uploads'
 
 %files -f files
 
