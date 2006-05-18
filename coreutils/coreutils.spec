@@ -94,6 +94,8 @@ AutoReqProv:  no
     HELP2MAN="true" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --program-prefix=g \
         --disable-nls
     %{l_make} %{l_mflags -O}
