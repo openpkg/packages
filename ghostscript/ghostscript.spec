@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_real       8.53
-%define       V_comp       852
+%define       V_real       8.54
+%define       V_comp       854
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       6b
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20060423
+Release:      20060518
 
 #   package options
 %option       with_x11     yes
