@@ -24,7 +24,7 @@
 
 #   package information
 Name:         cronolog
-Summary:      Flexible web log rotation tool
+Summary:      Flexible Web Log Rotation Tool
 URL:          http://www.cronolog.org/
 Vendor:       Andrew Ford
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.6.2
-Release:      20040207
+Release:      20060518
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog cronolog = {
+        comment   = "rse: cronolog.org disappeared?"
         version   = %{version}
         url       = http://www.cronolog.org/download/
         regex     = cronolog-(__VER__)\.tar\.gz
