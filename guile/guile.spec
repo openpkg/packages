@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      1.6.7
-Release:      20051014
+Version:      1.8.0
+Release:      20060518
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -44,6 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, libtool
+BuildPreReq:  gmp
+PreReq:       gmp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,18 +65,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    opt="%{l_cflags -O}"
-    case "%{l_platform -t}" in
-        *-sunos* ) opt="%{l_cflags}" ;;
-    esac
     CC="%{l_cc}" \
-    LD="%{l_prefix}/bin/ld" \
-    CFLAGS="$opt" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-error-on-warning \
         --disable-shared \
         --without-threads
-
     %{l_make} %{l_mflags}
 
 %install
