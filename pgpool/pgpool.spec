@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_pgpool       3.0.1
-%define       V_subdir       3.0.1
-%define       V_download     733
+%define       V_pgpool       3.0.2
+%define       V_subdir       3.0.2
+%define       V_download     899
 
 #   package information
 Name:         pgpool
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20060514
+Release:      20060518
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_download}/pgpool-%{version}.tar.gz
