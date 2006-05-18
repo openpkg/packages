@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      5.93
-Release:      20060311
+Version:      5.95
+Release:      20060518
 
 #   package options
 %option       with_legacy  no
@@ -72,7 +72,6 @@ AutoReqProv:  no
 
 %track
     prog coreutils:release = {
-        comment   = "rse: 5.94 contains C99 and other unportable parts"
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
