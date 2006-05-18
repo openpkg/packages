@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.3.6
-Release:      20060516
+Version:      1.3.7
+Release:      20060518
 
 #   list of sources
 Source0:      http://people.csail.mit.edu/jrennie/ifile/ifile-%{version}.tar.gz
