@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_new      2.1
+%define       V_new      2.2
 %define       V_old      1.35
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20050921
+Release:      20060520
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -78,6 +78,9 @@ AutoReqProv:  no
     %setup -q -c -n bison-%{V_new}
     %patch -p0 -d bison-%{V_new}
     %setup -q -T -D -a 1
+    %{l_shtool} subst \
+        -e 's;^\( *SUBDIRS = .*\) examples\(.*\)$;\1\2;' \
+        Makefile.in
 
 %build
     ( cd bison-%{V_new}
