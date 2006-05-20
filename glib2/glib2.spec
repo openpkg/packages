@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.8
-%define       V_glib2_minor  6
+%define       V_glib2_major  2.11
+%define       V_glib2_minor  1
 
 #   package information
 Name:         glib2
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20060119
+Release:      20060520
 
 #   package options
 %option       with_threads  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
     prog glib2 = {
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[2468])
+        regex     = (v2\.[0-9]+)
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
         regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
