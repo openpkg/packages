@@ -25,21 +25,21 @@
 #   package information
 Name:         mldonkey
 Summary:      Multi-Platform Multi-Networks Peer-to-Peer (P2P) Client/Server
-URL:          http://www.nongnu.org/mldonkey/
+URL:          http://mldonkey.sourceforge.net/
 Vendor:       The MLdonkey Team
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      MLdonkey/GPL
-Version:      2.7.3
-Release:      20060122
+Version:      2.7.6
+Release:      20060521
 
 #   package options
 %option       with_gui  yes
 
 #   list of sources
-Source0:      http://download.savannah.nongnu.org/releases/mldonkey/mldonkey-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/mldonkey/mldonkey-%{version}.tar.bz2
 Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog mldonkey = {
         version   = %{version}
-        url       = http://savannah.nongnu.org/download/mldonkey/
+        url       = http://prdownloads.sourceforge.net/mldonkey/
         regex     = mldonkey-(__VER__)\.tar\.bz2
     }
 
