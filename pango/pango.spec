@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_pango       1.10.4
-%define       V_glib_major  2.8
-%define       V_gtk_major   2.8
+%define       V_pango       1.12.2
+%define       V_glib_major  2.10
+%define       V_gtk_major   2.10
 
 #   package information
 Name:         pango
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20060227
+Release:      20060522
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog pango = {
         version   = %{version}
         url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[24678])
+        regex     = (v2\.1?[024678])
         url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
         regex     = pango-(__VER__)\.tar\.(gz|bz2)
     }
