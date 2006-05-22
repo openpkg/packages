@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.62
-Release:      20060502
+Release:      20060522
 
 #   package options
 %option       with_auth_cram_md5  no

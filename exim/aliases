@@ -6,9 +6,13 @@
 nobody:                /dev/null
 MAILER-DAEMON:         postmaster
 
-#   standard mail persons
+#   mailbox names for common services, roles and functions
+#   (see RFC 2142 for more details and expanded list of names)
+abuse:                 root
 hostmaster:            root
+noc:                   root
 postmaster:            root
+security:              root
 
 #   save unprivileged user storage of careless admins
 root:                  /dev/null
