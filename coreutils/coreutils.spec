@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      5.95
-Release:      20060518
+Version:      5.96
+Release:      20060522
 
 #   package options
 %option       with_legacy  no
