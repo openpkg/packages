@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.0.7
-Release:      20041207
+Version:      2.0.8
+Release:      20060522
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
