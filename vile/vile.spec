@@ -32,7 +32,7 @@
 %define       V_patch6  f
 %define       V_patch7  g
 %define       V_patch8  h
-%define       V_patchL  %{V_patch7}
+%define       V_patchL  %{V_patch8}
 
 #   package information
 Name:         vile
