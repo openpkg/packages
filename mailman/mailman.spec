@@ -32,17 +32,16 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      GPL
-Version:      2.1.5
-Release:      20050521
+Version:      2.1.8
+Release:      20060522
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/mailman/mailman-%{version}.tgz
+Source0:      http://osdn.dl.sourceforge.net/mailman/mailman-%{version}.tgz
 Source1:      manpages.tar.gz
 Source2:      mailman-sendmail.m4
 Source3:      mailman-apache.conf
 Source4:      rc.mailman
 Patch0:       mailman.patch
-Patch1:	      http://www.gnu.org/software/mailman/CAN-2005-0202.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,7 @@ AutoReqProv:  no
 %track
     prog mailman = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/mailman/
+        url       = http://prdownloads.sourceforge.net/mailman/
         regex     = mailman-(__VER__)\.tgz
     }
 
@@ -72,7 +71,6 @@ AutoReqProv:  no
     %setup -q
     %setup -q -D -T -a 1
     %patch -p0
-    %patch -p0 -d Mailman/Cgi -P 1
 
 %build
     #   configure package
@@ -108,6 +106,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mailman \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
+
+    #   strip down installation tree
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/mailman/tests
 
     #   install Sendmail mailer handler
     %{l_shtool} install -c -m 755 \
