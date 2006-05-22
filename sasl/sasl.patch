@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2005-05-15 07:58:28 +0200
-+++ configure	2005-05-26 20:55:23 +0200
-@@ -5124,7 +5124,7 @@
+--- configure.orig	2006-05-18 21:30:13 +0200
++++ configure	2006-05-22 11:23:18 +0200
+@@ -5125,7 +5125,7 @@
  	fi
  
  	saved_LIBS=$LIBS
@@ -10,7 +10,7 @@ Index: configure
            do
  	    LIBS="$saved_LIBS -l$dbname"
  	    cat >conftest.$ac_ext <<_ACEOF
-@@ -5204,6 +5204,54 @@
+@@ -5205,6 +5205,54 @@
  fi
  rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
          fi
@@ -65,7 +65,7 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
-@@ -5881,7 +5929,7 @@
+@@ -5882,7 +5930,7 @@
  	fi
  
  	saved_LIBS=$LIBS
@@ -74,7 +74,7 @@ Index: configure
            do
  	    LIBS="$saved_LIBS -l$dbname"
  	    cat >conftest.$ac_ext <<_ACEOF
-@@ -5961,6 +6009,54 @@
+@@ -5962,6 +6010,54 @@
  fi
  rm -f conftest.$ac_objext conftest$ac_exeext conftest.$ac_ext
          fi
@@ -129,31 +129,69 @@ Index: configure
  	LIBS=$saved_LIBS
  
  	LDFLAGS=$BDB_SAVE_LDFLAGS
-Index: lib/server.c
---- lib/server.c.orig	2004-11-17 15:19:30 +0100
-+++ lib/server.c	2005-05-26 20:54:36 +0200
-@@ -473,16 +473,8 @@
-       return SASL_CONTINUE;
-   }
+Index: lib/saslint.h
+--- lib/saslint.h.orig	2006-04-18 22:25:45 +0200
++++ lib/saslint.h	2006-05-22 11:23:19 +0200
+@@ -109,8 +109,6 @@
+   const char *appname;
+ } sasl_global_callbacks_t;
  
--  /* get the path to the plugins; for now the config file will reside there */
--  getpath_cb=_sasl_find_getpath_callback( global_callbacks.callbacks );
--  if (getpath_cb==NULL) return SASL_BADPARAM;
+-extern sasl_global_callbacks_t global_callbacks;
 -
--  /* getpath_cb->proc MUST be a sasl_getpath_t; if only c had a type
--     system */
--  result = ((sasl_getpath_t *)(getpath_cb->proc))(getpath_cb->context,
--						  &path_to_config);
--  if (result!=SASL_OK) goto done;
--  if (path_to_config == NULL) path_to_config = "";
-+  result = SASL_OK;
-+  path_to_config = "@l_sysconfdir@";
+ typedef struct _sasl_external_properties 
+ {
+     sasl_ssf_t ssf;
+Index: lib/server.c
+--- lib/server.c.orig	2006-05-22 11:23:18 +0200
++++ lib/server.c	2006-05-22 11:25:01 +0200
+@@ -95,7 +95,7 @@
  
-   c = strchr(path_to_config, PATHS_DELIMITER);
+ static mech_list_t *mechlist = NULL; /* global var which holds the list */
+ 
+-sasl_global_callbacks_t global_callbacks;
++static sasl_global_callbacks_t global_callbacks;
+ 
+ /* set the password for a user
+  *  conn        -- SASL connection
+@@ -477,16 +477,8 @@
+         return SASL_CONTINUE;
+     }
+ 
+-    /* get the path to the config file */
+-    getconfpath_cb = _sasl_find_getconfpath_callback( global_callbacks.callbacks );
+-    if (getconfpath_cb == NULL) return SASL_BADPARAM;
+-
+-    /* getconfpath_cb->proc MUST be a sasl_getconfpath_t; if only C had a type
+-       system */
+-    result = ((sasl_getconfpath_t *)(getconfpath_cb->proc))(getconfpath_cb->context,
+-						    &path_to_config);
+-    if (result != SASL_OK) goto done;
+-    if (path_to_config == NULL) path_to_config = "";
++    result = SASL_OK;
++    path_to_config = "@l_sysconfdir@";
+ 
+     next = path_to_config;
+ 
+Index: saslauthd/Makefile.in
+--- saslauthd/Makefile.in.orig	2006-05-18 21:30:21 +0200
++++ saslauthd/Makefile.in	2006-05-22 11:23:19 +0200
+@@ -150,11 +150,11 @@
+ saslauthd_DEPENDENCIES = saslauthd-main.o @LTLIBOBJS@
+ saslauthd_LDADD = @SASL_KRB_LIB@ \
+ 		  @GSSAPIBASE_LIBS@ @GSSAPI_LIBS@ @LIB_CRYPT@ @LIB_SIA@ \
+-		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@
++		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@ ../lib/libsasl2.a
+ 
+ 
+ testsaslauthd_SOURCES = testsaslauthd.c utils.c
+-testsaslauthd_LDADD = @LIB_SOCKET@
++testsaslauthd_LDADD = @LIB_SOCKET@ ../lib/libsasl2.a
+ 
+ saslcache_SOURCES = saslcache.c
  
 Index: saslauthd/lak.c
---- saslauthd/lak.c.orig	2005-05-15 07:55:22 +0200
-+++ saslauthd/lak.c	2005-05-26 20:54:36 +0200
+--- saslauthd/lak.c.orig	2005-05-15 07:49:51 +0200
++++ saslauthd/lak.c	2006-05-22 11:23:19 +0200
 @@ -47,6 +47,7 @@
  #include <crypt.h>
  #endif
@@ -171,44 +209,3 @@ Index: saslauthd/lak.c
  #include "lak.h"
  
  typedef struct lak_auth_method {
-Index: saslauthd/Makefile.in
---- saslauthd/Makefile.in.orig	2005-05-15 07:59:08 +0200
-+++ saslauthd/Makefile.in	2005-05-30 14:26:59 +0200
-@@ -150,11 +150,11 @@
- saslauthd_DEPENDENCIES = saslauthd-main.o @LTLIBOBJS@
- saslauthd_LDADD = @SASL_KRB_LIB@ \
- 		  @GSSAPIBASE_LIBS@ @GSSAPI_LIBS@ @LIB_CRYPT@ @LIB_SIA@ \
--		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@
-+		  @LIB_SOCKET@ @SASL_DB_LIB@ @LIB_PAM@ @LDAP_LIBS@ @LTLIBOBJS@ ../lib/libsasl2.a
- 
- 
- testsaslauthd_SOURCES = testsaslauthd.c utils.c
--testsaslauthd_LDADD = @LIB_SOCKET@
-+testsaslauthd_LDADD = @LIB_SOCKET@ ../lib/libsasl2.a
- 
- saslcache_SOURCES = saslcache.c
- 
-Index: lib/saslint.h
---- lib/saslint.h.orig	2004-11-17 15:19:30 +0100
-+++ lib/saslint.h	2005-09-23 14:39:28 +0200
-@@ -109,8 +109,6 @@
-   const char *appname;
- } sasl_global_callbacks_t;
- 
--extern sasl_global_callbacks_t global_callbacks;
--
- typedef struct _sasl_external_properties 
- {
-     sasl_ssf_t ssf;
-Index: lib/server.c
---- lib/server.c.orig	2005-09-23 14:31:14 +0200
-+++ lib/server.c	2005-09-23 14:39:08 +0200
-@@ -95,7 +95,7 @@
- 
- static mech_list_t *mechlist = NULL; /* global var which holds the list */
- 
--sasl_global_callbacks_t global_callbacks;
-+static sasl_global_callbacks_t global_callbacks;
- 
- /* set the password for a user
-  *  conn        -- SASL connection
