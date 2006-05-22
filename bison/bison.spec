@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      %{V_new}
-Release:      20060520
+Release:      20060522
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %{l_shtool} subst \
         -e 's;^\( *SUBDIRS = .*\) examples\(.*\)$;\1\2;' \
-        Makefile.in
+        bison-%{V_new}/Makefile.in
 
 %build
     ( cd bison-%{V_new}
