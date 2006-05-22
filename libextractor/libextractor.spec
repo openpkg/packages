@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.12
-Release:      20060516
+Version:      0.5.14
+Release:      20060522
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -78,10 +78,15 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --libdir=%{l_prefix}/lib/libextractor \
+        --libdir=%{l_prefix}/lib \
         --enable-shared \
         --enable-static \
-        --with-libintl-prefix=%{l_prefix}
+        --enable-ltdl-install \
+        --with-libintl-prefix=%{l_prefix} \
+        --disable-xpdf \
+        --disable-exiv2 \
+        --disable-gsf \
+        --disable-gnome
     %{l_make} %{l_mflags}
 
 %install
@@ -92,8 +97,9 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.so*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/ltdl.h
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
