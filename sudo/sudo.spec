@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      1.6.8p12
-Release:      20060429
+Release:      20060523
 
 #   package options
 %option       with_fsl    yes
@@ -128,7 +128,7 @@ AutoReqProv:  no
 %endif
         --with-sudoers-mode=0400 \
         --with-sudoers-uid=%{l_suid} \
-        --with-sudoers-gid=%{l_mgid} \
+        --with-sudoers-gid=%{l_sgid} \
         --with-sendmail=$true \
         --with-ignore-dot \
 %if "%{with_pam}" == "yes"
@@ -189,7 +189,7 @@ AutoReqProv:  no
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudoedit' \
         '%attr(0111,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/visudo' \
         '%attr(0700,%{l_susr},%{l_mgrp}) %dir %{l_prefix}/var/sudo' \
-        '%config %attr(0400,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/sudo/sudoers'
+        '%config %attr(0400,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/sudo/sudoers'
 
 %files -f files
 
