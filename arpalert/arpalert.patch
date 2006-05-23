@@ -1,0 +1,79 @@
+Index: Makefile.in
+--- Makefile.in.orig	2006-05-10 23:46:41 +0200
++++ Makefile.in	2006-05-23 15:19:34 +0200
+@@ -17,9 +17,9 @@
+ mandir = @mandir@
+ includedir = @includedir@
+ config_dir = @sysconfdir@/arpalert
+-leases_dir = @localstatedir@/lib/arpalert
+-lock_dir = @localstatedir@/run
+-log_dir = @localstatedir@/log
++leases_dir = @localstatedir@/arpalert/db
++lock_dir = @localstatedir@/arpalert/run
++log_dir = @localstatedir@/arpalert/log
+ src_dir = .
+ 
+ CC = @CC@
+@@ -90,17 +90,17 @@
+ 	mkdir -p $(DESTDIR)$(mandir)/man8
+ 	cp -f doc/arpalert.8 $(DESTDIR)$(mandir)/man8
+ 	cp -f arpalert $(DESTDIR)$(sbindir)
+-	test ! -f $(DESTDIR)$(config_dir)/maclist.allow && > $(DESTDIR)$(config_dir)/maclist.allow || /bin/true
+-	test ! -f $(DESTDIR)$(config_dir)/maclist.deny  && > $(DESTDIR)$(config_dir)/maclist.deny  || /bin/true
++	test ! -f $(DESTDIR)$(config_dir)/arpalert.allow && > $(DESTDIR)$(config_dir)/arpalert.allow || /bin/true
++	test ! -f $(DESTDIR)$(config_dir)/arpalert.deny  && > $(DESTDIR)$(config_dir)/arpalert.deny  || /bin/true
+ 	if test ! -f $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	then \
+ 	  > $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	  echo "# white list" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+-	  echo "Maclist file = $(config_dir)/maclist.allow" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
++	  echo "Maclist file = $(config_dir)/arpalert.allow" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	  echo >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	  \
+ 	  echo "# black list" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+-	  echo "Maclist alert file = $(config_dir)/maclist.deny" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
++	  echo "Maclist alert file = $(config_dir)/arpalert.deny" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	  echo >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+ 	  \
+ 	  echo "# dump file" >> $(DESTDIR)$(config_dir)/arpalert.conf; \
+Index: doc/arpalert.8
+--- doc/arpalert.8.orig	2006-05-10 23:46:42 +0200
++++ doc/arpalert.8	2006-05-23 15:21:39 +0200
+@@ -82,16 +82,16 @@
+ \fBuse syslog\fR = true
+ If this option is false, the syslog system is disabled
+ .TP
+-\fBmaclist file\fR = /etc/arpalert/maclist.allow
++\fBmaclist file\fR = /etc/arpalert/arpalert.allow
+ white list
+ .TP
+-\fBmaclist alert file\fR = /etc/arpalert/maclist.deny
++\fBmaclist alert file\fR = /etc/arpalert/arpalert.deny
+ black list
+ .TP
+ \fBmaclist leases file\fR = /var/lib/arpalert/arpalert.leases
+ dump fil
+ .TP
+-\fBauth request file\fR = /etc/arpalert/authrq.conf
++\fBauth request file\fR = /etc/arpalert/arpalert.authreq
+ list of authorized request"
+ .TP
+ \fBLock file\fR = /var/run/arpalert.lock
+@@ -228,7 +228,7 @@
+ .\"
+ .SH DATA FILES FORMATS
+ .TP
+-\fB/etc/arpalert/maclist.allow\fR and \fB/etc/arpalert/maclist.deny\fR:
++\fB/etc/arpalert/arpalert.allow\fR and \fB/etc/arpalert/arpalert.deny\fR:
+ all the line with # as a \fBfirst\fR caracter are ignored
+ .br
+ The data on this file take this form
+@@ -249,7 +249,7 @@
+ .br
+ \fBmac_change:\fR Ignore mac change for this mac address
+ .TP
+-\fB/etc/arpalert/authrq.conf\fR:
++\fB/etc/arpalert/arpalert.authreq\fR:
+ all the word after # caracter are ignored
+ .br
+ all the blank characters are ignored
