@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060517
+%define       V_openpkg  20060523
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -771,13 +771,14 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e "1s;^.*\$;#!$l_perl;" \
           Configure `find . -name "*.pl" -print`
-      PERL=$l_perl \
-      ./config \
+      CC="${l_cc}" \
+      PERL="${l_perl}" \
+      $l_perl ./Configure cc \
           --prefix=%{l_prefix} \
           -fPIC no-asm \
           no-shared no-dso \
           no-zlib no-idea no-threads no-krb5 no-hw
-      ${l_make} build_libs build_apps || exit $?
+      ${l_make} CC="${l_cc}" build_libs build_apps || exit $?
       ( mkdir lib; cd lib; ln -s ../lib*.a . ) || exit $?
     ) || exit $?
 
