@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.2.4
-Release:      20060109
+Release:      20060523
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
@@ -66,6 +66,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;/usr/share/docs\{0,1\}/pdnsd/;%{l_prefix}/share/pdnsd/;g' \
+        doc/pdnsd.{conf.5,8}.in
 
 %build
     export CC="%{l_cc}"
