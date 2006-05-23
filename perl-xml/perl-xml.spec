@@ -33,7 +33,7 @@
 %define       V_html_template           2.8
 %define       V_html_template_extension 0.25
 %define       V_html_email_obfuscate    0.02
-%define       V_html_prototype          1.43
+%define       V_html_prototype          1.45
 %define       V_html_prototype_useful   0.04
 %define       V_css                     1.07
 %define       V_css_tiny                1.11
@@ -92,7 +92,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060517
+Release:      20060523
 
 #   package options
 %option       with_libxml            no
