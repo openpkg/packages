@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      1.05
-Release:      20060522
+Version:      1.06
+Release:      20060523
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz
 Patch0:       asymptote.patch
 
 #   build information
