@@ -441,6 +441,7 @@ Provides:     OpenPKG
     s=`(uname -s) 2>/dev/null` || s='Unknown'
     r=`(uname -r) 2>/dev/null` || r='0.0'
     plid="${s}/${r}"
+    echo "plid=\"$plid\"; export plid" >>.buildenv
 
     #   determine platform-specific build environment
     case $plid in
@@ -771,13 +772,17 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e "1s;^.*\$;#!$l_perl;" \
           Configure `find . -name "*.pl" -print`
+      opts=""
+      case $plid in
+          SunOS/* ) opts="-lnsl -lsocket" ;;
+      esac
       CC="${l_cc}" \
       PERL="${l_perl}" \
       $l_perl ./Configure cc \
           --prefix=%{l_prefix} \
-          -fPIC no-asm \
-          no-shared no-dso \
-          no-zlib no-idea no-threads no-krb5 no-hw
+          no-asm no-shared no-dso \
+          no-zlib no-idea no-threads no-krb5 no-hw \
+          $opts
       ${l_make} CC="${l_cc}" build_libs build_apps || exit $?
       ( mkdir lib; cd lib; ln -s ../lib*.a . ) || exit $?
     ) || exit $?
