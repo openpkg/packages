@@ -37,15 +37,15 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060515
+Release:      20060524
 
 #   package options
 %option       with_perl   yes
 %option       with_fsl    yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
 Source2:      etc.tar
 Source3:      rc.nagios
 Source4:      fsl.nagios

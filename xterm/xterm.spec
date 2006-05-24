@@ -38,11 +38,11 @@ Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20060501
+Release:      20060524
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xtermset}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xtermset}.tar.gz
 Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}.tar.gz
 
 #   build information

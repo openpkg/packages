@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.0.0
-Release:      20060107
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/fann/fann-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/fann/fann-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}

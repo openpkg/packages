@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      3.44
-Release:      20060311
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz
 Patch0:       pstoedit.patch
 
 #   build information

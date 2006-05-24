@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20050503
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz
 Patch0:       aalib.patch
 
 #   build information

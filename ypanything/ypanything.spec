@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20051225
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ypanything/ypanything-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ypanything/ypanything-%{version}.tar.gz
 Source1:      rc.ypanything
 Source2:      ypanything.conf
 Source3:      ypanything.passwd.sh

@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_espgs}
-Release:      20040920
+Release:      20060524
 
 #   package options
 %option       with_cups no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/espgs/espgs-%{V_espgs}-source.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/espgs/espgs-%{V_espgs}-source.tar.bz2
 Source1:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/gnu-gs-fonts-std-%{V_fonts}.tar.gz
 Source2:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/gnu/fonts/gnu-gs-fonts-other-%{V_fonts}.tar.gz
 Patch0:       ghostscript-esp.patch

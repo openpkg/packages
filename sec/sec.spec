@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060322
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
 Source1:      rc.sec
 Source2:      sec.conf
 Source3:      sec.rule

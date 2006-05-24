@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.9.6
-Release:      20060316
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
 Patch0:       mhash.patch
 
 #   build information

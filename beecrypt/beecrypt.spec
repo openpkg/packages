@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      4.1.2
-Release:      20050308
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
 Patch0:       beecrypt.patch
 
 #   build information

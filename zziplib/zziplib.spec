@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      0.13.45
-Release:      20060516
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
 Patch0:       zziplib.patch
 
 #   build information

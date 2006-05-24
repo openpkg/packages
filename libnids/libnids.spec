@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.21
-Release:      20060516
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

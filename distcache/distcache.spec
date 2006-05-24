@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.5.1
-Release:      20050610
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2
 Patch0:       distcache.patch
 
 #   build information

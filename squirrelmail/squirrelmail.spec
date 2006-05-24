@@ -50,14 +50,14 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060410
+Release:      20060524
 
 #   package options
 %option       with_plugins  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
-Source1:      http://osdn.dl.sourceforge.net/squirrelmail/all_locales-%{V_locale}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/squirrelmail/squirrelmail-%{version}.tar.bz2
+Source1:      http://switch.dl.sourceforge.net/squirrelmail/all_locales-%{V_locale}.tar.bz2
 Source2:      http://www.squirrelmail.org/plugins/compatibility-%{V_plugin_compat}.tar.gz
 Source3:      http://www.squeaksoft.com/products/SquirrelLogger/squirrel_logger.%{V_plugin_logger}.tar.gz
 Source4:      http://www.squirrelmail.org/plugins/addgraphics-%{V_plugin_addgraphics}.tar.gz

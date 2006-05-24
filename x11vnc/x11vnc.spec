@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.8
-Release:      20060308
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

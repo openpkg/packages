@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_gnats}
-Release:      20060310
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
@@ -46,7 +46,7 @@ Release:      20060310
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnats/gnats-%{V_gnats}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/gnatsweb/gnatsweb-%{V_gnatsweb}.tar.gz
-Source2:      http://osdn.dl.sourceforge.net/gnatsperl/Net-Gnats-%{V_gnatsperl}.tgz
+Source2:      http://switch.dl.sourceforge.net/gnatsperl/Net-Gnats-%{V_gnatsperl}.tgz
 Source3:      gnatsdd.tar.gz
 Source4:      rc.gnats
 Source5:      fsl.gnats

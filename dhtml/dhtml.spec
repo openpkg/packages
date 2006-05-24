@@ -70,7 +70,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      20060514
-Release:      20060514
+Release:      20060524
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -79,9 +79,9 @@ Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/mktree-%{V_mktre
 Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/rico-%{V_rico}.js
 Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype_snap}.js
 Source5:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/DynamicOptionList-%{V_dol}.js
-Source6:      http://osdn.dl.sourceforge.net/ie7/IE7_%{V_ie7}.zip
-Source7:      http://osdn.dl.sourceforge.net/tinymce/tinymce_%{V_tinymce}.tgz
-Source8:      http://osdn.dl.sourceforge.net/os3grid/os3grid-%{V_os3grid}.tar.bz2
+Source6:      http://switch.dl.sourceforge.net/ie7/IE7_%{V_ie7}.zip
+Source7:      http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_tinymce}.tgz
+Source8:      http://switch.dl.sourceforge.net/os3grid/os3grid-%{V_os3grid}.tar.bz2
 Source9:      http://tool-man.org/examples/ToolManDHTML-%{V_toolman}.zip
 Source10:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/behaviour-%{V_behaviour}.js
 Source11:     http://openjsan.org/dist/i/in/ingy/Wikiwyg-%{V_wikiwyg}.tar.gz

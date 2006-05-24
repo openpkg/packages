@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.28
-Release:      20050926
+Release:      20060524
 
 #   package options
 %option       with_fsl yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/portfwd/portfwd-%{version}.tar.gz
 Source1:      portfwd.cfg
 Source2:      rc.portfwd
 Source3:      fsl.portfwd

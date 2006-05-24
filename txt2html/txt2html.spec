@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL/Artistic
 Version:      2.44
-Release:      20060118
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

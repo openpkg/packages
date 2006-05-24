@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      1.3.3
-Release:      20041006
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

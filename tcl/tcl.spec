@@ -38,14 +38,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20060419
+Release:      20060524
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/tcl/tk%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
+Source1:      http://switch.dl.sourceforge.net/tcl/tk%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

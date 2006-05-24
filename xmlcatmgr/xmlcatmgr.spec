@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20041011
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlcatmgr/xmlcatmgr-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

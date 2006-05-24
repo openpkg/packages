@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Development
 License:      BSD
 Version:      0.9.3
-Release:      20050926
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

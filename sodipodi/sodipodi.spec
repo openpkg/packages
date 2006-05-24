@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.34
-Release:      20050810
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/sodipodi/sodipodi-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/sodipodi/sodipodi-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

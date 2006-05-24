@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.0.3
-Release:      20050726
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
 Source1:      rc.privoxy
 Patch0:       privoxy.patch
 

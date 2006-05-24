@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.10
-Release:      20041109
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
 Patch0:       bar.patch
 
 #   build information

@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Terminal
 License:      Public Domain
 Version:      2.8
-Release:      20060402
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
 Patch0:       pdcurses.patch
 
 #   build information

@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Converter
 License:      MIT/X11-style
 Version:      2.0.0
-Release:      20060307
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/expat/expat-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

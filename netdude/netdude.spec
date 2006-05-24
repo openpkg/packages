@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.4.6
-Release:      20050615
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/netdude/netdude-%{version}.tar.gz
 Patch0:       netdude.patch
 
 #   build information

@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Text
 License:      LGPL
 Version:      1.38
-Release:      20050702
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
 Patch0:       libuuid.patch
 
 #   build information

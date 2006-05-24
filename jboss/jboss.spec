@@ -33,13 +33,13 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      3.2.8
-Release:      20060310
+Release:      20060524
 
 #   package options
 %option       with_compat no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/jboss/jboss-%{version}-src.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/jboss/jboss-%{version}-src.tar.bz2
 Source1:      rc.jboss
 Source2:      jboss.sh
 

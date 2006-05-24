@@ -33,13 +33,13 @@ Class:        EVAL
 Group:        Language
 License:      STLport
 Version:      5.0.2
-Release:      20060301
+Release:      20060524
 
 #   package options
 %option       with_debug  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/stlport/STLport-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/stlport/STLport-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -37,11 +37,11 @@ Class:        PLUS
 Group:        Language
 License:      PD
 Version:      %{V_cflow}
-Release:      20040207
+Release:      20060524
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/cflow2vcg/cflow2vcg-%{V_cflow2vcg}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/cflow2vcg/cflow2vcg-%{V_cflow2vcg}.tar.gz
 Patch0:       cflow.patch
 
 #   build information

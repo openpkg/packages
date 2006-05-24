@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      4.5.14
-Release:      20060119
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
 Patch0:       strace.patch
 
 #   build information

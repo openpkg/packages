@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      1.0.2
-Release:      20060304
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
 Patch0:       bogofilter.patch
 
 #   build information

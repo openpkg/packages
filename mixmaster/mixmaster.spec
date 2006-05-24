@@ -35,10 +35,10 @@ Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      3.0b2
-Release:      20040507
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

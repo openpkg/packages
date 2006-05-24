@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      2.5.2
-Release:      20050114
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

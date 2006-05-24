@@ -33,20 +33,20 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      2.4.1
-Release:      20051121
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.i386.tar.gz
-Source2:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.ppc.tar.gz
-Source3:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.i386.tar.gz
-Source4:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.ppc.tar.gz
-Source5:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.i386.tar.gz
-Source6:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.ppc.tar.gz
-Source7:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.i386.tar.gz
-Source8:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.ppc.tar.gz
-Source9:      http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.i386.tar.gz
-Source10:     http://osdn.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.ppc.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.i386.tar.gz
+Source2:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-de-DE.ppc.tar.gz
+Source3:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.i386.tar.gz
+Source4:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-es-ES.ppc.tar.gz
+Source5:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.i386.tar.gz
+Source6:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-fr-FR.ppc.tar.gz
+Source7:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.i386.tar.gz
+Source8:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-en-GB.ppc.tar.gz
+Source9:      http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.i386.tar.gz
+Source10:     http://switch.dl.sourceforge.net/sourceforge/abiword/abispell-en-US.ppc.tar.gz
 Patch0:       abiword.patch
 
 #   build information

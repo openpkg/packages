@@ -33,14 +33,14 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      6.4.2
-Release:      20060310
+Release:      20060524
 
 #   package options
 %option       with_demos  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
+Source1:      http://switch.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
 Patch0:       mesa.patch
 Patch1:       mesa.patch.demos
 

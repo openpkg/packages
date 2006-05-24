@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060516
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

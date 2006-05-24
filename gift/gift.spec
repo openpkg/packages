@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.11.8.1
-Release:      20051002
+Release:      20060524
 
 #   package options
 %option       with_vorbis  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
 Source1:      gift.sh
 
 #   build information

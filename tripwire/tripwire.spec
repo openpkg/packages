@@ -41,13 +41,13 @@ Class:        EVAL
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20040920
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/tripwire/tripwire-%{V_vendor}.tar.gz
 Source1:      tw.cfg
 Source2:      sparc-solaris.inc
 Source3:      sparc-solaris.mak

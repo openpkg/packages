@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.03
-Release:      20051029
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
 Patch0:       sleuthkit.patch
 
 #   build information

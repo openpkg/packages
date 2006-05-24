@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.270
-Release:      20060405
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
 Source1:      rc.webmin
 
 #   build information

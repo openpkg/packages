@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.0
-Release:      20060514
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
+Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
 Source1:      http://svn.weird-birds.org/wbc/gan2svg/gan2svg.xsl
 Patch0:       ganttproject.patch
 

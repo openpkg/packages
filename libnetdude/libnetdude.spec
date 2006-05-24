@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      0.8
-Release:      20060310
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
 Patch0:       libnetdude.patch
 
 #   build information

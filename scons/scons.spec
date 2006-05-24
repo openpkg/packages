@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Development
 License:      MIT-style
 Version:      0.96.92
-Release:      20060411
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/scons/scons-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/scons/scons-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

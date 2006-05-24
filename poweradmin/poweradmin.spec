@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      QPL
 Version:      1.2.7
-Release:      20040715
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
 Source1:      poweradmin.conf
 Patch0:       poweradmin.patch
 

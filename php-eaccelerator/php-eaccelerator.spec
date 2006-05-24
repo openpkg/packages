@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060226
+Release:      20060524
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/eaccelerator/eaccelerator-%{V_dist}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/eaccelerator/eaccelerator-%{V_dist}.tar.bz2
 Patch0:       php-eaccelerator.patch
 
 #   build information

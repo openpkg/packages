@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Graphics
 License:      MIT-style
 Version:      10.26.28
-Release:      20060514
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
 Patch0:       netpbm.patch
 
 #   build information

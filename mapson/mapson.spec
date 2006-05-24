@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      3.0
-Release:      20040705
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
 Source1:      setenv.h
 Source2:      setenv.c
 Source3:      unsetenv.h

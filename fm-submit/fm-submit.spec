@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.0.5
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

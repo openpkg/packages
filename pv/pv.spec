@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.9.6
-Release:      20060228
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
 Patch0:       pv.patch
 
 #   build information

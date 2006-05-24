@@ -37,13 +37,13 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_real}
-Release:      20051011
+Release:      20060524
 
 #   package options
 %option       with_crack   no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.tar.gz
 Patch0:       cpu.patch
 
 #   build information

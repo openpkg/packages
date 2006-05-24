@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      2.3.5
-Release:      20050704
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

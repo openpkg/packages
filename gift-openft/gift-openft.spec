@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.1.6
-Release:      20051002
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/gift/gift-openft-%{version}.tar.bz2
 Patch0:       gift-openft.patch
 
 #   build information

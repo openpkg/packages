@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.2.2
-Release:      20060321
+Release:      20060524
 
 #   package options
 %option       with_fsl          yes
@@ -48,7 +48,7 @@ Release:      20060321
 %option       with_mib_sendmail no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/net-snmp/net-snmp-%{version}.tar.gz
 Source1:      rc.snmp
 Source2:      fsl.snmp
 Source3:      snmpd.conf

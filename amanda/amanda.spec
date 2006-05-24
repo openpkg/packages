@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.4.5p1
-Release:      20051026
+Release:      20060524
 
 #   package options
 %option       with_server      no
@@ -44,7 +44,7 @@ Release:      20051026
 %option       with_tape_dev    default
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
 Source1:      amanda.conf
 Source2:      amanda.disklist
 Source3:      xinetd.amanda

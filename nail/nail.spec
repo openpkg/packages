@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      11.25
-Release:      20050730
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}

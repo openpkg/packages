@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.3
-Release:      20060402
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

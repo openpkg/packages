@@ -33,10 +33,10 @@ Class:        JUNK
 Group:        Network
 License:      GNU
 Version:      1.02
-Release:      20060123
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
 Source1:      rc.bs
 Source2:      bsapache.conf
 Source3:      bsapachectl

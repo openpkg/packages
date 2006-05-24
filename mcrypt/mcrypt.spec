@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20050707
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

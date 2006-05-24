@@ -33,14 +33,14 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20040508
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 %option       with_perl no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/whoson/whoson-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/whoson/whoson-%{version}.tar.gz
 Source1:      rc.whoson
 Source2:      fsl.whoson
 Patch0:       whoson.patch

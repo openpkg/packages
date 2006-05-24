@@ -59,7 +59,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060505
+Release:      20060524
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -78,7 +78,7 @@ Source12:     http://www.cpan.org/modules/by-module/AppConfig/AppConfig-Std-%{V_
 Source13:     http://www.cpan.org/modules/by-module/Template/Template-Toolkit-%{V_template}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/YAML/YAML-%{V_yaml}.tar.gz
 Source15:     http://www.cpan.org/modules/by-module/YAML/YAML-Syck-%{V_yaml_syck}.tar.gz
-Source16:     http://osdn.dl.sourceforge.net/ogdl/ogdlutils-%{V_ogdl}.tgz
+Source16:     http://switch.dl.sourceforge.net/ogdl/ogdlutils-%{V_ogdl}.tgz
 Source17:     http://www.cpan.org/modules/by-module/String/String-Tokenizer-%{V_string_tokenizer}.tar.gz
 Source18:     http://www.cpan.org/modules/by-module/Config/Config-Context-%{V_config_context}.tar.gz
 Source19:     http://www.cpan.org/modules/by-module/Config/Config-Scoped-%{V_config_scoped}.tar.gz

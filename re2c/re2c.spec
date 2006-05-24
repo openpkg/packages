@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.10.3
-Release:      20060514
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

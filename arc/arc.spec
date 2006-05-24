@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20050921
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
 Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information

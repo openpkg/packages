@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.88.2
-Release:      20060430
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
 
 #   build information

@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.1
-Release:      20060219
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
 Patch0:       w3m.patch
 
 #   build information

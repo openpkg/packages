@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      0.94.4
-Release:      20050404
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

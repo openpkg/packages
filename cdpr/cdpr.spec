@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.2.0
-Release:      20040415
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz
 Patch0:       cdpr.patch
 
 #   build information

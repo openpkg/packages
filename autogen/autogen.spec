@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      5.8.4
-Release:      20060410
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

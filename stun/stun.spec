@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20051116
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/stun/stund_%{V_dist}.tgz
+Source0:      http://switch.dl.sourceforge.net/stun/stund_%{V_dist}.tgz
 Source1:      rc.stun
 Patch0:       stun.patch
 

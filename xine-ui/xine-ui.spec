@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      0.99.3
-Release:      20050104
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/xine/xine-ui-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/xine/xine-ui-%{version}.tar.gz
 Patch0:       xine-ui.patch
 
 #   build information

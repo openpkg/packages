@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.9
-Release:      20041011
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}

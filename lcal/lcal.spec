@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Misc
 License:      Open Source
 Version:      1.2
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

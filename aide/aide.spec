@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      0.11
-Release:      20060219
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/aide/aide-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/aide/aide-%{version}.tar.gz
 Source1:      aide.conf
 Source2:      rc.aide
 Source3:      fsl.aide

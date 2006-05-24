@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      5.0.0
-Release:      20050827
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz
 Patch0:       zimg.patch
 
 #   build information

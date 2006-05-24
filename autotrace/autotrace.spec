@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      0.31.1
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

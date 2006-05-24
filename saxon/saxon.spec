@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Text
 License:      MPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
+Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information

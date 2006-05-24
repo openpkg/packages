@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      0.6.1
-Release:      20040818
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
 Patch0:       easysoap.patch
 
 #   build information

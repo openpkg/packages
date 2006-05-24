@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Text
 License:      LGPL
 Version:      0.9.7
-Release:      20060302
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

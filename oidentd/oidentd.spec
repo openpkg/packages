@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.8
-Release:      20060522
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz
 Source1:      oidentd.conf
 Source2:      rc.oidentd
 Patch0:       oidentd.patch

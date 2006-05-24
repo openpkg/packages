@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      5.5.4
-Release:      20041011
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

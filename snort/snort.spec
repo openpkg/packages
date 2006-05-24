@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20060309
+Release:      20060524
 
 #   package options
 %option       with_fsl    yes
@@ -48,7 +48,7 @@ Release:      20060309
 #   list of sources
 Source0:      http://www.snort.org/dl/current/snort-%{V_snort}.tar.gz
 Source1:      http://www.snort.org/pub-bin/downloads.cgi/Download/vrt_pr/snortrules-pr-%{V_rules}.tar.gz
-Source2:      http://osdn.dl.sourceforge.net/sourceforge/oinkmaster/oinkmaster-%{V_oinkmaster}.tar.gz
+Source2:      http://switch.dl.sourceforge.net/sourceforge/oinkmaster/oinkmaster-%{V_oinkmaster}.tar.gz
 Source3:      snort.conf
 Source4:      rc.snort
 Source5:      fsl.snort

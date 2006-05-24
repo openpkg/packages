@@ -37,11 +37,11 @@ Class:        PLUS
 Group:        Misc
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20060520
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
+Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
 Patch0:       linkchecker.patch
 
 #   build information

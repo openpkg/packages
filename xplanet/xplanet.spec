@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20040920
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
 Source1:      http://www.zewall.com/globe/earthmap2k.jpg
 
 #   build information

@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.4.1
-Release:      20050515
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
 Patch0:       rdesktop.patch
 
 #   build information

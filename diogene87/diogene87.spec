@@ -37,15 +37,15 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20060223
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 %option       with_x11  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/narcisse81/narcisse81-%{V_narcisse81}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/diogene87/diogene87-%{V_diogene87}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/narcisse81/narcisse81-%{V_narcisse81}.tar.gz
 Source2:      rc.diogene87
 Source3:      fsl.diogene87
 Patch0:       diogene87.patch

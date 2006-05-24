@@ -35,10 +35,10 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      1.1.1
-Release:      20051123
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/xine/xine-lib-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/xine/xine-lib-%{version}.tar.gz
 Patch0:       xine-lib.patch
 
 #   build information

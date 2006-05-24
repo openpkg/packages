@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
 Source1:      http://cvs.sourceforge.net/cgi-bin/viewcvs.cgi/~checkout~/dailystrips/dailystrips/strips.def
 Source2:      rc.dailystrips
 

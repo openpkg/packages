@@ -33,11 +33,11 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2.6
-Release:      20060310
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/bochs/fdos-10meg.tar.gz
 Patch0:       bochs.patch
 
 #   build information

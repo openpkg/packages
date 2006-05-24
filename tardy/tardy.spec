@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.12
-Release:      20041008
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
 Patch0:       tardy.patch
 
 #   build information

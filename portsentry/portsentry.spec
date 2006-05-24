@@ -33,13 +33,13 @@ Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.2
-Release:      20040920
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sentrytools/portsentry-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sentrytools/portsentry-%{version}.tar.gz
 Source1:      rc.portsentry
 Source2:      fsl.portsentry
 Patch0:       portsentry.patch

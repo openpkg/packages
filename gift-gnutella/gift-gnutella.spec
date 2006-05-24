@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.0.10.1
-Release:      20051002
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
 Patch0:       gift-gnutella.patch
 
 #   build information

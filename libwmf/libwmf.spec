@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.4
-Release:      20050728
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

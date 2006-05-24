@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.40
-Release:      20050314
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
 Patch0:       gocr.patch
 
 #   build information

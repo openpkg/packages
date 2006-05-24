@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060523
+%define       V_openpkg  20060524
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -81,7 +81,7 @@ Source6:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{V_config}.tar.gz
 Source7:      ftp://ftp.gnu.org/gnu/make/make-%{V_make}.tar.gz
 Source8:      http://www.bzip.org/%{V_bzip2}/bzip2-%{V_bzip2}.tar.gz
 Source9:      http://curl.haxx.se/download/curl-%{V_curl}.tar.gz
-Source10:     http://osdn.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
+Source10:     http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{V_beecrypt}.tar.gz
 Source11:     http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Source12:     HISTORY
 Source13:     README

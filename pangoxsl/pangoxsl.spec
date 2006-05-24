@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.2
-Release:      20060226
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
 Patch0:       pangoxsl.patch
 
 #   build information

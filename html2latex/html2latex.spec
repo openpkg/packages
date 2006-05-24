@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.1
-Release:      20040218
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

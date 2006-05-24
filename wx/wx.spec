@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.6.3
-Release:      20060325
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
 Patch0:       wx.patch
 
 #   build information

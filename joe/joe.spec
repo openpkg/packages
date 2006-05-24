@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      3.3
-Release:      20050518
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
 Patch0:       joe.patch
 
 #   build information

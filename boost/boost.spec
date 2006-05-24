@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20051110
+Release:      20060524
 
 #   package options
 %option       with_debug     yes
@@ -45,7 +45,7 @@ Release:      20051110
 %option       with_threads   yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
 
 #   build information

@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      5.2.0
-Release:      20051007
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

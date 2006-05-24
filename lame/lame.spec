@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_real}
-Release:      20051129
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
 Patch0:       lame.patch
 
 #   build information

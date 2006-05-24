@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20041011
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
 Source1:      tinyproxy.conf
 Source2:      rc.tinyproxy
 Patch0:       tinyproxy.patch

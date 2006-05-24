@@ -33,13 +33,13 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      4.0.0
-Release:      20060307
+Release:      20060524
 
 #   package options
 %option       with_x11 no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 Patch0:       gnuplot.patch
 
 #   build information

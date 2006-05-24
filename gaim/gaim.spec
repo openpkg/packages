@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060330
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}

@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.11.55
-Release:      20050605
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.7
-Release:      20040207
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
 Patch0:       libmcrypt.patch
 
 #   build information

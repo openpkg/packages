@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      5.2.1
-Release:      20040701
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
+Source0:      http://switch.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

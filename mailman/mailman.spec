@@ -33,10 +33,10 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      2.1.8
-Release:      20060522
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/mailman/mailman-%{version}.tgz
+Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
 Source1:      manpages.tar.gz
 Source2:      mailman-sendmail.m4
 Source3:      mailman-apache.conf

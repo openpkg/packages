@@ -38,10 +38,10 @@ Class:        CORE
 Group:        Language
 License:      BSD
 Version:      %{V_new}
-Release:      20060223
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/non-gnu/flex/flex-%{V_old}.tar.gz
 Patch0:       flex.patch
 

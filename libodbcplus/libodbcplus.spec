@@ -33,14 +33,14 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20050828
+Release:      20060524
 
 #   package options
 %option       with_qt       no
 %option       with_threads  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/libodbcxx/libodbc++-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/libodbcxx/libodbc++-%{version}.tar.gz
 Patch0:       libodbcplus.patch
 
 #   build information

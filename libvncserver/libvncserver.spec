@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.8
-Release:      20060310
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
 Source1:      http://www.karlrunge.com/x11vnc/tkx11vnc.h
 
 #   build information

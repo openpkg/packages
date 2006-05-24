@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      1.14
-Release:      20060224
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

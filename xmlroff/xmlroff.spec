@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      0.3.9
-Release:      20060226
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
 Patch0:       xmlroff.patch
 
 #   build information

@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.18.1
-Release:      20060508
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

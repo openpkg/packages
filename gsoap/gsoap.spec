@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Network
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20050405
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

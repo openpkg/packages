@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      4.39
-Release:      20060415
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
 Patch0:       p7zip.patch
 
 #   build information

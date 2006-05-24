@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Text
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060506
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
+Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
 Source1:      http://www.re.be/css2xslfo/%{V_dist}/manual.pdf
 Source2:      css2xslfo.sh
 

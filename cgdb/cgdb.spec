@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      0.6.2
-Release:      20060410
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
 Patch0:       cgdb.patch
 
 #   build information

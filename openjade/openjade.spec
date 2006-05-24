@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        SGML
 License:      GPL
 Version:      1.3.2
-Release:      20040524
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/openjade/openjade-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

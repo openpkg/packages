@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20040706
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/pks/pks-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/pks/pks-%{version}.tar.gz
 Source1:      fsl.pks
 Source2:      rc.pks
 Source3:      pksd.conf

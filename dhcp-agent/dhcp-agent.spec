@@ -35,13 +35,13 @@ Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20041207
+Release:      20060524
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/dhcp-agent/dhcp-agent-%{version}.tar.gz
 Source1:      rc.dhcp-agent
 Source2:      fsl.dhcp-agent
 Patch0:       dhcp-agent.patch

@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      3.8.3
-Release:      20040807
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/id3lib/id3lib-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/id3lib/id3lib-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

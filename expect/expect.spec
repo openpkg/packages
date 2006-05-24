@@ -47,11 +47,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20060420
+Release:      20060524
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
+Source1:      http://switch.dl.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

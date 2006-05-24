@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041006
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
 Patch0:       ccide.patch
 
 #   build information

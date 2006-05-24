@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20060508
+Release:      20060524
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
 Source1:      http://www.cpan.org/authors/id/D/DB/DBROBINS/Net-SSH2-%{V_net_ssh2}.tar.gz
 Patch0:       libssh2.patch
 

@@ -38,14 +38,14 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20051019
+Release:      20060524
 
 #   package options
 %option       with_tools  no
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/libungif/giflib-%{V_giflib}.tar.gz
-Source1:      http://osdn.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_libungif}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/libungif/giflib-%{V_giflib}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_libungif}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

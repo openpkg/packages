@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.43
-Release:      20051120
+Release:      20060524
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
