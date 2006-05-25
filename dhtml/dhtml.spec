@@ -44,7 +44,7 @@
 %define       V_jsan_dominsert           0.02
 %define       V_jsan_functionbind        0.02
 %define       V_jsan_filebasename        0.03
-%define       V_jsan_widgetsortabletable 0.15
+%define       V_jsan_widgetsortabletable 0.20
 %define       V_jsan_widgetselect        0.01
 %define       V_jsan_jsmodule            0.11
 %define       V_jsan_httprequest         0.03
@@ -69,8 +69,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060514
-Release:      20060524
+Version:      20060525
+Release:      20060525
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
