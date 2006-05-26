@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.2.1
-Release:      20060111
+Version:      2.0.0
+Release:      20060526
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, cvs, rcs
-BuildPreReq:  sqlite >= 2.8.4
-PreReq:       sqlite >= 2.8.4
+BuildPreReq:  sqlite >= 3.3
+PreReq:       sqlite >= 3.3
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +68,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    libs="-lsqlite -lcrypt -lm"
+    libs="-lsqlite3 -lcrypt -lm"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lsocket -lnsl" ;;
     esac
@@ -111,10 +111,19 @@ AutoReqProv:  no
     if [ ".$1" = .1 ]; then
         ( echo "Hint: To use CVSTrac you have to create databases for your projects."
           echo "Run the following command as user %{l_nusr} for each project <name>:"
-          echo "\$ $RPM_INSTALL_PREFIX/bin/cvstrac init $RPM_INSTALL_PREFIX/var/cvstrac <name>"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/cvstrac init $RPM_INSTALL_PREFIX/var/cvstrac <name>"
           echo "After this login to http://localhost/openpkg-cgi/cvstrac/<name>/"
           echo "with user \"setup\" and password \"setup\" and configure your"
           echo "CVS repository path, add users and change the \"setup\" password."
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ ".$1" = .2 ]; then
+        ( echo "If you are upgrading from CVSTrac 1.x to 2.0 you have to upgrade"
+          echo "the existing database from SQLite 2 to SQLite 3, too. For this run"
+          echo "the following commands before using CVSTrac 2.0:"
+          echo "  \$ cd $RPM_INSTALL_PREFIX/var/cvstrac"
+          echo "  \$ mv <project>.db <project>.db.old"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/sqlite <project>.db.old .dump |\\ "
+          echo "    $RPM_INSTALL_PREFIX/bin/sqlite3 <project>.db"
         ) | %{l_rpmtool} msg -b -t notice
     fi
 
