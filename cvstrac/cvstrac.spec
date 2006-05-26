@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, cvs, rcs
-BuildPreReq:  sqlite >= 3.3
-PreReq:       sqlite >= 3.3
+BuildPreReq:  sqlite >= 3.2
+PreReq:       sqlite >= 3.2
 AutoReq:      no
 AutoReqProv:  no
 
