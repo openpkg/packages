@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Algorithm
 License:      Open Source
-Version:      12.5.16
-Release:      20060510
+Version:      12.5.17
+Release:      20060526
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
