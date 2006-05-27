@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_arc     5.21m
+%define       V_arc     5.21o
 %define       V_nomarch 1.3
 
 #   package information
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20060524
+Release:      20060527
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tgz
 Source1:      ftp://ftp.ibiblio.org/pub/Linux/utils/compress/nomarch-%{V_nomarch}.tar.gz
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog arc = {
         version   = %{V_arc}
         url       = http://prdownloads.sourceforge.net/arc/
-        regex     = arc-(__VER__)\.tar\.gz
+        regex     = arc-(__VER__)\.(tgz|tar\.gz)
     }
     prog arc:nomarch = {
         version   = %{V_nomarch}
