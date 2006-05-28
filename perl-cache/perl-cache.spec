@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl          5.8.8
 %define       V_cache         2.04
-%define       V_cache_cache   1.04
+%define       V_cache_cache   1.05
 
 #   package information
 Name:         perl-cache
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060208
+Release:      20060528
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Cache/Cache-%{V_cache}.tar.gz
