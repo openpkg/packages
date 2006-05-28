@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_dist 0.9.4
-%define       V_opkg 0.9.4
+%define       V_dist 0.9.5-beta2
+%define       V_opkg 0.9.5b2
 
 #   package information
 Name:         php-eaccelerator
 Summary:      Zend/PHP Accelerator
-URL:          http://eaccelerator.sourceforge.net/
+URL:          http://eaccelerator.net/
 Vendor:       Dmitry Stogov et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20060528
 
 #   package options
 %option       with_apache  yes
