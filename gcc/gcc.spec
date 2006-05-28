@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_full         4.0.3
+%define       V_full         4.1.1
 %define       V_comp         %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060421
+Release:      20060528
 
 #   package options
 %option       with_cxx       yes
@@ -83,9 +83,9 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc = {
-        version   = %{version}
+        version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = (4\.0(\.\d+)?)
+        regex     = (4\.1(\.\d+)?)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
