@@ -51,8 +51,8 @@ Release:      20060528
 %option       with_fastcgi              no
 %option       with_freetype             no
 %option       with_ftp                  no
-%option       with_gdbm                 no
 %option       with_gd                   no
+%option       with_gdbm                 no
 %option       with_gettext              no
 %option       with_hardened             no
 %option       with_iconv                no
