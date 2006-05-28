@@ -86,3 +86,15 @@ Index: libcpp/internal.h
  #define HAVE_ICONV 0
  typedef int iconv_t;  /* dummy */
  #endif
+Index: gcc/tree-object-size.c
+--- gcc/tree-object-size.c.orig	2005-07-03 18:11:42 +0200
++++ gcc/tree-object-size.c	2006-05-28 13:12:44 +0200
+@@ -595,7 +595,7 @@
+ 	{
+ 	  unsigned HOST_WIDE_INT off = tree_low_cst (op1, 1);
+ 
+-	  bytes = compute_builtin_object_size (value, object_size_type);
++	  bytes = compute_builtin_object_size (op0, object_size_type);
+ 	  if (off > offset_limit)
+ 	    bytes = unknown[object_size_type];
+ 	  else if (off > bytes)

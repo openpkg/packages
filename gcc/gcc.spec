@@ -97,12 +97,14 @@ Provides:     gcc = %{version}-%{release}
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
     %{l_shtool} subst -v -s \
-        -e 's;\(version_string\[\] = "[^"]*\);\1 (%{l_openpkg_release -F "OpenPKG-%%s"});' \
+        -e 's;\(VERSUFFIX "\)\("\);\1 (%{l_openpkg_release -F "OpenPKG-%%s"})\2;' \
         -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
         gcc/version.c
-    %{l_shtool} subst -v -s \
-        -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
-        `find . -name Makefile.in -type f -print`
+    if [ ".%{V_comp}" != . ]; then
+        %{l_shtool} subst -v -s \
+            -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
+            `find . -name Makefile.in -type f -print`
+    fi
     case "%{l_platform -t}" in
         amd64*-linux* )
             %{l_shtool} subst \
