@@ -40,44 +40,45 @@ Version:      %{V_php}
 Release:      20060528
 
 #   package options
-%option       with_calendar             no
-%option       with_sqlite               no
-%option       with_mysql                no
-%option       with_pgsql                no
-%option       with_gd                   no
+%option       with_bc                   no
 %option       with_bdb                  no
-%option       with_zlib                 no
 %option       with_bzip2                no
-%option       with_ssl                  no
-%option       with_openldap             no
-%option       with_openldapsasl         no
-%option       with_mm                   no
-%option       with_pcre                 no
-%option       with_ftp                  no
-%option       with_oci8                 no
+%option       with_calendar             no
+%option       with_curl                 no
+%option       with_debug                no
+%option       with_dom                  no
+%option       with_exif                 no
 %option       with_fastcgi              no
 %option       with_freetype             no
+%option       with_ftp                  no
+%option       with_gd                   no
+%option       with_gdbm                 no
 %option       with_gettext              no
 %option       with_hardened             no
+%option       with_iconv                no
 %option       with_imap                 no
-%option       with_xml                  no
-%option       with_xslt                 no
-%option       with_dom                  no
-%option       with_bc                   no
-%option       with_curl                 no
-%option       with_mhash                no
-%option       with_mcrypt               no
-%option       with_wddx                 no
-%option       with_gdbm                 no
-%option       with_versioning           no
-%option       with_snmp                 no
-%option       with_odbc                 no
 %option       with_mbregex              no
 %option       with_mbstring             no
-%option       with_exif                 no
-%option       with_iconv                no
-%option       with_sendmail             no
+%option       with_mcrypt               no
+%option       with_mhash                no
+%option       with_mm                   no
+%option       with_mysql                no
+%option       with_oci8                 no
+%option       with_odbc                 no
+%option       with_openldap             no
+%option       with_openldapsasl         no
+%option       with_pcre                 no
 %option       with_pear                 no
+%option       with_pgsql                no
+%option       with_sendmail             no
+%option       with_snmp                 no
+%option       with_sqlite               no
+%option       with_ssl                  no
+%option       with_versioning           no
+%option       with_wddx                 no
+%option       with_xml                  no
+%option       with_xslt                 no
+%option       with_zlib                 no
 
 #   fixing implicit extension dependencies and correlations
 %if "%{with_pear}" == "yes"
@@ -339,6 +340,11 @@ AutoReqProv:  no
 %endif
 %if "%{with_bdb}" == "yes"
         --with-db4=%{l_prefix} \
+%endif
+%if "%{with_debug}" == "yes"
+        --with-debug=yes \
+%else
+        --with-debug=no \
 %endif
 %if "%{with_zlib}" == "yes"
         --with-zlib=%{l_prefix} \
