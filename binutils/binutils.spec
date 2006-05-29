@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Utility
 License:      GPL
 Version:      2.16.1
-Release:      20060526
+Release:      20060529
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -42,8 +42,8 @@ Patch0:       binutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050726, make
-PreReq:       OpenPKG, openpkg >= 20050726
+BuildPreReq:  OpenPKG, openpkg >= 20060419, make
+PreReq:       OpenPKG, openpkg >= 20060419
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,10 +75,14 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags}"; export CFLAGS
+    ARGS=""
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DOPENPKG_OS_FREEBSD" ;;
         *-linux*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_LINUX"   ;;
         *-sunos*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_SOLARIS" ;;
+    esac
+    case "%{l_platform -t}" in
+        amd64-sunos* ) ARGS="$ARGS --enable-64-bit-bdf" ;;
     esac
     ( echo "#!/bin/sh"
       echo "touch lex.yy.c"
@@ -93,7 +97,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/binutils \
         --libdir=%{l_prefix}/lib/binutils \
-        --disable-nls
+        --disable-nls \
+        $ARGS
 
     #   build package
     %{l_make} %{l_mflags}
