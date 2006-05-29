@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20050729
+Release:      20060529
 
 #   package options
 %option       with_fsl  yes
@@ -68,9 +68,8 @@ AutoReqProv:  no
 
 %track
     prog arpd = {
-        comment   = "rse: website hidden behind form because of law issues"
         version   = %{version}
-        url       = http://www.citi.umich.edu/u/provos/honeyd/
+        url       = http://www.honeyd.org/tools.php
         regex     = arpd-(__VER__)\.tar\.gz
     }
 
