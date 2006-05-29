@@ -1,6 +1,6 @@
 Index: Make.inc.in
 --- Make.inc.in.orig	2006-01-24 22:02:20 +0100
-+++ Make.inc.in	2006-03-21 09:27:22 +0100
++++ Make.inc.in	2006-05-29 08:26:38 +0200
 @@ -14,7 +14,7 @@
  sbindir		= @sbindir@
  mandir		= @mandir@
@@ -20,8 +20,8 @@ Index: Make.inc.in
  RADIR		= ${radacctdir}
  
 Index: raddb/radiusd.conf.in
---- raddb/radiusd.conf.in.orig	2006-02-10 16:12:02 +0100
-+++ raddb/radiusd.conf.in	2006-03-21 09:27:22 +0100
+--- raddb/radiusd.conf.in.orig	2006-04-20 20:40:29 +0200
++++ raddb/radiusd.conf.in	2006-05-29 08:26:38 +0200
 @@ -31,7 +31,7 @@
  
  #  Location of config and logfiles.
@@ -32,16 +32,15 @@ Index: raddb/radiusd.conf.in
  #
  #  The logging messages for the server are appended to the
 Index: src/modules/rlm_sql/drivers/Makefile.in
---- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-02-10 20:47:19 +0100
-+++ src/modules/rlm_sql/drivers/Makefile.in	2006-03-21 09:39:59 +0100
-@@ -13,8 +13,8 @@
+--- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-05-25 18:24:42 +0200
++++ src/modules/rlm_sql/drivers/Makefile.in	2006-05-29 08:29:22 +0200
+@@ -13,7 +13,7 @@
  
  common:
  	@[ -d lib/ ] || mkdir lib
 -	@for mod in $(SQL_MODULES); do \
 +	@for mod in $(SQL_MODULES) NOOP; do \
- 		what=$(WHAT_TO_MAKE); \
- 		echo "Making $$what in $$mod..."; \
--		(cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit $?;\
-+		[ -d $$mod ] || exit 0; (cd $$mod && $(MAKE) $(MFLAGS) $$what) || exit $?;\
+ 		echo "Making $(WHAT_TO_MAKE) in $$mod..."; \
+-		$(MAKE) $(MFLAGS) -C $$mod $(WHAT_TO_MAKE) || exit $$?; \
++		[ -d $$mod ] || exit 0; $(MAKE) $(MFLAGS) -C $$mod $(WHAT_TO_MAKE) || exit $$?; \
  	done

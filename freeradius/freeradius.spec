@@ -26,8 +26,8 @@
 #   FIXME: rse: still not run-time tested
 
 #   package version
-%define       V_real 1.1.1
-%define       V_here 1.1.1
+%define       V_real 1.1.2
+%define       V_here 1.1.2
 
 #   package information
 Name:         freeradius
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_here}
-Release:      20060321
+Release:      20060529
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -50,7 +50,7 @@ Patch0:       freeradius.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  make, gcc, perl, openssl, openldap, gdbm
 PreReq:       make, gcc, perl, openssl, openldap, gdbm
