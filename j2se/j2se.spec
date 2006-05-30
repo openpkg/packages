@@ -176,7 +176,7 @@ Conflicts:    j2se14
 
     #   optionally brand ELF binaries (FreeBSD only)
     case "%{l_platform -t}" in
-        i?86-freebsd[45]* )
+        i?86-freebsd[456]* )
             brandelf -t Linux \
                 `find $RPM_BUILD_ROOT%{l_prefix}/libexec/j2se/bin/ -type f -print` \
                 >/dev/null 2>&1 || true
