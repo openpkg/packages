@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      0.3.9
-Release:      20060524
+Version:      0.3.98
+Release:      20060530
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
