@@ -1,6 +1,6 @@
 Index: lib/uuid/Makefile.in
---- lib/uuid/Makefile.in.orig	2005-02-05 21:48:48 +0100
-+++ lib/uuid/Makefile.in	2005-02-10 09:56:44 +0100
+--- lib/uuid/Makefile.in.orig	2005-12-30 04:19:32 +0100
++++ lib/uuid/Makefile.in	2006-05-30 15:03:48 +0200
 @@ -1,14 +1,18 @@
  # Makefile for the UUID library
  #
@@ -53,7 +53,7 @@ Index: lib/uuid/Makefile.in
  
  tst_uuid.o: $(srcdir)/tst_uuid.c
  	@echo "	CC $@"
-@@ -172,13 +167,6 @@
+@@ -172,15 +167,6 @@
  	$(RM) -f .depend Makefile uuid.pc \
  		$(srcdir)/TAGS $(srcdir)/Makefile.in.old
  
@@ -64,11 +64,14 @@ Index: lib/uuid/Makefile.in
 -../../lib/libuuid.so: image
 -../../lib/libuuid.dylib: image
 -
+-$(OBJS): subdirs
+-
  # +++ Dependency line eater +++
  # 
  # Makefile dependencies follow.  This must be the last section in
---- lib/uuid/configure.in.orig	2003-12-07 18:11:38 +0100
-+++ lib/uuid/configure.in	2005-02-10 09:55:37 +0100
+Index: lib/uuid/configure.in
+--- lib/uuid/configure.in.orig	2005-09-06 11:40:14 +0200
++++ lib/uuid/configure.in	2006-05-30 15:02:49 +0200
 @@ -7,4 +7,31 @@
  
  AC_CHECK_HEADERS(stdlib.h unistd.h sys/sockio.h net/if.h netinet/in.h)
