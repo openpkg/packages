@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      GPL
-Version:      1.6.0.2
-Release:      20060524
+Version:      1.6.0.3
+Release:      20060530
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
