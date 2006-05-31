@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060524
+Release:      20060531
 
 #   package options
 %option       with_perl   yes
@@ -89,6 +89,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;/usr/local/nagios/var/;%{l_prefix}/var/nagios/log;' \
+        p1.pl
 
 %build
     #   configure and build Nagios
@@ -171,6 +174,7 @@ AutoReqProv:  no
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/p1.pl \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/p1.pl
 %endif
+    chmod 0755 $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/utils.sh
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/nagios/archives
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/share
 
