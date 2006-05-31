@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist      1.3.1
-%define       V_opkg      1.3.1
+%define       V_dist      1.3.2
+%define       V_opkg      1.3.2
 %define       V_cvs2svn   1.3.0
 %define       V_svn2cvs   20051121
 %define       V_book_html 20051222
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20060404
+Release:      20060531
 
 #   package options
 %option       with_cvs2svn  no
