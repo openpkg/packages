@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_nagios          2.3.1
+%define       V_nagios          2.4
 %define       V_nagios_plugins  1.4.3
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060531
+Release:      20060601
 
 #   package options
 %option       with_perl   yes

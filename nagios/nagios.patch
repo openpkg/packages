@@ -1,6 +1,28 @@
+Index: base/checks.c
+--- base/checks.c.orig	2006-02-16 05:47:55 +0100
++++ base/checks.c	2006-06-01 10:34:34 +0200
+@@ -483,7 +483,8 @@
+ 				_exit(STATE_UNKNOWN);
+ 
+ 			/* default return string in case nothing was returned */
+-			strcpy(plugin_output,"(No output!)");
++			snprintf(plugin_output,sizeof(plugin_output)-1,"(No output from command \"%s\")", processed_command);
++			plugin_output[sizeof(plugin_output)-1]='\x0';
+ 
+ 			/* grab the plugin output and clean it */
+ 			fgets(plugin_output,sizeof(plugin_output)-1,fp);
+@@ -505,7 +506,7 @@
+ 			/* record check result info */
+ 			strncpy(svc_msg.output,plugin_output,sizeof(svc_msg.output)-1);
+ 			svc_msg.output[sizeof(svc_msg.output)-1]='\x0';
+-			svc_msg.return_code=WEXITSTATUS(pclose_result);
++			svc_msg.return_code=(WIFEXITED(pclose_result) ? WEXITSTATUS(pclose_result) : -1);
+ 			svc_msg.exited_ok=TRUE;
+ 			svc_msg.check_type=SERVICE_CHECK_ACTIVE;
+ 			svc_msg.finish_time=end_time;
 Index: base/logging.c
 --- base/logging.c.orig	2005-12-13 01:42:45 +0100
-+++ base/logging.c	2006-04-20 20:13:22 +0200
++++ base/logging.c	2006-06-01 10:34:34 +0200
 @@ -208,6 +208,7 @@
  
  /* write something to the syslog facility */
@@ -14,17 +36,62 @@ Index: base/logging.c
  		return OK;
  
 +	/* OSSP fsl identification */
-+    if (!logopen) {
-+        openlog("nagios", LOG_NDELAY, LOG_USER);
-+        logopen = 1;
-+    }
++	if (!logopen) {
++		openlog("nagios", LOG_NDELAY, LOG_USER);
++		logopen = 1;
++	}
 +
  	/* write the buffer to the syslog facility */
  	syslog(LOG_USER|LOG_INFO,"%s",buffer);
  
+Index: base/utils.c
+--- base/utils.c.orig	2006-05-20 20:37:29 +0200
++++ base/utils.c	2006-06-01 10:34:34 +0200
+@@ -2806,7 +2806,7 @@
+ 		/* report an error if we couldn't run the command */
+ 		if(fp==NULL){
+ 
+-			strncpy(buffer,"(Error: Could not execute command)\n",sizeof(buffer)-1);
++			snprintf(buffer,sizeof(buffer)-1,"(Error: Could not execute command \"%s\")", cmd);
+ 			buffer[sizeof(buffer)-1]='\x0';
+ 
+ 			/* write the error back to the parent process */
+@@ -2817,7 +2817,8 @@
+ 		else{
+ 
+ 			/* default return string in case nothing was returned */
+-			strcpy(buffer,"(No output!)");
++			snprintf(buffer,sizeof(buffer)-1,"(No output from command \"%s\")", cmd);
++			buffer[sizeof(buffer)-1]='\x0';
+ 
+ 			/* read in the first line of output from the command */
+ 			fgets(buffer,sizeof(buffer)-1,fp);
+@@ -2833,7 +2834,7 @@
+ 			if(status==-1)
+ 				result=STATE_CRITICAL;
+ 			else
+-				result=WEXITSTATUS(status);
++				result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
+ 
+ 			/* write the output back to the parent process */
+ 			write(fd[1],buffer,strlen(buffer)+1);
+@@ -2870,11 +2871,11 @@
+ #endif
+ 
+ 		/* get the exit code returned from the program */
+-		result=WEXITSTATUS(status);
++		result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
+ 
+ 		/* check for possibly missing scripts/binaries/etc */
+ 		if(result==126 || result==127){
+-			snprintf(buffer,sizeof(buffer)-1,"Warning: Attempting to execute the command \"%s\" resulted in a return code of %d.  Make sure the script or binary you are trying to execute actually exists...\n",cmd,result);
++			snprintf(buffer,sizeof(buffer)-1,"Warning: Attempting to execute the command \"%s\" (timeout %ds) resulted in a return code of %d.  Make sure the script or binary you are trying to execute actually exists...\n",cmd,timeout,result);
+ 			buffer[sizeof(buffer)-1]='\x0';
+ 			write_to_logs_and_console(buffer,NSLOG_RUNTIME_WARNING,TRUE);
+ 		        }
 Index: nagios-plugins-1.4.3/configure
 --- nagios-plugins-1.4.3/configure.orig	2006-04-19 05:52:19 +0200
-+++ nagios-plugins-1.4.3/configure	2006-04-20 20:14:05 +0200
++++ nagios-plugins-1.4.3/configure	2006-06-01 10:34:34 +0200
 @@ -25122,8 +25122,8 @@
  fi
  
@@ -54,65 +121,3 @@ Index: nagios-plugins-1.4.3/configure
  
  elif [ "z$ac_cv_uname_s" = "zUnixWare" ] && \
  	$PATH_TO_PING -n -s 127.0.0.1 56 1 2>/dev/null | \
-Index: base/utils.c
---- base/utils.c.orig	2006-04-07 23:45:33 +0200
-+++ base/utils.c	2006-04-20 22:52:43 +0200
-@@ -2806,7 +2806,7 @@
- 		/* report an error if we couldn't run the command */
- 		if(fp==NULL){
- 
--			strncpy(buffer,"(Error: Could not execute command)\n",sizeof(buffer)-1);
-+			snprintf(buffer,sizeof(buffer)-1,"(Error: Could not execute command \"%s\"", cmd);
- 			buffer[sizeof(buffer)-1]='\x0';
- 
- 			/* write the error back to the parent process */
-@@ -2817,7 +2817,8 @@
- 		else{
- 
- 			/* default return string in case nothing was returned */
--			strcpy(buffer,"(No output!)");
-+			snprintf(buffer,sizeof(buffer)-1,"(No output from command \"%s\"", cmd);
-+			buffer[sizeof(buffer)-1]='\x0';
- 
- 			/* read in the first line of output from the command */
- 			fgets(buffer,sizeof(buffer)-1,fp);
-@@ -2833,7 +2834,7 @@
- 			if(status==-1)
- 				result=STATE_CRITICAL;
- 			else
--				result=WEXITSTATUS(status);
-+				result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
- 
- 			/* write the output back to the parent process */
- 			write(fd[1],buffer,strlen(buffer)+1);
-@@ -2870,7 +2871,7 @@
- #endif
- 
- 		/* get the exit code returned from the program */
--		result=WEXITSTATUS(status);
-+		result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
- 
- 		/* check for possibly missing scripts/binaries/etc */
- 		if(result==126 || result==127){
-Index: base/checks.c
---- base/checks.c.orig	2006-02-16 05:47:55 +0100
-+++ base/checks.c	2006-04-20 22:52:42 +0200
-@@ -483,7 +483,8 @@
- 				_exit(STATE_UNKNOWN);
- 
- 			/* default return string in case nothing was returned */
--			strcpy(plugin_output,"(No output!)");
-+			snprintf(plugin_output,sizeof(plugin_output)-1,"(No output from command \"%s\"", processed_command);
-+			plugin_output[sizeof(plugin_output)-1]='\x0';
- 
- 			/* grab the plugin output and clean it */
- 			fgets(plugin_output,sizeof(plugin_output)-1,fp);
-@@ -505,7 +506,7 @@
- 			/* record check result info */
- 			strncpy(svc_msg.output,plugin_output,sizeof(svc_msg.output)-1);
- 			svc_msg.output[sizeof(svc_msg.output)-1]='\x0';
--			svc_msg.return_code=WEXITSTATUS(pclose_result);
-+			svc_msg.return_code=(WIFEXITED(pclose_result) ? WEXITSTATUS(pclose_result) : -1);
- 			svc_msg.exited_ok=TRUE;
- 			svc_msg.check_type=SERVICE_CHECK_ACTIVE;
- 			svc_msg.finish_time=end_time;
