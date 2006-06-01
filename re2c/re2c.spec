@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      0.10.3
-Release:      20060524
+Version:      0.10.4
+Release:      20060601
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
