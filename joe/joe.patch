@@ -1,12 +1,13 @@
 Index: utf8.h
---- utf8.h.orig	2004-05-05 21:26:35 +0200
-+++ utf8.h	2004-06-08 14:09:25 +0200
-@@ -10,6 +10,8 @@
+--- utf8.h.orig	2006-05-23 23:21:10 +0200
++++ utf8.h	2006-06-01 10:31:16 +0200
+@@ -8,6 +8,9 @@
+ #ifndef _Iutf8
+ #define _Iutf8 1
  
- #include "config.h"
- #include "types.h"
 +#include <libutf8.h>
 +#include <utf8/wctype.h>
- 
- #include "i18n.h"
- 
++
+ /* UTF-8 Encoder
+  *
+  * c is unicode character.
