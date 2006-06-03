@@ -28,7 +28,7 @@
 %define       V_watchdog    4.0p1
 %define       V_ldap_base   4.3p1
 %define       V_ldap_vers   0.3.7
-%define       V_connect     1.95
+%define       V_connect     1.96
 
 #   package information
 Name:         openssh
@@ -41,7 +41,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060305
+Release:      20060603
 
 #   package options
 %option       with_fsl          yes
