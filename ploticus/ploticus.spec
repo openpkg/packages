@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.32
-%define       V_dist 232
+%define       V_opkg 2.33
+%define       V_dist 233
 
 #   package information
 Name:         ploticus
@@ -37,13 +37,13 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050907
+Release:      20060603
 
 #   package options
 %option       with_x11 no
 
 #   list of sources
-Source0:      http://ploticus.sourceforge.net/download/pl%{V_dist}src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ploticus/pl%{V_dist}src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
