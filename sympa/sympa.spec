@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      5.1.2
-Release:      20060301
+Version:      5.2.1
+Release:      20060605
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz
@@ -130,7 +130,8 @@ AutoReqProv:  no
         --with-sendmail_aliases=%{l_prefix}/var/sympa/mta/aliases \
         --with-virtual_aliases=%{l_prefix}/var/sympa/mta/virtual \
         --with-newaliases=`%{l_shtool} path -p %{l_prefix}/bin:%{l_prefix}/sbin newaliases` \
-        --with-postmap=%{l_prefix}/sbin/postmap
+        --with-postmap=%{l_prefix}/sbin/postmap \
+        --enable-secure
 
     #   build program
     %{l_make} %{l_mflags}
