@@ -1,6 +1,6 @@
 Index: lib/timevar.c
---- lib/timevar.c.orig	2005-07-24 09:24:22 +0200
-+++ lib/timevar.c	2005-09-21 08:30:28 +0200
+--- lib/timevar.c.orig	2006-01-22 08:38:49 +0100
++++ lib/timevar.c	2006-06-05 22:02:18 +0200
 @@ -45,6 +45,7 @@
  # include <sys/times.h>
  #endif
