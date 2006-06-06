@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      0.29
-Release:      20060516
+Release:      20060606
 
 #   package options
 %option       with_fsl  yes
@@ -82,11 +82,12 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         tools/*
-    %{l_make} %{l_mflags} local \
+    cd src
+    %{l_make} %{l_mflags} \
         DEFAULT_CONF="%{l_prefix}/etc/crossroads/crossroads.conf" \
         CC="%{l_cc} %{l_cflags -O}" \
         LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-        LIBS="%{l_fsl_libs}"
+        LIBS="%{l_fsl_ldflags} %{l_fsl_libs}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
