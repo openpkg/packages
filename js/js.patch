@@ -289,3 +289,44 @@ Index: js/src/rules.mk
  endif
  
  all:
+Index: js/src/config/SunOS5.10_i86pc.mk
+--- js/src/config/SunOS5.10_i86pc.mk.orig	2006-06-06 14:24:18.124955215 +0200
++++ js/src/config/SunOS5.10_i86pc.mk	2006-06-06 14:24:07.034374207 +0200
+@@ -0,0 +1,16 @@
++
++CC          = gcc
++LD          = ld
++CCC         = g++
++CFLAGS      += -Wall -Wno-format
++MKSHLIB     = $(LD) -shared $(XMKSHLIBOPTS)
++RANLIB      = echo
++CPU_ARCH    = $(shell uname -m)
++GFX_ARCH    = x
++OS_CFLAGS   = -DXP_UNIX -DSVR4 -DSYSV -DSOLARIS -DHAVE_LOCALTIME_R -DHAVE_VA_COPY -DVA_COPY=va_copy -DPIC -fPIC
++OS_LIBS     = -lsocket -lnsl -ldl
++LDFLAGS     = 
++NOSUCHFILE  = /solaris-rm-f-sucks
++JS_EDITLINE = 1
++OS_TEST     = i86pc
++
+Index: js/src/config.mk
+--- js/src/config.mk.orig	2003-11-15 01:10:55.000000000 +0100
++++ js/src/config.mk	2006-06-06 14:32:09.769085477 +0200
+@@ -114,7 +114,7 @@
+ 
+ ifdef BUILD_OPT
+ OPTIMIZER  = -O
+-DEFINES    += -UDEBUG -DNDEBUG -UDEBUG_$(shell whoami)
++DEFINES    += -UDEBUG -DNDEBUG
+ OBJDIR_TAG = _OPT
+ else
+ ifdef USE_MSVC
+@@ -122,7 +122,7 @@
+ else
+ OPTIMIZER  = -g
+ endif
+-DEFINES    += -DDEBUG -DDEBUG_$(shell whoami)
++DEFINES    += -DDEBUG
+ OBJDIR_TAG = _DBG
+ endif
+ 
