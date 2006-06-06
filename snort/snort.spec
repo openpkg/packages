@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_snort      2.4.4
+%define       V_snort      2.6.0
 %define       V_rules      2.4
 %define       V_oinkmaster 2.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20060524
+Release:      20060606
 
 #   package options
 %option       with_fsl    yes
@@ -95,6 +95,11 @@ AutoReqProv:  no
         version   = %{V_snort}
         url       = http://www.snort.org/dl/
         regex     = snort-(\d+\.\d+\.\d+)\.tar\.gz
+    }
+    prog snort:rules = {
+        version   = %{V_rules}
+        url       = http://www.snort.org/pub-bin/downloads.cgi
+        regex     = snortrules-pr-(\d+\.\d+)\.tar\.gz
     }
     prog snort:oinkmaster = {
         version   = %{V_oinkmaster}
