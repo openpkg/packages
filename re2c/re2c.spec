@@ -26,14 +26,14 @@
 Name:         re2c
 Summary:      Regular Expression to C Compiler
 URL:          http://re2c.org/
-Vendor:       Peter Bumbulis
+Vendor:       P. Bumbulis, B. Young, D. Nuffer, M. Boerger
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Compiler
-License:      GPL
+License:      MIT/PD
 Version:      0.10.4
-Release:      20060601
+Release:      20060606
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20020206, gcc, make, bison
 PreReq:       OpenPKG, openpkg >= 20020206
 AutoReq:      no
 AutoReqProv:  no
