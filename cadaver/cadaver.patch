@@ -19,3 +19,24 @@ Index: Makefile.in
  
  .c.o:
  	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ -c $<
+Index: configure
+--- configure.orig	2005-12-31 14:18:31 +0100
++++ configure	2006-05-16 08:51:44 +0200
+@@ -8732,7 +8732,7 @@
+ echo "${ECHO_T}$ne_cv_lib_neon" >&6
+     if test "$ne_cv_lib_neon" = "yes"; then
+        ne_cv_lib_neonver=no
+-       for v in 24 25; do
++       for v in 24 25 26; do
+           case $ne_libver in
+           0.$v.*) ne_cv_lib_neonver=yes ;;
+           esac
+@@ -8988,7 +8988,7 @@
+ echo "${ECHO_T}$ne_cv_lib_neon" >&6
+     if test "$ne_cv_lib_neon" = "yes"; then
+        ne_cv_lib_neonver=no
+-       for v in 24 25; do
++       for v in 24 25 26; do
+           case $ne_libver in
+           0.$v.*) ne_cv_lib_neonver=yes ;;
+           esac
