@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME MSvB: Still needs renaming of versioned libs
-
 #   package version
 %define       V_libsigcxx        2.0.17
 %define       V_libsigcxx_major  2.0
@@ -39,15 +37,16 @@ Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20051220
+Release:      20060606
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.bz2
+Patch0:       libsigcxx.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -69,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libsigc++-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
