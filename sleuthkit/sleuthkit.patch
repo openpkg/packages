@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2005-10-13 19:26:28 +0200
-+++ Makefile	2005-10-29 14:44:05 +0200
-@@ -9,18 +9,18 @@
+--- Makefile.orig	2006-05-11 21:06:16 +0200
++++ Makefile	2006-06-06 12:48:57 +0200
+@@ -10,7 +10,7 @@
  $(DIRS):
  	mkdir -p $@
  
@@ -10,27 +10,9 @@ Index: Makefile
  
  compile-static: no-perl-static mactime sorter file test
  
- no-perl:
--	cd src/auxtools; make "CC=$(CC)" MAKELEVEL=
--	cd src/imgtools; make "CC=$(CC)" MAKELEVEL=
--	cd src/hashtools; make "CC=$(CC)" MAKELEVEL=
--	cd src/fstools; make "CC=$(CC)" MAKELEVEL=
--	cd src/mmtools; make "CC=$(CC)" MAKELEVEL=
--	cd src/srchtools; make "CC=$(CC)" MAKELEVEL=
--	cd src/disktools; make "CC=$(CC)" MAKELEVEL=
-+	cd src/auxtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/imgtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/hashtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/fstools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/mmtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/srchtools; make "CC=$(CC)" OPT=-O MAKELEVEL=
-+	cd src/disktools; make "CC=$(CC)" OPT=-O MAKELEVEL=
- 
- no-perl-static:
- 	cd src/auxtools; make "CC=$(CC)" OPT=-static MAKELEVEL=
 Index: check-install
---- check-install.orig	2005-10-13 19:26:28 +0200
-+++ check-install	2005-10-29 14:51:36 +0200
+--- check-install.orig	2006-05-11 21:06:16 +0200
++++ check-install	2006-06-06 12:47:59 +0200
 @@ -45,12 +45,6 @@
    echo "ERROR: Missing diskstat tool";
  fi
