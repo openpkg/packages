@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      1.8.0
-Release:      20060518
+Release:      20060606
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -43,9 +43,9 @@ Patch0:       guile.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, libtool
-BuildPreReq:  gmp
-PreReq:       gmp
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gmp, libtool
+PreReq:       gmp, libtool
 AutoReq:      no
 AutoReqProv:  no
 
