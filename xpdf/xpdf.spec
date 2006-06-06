@@ -37,17 +37,20 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20060216
+Release:      20060606
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
-Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
+Patch0:       xpdf.patch
+Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl%{V_patchlevel}.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, freetype >= 2.1.7, t1lib, xpm, lesstif, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, freetype >= 2.1.7, t1lib, xpm, lesstif
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, freetype >= 2.2, t1lib, xpm, lesstif
+PreReq:       X11, freetype >= 2.2, t1lib, xpm, lesstif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,7 +74,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p1
+    %patch -p0
+    %patch -p1 -P 1
 
 %build
     CC="%{l_cc}" \
