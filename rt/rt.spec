@@ -27,7 +27,7 @@
 #   package versions
 %define       V_rt                         3.4.5
 %define       V_log_dispatch               2.11
-%define       V_html_mason                 1.32
+%define       V_html_mason                 1.33
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
 %define       V_html_scrubber              0.08
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20060112
+Release:      20060606
 
 #   package options
 %option       with_color_primary   336699
