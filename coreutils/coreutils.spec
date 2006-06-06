@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.96
-Release:      20060522
+Release:      20060606
 
 #   package options
 %option       with_legacy  no
@@ -92,6 +92,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     CONFIG_SHELL="%{l_bash}" \
     HELP2MAN="true" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      4.8.1
-Release:      20060518
+Release:      20060606
 
 #   package options
 %option       with_fsl   yes
@@ -99,6 +99,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} $cppflags" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs} $libs" \
+    GREP="grep" \
     piddir="%{l_prefix}/var/monit" \
     ./configure \
         --prefix=%{l_prefix} \
