@@ -59,22 +59,3 @@ Index: DBD-SQLite-1.12/dbdimp.h
  
  /* 30 second timeout by default */
  #define SQL_TIMEOUT 30000
-Index: DBI-1.50/dbipport.h
---- DBI-1.50/dbipport.h.orig	2005-03-25 21:57:51 +0100
-+++ DBI-1.50/dbipport.h	2006-05-08 08:42:30 +0200
-@@ -217,6 +217,7 @@
- /* Replace: 0 */
- #endif
- 
-+#ifndef PERL_UNUSED_DECL
- #ifdef HASATTRIBUTE
- #  if defined(__GNUC__) && defined(__cplusplus)
- #    define PERL_UNUSED_DECL
-@@ -226,6 +227,7 @@
- #else
- #  define PERL_UNUSED_DECL
- #endif
-+#endif
- 
- #ifndef dNOOP
- #  define NOOP (void)0
