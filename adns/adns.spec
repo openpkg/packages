@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      1.2
-Release:      20060408
+Version:      1.3
+Release:      20060607
 
 #   list of sources
 Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
