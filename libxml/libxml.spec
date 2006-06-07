@@ -31,7 +31,7 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        SGML
-License:      LGPL
+License:      MIT-style
 Version:      2.6.26
 Release:      20060607
 
