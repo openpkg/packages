@@ -30,7 +30,7 @@
 %start -u @l_susr@
     rcService pdnsd enable yes || exit 0
     rcService pdnsd active yes && exit 0
-    @l_prefix@/sbin/pdnsd --daemon --status -p $pdnsd_pidfile $pdnsd_flags
+    @l_prefix@/sbin/pdnsd --daemon -p $pdnsd_pidfile $pdnsd_flags
 
 %stop -u @l_susr@
     rcService pdnsd enable yes || exit 0
