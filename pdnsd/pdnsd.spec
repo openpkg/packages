@@ -76,14 +76,17 @@ AutoReqProv:  no
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
+    configure_opts=""
     case "%{l_platform -t}" in
-        *-sunos* ) LIBS="$LIBS -lnsl -lsocket" ;;
+        *-freebsd* ) configure_opts="$configure_opts --disable-src-addr-disc" ;;
+        *-sunos*   ) LIBS="$LIBS -lnsl -lsocket" ;;
     esac
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/pdnsd \
         --with-cachedir=%{l_prefix}/var/pdnsd \
-        --with-default-id=%{l_ruid}
+        --with-default-id=%{l_ruid} \
+        $configure_opts
     %{l_make} %{l_mflags -O}
 
 %install
