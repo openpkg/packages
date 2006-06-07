@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      Open Source
-Version:      0.5.8
-Release:      20060524
+Version:      0.5.9
+Release:      20060607
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz
