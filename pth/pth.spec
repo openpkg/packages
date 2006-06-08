@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.0.6
-Release:      20051122
+Version:      2.0.7
+Release:      20060608
 
 #   package options
 %option       with_optimize no
