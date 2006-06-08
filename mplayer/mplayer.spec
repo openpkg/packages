@@ -24,10 +24,10 @@
 
 #   package versions
 %define       V_mplayer          1.0pre7
-%define       V_codecs_essential 20050412
+%define       V_codecs_essential 20060501
 %define       V_codecs_quicktime 20040704
-%define       V_skin_blue        1.4
-%define       V_extension_live   2006.03.17
+%define       V_skin_blue        1.5
+%define       V_extension_live   2006.05.17
 
 #   package information
 Name:         mplayer
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20060412
+Release:      20060608
 
 #   build options
 %option       with_gui    yes
@@ -145,7 +145,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags lzo .}" \
     LDFLAGS="%{l_ldflags}" \
     _ld_aa=`%{l_prefix}/bin/aalib-config --libs` \
-    ./configure \
+    ./configure </dev/null \
         --prefix=%{l_prefix} \
         --confdir=%{l_prefix}/etc/mplayer/ \
         --with-codecsdir=%{l_prefix}/libexec/mplayer/codecs/ \
