@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.5.14
-Release:      20060522
+Release:      20060608
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
+Source1:      libextractor.pc
 Patch0:       libextractor.patch
 
 #   build information
@@ -92,14 +93,26 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_shtool} subst \
+        -e 's;^\(dlname=.\).*\(.\);\1\2;' \
+        -e 's;^\(library_names=.\).*\(.\);\1\2;' \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.la
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.so*
+    mv     $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.a \
+           $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_ltdl.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/ltdl.h
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@version@;%{version};" \
+        %{SOURCE libextractor.pc} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

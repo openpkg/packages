@@ -1,0 +1,10 @@
+prefix=@l_prefix@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libextractor
+Description: Data Extractor Library
+Version: @version@
+Libs: -L${libdir} -lextractor -lextractor_ltdl -lintl
+Cflags: -I${includedir}
