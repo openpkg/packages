@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060528
+Release:      20060608
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -867,15 +867,15 @@ AutoReqProv:  no
       CC="%{l_cc}" \
 %if "%{with_debug}" == "yes"
 %if "%{with_mod_ssl}" == "yes"
-      CFLAGS="%{l_cflags} -g" \
-%else
       CFLAGS="%{l_cflags} -g -DEAPI" \
+%else
+      CFLAGS="%{l_cflags} -g" \
 %endif
 %else
 %if "%{with_mod_ssl}" == "yes"
-      CFLAGS="%{l_cflags -O}" \
-%else
       CFLAGS="%{l_cflags -O} -DEAPI" \
+%else
+      CFLAGS="%{l_cflags -O}" \
 %endif
 %endif
       LDFLAGS="%{l_cflags -O}" \
