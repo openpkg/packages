@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      0.9.12
-Release:      20060414
+Version:      0.9.15
+Release:      20060608
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2
@@ -88,7 +88,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-trace \
-        --disable-debug
+        --disable-debug || true
 
     #   build package
     %{l_make} %{l_mflags -O}
