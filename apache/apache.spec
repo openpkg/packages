@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060608
+Release:      20060609
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -81,6 +81,7 @@ Release:      20060608
 
 #   package options (additionally used Apache modules; can be enabled without thinking)
 %option       with_mod_ssl              no
+%option       with_mod_define           no
 %option       with_mod_perl             no
 %option       with_mod_php              no
 %option       with_mod_dav              no
@@ -178,6 +179,10 @@ Release:      20060608
 %define       with_gdbm_ndbm            yes
 %endif
 %endif
+%if "%{with_mod_ssl}" == "yes"
+%undefine     with_mod_define
+%define       with_mod_define           yes
+%endif
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/apache_%{V_apache}.tar.gz
@@ -218,8 +223,10 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_mod_ssl}" == "yes"
-BuildPreReq:  openssl, mm
-PreReq:       openssl, mm
+BuildPreReq:  mm
+PreReq:       mm
+BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 %if "%{with_mod_perl}" == "yes"
 BuildPreReq:  perl
@@ -500,7 +507,7 @@ AutoReqProv:  no
         apache_%{V_apache}/src/os/unix/os.h
 
     #   unpack optional extension modules
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
     %setup -q -T -D -a 1
 %endif
 %if "%{with_mod_perl}" == "yes"
@@ -590,11 +597,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
 
-    #   optionally prepare mod_ssl
-%if "%{with_mod_ssl}" == "yes"
+    #   optionally prepare mod_ssl or mod_define
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
     ( cd mod_ssl-%{V_mod_ssl}
       ./configure \
           --with-apache=../apache_%{V_apache} \
+%if "%{with_mod_ssl}" != "yes"
+          --with-eapi-only \
+%endif
           --expert --force
     ) || exit $?
 %endif
@@ -609,7 +619,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
 %endif
       ./configure \
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
           --enable-rule=EAPI \
 %endif
 %if "%{with_shared_core}" == "yes"
@@ -676,7 +686,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
 %endif
       LIBS=""; export LIBS
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
       CFLAGS="$CFLAGS -DEAPI"
 %endif
 %if "%{with_mod_php_gd}" == "yes"
@@ -866,13 +876,13 @@ AutoReqProv:  no
     ( cd mod_dav-%{V_mod_dav}
       CC="%{l_cc}" \
 %if "%{with_debug}" == "yes"
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
       CFLAGS="%{l_cflags} -g -DEAPI" \
 %else
       CFLAGS="%{l_cflags} -g" \
 %endif
 %else
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
       CFLAGS="%{l_cflags -O} -DEAPI" \
 %else
       CFLAGS="%{l_cflags -O}" \
@@ -985,6 +995,13 @@ AutoReqProv:  no
 %if "%{with_mod_relocate}" == "yes"
     ( cd mod_relocate-%{V_mod_relocate}
       cp mod_relocate.c ../apache_%{V_apache}/src/modules/extra/
+    ) || exit $?
+%endif
+
+    #   optionally prepare mod_define (if mod_ssl is disabled only)
+%if "%{with_mod_define}" == "yes" && "%{with_mod_ssl}" != "yes"
+    ( cd mod_ssl-%{V_mod_ssl}/pkg.addon
+      cp mod_define.c ../../apache_%{V_apache}/src/modules/extra/
     ) || exit $?
 %endif
 
@@ -1110,9 +1127,14 @@ AutoReqProv:  no
 %endif
           --enable-module=most \
           --with-perl=%{l_prefix}/bin/perl \
-%if "%{with_mod_ssl}" == "yes"
+%if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
           --enable-rule=EAPI \
+%if "%{with_mod_ssl}" == "yes"
           --enable-module=ssl \
+%endif
+%if "%{with_mod_define}" == "yes" && "%{with_mod_ssl}" != "yes"
+          --activate-module=src/modules/extra/mod_define.o \
+%endif
 %endif
 %if "%{with_mod_perl}" == "yes"
           --activate-module=src/modules/perl/libperl.a \
