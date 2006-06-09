@@ -223,10 +223,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_mod_ssl}" == "yes"
-BuildPreReq:  mm
-PreReq:       mm
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, mm
+PreReq:       openssl, mm
 %endif
 %if "%{with_mod_perl}" == "yes"
 BuildPreReq:  perl
