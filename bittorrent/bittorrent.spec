@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      4.9.7
-Release:      20060602
+Version:      4.9.8
+Release:      20060609
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
@@ -68,9 +68,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_prefix}/bin/python \
+    HOME=`pwd` %{l_prefix}/bin/python \
         setup.py install \
-        --root=$RPM_BUILD_ROOT
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix}
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bittorrent
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
