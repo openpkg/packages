@@ -12,3 +12,13 @@ Index: configure
  
  
  #########
+Index: sqlite3.pc.in
+--- sqlite3.pc.in.orig	2004-07-19 06:25:47 +0200
++++ sqlite3.pc.in	2006-06-10 12:36:25 +0200
+@@ -8,5 +8,5 @@
+ Name: SQLite
+ Description: SQL database engine
+ Version: @VERSION@
+-Libs: -L${libdir} -lsqlite3
++Libs: -L${libdir} -lsqlite3 @TARGET_LIBS@
+ Cflags: -I${includedir}
