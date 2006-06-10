@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      0.94.4
-Release:      20060524
+Version:      0.95.0
+Release:      20060610
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
