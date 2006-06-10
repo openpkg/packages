@@ -98,9 +98,20 @@ Index: src/create.c
 Security Fixes (CVE-2006-0300)
 
 Index: src/xheader.c
---- src/xheader.c.orig	2006-03-05 09:35:35 +0100
-+++ src/xheader.c	2006-03-05 09:38:10 +0100
-@@ -784,6 +784,32 @@
+--- src/xheader.c.orig	2006-06-10 08:58:04 +0200
++++ src/xheader.c	2006-06-10 09:01:31 +0200
+@@ -33,6 +33,10 @@
+ 
+ #include <fnmatch.h>
+ 
++#ifndef SIZE_MAX
++# define SIZE_MAX ((size_t) -1)
++#endif
++
+ static bool xheader_protected_pattern_p (char const *pattern);
+ static bool xheader_protected_keyword_p (char const *keyword);
+ static void xheader_set_single_keyword (char *) __attribute__ ((noreturn));
+@@ -784,6 +788,32 @@
    xheader_print (xhdr, keyword, sbuf);
  }
  
@@ -133,7 +144,7 @@ Index: src/xheader.c
  static void
  dummy_coder (struct tar_stat_info const *st __attribute__ ((unused)),
  	     char const *keyword __attribute__ ((unused)),
-@@ -822,7 +848,7 @@
+@@ -822,7 +852,7 @@
  gid_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -142,7 +153,7 @@ Index: src/xheader.c
      st->stat.st_gid = u;
  }
  
-@@ -904,7 +930,7 @@
+@@ -904,7 +934,7 @@
  size_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -151,7 +162,7 @@ Index: src/xheader.c
      st->archive_file_size = st->stat.st_size = u;
  }
  
-@@ -919,7 +945,7 @@
+@@ -919,7 +949,7 @@
  uid_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -160,7 +171,7 @@ Index: src/xheader.c
      st->stat.st_uid = u;
  }
  
-@@ -947,7 +973,7 @@
+@@ -947,7 +977,7 @@
  sparse_size_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -169,7 +180,7 @@ Index: src/xheader.c
      st->stat.st_size = u;
  }
  
-@@ -963,10 +989,10 @@
+@@ -963,10 +993,10 @@
  sparse_numblocks_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -182,7 +193,7 @@ Index: src/xheader.c
        st->sparse_map_avail = 0;
      }
  }
-@@ -983,8 +1009,14 @@
+@@ -983,8 +1013,14 @@
  sparse_offset_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
@@ -198,7 +209,7 @@ Index: src/xheader.c
  }
  
  static void
-@@ -999,15 +1031,13 @@
+@@ -999,15 +1035,13 @@
  sparse_numbytes_decoder (struct tar_stat_info *st, char const *arg)
  {
    uintmax_t u;
