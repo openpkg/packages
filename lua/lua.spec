@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      MIT
-Version:      5.1
-Release:      20060217
+Version:      5.1.1
+Release:      20060610
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
