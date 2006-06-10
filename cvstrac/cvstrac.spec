@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.0.0
-Release:      20060526
+Release:      20060610
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %build
     libs="-lsqlite3 -lcrypt -lm"
     case "%{l_platform -t}" in
-        *-sunos* ) libs="$libs -lsocket -lnsl" ;;
+        *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
     %{l_make} %{l_mflags} -f main.mk \
         SRCDIR=`pwd` \
