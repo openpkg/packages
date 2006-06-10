@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.1.2
-Release:      20060330
+Version:      4.1.3
+Release:      20060610
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11
-PreReq:       X11
+BuildPreReq:  X11, freetype, fontconfig, libiconv
+PreReq:       X11, freetype, fontconfig, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -96,7 +96,7 @@ AutoReqProv:  no
         -stl -qt-zlib -qt-libpng -qt-libjpeg -qt-gif \
         -I$QTDIR/include %{l_cppflags} -I`%{l_rc} --query x11_incdir` \
         -L$QTDIR/lib %{l_ldflags} -L`%{l_rc} --query x11_libdir` \
-        -lfreetype -liconv
+        -lfreetype -lexpat -liconv
 
     #   make components
     %{l_make} %{l_mflags -O} MAKE="%{l_make} %{l_mflags -O}"
