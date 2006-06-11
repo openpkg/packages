@@ -40,7 +40,7 @@
 %define       V_array_window      0.4
 %define       V_array_each        0.02
 %define       V_scalar_list_utils 1.18
-%define       V_list_moreutils    0.19
+%define       V_list_moreutils    0.20
 %define       V_heap              0.71
 %define       V_graph             0.75
 %define       V_graph_easy        0.44
@@ -56,7 +56,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060609
+Release:      20060611
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
