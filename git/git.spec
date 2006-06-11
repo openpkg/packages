@@ -25,7 +25,7 @@
 #   package version
 %define       V_git       1.4.0
 %define       V_cogito    0.17.2
-%define       V_stgit     0.9
+%define       V_stgit     0.10
 
 #   package information
 Name:         git
