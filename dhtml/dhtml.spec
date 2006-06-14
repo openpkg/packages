@@ -69,8 +69,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060603
-Release:      20060603
+Version:      20060614
+Release:      20060614
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -282,7 +282,7 @@ AutoReqProv:  no
     prog dhtml:yui = {
         version   = %{V_yui}
         url       = http://prdownloads.sourceforge.net/yui/
-        regex     = yui-(__VER__)\.zip
+        regex     = yui_(__VER__)\.zip
     }
     prog dhtml:cssquery = {
         version   = %{V_cssquery}

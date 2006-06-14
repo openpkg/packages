@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060514
+Release:      20060614
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -260,7 +260,7 @@ AutoReqProv:  no
 %track
     prog drupal = {
         version   = %{V_drupal}
-        url       = http://drupal.org/project
+        url       = http://drupal.org/project/Drupal+project
         regex     = drupal-(__VER__)\.tar\.gz
     }
     prog drupal:adminblock = {

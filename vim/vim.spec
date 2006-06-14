@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20060518
+Release:      20060614
 
 #   package options
 %option       with_x11        no
@@ -113,11 +113,11 @@ AutoReqProv:  no
     prog vim = {
         version   = %{V_vl}
         url       = ftp://ftp.vim.org/pub/vim/unix/
-        regex     = vim-(\d+.\d+)\.tar\.gz
+        regex     = vim-(\d+.\d+)\.tar\.(gz|bz2)
     }
     prog vim:patchlevel = {
         version   = %{V_vl}.0%{V_pl}
-        url       = ftp://ftp.vim.org/patches/%{V_vl}/
+        url       = ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/
         regex     = (\d+\.\d+\.\d+)
     }
 
