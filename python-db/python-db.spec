@@ -26,8 +26,8 @@
 
 #   package version
 %define       V_python         2.4
-%define       V_pysqlite_major 2.2
-%define       V_pysqlite       2.2.2
+%define       V_pysqlite_major 2.3
+%define       V_pysqlite       2.3.0
 %define       V_psycopg2       2.0.2
 %define       V_dcoracle2      1.2
 %define       V_mysql_python   1.2.1_p2
@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060611
+Release:      20060614
 
 #   package options
 %option       with_sqlite     yes
@@ -124,8 +124,8 @@ AutoReqProv:  no
 %if "%{with_sqlite}" == "yes"
     ( cd pysqlite-%{V_pysqlite}
       %{l_shtool} subst \
-          -e 's;/usr/local/include;%{l_prefix}/include;' \
-          -e 's;/usr/local/lib;%{l_prefix}/lib;' \
+          -e 's;/usr/include;%{l_prefix}/include;' \
+          -e 's;/usr/lib;%{l_prefix}/lib;' \
           setup.cfg
       %{l_prefix}/bin/python setup.py build
     ) || exit $?
