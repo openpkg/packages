@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      %{V_aspell}
-Release:      20051026
+Release:      20060614
 
 #   package options
 %option       with_perl  no

@@ -41,3 +41,21 @@ Index: iodev/eth_vde.cc
    char intname[IFNAMSIZ];
    if (netif == NULL || strcmp(netif,"") == 0) 
  	  strcpy(intname,"/tmp/vde.ctl");
+Index: iodev/hdimage.h
+--- iodev/hdimage.h.orig	2005-11-06 12:07:01 +0100
++++ iodev/hdimage.h	2006-06-14 21:29:22 +0200
+@@ -273,14 +273,8 @@
+ 
+  void panic(const char * message);
+  off_t
+-#ifndef PARANOID
+-       sparse_image_t::
+-#endif
+                        get_physical_offset();
+  void
+-#ifndef PARANOID
+-       sparse_image_t::
+-#endif
+                        set_virtual_page(Bit32u new_virtual_page);
+  void read_header();
+  ssize_t read_page_fragment(Bit32u read_virtual_page, Bit32u read_page_offset, size_t read_size, void * buf);

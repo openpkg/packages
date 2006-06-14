@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Misc
 License:      LGPL
 Version:      2.2.6
-Release:      20060524
+Release:      20060614
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
