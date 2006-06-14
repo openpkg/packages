@@ -22,11 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: "odoc" support still not in final shape
-
 #   package component versions
-%define       V_bacula     1.38.9
-%define       V_doc        1.38.9
+%define       V_bacula     1.38.10
+%define       V_doc        1.38.10
 
 #   package information
 Name:         bacula
@@ -39,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060515
+Release:      20060614
 
 #   package options
 %option       with_server       yes
@@ -262,8 +260,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's,/usr/share/doc/bacula-<version>,%{l_prefix}/doc/bacula,' \
         scripts/bacula.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/bacula.8
-    #   mv ../bacula-docs-%{V_doc}/* $RPM_BUILD_ROOT%{l_docdir}/bacula/
-    #   %{l_odoc} -ame %{_specdir}/bacula.spec
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
