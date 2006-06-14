@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.7.1
-Release:      20060522
+Version:      1.7.2
+Release:      20060614
 
 #   list of sources
 Source0:      http://fredrik.hubbe.net/x2vnc/x2vnc-%{version}.tar.gz
