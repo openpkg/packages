@@ -46,9 +46,9 @@ Index: JavaScript-0.55/Makefile.PL
  
  WriteMakefile(
      'NAME'		=> 'JavaScript',
-Index: JavaScript-SpiderMonkey-0.15/Makefile.PL
---- JavaScript-SpiderMonkey-0.15/Makefile.PL.orig	2006-02-28 18:13:08 +0100
-+++ JavaScript-SpiderMonkey-0.15/Makefile.PL	2006-03-06 22:39:27 +0100
+Index: JavaScript-SpiderMonkey-0.16/Makefile.PL
+--- JavaScript-SpiderMonkey-0.16/Makefile.PL.orig	2006-02-28 18:13:08 +0100
++++ JavaScript-SpiderMonkey-0.16/Makefile.PL	2006-03-06 22:39:27 +0100
 @@ -108,7 +108,6 @@
      'NAME'		=> 'JavaScript::SpiderMonkey',
      'VERSION_FROM'	=> 'SpiderMonkey.pm', # finds $VERSION
@@ -57,9 +57,9 @@ Index: JavaScript-SpiderMonkey-0.15/Makefile.PL
          'Data::Dumper'  => 0,
                             }, # e.g., Module::Name => 1.1
      ($] >= 5.005 ?    ## Add these new keywords supported since 5.005
-Index: JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm
---- JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm.orig	2006-03-06 17:48:27 +0100
-+++ JavaScript-SpiderMonkey-0.15/SpiderMonkey.pm	2006-03-06 22:39:04 +0100
+Index: JavaScript-SpiderMonkey-0.16/SpiderMonkey.pm
+--- JavaScript-SpiderMonkey-0.16/SpiderMonkey.pm.orig	2006-03-06 17:48:27 +0100
++++ JavaScript-SpiderMonkey-0.16/SpiderMonkey.pm	2006-03-06 22:39:04 +0100
 @@ -75,7 +75,6 @@
  use strict;
  use warnings;

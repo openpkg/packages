@@ -25,7 +25,7 @@
 #   package version
 %define       V_js                      1.5
 %define       V_javascript              0.55
-%define       V_javascript_spidermonkey 0.15
+%define       V_javascript_spidermonkey 0.16
 
 #   package information
 Name:         js
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060606
+Release:      20060614
 
 #   package options
 %option       with_perl  no
