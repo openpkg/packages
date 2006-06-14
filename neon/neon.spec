@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      LGPL
 Version:      0.26.1
-Release:      20060524
+Release:      20060614
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -77,15 +77,9 @@ AutoReqProv:  no
         --with-ssl \
         --with-libxml2 \
         --with-zlib \
+        --disable-nls \
         --disable-shared \
         --enable-static
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            %{l_shtool} subst \
-                -e 's;#define HAVE_TIMEZONE 1;;g' \
-                config.h
-            ;;
-    esac
     %{l_make} %{l_mflags -O}
 
 %install
