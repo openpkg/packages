@@ -15,3 +15,16 @@ Index: src/stdint_.h
     /* other archs may want to add defines here, 
        or use the fallbacks in std.h */
  #endif
+Index: src/gdevpdfe.c
+--- src/gdevpdfe.c.orig	2006-03-13 21:53:43.000000000 +0100
++++ src/gdevpdfe.c	2006-06-14 21:38:30.123121530 +0200
+@@ -185,6 +185,9 @@
+ 	stream_puts(s, default_value);
+ }
+ 
++#undef uint64_t
++#define uint64_t GX_COLOR_INDEX_TYPE
++
+ private uint64_t
+ pdf_uuid_time(gx_device_pdf *pdev)
+ {   

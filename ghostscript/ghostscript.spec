@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Graphics
 License:      Aladdin
 Version:      %{V_real}
-Release:      20060524
+Release:      20060614
 
 #   package options
 %option       with_x11     yes
