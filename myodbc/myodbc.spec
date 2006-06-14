@@ -24,12 +24,12 @@
 
 #   package version
 %define       V_major 3.51
-%define       V_minor 11
+%define       V_minor 12
 
 #   package information
 Name:         myodbc
 Summary:      MySQL Interface to UnixODBC
-URL:          http://www.mysql.com/downloads/api-myodbc.html
+URL:          http://dev.mysql.com/downloads/connector/odbc/
 Vendor:       MySQL AB
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050210
+Release:      20060614
 
 #   list of sources
-Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/MyODBC-%{version}.tar.gz
+Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/mysql-connector-odbc-%{version}.tar.gz
 Patch0:       myodbc.patch
 
 #   build information
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  mysql, unixodbc
-PreReq:       mysql, unixodbc
+BuildPreReq:  mysql, ODBC
+PreReq:       mysql, ODBC
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,12 +59,12 @@ AutoReqProv:  no
 %track
     prog myodbc = {
         version   = %{version}
-        url       = http://www.mysql.com/downloads/api-myodbc-3.51.html
-        regex     = MyODBC-(__VER__)\.tar\.gz
+        url       = http://dev.mysql.com/downloads/connector/odbc/
+        regex     = mysql-connector-odbc-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n MyODBC-%{V_major}.%{V_minor}
+    %setup -q -n mysql-connector-odbc-%{V_major}.%{V_minor}
     %patch -p0
 
 %build
@@ -80,6 +80,8 @@ AutoReqProv:  no
         --with-unixODBC-libs=%{l_prefix}/lib \
         --with-unixODBC-includes=%{l_prefix}/include \
         --disable-thread-safe \
+        --disable-gui \
+        --without-x \
         --enable-shared \
         --disable-static
     %{l_make} %{l_mflags -O}
