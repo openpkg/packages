@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Text
 License:      GPL
-Version:      2.10c
-Release:      20060608
+Version:      2.11b
+Release:      20060614
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
+    %setup -q
 
 %build
     cd src
