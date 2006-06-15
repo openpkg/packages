@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_api_c   4.17
-%define       V_api_pl  0.82
+%define       V_api_pl  0.83
 
 #   package information
 Name:         file
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20060313
+Release:      20060615
 
 #   package options
 %option       with_perl  no
@@ -86,7 +86,7 @@ AutoReqProv:  no
     AUTOMAKE=true \
     AUTOHEADER=true \
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CFLAGS="%{l_cflags} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
