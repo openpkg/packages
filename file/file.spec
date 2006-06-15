@@ -86,7 +86,7 @@ AutoReqProv:  no
     AUTOMAKE=true \
     AUTOHEADER=true \
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags} %{l_cppflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
