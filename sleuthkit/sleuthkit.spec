@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.04
-Release:      20060606
+Release:      20060617
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       sleuthkit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-time, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-time, file
 AutoReq:      no
 AutoReqProv:  no
