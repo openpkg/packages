@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.1
-Release:      20060610
+Release:      20060617
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
+Patch0:       lua.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     platform="posix"
