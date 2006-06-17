@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.1.19
-Release:      20051014
+Release:      20060617
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz

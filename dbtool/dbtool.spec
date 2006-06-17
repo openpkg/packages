@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.6
-Release:      20040207
+Release:      20060617
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz
