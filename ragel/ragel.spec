@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Compiler
 License:      GPL
-Version:      5.7
-Release:      20060515
+Version:      5.8
+Release:      20060618
 
 #   list of sources
 Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz
