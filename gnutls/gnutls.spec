@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.3.5
-Release:      20060309
+Version:      1.4.0
+Release:      20060618
 
 #   list of sources
-Source0:      ftp://ftp.gnutls.org/pub/gnutls/devel/gnutls-%{version}.tar.bz2
+Source0:      ftp://ftp.gnupg.org/gcrypt/gnutls/gnutls-%{version}.tar.bz2
 Patch0:       gnutls.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnutls.org/pub/gnutls/devel/
+        url       = ftp://ftp.gnupg.org/gcrypt/gnutls/
         regex     = gnutls-(__VER__)\.tar\.bz2
     }
 
@@ -92,6 +92,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal'
