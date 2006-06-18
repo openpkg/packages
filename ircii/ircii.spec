@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      20040820
-Release:      20050903
+Release:      20060618
 
 #   list of sources
-Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
+Source0:      ftp://ircftp.au.eterna.com.au/pub/ircII/ircii-%{version}.tar.gz
 Source1:      ircii.pl
 Source2:      openpkg.rc
 Source3:      rse.rc
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog ircii = {
         version   = %{version}
-        url       = ftp://ircii.warped.com/pub/ircII/
+        url       = ftp://ircftp.au.eterna.com.au/pub/ircII/
         regex     = ircii-(__VER__)\.tar\.bz2
     }
 
