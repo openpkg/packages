@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 0.51
+%define       V_minor 1.1
+
 #   package information
 Name:         data-isocodes
 Summary:      Data: ISO Abbreviation Codes
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Data
 License:      Open Source
-Version:      0.51
-Release:      20060426
+Version:      %{V_major}.%{V_minor}
+Release:      20060618
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{version}.orig.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_major}-%{V_minor}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,13 +60,13 @@ AutoReqProv:  no
 
 %track
     prog data-isocodes = {
-        version   = %{version}
+        version   = %{V_major}-%{V_minor}
         url       = http://ftp.debian.org/debian/pool/main/i/iso-codes/
-        regex     = iso-codes_(__VER__)\.orig\.tar\.gz
+        regex     = iso-codes_(__VER__)(\.orig)?\.tar\.gz
     }
 
 %prep
-    %setup -q -n iso-codes-%{version}
+    %setup -q -n iso-codes-%{V_major}
 
 %build
 
