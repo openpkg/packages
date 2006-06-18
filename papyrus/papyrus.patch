@@ -1,6 +1,6 @@
 Index: backend/Makefile.in
---- backend/Makefile.in.orig	2006-03-08 08:25:17 +0100
-+++ backend/Makefile.in	2006-03-10 16:14:35 +0100
+--- backend/Makefile.in.orig	2005-09-14 02:14:17 +0200
++++ backend/Makefile.in	2006-04-30 09:53:16 +0200
 @@ -116,7 +116,7 @@
  
  papyrus_backend_SOURCES = backend.c $(libpapyrus_backend_la_SOURCES)
@@ -11,8 +11,8 @@ Index: backend/Makefile.in
  
  libpapyrus_binding_pg_la_SOURCES = binding_pg.c
 Index: backend/binding_gda.c
---- backend/binding_gda.c.orig	2006-03-08 08:25:17 +0100
-+++ backend/binding_gda.c	2006-03-10 16:36:27 +0100
+--- backend/binding_gda.c.orig	2004-03-16 04:52:22 +0100
++++ backend/binding_gda.c	2006-04-30 09:53:16 +0200
 @@ -27,6 +27,7 @@
  	GdaCommand *command;
  	GdaConnection *conn = connection;
@@ -79,9 +79,9 @@ Index: backend/binding_gda.c
  	if (!GDA_IS_CONNECTION(conn)) {
  		g_error("Could not open connection from string `%s', using provider `%s'", 
 Index: backend/convert.c
---- backend/convert.c.orig	2006-03-08 08:25:17 +0100
-+++ backend/convert.c	2006-03-10 16:14:23 +0100
-@@ -617,6 +617,9 @@
+--- backend/convert.c.orig	2005-12-21 04:29:53 +0100
++++ backend/convert.c	2006-04-30 09:53:16 +0200
+@@ -337,6 +337,9 @@
  	xmlNodePtr child;
  	char *old, *eq_str = NULL;
  	char *data;
@@ -92,8 +92,8 @@ Index: backend/convert.c
  
  	for (child = equation->children; child != NULL; child = child->next)
 Index: equation/lexer.l
---- equation/lexer.l.orig	2006-03-08 08:25:16 +0100
-+++ equation/lexer.l	2006-03-10 16:14:23 +0100
+--- equation/lexer.l.orig	2005-09-14 02:14:18 +0200
++++ equation/lexer.l	2006-04-30 09:53:16 +0200
 @@ -3,21 +3,18 @@
  #include <stdio.h>
  #include <stdlib.h>
@@ -119,11 +119,11 @@ Index: equation/lexer.l
 +"NaN"      { eqnlval.d = __builtin_nan(""); return NUMBER;}
  "lt"		{ return '<';}
  "gt"		{ return '>';}
- [a-zA-Z_]+	{ eqnlval.string = g_strdup (eqntext); return STRING; }
+ [a-zA-Z_]+	{ eqnlval.string = strdup (eqntext); return STRING; }
 Index: html/xml2html.c
---- html/xml2html.c.orig	2006-03-08 08:25:18 +0100
-+++ html/xml2html.c	2006-03-10 16:14:23 +0100
-@@ -220,7 +220,8 @@
+--- html/xml2html.c.orig	2005-11-23 02:34:13 +0100
++++ html/xml2html.c	2006-04-30 09:53:16 +0200
+@@ -215,7 +215,8 @@
  		/* Calculate size of number. e.g. "123cm" would be 3 and
  		"12345cm" would be 5 */
  		for (i = 0; i < str_size && isdigit(size[i]); i++);
@@ -133,7 +133,7 @@ Index: html/xml2html.c
  
  		for (i = 0; i < atoi(size); i++) {
  			fputs("<BR>", output);
-@@ -240,7 +241,8 @@
+@@ -235,7 +236,8 @@
  		/* Calculate size of number. e.g. "123cm" would be 3 and
  		"12345cm" would be 5 */
  		for (i = 0; i < str_size && isdigit(size[i]); i++);
@@ -143,17 +143,3 @@ Index: html/xml2html.c
  
  		for (i = 0; i < atoi(size); i++) {
  			fputs("&nbsp;&nbsp;", output);
-Index: latex/xml2latex.c
---- latex/xml2latex.c.orig	2006-03-08 08:25:18 +0100
-+++ latex/xml2latex.c	2006-03-10 18:18:45 +0100
-@@ -4,8 +4,9 @@
- 
- #include <libxml/xmlmemory.h>
- #include <libxml/parser.h>
-+#include <glib.h>
- 
--#include <bc.h>
-+#include "debug.h"
- #include "xml2latex.h"
- #include "latex_output.h"
- #include "xml_funcs.h"

@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.6.0
-Release:      20060310
+Version:      1.6.1
+Release:      20060618
 
 #   list of sources
-Source0:      http://papyrus.treshna.com/papyrus-%{version}.tar.gz
+Source0:      http://papyrus.treshna.com/downloads/papyrus-%{version}.tar.gz
 Patch0:       papyrus.patch
 
 #   build information
@@ -61,12 +61,12 @@ AutoReqProv:  no
 %track
     prog papyrus = {
         version   = %{version}
-        url       = http://papyrus.treshna.com/index.php?selection=2&pagenumber=1
+        url       = http://www.treshna.com/papyrus/download/
         regex     = papyrus-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n papyrus
+    %setup -q -c
     %patch -p0
 
 %build
