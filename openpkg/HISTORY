@@ -2,6 +2,8 @@
 2006
 ====
 
+20060618 support bootstrap "Release:" tags for N-STABLE branches ("N.YYYMMDD")
+20060618 support bootstrap "Release:" tags like YYYYMMDDxxxx for variants of external parties
 20060612 upgrade to cURL 7.15.4
 20060523 force OpenSSL to build with just platform "cc" for maximum portability
 20060517 make "openpkg uuid update" processing more robust to prevent problems
