@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      2.1.8
-Release:      20060524
+Release:      20060618
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
@@ -64,7 +64,7 @@ AutoReqProv:  no
     prog mailman = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mailman/
-        regex     = mailman-(__VER__)\.tgz
+        regex     = mailman-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
