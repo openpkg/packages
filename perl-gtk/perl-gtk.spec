@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060524
+Release:      20060618
 
 #   package options
 %option       with_gtk1          yes
@@ -97,6 +97,7 @@ AutoReqProv:  no
         regex     = Gtk2-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Cairo = {
+        comment   = "rse: 0.4 requires cairo >= 1.1.8 (unstable)"
         version   = %{V_cairo}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = Cairo-(__VER__)\.tar\.gz
