@@ -68,15 +68,15 @@ Index: progs/Makefile.in
  
  infocmp$x: $(DEPS_INFOCMP) $(DEPS_CURSES)
  	@ECHO_LINK@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_DEFAULT) -o $@
-Index: test/Makefile.in
---- test/Makefile.in.orig	Sun Dec  7 02:36:16 2003
-+++ test/Makefile.in	Wed Dec 22 13:04:47 2004
-@@ -147,7 +147,7 @@
- 	@ECHO_LINK@ $(LINK) -o $@ $(MODEL)/color_set$o $(LDFLAGS_DEFAULT)
- 
- demo_defkey$x: $(MODEL)/demo_defkey$o $(LOCAL_LIBS)
--	@ECHO_LINK@ $(LINK) -o $@ $(MODEL)/demo_defkey$o $(LDFLAGS_CURSES)
-+	@ECHO_LINK@ $(LINK) -o $@ $(MODEL)/demo_defkey$o $(MODEL)/key_defined$o $(LDFLAGS_CURSES)
- 
- demo_forms$x: $(MODEL)/demo_forms$o $(MODEL)/edit_field$o $(LOCAL_LIBS)
- 	@ECHO_LINK@ $(LINK) -o $@ $(MODEL)/demo_forms$o $(MODEL)/edit_field$o $(LDFLAGS_DEFAULT)
+Index: test/programs
+--- test/programs.orig	2006-06-18 09:10:51 +0200
++++ test/programs	2006-06-18 09:13:14 +0200
+@@ -36,7 +36,7 @@
+ cardfile	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	cardfile
+ color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set
+ demo_altkeys	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_altkeys
+-demo_defkey	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_defkey
++demo_defkey	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_defkey key_defined
+ demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field
+ demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
+ demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
