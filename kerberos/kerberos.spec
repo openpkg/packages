@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20060116
+Release:      20060619
 
 #   package options
 %option       with_fsl  yes
@@ -100,7 +100,7 @@ AutoReqProv:  no
     #   build toolkit
     cd src
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -D_GNU_SOURCE" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
