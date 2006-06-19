@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_xterm        214
+%define       V_xterm        213
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.8
 
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %track
     prog xterm = {
+        comment   = "rse: 214 broken: ALTR modified keystrokes result in garbage"
         version   = %{V_xterm}
         url       = ftp://dickey.his.com/xterm/
         regex     = xterm-(__VER__)\.tgz
