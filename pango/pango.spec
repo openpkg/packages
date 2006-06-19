@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20060528
+Release:      20060619
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
@@ -83,6 +83,12 @@ AutoReqProv:  no
         -e '/moduledir =/s;/\$(PANGO_MODULE_VERSION);;g' \
         Makefile.in */Makefile.in */*/Makefile.in \
         pango\*.pc.in
+    %{l_shtool} subst \
+        -e 's;ftglue_;pango_ftglue_;g' \
+        pango/opentype/ftglue.[ch] \
+        pango/opentype/ftxgdef.c \
+        pango/opentype/ftxgpos.c \
+        pango/opentype/ftxgsub.c
 
 %build
     ( echo "ac_cv_lib_cairo_cairo_ft_scaled_font_lock_face=yes"
