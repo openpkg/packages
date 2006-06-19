@@ -33,11 +33,11 @@ URL:          http://www.freespiders.org/projects/libcroco/
 Vendor:       Dodji Seketeli et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060516
+Release:      20060619
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.bz2

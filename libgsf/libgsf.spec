@@ -33,11 +33,11 @@ URL:          http://www.gnome.org/
 Vendor:       Jody Goldberg
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060508
+Release:      20060619
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
