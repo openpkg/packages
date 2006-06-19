@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/gperf/gperf.html
 Vendor:       GNU
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      3.0.1
-Release:      20051227
+Release:      20060619
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
