@@ -2,6 +2,8 @@
 2006
 ====
 
+20060619 downgrade to cURL 7.15.3 til a suitable solution for long line-capable 'grep -e' is found
+20060619 backout SMF and revert to classic System V init style on Solaris 10 due to complete brokenness
 20060618 support bootstrap "Release:" tags for N-STABLE branches ("N.YYYMMDD")
 20060618 support bootstrap "Release:" tags like YYYYMMDDxxxx for variants of external parties
 20060612 upgrade to cURL 7.15.4
