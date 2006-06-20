@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.0.1
-Release:      20051011
+Version:      2.0.3
+Release:      20060620
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
@@ -72,6 +72,12 @@ AutoReqProv:  no
         -e 's;/var/spool/lsh;%{l_prefix}/var/lsh;g' \
         -e 's;/var/spool/lsh;%{l_prefix}/var/lsh;g' \
         src/daemon.c src/environ.h src/lsh-make-seed.c src/unix_random.c
+    %{l_shtool} subst \
+        -e '/^DOCTARGETS/s;nettle.info;;' \
+        -e '/^install-here/s;install-info;;' \
+        -e '/^des\.\$(OBJEXT):/s;des\.h;;' \
+        -e 's;\(INSTALL_DATA = @INSTALL_DATA@\);\1 -c;' \
+        src/nettle/Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -89,6 +95,7 @@ AutoReqProv:  no
         --disable-kerberos \
         --disable-pam \
         --disable-ipv6 \
+        --disable-openssl \
         --disable-dependency-tracking
 
     #   build program
