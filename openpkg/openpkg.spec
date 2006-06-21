@@ -140,6 +140,9 @@ Source65:     ftp://ftp.openpkg.org/sources/CPY/perl/perl-%{V_perl}-mini.tar.gz
 Source66:     ftp://ftp.openssl.org/source/openssl-%{V_openssl}.tar.gz
 Source67:     perl.patch
 Source68:     openssl.patch
+Source69:     release.sh
+Source70:     release.pod
+Source71:     release.8
 
 #   build information
 Prefix:       %{l_prefix}
@@ -1164,6 +1167,11 @@ Provides:     OpenPKG
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE uuid.8` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/uuid.8
     sed -e "s;@l_prefix@;%{l_prefix};g" \
+        <`SOURCE release.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/release
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/release
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
+        <`SOURCE release.8` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/release.8
+    sed -e "s;@l_prefix@;%{l_prefix};g" \
         -e "s;@l_musr@;%{l_musr};g" \
         -e "s;@l_mgrp@;%{l_mgrp};g" \
         <`SOURCE rpmdb` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmdb
@@ -1426,6 +1434,8 @@ Provides:     OpenPKG
     %{l_prefix}/libexec/openpkg/rpm
     %{l_prefix}/libexec/openpkg/rpm.8
     %{l_prefix}/libexec/openpkg/register
+    %{l_prefix}/libexec/openpkg/release
+    %{l_prefix}/libexec/openpkg/release.8
     %dir %{l_prefix}/man
     %dir %{l_prefix}/man/man1
     %dir %{l_prefix}/man/man2

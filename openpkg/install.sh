@@ -40,21 +40,13 @@ else
     exit 1
 fi
 
-#   determine OpenPKG release and download URLs
-release=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{l_openpkg_release -F "%s"}'`
-case "$release" in
-    CURRENT )
-        url_src="ftp://ftp.openpkg.org/current/SRC"
-        url_upd=""
-        ;;
-    [0-9].[0-9] )
-        url_src="ftp://ftp.openpkg.org/release/$release/SRC"
-        url_upd="ftp://ftp.openpkg.org/release/$release/UPD"
-        ;;
-    * )
-        echo "openpkg:ERROR: invalid OpenPKG release \"$release\"" 1>&2
-        exit 1
-        ;;
+#   determine OpenPKG distribution URLs
+url_raw=`$OPENPKG_PREFIX/bin/openpkg release --fmt="%u"`
+url_src=""
+url_upd=""
+case "$url_raw" in
+    */SRC ) ;;
+    * ) url_src="$url_raw/SRC"; url_upd="$url_raw/UPD" ;;
 esac
 
 #   determine path to binary RPMs
@@ -66,7 +58,7 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
     #   determine latest package version and URL
     pkg_srpm=""
     pkg_name=""
-    for url in $url_upd $url_src; do
+    for url in $url_upd $url_src $url_raw; do
         if [ ".$url" = . ]; then
             continue
         fi
@@ -89,7 +81,10 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
         if [ ".$url_upd" != . ]; then
             echo "openpkg:ERROR: $url_upd" 1>&2
         fi
-        echo "openpkg:ERROR: $url_src" 1>&2
+        if [ ".$url_src" != . ]; then
+            echo "openpkg:ERROR: $url_src" 1>&2
+        fi
+        echo "openpkg:ERROR: $url_raw" 1>&2
         exit 1
     fi
 
