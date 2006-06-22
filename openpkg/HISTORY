@@ -2,6 +2,7 @@
 2006
 ====
 
+20060622 replace release tag fiddling in openpkg.boot with "openpkg release" functionality, too.
 20060622 do not rely on RPM's smartness to not expand "%x" when we actually meant "%%x"
 20060621 use new "openpkg release" for "openpkg install" and "openpkg build" commands
 20060621 use new "openpkg release" for %{l_openpkg_release} macro

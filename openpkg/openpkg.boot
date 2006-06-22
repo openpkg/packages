@@ -194,18 +194,7 @@ if [ ".$bs" = .1 ]; then
     sh $tmpdir/.sh
     rm -f $tmpdir/.sh
     l_version="$release"
-    case "${l_version}" in
-        [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
-            l_release="CURRENT"
-            ;;
-        * )
-            l_release=`echo "${l_version}" |\
-                sed -e 's;^;#;' \
-                    -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \
-                    -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$;\1-SOLID;' \
-                    -e 's;^#.*;UNKNOWN;'`
-            ;;
-    esac
+    l_release=`sh ./release.sh -r "${l_version}" -F "%t"`
     sed <$srcdir/aux.wrapsrc.sh >$tmpdir/openpkg.boot.tmp \
         -e "s;@l_dir@;$name-$version-$release.src;" \
         -e "s;@l_release@;$l_release;" \
@@ -524,18 +513,8 @@ cp -p $RPM_BUILD_ROOT$prefix/lib/openpkg/bzip2 \
     $RPM_BUILD_ROOT$prefix/openpkg.bzip2
 l_platform=`$tmpdir/rpm --eval '%{l_platform -p}'`
 l_version=`$tmpdir/rpm -q --qf '%{version}' openpkg`
-case "${l_version}" in
-    [0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9] )
-        l_release="CURRENT"
-        ;;
-    * )
-        l_release=`echo "${l_version}" |\
-            sed -e 's;^;#;' \
-                -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.0$;\1-RELEASE;' \
-                -e 's;^#\([0-9][0-9]*\.[0-9][0-9]*\)\.[0-9][0-9]*$;\1-SOLID;' \
-                -e 's;^#.*;UNKNOWN;'`
-        ;;
-esac
+release_sh=`SOURCE release.sh`
+l_release=`sh $release_sh -r "$l_version" -F "%t"`
 cat $spec |\
     sed -e "/^%pre$/,/^%/ p" -e 'd' |\
     sed -e '/^%/d' -e 's/^ 	//' |\
