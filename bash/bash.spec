@@ -25,7 +25,7 @@
 #   package version
 %define       V_base_real 3.1
 %define       V_base_comp 31
-%define       V_plvl_raw  16
+%define       V_plvl_raw  17
 %define       V_plvl_pad  017
 
 #   package information
@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20060412
+Release:      20060622
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
