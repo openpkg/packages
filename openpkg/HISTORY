@@ -2,6 +2,7 @@
 2006
 ====
 
+20060622 do not rely on RPM's smartness to not expand "%x" when we actually meant "%%x"
 20060621 use new "openpkg release" for "openpkg install" and "openpkg build" commands
 20060621 use new "openpkg release" for %{l_openpkg_release} macro
 20060621 added "openpkg release" command for more precise OpenPKG distribution tag and URL determination

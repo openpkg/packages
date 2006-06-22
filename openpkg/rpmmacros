@@ -26,7 +26,7 @@
 ##
 
 #   the OpenPKG release identification (for the current package or as a fallback for the bootstrap package)
-%l_openpkg_release(F:)   %(%{l_prefix}/libexec/openpkg/release --release="%{?release}%{!?release:%(%{l_rpm} -q --qf '%{release}' openpkg)}" %{?-F:-F "%(echo "%{-F*}" | sed -e 's/%s/%t/g')"}%{!?-F:-F "OpenPKG-%t"})
+%l_openpkg_release(F:)   %(%{l_prefix}/libexec/openpkg/release --release="%{?release}%{!?release:%(%{l_rpm} -q --qf '%{release}' openpkg)}" %{?-F:-F "%(echo "%{-F*}" | sed -e 's/%%s/%%t/g')"}%{!?-F:-F "OpenPKG-%%t"})
 
 #   the OpenPKG OIDs (root is officially registered at IANA)
 %l_openpkg_oid           1.3.6.1.4.1.18749
@@ -42,8 +42,8 @@
 %l_tag_fmt_opt           %(uuid_ns="`%{l_uuid} -v3 ns:OID %{l_openpkg_oid_tagfmtopt}`"; %{l_uuid} -v3 $uuid_ns '%{?_options}')
 %l_tag_fmt_uuid          %(%{l_uuid} -v1)
 %l_tag_fmt_time          %(date '+%%Y%%m%%d%%H%%M%%S')
-%l_tag_fmt_user          %(%{l_shtool} echo -e '%u')
-%l_tag_fmt_host          %(%{l_shtool} echo -e '%h%d')
+%l_tag_fmt_user          %(%{l_shtool} echo -e '%%u')
+%l_tag_fmt_host          %(%{l_shtool} echo -e '%%h%%d')
 %l_tag_gen               %{expand:%(echo '%{l_tag_fmt}' | sed -e 's/<\\([a-zA-Z][_a-zA-Z0-9]*\\)>/%%{l_tag_fmt_\\1}/g')}
 %l_tag                   %(echo "%{l_tag_gen}" | sed -e 's;-;;g')
 
@@ -281,9 +281,9 @@
 %l_whoami                %((id -un) 2>/dev/null || (whoami) 2>/dev/null || (who am i | cut "-d " -f1) 2>/dev/null || echo $LOGNAME)
 
 #   macros for dynamically generating a %files list
-%l_files_defattr         '%defattr(-,%{l_musr},%{l_mgrp})'
+%l_files_defattr         '%%defattr(-,%{l_musr},%{l_mgrp})'
 %l_files_all             '%{l_prefix}'
-%l_files_noshared        '%not %dir {%{l_prefix},%{l_prefix}/*,%{l_prefix}/etc/rc.d,%{l_prefix}/man/*}'
+%l_files_noshared        '%%not %%dir {%{l_prefix},%{l_prefix}/*,%{l_prefix}/etc/rc.d,%{l_prefix}/man/*}'
 %l_files_std()           %l_files_defattr %l_files_all %l_files_noshared
 
 #   path to local build root
