@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT-style
 Version:      1.4.11
-Release:      20060310
+Release:      20060622
 
 #   package options
 %option       with_fsl    yes
@@ -52,8 +52,8 @@ Patch0:       lighttpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060622, make, gcc
+PreReq:       OpenPKG, openpkg >= 20060622
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.5.0
 PreReq:       fsl >= 1.5.0
@@ -149,7 +149,7 @@ AutoReqProv:  no
 
     #   install default configuration
     %{l_shtool} install -c -m 640 %{l_value -s -a} \
-        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
+        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%%t"};' \
         %{SOURCE lighttpd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/lighttpd/
 

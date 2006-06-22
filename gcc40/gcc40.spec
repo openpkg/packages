@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060528
+Release:      20060622
 
 #   package options
 %option       with_cxx       yes
@@ -57,8 +57,8 @@ Patch0:       gcc40.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060622, make
+PreReq:       OpenPKG, openpkg >= 20060622
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
@@ -97,7 +97,7 @@ Provides:     gcc = %{version}-%{release}
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
     %{l_shtool} subst -v -s \
-        -e 's;\(version_string\[\] = "[^"]*\);\1 (%{l_openpkg_release -F "OpenPKG-%%s"});' \
+        -e 's;\(version_string\[\] = "[^"]*\);\1 (%{l_openpkg_release -F "OpenPKG-%%t"});' \
         -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
         gcc/version.c
     %{l_shtool} subst -v -s \

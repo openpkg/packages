@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.9.2
-Release:      20051016
+Release:      20060622
 
 #   package options
 %option       with_fsl  yes
@@ -46,8 +46,8 @@ Source2:      fsl.ngircd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20060622, zlib
+PreReq:       OpenPKG, openpkg >= 20060622, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -95,7 +95,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/ngircd/log
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} echo \
-        'Welcome to ngIRCd (%{l_openpkg_release -F "OpenPKG-%s"})' \
+        'Welcome to ngIRCd (%{l_openpkg_release -F "OpenPKG-%%t"})' \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/ngircd/ngircd.motd
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 

@@ -41,7 +41,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060603
+Release:      20060622
 
 #   package options
 %option       with_fsl          yes
@@ -80,8 +80,8 @@ Patch6:       openssh.patch.scpbindir
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060622, perl
+PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
@@ -151,7 +151,7 @@ AutoReqProv:  no
 %endif
     %patch -p0 -P 0
     %{l_shtool} subst \
-        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%s"};' \
+        -e 's;@l_openpkg_release@;%{l_openpkg_release -F "OpenPKG-%%t"};' \
         version.h
 %if "%{with_chroot}" == "yes"
     %patch -p0 -P 1

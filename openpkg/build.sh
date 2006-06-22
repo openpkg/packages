@@ -48,7 +48,8 @@ esac
 #   determine OpenPKG distribution URLs (part 2)
 case "$url_raw" in
     */SRC ) ;;
-    * ) url_src="$url_raw/SRC"; url_upd="$url_raw/UPD" ;;
+    */ ) url_src="${url_raw}SRC";  url_upd="${url_raw}UPD"  ;;
+    *  ) url_src="${url_raw}/SRC"; url_upd="${url_raw}/UPD" ;;
 esac
 
 #   sanity check usage

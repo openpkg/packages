@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060609
+Release:      20060622
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -220,8 +220,8 @@ Patch3:       apache.patch.suphp
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060622
+PreReq:       OpenPKG, openpkg >= 20060622
 %if "%{with_mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
 PreReq:       openssl, mm
@@ -501,7 +501,7 @@ AutoReqProv:  no
     %setup -q -c
     %patch -p0
     %{l_shtool} subst \
-        -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%s"}";g' \
+        -e 's;"Unix";"%{l_openpkg_release -F "OpenPKG/%%t"}";g' \
         apache_%{V_apache}/src/os/unix/os.h
 
     #   unpack optional extension modules

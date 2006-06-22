@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}i
-Release:      20060225
+Release:      20060622
 
 #   build options
 %option       with_comp      no
@@ -62,8 +62,8 @@ Patch5:       mutt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060622, make
+PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  openssl, libidn, libiconv
 PreReq:       openssl, libidn, libiconv
 %if "%{with_ncurses}" == "yes"
@@ -147,7 +147,7 @@ AutoReqProv:  no
 %endif
     %patch -p0 -P 5
     %{l_shtool} subst \
-        -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%s"};' \
+        -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
         sendlib.c
 
 %build
