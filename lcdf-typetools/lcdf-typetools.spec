@@ -50,8 +50,8 @@ Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/fontools/fontools-%{V_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg, gcc, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, perl, perl-openpkg, gcc, infozip
+PreReq:       OpenPKG, openpkg >= 20040130, tetex, perl
 AutoReq:      no
 AutoReqProv:  no
 
