@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Utility
 License:      GPL
-Version:      2.16.1
-Release:      20060529
+Version:      2.17
+Release:      20060624
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
