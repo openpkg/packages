@@ -87,6 +87,7 @@ Patch31:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.031
 Patch32:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.032
 Patch33:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.033
 Patch34:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.034
+Patch35:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.035
 
 #   build information
 Prefix:       %{l_prefix}
