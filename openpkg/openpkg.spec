@@ -38,14 +38,14 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060622
+%define       V_openpkg  20060625
 
 #   the used software versions
 %define       V_rpm      4.2.1
 %define       V_zlib     1.2.3
 %define       V_bzip2    1.0.3
 %define       V_beecrypt 4.1.2
-%define       V_curl     7.15.3
+%define       V_curl     7.15.4
 %define       V_make     3.81
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
@@ -183,7 +183,6 @@ Provides:     OpenPKG
     }
     prog openpkg:curl = {
         version   = %{V_curl}
-        comment   = "cs: cURL 7.15.4 requires some grep(1) not found on Solaris core installations"
         url       = http://curl.haxx.se/download/
         regex     = curl-(__VER__)\.tar\.gz
     }
@@ -634,6 +633,8 @@ Provides:     OpenPKG
     ( cd make-%{V_make}
       CC="${l_cc}" \
       ./configure \
+          --without-libiconv-prefix \
+          --without-libintl-prefix \
           --disable-nls \
           --disable-largefile
       ${l_make}
@@ -807,6 +808,7 @@ Provides:     OpenPKG
       CFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       CPPFLAGS="-I`pwd`/../zlib-%{V_zlib}" \
       LDFLAGS="-L`pwd`/../zlib-%{V_zlib}" \
+      GREP="grep" \
       ./configure \
           --cache-file=./config.cache \
           --without-libidn \

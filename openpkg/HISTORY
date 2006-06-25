@@ -2,6 +2,10 @@
 2006
 ====
 
+20060625 align configure call of GNU make with the "make" package
+20060625 upgrade to cURL 7.15.4 by using the GREP=grep workaround.
+
+20060622 **** RELEASE AS PART OF OPENPKG 2.20060622 ***
 20060622 replace release tag fiddling in openpkg.boot with "openpkg release" functionality, too.
 20060622 do not rely on RPM's smartness to not expand "%x" when we actually meant "%%x"
 20060621 use new "openpkg release" for "openpkg install" and "openpkg build" commands
