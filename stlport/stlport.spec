@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      STLport
 Version:      5.0.2
-Release:      20060524
+Release:      20060626
 
 #   package options
 %option       with_debug  yes
@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog stlport = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/stlport/
-        regex     = STLport-(__VER__)\.tar\.gz
+        regex     = STLport-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
