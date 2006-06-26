@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Text
 License:      GPL
-Version:      1.07
-Release:      20060619
+Version:      1.09
+Release:      20060626
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz
@@ -87,7 +87,8 @@ AutoReqProv:  no
         SHELL=%{l_bash} \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        latexdir=$RPM_BUILD_ROOT%{l_prefix}/share/texmf
+        latexdir=$RPM_BUILD_ROOT%{l_prefix}/share/texmf \
+        docdir=$RPM_BUILD_ROOT%{l_prefix}/share/doc/asymptote
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/xasy.1x \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/xasy.1
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/asymptote \
