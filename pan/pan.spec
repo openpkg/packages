@@ -24,7 +24,7 @@
 
 #   package information
 Name:         pan
-Summary:      X11-based usenet news reader
+Summary:      X11-based Usenet News Reader
 URL:          http://pan.rebelbase.com/
 Vendor:       Charles Kerr et al.
 Packager:     OpenPKG
@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        News
 License:      GPL
-Version:      0.14.2
-Release:      20040207
+Version:      0.101
+Release:      20060626
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/SOURCE/pan-%{version}.tar.bz2
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog pan = {
+        comment   = "rse: requires gnet which is currently broken under newer GCC world-order"
         version   = %{version}
         url       = http://pan.rebelbase.com/download/releases/
         regex     = (0\.\d+(\.\d+)?)
