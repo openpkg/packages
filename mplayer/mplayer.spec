@@ -23,11 +23,11 @@
 ##
 
 #   package versions
-%define       V_mplayer          1.0pre7
-%define       V_codecs_essential 20060501
+%define       V_mplayer          1.0pre8
+%define       V_codecs_essential 20060611
 %define       V_codecs_quicktime 20040704
 %define       V_skin_blue        1.5
-%define       V_extension_live   2006.05.17
+%define       V_extension_live   2006.06.23
 
 #   package information
 Name:         mplayer
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20060608
+Release:      20060627
 
 #   build options
 %option       with_gui    yes
@@ -57,7 +57,7 @@ Patch0:       mplayer.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, sed
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc3, make, sed
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo, libsmbclient, aalib
 PreReq:       zlib, libiconv, sdl, freetype, jpeg, png, vorbis-libs, lzo, libsmbclient, aalib
@@ -138,8 +138,8 @@ AutoReqProv:  no
     ) || exit $?
 
     #   configure programs
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
+    CC="%{l_prefix}/bin/gcc3" \
+    CXX="%{l_prefix}/bin/g++3" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated" \
     CPPFLAGS="%{l_cppflags lzo .}" \
@@ -185,8 +185,7 @@ AutoReqProv:  no
         --with-sdl-config=%{l_prefix}/bin/sdl-config \
         --with-freetype-config=%{l_prefix}/bin/freetype-config \
         --disable-lirc \
-        --disable-lircc \
-        --disable-i18n
+        --disable-lircc
 
     #   fix sloppy library defs for selected platforms
     ARCH_LIB=`grep '^ARCH_LIB' config.mak | \
