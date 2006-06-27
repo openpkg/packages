@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.3
-Release:      20041019
+Release:      20060627
 
 #   package options
 %option       with_perl   no
 
 #   list of sources
-Source0:      http://www.cnds.jhu.edu/download/download_spread.cgi::/spread-src-%{version}.tar.gz
+Source0:      http://www.spread.org/download/::/spread-src-%{version}.tar.gz
 Source1:      rc.spread
 
 #   build information
@@ -60,6 +60,13 @@ AutoReqProv:  no
     by applications to make it easy to write full-featured reliable
     groupware, distributed servers, client-server applications, chat and
     news services, and many other networked enabled tools.
+
+%track
+    prog spread = {
+        version   = %{version}
+        url       = http://www.spread.org/download.html
+        regex     = spread-src-(\d+(.\d+)+)\.tar\.gz
+    }
 
 %prep
     %setup -q -n spread-src-%{version}
