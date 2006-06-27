@@ -1,0 +1,103 @@
+Index: gtk/Makefile.in
+--- gtk/Makefile.in.orig	2004-07-08 00:26:54 +0200
++++ gtk/Makefile.in	2004-07-12 14:09:42 +0200
+@@ -945,7 +938,7 @@
+ 	done
+ check-am: all-am
+ check: check-am
+-all-am: Makefile $(LIBRARIES) $(HEADERS)
++all-am: $(LIBRARIES) $(HEADERS)
+ installdirs:
+ install: install-am
+ install-exec: install-exec-am
+Index: gtk/main.c
+--- gtk/main.c.orig	2004-03-30 10:49:43.000000000 +0200
++++ gtk/main.c	2004-03-30 10:49:49.000000000 +0200
+@@ -47,10 +47,7 @@
+ 
+ #include <string.h>
+ #include <ctype.h>
+-
+-#ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+-#endif
+ 
+ #ifdef HAVE_IO_H
+ #include <io.h> /* open/close on win32 */
+Index: epan/inet_pton.c
+--- epan/inet_pton.c.orig	2004-03-30 14:52:39.000000000 +0200
++++ epan/inet_pton.c	2004-03-30 14:53:29.000000000 +0200
+@@ -15,6 +15,8 @@
+  * SOFTWARE.
+  */
+ 
++#if !defined(__FreeBSD__)
++
+ #ifdef HAVE_CONFIG_H
+ #include "config.h"
+ #endif
+@@ -267,3 +269,4 @@
+ 	return (1);
+ }
+ #endif
++#endif /* #if !defined(__FreeBSD__) */
+Index: configure
+--- configure.orig	2004-10-21 04:50:23.000000000 +0200
++++ configure	2004-10-23 11:44:44.242378655 +0200
+@@ -15298,6 +15298,9 @@
+ else
+   ac_check_lib_save_LIBS=$LIBS
+ LIBS="-lcrypto  $LIBS"
++case "$host_os" in
++  solaris* ) LIBS="$LIBS -lsocket -lnsl" ;;
++esac
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+Index: epan/dissectors/Makefile.in
+--- epan/dissectors/Makefile.in.orig	2005-12-27 20:26:59 +0100
++++ epan/dissectors/Makefile.in	2006-01-26 10:09:21 +0100
+@@ -2389,12 +2389,12 @@
+ # All subsequent arguments are the files to scan.
+ #
+ register.c: $(plugin_src) $(DISSECTOR_SRC) $(srcdir)/make-reg-dotc $(srcdir)/make-reg-dotc.py
+-	@if test -n $(PYTHON); then \
++	@if test -n "$(PYTHON)"; then \
+ 		echo Making register.c with python ; \
+ 		$(PYTHON) $(srcdir)/make-reg-dotc.py $(srcdir) $(DISSECTOR_SRC) ; \
+ 	else \
+ 		echo Making register.c with shell script ; \
+-		$(srcdir)/make-reg-dotc register.c $(srcdir) \
++		$(SHELL) $(srcdir)/make-reg-dotc register.c $(srcdir) \
+ 			$(plugin_src) $(DISSECTOR_SRC) ; \
+ 	fi
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+
+-----------------------------------------------------------------------------
+
+Work around a GCC bug that prevents Ethereal from
+linking when compiled with optimizations above -O. See
+http://www.ethereal.com/lists/ethereal-dev/200505/msg00069.html for more
+details.
+
+Index: epan/dissectors/packet-diameter.c
+--- epan/dissectors/packet-diameter.c.orig	2005-05-02 23:28:44 +0200
++++ epan/dissectors/packet-diameter.c	2005-05-15 19:35:12 +0200
+@@ -2022,13 +2022,13 @@
+ 		  { "Flags", "diameter.flags", FT_UINT8, BASE_HEX, NULL, 0x0,
+ 		    "", HFILL }},
+ 		{ &hf_diameter_flags_request,
+-		  { "Request", "diameter.flags.request", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_R,
++		  { "Request ", "diameter.flags.request", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_R,
+ 			"", HFILL }},
+ 		{ &hf_diameter_flags_proxyable,
+-		  { "Proxyable", "diameter.flags.proxyable", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_P,
++		  { "Proxyable ", "diameter.flags.proxyable", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_P,
+ 			"", HFILL }},
+ 		{ &hf_diameter_flags_error,
+-		  { "Error","diameter.flags.error", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_E,
++		  { "Error ","diameter.flags.error", FT_BOOLEAN, 8, TFS(&flags_set_truth), DIAM_FLAGS_E,
+ 			"", HFILL }},
+ 		{ &hf_diameter_flags_T,
+ 		  { "T(Potentially re-transmitted message)","diameter.flags.T", FT_BOOLEAN, 8, TFS(&flags_set_truth),DIAM_FLAGS_T,
+
