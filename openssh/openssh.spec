@@ -242,7 +242,7 @@ AutoReqProv:  no
 %if "%{with_trysetpath}" == "yes"
         --enable-etc-default-login \
         --with-default-path=%{l_prefix}/bin:/bin:/usr/bin \
-        --with-superuser-path=%{l_prefix}/bin:/bin:/usr/bin:/sbin:/usr/sbin \
+        --with-superuser-path=%{l_prefix}/bin:/bin:/usr/bin:%{l_prefix}/sbin:/sbin:/usr/sbin \
 %else
         --disable-etc-default-login \
         --with-default-path=/bin:/usr/bin \
