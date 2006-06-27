@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      4.20.0
-Release:      20060621
+Version:      4.20.1
+Release:      20060627
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
