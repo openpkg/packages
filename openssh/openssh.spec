@@ -41,7 +41,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060622
+Release:      20060627
 
 #   package options
 %option       with_fsl          yes
@@ -241,8 +241,8 @@ AutoReqProv:  no
         --with-mantype=man \
 %if "%{with_trysetpath}" == "yes"
         --enable-etc-default-login \
-        --with-default-path=%{l_prefix}/bin:/bin:/usr/bin:/usr/local/bin \
-        --with-superuser-path=%{l_prefix}/bin:/usr/bin:/sbin:/usr/sbin \
+        --with-default-path=%{l_prefix}/bin:/bin:/usr/bin \
+        --with-superuser-path=%{l_prefix}/bin:/bin:/usr/bin:/sbin:/usr/sbin \
 %else
         --disable-etc-default-login \
         --with-default-path=/bin:/usr/bin \
