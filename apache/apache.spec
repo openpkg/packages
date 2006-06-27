@@ -103,7 +103,7 @@ Release:      20060627
 %option       with_mod_security         no
 %option       with_mod_evasive          no
 
-#   package options (optional PHP4 specific settings; requires "with_mod_php")
+#   package options (optional PHP5 specific settings; requires "with_mod_php")
 #   please note the lack of an PEAR option since PEAR is provided by the 'php' package
 %option       with_mod_php_bc           no
 %option       with_mod_php_bdb          no
