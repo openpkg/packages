@@ -133,8 +133,8 @@ AutoReqProv:  no
         %{expand:%(i=1; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
     do
         case "$patchfile" in
-            *.sh.bz2    ) %{l_bzip2} -d -c $patchfile | sh - || true ;;
-            *.sh.gz     ) %{l_gzip}  -d -c $patchfile | sh - || true ;;
+            *.sh.bz2    ) %{l_bzip2} -d -c $patchfile | sed -e 's;patch -p1;%{l_patch} -p1;' | sh - || true ;;
+            *.sh.gz     ) %{l_gzip}  -d -c $patchfile | sed -e 's;patch -p1;%{l_patch} -p1;' | sh - || true ;;
             *.patch.bz2 ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 || true ;;
             *.patch.gz  ) %{l_gzip}  -d -c $patchfile | %{l_patch} -p1 || true ;;
             * )
