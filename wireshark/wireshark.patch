@@ -41,6 +41,25 @@ Index: epan/inet_pton.c
  }
  #endif
 +#endif /* #if !defined(__FreeBSD__) */
+Index: Makefile.in
+--- Makefile.in.orig	2006-06-07 21:50:27 +0200
++++ Makefile.in	2006-06-27 19:06:18 +0200
+@@ -993,7 +993,6 @@
+ 	$(wireshark_optional_objects)	\
+ 	$(wireshark_additional_libs)	\
+ 	@SNMP_LIBS@ @SSL_LIBS@ 		\
+-	$(plugin_ldadd)			\
+ 	@PCRE_LIBS@			\
+ 	@PCAP_LIBS@ @GTK_LIBS@ @ADNS_LIBS@ @KRB5_LIBS@ @FRAMEWORKS@ \
+ 	@LIBGNUTLS_LIBS@
+@@ -1018,7 +1017,6 @@
+ 	$(wireshark_optional_objects)	\
+ 	$(tshark_additional_libs)	\
+ 	@SNMP_LIBS@ @SSL_LIBS@		\
+-	$(plugin_ldadd)			\
+ 	@PCRE_LIBS@			\
+ 	@GLIB_LIBS@ -lm			\
+ 	@PCAP_LIBS@ @SOCKET_LIBS@ @NSL_LIBS@ @ADNS_LIBS@ @KRB5_LIBS@ \
 Index: configure
 --- configure.orig	2004-10-21 04:50:23.000000000 +0200
 +++ configure	2004-10-23 11:44:44.242378655 +0200
