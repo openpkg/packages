@@ -239,8 +239,8 @@ DefaultType text/plain
     </Files>
 </IfModule>
 
-#   PHP4 support
-<IfModule mod_php4.c>
+#   PHP5 support
+<IfModule mod_php5.c>
     AddType application/x-httpd-php .php
 </IfModule>
 
