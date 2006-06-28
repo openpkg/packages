@@ -56,17 +56,16 @@ esac
 if [ $# -eq 1 -a ".$1" = ".openpkg-tools" ]; then
     :
 else
-    echo "openpkg:ERROR: still not available functionality \"build $*\""                        1>&2
-    echo "openpkg:INFO: This functionality is provided by the \"openpkg-tools\" package only!"    1>&2
+    echo "openpkg:ERROR: still not available functionality \"build $*\""                             1>&2
+    echo "openpkg:INFO: This functionality is provided by the \"openpkg-tools\" package only!"       1>&2
     echo "openpkg:INFO: Run the command \"$OPENPKG_PREFIX/bin/openpkg build openpkg-tools | sh\" to" 1>&2
-    echo "openpkg:INFO: bootstrap the \"openpkg-tools\" package for additional functionality."    1>&2
-    echo "openpkg:INFO: This bootstrap version only supports this particular build command."    1>&2
+    echo "openpkg:INFO: bootstrap the \"openpkg-tools\" package for additional functionality."       1>&2
+    echo "openpkg:INFO: This bootstrap version only supports this particular build command."         1>&2
     exit 1
 fi
 
 #   determine path to binary RPMs
 rpmdir=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{_rpmdir}'`
-rpmtag=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{l_platform -p}-%{l_tag}'`
 
 #   iterate through package installation in dependency order
 for pkg in openpkg make binutils gcc perl openpkg-tools; do
@@ -107,6 +106,16 @@ for pkg in openpkg make binutils gcc perl openpkg-tools; do
     if [ ".`$OPENPKG_PREFIX/bin/openpkg rpm -q $pkg_name | grep -v 'is not installed'`" != . ]; then
         continue
     fi
+
+    #   determine RPM binary tag
+    #   (has to be done _INSIDE_ the loop because of potential
+    #   platform changes during bootstrap upgrading!)
+    rpmfilename=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{_rpmfilename}'`
+    rpmtargetcpu=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{_target_cpu}'`
+    rpmtargetos=`$OPENPKG_PREFIX/bin/openpkg rpm --eval '%{_target_os}'`
+    rpmtag=`echo "$rpmfilename" |\
+        sed -e 's;^%{NAME}-%{VERSION}-%{RELEASE}\.\(.*\)\.rpm$;\1;' \
+            -e "s;%{ARCH};$rpmtargetcpu;" -e "s;%{OS};$rpmtargetos;"`
 
     #   output build commands
     echo "echo :::: $pkg_srpm ::::"

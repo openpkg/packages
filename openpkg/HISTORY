@@ -2,6 +2,7 @@
 2006
 ====
 
+20060628 allow "openpkg build" emulation script to gracefully handle platform changes
 20060625 align configure call of GNU make with the "make" package
 20060625 upgrade to cURL 7.15.4 by using the GREP=grep workaround.
 
