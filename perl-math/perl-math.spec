@@ -33,7 +33,7 @@
 %define       V_math_symbolic                0.502
 %define       V_math_algebra_symbols         1.21
 %define       V_math_combinatorics           0.08
-%define       V_math_calc_units              1.05
+%define       V_math_calc_units              1.06
 %define       V_math_basecnv                 1.2.59M7mRX
 %define       V_math_interpolate             1.05
 %define       V_math_derivative              0.01
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060614
+Release:      20060628
 
 #   package options
 %option       with_gmp    no
