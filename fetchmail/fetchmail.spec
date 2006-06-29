@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_dist 6.3.3
-%define       V_opkg 6.3.3
+%define       V_dist 6.3.4
+%define       V_opkg 6.3.4
 
 #   package information
 Name:         fetchmail
 Summary:      Batch client for POP and IMAP protocols
-URL:          http://www.catb.org/~esr/fetchmail/
+URL:          http://www.fetchmail.info/
 Vendor:       Eric S. Raymond
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060331
+Release:      20060629
 
 #   package options
 %option       with_conf  no
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %track
     prog fetchmail = {
         version   = %{V_dist}
-        url       = http://download.berlios.de/fetchmail/
+        url       = http://developer.berlios.de/project/showfiles.php?group_id=1824
         regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2)
     }
 
