@@ -26,6 +26,9 @@
 %define       V_js                      1.5
 %define       V_javascript              0.55
 %define       V_javascript_spidermonkey 0.16
+%define       V_javascript_squish       0.05
+%define       V_javascript_code         0.05
+%define       V_javascript_jslint       0.04
 
 #   package information
 Name:         js
@@ -38,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060614
+Release:      20060629
 
 #   package options
 %option       with_perl  no
@@ -47,7 +50,10 @@ Release:      20060614
 Source0:      http://ftp.mozilla.org/pub/mozilla.org/js/js-%{V_js}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-%{V_javascript}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
-Source3:      js.pc
+Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish-%{V_javascript_squish}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%{V_javascript_code}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-JSLint-%{V_javascript_jslint}.tar.gz
+Source6:      js.pc
 Patch0:       js.patch
 
 #   build information
@@ -86,11 +92,29 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/JavaScript/
         regex     = JavaScript-SpiderMonkey-(__VER__)\.tar\.gz
     }
+    prog js:JavaScript-Squish = {
+        version   = %{V_javascript_squish}
+        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        regex     = JavaScript-Squish-(__VER__)\.tar\.gz
+    }
+    prog js:JavaScript-Code = {
+        version   = %{V_javascript_code}
+        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        regex     = JavaScript-Code-(__VER__)\.tar\.gz
+    }
+    prog js:JavaScript-JSLint = {
+        version   = %{V_javascript_jslint}
+        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        regex     = JavaScript-JSLint-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
     %setup -q -D -T -a 2
+    %setup -q -D -T -a 3
+    %setup -q -D -T -a 4
+    %setup -q -D -T -a 5
     %patch -p0
 
 %build
@@ -137,6 +161,15 @@ AutoReqProv:  no
     ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
+    ( cd JavaScript-Squish-%{V_javascript_squish}
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
+    ( cd JavaScript-Code-%{V_javascript_code}
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
+    ( cd JavaScript-JSLint-%{V_javascript_jslint}
+      %{l_prefix}/bin/perl-openpkg configure build
+    ) || exit $?
 %endif
 
 %install
@@ -174,6 +207,15 @@ AutoReqProv:  no
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
     ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    ( cd JavaScript-Squish-%{V_javascript_squish}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    ( cd JavaScript-Code-%{V_javascript_code}
+      %{l_prefix}/bin/perl-openpkg install
+    ) || exit $?
+    ( cd JavaScript-JSLint-%{V_javascript_jslint}
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
 %endif
