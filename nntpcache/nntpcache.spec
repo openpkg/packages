@@ -31,9 +31,9 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        News
-License:      BSD
+License:      Commercial
 Version:      3.0.2
-Release:      20060306
+Release:      20060629
 
 #   package options
 %option       with_fsl  yes
