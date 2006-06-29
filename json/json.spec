@@ -39,8 +39,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Open Source
-Version:      20060622
-Release:      20060622
+Version:      20060629
+Release:      20060629
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
@@ -48,6 +48,7 @@ Source1:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl1}.tar
 Source2:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-PC-%{V_api_pl2}.tar.gz
 Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/json-%{V_api_js}.js
 Source4:      http://www.json.org/draft-crockford-jsonorg-json-%{V_draft}.txt
+Patch0:       json.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -93,6 +94,8 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    cp %{SOURCE json-%{V_api_js}.js} json.js
+    %patch -p0
 
 %build
     ( cd json-c-%{V_api_c}
@@ -115,8 +118,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/json
     %{l_shtool} install -c -m 644 \
-        %{SOURCE json-%{V_api_js}.js} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/json/json.js
+        json.js $RPM_BUILD_ROOT%{l_prefix}/share/json/
     %{l_shtool} install -c -m 644 \
         %{SOURCE draft-crockford-jsonorg-json-%{V_draft}.txt} \
         $RPM_BUILD_ROOT%{l_prefix}/share/json/json.txt
