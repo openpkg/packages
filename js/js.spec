@@ -23,7 +23,8 @@
 ##
 
 #   package version
-%define       V_js                      1.5
+%define       V_js                      1.6
+%define       V_js_snapshot             firefox-1.5.0.5
 %define       V_javascript              0.55
 %define       V_javascript_spidermonkey 0.16
 %define       V_javascript_squish       0.05
@@ -47,7 +48,7 @@ Release:      20060629
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://ftp.mozilla.org/pub/mozilla.org/js/js-%{V_js}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/mozilla/js-%{V_js}-%{V_js_snapshot}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-%{V_javascript}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish-%{V_javascript_squish}.tar.gz
@@ -78,8 +79,8 @@ AutoReqProv:  no
 
 %track
     prog js = {
-        version   = %{V_js}
-        url       = http://ftp.mozilla.org/pub/mozilla.org/js/
+        version   = %{V_js}-%{V_js_snapshot}
+        url       = ftp://ftp.openpkg.org/sources/CPY/mozilla/
         regex     = js-(__VER__)\.tar\.gz
     }
     prog js:JavaScript = {
