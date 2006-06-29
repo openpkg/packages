@@ -125,9 +125,17 @@ AutoReqProv:  no
     ( cd js/src
       cp Makefile.ref Makefile
       case "%{l_platform -t}" in
-          *-freebsd*        ) cp config/Linux_All.mk config/`uname -s``uname -r`.mk ;;
-          sun*-sunos5.1[01] ) cp config/SunOS5.9.mk config/`uname -s``uname -r`.mk ;;
-          ix86*-sunos*      ) rm -f lock_SunOS.s ;;
+          *-freebsd* )
+              %{l_shtool} install -c -m 644 \
+                  -e 's;x86_64;amd64;g' \
+                  config/Linux_All.mk config/`uname -s``uname -r`.mk
+              ;;
+          sun*-sunos5.1[01] )
+              cp config/SunOS5.9.mk config/`uname -s``uname -r`.mk
+              ;;
+          ix86*-sunos* )
+              rm -f lock_SunOS.s
+              ;;
       esac
       touch config/`uname -s``uname -r`.mk
       %{l_make} %{l_mflags} \
