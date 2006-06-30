@@ -26,14 +26,14 @@
 Name:         libevent
 Summary:      Asynchronous Event Notification Library
 URL:          http://monkey.org/~provos/libevent/
-Vendor:       Dug Song
+Vendor:       Niels Provos
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
-License:      BSD License
-Version:      1.1a
-Release:      20050723
+License:      BSD
+Version:      1.2
+Release:      20060630
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
@@ -70,7 +70,6 @@ AutoReqProv:  no
         -e 's;\(MAKEINFO\)=.*;\1=true;' \
         -e 's;\(AMTAR\)=.*;\1=true;' \
         configure
-
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags} -g" \
     CPPFLAGS="%{l_cppflags}" \
@@ -79,13 +78,13 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-shared
-
     %{l_make} %{l_mflags -O} SUBDIRS=.
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT SUBDIRS=.
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/event_rpcgen.py
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
