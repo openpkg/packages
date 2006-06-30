@@ -23,8 +23,8 @@
 ##
 
 #   package component versions
-%define       V_bacula     1.38.10
-%define       V_doc        1.38.10
+%define       V_bacula     1.38.11
+%define       V_doc        1.38.11
 
 #   package information
 Name:         bacula
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060614
+Release:      20060630
 
 #   package options
 %option       with_server       yes
