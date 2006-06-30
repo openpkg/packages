@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_kde      3.4.2
-%define       V_libs     3.4.2
+%define       V_kde      3.5.3
+%define       V_libs     3.5.3
 
 #   package information
 Name:         kde-libs
@@ -33,11 +33,11 @@ URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        JUNK
 Group:        KDE
 License:      GPL
 Version:      %{V_libs}
-Release:      20051121
+Release:      20060630
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2
@@ -63,7 +63,8 @@ AutoReqProv:  no
 
 %track
     prog kde-libs = {
-        comment   = "thl/3.4.2: requires kde-arts which is currently broken"
+        disabled
+        comment   = "rse: requires kde-arts which is broken"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+\.\d+)

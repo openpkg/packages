@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_kde      3.2.3
-%define       V_base     3.2.3
+%define       V_kde      3.5.3
+%define       V_base     3.5.3
 
 #   package information
 Name:         kde-base
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        KDE
 License:      GPL
 Version:      %{V_base}
-Release:      20051121
+Release:      20060630
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2
@@ -63,7 +63,8 @@ AutoReqProv:  no
 
 %track
     prog kde-base = {
-        comment   = "thl/3.4.3: requires kde-arts which is currently broken"
+        disabled
+        comment   = "rse: requires kde-arts which is broken"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+\.\d+)

@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_kde    3.4.2
-%define       V_arts   1.4.2
+%define       V_kde    3.5.3
+%define       V_arts   1.5.3
 
 #   package information
 Name:         kde-arts
@@ -33,11 +33,11 @@ URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        JUNK
 Group:        KDE
 License:      GPL
 Version:      %{V_arts}
-Release:      20051121
+Release:      20060630
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2
@@ -62,7 +62,8 @@ AutoReqProv:  no
 
 %track
     prog kde-arts = {
-        comment   = "thl/1.4.3: configure Qt (>= Qt 3.3 and < 4.0) (library qt-mt) not found, although qt-3.3.5 installed"
+        disabled
+        comment   = "rse: broken since a longer time"
         version   = %{version}
         url       = ftp://ftp.kde.org/pub/kde/stable/
         regex     = (\d+\.\d+(\.\d+)?)
