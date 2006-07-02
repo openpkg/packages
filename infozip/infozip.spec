@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_zip_here   2.31
-%define       V_zip_real   231
+%define       V_zip_here   2.32
+%define       V_zip_real   232
 %define       V_unzip_here 5.52
 %define       V_unzip_real 552
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Archiver
 License:      BSD
 Version:      %{V_zip_here}.%{V_unzip_here}
-Release:      20050726
+Release:      20060702
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
