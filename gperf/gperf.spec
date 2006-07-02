@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      3.0.1
-Release:      20060619
+Version:      3.0.2
+Release:      20060702
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz
