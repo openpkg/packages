@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  2.9.1
+%define       V_major  3.2.1
 %define       V_minor  %nil
 
 #   package information
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20060310
+Release:      20060703
 
 #   list of sources
-Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}.tar.gz
+Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz
 Source1:      rc.zope
 Source2:      zoperun
 Source3:      zopectl
