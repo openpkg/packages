@@ -34,7 +34,7 @@
 %define       V_html_template_extension 0.25
 %define       V_html_email_obfuscate    0.02
 %define       V_html_prototype          1.45
-%define       V_html_prototype_useful   0.04
+%define       V_html_prototype_useful   0.05
 %define       V_css                     1.07
 %define       V_css_tiny                1.11
 %define       V_xml_dom                 1.44
@@ -565,6 +565,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 56
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
+    chmod u+w HTML-Prototype-Useful-0.05/Makefile.PL*
 
 %build
 
