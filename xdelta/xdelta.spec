@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_v1   1.1.3
-%define       V_v3   30e
+%define       V_v3   30f
 
 #   package information
 Name:         xdelta
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_v1}
-Release:      20060514
+Release:      20060703
 
 #   package options
 %option       with_v3  no
