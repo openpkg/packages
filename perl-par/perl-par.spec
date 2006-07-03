@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.8.8
-%define       V_par_dist              0.09
+%define       V_par_dist              0.10
 %define       V_par                   0.93
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060522
+Release:      20060703
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/PAR/PAR-Dist-%{V_par_dist}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
         regex     = PAR-Dist-(__VER__)\.tar\.gz
     }
     prog perl-par:PAR = {
+        comment   = "thl: par 0.941 requires Getopt::ArgvFile"
         version   = %{V_par}
         url       = http://www.cpan.org/modules/by-module/PAR/
         regex     = PAR-(__VER__)\.tar\.gz
