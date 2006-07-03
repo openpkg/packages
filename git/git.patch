@@ -1,6 +1,6 @@
-Index: git-1.4.0/Makefile
---- git-1.4.0/Makefile.orig	2006-02-19 01:19:00 +0100
-+++ git-1.4.0/Makefile	2006-02-20 13:42:06 +0100
+Index: git-1.4.1/Makefile
+--- git-1.4.1/Makefile.orig	2006-02-19 01:19:00 +0100
++++ git-1.4.1/Makefile	2006-02-20 13:42:06 +0100
 @@ -293,9 +293,9 @@
  	ifdef CURLDIR
  		# This is still problematic -- gcc does not always want -R.
