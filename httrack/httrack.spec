@@ -39,10 +39,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060702
+Release:      20060703
 
 #   list of sources
-Source0:      http://www.httrack.com/httrack-%{V_major}.tar.gz
+Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_minor}.tar.gz
 Patch0:       httrack.patch
 
 #   build information
@@ -67,13 +67,13 @@ AutoReqProv:  no
 
 %track
     prog httrack = {
-        version = %{V_major}
+        version = %{V_major}-%{V_minor}
         url     = http://www.httrack.com/page/2/en/index.html
         regex   = httrack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n httrack-3.40.1
+    %setup -q -n httrack-3.40.3
     %patch -p0
 
 %build
