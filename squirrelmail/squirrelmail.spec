@@ -24,14 +24,14 @@
 
 #   package version
 %define       V_sqmail              1.4.6
-%define       V_locale              1.4.6-20060409
+%define       V_locale              1.4.7-20060702
 %define       V_plugin_compat       2.0.4
 %define       V_plugin_logger       1.4.0-1.0.6
 %define       V_plugin_addgraphics  2.3-1.0.3
 %define       V_plugin_avelsieve    1.0.1
 %define       V_plugin_saslpwd      1.4.1-1.4
 %define       V_plugin_checkquota   1.4-1.2.7
-%define       V_plugin_foldersize   1.4-1.4
+%define       V_plugin_foldersize   1.5-1.4.0
 %define       V_plugin_gnupg        2.0.1-1.4.2
 %define       V_plugin_ldif         1.4-1.2.x
 %define       V_plugin_update       0.7-1.4.2
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060524
+Release:      20060704
 
 #   package options
 %option       with_plugins  no
@@ -64,7 +64,7 @@ Source4:      http://www.squirrelmail.org/plugins/addgraphics-%{V_plugin_addgrap
 Source5:      http://email.uoa.gr/download/squirrelmail/avelsieve/avelsieve-%{V_plugin_avelsieve}.tar.gz
 Source6:      http://www.squirrelmail.org/plugins/chg_sasl_passwd-%{V_plugin_saslpwd}.tar.gz
 Source7:      http://www.squirrelmail.org/plugins/check_quota-%{V_plugin_checkquota}.tar.gz
-Source8:      http://www.squirrelmail.org/plugins/folder_sizes.%{V_plugin_foldersize}.tar.gz
+Source8:      http://www.squirrelmail.org/plugins/folder_sizes-%{V_plugin_foldersize}.tar.gz
 Source9:      http://www.squirrelmail.org/plugins/gpg.%{V_plugin_gnupg}.tar.gz
 Source10:     http://www.squirrelmail.org/plugins/ldifimport-%{V_plugin_ldif}.tar.gz
 Source11:     http://www.squirrelmail.org/plugins/pupdate.%{V_plugin_update}.tar.gz
