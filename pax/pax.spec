@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_here  20050202
-%define       V_init  2005-02-02
-%define       V_base  2005-02-02
+%define       V_here  20060214
+%define       V_init  2006-02-14
+%define       V_base  2006-02-14
 
 #   package information
 Name:         pax
@@ -36,13 +36,13 @@ Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
-License:      AT&T
+License:      CPL
 Version:      %{V_here}
-Release:      20050228
+Release:      20060704
 
 #   list of sources
-Source0:      http://www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
-Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
+Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
+Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,8 +76,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
 
 %build
-    ./bin/package "read" || true
-    ./bin/package "make" CC="%{l_cc}" LDFLAGS="-static"
+    SHELL=/bin/sh; export SHELL
+    $SHELL -c './bin/package "read" || true'
+    $SHELL -c './bin/package "make" CC="%{l_cc}" LDFLAGS="-static"'
 
 %install
     rm -rf $RPM_BUILD_ROOT
