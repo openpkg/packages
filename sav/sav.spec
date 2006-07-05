@@ -25,7 +25,7 @@
 #   package version
 %define       V_engine   3.2.07.138
 %define       V_ides_maj 4
-%define       V_ides_min 06
+%define       V_ides_min 07
 
 #   package information
 Name:         sav
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20060610
+Release:      20060705
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
@@ -72,9 +72,9 @@ AutoReqProv:  no
         regex     = sav-(__VER__)-.*
     }
     prog sav:vendor = {
-        #   review ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/*.L files
-        #   download latest versions and look for vdl-...dat files inside the tarballs
-        comment   = "thl: maintenance instructions see spec"
+        #   download file from vendor, rename according to content and save versioned copy
+        #   automated with script ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/drs.sh
+        comment   = "thl: download, rename and save instructions see spec"
         version   = %{V_ides_maj}%{V_ides_min}
         url       = http://www.sophos.com/downloads/ide/
         regex     = (__VER__)_ides.zip
