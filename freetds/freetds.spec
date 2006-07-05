@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      0.63
-Release:      20060311
+Version:      0.64
+Release:      20060705
 
 #   package options
 %option       with_odbc    no
