@@ -22,3 +22,211 @@ Index: Embperl-2.2.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
+
+Make over CGI::Gurumeditation <thl>
+  o send proper HTTP status header and content type
+  o make extensive attempts to expire immediately and get rid of cached data in browser and proxies
+  o visually come closer to Amiga in terms of color, border width, font and text
+  o http://en.wikipedia.org/wiki/Image:Guru_meditation.gif
+  o cleanup code replacing endless concats/escapes with qq{}
+
+Index: CGI-GuruMeditation-0.05/GuruMeditation.pm
+--- CGI-GuruMeditation-0.05/GuruMeditation.pm.orig	Tue Feb 22 21:04:08 2005
++++ CGI-GuruMeditation-0.05/GuruMeditation.pm	Thu Jul  6 13:33:39 2006
+@@ -54,9 +54,15 @@
+         }
+ 
+         #   determine title
+-        my $title = (  defined($CGI::GuruMeditation::name)
+-                     ? $CGI::GuruMeditation::name . ": "
+-                     : "") . "GURU MEDITATION";
++        my @t;
++        @t = gmtime(time);
++        my $title;
++        $title = "<p>Software Failure.&nbsp;&nbsp;&nbsp;" .
++                 ( defined($CGI::GuruMeditation::name)
++                   ? &escape_html($CGI::GuruMeditation::name)
++                   : "Press reload button to continue."
++                 ) .  "\n<p>" .
++                 sprintf "Guru Meditation #%04d%02d%02d.%02d%02d%02d%02x\n", @t[5]+1900, @t[4]+1, @t[3,2,1,0], $$ & 255;
+ 
+         #   properly escape characters for HTML inclusion
+         sub escape_html {
+@@ -71,91 +77,95 @@
+             $txt =~ s/([^\n])$/$1\n/s;
+             return $txt;
+         }
+-        $title = &escape_html($title);
+         $hint  = &escape_html($hint);
+         $msg   = &escape_html($msg);
+-        $msg   =~ s/(\n.)/<br>$1/sg;
+-
+-        #   generate HTTP response header
+-        my $O = "Content-Type: text/html; charset=ISO-8859-1\n\n";
++        $msg   = "<pre>$msg</pre>";
+ 
++        #   generate HTTP page header
++        my $O = "";
++        $O .= "HTTP/1.0 500 Internal Server Error\n";
++        $O .= "Content-Type: text/html; charset=ISO-8859-1\n";
++        $O .= "Expires: 0\n";
++        $O .= "Cache-Control: no-cache\n"; # browser
++        $O .= "Pragma: no-cache\n"; # proxy
++ 
+         #   generate HTML page header
+-        $O .=
+-            "<html>\n" .
+-            "  <head>\n" .
+-            "    <style type=\"text/css\">\n" .
+-            "      HTML {\n" .
+-            "          width:  100%;\n" .
+-            "          height: auto;\n" .
+-            "      }\n" .
+-            "      BODY {\n" .
+-            "          background: #cccccc;\n" .
+-            "          margin:     0 0 0 0;\n" .
+-            "          padding:    0 0 0 0;\n" .
+-            "      }\n" .
+-            "      DIV.canvas {\n" .
+-            "          background: #000000;\n" .
+-            "          border: 20px solid #000000;\n" .
+-            "      }\n" .
+-            "      DIV.error1 {\n" .
+-            "          border-top:          4px solid #cc3333;\n" .
+-            "          border-left:         4px solid #cc3333;\n" .
+-            "          border-right:        4px solid #cc3333;\n" .
+-            "          border-bottom:       4px solid #cc3333;\n" .
+-            "          padding:             10px 10px 10px 10px;\n" .
+-            "          font-family:         sans-serif, helvetica, arial;\n" .
+-            "          background:          #000000;\n" .
+-            "          color:               #cc3333;\n" .
+-            "      }\n" .
+-            "      DIV.error2 {\n" .
+-            "          border-top:          4px solid #000000;\n" .
+-            "          border-left:         4px solid #000000;\n" .
+-            "          border-right:        4px solid #000000;\n" .
+-            "          border-bottom:       4px solid #000000;\n" .
+-            "          padding:             10px 10px 10px 10px;\n" .
+-            "          font-family:         sans-serif, helvetica, arial;\n" .
+-            "          background:          #000000;\n" .
+-            "          color:               #cc3333;\n" .
+-            "      }\n" .
+-            "      SPAN.title {\n" .
+-            "          font-size:           200%;\n" .
+-            "          font-weight:         bold;\n" .
+-            "      }\n" .
+-            "      TT.text {\n" .
+-            "          font-weight:         bold;\n" .
+-            "      }\n" .
+-            "    </style>\n" .
+-            "    <script language=\"JavaScript\">\n" .
+-            "    var count = 0;\n" .
+-            "    function blinker() {\n" .
+-            "        var obj = document.getElementById('error');\n" .
+-            "        if (count++ % 2 == 0) {\n" .
+-            "            obj.className = 'error1';\n" .
+-            "        }\n" .
+-            "        else {\n" .
+-            "            obj.className = 'error2';\n" .
+-            "        }\n" .
+-            "        setTimeout('blinker()', 1000);\n" .
+-            "    }\n" .
+-            "    </script>\n" .
+-            "    <title>$title</title>\n" .
+-            "  </head>\n";
+-
+-        #   generate HTML page body
+-        $O .=
+-            "  <body onLoad=\"setTimeout('blinker()', 1);\">\n" .
+-            "    <div class=\"canvas\">\n" .
+-            "      <div id=\"error\" class=\"error1\">\n" .
+-            "        <span class=\"title\">$title</span>\n" .
+-            "        <p>\n" .
+-            "        <tt class=\"text\">\n" .
+-            "          $msg" .
+-            "        </tt><br>\n" .
+-            "        <pre>\n$hint</pre>\n" .
+-            "      </div>\n" .
+-            "    </div>\n" .
+-            "  </body>\n" .
+-            "</html>\n";
++        $O .= qq {
++            <html>
++              <head>
++                <style type="text/css">
++                  HTML {
++                      width:  100%;
++                      height: auto;
++                  }
++                  BODY {
++                      background: #cccccc;
++                      margin:     0 0 0 0;
++                      padding:    0 0 0 0;
++                  }
++                  DIV.canvas {
++                      background: #000000;
++                      border: 20px solid #000000;
++                  }
++                  DIV.error1 {
++                      border-top:    6px solid #ff0000;
++                      border-left:   6px solid #ff0000;
++                      border-right:  6px solid #ff0000;
++                      border-bottom: 6px solid #ff0000;
++                      padding:       10px 10px 10px 10px;
++                      font-family:   monospace;
++                      background:    #000000;
++                      color:         #ff0000;
++                  }
++                  DIV.error2 {
++                      border-top:    6px solid #000000;
++                      border-left:   6px solid #000000;
++                      border-right:  6px solid #000000;
++                      border-bottom: 6px solid #000000;
++                      padding:       10px 10px 10px 10px;
++                      font-family:   monospace;
++                      background:    #000000;
++                      color:         #ff0000;
++                  }
++                  SPAN.title {
++                      font-size:     150%;
++                      font-weight:   bold;
++                      text-align:    center;
++                  }
++                  TT.text {
++                      font-weight:   bold;
++                  }
++                </style>
++                <script language="JavaScript">
++                var count = 0;
++                function blinker() {
++                    var obj = document.getElementById('error');
++                    if (count++ % 2 == 0) {
++                        obj.className = 'error1';
++                    }
++                    else {
++                        obj.className = 'error2';
++                    }
++                    setTimeout('blinker()', 680);
++                }
++                </script>
++                <title>Guru Meditation</title>
++              </head>
++              <body onLoad="setTimeout('blinker()', 1);">
++                <div class="canvas">
++                  <div id="error" class="error1">
++                    <span class="title">$title</span>
++                    <p>
++                    <tt class="text">
++                      $msg
++                    </tt><br>
++                    <pre>$hint</pre>
++                  </div>
++                </div>
++              </body>
++            </html>
++        };
++        $O =~ s/^[ ]{12}//gm;
+ 
+         #   send response and die gracefully
+         $|++;
+
