@@ -26,14 +26,25 @@ Index: Embperl-2.2.0/driver/epxalan.MAKEPL
 Make over CGI::Gurumeditation <thl>
   o send proper HTTP status header and content type
   o make extensive attempts to expire immediately and get rid of cached data in browser and proxies
+  o support exec'd and and mod_perl CGI
   o visually come closer to Amiga in terms of color, border width, font and text
   o http://en.wikipedia.org/wiki/Image:Guru_meditation.gif
   o cleanup code replacing endless concats/escapes with qq{}
 
 Index: CGI-GuruMeditation-0.05/GuruMeditation.pm
 --- CGI-GuruMeditation-0.05/GuruMeditation.pm.orig	Tue Feb 22 21:04:08 2005
-+++ CGI-GuruMeditation-0.05/GuruMeditation.pm	Thu Jul  6 13:33:39 2006
-@@ -54,9 +54,15 @@
++++ CGI-GuruMeditation-0.05/GuruMeditation.pm	Fri Jul  7 00:25:26 2006
+@@ -35,6 +35,9 @@
+     #   optionally remember program name
+     $CGI::GuruMeditation::name = $name;
+ 
++    #   no operation outside CGI environment
++    return unless ($ENV{GATEWAY_INTERFACE} =~ m|^CGI|);
++
+     #   setup termination handler
+     $SIG{__DIE__} = sub {
+         my ($msg) = @_;
+@@ -54,9 +57,15 @@
          }
  
          #   determine title
@@ -52,7 +63,7 @@ Index: CGI-GuruMeditation-0.05/GuruMeditation.pm
  
          #   properly escape characters for HTML inclusion
          sub escape_html {
-@@ -71,91 +77,95 @@
+@@ -71,91 +80,108 @@
              $txt =~ s/([^\n])$/$1\n/s;
              return $txt;
          }
@@ -67,11 +78,23 @@ Index: CGI-GuruMeditation-0.05/GuruMeditation.pm
  
 +        #   generate HTTP page header
 +        my $O = "";
-+        $O .= "HTTP/1.0 500 Internal Server Error\n";
-+        $O .= "Content-Type: text/html; charset=ISO-8859-1\n";
-+        $O .= "Expires: 0\n";
-+        $O .= "Cache-Control: no-cache\n"; # browser
-+        $O .= "Pragma: no-cache\n"; # proxy
++        if ($ENV{MOD_PERL}) {
++            use Apache::Constants qw(HTTP_INTERNAL_SERVER_ERROR);
++            my $r = Apache->request;
++            $r->status(HTTP_INTERNAL_SERVER_ERROR);
++            $r->header_out("Expires", "0");
++            $r->no_cache(1);
++            $r->content_type("text/html; charset=ISO-8859-1");
++            $r->send_http_header();
++        }
++        else {
++            $O .= "Status: 500 Internal Server Error\n";
++            $O .= "Cache-Control: no-cache\n";
++            $O .= "Expires: 0\n";
++            $O .= "Pragma: no-cache\n";
++            $O .= "Content-Type: text/html; charset=ISO-8859-1\n";
++        $O .= "\n";
++        }
 + 
          #   generate HTML page header
 -        $O .=
@@ -225,7 +248,8 @@ Index: CGI-GuruMeditation-0.05/GuruMeditation.pm
 +              </body>
 +            </html>
 +        };
-+        $O =~ s/^[ ]{12}//gm;
++        $O =~ s/^[ ]{12}//gm; # get rid of constant indentation
++        $O =~ s/\n(<html>)/\1/s; # get rid of leading newline
  
          #   send response and die gracefully
          $|++;
