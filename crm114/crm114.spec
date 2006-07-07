@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20060118
-%define       V_opkg 20060118
-%define       V_name BlameTheReavers
+%define       V_dist 20060704
+%define       V_opkg 20060704
+%define       V_name BlameRobert
 
 #   package information
 Name:         crm114
@@ -38,11 +38,10 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060204
+Release:      20060707
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
-Patch0:       crm114.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,7 +70,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n crm114-%{V_dist}-%{V_name}.src
-    %patch -p0
 
 %build
     %{l_shtool} subst \
