@@ -58,7 +58,7 @@
 %define       V_cgi_ajax                              0.695
 %define       V_fcgi                                  0.67
 %define       V_rpc_xml                               0.59
-%define       V_soap_lite                             0.67
+%define       V_soap_lite                             0.68
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
