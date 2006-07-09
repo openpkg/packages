@@ -35,7 +35,7 @@
 %define       V_tree_dag_node     1.05
 %define       V_tree_nary         1.3
 %define       V_tree_simple       1.16
-%define       V_tree_trie         1.1
+%define       V_tree_trie         1.2
 %define       V_tree_bptree       1.07
 %define       V_array_window      0.4
 %define       V_array_each        0.02
@@ -56,7 +56,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060630
+Release:      20060709
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
