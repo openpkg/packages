@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.6.0
-Release:      20060113
+Version:      1.6.1
+Release:      20060709
 
 #   list of sources
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz
