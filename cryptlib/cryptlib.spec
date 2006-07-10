@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_full 3.22
-%define       V_comp 322
+%define       V_full 3.23
+%define       V_comp 323
 
 #   package information
 Name:         cryptlib
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      %{V_full}
-Release:      20060516
+Release:      20060710
 
 #   list of sources
 Source0:      ftp://ftp.franken.de/pub/crypt/cryptlib/cl%{V_comp}.zip
@@ -79,6 +79,7 @@ AutoReqProv:  no
     %setup -q -c -T
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     %patch -p0
+    %{l_shtool} subst -e 's;\r$;;' tools/*.pl tools/*.sh
 
 %build
     %{l_make} %{l_mflags} \
