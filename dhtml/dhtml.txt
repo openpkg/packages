@@ -110,3 +110,7 @@ To use these JavaScript libraries...
      <script type="text/javascript" src="/dhtml/spry/xpath.js"></script>
      <script type="text/javascript" src="/dhtml/spry/SpryData.js"></script>
 
+   - Dojoo
+     <!-- Dojo (http://dojotoolkit.org/) -->
+
+     
