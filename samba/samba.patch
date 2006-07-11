@@ -1,7 +1,7 @@
 Index: source/Makefile.in
---- source/Makefile.in.orig	2006-02-20 21:33:23 +0100
-+++ source/Makefile.in	2006-02-25 09:39:49 +0100
-@@ -77,7 +77,7 @@
+--- source/Makefile.in.orig	2006-07-10 18:27:55 +0200
++++ source/Makefile.in	2006-07-11 09:16:33 +0200
+@@ -86,7 +86,7 @@
  # or in smb.conf (see smb.conf(5))
  LOGFILEBASE = @logfilebase@
  CONFIGFILE = $(CONFIGDIR)/smb.conf
@@ -10,16 +10,18 @@ Index: source/Makefile.in
  
  # This is where smbpasswd et al go
  PRIVATEDIR = @privatedir@
-@@ -885,7 +885,7 @@
+@@ -910,46 +910,46 @@
+ 	@echo Linking $@
+ 	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBD_OBJ) $(LDFLAGS) $(LDAP_LIBS) \
+ 		$(KRB5LIBS) $(DYNEXP) $(PRINT_LIBS) $(AUTH_LIBS) \
+-		$(ACL_LIBS) $(PASSDB_LIBS) $(LIBS) @POPTLIBS@ @SMBD_LIBS@
++		$(ACL_LIBS) $(PASSDB_LIBS) @POPTLIBS@ @SMBD_LIBS@ $(LIBS)
  
  bin/nmbd@EXEEXT@: $(NMBD_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
 -	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NMBD_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS)
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NMBD_OBJ) $(LDFLAGS) $(DYNEXP) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
  
- bin/wrepld@EXEEXT@: $(WREPL_OBJ) @BUILD_POPT@ bin/.dummy
- 	@echo Linking $@
-@@ -894,37 +894,37 @@
  bin/swat@EXEEXT@: $(SWAT_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
  	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SWAT_OBJ) $(LDFLAGS) $(DYNEXP) $(PRINT_LIBS) \
@@ -42,12 +44,12 @@ Index: source/Makefile.in
  bin/smbctool@EXEEXT@: $(TOOL_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
 -	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(TOOL_OBJ) $(LDFLAGS) $(DYNEXP) $(TERMLDFLAGS) $(TERMLIBS) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) -Lbin -lsmbclient
-+	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(TOOL_OBJ) $(LDFLAGS) $(DYNEXP) $(TERMLDFLAGS) $(TERMLIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) -Lbin -lsmbclient $(LIBS)
++	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(TOOL_OBJ) $(LDFLAGS) $(DYNEXP) $(TERMLDFLAGS) $(TERMLIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(LIBS) -Lbin -lsmbclient
  
  bin/net@EXEEXT@: $(NET_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NET_OBJ) $(DYNEXP) $(LDFLAGS) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS)
-+	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NET_OBJ) $(DYNEXP) $(LDFLAGS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(LIBS)
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NET_OBJ) $(DYNEXP) $(LDFLAGS) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(TERMLDFLAGS) $(TERMLIBS)
++	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(NET_OBJ) $(DYNEXP) $(LDFLAGS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(TERMLDFLAGS) $(TERMLIBS) $(LIBS)
  
  bin/profiles@EXEEXT@: $(PROFILES_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
@@ -66,7 +68,7 @@ Index: source/Makefile.in
  
  bin/smbmnt@EXEEXT@: $(MNT_OBJ) bin/.dummy
  	@echo Linking $@
-@@ -936,47 +936,47 @@
+@@ -969,47 +969,47 @@
  
  bin/testparm@EXEEXT@: $(TESTPARM_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
@@ -82,22 +84,21 @@ Index: source/Makefile.in
  
  bin/smbcontrol@EXEEXT@: $(SMBCONTROL_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
- 	@$(CC) -DUSING_SMBCONTROL $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBCONTROL_OBJ) $(DYNEXP) \
--	$(LDFLAGS) $(LIBS) \
--	@POPTLIBS@
-+	$(LDFLAGS) \
-+	@POPTLIBS@ $(LIBS)
+ 	@$(CC) -DUSING_SMBCONTROL $(FLAGS) @PIE_LDFLAGS@ -o $@ \
+ 	$(SMBCONTROL_OBJ) $(DYNEXP) $(LDFLAGS) \
+-	$(LIBS) @LIBUNWIND_PTRACE@ @POPTLIBS@
++	@LIBUNWIND_PTRACE@ @POPTLIBS@ $(LIBS)
  
  bin/smbtree@EXEEXT@: $(SMBTREE_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTREE_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) 
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTREE_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS)
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTREE_OBJ) $(LDFLAGS) $(DYNEXP) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
  
- bin/smbpasswd@EXEEXT@: $(SMBPASSWD_OBJ) bin/.dummy
+ bin/smbpasswd@EXEEXT@: $(SMBPASSWD_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
  	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBPASSWD_OBJ) $(LDFLAGS) $(PASSDB_LIBS) \
--		$(DYNEXP) $(LIBS) $(KRB5LIBS) $(LDAP_LIBS) 
-+		$(DYNEXP) $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
+-		$(DYNEXP) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS)
++		$(DYNEXP) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
  
  bin/pdbedit@EXEEXT@: $(PDBEDIT_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
@@ -121,12 +122,12 @@ Index: source/Makefile.in
  
  bin/smbtorture@EXEEXT@: $(SMBTORTURE_OBJ) bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTORTURE_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) $(KRB5LIBS) $(LDAP_LIBS) 
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTORTURE_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) $(KRB5LIBS) $(LDAP_LIBS)
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(SMBTORTURE_OBJ) $(LDFLAGS) $(DYNEXP) $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
  
  bin/talloctort@EXEEXT@: $(TALLOCTORT_OBJ) bin/.dummy
  	@echo Linking $@
-@@ -984,39 +984,39 @@
+@@ -1017,39 +1017,39 @@
  
  bin/masktest@EXEEXT@: $(MASKTEST_OBJ) bin/.dummy
  	@echo Linking $@
@@ -135,7 +136,7 @@ Index: source/Makefile.in
  
  bin/msgtest@EXEEXT@: $(MSGTEST_OBJ) bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(MSGTEST_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) $(KRB5LIBS) $(LDAP_LIBS) 
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(MSGTEST_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) $(KRB5LIBS) $(LDAP_LIBS)
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(MSGTEST_OBJ) $(LDFLAGS) $(DYNEXP) $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
  
  bin/smbcacls@EXEEXT@: $(SMBCACLS_OBJ) @BUILD_POPT@ bin/.dummy
@@ -150,7 +151,7 @@ Index: source/Makefile.in
  
  bin/eventlogadm@EXEEXT@: $(EVTLOGADM_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(EVTLOGADM_OBJ) $(DYNEXP) $(LDFLAGS) $(LIBS) @POPTLIBS@ 
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(EVTLOGADM_OBJ) $(DYNEXP) $(LDFLAGS) $(LIBS) @POPTLIBS@
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(EVTLOGADM_OBJ) $(DYNEXP) $(LDFLAGS) @POPTLIBS@ $(LIBS)
  
  bin/locktest@EXEEXT@: $(LOCKTEST_OBJ) bin/.dummy
@@ -165,8 +166,8 @@ Index: source/Makefile.in
  
  bin/vfstest@EXEEXT@: $(VFSTEST_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
--	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(VFSTEST_OBJ) $(LDFLAGS) $(TERMLDFLAGS) $(TERMLIBS) $(DYNEXP) $(PRINT_LIBS) $(AUTH_LIBS) $(ACL_LIBS) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS)
-+	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(VFSTEST_OBJ) $(LDFLAGS) $(TERMLDFLAGS) $(TERMLIBS) $(DYNEXP) $(PRINT_LIBS) $(AUTH_LIBS) $(ACL_LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(LIBS)
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(VFSTEST_OBJ) $(LDFLAGS) $(TERMLDFLAGS) $(TERMLIBS) $(DYNEXP) $(PRINT_LIBS) $(AUTH_LIBS) $(ACL_LIBS) $(LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) @SMBD_LIBS@
++	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(VFSTEST_OBJ) $(LDFLAGS) $(TERMLDFLAGS) $(TERMLIBS) $(DYNEXP) $(PRINT_LIBS) $(AUTH_LIBS) $(ACL_LIBS) @POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) @SMBD_LIBS@ $(LIBS)
  
  bin/smbiconv@EXEEXT@: $(SMBICONV_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
@@ -175,7 +176,7 @@ Index: source/Makefile.in
  
  bin/log2pcap@EXEEXT@: $(LOG2PCAP_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo Linking $@
-@@ -1024,11 +1024,11 @@
+@@ -1057,11 +1057,11 @@
  
  bin/locktest2@EXEEXT@: $(LOCKTEST2_OBJ) bin/.dummy
  	@echo Linking $@
@@ -189,7 +190,7 @@ Index: source/Makefile.in
  
  bin/debug2html@EXEEXT@: $(DEBUG2HTML_OBJ) bin/.dummy
  	@echo Linking $@
-@@ -1036,11 +1036,11 @@
+@@ -1069,11 +1069,11 @@
  
  bin/smbfilter@EXEEXT@: $(SMBFILTER_OBJ) bin/.dummy
  	@echo Linking $@
@@ -203,7 +204,7 @@ Index: source/Makefile.in
  
  bin/smbsh@EXEEXT@: $(SMBSH_OBJ) bin/.dummy
  	@echo Linking $@
-@@ -1048,14 +1048,14 @@
+@@ -1081,14 +1081,14 @@
  
  bin/smbwrapper.@SHLIBEXT@: $(PICOBJS) bin/.dummy
  	@echo Linking shared library $@
@@ -222,7 +223,7 @@ Index: source/Makefile.in
  		@SONAMEFLAG@`basename $@`.$(LIBSMBCLIENT_MAJOR)
  
  bin/libsmbclient.a: $(LIBSMBCLIENT_PICOBJS)
-@@ -1064,8 +1064,8 @@
+@@ -1097,8 +1097,8 @@
  
  bin/libsmbsharemodes.@SHLIBEXT@: $(LIBSMBSHAREMODES_PICOBJS)
  	@echo Linking libsmbsharemodes shared library $@
@@ -233,7 +234,7 @@ Index: source/Makefile.in
  		@SONAMEFLAG@`basename $@`.$(LIBSMBSHAREMODES_MAJOR)
  
  bin/libsmbsharemodes.a: $(LIBSMBSHAREMODES_PICOBJS)
-@@ -1084,8 +1084,8 @@
+@@ -1117,8 +1117,8 @@
  # This is probably wrong for anything other than the GNU linker. 
  bin/libbigballofmud.@SHLIBEXT@: $(LIBBIGBALLOFMUD_PICOBJS)
  	@echo Linking bigballofmud shared library $@
@@ -244,18 +245,25 @@ Index: source/Makefile.in
  		@SONAMEFLAG@`basename $@`.$(LIBBIGBALLOFMUD_MAJOR)
  	ln -snf libbigballofmud.so bin/libbigballofmud.so.0
  
-@@ -1164,8 +1164,8 @@
+@@ -1198,8 +1198,8 @@
  
  bin/winbindd@EXEEXT@: $(WINBINDD_OBJ) @BUILD_POPT@ bin/.dummy
  	@echo "Linking $@"
 -	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(WINBINDD_OBJ) $(LDFLAGS) $(DYNEXP) $(LIBS) \
--		@POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS)
+-		@POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(NSCD_LIBS)
 +	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(WINBINDD_OBJ) $(LDFLAGS) $(DYNEXP) \
-+		@POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(LIBS)
++		@POPTLIBS@ $(KRB5LIBS) $(LDAP_LIBS) $(PASSDB_LIBS) $(NSCD_LIBS) $(LIBS)
  
  # Please don't add .o files to libnss_winbind, libnss_wins, or the pam_winbind
  # libraries.  Add to the appropriate PICOBJ variable instead.
-@@ -1352,12 +1352,12 @@
+@@ -1361,18 +1361,18 @@
+ 
+ bin/wbinfo@EXEEXT@: $(WBINFO_OBJ) @BUILD_POPT@ bin/.dummy
+ 	@echo Linking $@
+-	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(LDFLAGS) $(WBINFO_OBJ) $(DYNEXP) $(LIBS) @POPTLIBS@
++	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(LDFLAGS) $(WBINFO_OBJ) $(DYNEXP) @POPTLIBS@ $(LIBS)
+ 
+ bin/ntlm_auth@EXEEXT@: $(NTLM_AUTH_OBJ) $(PARAM_OBJ) $(LIB_NONSMBD_OBJ) \
  		@BUILD_POPT@ bin/.dummy
  	@echo Linking $@
  	@$(CC) $(FLAGS) @PIE_LDFLAGS@ -o $@ $(LDFLAGS) $(DYNEXP) $(NTLM_AUTH_OBJ) \
