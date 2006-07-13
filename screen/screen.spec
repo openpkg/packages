@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.2
-Release:      20060210
+Release:      20060713
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -67,6 +67,13 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    case "%{l_platform -t}" in
+        *-netbsd* )
+            %{l_shtool} subst \
+                -e 's;^\(.* nethack.[co] encoding.\([co]\).*\)$;\1 utmp-netbsd.\2;'\
+                Makefile.in
+            ;;
+    esac
 
 %build
     #   configure package
