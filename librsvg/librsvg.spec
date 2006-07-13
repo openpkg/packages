@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major   2.14
-%define       V_minor   4
+%define       V_major   2.15
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060522
+Release:      20060713
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libxml, cairo, libcroco, libgsf, glib2, gtk2, pango, popt
-PreReq:       libxml, cairo, libcroco, libgsf, glib2, gtk2, pango, popt
+BuildPreReq:  libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, gtk2, pango, popt
+PreReq:       libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, gtk2, pango, popt
 AutoReq:      no
 AutoReqProv:  no
 
