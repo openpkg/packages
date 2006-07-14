@@ -1,12 +1,12 @@
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2006-05-04 15:26:28 +0200
-+++ bindings/perl-shared/Makefile.PL	2006-05-05 09:19:56 +0200
-@@ -1,28 +1,7 @@
+--- bindings/perl-shared/Makefile.PL.orig	2006-07-14 14:11:26 +0200
++++ bindings/perl-shared/Makefile.PL	2006-07-14 17:52:24 +0200
+@@ -1,30 +1,8 @@
  use ExtUtils::MakeMaker;
  use Config;
 -# See lib/ExtUtils/MakeMaker.pm for details of how to influence
 -# the contents of the Makefile that is written.
- 
+-
 -# if the last argument when calling Makefile.PL is RPATH=/... and ... is the
 -# path to librrd.so then the Makefile will be written such that RRDs.so knows
 -# where to find librrd.so later on ... 
@@ -18,6 +18,7 @@ Index: bindings/perl-shared/Makefile.PL
 -	        /linux/   && do{ $R = "-Wl,--rpath -Wl,$rp"};
 -	        /hpux/    && do{ $R = "+b$rp"};
 -	        /solaris/ && do{ $R = "-R$rp"};
+-                /aix/     && do{ $R = "-Wl,-blibpath:$rp"};
 -	}
 -}
 -
@@ -27,10 +28,12 @@ Index: bindings/perl-shared/Makefile.PL
 -# to the perl shared object.
 -
 -my $librrd = "-L../../src/.libs/ $R -lrrd";
-+my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lfreetype -lpng -lz -lart_lgpl";
  
++my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lfreetype -lpng -lz -lart_lgpl";
++  
  WriteMakefile(
      'NAME'         => 'RRDs',
+     'VERSION_FROM' => 'RRDs.pm', # finds $VERSION
 Index: RRDTool-OO-0.14/lib/RRDTool/OO.pm
 --- RRDTool-OO-0.14/lib/RRDTool/OO.pm.orig	2005-08-12 07:21:40 +0200
 +++ RRDTool-OO-0.14/lib/RRDTool/OO.pm	2006-05-14 20:59:44 +0200
