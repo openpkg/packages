@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      2.7.6
-Release:      20060202
+Release:      20060714
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{version}.tar.gz
@@ -60,6 +60,7 @@ AutoReqProv:  no
 
 %track
     prog antlr = {
+        comment   = "thl: 3.x build process changed significantly. Needs complete overhaul"
         version   = %{version}
         url       = http://www.antlr.org/download/
         regex     = antlr-(__VER__)\.tar\.gz
