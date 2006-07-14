@@ -53,7 +53,7 @@
 %define       V_jsan_httpquery           0.03
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
-%define       V_jsolait                  2006-03-16
+%define       V_jsolait                  2006-07-12
 %define       V_yui                      0.11.0
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
@@ -71,7 +71,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      20060626
-Release:      20060711
+Release:      20060714
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
