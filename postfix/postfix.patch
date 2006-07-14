@@ -98,8 +98,8 @@ Index: src/util/msg_syslog.c
  
  /* msg_syslog_init - initialize */
 Index: src/util/sys_defs.h
---- src/util/sys_defs.h.orig	2006-01-03 22:52:17 +0100
-+++ src/util/sys_defs.h	2006-02-22 19:59:21 +0100
+--- src/util/sys_defs.h.orig	2006-07-03 14:37:32 +0200
++++ src/util/sys_defs.h	2006-07-14 09:52:35 +0200
 @@ -24,10 +24,10 @@
    * 4.4BSD and close derivatives.
    */
@@ -108,7 +108,7 @@ Index: src/util/sys_defs.h
 +    || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) \
--    || defined(NETBSD1) || defined(NETBSD2) \
+-    || defined(NETBSD1) || defined(NETBSD2) || defined(NETBSD3) \
 +    || defined(NETBSD1) || defined(NETBSD2) || defined(NETBSD3) || defined(NETBSD4) \
      || defined(EKKOBSD1)
  #define SUPPORTED
