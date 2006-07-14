@@ -34,8 +34,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      2.0.5
-Release:      20060516
+Version:      2.0.6
+Release:      20060714
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %description
     The heartbeat program is one of the core components of the Linux
     High-Availability (Linux-HA) project. It provides "warm" failover
-    between two nodes in either automatic or controll way. It uses
+    between two nodes in either automatic or controlled way. It uses
     redundant communication links via Ethernet or serial line in
     broadcast, multicast and unicast mode.
 
