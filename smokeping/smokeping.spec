@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.0.8
-Release:      20060414
+Version:      2.0.9
+Release:      20060714
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
@@ -75,11 +75,6 @@ AutoReqProv:  no
         -e 's;^\(Smokeping::cgi("\).*\(")\;\)$;\1%{l_prefix}/etc/smokeping/smokeping.conf\2;' \
         bin/smokeping.dist \
         htdocs/smokeping.cgi.dist
-
-    #   fix typo
-    %{l_shtool} subst \
-        -e 's;attache ;attached ;g' \
-        etc/smokemail.dist
 
 %build
     :
