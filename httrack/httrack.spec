@@ -25,8 +25,9 @@
 #   FIXME: rse: there is an etc/httrack/ directory but no default configuration files!?
 
 #   package versions
-%define       V_major 3.40
-%define       V_minor 2
+%define       V_major    3.40
+%define       V_minor    3
+%define       V_revision 2
 
 #   package information
 Name:         httrack
@@ -39,10 +40,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060703
+Release:      20060715
 
 #   list of sources
-Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz
 Patch0:       httrack.patch
 
 #   build information
@@ -67,13 +68,13 @@ AutoReqProv:  no
 
 %track
     prog httrack = {
-        version = %{V_major}-%{V_minor}
+        version = %{V_major}-%{V_revision}
         url     = http://www.httrack.com/page/2/en/index.html
         regex   = httrack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n httrack-3.40.3
+    %setup -q
     %patch -p0
 
 %build
