@@ -29,6 +29,7 @@
 %define       V_ldap_base   4.3p1
 %define       V_ldap_vers   0.3.7
 %define       V_connect     1.96
+%define       V_hpn         12
 
 #   package information
 Name:         openssh
@@ -41,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060627
+Release:      20060715
 
 #   package options
 %option       with_fsl          yes
@@ -57,6 +58,7 @@ Release:      20060627
 %option       with_x11          no
 %option       with_trysetpath   no
 %option       with_libedit      no
+%option       with_hpn          no
 
 #   list of sources
 Source0:      ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -76,6 +78,7 @@ Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}
 Patch4:       http://www.opendarwin.org/projects/openssh-lpk/files/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
+Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{version}-hpn%{V_hpn}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -142,6 +145,11 @@ AutoReqProv:  no
         url       = http://www.opendarwin.org/projects/openssh-lpk/
         regex     = openssh-lpk-(__VER__)\.patch
     }
+    prog openssh:hpn = {
+        version   = %{V_hpn}
+        url       = http://www.psc.edu/networking/projects/hpn-ssh/
+        regex     = openssh-%{version}-hpn(__VER__)\.diff\.gz
+    }
 
 %prep
     #   unpack and patch distribution
@@ -168,6 +176,11 @@ AutoReqProv:  no
 %endif
 %if "%{with_sftplogging}" == "yes"
     %patch -p0 -P 5
+%endif
+%if "%{with_hpn}" == "yes"
+    %{l_gzip} -d -c %{SOURCE openssh-%{version}-hpn%{V_hpn}.diff.gz} |\
+    sed -e '/^diff.*\/version\.h/,$d' | %{l_patch} -p1 -b
+    %{l_shtool} subst -e 's;\(SSH_VERSION SSH_PORTABLE\);\1 "-hpn";' version.h
 %endif
     sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0 -b
     case "%{l_platform -t}" in
