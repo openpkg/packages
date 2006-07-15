@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.23
-Release:      20060711
+Release:      20060715
 
 #   package options
 %option       with_pam   no
@@ -180,7 +180,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
           DESTDIR=$RPM_BUILD_ROOT \
           LIBDIR=%{l_prefix}/lib/samba \
-          installbin installman installscripts installdat installmodules
+          installbin installservers installman installscripts installdat installmodules
 %if "%{with_swat}" == "yes"
       %{l_make} %{l_mflags} installswat DESTDIR=$RPM_BUILD_ROOT
 %endif
