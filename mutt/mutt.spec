@@ -39,7 +39,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      %{V_mutt}i
+Version:      %{V_mutt}
 Release:      20060715
 
 #   build options
