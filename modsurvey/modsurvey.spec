@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.4
-Release:      20060704
+Release:      20060715
 
 #   list of sources
 Source0:      http://www.modsurvey.org/download/tarballs/modsurvey-%{version}.tgz
@@ -82,9 +82,8 @@ AutoReqProv:  no
     #   perform standard installation procedure
     %{l_shtool} install -c %{l_value -s -a} \
         mod_survey/installer.pl mod_survey/installer
-    (
-    cd mod_survey &&
-    %{l_prefix}/bin/perl installer </dev/null
+    ( cd mod_survey
+      %{l_prefix}/bin/perl installer </dev/null
     ) || exit $?
 
     #   post-adust installation paths
