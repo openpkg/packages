@@ -34,4 +34,32 @@
  #include <sys/types.h>
  
  #include "system.h"
-
+--- lib/mountlist.c.orig	Mon Jan 26 03:58:12 2004
++++ lib/mountlist.c
+@@ -173,6 +173,11 @@ xatoi (char *cp)
+ 
+ #if MOUNTED_GETMNTINFO
+ 
++# if defined(__NetBSD__) && (__NetBSD_Version__ > 299000000)
++# define statfs				statvfs
++# define HAVE_F_FSTYPENAME_IN_STATFS	1
++# endif
++
+ # if ! HAVE_F_FSTYPENAME_IN_STATFS
+ static char *
+ fstype_to_string (short t)
+--- src/stat.c.orig	Thu Feb  5 08:46:12 2004
++++ src/stat.c
+@@ -86,6 +86,12 @@
+ # endif
+ #endif
+ 
++#if (defined(__NetBSD__) && (__NetBSD_Version__ > 299000000))
++#include <sys/statvfs.h>
++#define	statfs					statvfs
++#define	STATXFS_FILE_SYSTEM_TYPE_MEMBER_NAME	f_fstypename
++#endif
++
+ #define PROGRAM_NAME "stat"
+ 
+ #define AUTHORS "Michael Meskes"

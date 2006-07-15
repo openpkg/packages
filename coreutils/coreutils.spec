@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Utility
 License:      GPL
 Version:      5.97
-Release:      20060624
+Release:      20060715
 
 #   package options
 %option       with_legacy  no
