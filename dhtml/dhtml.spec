@@ -71,7 +71,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      20060626
-Release:      20060714
+Release:      20060715
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
