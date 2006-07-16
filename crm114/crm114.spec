@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 20060704
-%define       V_opkg 20060704
+%define       V_dist 20060704a
+%define       V_opkg 20060704a
 %define       V_name BlameRobert
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060707
+Release:      20060716
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog crm114 = {
-        version   = %{V_dist}.%{V_name}
+        version   = %{V_dist}-%{V_name}
         url       = http://crm114.sourceforge.net/
         regex     = crm114-(__VER__([-\.][^.]+)?)\.src\.tar\.gz
     }
