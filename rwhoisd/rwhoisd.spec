@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.5.9.6
-Release:      20060414
+Release:      20060716
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz
@@ -59,6 +59,7 @@ AutoReqProv:  no
 
 %track
     prog rwhoisd = {
+        comment   = "rse: domain rwhois.net no longer assigned to project"
         version   = %{version}
         url       = http://www.rwhois.net/ftp/
         regex     = rwhoisd-(\d+\.\d+\.\d+(\.\d+)*)\.tar\.gz
