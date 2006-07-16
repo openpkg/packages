@@ -1,12 +1,23 @@
 Index: Makefile.defs
---- Makefile.defs.orig	2005-07-01 14:13:43 +0200
-+++ Makefile.defs	2005-10-09 18:37:26 +0200
-@@ -982,6 +982,8 @@
- 		found_lock_method=yes
- endif
+--- Makefile.defs.orig	2006-07-10 19:57:20 +0200
++++ Makefile.defs	2006-07-16 09:54:39 +0200
+@@ -987,6 +987,8 @@
+ 
+ endif #mode=release
  
 +LDFLAGS += -L$(prefix)/lib
 +LIBS    += -lfsl
  
+ #*FLAGS used for compiling the modules
+ ifeq	($(CC_NAME), gcc)
+@@ -1199,8 +1201,8 @@
  
+ #add libssl if needed
+ ifneq ($(TLS),)
+-DEFS+= -I$(LOCALBASE)/ssl/include
+-LIBS+= -L$(LOCALBASE)/lib -L$(LOCALBASE)/ssl/lib -lssl  -lcrypto
++DEFS+= -I$(prefix)/include
++LIBS+= -L$(prefix)/lib -lssl -lcrypto
+ endif
  
+ ifneq ($(found_lock_method), yes)
