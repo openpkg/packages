@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060629
+Release:      20060716
 
 #   package options
 %option       with_perl  no
@@ -81,7 +81,7 @@ AutoReqProv:  no
     prog js = {
         version   = %{V_js}-%{V_js_snapshot}
         url       = ftp://ftp.openpkg.org/sources/CPY/mozilla/
-        regex     = js-(__VER__)\.tar\.gz
+        regex     = js-(__VER__-firefox-__VER__)\.tar\.gz
     }
     prog js:JavaScript = {
         version   = %{V_javascript}
