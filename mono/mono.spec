@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.1
-%define       V_minor 15
+%define       V_minor 16.1
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060516
+Release:      20060716
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz
@@ -65,7 +65,7 @@ Conflicts:    pnet
 %track
     prog mono = {
         version   = %{version}
-        url       = http://go-mono.com/sources/
+        url       = http://go-mono.com/sources-latest/
         regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
