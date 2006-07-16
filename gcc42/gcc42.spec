@@ -25,7 +25,7 @@
 #   package version
 %define       V_full         4.2
 %define       V_comp         42
-%define       V_snap         20060708
+%define       V_snap         20060715
 
 #   package information
 Name:         gcc42
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20060709
+Release:      20060716
 
 #   package options
 %option       with_cxx       yes
@@ -224,7 +224,7 @@ Provides:     gcc = %{version}-%{release}
     l_boot_cflags="$l_boot_cflags -O0"
     l_libcxxflags="$l_libcxxflags -O0"
 %endif
-    maketarget="bootstrap"
+    maketarget="bootstrap-lean"
 %if "%{with_profile}" == "yes"
     #   GCC >= 3.4 supports a "profiledbootstrap" target to build an
     #   optimized version of itself through profiling. Because this
