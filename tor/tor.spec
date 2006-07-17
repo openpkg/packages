@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20060706
+Release:      20060717
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
@@ -85,7 +85,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-ssl-dir=%{l_prefix}
+        --with-ssl-dir=%{l_prefix} \
+        --with-libevent-dir=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
 %install
