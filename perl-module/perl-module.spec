@@ -34,13 +34,13 @@
 %define       V_extutils_modulemaker  0.47
 %define       V_extutils_makemaker    6.30
 %define       V_module_scandeps       0.62
-%define       V_module_build          0.2803
+%define       V_module_build          0.2804
 %define       V_module_corelist       2.05
 %define       V_module_info           0.290
 %define       V_module_locate         1.7
 %define       V_cpan                  1.87
 %define       V_cpan_wait             0.27-2
-%define       V_version               0.64
+%define       V_version               0.65
 
 #   package information
 Name:         perl-module
@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060717
+Release:      20060718
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
