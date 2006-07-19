@@ -24,8 +24,8 @@
 
 #   package version
 %define       V_maj  2
-%define       V_min  5
-%define       V_rev  14
+%define       V_min  6
+%define       V_rev  1
 
 #   package information
 Name:         squid
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20060715
+Release:      20060719
 
 #   package options
 %option       with_fsl   yes
@@ -50,8 +50,6 @@ Release:      20060715
 Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}.tar.gz
 Source1:      rc.squid
 Source2:      fsl.squid
-Patch0:       http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/bugs/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}-httpReplyDestroy.patch
-Patch1:       http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/bugs/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}-hierarchy_tag.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,13 +79,12 @@ AutoReqProv:  no
 %track
     prog squid = {
         version   = %{V_maj}.%{V_min}.STABLE%{V_rev}
-        url       = http://www.squid-cache.org/Versions/v2/2.5/
-        regex     = squid-(2\.\d+\.STABLE\d+)\.tar\.gz
+        url       = http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/
+        regex     = squid-(%{V_maj}\.\d+\.STABLE\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n squid-%{V_maj}.%{V_min}.STABLE%{V_rev}
-    %patch -p1 -P 0 1
 %if "%{with_ntlm}" == "yes"
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
