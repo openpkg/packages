@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      OSL
-Version:      0.2.5
-Release:      20060101
+Version:      0.3.0
+Release:      20060720
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz
@@ -64,11 +64,10 @@ AutoReqProv:  no
     %setup -q -n LLnextgen-%{version}
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
