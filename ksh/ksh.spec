@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20060520
+Release:      20060720
 
 #   list of sources
 #   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
@@ -104,8 +104,9 @@ Conflicts:    pdksh
                 src/cmd/INIT/make.probe
             ;;
     esac
-    ./bin/package "read" || true
-    ./bin/package "make" CC="%{l_cc}"
+    SHELL=/bin/sh; export SHELL
+    $SHELL -c './bin/package "read" || true'
+    $SHELL -c './bin/package "make" CC="%{l_cc}"'
 
 %install
     rm -rf $RPM_BUILD_ROOT
