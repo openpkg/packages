@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_arc     5.21o
-%define       V_nomarch 1.3
+%define       V_nomarch 1.4
 
 #   package information
 Name:         arc
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20060527
+Release:      20060720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tgz
