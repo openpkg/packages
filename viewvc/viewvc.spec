@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.0.0
-%define       V_dist   1.0.0
-%define       V_subdir 3330/31766
+%define       V_opkg   1.0.1
+%define       V_dist   1.0.1
+%define       V_subdir 3330/33320
 
 #   package information
 Name:         viewvc
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060525
+Release:      20060721
 
 #   package options
 %option       with_cvsgraph no
