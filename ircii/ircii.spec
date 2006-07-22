@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      20060705
-Release:      20060715
+Version:      20060721
+Release:      20060722
 
 #   list of sources
 Source0:      ftp://ircftp.au.eterna.com.au/pub/ircII/ircii-%{version}.tar.gz
