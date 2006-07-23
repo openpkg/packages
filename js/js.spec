@@ -134,6 +134,7 @@ AutoReqProv:  no
       GREP="grep" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
 %if "%{with_perl}" == "yes"
           --with-perl=%{l_prefix}/bin/perl \
 %endif
