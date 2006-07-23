@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      LGPL
-Version:      1.10
-Release:      20050903
+Version:      1.11
+Release:      20060723
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
