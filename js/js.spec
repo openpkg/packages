@@ -23,8 +23,7 @@
 ##
 
 #   package version
-%define       V_js                      1.6
-%define       V_js_snapshot             firefox-1.5.0.5
+%define       V_js                      1.6.20060722
 %define       V_javascript              0.55
 %define       V_javascript_spidermonkey 0.16
 %define       V_javascript_squish       0.05
@@ -42,19 +41,20 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060716
+Release:      20060723
 
 #   package options
-%option       with_perl  no
+%option       with_perl        no
+%option       with_editline    no
+%option       with_file        no
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/mozilla/js-%{V_js}-%{V_js_snapshot}.tar.gz
+Source0:      ftp://ftp.ossp.org/pkg/lib/js/js-%{V_js}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-%{V_javascript}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish-%{V_javascript_squish}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%{V_javascript_code}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-JSLint-%{V_javascript_jslint}.tar.gz
-Source6:      js.pc
 Patch0:       js.patch
 
 #   build information
@@ -66,6 +66,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
+%if "%{with_editline}" == "yes"
+BuildPreReq:  editline
+PreReq:       editline
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,13 +79,14 @@ AutoReqProv:  no
     Netscape-developed object scripting language used in millions of web
     pages and server applications worldwide. Netscape's JavaScript is a
     superset of the ECMA-262 Edition 3 (ECMAScript) standard scripting
-    language. This package also optionally provides Perl bindings.
+    language. This package is based on the OSSP js distribution of
+    Mozilla JavaScript and also optionally provides Perl bindings.
 
 %track
     prog js = {
-        version   = %{V_js}-%{V_js_snapshot}
-        url       = ftp://ftp.openpkg.org/sources/CPY/mozilla/
-        regex     = js-(__VER__-firefox-__VER__)\.tar\.gz
+        version   = %{V_js}
+        url       = ftp://ftp.ossp.org/pkg/lib/js/
+        regex     = js-(__VER__)\.tar\.gz
     }
     prog js:JavaScript = {
         version   = %{V_javascript}
@@ -123,51 +128,39 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg prepare
 %endif
-    ( cd js/src
-      cp Makefile.ref Makefile
-      case "%{l_platform -t}" in
-          *-freebsd* )
-              %{l_shtool} install -c -m 644 \
-                  -e 's;x86_64;amd64;g' \
-                  config/Linux_All.mk config/`uname -s``uname -r`.mk
-              ;;
-          sun*-sunos5.1[01] )
-              cp config/SunOS5.9.mk config/`uname -s``uname -r`.mk
-              ;;
-          ix86*-sunos* )
-              rm -f lock_SunOS.s
-              ;;
-      esac
-      touch config/`uname -s``uname -r`.mk
-      %{l_make} %{l_mflags} \
-          CC="%{l_cc}" \
-          XCFLAGS="%{l_cppflags} %{l_cflags -O}" \
-          XLDFLAGS="%{l_ldflags}" \
-          BUILD_OPT=1 \
-          JS_EDITLINE=1
-
+    ( cd js-%{V_js}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
 %if "%{with_perl}" == "yes"
-      #   build Perl API
-      objdir="`echo *.OBJ`"
-      %{l_shtool} subst \
-          -e "s:\\(\$inc.=.\"\\).*\\(\";\\):\\1-I../$objdir -I..\\2:g" \
-          -e "s:\\(\$libpath.=.\"\\).*\\(\";\\):\\1-L../$objdir\\2:g" \
-          perlconnect/Makefile.PL
-      %{l_prefix}/bin/perl-openpkg -d perlconnect -A "-c" configure
-      %{l_prefix}/bin/perl-openpkg -d perlconnect build
+          --with-perl=%{l_prefix}/bin/perl \
 %endif
+%if "%{with_editline}" == "yes"
+          --with-editline=%{l_prefix} \
+%endif
+%if "%{with_file}" == "yes"
+          --with-file \
+%endif
+          --disable-shared
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %if "%{with_perl}" == "yes"
     #   build add-on Perl bindings
     ( cd JavaScript-%{V_javascript}
-      ln ../js/src/`uname -s``uname -r`_OPT.OBJ/libjs.a ../js/src/
-      ln ../js/src/`uname -s``uname -r`_OPT.OBJ/jsautocfg.h ../js/src/
+      %{l_shtool} subst \
+          -e 's;-I\.\./js/src;-I../js-%{V_js}/src;' \
+          -e 's;-L\.\./js/src;-L../js-%{V_js}/.libs;' \
+          Makefile.PL
       %{l_prefix}/bin/perl-openpkg configure build
-      rm -f ../js/src/libjs.a
-      rm -f ../js/src/jsautocfg.h
     ) || exit $?
     ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
+      %{l_shtool} subst \
+          -e 's;\.\./js/src;../js-%{V_js}/src;' \
+          -e 's;\.\./js/.libs;../js-%{V_js}/.libs;' \
+          Makefile.PL
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
     ( cd JavaScript-Squish-%{V_javascript_squish}
@@ -191,23 +184,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
 
     #   install vendor components
-    ( cd js/src
-      %{l_shtool} install -c -s -m 755 \
-          *.OBJ/js $RPM_BUILD_ROOT%{l_prefix}/bin/
-      %{l_shtool} install -c -m 644 \
-          *.OBJ/libjs.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-      for h in *.OBJ/jsautocfg.h jsapi.h jscompat.h \
-          jslong.h jsosdep.h jsotypes.h jspubtd.h jstypes.h; do
-          %{l_shtool} install -c -m 644 \
-              $h $RPM_BUILD_ROOT%{l_prefix}/include/js/
-      done
-      %{l_shtool} install -c -m 644 \
-          fdlibm/*.OBJ/libfdm.a $RPM_BUILD_ROOT%{l_prefix}/lib/libjsfdlibm.a
-      %{l_shtool} install -c -m 644 \
-          fdlibm/fdlibm.h $RPM_BUILD_ROOT%{l_prefix}/include/js/
-%if "%{with_perl}" == "yes"
-      %{l_prefix}/bin/perl-openpkg -d perlconnect install
-%endif
+    ( cd js-%{V_js}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
 %if "%{with_perl}" == "yes"
@@ -234,11 +212,6 @@ AutoReqProv:  no
 %else
     >perl-openpkg-files
 %endif
-
-    #   install pkgconfig(1) file
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        -e 's;@version@;%{version};' \
-        %{SOURCE js.pc} $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
