@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_js                      1.6.20060722
+%define       V_js                      1.6.20060724
 %define       V_javascript              0.55
 %define       V_javascript_spidermonkey 0.16
 %define       V_javascript_squish       0.05
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060723
+Release:      20060724
 
 #   package options
 %option       with_perl        no
