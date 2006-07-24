@@ -1,7 +1,7 @@
 Index: src/boxes.c
---- src/boxes.c.orig	2000-03-18 00:53:59 +0100
-+++ src/boxes.c	2005-09-26 14:51:12 +0200
-@@ -219,7 +219,13 @@
+--- src/boxes.c.orig	2006-07-23 20:03:43 +0200
++++ src/boxes.c	2006-07-24 08:11:53 +0200
+@@ -232,7 +232,13 @@
  #include <stdio.h>
  #include <string.h>
  #include <sys/types.h>
@@ -15,31 +15,3 @@ Index: src/boxes.c
  #include <unistd.h>
  #include "shape.h"
  #include "boxes.h"
-Index: src/lexer.l
---- src/lexer.l.orig	2000-03-18 00:53:59 +0100
-+++ src/lexer.l	2005-09-26 14:45:12 +0200
-@@ -116,7 +116,6 @@
-     "boxes.patch,v 1.2 2005/09/26 12:53:15 rse Exp";
- 
- 
--int yylineno = 1;
- static int yyerrcnt = 0;
- 
- static char sdel = '\"';
-@@ -136,6 +135,7 @@
- 
- %option nounput
- %option noyywrap
-+%option yylineno
- %option never-interactive
- %option caseless
- 
-@@ -468,7 +468,7 @@
-         exit (EXIT_FAILURE);
-     }
-     yy_delete_buffer (YY_CURRENT_BUFFER);
--    YY_CURRENT_BUFFER = yy_create_buffer (yyin, sinf.st_size+10);
-+    YY_CURRENT_BUFFER_LVALUE = yy_create_buffer (yyin, sinf.st_size+10);
- }
- 
- 
