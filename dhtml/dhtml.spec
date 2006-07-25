@@ -54,7 +54,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-07-12
-%define       V_yui                      0.11.1
+%define       V_yui                      0.11.2
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     P1_05-11
@@ -70,8 +70,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060718
-Release:      20060718
+Version:      20060725
+Release:      20060725
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
