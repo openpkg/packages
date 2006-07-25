@@ -2,8 +2,11 @@
 2006
 ====
 
+20060725 upgrade to openpkg-registry 0.6.3 which comes with prerendered manual page
+20060725 upgrade to openpkg-registry 0.6.2 fixes broken URL rewriting code and
+20060725 upgrade to openpkg-registry 0.6.1 remove gpg-pubkey and similar improper data from preparation step
 20060714 upgrade to openpkg-registry 0.6.0 to capture package and provides data
-20060710 upgrade to openpkg-registry 0.5.2 which comes with manual page
+20060710 upgrade to openpkg-registry 0.5.2 which comes with embedded manual page
 20060628 allow "openpkg build" emulation script to gracefully handle platform changes
 20060625 align configure call of GNU make with the "make" package
 20060625 upgrade to cURL 7.15.4 by using the GREP=grep workaround.

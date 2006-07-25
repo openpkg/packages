@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060714
+%define       V_openpkg  20060725
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -53,7 +53,7 @@
 %define       V_bash     3.1
 %define       V_uuid     1.4.2
 %define       V_config   20060310
-%define       V_registry 0.6.0
+%define       V_registry 0.6.3
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8b
 
@@ -1118,6 +1118,7 @@ Provides:     OpenPKG
       sed -e "s;@l_prefix@;%{l_prefix};g" \
           register.sh >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register
       chmod 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register
+      mv  register.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register.8
     ) || exit $?
 
     #   install RPM extension
@@ -1436,6 +1437,7 @@ Provides:     OpenPKG
     %{l_prefix}/libexec/openpkg/rpm
     %{l_prefix}/libexec/openpkg/rpm.8
     %{l_prefix}/libexec/openpkg/register
+    %{l_prefix}/libexec/openpkg/register.8
     %{l_prefix}/libexec/openpkg/release
     %{l_prefix}/libexec/openpkg/release.8
     %dir %{l_prefix}/man
