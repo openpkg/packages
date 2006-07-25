@@ -1118,7 +1118,7 @@ Provides:     OpenPKG
       sed -e "s;@l_prefix@;%{l_prefix};g" \
           register.sh >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register
       chmod 755 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register
-      mv  register.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register.8
+      cp register.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register.8
     ) || exit $?
 
     #   install RPM extension
