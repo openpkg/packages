@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      MIT-style
-Version:      1.2.1
-Release:      20060720
+Version:      1.2.2
+Release:      20060726
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
