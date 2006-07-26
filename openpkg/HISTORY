@@ -2,6 +2,7 @@
 2006
 ====
 
+20060726 **** RELEASE AS PART OF OPENPKG 2.20060726 ***
 20060725 upgrade to openpkg-registry 0.6.3 which comes with prerendered manual page
 20060725 upgrade to openpkg-registry 0.6.2 fixes broken URL rewriting code and
 20060725 upgrade to openpkg-registry 0.6.1 remove gpg-pubkey and similar improper data from preparation step
