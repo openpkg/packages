@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      3.08
-Release:      20051014
+Release:      20060728
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/epstool-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog epstool = {
         version   = %{version}
-        url       = ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/
+        url       = http://www.cs.wisc.edu/~ghost/gsview/epstool.htm
         regex     = epstool-(__VER__)\.tar\.gz
     }
 
