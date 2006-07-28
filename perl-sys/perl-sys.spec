@@ -33,7 +33,7 @@
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
 %define       V_ipc_run             0.80
-%define       V_ipc_run3            0.034
+%define       V_ipc_run3            0.035
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.001
 %define       V_file_tail           0.99.3
@@ -51,7 +51,7 @@
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
 %define       V_boulder             1.30
-%define       V_error               0.15009
+%define       V_error               0.17001
 
 #   package information
 Name:         perl-sys
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060722
+Release:      20060728
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Unix/Unix-Syslog-%{V_unix_syslog}.tar.gz
