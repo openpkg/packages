@@ -33,7 +33,7 @@
 %define       V_dbd_mock        1.32
 %define       V_dbd_anydata     0.08
 %define       V_dbd_csv         0.22
-%define       V_dbd_sprite      0.56
+%define       V_dbd_sprite      0.58
 %define       V_dbd_sqlite      1.12
 %define       V_dbd_mysql       3.0006
 %define       V_dbd_pgsql       1.49
@@ -52,7 +52,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060726
+Release:      20060728
 
 #   package options
 %option       with_dbd_sqlite  yes
