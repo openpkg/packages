@@ -25,7 +25,7 @@
 #   FIXME: with_mod_perl broken
 
 #   package version
-%define       V_apache       2.2.2
+%define       V_apache       2.2.3
 %define       V_mod_perl     2.0.2
 
 #   package information
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060622
+Release:      20060728
 
 #   package options (generic)
 %option       with_mpm                  prefork
