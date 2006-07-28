@@ -1,7 +1,7 @@
-Index: apache_1.3.36/configure
---- apache_1.3.36/configure.orig	2006-04-21 20:40:11 +0200
-+++ apache_1.3.36/configure	2006-04-30 19:30:09 +0200
-@@ -1174,10 +1174,10 @@
+Index: apache_1.3.37/configure
+--- apache_1.3.37/configure.orig	2006-07-12 10:16:05 +0200
++++ apache_1.3.37/configure	2006-07-28 08:07:56 +0200
+@@ -1175,10 +1175,10 @@
  ##   or we cannot support the case where the relative
  ##   path is just the emtpy one, i.e. ""]
  ##
@@ -16,10 +16,10 @@ Index: apache_1.3.36/configure
  
  ##
  ##  check and debug
-Index: apache_1.3.36/src/Configure
---- apache_1.3.36/src/Configure.orig	2005-10-14 01:36:04 +0200
-+++ apache_1.3.36/src/Configure	2006-04-30 19:30:09 +0200
-@@ -1157,14 +1157,20 @@
+Index: apache_1.3.37/src/Configure
+--- apache_1.3.37/src/Configure.orig	2006-07-12 10:16:05 +0200
++++ apache_1.3.37/src/Configure	2006-07-28 08:07:56 +0200
+@@ -1158,14 +1158,20 @@
  	    SHLIB_SUFFIX_DEPTH=0
  	    ;;
  	*-solaris2*)
@@ -46,7 +46,7 @@ Index: apache_1.3.36/src/Configure
  	    SHLIB_SUFFIX_DEPTH=1
  	    ;;
  	*-sunos4*)
-@@ -1873,27 +1879,12 @@
+@@ -1874,27 +1880,12 @@
  # set the default, based on whether expat-lite is bundled. if it is present,
  # then we can always include expat.
  if [ "x$RULE_EXPAT" = "xdefault" ]; then
@@ -77,10 +77,10 @@ Index: apache_1.3.36/src/Configure
  fi
  
  ####################################################################
-Index: apache_1.3.36/src/main/util_script.c
---- apache_1.3.36/src/main/util_script.c.orig	2006-04-21 20:40:11 +0200
-+++ apache_1.3.36/src/main/util_script.c	2006-04-30 19:30:09 +0200
-@@ -203,6 +203,7 @@
+Index: apache_1.3.37/src/main/util_script.c
+--- apache_1.3.37/src/main/util_script.c.orig	2006-07-12 10:16:05 +0200
++++ apache_1.3.37/src/main/util_script.c	2006-07-28 08:07:56 +0200
+@@ -204,6 +204,7 @@
  	}
      }
  
