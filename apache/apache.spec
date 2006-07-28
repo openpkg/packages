@@ -33,7 +33,7 @@
 
 #   package component versions
 %define       V_apache             1.3.37
-%define       V_mod_ssl            2.8.27-1.3.36
+%define       V_mod_ssl            2.8.28-1.3.37
 %define       V_mod_perl           1.29
 %define       V_mod_php            5.1.4
 %define       V_mod_php_hardened   5.1.4-0.4.12
