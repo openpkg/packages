@@ -90,6 +90,7 @@
 %define       V_data_page                2.00
 %define       V_data_page_pageset        1.02
 %define       V_want                     0.10
+%define       V_class_insideout          1.01
 
 #   package information
 Name:         perl-util
@@ -102,7 +103,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060726
+Release:      20060728
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -171,6 +172,7 @@ Source62:     http://www.cpan.org/authors/id/R/RO/ROBIN/Want-%{V_want}.tar.gz
 Source63:     http://www.cpan.org/modules/by-module/Class/Class-ErrorHandler-%{V_class_errorhandler}.tar.gz
 Source64:     http://www.cpan.org/modules/by-module/Class/Class-Singleton-%{V_class_singleton}.tar.gz
 Source65:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-require-%{V_universal_require}.tar.gz
+Source66:     http://www.cpan.org/modules/by-module/Class/Class-InsideOut-%{V_class_insideout}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -207,6 +209,7 @@ AutoReqProv:  no
     - Class::WhiteHole (%{V_class_whitehole})
     - Class::ErrorHandler (%{V_class_errorhandler})
     - Class::Singleton (%{V_class_singleton})
+    - Class::InsideOut (%{V_class_insideout})
     - Data::Locations (%{V_data_locations})
     - Data::Swap (%{V_data_swap})
     - Data::Flow (%{V_data_flow})
@@ -582,6 +585,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Singleton-(__VER__)\.tar\.gz
     }
+    prog perl-util:Class-InsideOut = {
+        version   = %{V_class_insideout}
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-InsideOut-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -650,6 +658,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 63
     %setup -q -T -D -a 64
     %setup -q -T -D -a 65
+    %setup -q -T -D -a 66
 
 %build
 
@@ -722,6 +731,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE64} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE65} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE66} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
