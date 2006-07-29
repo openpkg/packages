@@ -115,3 +115,7 @@ To use these JavaScript libraries...
      <script type="text/javascript" src="/dhtml/dojo/dojo.js"></script>
      [<script type="text/javascript">dojo.require("dojo.<xxx>.<xxx>");</script>]
 
+   - MochiKit
+     <!-- MochiKit (http://mochikit.com/) -->
+     <script type="text/javascript" src="/dhtml/mochikit/MochiKit.js"></script>
+
