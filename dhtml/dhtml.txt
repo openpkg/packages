@@ -119,3 +119,7 @@ To use these JavaScript libraries...
      <!-- MochiKit (http://mochikit.com/) -->
      <script type="text/javascript" src="/dhtml/mochikit/MochiKit.js"></script>
 
+   - FFJS
+     <!-- FF JavaScript Library (http://fforw.de/post/ff_javascript_library/) -->
+     <script type="text/javascript" src="/dhtml/ffjs/ff.js"></script>
+
