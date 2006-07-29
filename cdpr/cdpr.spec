@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      2.2.0
-Release:      20060524
+Version:      2.2.1
+Release:      20060729
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz
