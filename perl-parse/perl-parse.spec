@@ -42,7 +42,7 @@
 %define       V_appconfig_std             1.07
 %define       V_template                  2.15
 %define       V_yaml                      0.62
-%define       V_yaml_syck                 0.65
+%define       V_yaml_syck                 0.67
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.01
 %define       V_text_csv_xs               0.23
