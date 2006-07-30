@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_rrdtool        1.2.15
-%define       V_rrdtool_oo     0.14
+%define       V_rrdtool_oo     0.15
 %define       V_rrd_simple     1.39
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20060714
+Release:      20060730
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz

@@ -34,9 +34,9 @@ Index: bindings/perl-shared/Makefile.PL
  WriteMakefile(
      'NAME'         => 'RRDs',
      'VERSION_FROM' => 'RRDs.pm', # finds $VERSION
-Index: RRDTool-OO-0.14/lib/RRDTool/OO.pm
---- RRDTool-OO-0.14/lib/RRDTool/OO.pm.orig	2005-08-12 07:21:40 +0200
-+++ RRDTool-OO-0.14/lib/RRDTool/OO.pm	2006-05-14 20:59:44 +0200
+Index: RRDTool-OO-0.15/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.15/lib/RRDTool/OO.pm.orig	2005-08-12 07:21:40 +0200
++++ RRDTool-OO-0.15/lib/RRDTool/OO.pm	2006-05-14 20:59:44 +0200
 @@ -5,7 +5,6 @@
  use warnings;
  use Carp;
@@ -63,9 +63,9 @@ Index: RRDTool-OO-0.14/lib/RRDTool/OO.pm
                  "Illegal parameter '$_' in $method()");
          }
      }
-Index: RRDTool-OO-0.14/Makefile.PL
---- RRDTool-OO-0.14/Makefile.PL.orig	2005-08-12 07:45:16 +0200
-+++ RRDTool-OO-0.14/Makefile.PL	2006-05-14 21:01:36 +0200
+Index: RRDTool-OO-0.15/Makefile.PL
+--- RRDTool-OO-0.15/Makefile.PL.orig	2005-08-12 07:45:16 +0200
++++ RRDTool-OO-0.15/Makefile.PL	2006-05-14 21:01:36 +0200
 @@ -2,55 +2,12 @@
  use ExtUtils::MakeMaker;
  use File::Basename;
