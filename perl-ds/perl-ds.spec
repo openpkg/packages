@@ -32,7 +32,9 @@
 %define       V_io_string                  1.08
 %define       V_io_stringy                 2.110
 %define       V_tie_ixhash                 1.21
+%define       V_tree_xpathengine           0.05
 %define       V_tree_dag_node              1.05
+%define       V_tree_dag_node_xpath        0.07
 %define       V_tree_nary                  1.3
 %define       V_tree_simple                1.16
 %define       V_tree_simple_view           0.14
@@ -69,20 +71,22 @@ Source4:      http://www.cpan.org/modules/by-module/Set/Set-Object-%{V_set_objec
 Source5:      http://www.cpan.org/modules/by-module/IO/IO-String-%{V_io_string}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/IO/IO-stringy-%{V_io_stringy}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Tie/Tie-IxHash-%{V_tie_ixhash}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Tree/Tree-DAG_Node-%{V_tree_dag_node}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Tree/Tree-Nary-%{V_tree_nary}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-%{V_tree_simple}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Tree/Tree-Trie-%{V_tree_trie}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Tree/Tree-BPTree-%{V_tree_bptree}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Array/Array-Window-%{V_array_window}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Array/Array-Each-%{V_array_each}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/Scalar/Scalar-List-Utils-%{V_scalar_list_utils}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/List/List-MoreUtils-%{V_list_moreutils}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Heap/Heap-%{V_heap}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/Graph/Graph-%{V_graph}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Graph/Graph-Easy-%{V_graph_easy}.tar.gz
-Source20:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-View-%{V_tree_simple_view}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-VisitorFactory-%{V_tree_simple_visitorfactory}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Tree/Tree-XPathEngine-%{V_tree_xpathengine}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Tree/Tree-DAG_Node-%{V_tree_dag_node}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Tree/Tree-DAG_Node-XPath-%{V_tree_dag_node_xpath}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/Tree/Tree-Nary-%{V_tree_nary}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-%{V_tree_simple}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Tree/Tree-Trie-%{V_tree_trie}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/Tree/Tree-BPTree-%{V_tree_bptree}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/Array/Array-Window-%{V_array_window}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/Array/Array-Each-%{V_array_each}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Scalar/Scalar-List-Utils-%{V_scalar_list_utils}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/List/List-MoreUtils-%{V_list_moreutils}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/Heap/Heap-%{V_heap}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/Graph/Graph-%{V_graph}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Graph/Graph-Easy-%{V_graph_easy}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-View-%{V_tree_simple_view}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-VisitorFactory-%{V_tree_simple_visitorfactory}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -104,7 +108,9 @@ AutoReqProv:  no
     - IO::String (%{V_io_string})
     - IO::stringy (%{V_io_stringy})
     - Tie::IxHash (%{V_tie_ixhash})
+    - Tree::XPathEngine (%{V_tree_xpathengine})
     - Tree::DAG_Node (%{V_tree_dag_node})
+    - Tree::DAG_Node::XPath (%{V_tree_dag_node_xpath})
     - Tree::Nary (%{V_tree_nary})
     - Tree::Simple (%{V_tree_simple})
     - Tree::Simple::View (%{V_tree_simple_view})
@@ -161,10 +167,20 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Tie/
         regex     = Tie-IxHash-(__VER__)\.tar\.gz
     }
+    prog perl-ds:Tree-XPathEngine = {
+        version   = %{V_tree_xpathengine}
+        url       = http://www.cpan.org/modules/by-module/Tree/
+        regex     = Tree-XPathEngine-(__VER__)\.tar\.gz
+    }
     prog perl-ds:Tree-DAG_Node = {
         version   = %{V_tree_dag_node}
         url       = http://www.cpan.org/modules/by-module/Tree/
         regex     = Tree-DAG_Node-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:Tree-DAG_Node-XPath = {
+        version   = %{V_tree_dag_node_xpath}
+        url       = http://www.cpan.org/modules/by-module/Tree/
+        regex     = Tree-DAG_Node-XPath-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-Nary = {
         version   = %{V_tree_nary}0
@@ -256,6 +272,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 19
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
+    %setup -q -T -D -a 23
 
 %build
 
@@ -284,6 +302,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
