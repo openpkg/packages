@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.99.1pre1
-Release:      20060627
+Version:      0.99.2
+Release:      20060731
 
 #   package options
 %option       with_zlib    yes
@@ -43,14 +43,16 @@ Release:      20060627
 %option       with_ssl     yes
 
 #   list of sources
-Source0:      http://www.wireshark.org/download/prerelease/wireshark-%{version}.tar.gz
+Source0:      http://www.wireshark.org/download/src/wireshark-%{version}.tar.gz
 Patch0:       wireshark.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, gtk2, libpcap, gcc, make, perl, sed
-PreReq:       OpenPKG, openpkg >= 20040130, glib2, gtk2, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, sed
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  glib2, gtk2, libpcap, gcrypt
+PreReq:       glib2, gtk2, libpcap, gcrypt
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -85,7 +87,7 @@ AutoReqProv:  no
 %track
     prog wireshark = {
         version   = %{version}
-        url       = http://www.wireshark.org/download/
+        url       = http://www.wireshark.org/download/src/
         regex     = wireshark-(__VER__)\.tar\.(bz2|gz)
     }
 
@@ -115,6 +117,7 @@ AutoReqProv:  no
         --with-glib-prefix=%{l_prefix} \
         --with-gtk-prefix=%{l_prefix} \
         --with-pcap=%{l_prefix} \
+        --with-libgcrypt-prefix=%{l_prefix} \
 %if "%{with_zlib}" == "yes"
         --with-zlib=%{l_prefix} \
 %else
@@ -150,6 +153,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    ln $RPM_BUILD_ROOT%{l_prefix}/bin/wireshark $RPM_BUILD_ROOT%{l_prefix}/bin/ethereal
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
