@@ -173,7 +173,7 @@ AutoReqProv:  no
     prog perl-ds:Tree = {
         version   = %{V_tree}
         url       = http://www.cpan.org/modules/by-module/Tree/
-        regex     = Tree-(__VER__)\.tar\.gz
+        regex     = \bTree-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-XPathEngine = {
         version   = %{V_tree_xpathengine}
