@@ -23,13 +23,17 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.8.8
-%define       V_devel_callstack          0.19
-%define       V_devel_stacktrace         1.13
-%define       V_devel_size               0.64
-%define       V_devel_size_report        0.10
-%define       V_devel_trace              0.10
-%define       V_devel_dumpvar            0.02
+%define       V_perl                            5.8.8
+%define       V_devel_callstack                 0.19
+%define       V_devel_stacktrace                1.13
+%define       V_devel_size                      0.64
+%define       V_devel_size_report               0.10
+%define       V_devel_trace                     0.10
+%define       V_devel_dumpvar                   0.02
+%define       V_data_treedumper                 0.31
+%define       V_data_treedumper_oo              0.07
+%define       V_data_treedumper_renderer_ascii  0.03
+%define       V_data_treedumper_renderer_dhtml  0.07
 
 #   package information
 Name:         perl-devel
@@ -42,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060401
+Release:      20060731
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Devel/Devel-CallStack-%{V_devel_callstack}.tar.gz
@@ -51,12 +55,18 @@ Source2:      http://www.cpan.org/modules/by-module/Devel/Devel-Size-%{V_devel_s
 Source3:      http://www.cpan.org/modules/by-module/Devel/Devel-Size-Report-%{V_devel_size_report}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Devel/Devel-Trace-%{V_devel_trace}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Devel/Devel-Dumpvar-%{V_devel_dumpvar}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-%{V_data_treedumper}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-OO-%{V_data_treedumper_oo}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-ASCII-%{V_data_treedumper_renderer_ascii}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-DHTML-%{V_data_treedumper_renderer_dhtml}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  perl-term
+PreReq:       perl-term
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +78,10 @@ AutoReqProv:  no
     - Devel::Size::Report (%{V_devel_size_report})
     - Devel::Trace (%{V_devel_trace})
     - Devel::Dumpvar (%{V_devel_dumpvar})
+    - Data::TreeDumper (%{V_data_treedumper})
+    - Data::TreeDumper::OO (%{V_data_treedumper_oo})
+    - Data::TreeDumper::Renderer::ASCII (%{V_data_treedumper_renderer_ascii})
+    - Data::TreeDumper::Renderer::DHTML (%{V_data_treedumper_renderer_dhtml})
 
 %track
     prog perl-devel:Devel-CallStack = {
@@ -100,6 +114,26 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Devel/
         regex     = Devel-Dumpvar-(__VER__)\.tar\.gz
     }
+    prog perl-devel:Data-TreeDumper = {
+        version   = %{V_data_treedumper}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-TreeDumper-(__VER__)\.tar\.gz
+    }
+    prog perl-devel:Data-TreeDumper-OO = {
+        version   = %{V_data_treedumper_oo}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-TreeDumper-OO-(__VER__)\.tar\.gz
+    }
+    prog perl-devel:Data-TreeDumper-Renderer-ASCII = {
+        version   = %{V_data_treedumper_renderer_ascii}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-TreeDumper-Renderer-ASCII-(__VER__)\.tar\.gz
+    }
+    prog perl-devel:Data-TreeDumper-Renderer-DHTML = {
+        version   = %{V_data_treedumper_renderer_dhtml}
+        url       = http://www.cpan.org/modules/by-module/Data/
+        regex     = Data-TreeDumper-Renderer-DHTML-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -108,6 +142,10 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
 
 %build
 
@@ -120,6 +158,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE5}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
