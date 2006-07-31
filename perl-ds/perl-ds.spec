@@ -32,6 +32,7 @@
 %define       V_io_string                  1.08
 %define       V_io_stringy                 2.110
 %define       V_tie_ixhash                 1.21
+%define       V_tree                       1.00
 %define       V_tree_xpathengine           0.05
 %define       V_tree_dag_node              1.05
 %define       V_tree_dag_node_xpath        0.07
@@ -87,6 +88,7 @@ Source20:     http://www.cpan.org/modules/by-module/Graph/Graph-%{V_graph}.tar.g
 Source21:     http://www.cpan.org/modules/by-module/Graph/Graph-Easy-%{V_graph_easy}.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-View-%{V_tree_simple_view}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Tree/Tree-Simple-VisitorFactory-%{V_tree_simple_visitorfactory}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/Tree/Tree-%{V_tree}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -108,6 +110,7 @@ AutoReqProv:  no
     - IO::String (%{V_io_string})
     - IO::stringy (%{V_io_stringy})
     - Tie::IxHash (%{V_tie_ixhash})
+    - Tree (%{V_tree})
     - Tree::XPathEngine (%{V_tree_xpathengine})
     - Tree::DAG_Node (%{V_tree_dag_node})
     - Tree::DAG_Node::XPath (%{V_tree_dag_node_xpath})
@@ -166,6 +169,11 @@ AutoReqProv:  no
         version   = %{V_tie_ixhash}
         url       = http://www.cpan.org/modules/by-module/Tie/
         regex     = Tie-IxHash-(__VER__)\.tar\.gz
+    }
+    prog perl-ds:Tree = {
+        version   = %{V_tree}
+        url       = http://www.cpan.org/modules/by-module/Tree/
+        regex     = Tree-(__VER__)\.tar\.gz
     }
     prog perl-ds:Tree-XPathEngine = {
         version   = %{V_tree_xpathengine}
@@ -274,6 +282,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
     %setup -q -T -D -a 23
+    %setup -q -T -D -a 24
 
 %build
 
@@ -304,6 +313,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE24} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
