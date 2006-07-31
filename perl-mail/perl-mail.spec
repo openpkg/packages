@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl                    5.8.8
-%define       V_mail_box                2.065
+%define       V_mail_box                2.066
 %define       V_mail_imapclient         2.2.9
 %define       V_mail_mbox_messageparser 1.4004
 %define       V_mail_mboxparser         0.55
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060729
+Release:      20060731
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
