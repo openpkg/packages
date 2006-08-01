@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.62
-Release:      20060522
+Version:      4.63
+Release:      20060801
 
 #   package options
 %option       with_auth_cram_md5  no
