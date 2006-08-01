@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      1.4.4
-Release:      20060625
+Version:      1.4.5
+Release:      20060801
 
 #   package options
 %option       with_curl  no
