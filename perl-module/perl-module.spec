@@ -35,7 +35,7 @@
 %define       V_extutils_makemaker    6.30
 %define       V_module_scandeps       0.62
 %define       V_module_build          0.2805
-%define       V_module_corelist       2.05
+%define       V_module_corelist       2.06
 %define       V_module_info           0.290
 %define       V_module_locate         1.7
 %define       V_cpan                  1.87
@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060801
+Release:      20060802
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
