@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  2.2
-%define       V_minor  2
+%define       V_minor  3
 %define       V_perl   1.6
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060615
+Release:      20060803
 
 #   package options
 %option       with_perl  no
