@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_js                      1.6.20060731
+%define       V_js                      1.6.20060803
 %define       V_javascript              0.55
 %define       V_javascript_spidermonkey 0.17
 %define       V_javascript_squish       0.05
@@ -41,10 +41,11 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060731
+Release:      20060803
 
 #   package options
 %option       with_file        yes
+%option       with_dso         yes
 %option       with_perl        no
 %option       with_editline    no
 
@@ -143,6 +144,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_file}" != "yes"
           --without-file \
+%endif
+%if "%{with_dso}" == "yes"
+          --with-dso \
 %endif
           --disable-shared
       %{l_make} %{l_mflags}
