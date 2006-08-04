@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      394
-Release:      20051204
+Release:      20060804
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
