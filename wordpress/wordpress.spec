@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      2.0.3
-Release:      20060603
+Version:      2.0.4
+Release:      20060805
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz
