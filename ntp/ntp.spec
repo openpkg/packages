@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        CORE
 Group:        Network
 License:      BSD-style
-Version:      4.2.2
-Release:      20060607
+Version:      4.2.2p2
+Release:      20060805
 
 #   package options
 %option       with_fsl     yes
@@ -47,6 +47,7 @@ Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
+Patch0:       ntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,12 +82,13 @@ AutoReqProv:  no
     prog ntp = {
         version   = %{version}
         url       = ftp://ftp.udel.edu/pub/ntp/ntp4/
-        regex     = ntp-(stable-)?(\d+\.\d+\.[0-6]?[0-9][a-z]?(-rc\d+)?)\.tar\.gz
+        regex     = ntp-(\d+\.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure program
