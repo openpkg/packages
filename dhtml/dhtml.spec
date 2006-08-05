@@ -57,7 +57,7 @@
 %define       V_yui                      0.11.2
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
-%define       V_spry                     P1_05-11
+%define       V_spry                     P1_2_07-13
 %define       V_dojo                     0.3.1
 %define       V_mochikit                 1.3.1
 %define       V_ffjs                     1.01
@@ -72,8 +72,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060729
-Release:      20060729
+Version:      20060805
+Release:      20060805
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -493,7 +493,7 @@ AutoReqProv:  no
         ajaxslt-%{V_ajaxslt}/xslt.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ajaxslt/
     %{l_shtool} install -c -m 644 \
-        Spry_%{V_spry}/includes/*.js \
+        Spry_*/includes/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/spry/
     cp -rp dojo-%{V_dojo}-ajax/src \
         dojo-%{V_dojo}-ajax/dojo.js \
