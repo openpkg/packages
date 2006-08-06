@@ -28,9 +28,10 @@
 %define       V_python         2.4
 %define       V_pysqlite_major 2.3
 %define       V_pysqlite       2.3.2
-%define       V_psycopg2       2.0.2
+%define       V_psycopg2       2.0.4
 %define       V_dcoracle2      1.2
 %define       V_mysql_python   1.2.1_p2
+%define       V_cx_oracle      4.2
 
 #   package information
 Name:         python-db
@@ -43,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060705
+Release:      20060806
 
 #   package options
 %option       with_sqlite     yes
@@ -56,6 +57,7 @@ Source0:      http://initd.org/pub/software/pysqlite/releases/%{V_pysqlite_major
 Source1:      http://initd.org/pub/software/psycopg/psycopg2-%{V_psycopg2}.tar.gz
 Source2:      http://www.zope.org/Members/matt/dco2/%{V_dcoracle2}/DCOracle2-%{V_dcoracle2}.tgz
 Source3:      http://switch.dl.sourceforge.net/mysql-python/MySQL-python-%{V_mysql_python}.tar.gz
+Source4:      http://switch.dl.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
 Patch0:       python-db.patch
 
 #   build information
@@ -112,12 +114,18 @@ AutoReqProv:  no
         url       = http://www.zope.org/Members/matt/dco2/
         regex     = DCOracle2-(\d+\.[\d\.]+)\.tgz
     }
+    prog python-db:cx_oracle = {
+        version   = %{V_cx_oracle}
+        url       = http://prdownloads.sourceforge.net/cx-oracle/
+        regex     = cx_Oracle-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
     %patch -p0
 
 %build
@@ -141,7 +149,7 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 %if "%{with_oracle}" == "yes"
-    ( cd DCOracle2-%{V_dcoracle2}
+    ( cd DCOracle2
       %{l_shtool} subst \
           -e 's;^\(PYTHON=\).*$;\1 %{l_prefix}/bin/python;' \
           Makefile
@@ -149,6 +157,14 @@ AutoReqProv:  no
       export ORACLE_HOME
       %{l_prefix}/bin/python setup.py build
       MAKE="%{l_make}" %{l_make} %{l_mflags -O} DCOracle2/dco2.so
+    ) || exit $?
+    ( cd cx_Oracle-%{V_cx_oracle}
+      %{l_shtool} subst \
+          -e 's;^\(PYTHON=\).*$;\1 %{l_prefix}/bin/python;' \
+          Makefile
+      ORACLE_HOME="`%{l_rc} --query oracle_home`"
+      export ORACLE_HOME
+      %{l_prefix}/bin/python setup.py build
     ) || exit $?
 %endif
 
@@ -182,7 +198,15 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 %if "%{with_oracle}" == "yes"
-    ( cd DCOracle2-%{V_dcoracle2}
+    ( cd DCOracle2
+      ORACLE_HOME="`%{l_rc} --query oracle_home`"
+      export ORACLE_HOME
+      %{l_prefix}/bin/python setup.py install \
+          --skip-build \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd cx_Oracle-%{V_cx_oracle}
       ORACLE_HOME="`%{l_rc} --query oracle_home`"
       export ORACLE_HOME
       %{l_prefix}/bin/python setup.py install \
