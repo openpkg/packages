@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20060619
+Release:      20060806
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2
@@ -51,8 +51,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  glib2 >= %{V_glib_major}
 PreReq:       glib2 >= %{V_glib_major}
-BuildPreReq:  gettext, libiconv, freetype, fontconfig, xft, cairo >= 0.9.2-20050820
-PreReq:       gettext, libiconv, freetype, fontconfig, xft, cairo >= 0.9.2-20050820
+BuildPreReq:  gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.2
+PreReq:       gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,9 +66,7 @@ AutoReqProv:  no
 %track
     prog pango = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.1?[024678])
-        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        url       = ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/
         regex     = pango-(__VER__)\.tar\.(gz|bz2)
     }
 
