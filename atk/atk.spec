@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20051201
+Release:      20060806
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2
@@ -63,9 +63,7 @@ AutoReqProv:  no
 %track
     prog atk = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[2468])
-        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        url       = ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/
         regex     = atk-(__VER__)\.tar\.(gz|bz2)
     }
 
