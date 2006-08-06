@@ -1,11 +1,11 @@
 Index: sntp/Makefile.in
---- sntp/Makefile.in.orig	2006-07-09 13:05:54 +0200
-+++ sntp/Makefile.in	2006-08-05 15:35:05 +0200
-@@ -66,7 +66,7 @@
+--- sntp/Makefile.in.orig	2006-08-05 21:47:44 +0200
++++ sntp/Makefile.in	2006-08-06 10:52:19 +0200
+@@ -68,7 +68,7 @@
  	timing.$(OBJEXT) unix.$(OBJEXT) $(am__objects_1)
  sntp_OBJECTS = $(am_sntp_OBJECTS)
  sntp_LDADD = $(LDADD)
--DEFAULT_INCLUDES = -I. -I$(srcdir)
+-DEFAULT_INCLUDES = -I. -I$(srcdir) -I.
 +DEFAULT_INCLUDES = -I. -I$(srcdir) -I..
  depcomp = $(SHELL) $(top_srcdir)/depcomp
  am__depfiles_maybe = depfiles
