@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.0.10.1
-Release:      20060524
+Version:      0.0.11
+Release:      20060807
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2
