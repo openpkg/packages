@@ -24,7 +24,7 @@
 
 #   package component versions
 %define       V_php                     4.4.3
-%define       V_php_hardened            4.4.3-0.4.12
+%define       V_php_hardened            4.4.3-0.4.13
 
 #   package information
 Name:         php4
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060804
+Release:      20060807
 
 #   package options
 %option       with_bc                   no
