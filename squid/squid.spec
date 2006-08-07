@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20060731
+Release:      20060807
 
 #   package options
 %option       with_fsl   yes
@@ -131,7 +131,9 @@ AutoReqProv:  no
         --enable-cache-digests \
         --enable-forw-via-db \
         --enable-useragent-log \
-        --enable-delay-pools
+        --enable-delay-pools \
+        --enable-x-accelerator-vary \
+        --enable-follow-x-forwarded-for
 
     #   build package
     %{l_make} %{l_mflags}
