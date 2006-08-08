@@ -23,6 +23,7 @@
 ##
 
 #   package version
+%define       V_dhtml                    20060808
 %define       V_prototype                1.4.0
 %define       V_prototype_snap           1.4.20051216
 %define       V_scriptaculous            1.6.1
@@ -60,7 +61,7 @@
 %define       V_spry                     P1_2_07-13
 %define       V_dojo                     0.3.1
 %define       V_mochikit                 1.3.1
-%define       V_ffjs                     1.01
+%define       V_ffjs                     1.02
 
 #   package information
 Name:         dhtml
@@ -72,8 +73,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20060805
-Release:      20060805
+Version:      %{V_dhtml}
+Release:      20060808
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
