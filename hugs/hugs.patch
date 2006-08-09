@@ -1,0 +1,31 @@
+Index: src/interns.c
+--- src/interns.c.orig	2003-11-19 22:49:48 +0100
++++ src/interns.c	2006-08-09 20:44:10 +0200
+@@ -21,8 +21,8 @@
+ 
+ static Void linkInternals Args((Void));
+ 
+-static Name nameLeft;			/* standard data constructors      */
+-static Name nameRight;			
++Name nameLeft;			/* standard data constructors      */
++Name nameRight;			
+ 
+ static Void local internalControl Args((Int));
+ static Void local internalControl(what)
+Index: libraries/Makefile.in
+--- libraries/Makefile.in.orig	2006-05-15 15:55:11 +0200
++++ libraries/Makefile.in	2006-08-09 21:29:42 +0200
+@@ -158,10 +158,10 @@
+ 	(echo '#! /bin/sh'; \
+ 	 echo 'runhugs $(hugsdir)/programs/cpphs/Main.hs "$$@"') >$(DESTDIR)$(bindir)/cpphs-hugs
+ 	chmod 755 $(DESTDIR)$(bindir)/cpphs-hugs
+-	$(INSTALL) -d $(DESTDIR)$(datadir)/hsc2hs-0.66
+-	$(INSTALL) -c -m 0644 ../hsc2hs/template-hsc.h $(DESTDIR)$(datadir)/hsc2hs-0.66/template-hsc.h
++	$(INSTALL) -d $(DESTDIR)$(hugsdir)/programs/hsc2hs
++	$(INSTALL) -c -m 0644 ../hsc2hs/template-hsc.h $(DESTDIR)$(hugsdir)/hsc2hs/template-hsc.h
+ 	(echo '#! /bin/sh'; \
+-	 echo 'runhugs -98 $(hugsdir)/programs/hsc2hs/Main.hs -I$(hugsdir)/include "$$@"') >$(DESTDIR)$(bindir)/hsc2hs-hugs
++	 echo 'runhugs -98 $(hugsdir)/programs/hsc2hs/Main.hs -I$(hugsdir)/include -t$(hugsdir)/hsc2hs/template-hsc.h "$$@"') >$(DESTDIR)$(bindir)/hsc2hs-hugs
+ 	chmod 755 $(DESTDIR)$(bindir)/hsc2hs-hugs
+ 
+ LibStatus: $(BUILD_DIR)/.stamp
