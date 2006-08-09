@@ -2,8 +2,12 @@
 2006
 ====
 
+20060808 make "openpkg uuid update" processing more robust by detecting empty UUID_REGISTRY
+20060808 upgrade to openpkg-registry 0.7.2 improve user visible error handling
+20060808 upgrade to openpkg-registry 0.7.1 (server changes only)
+20060808 upgrade to openpkg-registry 0.7.0 link feature
 20060807 upgrade to cURL 7.15.5
-20060803 upgrade to openpkg-registry 0.6.5
+20060803 upgrade to openpkg-registry 0.6.4, 0.6.5 (server changes only)
 20060801 upgrade to OSSP uuid 1.5.1
 20060728 upgrade to OSSP uuid 1.5.0
 
