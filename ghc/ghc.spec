@@ -24,8 +24,8 @@
 
 #   package version
 %define       V_source   6.4.2
-%define       V_boot_bsd 6.4.1
-%define       V_boot_lnx 6.4.1
+%define       V_boot_bsd 6.4.2
+%define       V_boot_lnx 6.4.2
 %define       V_boot_sol 6.4.1
 
 #   package information
@@ -39,11 +39,11 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20060418
+Release:      20060809
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2
-Source1:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd5-boot.tar.bz2
+Source1:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd6-boot.tar.bz2
 Source2:      http://haskell.org/ghc/dist/%{V_boot_lnx}/ghc-%{V_boot_lnx}-i386-unknown-linux.tar.bz2
 Source3:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-2005-09-17-sparc-sun-solaris2.tar.bz2
 Patch0:       ghc.patch
