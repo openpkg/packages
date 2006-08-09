@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
-Version:      1.2.0
-Release:      20060715
+Version:      1.2.2
+Release:      20060809
 
 #   package options
 %option       with_pdf   yes
