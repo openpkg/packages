@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compression
 License:      LGPL
-Version:      0.13.45
-Release:      20060524
+Version:      0.13.47
+Release:      20060809
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog zziplib = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/zziplib/
-        regex     = zziplib-(__VER__)\.tar\.bz2
+        regex     = zziplib-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
