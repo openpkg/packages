@@ -164,7 +164,7 @@ do_reset () {
 #   Update UUIDs
 do_update () {
     #   update registry UUID
-    if [ ".$UUID_REGISTRY" = ".$UUID_NIL" ]; then
+    if [ ".$UUID_REGISTRY" = ".$UUID_NIL" -o ".$UUID_REGISTRY" = . ]; then
         opt=""
         if [ ".$opt_m" = .yes ]; then
             opt="-m"
