@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      MIT/X11-style
 Version:      1.5.1
-Release:      20060731
+Release:      20060810
 
 #   package options
 %option       with_dce   no
@@ -102,6 +102,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_dce}" == "yes"
         --with-dce \
 %endif
