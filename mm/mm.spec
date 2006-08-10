@@ -74,13 +74,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared \
         --enable-batch
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
