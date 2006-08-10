@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.15.5
-Release:      20060807
+Release:      20060810
 
 #   package options
 %option       with_ssl   yes
@@ -102,6 +102,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
         --with-ca-bundle=%{l_prefix}/etc/curl/ca-bundle.crt \

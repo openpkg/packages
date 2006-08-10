@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.88.4
-Release:      20060809
+Release:      20060810
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/clamav \
         --with-zlib=%{l_prefix} \
         --with-libcurl \

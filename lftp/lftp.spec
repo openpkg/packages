@@ -74,6 +74,7 @@ AutoReqProv:  no
     ./configure \
         --srcdir=$srcdir \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lftp \
         --without-included-readline \
         --with-openssl=%{l_prefix} \

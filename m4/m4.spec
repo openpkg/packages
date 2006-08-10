@@ -33,11 +33,10 @@ Class:        CORE
 Group:        Language
 License:      GPL
 Version:      1.4.5
-Release:      20060716
+Release:      20060810
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
-Source1:      m4.1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +69,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --disable-nls
 
     #   build package
@@ -79,15 +79,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   install package
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-
-    #   install local manual page
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE m4.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   provide alternative GNU names
     ln  $RPM_BUILD_ROOT%{l_prefix}/bin/m4 \
