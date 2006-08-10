@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      LGPL
-Version:      2.0.6
-Release:      20060310
+Version:      2.0.7
+Release:      20060810
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz
