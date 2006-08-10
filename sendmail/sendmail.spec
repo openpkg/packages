@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      8.13.7
-Release:      20060619
+Version:      8.13.8
+Release:      20060810
 
 #   package options
 %option       with_fsl       yes
@@ -52,8 +52,6 @@ Source2:      cf.tar
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
 Patch0:       sendmail.patch
-Patch1:       http://www.sendmail.org/patches/queue.c.20060614
-Patch2:       http://www.sendmail.org/patches/main.c.DaemonPid.p0
 
 #   build information
 Prefix:       %{l_prefix}
@@ -105,7 +103,6 @@ Conflicts:    exim, postfix, ssmtp
     %setup -q
     %setup -q -T -D -a 1
     %patch -p0
-    %patch -p0 -d sendmail -P 1 2
 
     #   make install process unprivileged
     %{l_shtool} subst \
