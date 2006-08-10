@@ -61,7 +61,7 @@
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
-%restart -p 400 -u @l_rusr@
+%restart -p 400 -u @l_susr@
     rcService mysql enable yes || exit 0
     rcService mysql active no  && exit 0
     rc mysql stop start
