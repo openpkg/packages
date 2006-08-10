@@ -33,14 +33,15 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.3.25
-Release:      20060804
+Release:      20060810
 
 #   package options
-%option       with_fsl   yes
-%option       with_crypt yes
-%option       with_sasl  no
-%option       with_perl  no
-%option       with_odbc  no
+%option       with_fsl      yes
+%option       with_crypt    yes
+%option       with_overlays yes
+%option       with_sasl     no
+%option       with_perl     no
+%option       with_odbc     no
 
 #   list of sources
 Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
@@ -117,7 +118,6 @@ AutoReqProv:  no
     ARGS="$ARGS --enable-dnssrv"
     ARGS="$ARGS --enable-null"
     ARGS="$ARGS --enable-shell"
-    ARGS="$ARGS --with-dyngroup"
     ARGS="$ARGS --with-proxycache"
     ARGS="$ARGS --enable-slurpd"
 
@@ -131,6 +131,11 @@ AutoReqProv:  no
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pth-config --ldflags`"
     LIBS="`%{l_prefix}/bin/pth-config --libs` $LIBS"
     ARGS="$ARGS --with-threads=pth"
+
+    #   configuration: optional overlay support
+%if "%{with_overlays}" == "yes"
+    ARGS="$ARGS --enable-overlays=yes"
+%endif
 
     #   configuration: optional SASL support
 %if "%{with_sasl}" == "yes"
