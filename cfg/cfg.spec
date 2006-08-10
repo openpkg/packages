@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT-style
-Version:      0.9.10
-Release:      20051003
+Version:      0.9.11
+Release:      20060810
 
 #   package options
 %option       with_perl no
@@ -83,6 +83,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags}
 %if "%{with_perl}" == "yes"
