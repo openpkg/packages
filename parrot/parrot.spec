@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.4.5
-Release:      20060620
+Version:      0.4.6
+Release:      20060811
 
 #   list of sources
-Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/L/LT/LTOETSCH/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/C/CH/CHIPS/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.cpan.org/pub/CPAN/authors/id/L/LT/LTOETSCH/
+        url       = ftp://ftp.cpan.org/pub/CPAN/authors/id/C/CH/CHIPS/
         regex     = parrot-(__VER__)\.tar\.gz
     }
 
