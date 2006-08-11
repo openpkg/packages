@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060809
+%define       V_openpkg  20060811
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -56,6 +56,7 @@
 %define       V_registry 0.7.2
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8b
+%define       V_tools    0.8.66
 
 #   package information
 Name:         openpkg
@@ -135,7 +136,7 @@ Source60:     uuid.8
 Source61:     uuid.pod
 Source62:     uuid.sh
 Source63:     ftp://ftp.openpkg.org/sources/CPY/openpkg-registry/openpkg-registry-%{V_registry}.tar.gz
-Source64:     build.sh
+Source64:     ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{V_tools}.tar.gz
 Source65:     ftp://ftp.openpkg.org/sources/CPY/perl/perl-%{V_perl}-mini.tar.gz
 Source66:     ftp://ftp.openssl.org/source/openssl-%{V_openssl}.tar.gz
 Source67:     perl.patch
@@ -249,6 +250,11 @@ Provides:     OpenPKG
         version   = %{V_openssl}
         url       = ftp://ftp.openssl.org/source/
         regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
+    }
+    prog openpkg:openpkg-tools = {
+        version   = %{V_tools}
+        url       = ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/
+        regex     = openpkg-tools-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -573,6 +579,7 @@ Provides:     OpenPKG
     ${l_gzip} -dc `SOURCE openpkg-registry-%{V_registry}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE perl-%{V_perl}-mini.tar.gz`    | ${l_tar} xf - 2>/dev/null || true
     ${l_gzip} -dc `SOURCE openssl-%{V_openssl}.tar.gz`   | ${l_tar} xf - 2>/dev/null || true
+    ${l_gzip} -dc `SOURCE openpkg-tools-%{V_tools}.tar.gz` | ${l_tar} xf - 2>/dev/null || true
 
     #   update config.guess/config.sub
     for dir in rpm-%{V_rpm} rpm-%{V_rpm}/popt beecrypt-%{V_beecrypt} \
@@ -1121,6 +1128,13 @@ Provides:     OpenPKG
       cp register.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/register.8
     ) || exit $?
 
+    #   install OpenPKG Tool Chain command subset
+    ( cd openpkg-tools-%{V_tools}
+      cp cmd/build.pl $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.pl
+      chmod 644 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.pl
+      cp cmd/build.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.8
+    ) || exit $?
+
     #   install RPM extension
     ( cd rpm-%{V_rpm}
       cp file/file $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/file
@@ -1195,9 +1209,6 @@ Provides:     OpenPKG
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE install.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/install
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/install
-    sed -e "s;@l_prefix@;%{l_prefix};g" \
-        <`SOURCE build.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build
     sed -e "s;@l_prefix@;%{l_prefix};g" \
         <`SOURCE man.sh` >$RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/man
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/man
@@ -1422,7 +1433,8 @@ Provides:     OpenPKG
     %{l_prefix}/libexec/openpkg/uuid
     %{l_prefix}/libexec/openpkg/uuid.8
     %{l_prefix}/libexec/openpkg/man
-    %{l_prefix}/libexec/openpkg/build
+    %{l_prefix}/libexec/openpkg/build.pl
+    %{l_prefix}/libexec/openpkg/build.8
     %{l_prefix}/libexec/openpkg/install
     %{l_prefix}/libexec/openpkg/lsync
     %{l_prefix}/libexec/openpkg/lsync.8

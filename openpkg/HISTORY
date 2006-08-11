@@ -2,6 +2,8 @@
 2006
 ====
 
+20060811 let old "openpkg install" command use the "openpkg build" command
+20060811 replace "openpkg build" wrapper with a copy of the real "openpkg build" command
 20060808 make "openpkg uuid update" processing more robust by detecting empty UUID_REGISTRY
 20060808 upgrade to openpkg-registry 0.7.2 improve user visible error handling
 20060808 upgrade to openpkg-registry 0.7.1 (server changes only)
