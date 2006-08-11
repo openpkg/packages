@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.65
-Release:      20060728
+Version:      0.8.66
+Release:      20060811
 
 #   package options
 %option       with_bf        no
@@ -74,7 +74,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools \
         $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg-tools
-    cp -r cmd/* $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools/ || true
+    cp -r cmd/*.pl $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools/ || true
+    cp -r cmd/*.sh $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg-tools/ || true
     cp -r api/* $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg-tools/     || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
