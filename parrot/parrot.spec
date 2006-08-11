@@ -35,6 +35,9 @@ License:      Artistic/GPL
 Version:      0.4.6
 Release:      20060811
 
+#   package options
+%option       with_icu  no
+
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/C/CH/CHIPS/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
@@ -44,8 +47,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, flex, bison, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gmp, icu
-PreReq:       gmp, icu
+BuildPreReq:  gmp
+PreReq:       gmp
+%if "%{with_icu}" == "yes"
+BuildPreReq:  icu
+PreReq:       icu
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +75,11 @@ AutoReqProv:  no
 %build
     #   configure program
     %{l_prefix}/bin/perl Configure.pl \
+%if "%{with_icu}" == "yes"
         --icu-config=%{l_prefix}/bin/icu-config \
+%else
+        --without-icu \
+%endif
         --debugging=0 \
         --optimize \
         --cc="%{l_cc}" \
