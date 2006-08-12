@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 0.51
-%define       V_minor 1.1
+%define       V_major 0.52
+%define       V_minor 0.0
 
 #   package information
 Name:         data-isocodes
@@ -37,15 +37,15 @@ Class:        EVAL
 Group:        Data
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20060618
+Release:      20060812
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_major}-%{V_minor}.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_major}.orig.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog data-isocodes = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{V_major}
         url       = http://ftp.debian.org/debian/pool/main/i/iso-codes/
         regex     = iso-codes_(__VER__)(\.orig)?\.tar\.gz
     }
@@ -69,6 +69,10 @@ AutoReqProv:  no
     %setup -q -n iso-codes-%{V_major}
 
 %build
+    ( cd iso_3166
+      python iso3166tab.py <iso_3166.xml | LC_ALL=C sort >iso_3166.tab
+      python iso3166tab.py <iso_3166_2/iso_3166_2.xml | LC_ALL=C sort >iso_3166_2/iso_3166_2.tab
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
