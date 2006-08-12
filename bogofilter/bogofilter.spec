@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      1.0.3
-Release:      20060710
+Release:      20060812
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
@@ -58,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog bogofilter = {
+        comment   = "1.1.0: development version and cannot be downloaded, too"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/bogofilter/
         regex     = bogofilter-(__VER__)\.tar\.gz
