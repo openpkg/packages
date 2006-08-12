@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Misc
 License:      Open Source
-Version:      1.2
-Release:      20060524
+Version:      2.0.0
+Release:      20060812
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
     prog lcal = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/pcal/
-        regex     = lcal-(__VER__)\.tar\.gz
+        regex     = lcal-(__VER__)\.(tgz|tar\.gz)
     }
 
 %prep
