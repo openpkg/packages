@@ -30,6 +30,7 @@
 %define       V_postscript_simple       0.07
 %define       V_postscript_simple_table 1.02
 %define       V_graph_easy              0.46
+%define       V_graph_easy_as_svg       0.18
 
 #   package information
 Name:         perl-gfx
@@ -51,6 +52,7 @@ Source2:      http://www.cpan.org/modules/by-module/PostScript/PostScript-%{V_po
 Source3:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-%{V_postscript_simple}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/PostScript/PostScript-Simple-Table-%{V_postscript_simple_table}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Graph/Graph-Easy-%{V_graph_easy}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Graph/Graph-Easy-As_svg-%{V_graph_easy_as_svg}.tar.gz
 Patch0:       perl-gfx.patch
 
 #   build information
@@ -71,6 +73,7 @@ AutoReqProv:  no
     - Postscript::Simple (%{V_postscript_simple})
     - Postscript::Simple::Table (%{V_postscript_simple_table})
     - Graph::Easy (%{V_graph_easy})
+    - Graph::Easy::As_svg (%{V_graph_easy_as_svg})
 
 %track
     prog perl-gfx:Image-Info = {
@@ -103,6 +106,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Graph/
         regex     = Graph-Easy-(__VER__)\.tar\.gz
     }
+    prog perl-gfx:Graph-Easy-As-SVG = {
+        version   = %{V_graph_easy_as_svg}
+        url       = http://www.cpan.org/modules/by-module/Graph/
+        regex     = Graph-Easy-As_svg-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -111,6 +119,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
     %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
@@ -127,6 +136,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE5} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
