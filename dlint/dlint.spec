@@ -25,7 +25,7 @@
 #   package information
 Name:         dlint
 Summary:      DNS Zone Verification Utility
-URL:          http://www.domtools.com/dns/dlint.shtml
+URL:          http://www.domtools.com/
 Vendor:       Paul A. Balyoz
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.0
-Release:      20060514
+Release:      20060814
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz
@@ -54,9 +54,8 @@ AutoReqProv:  no
 
 %track
     prog dlint = {
-        comment   = "rse: domtools.com is no longer active?"
         version   = %{version}
-        url       = http://www.domtools.com/pub/
+        url       = http://www.domtools.com/
         regex     = dlint(__VER__)\.tar\.gz
     }
 
