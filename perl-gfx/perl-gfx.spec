@@ -29,7 +29,7 @@
 %define       V_postscript              0.06
 %define       V_postscript_simple       0.07
 %define       V_postscript_simple_table 1.02
-%define       V_graph_easy              0.45
+%define       V_graph_easy              0.46
 
 #   package information
 Name:         perl-gfx
