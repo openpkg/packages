@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compression
 License:      Public Domain
 Version:      4.2.4
-Release:      20060812
+Release:      20060814
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/utils/compress/ncompress-%{version}.tar.Z
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog ncompress = {
         version   = %{version}
         url       = ftp://ftp.ibiblio.org/pub/linux/utils/compress/
-        regex     = ncompress-(__VER__)\.tar\.gz
+        regex     = ncompress-(__VER__)\.tar\.Z
     }
 
 %prep
