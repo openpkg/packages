@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      3.7
-Release:      20051007
+Version:      4.0
+Release:      20060814
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2
