@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Compression
 License:      BSD-style
-Version:      1.51
-Release:      20051028
+Version:      1.6
+Release:      20060814
 
 #   list of sources
 Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
