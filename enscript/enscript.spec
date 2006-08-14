@@ -25,7 +25,7 @@
 #   package information
 Name:         enscript
 Summary:      ASCII to PostScript Converter
-URL:          http://people.ssh.fi/mtr/genscript/
+URL:          http://www.codento.com/people/mtr/genscript/
 Vendor:       Markku Rossi
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Converter
 License:      GPL
 Version:      1.6.3
-Release:      20050315
+Release:      20060814
 
 #   list of sources
-Source0:      http://people.ssh.fi/mtr/genscript/enscript-%{version}.tar.gz
+Source0:      http://www.codento.com/people/mtr/genscript/enscript-%{version}.tar.gz
 Patch0:       enscript.patch
 
 #   build information
@@ -57,9 +57,9 @@ AutoReqProv:  no
 
 %track
     prog enscript = {
-        comment   = "rse: 1.6.4 slightly broken"
+        comment   = "rse: 1.6.4 is beta and slightly broken"
         version   = %{version}
-        url       = http://people.ssh.fi/mtr/genscript/
+        url       = http://www.codento.com/people/mtr/genscript/
         regex     = enscript-(\d+\.6\.[5-9]|\d+\.[7-9]\.\d+)\.tar\.gz
     }
 
