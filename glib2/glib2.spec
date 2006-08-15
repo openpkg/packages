@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20060808
+Release:      20060815
 
 #   package options
 %option       with_threads  yes
@@ -58,10 +58,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    GLib is the low-level core library that forms the basis of Gtk+. It
-    provides data structure handling for C, portability wrappers, and
-    interfaces for such runtime functionality as an event loop, threads,
-    dynamic loading, and an object system.
+    GLib is the low-level core library that originally was split out
+    from Gtk+. It provides data structure handling for C, portability
+    wrappers, and interfaces for such runtime functionality as an event
+    loop, threads, dynamic loading, and an object system.
 
 %track
     prog glib2 = {
