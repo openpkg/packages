@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      2.0.4
-Release:      20060805
+Release:      20060815
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz
