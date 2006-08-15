@@ -32,7 +32,7 @@
 %status -u @l_susr@ -o
     mysql_usable="unknown"
     mysql_active="no"
-    @l_prefix@/bin/mysqladmin \
+    HOME=@l_prefix@/etc/mysql @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
         ping >/dev/null 2>&1 && mysql_active="yes"
     if [ $mysql_active = "no" -a -f $mysql_pid_file ] ; then
