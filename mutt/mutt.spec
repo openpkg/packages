@@ -22,9 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: sidebar patch broken after recent upgrade
+
 #   package version
-%define       V_mutt                  1.5.12
-%define       V_mutt_patches          1.5.12
+%define       V_mutt                  1.5.13
+%define       V_mutt_patches          1.5.13
 %define       V_mutt_patches_sidebar  1.5.12.sidebar.20060804
 
 #   package information
@@ -38,7 +40,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20060806
+Release:      20060815
 
 #   build options
 %option       with_comp      no
