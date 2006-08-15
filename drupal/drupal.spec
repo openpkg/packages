@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060804
+Release:      20060815
 
 #   list of sources
 Source0:      http://drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
