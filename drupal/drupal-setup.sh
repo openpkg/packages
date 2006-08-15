@@ -23,5 +23,5 @@ EOF
 #  configure /etc/drupal/default/settings.php accordingly
 @l_prefix@/lib/openpkg/shtool subst \
     -e '/^\$db_url =/s;mysql://username:password@localhost/database;mysql://drupal:drupal@localhost/drupal;' \
-    @l_prefix@/etc/drupal/default/settings.php
+    @l_prefix@/etc/drupal/sites/default/settings.php
 
