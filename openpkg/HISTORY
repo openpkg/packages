@@ -2,6 +2,9 @@
 2006
 ====
 
+20060815 **** RELEASE AS PART OF OPENPKG 2.20060815 ***
+20060815 upgrade to openpkg-tools 0.8.67 (finally allows "openpkg build" to really run under miniperl)
+
 20060812 **** RELEASE AS PART OF OPENPKG 2.20060812 ***
 20060811 let old "openpkg install" command use the "openpkg build" command
 20060811 replace "openpkg build" wrapper with a copy of the real "openpkg build" command
