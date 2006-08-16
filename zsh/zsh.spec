@@ -33,10 +33,15 @@ Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      4.2.6
-Release:      20051207
+Release:      20060816
+
+#   package options
+%option       with_dynamic  no
 
 #   list of sources
 Source0:      ftp://ftp.zsh.org/pub/zsh-%{version}.tar.bz2
+Source1:      zsh-wrapper.c
+Patch0:       zsh.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_lib_iconv_iconv=no"
@@ -71,23 +77,43 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --enable-etcdir=%{l_prefix}/etc/zsh \
+        --enable-fndir=%{l_prefix}/share/zsh/functions \
+        --enable-site-fndir=%{l_prefix}/share/zsh/site-functions \
         --disable-locale \
+%if "%{with_dynamic}" == "yes"
+        --enable-dynamic
+%else
         --disable-dynamic
+%endif
     %{l_make} %{l_mflags}
+%if "%{with_dynamic}" == "yes"
+    %{l_cc} %{l_cflags -O} %{l_ldflags} \
+        '-DPREFIX="%{l_prefix}"' \
+        -o zsh-wrapper %{SOURCE zsh-wrapper.c}
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+%if "%{with_dynamic}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/zsh
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/zsh \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/zsh/zsh
+    %{l_shtool} install -c -s -m 755 \
+        zsh-wrapper $RPM_BUILD_ROOT%{l_prefix}/bin/zsh
+%endif
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/zsh
     for rc in zshenv zshrc zprofile zlogin zlogout; do
         %{l_shtool} install -c -m 644 /dev/null \
             $RPM_BUILD_ROOT%{l_prefix}/etc/zsh/$rc
     done
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/zsh-*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/zsh/*'
 
 %files -f files
 
