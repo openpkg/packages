@@ -31,7 +31,7 @@
 %define       V_date_calc          5.4
 %define       V_class_date         1.1.9
 %define       V_benchmark_timer    0.7100
-%define       V_time_modules       2003.1126
+%define       V_time_modules       2006.0814
 %define       V_time_tai64         2.11
 %define       V_datetime           0.34
 %define       V_datetime_timezone  0.46
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060812
+Release:      20060816
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
