@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Converter
 License:      GPL
-Version:      0.20
-Release:      20051024
+Version:      0.21
+Release:      20060817
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
