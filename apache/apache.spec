@@ -35,8 +35,8 @@
 %define       V_apache             1.3.37
 %define       V_mod_ssl            2.8.28-1.3.37
 %define       V_mod_perl           1.29
-%define       V_mod_php            5.1.4
-%define       V_mod_php_hardened   5.1.4-0.4.14
+%define       V_mod_php            5.1.5
+%define       V_mod_php_hardened   5.1.5-0.4.14
 %define       V_mod_dav            1.0.3-1.3.6
 %define       V_mod_layout         3.2.1
 %define       V_mod_macro          1.1.2
