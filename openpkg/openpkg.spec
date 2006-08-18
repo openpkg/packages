@@ -38,7 +38,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060815
+%define       V_openpkg  20060818
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -726,6 +726,7 @@ Provides:     OpenPKG
     ( cd uuid-%{V_uuid}
       CC="${l_cc}" \
       CFLAGS="-O" \
+      GREP="grep" \
       ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
