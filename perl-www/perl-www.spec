@@ -95,7 +95,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060817
+Release:      20060818
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -606,7 +606,11 @@ AutoReqProv:  no
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for prog in *.pl; do
-          mv $prog `echo $prog | sed -e 's;\.pl$;;'`
+          base=`echo $prog | sed -e 's;\.pl$;;'`
+          %{l_shtool} install -c -m 755 \
+              -e 's;^#!/.*;#!%{l_prefix}/bin/perl;' \
+              $prog $base
+          rm -f $prog
       done
     ) || exit $?
 
