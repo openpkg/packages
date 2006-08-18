@@ -613,6 +613,10 @@ AutoReqProv:  no
           rm -f $prog
       done
     ) || exit $?
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/embpcgi \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/embpcgi
 
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
