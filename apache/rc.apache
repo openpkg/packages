@@ -43,7 +43,8 @@
 %start -u @l_susr@
     rcService apache enable yes || exit 0
     rcService apache active yes && exit 0
-    ( [ -e @l_prefix@/etc/apache/apache.sh ] && \
+    ( cd @l_prefix@/var/apache/run
+      [ -e @l_prefix@/etc/apache/apache.sh ] && \
           . @l_prefix@/etc/apache/apache.sh
       @l_prefix@/sbin/apache
     ) || exit $?
