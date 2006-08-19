@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.3.8
-Release:      20060115
+Release:      20060819
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
@@ -49,8 +49,8 @@ AutoReqProv:  no
 %description
     The treecc program is designed to assist in the development of
     compilers and other language-based tools. It manages the generation
-    of code to handle abstract syntax trees and operations upon the
-    trees.
+    of code to handle abstract syntax trees (AST) and operations upon
+    the trees.
 
 %track
     prog treecc = {
@@ -73,6 +73,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libtreecc.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
