@@ -63,7 +63,7 @@ Provides:     perl = %{version}-%{release}
     IT IS NOT INTENDED FOR PRODUCTION USE. USE IT ON YOUR OWN RISK.
 
 %track
-    prog perl = {
+    prog perl59 = {
         version   = %{version}
         url       = ftp://ftp.cpan.org/pub/CPAN/src/
         regex     = perl-(5\.9\.\d+)\.tar\.gz
