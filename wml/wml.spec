@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.0.9
-Release:      20050923
+Version:      2.0.11
+Release:      20060820
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       wml.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, perl, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl, gcc, lynx
 PreReq:       OpenPKG, openpkg >= 20050615, perl
 BuildPreReq:  png, zlib, ncurses
 PreReq:       png, zlib, ncurses
