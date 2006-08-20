@@ -24,7 +24,7 @@
 
 #   package information
 Name:         rpl
-Summary:      Recursive text replacement utility
+Summary:      Recursive Text Replacement Utility
 URL:          http://www.laffeycomputer.com/rpl.html
 Vendor:       Francois Pinard
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Text
 License:      copyrighted freeware
 Version:      1.4.0
-Release:      20050926
+Release:      20060820
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz
@@ -48,9 +48,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    rpl is a text replacement utility. It will replace strings with new
-    strings in multiple text files. It can work recursively over directories
-    and supports limiting the search to specific file suffixes.
+    rpl is a text replacement utility. It will replace strings with
+    new strings in multiple text files. It can work recursively over
+    directories and supports limiting the search to specific file
+    suffixes.
 
 %track
     prog rpl = {
