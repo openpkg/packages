@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 2.0.0beta3
-%define       V_opkg 2.0.0b3
+%define       V_dist 2.0.0beta3.1
+%define       V_opkg 2.0.0b3.1
 
 #   package information
 Name:         gaim
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20060820
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
