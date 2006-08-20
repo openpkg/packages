@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      1.2.53
-Release:      20060427
+Version:      1.2.57
+Release:      20060820
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/libarchive-%{version}.tar.gz
