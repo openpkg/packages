@@ -62,7 +62,7 @@
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
-%define       V_www_mechanize                         1.18
+%define       V_www_mechanize                         1.20
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.05
 %define       V_www_mechanize_shell                   0.36
@@ -76,7 +76,7 @@
 %define       V_www_opensearch                        0.05
 %define       V_www_wikipedia                         1.9
 %define       V_http_daemon_ssl                       1.02
-%define       V_http_proxy                            0.19
+%define       V_http_proxy                            0.20
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
 %define       V_wddx                                  1.02
@@ -95,7 +95,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060818
+Release:      20060820
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
