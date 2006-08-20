@@ -66,8 +66,8 @@ for m in  \
     weblink/weblink.mysql \
     wordfilter/wordfilter.mysql \
 ; do
-    /v/lot/so/bin/mysql --user=$username --password=$password drupal \
-                        <@l_prefix@/share/drupal/modules/extra/$m \
+    @l_prefix@/bin/mysql --user=$username --password=$password drupal \
+                         <@l_prefix@/share/drupal/modules/extra/$m \
     || echo "$0:ERROR: setup $m failed"
 done
 
