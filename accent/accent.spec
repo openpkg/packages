@@ -30,10 +30,10 @@ Vendor:       GMD
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Language
 License:      GPL
 Version:      20060330
-Release:      20060404
+Release:      20060820
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/accent-%{version}.tar

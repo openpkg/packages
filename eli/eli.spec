@@ -30,7 +30,7 @@ Vendor:       Univ. of Colorado, Univ. of Paderborn, Macquarie Univ.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Language
 License:      GPL/LGPL
 Version:      4.4.3
 Release:      20060820
