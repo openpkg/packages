@@ -133,7 +133,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060820
+Release:      20060821
 
 #   list of sources
 Source0:      http://ftp.osuosl.org/pub/drupal/files/projects/drupal-%{V_drupal}.tar.gz
@@ -245,7 +245,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 PreReq:       apache
 PreReq:       apache::with_mod_php = yes
-PreReq:       apache::with_mod_php_gd
+PreReq:       apache::with_mod_php_gd = yes
 PreReq:       apache::with_mod_php_mm = yes
 PreReq:       apache::with_mod_php_mysql = yes
 PreReq:       apache::with_mod_php_pcre = yes
@@ -865,7 +865,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal/
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/drupal
       rm -f .htaccess
-      rm -rf database/database.pgsql
+      rm -f database/database.pgsql
       rm -rf scripts
       rm -f [A-Z]*.txt
       chmod a-x modules/*.module
