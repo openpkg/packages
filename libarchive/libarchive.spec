@@ -70,7 +70,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
