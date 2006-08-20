@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_js                      1.6.20060803
-%define       V_javascript              0.55
+%define       V_javascript              1.00_02
 %define       V_javascript_spidermonkey 0.17
 %define       V_javascript_squish       0.05
 %define       V_javascript_code         0.05
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060803
+Release:      20060820
 
 #   package options
 %option       with_file        yes
@@ -51,7 +51,7 @@ Release:      20060803
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/js/js-%{V_js}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-%{V_javascript}.tar.gz
+Source1:      http://www.cpan.org/modules/by-authors/id/C/CL/CLAESJAC/JavaScript-%{V_javascript}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish-%{V_javascript_squish}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%{V_javascript_code}.tar.gz
@@ -155,10 +155,8 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     #   build add-on Perl bindings
     ( cd JavaScript-%{V_javascript}
-      %{l_shtool} subst \
-          -e 's;-I\.\./js/src;-I../js-%{V_js}/src;' \
-          -e 's;-L\.\./js/src;-L../js-%{V_js}/.libs;' \
-          Makefile.PL
+      export JS_LIB="../js-%{V_js}/.libs"
+      export JS_INC="../js-%{V_js}/src"
       %{l_prefix}/bin/perl-openpkg configure build
     ) || exit $?
     ( cd JavaScript-SpiderMonkey-%{V_javascript_spidermonkey}
