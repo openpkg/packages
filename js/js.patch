@@ -44,3 +44,30 @@ Index: JavaScript-SpiderMonkey-0.17/SpiderMonkey.pm
  }
  
  1;
+Index: JavaScript-1.00_02/Makefile.PL
+--- JavaScript-1.00_02/Makefile.PL.orig	2006-08-13 17:37:46 +0200
++++ JavaScript-1.00_02/Makefile.PL	2006-08-20 17:57:22 +0200
+@@ -22,7 +22,7 @@
+     push @defines, "JS_THREADSAFE";
+ }
+ else {
+-    my $enable_threadsafe = prompt("Is your SpiderMonkey compiled with JS_THREADSAFE (most things will fail if you answer wrong)? [y/N]");
++    my $enable_threadsafe = 'n';
+     push @defines, "JS_THREADSAFE" if $enable_threadsafe eq 'y';
+ }
+ 
+@@ -82,8 +82,13 @@
+ my $libs = join(" ", map { "-L$_" } @libs);
+ 
+ # Check if we need to enable JS_C_STRINGS_ARE_UTF8?
+-my $enable_utf8 = prompt("Is your SpiderMonkey compiled with support for unicode (t/23-unicode.t will fail if you answer wrong) ? [y/N]", "N");
++if($ENV{JS_C_STRINGS_ARE_UTF8}) {
++push @defines, "JS_C_STRINGS_ARE_UTF8";
++}
++else {
++my $enable_utf8 = 'n';
+ push @defines, "JS_C_STRINGS_ARE_UTF8" if $enable_utf8 eq 'y';
++}
+ 
+ 
+ WriteMakefile('NAME'		=> 'JavaScript',
