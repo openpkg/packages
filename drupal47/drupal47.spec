@@ -207,347 +207,347 @@ AutoReqProv:  no
     discussion-based community software into one easy-to-use package.
 
 %track
-    prog drupal = {
+    prog drupal47 = {
         version   = %{V_drupal}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = drupal-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:adminblock = {
+    prog drupal47:adminblock = {
         version   = %{V_module_adminblock}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = adminblock-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:adsense = {
+    prog drupal47:adsense = {
         version   = %{V_module_adsense}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = adsense-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:article = {
+    prog drupal47:article = {
         version   = %{V_module_article}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = article-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:bookmarks = {
+    prog drupal47:bookmarks = {
         version   = %{V_module_bookmarks}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = bookmarks-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:buddylist = {
+    prog drupal47:buddylist = {
         version   = %{V_module_buddylist}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = buddylist-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:codefilter = {
+    prog drupal47:codefilter = {
         version   = %{V_module_codefilter}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = codefilter-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:commentcloser = {
+    prog drupal47:commentcloser = {
         version   = %{V_module_commentcloser}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = commentcloser-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:contextlinks = {
+    prog drupal47:contextlinks = {
         version   = %{V_module_contextlinks}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = contextlinks-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:customerror = {
+    prog drupal47:customerror = {
         version   = %{V_module_customerror}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = customerror-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:daily = {
+    prog drupal47:daily = {
         version   = %{V_module_daily}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = daily-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:event = {
+    prog drupal47:event = {
         version   = %{V_module_event}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = event-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:excerpt = {
+    prog drupal47:excerpt = {
         version   = %{V_module_excerpt}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = excerpt-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:feedback = {
+    prog drupal47:feedback = {
         version   = %{V_module_feedback}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = feedback-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:flexinode = {
+    prog drupal47:flexinode = {
         version   = %{V_module_flexinode}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = flexinode-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:forms = {
+    prog drupal47:forms = {
         version   = %{V_module_forms}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = forms-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:freelinking = {
+    prog drupal47:freelinking = {
         version   = %{V_module_freelinking}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = freelinking-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:front = {
+    prog drupal47:front = {
         version   = %{V_module_front}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = front-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:glossary = {
+    prog drupal47:glossary = {
         version   = %{V_module_glossary}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = glossary-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:hof = {
+    prog drupal47:hof = {
         version   = %{V_module_hof}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = hof-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:image = {
+    prog drupal47:image = {
         version   = %{V_module_image}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = image-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:indexpage = {
+    prog drupal47:indexpage = {
         version   = %{V_module_indexpage}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = indexpage-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:interwiki = {
+    prog drupal47:interwiki = {
         version   = %{V_module_interwiki}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = interwiki-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:jsdomenu = {
+    prog drupal47:jsdomenu = {
         version   = %{V_module_jsdomenu}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = jsdomenu-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:legal = {
+    prog drupal47:legal = {
         version   = %{V_module_legal}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = legal-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:livediscussions = {
+    prog drupal47:livediscussions = {
         version   = %{V_module_livediscussions}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = livediscussions-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:mailalias = {
+    prog drupal47:mailalias = {
         version   = %{V_module_mailalias}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = mailalias-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:mailhandler = {
+    prog drupal47:mailhandler = {
         version   = %{V_module_mailhandler}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = mailhandler-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:nmoderation = {
+    prog drupal47:nmoderation = {
         version   = %{V_module_nmoderation}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = nmoderation-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:nodevote = {
+    prog drupal47:nodevote = {
         version   = %{V_module_nodevote}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = nodevote-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:nodewords = {
+    prog drupal47:nodewords = {
         version   = %{V_module_nodewords}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = nodewords-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:notify = {
+    prog drupal47:notify = {
         version   = %{V_module_notify}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = notify-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:og = {
+    prog drupal47:og = {
         version   = %{V_module_og}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = og-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:paypal_framework = {
+    prog drupal47:paypal_framework = {
         version   = %{V_module_paypal_framework}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = paypal_framework-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:print = {
+    prog drupal47:print = {
         version   = %{V_module_print}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = print-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:project = {
+    prog drupal47:project = {
         version   = %{V_module_project}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = project-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:quotes = {
+    prog drupal47:quotes = {
         version   = %{V_module_quotes}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = quotes-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:rsvp = {
+    prog drupal47:rsvp = {
         version   = %{V_module_rsvp}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = rsvp-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:scheduler = {
+    prog drupal47:scheduler = {
         version   = %{V_module_scheduler}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = scheduler-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:securesite = {
+    prog drupal47:securesite = {
         version   = %{V_module_securesite}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = securesite-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:shoutbox = {
+    prog drupal47:shoutbox = {
         version   = %{V_module_shoutbox}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = shoutbox-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:simplenews = {
+    prog drupal47:simplenews = {
         version   = %{V_module_simplenews}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = simplenews-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:sitemap = {
+    prog drupal47:sitemap = {
         version   = %{V_module_sitemap}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = site_map-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:sitemenu = {
+    prog drupal47:sitemenu = {
         version   = %{V_module_sitemenu}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = sitemenu-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:smartypants = {
+    prog drupal47:smartypants = {
         version   = %{V_module_smartypants}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = smartypants-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:smileys = {
+    prog drupal47:smileys = {
         version   = %{V_module_smileys}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = smileys-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:subscriptions = {
+    prog drupal47:subscriptions = {
         version   = %{V_module_subscriptions}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = subscriptions-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:survey = {
+    prog drupal47:survey = {
         version   = %{V_module_survey}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = survey-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:syndication = {
+    prog drupal47:syndication = {
         version   = %{V_module_syndication}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = syndication-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_block = {
+    prog drupal47:taxonomy_block = {
         version   = %{V_module_taxonomy_block}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_block-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_browser = {
+    prog drupal47:taxonomy_browser = {
         version   = %{V_module_taxonomy_browser}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_browser-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_context = {
+    prog drupal47:taxonomy_context = {
         version   = %{V_module_taxonomy_context}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_context-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_dhtml = {
+    prog drupal47:taxonomy_dhtml = {
         version   = %{V_module_taxonomy_dhtml}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_dhtml-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_menu = {
+    prog drupal47:taxonomy_menu = {
         version   = %{V_module_taxonomy_menu}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_menu-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_theme = {
+    prog drupal47:taxonomy_theme = {
         version   = %{V_module_taxonomy_theme}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_theme-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:taxonomy_xml = {
+    prog drupal47:taxonomy_xml = {
         version   = %{V_module_taxonomy_xml}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = taxonomy_xml-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:textile = {
+    prog drupal47:textile = {
         version   = %{V_module_textile}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = textile-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:tinymce = {
+    prog drupal47:tinymce = {
         version   = %{V_module_tinymce}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = tinymce-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:trackback = {
+    prog drupal47:trackback = {
         version   = %{V_module_trackback}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = trackback-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:troll = {
+    prog drupal47:troll = {
         version   = %{V_module_troll}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = troll-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:urlfilter = {
+    prog drupal47:urlfilter = {
         version   = %{V_module_urlfilter}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = urlfilter-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:webform = {
+    prog drupal47:webform = {
         version   = %{V_module_webform}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = webform-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:webserver_auth = {
+    prog drupal47:webserver_auth = {
         version   = %{V_module_webserver_auth}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = webserver_auth-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:week = {
+    prog drupal47:week = {
         version   = %{V_module_week}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = week-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:wordfilter = {
+    prog drupal47:wordfilter = {
         version   = %{V_module_wordfilter}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = wordfilter-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:workspace = {
+    prog drupal47:workspace = {
         version   = %{V_module_workspace}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = workspace-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:friendselectric = {
+    prog drupal47:friendselectric = {
         version   = %{V_theme_friendselectric}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = friendselectric-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:kubrick = {
+    prog drupal47:kubrick = {
         version   = %{V_theme_kubrick}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = kubrick-(%{V_drupal_major}\.\d+)\.tar\.gz
     }
-    prog drupal:spreadfirefox = {
+    prog drupal47:spreadfirefox = {
         version   = %{V_theme_spreadfirefox}
         url       = http://ftp.osuosl.org/pub/drupal/files/projects/
         regex     = spreadfirefox-(%{V_drupal_major}\.\d+)\.tar\.gz
