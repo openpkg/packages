@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0
-Release:      20040218
+Release:      20060821
 
 #   package options
 %option       with_mta      no
@@ -54,6 +54,8 @@ Conflicts:    exim, postfix, sendmail, ssmtp
 %description
     openpkg-import makes selected Operating System functionality
     available inside a OpenPKG instance.
+
+%track
 
 %prep
 

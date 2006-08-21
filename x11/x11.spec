@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20040809
+Release:      20060821
 
 #   list of sources
 Source0:      rc.x11
@@ -49,6 +49,8 @@ Provides:     X11
 
 %description
     This is the information resource package for X11.
+
+%track
 
 %prep
 

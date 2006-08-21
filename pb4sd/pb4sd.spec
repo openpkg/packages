@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20040920
+Release:      20060821
 
 #   list of sources
 Source0:      pb4sd
@@ -52,6 +52,8 @@ AutoReqProv:  no
     logfile for successful client authentications and writes the
     corresponding IP addresses into a Berkeley-DB hash file. This hash
     file then can be used by the MTA to allow relaying access.
+
+%track
 
 %prep
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20060214
+Release:      20060821
 
 #   list of sources
 Source0:      pamtool
@@ -50,6 +50,8 @@ Provides:     PAM
 
 %description
     This is the information resource package for PAM.
+
+%track
 
 %prep
 
