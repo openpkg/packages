@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SGML
 License:      PD
 Version:      0
-Release:      20040218
+Release:      20060821
 
 #   list of sources
 Source0:      mkcatalog
@@ -51,6 +51,8 @@ AutoReqProv:  no
 %description
     This is a meta-package which provides a useful mini-framework for
     managing SGML/XML DTDs.
+
+%track
 
 %prep
 
