@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Data
 License:      Open Source
-Version:      2006g
-Release:      20060509
+Version:      2006j
+Release:      20060821
 
 #   list of sources
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
