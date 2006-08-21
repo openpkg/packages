@@ -22,21 +22,27 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 20050201
+%define       V_dist 2005-02-01
+
 #   package information
 Name:         sfio
 Summary:      Simple/Stream Fast I/O Library
-URL:          http://www.research.att.com/sw/tools/sfio/
+URL:          http://www.research.att.com/~gsf/download/
 Vendor:       David Korn & Kiem-Phong Vo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      2002
-Release:      20040209
+Version:      %{V_opkg}
+Release:      20060821
 
 #   list of sources
-Source0:      http://www.research.att.com/tmp/reuse/pkg?????????/sfio_%{version}.src.unix_tar.tar
+#   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
+Source0:      http://www.research.att.com/~gsf/download/tgz/sfio.%{V_dist}.tgz
+Patch0:       sfio.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,8 +58,16 @@ AutoReqProv:  no
     library, but via a distinct interface that is more powerful, robust
     and efficient.
 
+%track
+    prog sfio = {
+        version   = %{V_dist}
+        url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=sfio
+        regex     = sfio\.(__VER__)\.tgz
+    }
+
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
     cd src/lib/sfio
