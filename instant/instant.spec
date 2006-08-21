@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SGML
 License:      BSD
 Version:      1.0
-Release:      20040207
+Release:      20060821
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/instant/instant-%{version}.tar.gz
@@ -52,6 +52,13 @@ AutoReqProv:  no
     formatting application and printing information about this instance.
     Input to instant is the output of onsgmls (OpenJade), whose format
     is called Element Structure Information Set (ESIS).
+
+%track
+    prog instant = {
+        version   = %{version}
+        url       = ftp://ftp.openpkg.org/sources/DST/instant/
+        regex     = instant-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q

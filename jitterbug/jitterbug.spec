@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.6.2.3
-Release:      20050615
+Release:      20060821
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz
@@ -53,6 +53,13 @@ AutoReqProv:  no
     JitterBug is a web based bug tracking system. It was originally
     developed by the Andrew Tridgell to handle bug tracking, problem
     reports and queries from Samba users.
+
+%track
+    prog jitterbug = {
+        version   = %{version}
+        url       = ftp://ftp.openpkg.org/sources/DST/jitterbug/
+        regex     = ossp-jitterbug-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -n ossp-jitterbug-%{version}

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0.3.2
-Release:      20051016
+Release:      20060821
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz
@@ -56,6 +56,15 @@ AutoReqProv:  no
     probably most suited to system administrators who need to know file
     attributes very precisely, and to script writers, who wish to avoid
     parsing ls output.
+
+%track
+    prog limo = {
+        disabled
+        comment   = "rse: seems to have been disappeared on the net"
+        version   = %{version}
+        url       = http://www.joat.ca/limo.html
+        regex     = limo-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
