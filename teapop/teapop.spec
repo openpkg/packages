@@ -25,7 +25,7 @@
 #   package information
 Name:         teapop
 Summary:      Teapop POP3-Server
-URL:          http://www.toontown.org/teapop/
+URL:          http://toontown.org/teapop/
 Vendor:       ToonTown Consulting
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20040727
+Release:      20060822
 
 #   package options
 %option       with_fsl yes
@@ -66,7 +66,7 @@ Conflicts:    qpopper
     prog teapop = {
         version   = %{version}
         url       = ftp://ftp.toontown.org/pub/teapop/
-        regex     = teapop-(__VER__)\.tar\.gz
+        regex     = teapop-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
