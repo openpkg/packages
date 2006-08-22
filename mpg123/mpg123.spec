@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog mpg123 = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.mpg123.de/download.shtml
         regex     = mpg123-(__VER__)\.tar\.bz2
     }
