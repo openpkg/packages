@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060820
+Release:      20060822
 
 #   package options
 %option       with_file        yes
@@ -92,7 +92,7 @@ AutoReqProv:  no
     }
     prog js:JavaScript = {
         version   = %{V_javascript}
-        url       = http://www.cpan.org/modules/by-module/JavaScript/
+        url       = http://www.cpan.org/modules/by-authors/id/C/CL/CLAESJAC/
         regex     = JavaScript-(__VER__)\.tar\.gz
     }
     prog js:JavaScript-SpiderMonkey = {
