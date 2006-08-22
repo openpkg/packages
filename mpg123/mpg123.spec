@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.60b3
-%define       V_dist 0.60-beta3
+%define       V_opkg 0.60b4
+%define       V_dist 0.60-beta4
 
 #   package information
 Name:         mpg123
