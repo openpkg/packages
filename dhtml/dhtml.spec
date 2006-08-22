@@ -75,7 +75,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20060820
+Release:      20060822
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
@@ -326,7 +326,7 @@ AutoReqProv:  no
     prog dhtml:dwt = {
         version   = %{V_dwt}
         url       = http://prdownloads.sourceforge.net/dwt/
-        regex     = dwt-(__VER__)\.tar\.bz2
+        regex     = dwt-(__VER__)\.tar\.gz
     }
 
 %prep
