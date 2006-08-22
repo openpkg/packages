@@ -25,7 +25,7 @@
 #   package information
 Name:         netcat
 Summary:      TCP/IP Swiss Army Knife
-URL:          http://www.atstake.com/research/tools/#network_utilities
+URL:          http://www.vulnwatch.org/netcat/
 Vendor:       @stake Research
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20041018
+Release:      20060822
 
 #   list of sources
-Source0:      http://www.atstake.com/research/tools/nc110.tgz
+Source0:      http://www.vulnwatch.org/netcat/nc110.tgz
 Source1:      nc.1
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog netcat = {
         version   = 110
-        url       = http://www.securityfocus.com/tools/137
+        url       = http://www.vulnwatch.org/netcat/
         regex     = nc(__VER__)\.tgz
     }
 
