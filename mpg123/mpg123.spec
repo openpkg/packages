@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.60b3
+%define       V_dist 0.60-beta3
+
 #   package information
 Name:         mpg123
 Summary:      MP3 Decoder/Player
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      0.59r
-Release:      20050205
+Version:      %{V_opkg}
+Release:      20060822
 
 #   list of sources
-Source0:      http://www.mpg123.de/mpg123/mpg123-%{version}-pl1.tar.gz
+Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2
 Patch0:       mpg123.patch
 
 #   build information
@@ -48,34 +52,25 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer3.
+    mpg123 is a real time MPEG Audio Player for Layer 1,2 and Layer 3.
 
 %track
     prog mpg123 = {
         version   = %{version}
-        url       = http://www.mpg123.de/
-        regex     = mpg123-(__VER__)\.tar\.gz
+        url       = http://www.mpg123.de/download.shtml
+        regex     = mpg123-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n mpg123-%{V_dist}
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;-Wall;;g' \
-        -e 's;-m486;;g' \
-        Makefile
 
 %build
-    case "%{l_platform -t}" in
-        *-freebsd*   ) os="freebsd"     ;;
-        *-sunos*     ) os="solaris"     ;;
-        sparc-linux* ) os="linux-sparc" ;;
-        *-linux*     ) os="linux"       ;;
-    esac
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        $os
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix}
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -83,7 +78,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        mpg123 $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/mpg123 $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         mpg123.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
