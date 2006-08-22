@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 6.7
+%define       V_minor 3
+
 #   package information
 Name:         nn
 Summary:      No News Is Good News
@@ -32,11 +36,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        News
 License:      BSD-style
-Version:      6.6.5
-Release:      20050927
+Version:      %{V_major}.%{V_minor}
+Release:      20060822
 
 #   list of sources
-Source0:      ftp://ftp.nndev.org/pub/nn-6.6/nn-%{version}.tar.Z
+Source0:      ftp://ftp.nndev.org/pub/nn-%{V_major}/nn-%{version}.tar.Z
 Patch0:       nn.patch
 
 #   build information
@@ -54,7 +58,7 @@ AutoReqProv:  no
 %track
     prog nn = {
         version   = %{version}
-        url       = ftp://ftp.nndev.org/pub/nn-6.6/
+        url       = ftp://ftp.nndev.org/pub/nn-%{V_major}/
         regex     = nn-(__VER__)\.tar\.Z
     }
 
