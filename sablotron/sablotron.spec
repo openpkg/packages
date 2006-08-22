@@ -25,15 +25,15 @@
 #   package information
 Name:         sablotron
 Summary:      XSLT, DOM and XPath processor
-URL:          http://www.gingerall.com/charlie/ga/xml/p_sab.xml
+URL:          http://www.gingerall.org/sablotron.html
 Vendor:       Ginger Alliance
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
 Group:        SGML
 License:      MPL 1.1
-Version:      1.0.2
-Release:      20050103
+Version:      1.0.3
+Release:      20060822
 
 #   list of sources
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog sablotron = {
         version   = %{version}
-        url       = http://www.gingerall.com/charlie/ga/xml/d_sab.xml
+        url       = http://www.gingerall.org/downloads.html
         regex     = Sablot-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
