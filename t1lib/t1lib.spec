@@ -25,7 +25,7 @@
 #   package information
 Name:         t1lib
 Summary:      Postscript Type-1 Font Library
-URL:          ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
+URL:          http://www.ibiblio.org/pub/Linux/libs/graphics/
 Vendor:       Rainer Menzner
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.1.0
-Release:      20050525
+Release:      20060822
 
 #   list of sources
-Source0:      ftp://sunsite.unc.edu/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
+Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog t1lib = {
         version   = %{version}
-        url       = ftp://sunsite.unc.edu/pub/Linux/libs/graphics/
+        url       = http://www.ibiblio.org/pub/Linux/libs/graphics/
         regex     = t1lib-(__VER__)\.tar\.gz
     }
 
