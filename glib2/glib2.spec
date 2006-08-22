@@ -23,9 +23,8 @@
 ##
 
 #   package version
-%define       V_gtk_major    2.12
 %define       V_glib2_major  2.12
-%define       V_glib2_minor  1
+%define       V_glib2_minor  2
 
 #   package information
 Name:         glib2
@@ -38,13 +37,13 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20060815
+Release:      20060822
 
 #   package options
 %option       with_threads  yes
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_glib2_major}/glib-%{version}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/glib/%{V_glib2_major}/glib-%{version}.tar.gz
 Patch0:       glib2.patch
 
 #   build information
@@ -66,7 +65,7 @@ AutoReqProv:  no
 %track
     prog glib2 = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/
+        url       = ftp://ftp.gtk.org/pub/glib/%{V_glib2_major}/
         regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
 
