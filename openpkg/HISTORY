@@ -2,6 +2,7 @@
 2006
 ====
 
+20060823 create fallback/override directories with owner/group musr/mgrp
 20060823 make <prefix>/bin/openpkg "set-uid" for allowing it to downgrade/upgrade privileges automatically
 20060823 upgrade to openpkg-tools 0.8.69 (no longer uses "curl -q" in "openpkg build")
 20060823 fix "openpkg release" with workaround for Solaris sed(1) which ignores lines without trailing newlines

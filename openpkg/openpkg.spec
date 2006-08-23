@@ -2345,6 +2345,7 @@ Provides:     OpenPKG
     if [ ! -d %{l_prefix}/lib/openpkg/override ]; then
         mkdir %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
     fi
+    chown %{l_musr}:%{l_mgrp} %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
     case "`cat %{l_prefix}/etc/openpkg/platform`" in
         *-*-debian* | *-*-ubuntu* )
             if [ ! -f %{l_prefix}/lib/openpkg/override/install-info ]; then
@@ -2362,6 +2363,7 @@ Provides:     OpenPKG
     if [ ! -d %{l_prefix}/lib/openpkg/fallback ]; then
         mkdir %{l_prefix}/lib/openpkg/fallback >/dev/null 2>&1 || true
     fi
+    chown %{l_musr}:%{l_mgrp} %{l_prefix}/lib/openpkg/fallback >/dev/null 2>&1 || true
 
 %preun
     [ ".$1" != .0 ] && exit 0
