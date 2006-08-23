@@ -56,7 +56,7 @@
 %define       V_registry 0.7.2
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8b
-%define       V_tools    0.8.69
+%define       V_tools    0.8.70
 
 #   package information
 Name:         openpkg
