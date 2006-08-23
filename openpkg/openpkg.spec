@@ -144,6 +144,7 @@ Source68:     openssl.patch
 Source69:     release.sh
 Source70:     release.pod
 Source71:     release.8
+Source72:     openpkg.c
 
 #   build information
 Prefix:       %{l_prefix}
@@ -942,6 +943,19 @@ Provides:     OpenPKG
       ${l_make}
     ) || exit $?
 
+    #   build frontend wrapper
+    ( os_name=`(uname -s) 2>/dev/null` || os_name='Unknown'
+      os_name=`echo "${os_name}" |\
+               sed -e 's;[^a-zA-Z0-9];;g' |\
+               tr 'abcdefghijklmnopqrstuvwxyz' 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'`
+      ${l_cc} \
+          -DOPENPKG_PLATFORM_${os_name} \
+          -DOPENPKG_PREFIX=\"%{l_prefix}\" \
+          -DOPENPKG_SUSR=\"%{l_susr}\" \
+          -DOPENPKG_MUSR=\"%{l_musr}\" \
+          -o openpkg `SOURCE openpkg.c`
+    ) || exit $?
+
 %install
     #   skip in bootstrap phase 2 (see openpkg.boot)
     [ ".$OPENPKG_BOOT" = .1 ] && exit 0
@@ -1198,10 +1212,13 @@ Provides:     OpenPKG
         <`SOURCE rpmtool` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/rpmtool
 
-    #   install OpenPKG tool chain execution frontend
+    #   install OpenPKG tool chain execution frontend and execution wrapper
+    cp openpkg $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
+    ${l_strip} $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
+    chmod 4775 $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
     sed -e "s;@l_prefix@;%{l_prefix};g" \
-        <`SOURCE openpkg.sh` >$RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
-    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/openpkg
+        <`SOURCE openpkg.sh` >$RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/openpkg
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/lib/openpkg/openpkg
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE openpkg.1` \
         >$RPM_BUILD_ROOT%{l_prefix}/man/man1/openpkg.1
@@ -1290,6 +1307,16 @@ Provides:     OpenPKG
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.tran \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.util
 
+    #   install default managers configuration file
+    ( echo "##"
+      echo "##  managers -- OpenPKG Instance Managers"
+      echo "##"
+      echo ""
+      echo "%{l_susr}"
+      echo "%{l_musr}"
+      echo ""
+    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/managers
+
     #   install overriding RPM configuration files
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
         <`SOURCE rpmpopt` \
@@ -1331,7 +1358,7 @@ Provides:     OpenPKG
     %dir %{l_prefix}/RPM/TMP
     %dir %{l_prefix}/cgi
     %dir %{l_prefix}/bin
-    %{l_prefix}/bin/openpkg
+    %attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/openpkg
     %dir %{l_prefix}/etc
     %{l_prefix}/etc/rc
     %config(noreplace) %{l_prefix}/etc/rc.conf
@@ -1346,6 +1373,7 @@ Provides:     OpenPKG
     %ghost %{l_prefix}/etc/openpkg/register.prep
     %ghost %{l_prefix}/etc/openpkg/register.tran
     %ghost %{l_prefix}/etc/openpkg/register.util
+    %config %attr(664,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/openpkg/managers
     %{l_prefix}/etc/openpkg/openpkg.pgp
     %dir %{l_prefix}/include
     %dir %{l_prefix}/include/openpkg
@@ -1429,6 +1457,7 @@ Provides:     OpenPKG
     %{l_prefix}/lib/openpkg/librpmio.a
     %{l_prefix}/lib/openpkg/librpmpopt.a
     %{l_prefix}/lib/openpkg/librpmz.a
+    %{l_prefix}/lib/openpkg/openpkg
     %dir %{l_prefix}/libexec
     %dir %{l_prefix}/libexec/openpkg
     %{l_prefix}/libexec/openpkg/uuid

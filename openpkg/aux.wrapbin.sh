@@ -173,13 +173,14 @@ echo "++ installing OpenPKG binary distribution"
 ) || exit 1
 
 #   fixate installation files
+#   (ATTENTION: order of chgrp/chown and chmod is important because of "set-UID" bits)
 echo "++ fixating OpenPKG instance filesystem hierarchy"
 ( echo 'fixate () {'
-  echo '    chmod "$1" "$4"'
-  echo '    chown "$2" "$4"'
   echo '    chgrp "$3" "$4"'
+  echo '    chown "$2" "$4"'
+  echo '    chmod "$1" "$4"'
   echo '}'
-  $l_prefix/bin/openpkg rpm -qa \
+  $l_prefix/bin/openpkg --keep-privileges rpm -q openpkg \
       --qf '[fixate %7.7{FILEMODES:octal} %{FILEUSERNAME:shescape} %{FILEGROUPNAME:shescape} ::%{FILENAMES:shescape}\n]' |\
       grep -v '(none)' | sed 's/^fixate .../fixate /' | sed -e "s; ::\\(.\\)@l_prefix@; \\1$l_prefix;"
 ) | sh 2>/dev/null || true
