@@ -2,6 +2,9 @@
 2006
 ====
 
+20060823 upgrade to openpkg-tools 0.8.69 (no longer uses "curl -q" in "openpkg build")
+20060823 fix "openpkg release" with workaround for Solaris sed(1) which ignores lines without trailing newlines
+
 20060818 **** RELEASE AS PART OF OPENPKG 2.20060818 ***
 20060818 upgrade to openpkg-tools 0.8.68
 20060818 try to workaround "grep -e" Autoconf issues on Solaris with OSSP uuid.
