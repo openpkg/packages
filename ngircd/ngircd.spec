@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.10.0pre1
+%define       V_dist 0.10.0-pre1
+
 #   package information
 Name:         ngircd
 Summary:      Next Generation IRC Server
@@ -32,14 +36,14 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GNU
-Version:      0.9.2
-Release:      20060622
+Version:      %{V_opkg}
+Release:      20060824
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.berlios.de/pub/ngircd/ngircd-%{version}.tar.gz
+Source0:      ftp://ftp.berlios.de/pub/ngircd/ngircd-%{V_dist}.tar.gz
 Source1:      rc.ngircd
 Source2:      fsl.ngircd
 
@@ -62,13 +66,13 @@ AutoReqProv:  no
 
 %track
     prog ngircd = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.berlios.de/pub/ngircd/
         regex     = ngircd-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n ngircd-%{V_dist}
     %{l_shtool} subst \
         -e 's;^\(docdir = $(datadir)/\)doc/\($(PACKAGE)\);\1\2;' \
         doc/Makefile.in
