@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Utility
 License:      GPL
-Version:      4.2.27
-Release:      20051207
+Version:      4.2.28
+Release:      20060824
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -63,14 +63,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_cc}"
-    CFLAGS="%{l_cflags -O}"
-    CPPFLAGS=""
-    case "%{l_platform -t}" in
-        *-freebsd* ) CPPFLAGS="-DHAVE_F_FSTYPENAME_IN_STATFS" ;;
-    esac
-    SORT="%{l_prefix}/bin/gsort"
-    export CC CFLAGS CPPFLAGS SORT
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    SORT="%{l_prefix}/bin/gsort" \
     ./configure \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/findutils \
@@ -82,10 +77,10 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT localstatedir=$RPM_BUILD_ROOT%{l_prefix}/var/findutils"
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/var/findutils
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.findutils} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
