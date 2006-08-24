@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_honeyd    1.5a
+%define       V_honeyd    1.5b
 %define       V_libdnsres 0.1a
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20060316
+Release:      20060824
 
 #   package options
 %option       with_fsl  yes

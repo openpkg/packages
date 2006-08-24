@@ -40,15 +40,15 @@ int setenv(const char *kszName, const char *kszValue, int nOverwrite)
 {
     char *szPair = NULL;    /* String we will pass to putenv(3) */
 
-    /* Short circuite if overwrite is not enabled on an existing variable */
+    /* Short circuit if overwrite is not enabled on an existing variable */
     if (nOverwrite == 0 && getenv(kszName) != 0)
         return 0;
 
     /* Allocate space for name, value, equals, and string terminator */
-    szPair = malloc(strlen(kszName) + strlen(kszValue) + strlen("=") + 1);
+    szPair = malloc(strlen(kszName) + 1 + strlen(kszValue) + 1);
 
     if (szPair == NULL)     /* Memory error */
-        return 1;           /* Unsuccessful */
+        return -1;          /* Unsuccessful */
 
     /* Copy the incoming variables */
     strcpy(szPair, kszName);
