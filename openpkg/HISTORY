@@ -2,6 +2,7 @@
 2006
 ====
 
+20060824 **** RELEASE AS PART OF OPENPKG 2.20060824 ***
 20060823 upgrade to openpkg-tools 0.8.70
 20060823 create fallback/override directories with owner/group musr/mgrp
 20060823 make <prefix>/bin/openpkg "set-uid" for allowing it to downgrade/upgrade privileges automatically
