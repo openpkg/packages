@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Text
 License:      GPL
-Version:      1.0.3
+Version:      1.1.1
 Release:      20060824
 
 #   list of sources
@@ -58,7 +58,6 @@ AutoReqProv:  no
 
 %track
     prog bogofilter = {
-        comment   = "rse: 1.1.0 is a development version and cannot be downloaded, too"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/bogofilter/
         regex     = bogofilter-(__VER__)\.tar\.gz
