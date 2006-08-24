@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl           5.8.8
-%define       V_gd             2.34
+%define       V_gd             2.35
 %define       V_gdtextutil     0.86
 %define       V_gdbarcode      1.15
 %define       V_gdgraph        1.4308
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060602
+Release:      20060824
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
