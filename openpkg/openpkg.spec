@@ -22,14 +22,15 @@
 ##  SUCH DAMAGE.
 ##
 
-#   NOTICE: This RPM specification is _very_ special, because it is
-#   used both for bootstrapping OpenPKG with its RPM and for regular
-#   builds of RPM in order to upgrade an existing installation. For this
-#   it has to interact correctly with the "openpkg.boot" script. See
-#   this companion script for details, but do not touch anything here
-#   until you are 100% sure about what you are doing. In short: This
-#   script is allowed to use only a very restricted subset of the RPM
-#   functionality!
+#   NOTICE: This OpenPKG RPM specification is _very_ special, because
+#   it is used both for bootstrapping OpenPKG with its OpenPKG RPM and
+#   for regular builds of OpenPKG RPM in order to upgrade an existing
+#   installation. For this it has to interact correctly with the
+#   "openpkg.boot" script. See the documentation in the file "README"
+#   and the source of the companion script "openpkg.boot" for details,
+#   but do not touch anything here until you are 100% sure about what
+#   you are doing. In short: This script is allowed to use only a very
+#   restricted subset of the OpenPKG RPM functionality!
 
 #   BUILD REQUIREMENTS:
 #   o any sh(1)
@@ -38,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060824
+%define       V_openpkg  20060825
 
 #   the used software versions
 %define       V_rpm      4.2.1

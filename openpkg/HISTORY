@@ -2,6 +2,8 @@
 2006
 ====
 
+20060825 cleanup and bring up-to-date the source tree documentation
+
 20060824 **** RELEASE AS PART OF OPENPKG 2.20060824 ***
 20060823 upgrade to openpkg-tools 0.8.70
 20060823 create fallback/override directories with owner/group musr/mgrp
