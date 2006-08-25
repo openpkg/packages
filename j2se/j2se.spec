@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20060822
+Release:      20060825
 
 #   package options
 %option       with_demo     no
@@ -49,18 +49,22 @@ Release:      20060822
 
 #   list of sources
 Source0:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-linux-i586.bin
-Source1:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-sparc.sh
-Source2:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-sparcv9.sh
-Source3:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-i586.sh
-Source4:      http://java.sun.com/j2se/::/jdk-%{V_sunsupp}-doc.zip
-Source5:      http://java.sun.com/j2se/::/jce_policy-%{V_sunsupp}.zip
-Source6:      rc.j2se
+Source1:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-linux-amd64.bin
+Source2:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-sparc.sh
+Source3:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-sparcv9.sh
+Source4:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-i586.sh
+Source5:      http://java.sun.com/j2se/::/jdk-%{V_sunjava}-solaris-amd64.sh
+Source6:      http://java.sun.com/j2se/::/jdk-%{V_sunsupp}-doc.zip
+Source7:      http://java.sun.com/j2se/::/jce_policy-%{V_sunsupp}.zip
+Source8:      rc.j2se
 %NoSource     0
 %NoSource     1
 %NoSource     2
 %NoSource     3
 %NoSource     4
 %NoSource     5
+%NoSource     6
+%NoSource     7
 
 #   build information
 Prefix:       %{l_prefix}
@@ -109,6 +113,11 @@ Conflicts:    j2se14
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
             pkgdir="jdk%{V_filesys}"
             ;;
+        amd64-linux2.[2-6]* )
+            pkgfile1="%{SOURCE jdk-%{V_sunjava}-linux-i586.bin}"
+            pkgfile2="%{SOURCE jdk-%{V_sunjava}-linux-amd64.bin}"
+            pkgdir="jdk%{V_filesys}"
+            ;;
         sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-solaris-sparc.sh}"
             pkgfile2="%{SOURCE jdk-%{V_sunjava}-solaris-sparcv9.sh}"
@@ -116,6 +125,11 @@ Conflicts:    j2se14
             ;;
         i?86-sunos5.[6-9]* | i?86-sunos5.10 )
             pkgfile1="%{SOURCE jdk-%{V_sunjava}-solaris-i586.sh}"
+            pkgdir="jdk%{V_filesys}"
+            ;;
+        amd64-sunos5.[6-9]* | amd64-sunos5.10 )
+            pkgfile1="%{SOURCE jdk-%{V_sunjava}-solaris-i586.sh}"
+            pkgfile2="%{SOURCE jdk-%{V_sunjava}-solaris-amd64.sh}"
             pkgdir="jdk%{V_filesys}"
             ;;
     esac
@@ -140,12 +154,20 @@ Conflicts:    j2se14
             i?86-linux2.[2-6]* | i?86-freebsd[456]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
+            amd64-linux2.[2-6]* )
+                echo "yes" | sh $pkgfile1 >COPYING.32
+                echo "yes" | sh $pkgfile2 >COPYING.64
+                ;;
             sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
                 echo "yes" | sh $pkgfile1 >COPYING.32 && \
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
             i?86-sunos5.[6-9]* | i?86-sunos5.10 )
                 echo "yes" | sh $pkgfile1 >COPYING.32
+                ;;
+            amd64-sunos5.[6-9]* | amd64-sunos5.10 )
+                echo "yes" | sh $pkgfile1 >COPYING.32
+                echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
             * ) false
                 ;;
