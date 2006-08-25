@@ -32,17 +32,16 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      BSD
-Version:      15.5
-Release:      20060524
+Version:      15.5.20060825
+Release:      20060825
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
-Patch0:       cscope.patch
+Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, bison, flex, automake, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130, ncurses
 AutoReq:      no
 AutoReqProv:  no
@@ -61,8 +60,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n cscope
 
 %build
     CC="%{l_cc}" \
