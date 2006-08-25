@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20060822
+Release:      20060825
 
 #   package options
 %option       with_threads  yes
@@ -97,7 +97,6 @@ AutoReqProv:  no
     libs=""
 %if "%{with_threads}" == "yes"
     case "%{l_platform -t}" in
-        *-freebsd* ) libs="-lpthread" ;;
         *-netbsd*  ) libs="-lpthread" ;;
     esac
 %endif
