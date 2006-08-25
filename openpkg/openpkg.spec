@@ -757,10 +757,10 @@ Provides:     OpenPKG
           -Dinstallstyle="lib/perl5" \
           -Dman1dir=%{l_prefix}/man/man1 \
           -Dman3dir=%{l_prefix}/man/man3 \
-          -Dcc="${l_cc}" -Doptimize="" \
+          -Dcc="${l_cc}" -Uoptimize \
           -Dlocincpth="%{l_prefix}/include" \
           -Dloclibpth="%{l_prefix}/lib" \
-          -Dldflags="%{l_ldflags}" \
+          -Dldflags="-L""%{l_prefix}/lib" \
           -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
           -Dglibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
           -Dscriptdir="%{l_prefix}/bin" \
