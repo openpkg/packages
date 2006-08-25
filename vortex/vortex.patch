@@ -1,0 +1,57 @@
+Index: data/Makefile.in
+--- data/Makefile.in.orig	2006-07-08 09:32:10 +0200
++++ data/Makefile.in	2006-08-25 20:26:46 +0200
+@@ -163,7 +163,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-dtddir = $(datadir)/libvortex
++dtddir = $(datadir)/vortex
+ dtd_DATA = channel.dtd sasl.dtd tls.dtd xml-rpc-boot.dtd vortex-listener-conf.dtd
+ 
+ EXTRA_DIST = $(dtd_DATA)
+Index: src/vortex_tls.c
+--- src/vortex_tls.c.orig	2006-06-18 23:11:59 +0200
++++ src/vortex_tls.c	2006-08-25 20:26:46 +0200
+@@ -48,6 +48,7 @@
+ #define LOG_DOMAIN "vortex-tls"
+ 
+ #include <vortex.h>
++#undef boolean /* undefine AXL #define boolean int as it clashes with OpenSSL asn1.h */
+ 
+ 
+ /** 
+Index: test/Makefile.in
+--- test/Makefile.in.orig	2006-07-08 09:32:10 +0200
++++ test/Makefile.in	2006-08-25 20:26:46 +0200
+@@ -164,7 +164,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-certfilesdir = $(datadir)/libvortex
++certfilesdir = $(datadir)/vortex
+ certfiles_DATA = test-certificate.pem test-private-key.pem
+ EXTRA_DIST = Makefile.win $(certfiles_DATA)
+ bin_PROGRAMS = vortex-client 
+Index: vortex.pc.in
+--- vortex.pc.in.orig	2006-04-11 18:16:32 +0200
++++ vortex.pc.in	2006-08-25 20:26:46 +0200
+@@ -7,5 +7,5 @@
+ Description: A BEEP implementation for af-arch (RFC 3080/RFC 3081 compliant)
+ Requires: glib-2.0 gthread-2.0 axl
+ Version: @VORTEX_VERSION@
+-Libs: -L${libdir} -lvortex
++Libs: -L${libdir} -lvortex @LIBRARIES_LIBS@
+ Cflags: -I${includedir}/vortex
+Index: xml-rpc-gen/Makefile.in
+--- xml-rpc-gen/Makefile.in.orig	2006-07-08 09:32:10 +0200
++++ xml-rpc-gen/Makefile.in	2006-08-25 20:27:46 +0200
+@@ -164,7 +164,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-dtddir = $(datadir)/libvortex
++dtddir = $(datadir)/vortex
+ dtd_DATA = xml-rpc.dtd
+ 
+ EXTRA_DIST = $(dtd_DATA) $(wildcard *.idl) $(wildcard *.xdl) $(wildcard *.c) _support.c 
