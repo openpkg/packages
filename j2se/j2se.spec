@@ -50,14 +50,14 @@ Release:      20060825
 %option       with_jce      no
 
 #   list of sources
-Source0:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-linux-i586.bin
-Source1:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-linux-amd64.bin
-Source2:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-solaris-sparc.sh
-Source3:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-solaris-sparcv9.sh
-Source4:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-solaris-i586.sh
-Source5:      http://java.sun.com/j2se/::/jdk-%{V_sundist}-solaris-amd64.sh
-Source6:      http://java.sun.com/j2se/::/jdk-%{V_sunsupp}-doc.zip
-Source7:      http://java.sun.com/j2se/::/jce_policy-%{V_sunsupp}.zip
+Source0:      http://java.sun.com/javase/::/jdk-%{V_sundist}-linux-i586.bin
+Source1:      http://java.sun.com/javase/::/jdk-%{V_sundist}-linux-amd64.bin
+Source2:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-sparc.sh
+Source3:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-sparcv9.sh
+Source4:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-i586.sh
+Source5:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-amd64.sh
+Source6:      http://java.sun.com/javase/::/jdk-%{V_sunsupp}-doc.zip
+Source7:      http://java.sun.com/javase/::/jce_policy-%{V_sunsupp}.zip
 Source8:      http://www.freebsdfoundation.org/downloads/java.shtml::/diablo-caffe-freebsd6-i386-%{V_bsddist}.tar.bz2
 Source9:      http://www.freebsdfoundation.org/downloads/java.shtml::/diablo-caffe-freebsd6-amd64-%{V_bsddist}.tar.bz2
 Source10:     rc.j2se
