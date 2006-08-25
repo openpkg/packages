@@ -20,7 +20,7 @@ export BLOCKSIZE=1024
 
 #   activate the bootstrapping Bourne-Shell
 #   environment of the OpenPKG hierarchy
-eval `@l_prefix@/etc/rc --eval openpkg env`
+eval `@l_prefix@/bin/openpkg rc --eval openpkg env`
 
 #   make sure some non-standard but usually
 #   important executable directories are active
