@@ -14,8 +14,8 @@
   $ @l_prefix@/bin/openpkg rpm -qlv <name>
     (q)uery (v)erbose (l)ist of installed files of package <name>
 
-  Use "eval `@l_prefix@/etc/rc --eval all env`" from within a user's
-  Bourne (Again) Shell startup script (.profile or .bashrc) in
+  Use "eval `@l_prefix@/bin/openpkg rc --eval all env`" from within a
+  user's Bourne (Again) Shell startup script (.profile or .bashrc) in
   order to activate this hierarchy and all of its packages.
 
   In case of any questions or problems post to the OpenPKG project
