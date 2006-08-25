@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.60b4
-%define       V_dist 0.60-beta4
+%define       V_opkg 0.60b5
+%define       V_dist 0.60-beta5
 
 #   package information
 Name:         mpg123
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060822
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2
