@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      2.14.5
-Release:      20060714
+Release:      20060825
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/mrtg/pub/mrtg-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      rc.mrtg
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, zlib, gd, png
-PreReq:       OpenPKG, openpkg >= 20040130, perl, zlib, gd, png, snmp
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, zlib, gd, png
+PreReq:       OpenPKG, openpkg >= 20060823, perl, zlib, gd, png, snmp
 AutoReq:      no
 AutoReqProv:  no
 

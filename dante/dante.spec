@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
 Version:      1.1.19
-Release:      20060122
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      rc.dante
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 

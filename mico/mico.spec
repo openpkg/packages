@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      LGPL/GPL
 Version:      2.3.12
-Release:      20060207
+Release:      20060825
 
 #   package options
 %option       with_ssl      no
@@ -49,8 +49,8 @@ Source2:      rc.mico
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl

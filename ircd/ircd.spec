@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      2.11.1p1
-Release:      20050531
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       ircd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20040920
+Release:      20060825
 
 #   package options
 %option       with_fsl    yes
@@ -47,8 +47,8 @@ Patch0:       msntp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_snort}
-Release:      20060606
+Release:      20060825
 
 #   package options
 %option       with_fsl    yes
@@ -58,8 +58,8 @@ Patch0:       snort.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, perl-sys, perl-comp
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, perl-sys, perl-comp
 BuildPreReq:  libpcap, libnet, pcre
 PreReq:       libpcap, libnet, pcre
 %if "%{with_fsl}" == "yes"

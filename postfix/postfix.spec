@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20060729
+Release:      20060825
 
 #   package options
 %option       with_fsl       yes
@@ -63,8 +63,8 @@ Patch2:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whos
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, perl, procmail, perl-time
 BuildPreReq:  make, pcre, db
 PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"

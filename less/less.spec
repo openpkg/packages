@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Text
 License:      GPL
 Version:      394
-Release:      20060804
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch1:       http://download.gna.org/hpr/less/393/393-cl1/less-393-cl1.patch.bz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 

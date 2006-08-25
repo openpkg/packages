@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.0.3
-Release:      20060524
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
@@ -43,8 +43,8 @@ Patch0:       privoxy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, autoconf, make
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  pcre
 PreReq:       pcre
 AutoReq:      no

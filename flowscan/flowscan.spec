@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_flowscan}
-Release:      20060111
+Release:      20060825
 
 #   list of sources
 Source0:      http://net.doit.wisc.edu/~plonka/FlowScan/FlowScan-%{V_flowscan}.tar.gz
@@ -54,8 +54,8 @@ Patch0:       flowscan.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 PreReq:       perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 BuildPreReq:  rrdtool, flowtools, flowtools::with_perl = yes

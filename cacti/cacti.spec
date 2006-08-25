@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      0.8.6h
-Release:      20060815
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source4:      rc.cacti
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       rrdtool, mysql, snmp, perl, php, wget
 PreReq:       apache
 PreReq:       apache::with_mod_php = yes

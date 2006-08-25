@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20060524
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      rc.dailystrips
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, perl-time
 AutoReq:      no
 AutoReqProv:  no
 

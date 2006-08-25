@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.92.2
-Release:      20051012
+Release:      20060825
 
 #   package options
 %option       with_snmp no
@@ -49,8 +49,8 @@ Patch0:       sysmon.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20060823, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_snmp}" == "yes"

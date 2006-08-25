@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.27
-Release:      20060717
+Release:      20060825
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      whitelist.recipients
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  perl
 PreReq:       perl, perl-sys, perl-net, perl-db, perl-dns
 AutoReq:      no

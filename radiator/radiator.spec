@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      Commercial
 Version:      3.14
-Release:      20060310
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz
@@ -47,8 +47,8 @@ Source4:      rc.radiator
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-crypto, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-crypto, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 

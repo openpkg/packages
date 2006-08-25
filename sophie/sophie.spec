@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      3.04rc2
-Release:      20040920
+Release:      20060825
 
 #   package options
 %option       with_fsl yes
@@ -50,8 +50,8 @@ Patch0:       sophie.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, sav, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, sav
+BuildPreReq:  OpenPKG, openpkg >= 20060823, sav, make, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, sav
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.0.6
 PreReq:       fsl >= 1.0.6

@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Converter
 License:      MIT-style
 Version:      0.41
-Release:      20060524
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Patch0:       dhcp-agent.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"

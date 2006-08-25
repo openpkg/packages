@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Video
 License:      APSL
 Version:      %{V_openpkg}
-Release:      20050917
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrvr%{V_dist}-Source.tar
@@ -47,8 +47,8 @@ Source1:      rc.dss
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-ssl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-ssl
 AutoReq:      no
 AutoReqProv:  no
 

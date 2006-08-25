@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.20
-Release:      20060317
+Release:      20060825
 
 #   package options
 %option       with_fsl   yes
@@ -51,8 +51,8 @@ Patch0:       powerdns.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, boost
-PreReq:       OpenPKG, openpkg >= 20040130, boost
+BuildPreReq:  OpenPKG, openpkg >= 20060823, boost
+PreReq:       OpenPKG, openpkg >= 20060823, boost
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0

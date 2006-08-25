@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GNU
 Version:      1.02
-Release:      20060524
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      bsapachectl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl, apache
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
+PreReq:       OpenPKG, openpkg >= 20060823, perl, apache
 AutoReq:      no
 AutoReqProv:  no
 

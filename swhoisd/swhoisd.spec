@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      3.0.5
-Release:      20051015
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       swhoisd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, config
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, config
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 AutoReq:      no

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.290
-Release:      20060630
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.webmin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.9
-Release:      20060321
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       qpopper.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, openssl, gdbm
-PreReq:       OpenPKG, openpkg >= 20040130, MTA, openssl, gdbm
+BuildPreReq:  OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
+PreReq:       OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

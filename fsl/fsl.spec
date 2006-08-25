@@ -33,7 +33,7 @@ Class:        CORE
 Group:        System
 License:      MIT-style
 Version:      1.6.1
-Release:      20051003
+Release:      20060825
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -46,8 +46,8 @@ Source2:      fsl.fsl
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20060815
+Release:      20060825
 
 #   package options
 %option       with_extobjs  no
@@ -53,8 +53,8 @@ Patch1:       ripe-dbase.patch.extobjs
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  gnupg, glib, glib::with_threads = yes, mysql
 PreReq:       gnupg, glib, glib::with_threads = yes, mysql
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl

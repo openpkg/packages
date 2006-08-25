@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.1.20
-Release:      20060330
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Patch0:       cfengine.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  db, openssl
 PreReq:       db, openssl
 %if "%{with_fsl}" == "yes"

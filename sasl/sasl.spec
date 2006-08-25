@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20060522
+Release:      20060825
 
 #   package options
 %option       with_fsl    yes
@@ -58,8 +58,8 @@ Patch0:       sasl.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, groff
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, groff
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"

@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.8
-Release:      20060530
+Release:      20060825
 
 #   package options
 %option       with_lastmatch  no
@@ -48,8 +48,8 @@ Patch0:       rsync.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 

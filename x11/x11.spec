@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20060821
+Release:      20060825
 
 #   list of sources
 Source0:      rc.x11
@@ -41,8 +41,8 @@ Source0:      rc.x11
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 Provides:     X11

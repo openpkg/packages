@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      8.4.7
-Release:      20051221
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bind8/bind-%{version}-src.tar.gz
@@ -48,8 +48,8 @@ Source7:      rc.bind8
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    bind, powerdns

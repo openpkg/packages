@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.23b
-Release:      20060809
+Release:      20060825
 
 #   package options
 %option       with_pam   no
@@ -58,8 +58,8 @@ Patch0:       samba.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl, popt, perl
 PreReq:       openssl, popt, perl
 %if "%{with_pam}" == "yes"

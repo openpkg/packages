@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
 Version:      0.7.2
-Release:      20060811
+Release:      20060825
 
 #   package options
 %option       with_client  yes
@@ -47,8 +47,8 @@ Patch0:       openpkg-registry.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_server}" == "yes"
 PreReq:       perl-dbi::with_dbd_sqlite, perl-dbi::with_dbd_pgsql
 PreReq:       postgresql

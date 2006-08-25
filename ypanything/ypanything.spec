@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20060524
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ypanything/ypanything-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       ypanything.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 AutoReq:      no
 AutoReqProv:  no
 

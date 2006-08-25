@@ -42,7 +42,7 @@ Class:        CORE
 Group:        Security
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060715
+Release:      20060825
 
 #   package options
 %option       with_fsl          yes
@@ -83,8 +83,8 @@ Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{version}-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060622, perl
-PreReq:       OpenPKG, openpkg >= 20060622
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"

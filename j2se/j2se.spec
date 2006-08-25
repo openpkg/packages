@@ -75,8 +75,8 @@ Source10:     rc.j2se
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_docs}" == "yes" || "%{with_jce}" == "yes"
 BuildPreReq:  infozip
 %endif

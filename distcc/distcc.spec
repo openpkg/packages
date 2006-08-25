@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.18.3
-Release:      20050124
+Release:      20060825
 
 #   package option
 %option       with_x11 no
@@ -46,8 +46,8 @@ Patch0:       distcc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk2
 PreReq:       X11, gtk2

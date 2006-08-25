@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060812
+Release:      20060825
 
 #   package options
 %option       with_plugins  no
@@ -82,8 +82,8 @@ Patch1:       squirrelmail.patch.plugins
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, imapd, MTA, apache
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, imapd, MTA, apache
 PreReq:       apache::with_mod_php = yes, apache::with_mod_php_xml = yes
 AutoReq:      no
 AutoReqProv:  no

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      0.2
-Release:      20060529
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       arpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20060823, libdnet, libpcap, libevent, gcc, make
+PreReq:       OpenPKG, openpkg >= 20060823, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

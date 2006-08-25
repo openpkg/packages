@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20060731
+Release:      20060825
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
@@ -47,8 +47,8 @@ Source2:      torrc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, tsocks
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, tsocks
 BuildPreReq:  openssl, libevent, zlib
 PreReq:       openssl, libevent, zlib
 AutoReq:      no

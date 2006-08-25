@@ -43,7 +43,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20060627
+Release:      20060825
 
 #   package options
 %option       with_ifsession  no
@@ -79,8 +79,8 @@ Patch0:       proftpd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  ncurses, getopt
 PreReq:       ncurses, getopt
 %if "%{with_mysql}" == "yes"

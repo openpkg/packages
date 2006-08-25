@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.3
-Release:      20060322
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -47,8 +47,8 @@ Patch0:       inn.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130, gcc, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20060823, gcc, gzip, perl, MTA
 BuildPreReq:  db >= 4.3, openssl
 PreReq:       db >= 4.3, openssl
 %if "%{with_fsl}" == "yes"

@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      2.1.8
-Release:      20060618
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
@@ -46,8 +46,8 @@ Patch0:       mailman.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040701, python
-PreReq:       OpenPKG, openpkg >= 20040701, python, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, python
+PreReq:       OpenPKG, openpkg >= 20060823, python, MTA
 AutoReq:      no
 AutoReqProv:  no
 

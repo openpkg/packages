@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060821
+Release:      20060825
 
 #   package options (generic)
 %option       with_mpm                  prefork
@@ -81,8 +81,8 @@ Patch0:       apache2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060622, perl, make
-PreReq:       OpenPKG, openpkg >= 20060622, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  expat, libiconv, db
 PreReq:       expat, libiconv, db
 %if "%{with_mod_deflate}" == "yes"

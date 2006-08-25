@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.95a
-Release:      20050908
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       zebra.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, pkgconfig, config
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, perl, pkgconfig, config
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline >= 5.0.0-20041002
 PreReq:       readline >= 5.0.0-20041002
 AutoReq:      no

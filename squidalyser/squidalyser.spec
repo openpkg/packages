@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Web
 License:      GPL
 Version:      1.0b
-Release:      20040826
+Release:      20060825
 
 #   list of sources
 Source0:      http://squidalyser.sourceforge.net/dist/squidalyser-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source4:      squidalyser.apache
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl-db, perl-dbi::with_dbd_mysql = yes, perl-gd, perl-www
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl-db, perl-dbi::with_dbd_mysql = yes, perl-gd, perl-www
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.0.13
-Release:      20060821
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       cvsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, cvs, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, cvs
+BuildPreReq:  OpenPKG, openpkg >= 20060823, cvs, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, cvs
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

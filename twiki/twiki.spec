@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      20041030
-Release:      20041107
+Release:      20060825
 
 #   list of sources
 Source0:      http://TWikiGuest:guest@twiki.org/release/TWiki%{version}beta.zip
@@ -43,8 +43,8 @@ Source2:      rc.twiki
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, perl
+PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       perl, perl-net, perl-mail, perl-crypto
 PreReq:       rcs, diffutils, grep
 PreReq:       apache, MTA

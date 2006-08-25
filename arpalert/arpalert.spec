@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.0.2
-Release:      20060523
+Release:      20060825
 
 #   list of sources
 Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       arpalert.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  libpcap
 PreReq:       libpcap
 AutoReq:      no

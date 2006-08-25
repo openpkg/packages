@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.8
-Release:      20060810
+Release:      20060825
 
 #   package options
 %option       with_fsl       yes
@@ -56,8 +56,8 @@ Patch0:       sendmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20060823, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20060823, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"

@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20060111
+Release:      20060825
 
 #   package options
 %option       with_fsl         yes
@@ -55,8 +55,8 @@ Patch1:       cvs.patch.rse
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, patch, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, perl, patch, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, patch, zlib
+PreReq:       OpenPKG, openpkg >= 20060823, perl, patch, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

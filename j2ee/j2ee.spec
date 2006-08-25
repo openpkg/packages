@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20050917
+Release:      20060825
 
 #   package options
 %option       with_docs     no
@@ -63,8 +63,8 @@ Source6:      rc.j2ee
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040122, j2se >= 1.4.2.04, infozip
-PreReq:       OpenPKG, openpkg >= 20040122, j2se >= 1.4.2.04
+BuildPreReq:  OpenPKG, openpkg >= 20060823, j2se >= 1.4.2.04, infozip
+PreReq:       OpenPKG, openpkg >= 20060823, j2se >= 1.4.2.04
 AutoReq:      no
 AutoReqProv:  no
 

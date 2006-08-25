@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.3
-Release:      20051016
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       radius.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, m4, gcc, libtool
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, m4, gcc, libtool
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no

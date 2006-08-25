@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_rt}
-Release:      20060606
+Release:      20060825
 
 #   package options
 %option       with_color_primary   336699
@@ -86,8 +86,8 @@ Patch0:       rt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.3-20051031
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg >= 5.8.3-20051031
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache

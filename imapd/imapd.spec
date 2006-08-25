@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.7
-Release:      20060822
+Release:      20060825
 
 #   package options
 %option       with_fsl    yes
@@ -53,8 +53,8 @@ Patch1:       imapd.patch.group
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-openpkg >= 5.8.3, make, config
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl >= 5.8.3, perl-openpkg >= 5.8.3, make, config
+PreReq:       OpenPKG, openpkg >= 20060823, perl >= 5.8.3, MTA
 BuildPreReq:  sasl, db >= 4.2.52, openssl
 PreReq:       sasl, db >= 4.2.52, openssl
 %if "%{with_fsl}" == "yes"

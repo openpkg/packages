@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060630
+Release:      20060825
 
 #   package options
 %option       with_server       yes
@@ -66,8 +66,8 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040712, gcc
-PreReq:       OpenPKG, openpkg >= 20040712
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
 %if "%{with_ssl}" == "yes"

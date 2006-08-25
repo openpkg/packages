@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      6.6
-Release:      20060406
+Release:      20060825
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
@@ -47,8 +47,8 @@ Patch0:       awstats.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 AutoReq:      no
 AutoReqProv:  no
 

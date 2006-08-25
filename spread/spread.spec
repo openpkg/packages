@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD-style
 Version:      3.17.3
-Release:      20060627
+Release:      20060825
 
 #   package options
 %option       with_perl   no
@@ -45,8 +45,8 @@ Source1:      rc.spread
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison, sed, perl, groff
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, flex, bison, sed, perl, groff
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126

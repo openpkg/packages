@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20051015
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -48,8 +48,8 @@ Patch0:       petidomo.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, bison, flex, perl
-PreReq:       OpenPKG, openpkg >= 20050615, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, perl
+PreReq:       OpenPKG, openpkg >= 20060823, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.4.0-20040310
 PreReq:       fsl >= 1.4.0-20040310

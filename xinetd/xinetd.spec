@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      2.3.14
-Release:      20051026
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      rc.xinetd
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 AutoReq:      no
 AutoReqProv:  no
 

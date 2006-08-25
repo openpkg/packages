@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      5.5.17
-Release:      20060415
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-5/v%{version}/bin/apache-tomcat-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.tomcat
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, j2se >= 1.5
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, j2se >= 1.5
 AutoReq:      no
 AutoReqProv:  no
 

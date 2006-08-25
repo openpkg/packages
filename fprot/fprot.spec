@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Commercial/Free-Private-Use
 Version:      4.6.6
-Release:      20060204
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz
@@ -45,8 +45,8 @@ Source4:      rc.fprot
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, perl-net, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, perl-net, infozip
 AutoReq:      no
 AutoReqProv:  no
 

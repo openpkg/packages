@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.3
-Release:      20060620
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      lsh.cfg
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, m4
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, m4
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  gmp, liboop, zlib, readline
 PreReq:       gmp, liboop, zlib, readline
 AutoReq:      no

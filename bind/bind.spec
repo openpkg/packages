@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      9.3.2
-Release:      20051221
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
@@ -49,8 +49,8 @@ Source9:      rc.bind
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no

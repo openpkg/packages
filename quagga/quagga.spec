@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.99.4
-Release:      20060511
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -48,8 +48,8 @@ Patch0:       quagga.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline
 PreReq:       readline
 AutoReq:      no

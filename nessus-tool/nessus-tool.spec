@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Security
 License:      GPL
 Version:      2.2.8
-Release:      20060523
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ Patch0:       nessus-tool.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20060823, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20060823, X11
 BuildPreReq:  nessus-libs, glib2, gtk2, openssl
 PreReq:       nessus-libs, glib2, gtk2, openssl
 %if "%{with_fsl}" == "yes"

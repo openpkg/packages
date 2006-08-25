@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      %{V_vl}
-Release:      20050409
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip
@@ -47,8 +47,8 @@ Source2:      heise.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, infozip, perl, curl, shtool
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
+PreReq:       OpenPKG, openpkg >= 20060823, infozip, perl, curl, shtool
 AutoReq:      no
 AutoReqProv:  no
 

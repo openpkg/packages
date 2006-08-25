@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.2.0b6
-Release:      20060617
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       htdig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, flex, perl
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib, openssl
 PreReq:       zlib, openssl
 AutoReq:      no

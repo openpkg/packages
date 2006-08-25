@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      4.8.1
-Release:      20060606
+Release:      20060825
 
 #   package options
 %option       with_fsl   yes
@@ -49,8 +49,8 @@ Patch0:       monit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, bison, flex
+PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0

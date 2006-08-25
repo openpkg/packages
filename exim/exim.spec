@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.63
-Release:      20060801
+Release:      20060825
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -59,8 +59,8 @@ Source3:      aliases
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, perl, gzip
-PreReq:       OpenPKG, openpkg >= 20040130, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, gzip
+PreReq:       OpenPKG, openpkg >= 20060823, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
 %if "%{with_dlfunc}" == "yes"

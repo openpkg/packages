@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Web
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20060703
+Release:      20060825
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz
@@ -49,8 +49,8 @@ Source4:      zope.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  python >= 2.3.3
 PreReq:       python >= 2.3.3
 BuildPreReq:  make

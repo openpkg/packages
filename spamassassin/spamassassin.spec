@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20060727
+Release:      20060825
 
 #   package options
 %option       with_fsl  yes
@@ -52,8 +52,8 @@ Source3:      fsl.spamassassin
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg >= 5.8.4, make
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg >= 5.8.4, make
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  perl-db, perl-crypto, perl-xml, perl-dns
 PreReq:       perl-db, perl-crypto, perl-xml, perl-dns
 %if "%{with_fsl}" == "yes"

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      1.7.0
-Release:      20060524
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       tinyproxy.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl, pcre, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, openssl, pcre
+BuildPreReq:  OpenPKG, openpkg >= 20060823, openssl, pcre, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20060823, openssl, pcre
 AutoReq:      no
 AutoReqProv:  no
 

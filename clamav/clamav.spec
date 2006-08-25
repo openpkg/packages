@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.88.4
-Release:      20060810
+Release:      20060825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -42,8 +42,8 @@ Source1:      rc.clamav
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bzip2
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, bzip2
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib, curl, gmp
 PreReq:       zlib, curl, gmp
 AutoReq:      no

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      4.20.9
-Release:      20060820
+Release:      20060825
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
@@ -43,8 +43,8 @@ Source2:      apache.conf
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python
-PreReq:       OpenPKG, openpkg >= 20040130, python
+BuildPreReq:  OpenPKG, openpkg >= 20060823, python
+PreReq:       OpenPKG, openpkg >= 20060823, python
 AutoReq:      no
 AutoReqProv:  no
 

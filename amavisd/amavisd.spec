@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20060627
+Release:      20060825
 
 #   package options
 %option       with_milter no
@@ -51,8 +51,8 @@ Patch0:       amavisd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, sed
-PreReq:       OpenPKG, openpkg >= 20040130, spamassassin
+BuildPreReq:  OpenPKG, openpkg >= 20060823, sed
+PreReq:       OpenPKG, openpkg >= 20060823, spamassassin
 PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"

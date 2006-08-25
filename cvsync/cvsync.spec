@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      0.24.19
-Release:      20050919
+Release:      20060825
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz
@@ -44,8 +44,8 @@ Source3:      rc.cvsync
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
 

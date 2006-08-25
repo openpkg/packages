@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
 Version:      1.2.2
-Release:      20060720
+Release:      20060825
 
 #   package options
 %option       with_ssl   no
@@ -47,8 +47,8 @@ Patch0:       cups.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff
 %if "%{with_ssl}" == "yes"
