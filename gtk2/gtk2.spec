@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_gtk         2.8.19
-%define       V_gtk_major   2.8
-%define       V_glib_major  2.8
+%define       V_gtk         2.10.2
+%define       V_gtk_major   2.10
+%define       V_glib_major  2.12
 %define       V_pango_major 1.12
 %define       V_atk_major   1.10
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20060619
+Release:      20060826
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
@@ -66,14 +66,17 @@ AutoReqProv:  no
 %track
     prog gtk2 = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/
-        regex     = (v2\.[2468])
-        url       = ftp://ftp.gtk.org/pub/gtk/__NEWVER__/
+        url       = ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/
         regex     = gtk\+-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
     %setup -q -n gtk+-%{version}
+
+    #   avoid building unnecessary (and perhaps problematic) parts
+    %{l_shtool} subst \
+        -e 's;\(gdk-pixbuf gdk gtk modules\) demos tests perf contrib;\1;' \
+        Makefile.in
 
     #   avoid including static libraries into convenience libraries
     %{l_shtool} subst \
