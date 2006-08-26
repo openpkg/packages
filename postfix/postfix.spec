@@ -142,7 +142,7 @@ Conflicts:    exim, sendmail, ssmtp
 
     #   apply OpenPKG patches
     %patch -p0
-    ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 <%{PATCH1} ) || exit $?
+    ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 -b <%{PATCH1} ) || exit $?
 
     #   apply vendor WHOSON patch
 %if "%{with_whoson}" == "yes"
