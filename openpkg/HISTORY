@@ -2,8 +2,9 @@
 2006
 ====
 
+20060826 try to allow Perl to build under RHEL4/amd64 (attempt 2)
 20060826 upgrade to openpkg-tools 0.8.71
-20060825 cleanup build procedure of Perl
+20060825 cleanup build procedure of Perl to allow it to build under RHEL4/amd64 (attempt 1)
 20060825 cleanup and bring up-to-date the source tree documentation
 
 20060824 **** RELEASE AS PART OF OPENPKG 2.20060824 ***

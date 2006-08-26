@@ -749,6 +749,9 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e 's; */usr/local/lib;;' \
           hints/freebsd.sh hints/netbsd.sh
+      libdirs="%{l_prefix}/lib"
+      libdirs="$libdirs /lib64 /usr/lib64"
+      libdirs="$libdirs /lib /usr/lib /usr/ccs/lib"
       ./Configure \
           -d -e -s \
           -Dprefix=%{l_prefix} \
@@ -761,8 +764,8 @@ Provides:     OpenPKG
           -Dlocincpth="%{l_prefix}/include" \
           -Dloclibpth="%{l_prefix}/lib" \
           -Dldflags="-L""%{l_prefix}/lib" \
-          -Dlibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
-          -Dglibpth="%{l_prefix}/lib /lib /usr/lib /usr/ccs/lib" \
+          -Dlibpth="$libdirs" \
+          -Dglibpth="$libdirs" \
           -Dscriptdir="%{l_prefix}/bin" \
           -Uinstallusrbinperl \
           -Ui_malloc -Ui_iconv -Ui_db
