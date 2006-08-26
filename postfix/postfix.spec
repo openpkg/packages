@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.3.2
+%define       V_postfix      2.3.3
 %define       V_pflogsumm    1.1.0
 %define       V_whoson       2.2.4
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20060825
+Release:      20060826
 
 #   package options
 %option       with_fsl       yes
