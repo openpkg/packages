@@ -749,9 +749,10 @@ Provides:     OpenPKG
       sh $shtool subst \
           -e 's; */usr/local/lib;;' \
           hints/freebsd.sh hints/netbsd.sh
-      libdirs="%{l_prefix}/lib"
-      libdirs="$libdirs /lib64 /usr/lib64"
-      libdirs="$libdirs /lib /usr/lib /usr/ccs/lib"
+      libdirs=""
+      for dir in %{l_prefix}/lib /lib64 /usr/lib64 /lib /usr/lib /usr/ccs/lib; do
+          [ -d $dir ] && libdirs="$libdirs $dir"
+      done
       ./Configure \
           -d -e -s \
           -Dprefix=%{l_prefix} \
