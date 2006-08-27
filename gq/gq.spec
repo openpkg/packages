@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  1.0.0
-%define       V_opkg  1.0.0
+%define       V_dist  1.1.0
+%define       V_opkg  1.1.0
 
 #   package information
 Name:         gq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20060827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
@@ -88,6 +88,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
