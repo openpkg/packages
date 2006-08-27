@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.5.14
-Release:      20060608
+Release:      20060827
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gettext, libiconv
-PreReq:       gettext, libiconv
+BuildPreReq:  gettext, libiconv, bzip2, zlib
+PreReq:       gettext, libiconv, bzip2, zlib
 AutoReq:      no
 AutoReqProv:  no
 
