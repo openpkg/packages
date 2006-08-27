@@ -24,7 +24,7 @@
 
 #   package information
 Name:         tla
-Summary:      Tom Lord's Arch revision control system
+Summary:      Tom Lord's Arch Revision Control System
 URL:          http://www.gnu.org/software/gnu-arch/
 Vendor:       Tom Lord
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.3.5
-Release:      20060720
+Release:      20060827
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
@@ -47,7 +47,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Tom Lord's Arch (tla) is an implementation of the Arch revision
+    Tom Lord's Arch (TLA) is an implementation of the Arch revision
     control system. Arch is a really nifty revision control system.
     It's "whole-tree changeset based" which means, roughly, that it
     can handle (with atomic commits) file and directory adds, deletes,
