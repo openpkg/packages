@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      1.2.11
-Release:      20060627
+Release:      20060827
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz
