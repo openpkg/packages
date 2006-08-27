@@ -89,7 +89,7 @@
 %define       V_clone_pp                 1.02
 %define       V_data_page                2.00
 %define       V_data_page_pageset        1.02
-%define       V_want                     0.10
+%define       V_want                     0.11
 %define       V_class_insideout          1.02
 %define       V_class_trait              0.20
 %define       V_hash_merge               0.08
