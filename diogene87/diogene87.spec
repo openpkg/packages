@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_diogene87  1.0.0pre2
+%define       V_diogene87  1.0.0rc1
 %define       V_narcisse81 0.0.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20060825
+Release:      20060827
 
 #   package options
 %option       with_fsl  yes
@@ -74,7 +74,6 @@ AutoReqProv:  no
 
 %track
     prog diogene87 = {
-        comment   = "rse: 1.0.0pre3: truncated tarball"
         version   = %{V_diogene87}
         url       = http://prdownloads.sourceforge.net/diogene87/
         regex     = diogene87-(__VER__)\.tar\.gz
@@ -105,6 +104,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --localstatedir=%{l_prefix}/var/diogene87 \
         --disable-smart-install
 
@@ -132,6 +132,7 @@ AutoReqProv:  no
 
     #   strip down installation files
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/diogene87
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/*_dev*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/*_fr*
