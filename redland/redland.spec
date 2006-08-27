@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_raptor           1.4.10
+%define       V_raptor           1.4.11
 %define       V_rasqal           0.9.12
 %define       V_redland          1.0.4
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SGML
 License:      LGPL/GPL
 Version:      %{V_redland}
-Release:      20060715
+Release:      20060827
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor-%{V_raptor}.tar.gz
@@ -94,6 +94,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --datarootdir=%{l_prefix} \
           --includedir=%{l_prefix}/include/redland \
           --with-xml2-config=%{l_prefix}/bin/xml2-config \
           --with-xslt-config=%{l_prefix}/bin/xslt-config \
@@ -162,7 +163,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
