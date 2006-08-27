@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.4
-Release:      20050919
+Version:      0.6.5
+Release:      20060827
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       doodle.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libextractor >= 0.5, getopt, gettext, libiconv
 PreReq:       libextractor >= 0.5, getopt, gettext, libiconv
@@ -73,7 +73,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt -liconv" \
+    LIBS="`pkg-config --libs libextractor` -lgetopt -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-extractor=%{l_prefix} \
