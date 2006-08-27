@@ -35,11 +35,11 @@ URL:          http://www.x.org/
 Vendor:       The X.Org Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        JUNK
 Group:        XWindow
 License:      X11
 Version:      6.8.2
-Release:      20050824
+Release:      20060827
 
 #   package options
 %option       with_static  yes
@@ -76,6 +76,8 @@ AutoReqProv:  no
 
 %track
     prog xorg = {
+        disabled
+        comment   = "rse: modularized X11R7.1 exists nowadays, so we have to repackage this from scratch anyway"
         version   = %{version}
         url       = ftp://ftp.x.org/pub/
         regex     = X11R(__VER__)
