@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      0.6.5
-Release:      20060709
+Version:      0.6.6
+Release:      20060827
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
@@ -93,6 +93,7 @@ AutoReqProv:  no
         --with-libiconv-prefix=%{l_prefix} \
         --disable-shared \
         --disable-nls
+    ./config.status --file=gl/stdint.h:gl/stdint_.h
     %{l_make} %{l_mflags -O}
 
 %install
