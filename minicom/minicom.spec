@@ -22,6 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major  2.2
+%define       V_minor  rc2
+%define       V_subdir 1721
+
 #   package information
 Name:         minicom
 Summary:      Serial Line Terminal Program
@@ -32,11 +37,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Communication
 License:      BSD
-Version:      2.1
-Release:      20060223
+Version:      %{V_major}%{V_minor}
+Release:      20060827
 
 #   list of sources
-Source0:      http://alioth.debian.org/download.php/123/minicom-%{version}.tar.gz
+Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_major}-%{V_minor}.tar.gz
 Patch0:       minicom.patch
 
 #   build information
@@ -48,23 +53,28 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Minicom is a terminal program for serial line communications.
+    Minicom is a menu driven communication program for serial line
+    communications. It emulates ANSI and VT102 terminals, has a dialing
+    directory and automatic ZMODEM download support.
 
 %track
     prog minicom = {
-        version   = %{version}
+        version   = %{V_major}-%{V_minor}
         url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
         regex     = minicom-(__VER__)\.tar\.gz
     }
+    prog minicom:subdir = {
+        version   = %{V_subdir}
+        url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
+        regex     = /(\d+)/minicom-__VER__\.tar\.gz
+    }
 
 %prep
-    %setup -q
+    %setup -q -n minicom-%{V_major}-%{V_minor}
     %patch -p0
-    #   be compatible with non-gcc
-    %{l_shtool} subst -e 's;-Wall -W;;' src/Makefile.in
     %{l_shtool} subst \
-        -e 's;BC;BS;g' \
-        src/window.c
+        -e 's;wprintf;minicom_wprintf;g' \
+        `find src -name "*.[ch]" -print`
 
 %build
     #   determine default serial device
