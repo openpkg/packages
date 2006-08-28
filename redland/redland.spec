@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_raptor           1.4.11
+%define       V_raptor           1.4.12
 %define       V_rasqal           0.9.12
 %define       V_redland          1.0.4
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SGML
 License:      LGPL/GPL
 Version:      %{V_redland}
-Release:      20060827
+Release:      20060828
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor-%{V_raptor}.tar.gz
