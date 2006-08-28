@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major 0.52
+%define       V_major 0.53
 %define       V_minor 0.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Data
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20060812
+Release:      20060828
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_major}.orig.tar.gz
