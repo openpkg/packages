@@ -1,6 +1,6 @@
 Index: lib/buffer.c
 --- lib/buffer.c.orig	2005-12-02 12:02:17 +0100
-+++ lib/buffer.c	2006-05-11 08:58:39 +0200
++++ lib/buffer.c	2006-08-28 08:57:49 +0200
 @@ -53,7 +53,7 @@
    size_t sp;
  
@@ -10,21 +10,9 @@ Index: lib/buffer.c
  };
  
  /* It should always be true that: 0 <= sp <= cp <= size */
-Index: lib/memory.c
---- lib/memory.c.orig	2006-03-30 15:47:38 +0200
-+++ lib/memory.c	2006-05-11 09:04:02 +0200
-@@ -21,7 +21,7 @@
-  */
- 
- #include <zebra.h>
--#include <malloc.h>
-+#include <stdlib.h>
- 
- #include "log.h"
- #include "memory.h"
 Index: ospfd/ospf_api.c
 --- ospfd/ospf_api.c.orig	2005-12-02 12:02:18 +0100
-+++ ospfd/ospf_api.c	2006-05-11 08:58:39 +0200
++++ ospfd/ospf_api.c	2006-08-28 08:57:49 +0200
 @@ -68,7 +68,7 @@
    struct opaque_lsa
    {
