@@ -13,15 +13,6 @@ Index: configure
  SQLITE="libsqlite.so.0"
  SQLITE3="libsqlite3.so.0"
  X11="libX11.so"
-Index: mcs/class/Microsoft.VisualBasic/fixup/fixup.pl
---- mcs/class/Microsoft.VisualBasic/fixup/fixup.pl.orig	2006-04-01 04:02:07 +0200
-+++ mcs/class/Microsoft.VisualBasic/fixup/fixup.pl	2006-04-03 08:36:58 +0200
-@@ -1,4 +1,4 @@
--#!/usr/bin/perl -w
-+#!/usr/bin/env perl
- #
- # fixup.pl
- #
 Index: mono/Makefile.in
 --- mono/Makefile.in.orig	2006-04-01 04:05:44 +0200
 +++ mono/Makefile.in	2006-04-03 08:41:32 +0200
