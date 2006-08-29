@@ -37,7 +37,7 @@
 %define       V_plugin_update       0.7-1.4.2
 %define       V_plugin_userip       3.3-1.2.2
 %define       V_plugin_smallcal     0.8-1.2.3
-%define       V_plugin_vkeyboard    0.8.1
+%define       V_plugin_vkeyboard    0.9
 
 #   package information
 Name:         squirrelmail
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060825
+Release:      20060829
 
 #   package options
 %option       with_plugins  no
