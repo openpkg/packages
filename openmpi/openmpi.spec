@@ -36,8 +36,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      BSD-style
-Version:      %{V_major}
-Release:      20060829
+Version:      %{V_major}.%{V_minor}
+Release:      20060830
 
 #   package options
 %option       with_cxx     yes
