@@ -8,6 +8,7 @@
     spamassassin_bind="127.0.0.1"
     spamassassin_port="783"
     spamassassin_flags="-A 127. --local"
+    spamassassin_stop_delay="2"
     spamassassin_log_prolog="true"
     spamassassin_log_epilog="true"
     spamassassin_log_numfiles="10"
@@ -47,12 +48,12 @@
     rcService spamassassin enable yes || exit 0
     rcService spamassassin active no && exit 0
     spamassassin_signal TERM
+    sleep "$spamassassin_stop_delay"
 
 %restart -p 600 -u @l_susr@
     rcService spamassassin enable yes || exit 0
     rcService spamassassin active no && exit 0
     rc spamassassin stop
-    sleep 2
     rc spamassassin start
 
 %daily -u @l_susr@
