@@ -50,14 +50,14 @@ Patch0:       wireshark.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, sed
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libpcap, gcrypt, glib2
+PreReq:       libpcap, gcrypt, glib2
 %if "%{with_gui}" == "yes"
-BuildPreReq:  glib2, gtk2
-PreReq:       glib2, gtk2
+BuildPreReq:  gtk2
+PreReq:       gtk2
 %endif
-BuildPreReq:  libpcap, gcrypt
-PreReq:       libpcap, gcrypt
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
