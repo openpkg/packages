@@ -1,0 +1,16 @@
+##
+##  fsl.siproxd -- OSSP fsl configuration
+##
+
+ident .*(siproxd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/siproxd/siproxd.log",
+            perm=0664
+        )
+    }
+};
+
