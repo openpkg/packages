@@ -25,7 +25,7 @@
 #   package version
 %define       V_mutt                  1.5.13
 %define       V_mutt_patches          1.5.13
-%define       V_mutt_patches_sidebar  1.5.13.sidebar.20060828
+%define       V_mutt_patches_sidebar  1.5.13.sidebar.20060830
 
 #   package information
 Name:         mutt
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20060829
+Release:      20060831
 
 #   build options
 %option       with_comp      no
