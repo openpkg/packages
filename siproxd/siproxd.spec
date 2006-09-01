@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.5.13
-Release:      20060831
+Release:      20060901
 
 #   package options
 %option       with_fsl  yes
