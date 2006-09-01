@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major   2.15
+%define       V_major   2.16
 %define       V_minor   0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060713
+Release:      20060901
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
