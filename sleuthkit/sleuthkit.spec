@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.05
-Release:      20060727
+Version:      2.06
+Release:      20060902
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
