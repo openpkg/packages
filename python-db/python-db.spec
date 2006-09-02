@@ -28,7 +28,7 @@
 %define       V_python         2.4
 %define       V_pysqlite_major 2.3
 %define       V_pysqlite       2.3.2
-%define       V_psycopg2       2.0.4
+%define       V_psycopg2       2.0.5
 %define       V_dcoracle2      1.2
 %define       V_mysql_python   1.2.2b1
 %define       V_cx_oracle      4.2
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060828
+Release:      20060902
 
 #   package options
 %option       with_sqlite     yes
