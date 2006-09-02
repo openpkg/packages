@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.0.2
-Release:      20060825
+Version:      1.0.3
+Release:      20060902
 
 #   list of sources
 Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz
