@@ -1,6 +1,6 @@
-Index: psycopg2-2.0.5/psycopg/config.h
---- psycopg2-2.0.5/psycopg/config.h.orig	2006-02-11 19:56:19 +0100
-+++ psycopg2-2.0.5/psycopg/config.h	2006-03-07 21:54:38 +0100
+Index: psycopg2-2.0.5.1/psycopg/config.h
+--- psycopg2-2.0.5.1/psycopg/config.h.orig	2006-02-11 19:56:19 +0100
++++ psycopg2-2.0.5.1/psycopg/config.h	2006-03-07 21:54:38 +0100
 @@ -104,10 +104,11 @@
  
  #if defined(__FreeBSD__) || defined(_WIN32) || defined(__sun__)
@@ -14,9 +14,9 @@ Index: psycopg2-2.0.5/psycopg/config.h
  #endif
  
  /* postgresql < 7.4 does not have PQfreemem */
-Index: psycopg2-2.0.5/setup.py
---- psycopg2-2.0.5/setup.py.orig	2006-02-11 19:58:38 +0100
-+++ psycopg2-2.0.5/setup.py	2006-03-07 21:54:38 +0100
+Index: psycopg2-2.0.5.1/setup.py
+--- psycopg2-2.0.5.1/setup.py.orig	2006-02-11 19:58:38 +0100
++++ psycopg2-2.0.5.1/setup.py	2006-03-07 21:54:38 +0100
 @@ -143,6 +143,9 @@
  
          self.include_dirs.append(".")        
