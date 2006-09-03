@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060309
+Release:      20060903
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{V_dist}.tar.gz
@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl, getopt
-PreReq:       openssl, getopt
+BuildPreReq:  openssl, getopt, ruli, liboop
+PreReq:       openssl, getopt, ruli, liboop
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,10 +73,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;\(ruli_incdirs\)=.*;\1=%{l_prefix}/include/ruli;' \
+        -e 's;\(ruli_libdirs\)=.*;\1=%{l_prefix}/lib;' \
+        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags ruli}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lruli -loop" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-gnutls
