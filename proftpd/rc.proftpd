@@ -5,6 +5,7 @@
 
 %config
     proftpd_enable="$openpkg_rc_def"
+    proftpd_nice="0"
     proftpd_acc_file="@l_prefix@/var/proftpd/proftpd.access.log"
     proftpd_acc_prolog="true"
     proftpd_acc_epilog="true"
@@ -48,7 +49,7 @@
 %start -u @l_susr@
     rcService proftpd enable yes || exit 0
     rcService proftpd active yes && exit 0
-    @l_prefix@/sbin/proftpd
+    nice -n $proftpd_nice @l_prefix@/sbin/proftpd
 
 %stop -u @l_susr@
     rcService proftpd enable yes || exit 0
