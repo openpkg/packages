@@ -1,14 +1,14 @@
 Index: providers/sqlite/gda-sqlite-provider.c
---- providers/sqlite/gda-sqlite-provider.c.orig	2006-03-01 16:26:33 +0100
-+++ providers/sqlite/gda-sqlite-provider.c	2006-03-24 19:01:45 +0100
-@@ -26,6 +26,7 @@
- #endif
+--- providers/sqlite/gda-sqlite-provider.c.orig	2006-08-30 15:22:52 +0200
++++ providers/sqlite/gda-sqlite-provider.c	2006-09-04 17:33:01 +0200
+@@ -23,6 +23,7 @@
+  */
  
  #include <stdlib.h>
 +#include <string.h>
+ #include <errno.h>
  #include <glib/gi18n-lib.h>
- #include <libgda/gda-data-model-array.h>
- #include <libgda/gda-data-model-private.h>
+ #include <glib/gstdio.h>
 Index: report/testing/Makefile.in
 --- report/testing/Makefile.in.orig	2006-03-24 11:14:59 +0100
 +++ report/testing/Makefile.in	2006-03-24 18:56:34 +0100
