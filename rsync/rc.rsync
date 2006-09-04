@@ -7,7 +7,7 @@
     rsync_enable="$openpkg_rc_def"
     rsync_daemon="no"
     rsync_flags=""
-    rsync_nicelevel="10"
+    rsync_nice="10"
     rsync_log_prolog="true"
     rsync_log_epilog="true"
     rsync_log_numfiles="10"
@@ -35,7 +35,7 @@
     rcService rsync enable yes || exit 0
     rcService rsync active yes && exit 0
     rcVarIsYes rsync_daemon || exit 0
-    nice -n $rsync_nicelevel @l_prefix@/bin/rsync \
+    nice -n $rsync_nice @l_prefix@/bin/rsync \
          $rsync_flags --daemon --config=$rsync_cfgfile
     sleep 2
 

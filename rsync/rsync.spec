@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.8
-Release:      20060825
+Release:      20060904
 
 #   package options
 %option       with_lastmatch  no
