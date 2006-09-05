@@ -28,7 +28,7 @@
 
 #   package information
 Name:         speex
-Summary:      Speak Audio Codec
+Summary:      Speech Audio Codec
 URL:          http://www.speex.org/
 Vendor:       Xiph project
 Packager:     OpenPKG
