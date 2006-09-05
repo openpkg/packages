@@ -27,6 +27,7 @@
 %define       V_asterisk_addons  1.2.4
 %define       V_asterisk_sounds  1.2.1
 %define       V_app_conference   20051216
+%define       V_asterisk_perl    0.08
 
 #   package information
 Name:         asterisk
@@ -46,8 +47,9 @@ Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.
 Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
 Source2:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
 Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
-Source4:      asterisk.txt
-Source5:      rc.asterisk
+Source4:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source5:      asterisk.txt
+Source6:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
@@ -57,6 +59,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, mpg123
 BuildPreReq:  zlib, curl, openssl, ncurses, speex
 PreReq:       zlib, curl, openssl, ncurses, speex
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,7 +78,8 @@ AutoReqProv:  no
     include any Asterisk support for any telephony hardware. 2. this
     package uses a stripped down default configuration which provides an
     out-of-the-box VoIP configuration for a small organisation, 3. this
-    package includes the addon module "app_conference".
+    package includes the addon module "app_conference", 4. this package
+    includes the Perl Asterisk::AGI module.
 
 %track
     prog asterisk = {
@@ -92,12 +97,18 @@ AutoReqProv:  no
         url       = http://www.asterisk.org/download
         regex     = asterisk-sounds-(__VER__)\.tar\.gz
     }
+    prog asterisk:agi = {
+        version   = %{V_asterisk_perl}
+        url       = http://asterisk.gnuinter.net/files/
+        regex     = asterisk-perl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
     %setup -q -D -T -a 1
     %setup -q -D -T -a 2
     %setup -q -D -T -a 3
+    %setup -q -D -T -a 4
     %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/bin/mpg123;%{l_prefix}/bin/mpg123;' \
@@ -119,6 +130,10 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
           INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
     ) || exit $?
+
+    #   build Perl API
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} configure build
 
 %install
     #   install program
@@ -142,12 +157,27 @@ AutoReqProv:  no
           INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
 
+    #   install Perl API
+    %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} install
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        asterisk-perl-%{V_asterisk_perl}/examples/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin/
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+
     #   strip down installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/autosupport >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/safe_asterisk >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/autosupport.8 >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/safe_asterisk.8 >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/firmware >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/images >/dev/null 2>&1 || true
+
+    #   post-adjust installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    for bin in $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin/*.*; do
+        mv $bin `echo $bin | sed -e 's;\.[^.]*$;;'`
+    done
 
     #   install default configuration
     for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
@@ -165,7 +195,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%config %{l_prefix}/etc/asterisk/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*/*'

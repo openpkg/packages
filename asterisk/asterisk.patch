@@ -46,7 +46,7 @@ Index: Makefile
 +ASTVARRUNDIR=$(INSTALL_PREFIX)/var/asterisk/run
 +ASTMANDIR=$(INSTALL_PREFIX)/man
 +MODULES_DIR=$(ASTLIBDIR)/modules
-+AGI_DIR=$(ASTVARLIBDIR)/agi-bin
++AGI_DIR=$(ASTLIBDIR)/agi-bin
  
  ASTCFLAGS=
  

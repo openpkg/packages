@@ -6,8 +6,8 @@
 [directories]
 astetcdir          = @l_prefix@/etc/asterisk
 astmoddir          = @l_prefix@/lib/asterisk/modules
+astagidir          = @l_prefix@/lib/asterisk/agi-bin
 astvarlibdir       = @l_prefix@/share/asterisk
-astagidir          = @l_prefix@/share/asterisk/agi-bin
 astspooldir        = @l_prefix@/var/asterisk/spool
 astrundir          = @l_prefix@/var/asterisk/run
 astlogdir          = @l_prefix@/var/asterisk/log
