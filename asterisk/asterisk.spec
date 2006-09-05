@@ -106,7 +106,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/usr/local/bin/mpg123;%{l_prefix}/bin/mpg123;' \
         -e 's;/usr/bin/mpg123;%{l_prefix}/bin/mpg123;' \
-        app/apps_mp3.c
+        apps/app_mp3.c
 
 %build
     #   build program
