@@ -1,0 +1,177 @@
+##
+##  asterisk.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2006 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2006 Ralf S. Engelschall <http://engelschall.com/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package version
+%define       V_asterisk         1.2.11
+%define       V_asterisk_addons  1.2.4
+%define       V_asterisk_sounds  1.2.1
+%define       V_app_conference   20051216
+
+#   package information
+Name:         asterisk
+Summary:      Private Branch Exchange (PBX) for VoIP/ISDN/POT
+URL:          http://www.asterisk.org/
+Vendor:       Mark Spencer et al.
+Packager:     OpenPKG
+Distribution: OpenPKG
+Class:        EVAL
+Group:        Network
+License:      GPL
+Version:      %{V_asterisk}
+Release:      20060905
+
+#   list of sources
+Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
+Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
+Source2:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
+Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
+Source4:      asterisk.txt
+Source5:      rc.asterisk
+Patch0:       asterisk.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, mpg123
+BuildPreReq:  zlib, curl, openssl, ncurses, speex
+PreReq:       zlib, curl, openssl, ncurses, speex
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    Asterisk is a complete Private Branch Exchange (PBX) in software.
+    It provides all of the features you would expect from a PBX and
+    more. Asterisk does Voice over IP (VoIP) in many protocols. Asterisk
+    provides Voicemail services with Directory, Call Conferencing,
+    Interactive Voice Response and Call Queuing. It has support for
+    three-way calling, caller ID services, ADSI, SIP, etc. Asterisk
+    needs no additional hardware for VoIP.
+
+    NOTICE: This OpenPKG packaging of Asterisk is special according
+    to three aspects: 1. for full portability this package does NOT
+    include any Asterisk support for any telephony hardware. 2. this
+    package uses a stripped down default configuration which provides an
+    out-of-the-box VoIP configuration for a small organisation, 3. this
+    package includes the addon module "app_conference".
+
+%track
+    prog asterisk = {
+        version   = %{V_asterisk}
+        url       = http://www.asterisk.org/download
+        regex     = asterisk-(__VER__)\.tar\.gz
+    }
+    prog asterisk:addons = {
+        version   = %{V_asterisk_addons}
+        url       = http://www.asterisk.org/download
+        regex     = asterisk-addons-(__VER__)\.tar\.gz
+    }
+    prog asterisk:sounds = {
+        version   = %{V_asterisk_sounds}
+        url       = http://www.asterisk.org/download
+        regex     = asterisk-sounds-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+    %setup -q -D -T -a 1
+    %setup -q -D -T -a 2
+    %setup -q -D -T -a 3
+    %patch -p0
+    %{l_shtool} subst \
+        -e 's;/usr/local/bin/mpg123;%{l_prefix}/bin/mpg123;' \
+        -e 's;/usr/bin/mpg123;%{l_prefix}/bin/mpg123;' \
+        res/res_musiconhold.c
+    %{l_shtool} subst \
+        -e 's;/usr/local/bin/mpg123;%{l_prefix}/bin/mpg123;' \
+        -e 's;/usr/bin/mpg123;%{l_prefix}/bin/mpg123;' \
+        app/apps_mp3.c
+
+%build
+    #   build program
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc}" \
+        INSTALL_PREFIX=%{l_prefix}
+
+    #   build addon modules
+    ( cd app_conference
+      %{l_make} %{l_mflags} \
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+    ) || exit $?
+
+%install
+    #   install program
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        DESTDIR=$RPM_BUILD_ROOT \
+        INSTALL_PREFIX=%{l_prefix}
+
+    #   install additional sounds
+    ( cd asterisk-sounds-%{V_asterisk_sounds}
+      %{l_make} %{l_mflags} install \
+          DESTDIR=$RPM_BUILD_ROOT \
+          ASTVARLIBDIR=%{l_prefix}/share/asterisk
+    ) || exit $?
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        sounds/*.mp3 $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/mohmp3/
+
+    #   install addon modules
+    ( cd app_conference
+      %{l_make} %{l_mflags} install \
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
+
+    #   strip down installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/autosupport >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/safe_asterisk >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/autosupport.8 >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/safe_asterisk.8 >/dev/null 2>&1 || true
+
+    #   install default configuration
+    for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" \
+            <%{SOURCE asterisk.txt} >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk/
+    done
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.asterisk} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/asterisk/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*/*'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+

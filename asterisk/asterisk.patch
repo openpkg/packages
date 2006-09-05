@@ -1,0 +1,412 @@
+Index: Makefile
+--- Makefile.orig	2006-06-29 21:23:18 +0200
++++ Makefile	2006-09-05 09:10:38 +0200
+@@ -110,35 +110,19 @@
+ # Don't use together with -DBUSYDETECT_TONEONLY
+ BUSYDETECT+= #-DBUSYDETECT_COMPARE_TONE_AND_SILENCE
+ 
+-ifneq ($(OSARCH),SunOS)
+-  ASTLIBDIR=$(INSTALL_PREFIX)/usr/lib/asterisk
+-  ASTVARLIBDIR=$(INSTALL_PREFIX)/var/lib/asterisk
+-  ASTETCDIR=$(INSTALL_PREFIX)/etc/asterisk
+-  ASTSPOOLDIR=$(INSTALL_PREFIX)/var/spool/asterisk
+-  ASTLOGDIR=$(INSTALL_PREFIX)/var/log/asterisk
+-  ASTHEADERDIR=$(INSTALL_PREFIX)/usr/include/asterisk
+-  ASTCONFPATH=$(ASTETCDIR)/asterisk.conf
+-  ASTBINDIR=$(INSTALL_PREFIX)/usr/bin
+-  ASTSBINDIR=$(INSTALL_PREFIX)/usr/sbin
+-  ASTVARRUNDIR=$(INSTALL_PREFIX)/var/run
+-  ASTMANDIR=$(INSTALL_PREFIX)/usr/share/man
+-  MODULES_DIR=$(ASTLIBDIR)/modules
+-  AGI_DIR=$(ASTVARLIBDIR)/agi-bin
+-else
+-  ASTLIBDIR=$(INSTALL_PREFIX)/opt/asterisk/lib
+-  ASTVARLIBDIR=$(INSTALL_PREFIX)/var/opt/asterisk/lib
+-  ASTETCDIR=$(INSTALL_PREFIX)/etc/opt/asterisk
+-  ASTSPOOLDIR=$(INSTALL_PREFIX)/var/opt/asterisk/spool
+-  ASTLOGDIR=$(INSTALL_PREFIX)/var/opt/asterisk/log
+-  ASTHEADERDIR=$(INSTALL_PREFIX)/opt/asterisk/usr/include/asterisk
+-  ASTCONFPATH=$(ASTETCDIR)/asterisk.conf
+-  ASTBINDIR=$(INSTALL_PREFIX)/opt/asterisk/usr/bin
+-  ASTSBINDIR=$(INSTALL_PREFIX)/opt/asterisk/usr/sbin
+-  ASTVARRUNDIR=$(INSTALL_PREFIX)/var/opt/asterisk/run
+-  ASTMANDIR=$(INSTALL_PREFIX)/opt/asterisk/usr/share/man
+-  MODULES_DIR=$(ASTLIBDIR)/modules
+-  AGI_DIR=$(ASTVARLIBDIR)/agi-bin
+-endif
++ASTLIBDIR=$(INSTALL_PREFIX)/lib/asterisk
++ASTVARLIBDIR=$(INSTALL_PREFIX)/share/asterisk
++ASTETCDIR=$(INSTALL_PREFIX)/etc/asterisk
++ASTSPOOLDIR=$(INSTALL_PREFIX)/var/asterisk/spool
++ASTLOGDIR=$(INSTALL_PREFIX)/var/asterisk/log
++ASTHEADERDIR=$(INSTALL_PREFIX)/include/asterisk
++ASTCONFPATH=$(ASTETCDIR)/asterisk.conf
++ASTBINDIR=$(INSTALL_PREFIX)/bin
++ASTSBINDIR=$(INSTALL_PREFIX)/sbin
++ASTVARRUNDIR=$(INSTALL_PREFIX)/var/asterisk/run
++ASTMANDIR=$(INSTALL_PREFIX)/man
++MODULES_DIR=$(ASTLIBDIR)/modules
++AGI_DIR=$(ASTVARLIBDIR)/agi-bin
+ 
+ ASTCFLAGS=
+ 
+@@ -219,7 +203,6 @@
+ 
+ ifeq ($(OSARCH),SunOS)
+   GREP=/usr/xpg4/bin/grep
+-  M4=/usr/local/bin/m4
+   ID=/usr/xpg4/bin/id
+   LN=/usr/xpg4/bin/ln
+   INSTALL=ginstall
+@@ -232,9 +215,10 @@
+ 
+ ifeq ($(findstring BSD,$(OSARCH)),BSD)
+   PROC=$(shell uname -m)
+-  ASTCFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+ endif
+ 
++ASTCFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
++
+ ifneq ($(PROC),ultrasparc)
+   ASTCFLAGS+=$(shell if $(CC) -march=$(PROC) -S -o /dev/null -xc /dev/null >/dev/null 2>&1; then echo "-march=$(PROC)"; fi)
+ endif
+@@ -252,29 +236,8 @@
+ endif
+ 
+ ifeq ($(OSARCH),FreeBSD)
+-  BSDVERSION=$(shell make -V OSVERSION -f $(CROSS_COMPILE_TARGET)/usr/share/mk/bsd.port.subdir.mk)
+-  ASTCFLAGS+=$(shell if test $(BSDVERSION) -lt 500016 ; then echo "-D_THREAD_SAFE"; fi)
+-  LIBS+=$(shell if test  $(BSDVERSION) -lt 502102 ; then echo "-lc_r"; else echo "-pthread"; fi)
+-  ifneq ($(wildcard $(CROSS_COMPILE_TARGET)/usr/local/include/spandsp),)
+-    ASTCFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include/spandsp
+-  endif
++  LIBS+=-pthread
+   MPG123TARG=freebsd
+-
+-  # XXX FreeBSD paths
+-  PREFIX?=/usr/local
+-  ASTLIBDIR=$(INSTALL_PREFIX)$(PREFIX)/lib/asterisk
+-  ASTVARLIBDIR=$(INSTALL_PREFIX)$(PREFIX)/share/asterisk
+-  ASTETCDIR=$(INSTALL_PREFIX)$(PREFIX)/etc/asterisk
+-  ASTSPOOLDIR=$(INSTALL_PREFIX)/var/spool/asterisk
+-  ASTLOGDIR=$(INSTALL_PREFIX)/var/log/asterisk
+-  ASTHEADERDIR=$(INSTALL_PREFIX)$(PREFIX)/include/asterisk
+-  ASTCONFPATH=$(ASTETCDIR)/asterisk.conf
+-  ASTBINDIR=$(INSTALL_PREFIX)$(PREFIX)/bin
+-  ASTSBINDIR=$(INSTALL_PREFIX)$(PREFIX)/sbin
+-  ASTVARRUNDIR=$(INSTALL_PREFIX)/var/run
+-  ASTMANDIR=$(INSTALL_PREFIX)$(PREFIX)/man
+-  # XXX end FreeBSD paths
+-
+ endif # FreeBSD
+ 
+ ifeq ($(OSARCH),NetBSD)
+@@ -289,7 +252,7 @@
+ 
+ ifeq ($(OSARCH),SunOS)
+   ASTCFLAGS+=-Wcast-align -DSOLARIS
+-  INCLUDE+=-Iinclude/solaris-compat -I$(CROSS_COMPILE_TARGET)/opt/ssl/include -I$(CROSS_COMPILE_TARGET)/usr/local/ssl/include
++  INCLUDE+=-Iinclude/solaris-compat
+   ifeq ($(OSCPU),sun4u)
+     OPTIMIZE+=-mcpu=v9 -mcpu=ultrasparc
+   endif
+Index: agi/Makefile
+--- agi/Makefile.orig	2006-03-28 22:22:05 +0200
++++ agi/Makefile	2006-09-05 09:10:38 +0200
+@@ -20,9 +20,7 @@
+   LIBS=-lsocket -lnsl ../strcompat.o
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ all: depend $(AGIS)
+ 
+Index: app_conference/Makefile
+--- app_conference/Makefile.orig	2005-10-27 19:53:35 +0200
++++ app_conference/Makefile	2006-09-05 09:10:38 +0200
+@@ -20,10 +20,10 @@
+ INSTALL_PREFIX := /opt/horizon
+ INSTALL_MODULES_DIR := $(INSTALL_PREFIX)/lib/asterisk/modules
+ 
+-ASTERISK_INCLUDE_DIR := $(HOME)/local/asterisk/asterisk/include
++ASTERISK_INCLUDE_DIR := ../include
+ 
+ # turn app_conference debugging on or off ( 0 == OFF, 1 == ON )
+-APP_CONFERENCE_DEBUG := 1
++APP_CONFERENCE_DEBUG := 0
+ 
+ # 0 = OFF 1 = astdsp 2 = speex
+ SILDET := 2
+@@ -44,8 +44,8 @@
+ CC = gcc
+ 
+ INCLUDE = -I$(ASTERISK_INCLUDE_DIR) 
+-LIBS = -ldl -lpthread -lm
+-DEBUG := -g 
++LIBS = -lpthread -lm
++DEBUG :=
+ 
+ CFLAGS = -pipe -Wall -Wmissing-prototypes -Wmissing-declarations $(DEBUG) $(INCLUDE) -D_REENTRANT -D_GNU_SOURCE
+ #CFLAGS += -O2
+@@ -53,13 +53,13 @@
+ # PERF: below is 10% faster than -O2 or -O3 alone.
+ #CFLAGS += -O3 -ffast-math -funroll-loops
+ # below is another 5% faster or so.
+-CFLAGS += -O3 -ffast-math -funroll-all-loops -fprefetch-loop-arrays -fsingle-precision-constant
++#CFLAGS += -O3 -ffast-math -funroll-all-loops -fprefetch-loop-arrays -fsingle-precision-constant
+ 
+ # this is fun for PPC
+ #CFLAGS += -mcpu=7450 -faltivec -mabi=altivec -mdynamic-no-pic
+ 
+ # this is fun for x86
+-CFLAGS += -march=pentium3 -msse -mfpmath=sse,387
++#CFLAGS += -march=pentium3 -msse -mfpmath=sse,387
+ 
+ 
+ # adding -msse -mfpmath=sse has little effect.
+@@ -102,14 +102,13 @@
+ 	rm -f *.so *.o $(OBJS)
+ 
+ app_conference.so : $(OBJS)
+-	$(CC) -pg -shared -Xlinker -x -o $@ $(OBJS)
++	$(CC) -shared -Xlinker -x -o $@ $(OBJS)
+ 
+ vad_test: vad_test.o libspeex/preprocess.o libspeex/misc.o libspeex/smallft.o
+ 	$(CC) $(PROFILE) -o $@ $^ -lm
+ 
+ install: all
+ 	for x in $(SHAREDOS); do $(INSTALL) -m 755 $$x $(INSTALL_MODULES_DIR) ; done
+-	/var/horizon/mojo/lib/horizoncmd restart asterisk
+ 
+ # config: all
+ # 	cp conf.conf /etc/asterisk/
+Index: app_conference/conference.c
+--- app_conference/conference.c.orig	2005-10-27 19:53:35 +0200
++++ app_conference/conference.c	2006-09-05 09:10:38 +0200
+@@ -618,7 +618,7 @@
+ 	// acquire conference mutexes
+ 	ast_mutex_lock( &conf->lock ) ;
+ 	
+-	if ( pthread_create( &conf->conference_thread, NULL, (void*)conference_exec, conf ) == 0 ) 
++	if ( ast_pthread_create( &conf->conference_thread, NULL, (void*)conference_exec, conf ) == 0 ) 
+ 	{
+ 		// detach the thread so it doesn't leak
+ 		pthread_detach( conf->conference_thread ) ;
+Index: apps/Makefile
+--- apps/Makefile.orig	2006-04-30 15:38:22 +0200
++++ apps/Makefile	2006-09-05 09:35:21 +0200
+@@ -54,16 +54,11 @@
+ APPS+=app_osplookup.so
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+-CURLLIBS=$(shell $(CROSS_COMPILE_BIN)curl-config --libs)
+-ifneq ($(shell if [[ 0x`$(CROSS_COMPILE_BIN)curl-config --vernum` -ge 0x70907 ]]; then echo "OK" ; fi),)
+-  ifneq (${CURLLIBS},)
+-    APPS+=app_curl.so
+-  endif 
+-endif
++CFLAGS+=$(shell $(INSTALL_PREFIX)/bin/curl-config --cflags)
++CURLLIBS=$(shell $(INSTALL_PREFIX)/bin/curl-config --libs)
++APPS+=app_curl.so
+ 
+ ifeq (${OSARCH},CYGWIN)
+ CYGSOLINK=-Wl,--out-implib=lib$@.a -Wl,--export-all-symbols
+Index: asterisk-addons-1.2.4/Makefile
+--- asterisk-addons-1.2.4/Makefile.orig	2005-12-02 00:14:28 +0100
++++ asterisk-addons-1.2.4/Makefile	2006-09-05 09:10:38 +0200
+@@ -27,17 +27,9 @@
+ #
+ # MySQL stuff...  Autoconf anyone??
+ #
+-MODS+=$(shell if [ -d /usr/local/mysql/include ] || [ -d /usr/include/mysql ] || [ -d /usr/local/include/mysql ] || [ -d /opt/mysql/include ]; then echo "cdr_addon_mysql.so app_addon_sql_mysql.so res_config_mysql.so"; fi)
+-CFLAGS+=$(shell if [ -d /usr/local/mysql/include ]; then echo "-I/usr/local/mysql/include"; fi)
+-CFLAGS+=$(shell if [ -d /usr/include/mysql ]; then echo "-I/usr/include/mysql"; fi)
+-CFLAGS+=$(shell if [ -d /usr/local/include/mysql ]; then echo "-I/usr/local/include/mysql"; fi)
+-CFLAGS+=$(shell if [ -d /opt/mysql/include/mysql ]; then echo "-I/opt/mysql/include/mysql"; fi)
+-MLFLAGS=
+-MLFLAGS+=$(shell if [ -d /usr/lib/mysql ]; then echo "-L/usr/lib/mysql"; fi)
+-MLFLAGS+=$(shell if [ -d /usr/lib64/mysql ]; then echo "-L/usr/lib64/mysql"; fi)
+-MLFLAGS+=$(shell if [ -d /usr/local/mysql/lib ]; then echo "-L/usr/local/mysql/lib"; fi)
+-MLFLAGS+=$(shell if [ -d /usr/local/lib/mysql ]; then echo "-L/usr/local/lib/mysql"; fi)
+-MLFLAGS+=$(shell if [ -d /opt/mysql/lib/mysql ]; then echo "-L/opt/mysql/lib/mysql"; fi)
++CFLAGS+=-I$(INSTALL_PREFIX)/include
++MFLAGS+=-L$(INSTALL_PREFIX)/lib
++MODS+=cdr_addon_mysql.so app_addon_sql_mysql.so res_config_mysql.so
+ 
+ OSARCH=$(shell uname -s)
+ 
+Index: cdr/Makefile
+--- cdr/Makefile.orig	2006-04-30 16:27:56 +0200
++++ cdr/Makefile	2006-09-05 09:10:38 +0200
+@@ -20,10 +20,8 @@
+ CFLAGS+=-fPIC
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include
+-  SOLINK+=-L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include
++SOLINK+=-L$(INSTALL_PREFIX)/lib
+ 
+ #The problem with sparc is the best stuff is in newer versions of gcc (post 3.0) only.
+ #This works for even old (2.96) versions of gcc and provides a small boost either way.
+Index: channels/Makefile
+--- channels/Makefile.orig	2006-08-17 23:57:19 +0200
++++ channels/Makefile	2006-09-05 09:10:38 +0200
+@@ -21,9 +21,7 @@
+ #CHANNEL_LIBS+=chan_modem.so chan_modem_aopen.so chan_modem_bestdata.so
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+- CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ ifeq (${OSARCH},OpenBSD)
+   PTLIB=-lpt_OpenBSD_x86_r
+Index: codecs/Makefile
+--- codecs/Makefile.orig	2005-11-29 19:24:39 +0100
++++ codecs/Makefile	2006-09-05 09:10:38 +0200
+@@ -28,45 +28,16 @@
+   LIBG723B=g723.1b/libg723b.a
+ endif
+ 
+-UI_SPEEX=$(wildcard $(CROSS_COMPILE_TARGET)/usr/include/speex.h)
+-UIS_SPEEX=$(wildcard $(CROSS_COMPILE_TARGET)/usr/include/speex/speex.h)
+-ULI_SPEEX=$(wildcard $(CROSS_COMPILE_TARGET)/usr/local/include/speex.h)
+-ULIS_SPEEX=$(wildcard $(CROSS_COMPILE_TARGET)/usr/local/include/speex/speex.h)
+-ifneq (${UI_SPEEX},)
+-  MODSPEEX=codec_speex.so
+-  LIBSPEEX+=-lspeex -lm
+-endif
+-ifneq (${UIS_SPEEX},)
+-  MODSPEEX=codec_speex.so
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/include/speex
+-  LIBSPEEX+=-lspeex -lm
+-endif
+-ifneq (${ULI_SPEEX},)
+-  MODSPEEX=codec_speex.so
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include
+-  LIBSPEEX=-L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-  LIBSPEEX+=-lspeex -lm
+-endif
+-ifneq (${ULIS_SPEEX},)
+-  MODSPEEX=codec_speex.so
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include/speex
+-  LIBSPEEX=-L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-  LIBSPEEX+=-lspeex -lm
+-endif
+-
+-ifneq ($(wildcard ilbc/iLBC_decode.h),)
+-  MODILBC=codec_ilbc.so
+-  LIBILBC=ilbc/libilbc.a
+-endif
++MODSPEEX=codec_speex.so
++CFLAGS+=-I$(INSTALL_PREFIX)/include/speex
++LIBSPEEX+=-L$(INSTALL_PREFIX)/lib -lspeex -lm
+ 
+ 
+ LIBGSM=gsm/lib/libgsm.a
+ LIBGSMT=gsm/lib/libgsm.a
+ LIBLPC10=lpc10/liblpc10.a
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ CODECS+=$(MODG723) $(MODSPEEX) $(MODILBC) codec_gsm.so codec_lpc10.so  \
+         codec_adpcm.so codec_ulaw.so codec_alaw.so codec_a_mu.so \
+Index: formats/Makefile
+--- formats/Makefile.orig	2005-11-29 19:24:39 +0100
++++ formats/Makefile	2006-09-05 09:10:38 +0200
+@@ -29,9 +29,7 @@
+   FORMAT_LIBS+=format_ogg_vorbis.so
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ GSMLIB=../codecs/gsm/lib/libgsm.a
+ 
+Index: funcs/Makefile
+--- funcs/Makefile.orig	2005-11-29 19:24:39 +0100
++++ funcs/Makefile	2006-09-05 09:10:38 +0200
+@@ -40,9 +40,7 @@
+ CFLAGS+=-fPIC
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ all: $(FUNCS)
+ 
+Index: pbx/Makefile
+--- pbx/Makefile.orig	2005-11-29 19:24:39 +0100
++++ pbx/Makefile	2006-09-05 09:10:38 +0200
+@@ -14,9 +14,7 @@
+ PBX_LIBS=pbx_config.so pbx_spool.so pbx_dundi.so pbx_loopback.so pbx_realtime.so \
+          pbx_ael.so
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ # Add GTK console if appropriate
+ #PBX_LIBS+=$(shell $(CROSS_COMPILE_BIN)gtk-config --cflags >/dev/null 2>/dev/null && echo "pbx_gtkconsole.so")
+Index: res/Makefile
+--- res/Makefile.orig	2005-11-29 19:24:39 +0100
++++ res/Makefile	2006-09-05 09:10:38 +0200
+@@ -36,10 +36,8 @@
+   endif
+ endif
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include
+-  SOLINK+=-L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include
++SOLINK+=-L$(INSTALL_PREFIX)/lib
+ 
+ ifeq (${OSARCH},CYGWIN)
+ CYGSOLINK=-Wl,--out-implib=lib$@.a -Wl,--export-all-symbols
+Index: utils.c
+--- utils.c.orig	2006-07-12 15:54:10 +0200
++++ utils.c	2006-09-05 09:10:38 +0200
+@@ -58,7 +58,7 @@
+ static char base64[64];
+ static char b2a[256];
+ 
+-#if defined(__FreeBSD__) || defined(__OpenBSD__) || defined( __NetBSD__ ) || defined(__APPLE__) || defined(__CYGWIN__)
++#if defined(__OpenBSD__) || defined( __NetBSD__ ) || defined(__APPLE__) || defined(__CYGWIN__)
+ 
+ /* duh? ERANGE value copied from web... */
+ #define ERANGE 34
+Index: utils/Makefile
+--- utils/Makefile.orig	2005-11-29 19:24:39 +0100
++++ utils/Makefile	2006-09-05 09:10:38 +0200
+@@ -16,9 +16,7 @@
+ #
+ CFLAGS+=-DNO_AST_MM
+ 
+-ifeq ($(findstring BSD,${OSARCH}),BSD)
+-  CFLAGS+=-I$(CROSS_COMPILE_TARGET)/usr/local/include -L$(CROSS_COMPILE_TARGET)/usr/local/lib
+-endif
++CFLAGS+=-I$(INSTALL_PREFIX)/include -L$(INSTALL_PREFIX)/lib
+ 
+ TARGET=stereorize streamplayer
+ 
