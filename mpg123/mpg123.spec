@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060830
+Release:      20060905
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2

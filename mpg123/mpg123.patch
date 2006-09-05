@@ -1,7 +1,28 @@
+Index: configure
+--- configure.orig	2006-08-29 23:39:29 +0200
++++ configure	2006-09-05 23:01:35 +0200
+@@ -7627,7 +7627,7 @@
+ 
+ 
+ # None chosen?
+-if test "x$with_optimization" == "x"; then
++if test "x$with_optimization" = "x"; then
+ 	if test "$debugging" = "enabled"; then
+ 		with_optimization="0"
+ 	else
+@@ -7666,7 +7666,7 @@
+ esac
+ 
+ 
+-if test "x$with_seektable" == "x"; then
++if test "x$with_seektable" = "x"; then
+ 	seektable=1000
+ else
+ 	seektable=$with_seektable
 Index: src/httpget.c
---- src/httpget.c.orig	2006-07-29 13:51:44 +0200
-+++ src/httpget.c	2006-08-22 08:54:19 +0200
-@@ -50,6 +50,10 @@
+--- src/httpget.c.orig	2006-08-21 14:54:31 +0200
++++ src/httpget.c	2006-09-05 23:00:28 +0200
+@@ -61,6 +61,10 @@
  #define INADDR_NONE 0xffffffff
  #endif
  
