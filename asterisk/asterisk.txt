@@ -266,14 +266,14 @@ exten           = 7,n,Goto(7,3)
 exten           = 7-ok,1,Playback(conf-placeintoconf)
 exten           = 7-ok,n,SayNumber(${number})
 exten           = 7-ok,n,Conference(conference-${number}/M)
-exten           = 7-ok,n,Hangup()
+exten           = 7-ok,n,Hangup
 exten           = _7[0-9],1,Set(TIMEOUT(digit)=3)
 exten           = _7[0-9],n,Playback(conf-placeintoconf)
 exten           = _7[0-9],n,SayNumber(${EXTEN:1})
 exten           = _7[0-9],n,Conference(conference-${EXTEN:1}/M)
-exten           = _7[0-9],n,Hangup()
+exten           = _7[0-9],n,Hangup
 exten           = _7X.,1,Playback(conf-invalid)
-exten           = _7X.,n,Hangup()
+exten           = _7X.,n,Hangup
 
 ;   internal Voicemail service (FIXME)
 exten           = voicemail,1,Goto(80,1)
@@ -284,19 +284,19 @@ exten           = _*XX,n,Hangup
 
 ;   internal Echo Test service
 exten           = echo,1,Goto(81,1)
-exten           = 81,1,Answer()
+exten           = 81,1,Answer
 exten           = 81,n,Playback(demo-echotest)
-exten           = 81,n,Echo()
+exten           = 81,n,Echo
 exten           = 81,n,Playback(demo-echodone)
-exten           = 81,n,Hangup()
+exten           = 81,n,Hangup
 
 ;   internal Asterisk PBX reload service
 exten           = reload,1,Goto(82,1)
-exten           = 82,1,Answer()
+exten           = 82,1,Answer
 exten           = 82,n,Read(pin,conf-getpin,4)
 exten           = 82,n,GotoIf($[${pin} = 1234]?82-ok,1)
 exten           = 82,n,Playback(conf-invalidpin)
-exten           = 82,n,Hangup()
+exten           = 82,n,Hangup
 exten           = 82-ok,1,Playback(beep)
 exten           = 82-ok,n,Wait(1)
 exten           = 82-ok,n,Playback(beep)
@@ -304,7 +304,7 @@ exten           = 82-ok,n,Wait(1)
 exten           = 82-ok,n,Playback(beep)
 exten           = 82-ok,n,Wait(1)
 exten           = 82-ok,n,System(@l_prefix@/sbin/asterisk -rx reload)
-exten           = 82-ok,n,Hangup()
+exten           = 82-ok,n,Hangup
 
 ;   external outgoing SIP connection
 exten           = _9.,1,Dial(SIP/${EXTEN:1}@sipgate,60)
