@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060905
+Release:      20060906
 
 #   list of sources
 Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
@@ -181,8 +181,8 @@ AutoReqProv:  no
 
     #   install default configuration
     for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
-        sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" \
-            <%{SOURCE asterisk.txt} >$name
+        (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
         %{l_shtool} install -c -m 644 %{l_value -s -a} \
             $name $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk/
     done
