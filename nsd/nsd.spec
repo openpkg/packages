@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: optional AXFR support via BIND8 named-xfer?
-
 #   package information
 Name:         nsd
 Summary:      Name Server Daemon
@@ -34,12 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      2.3.5
-Release:      20060825
+Version:      3.0.1
+Release:      20060906
 
 #   package option
 %option       with_fsl  yes
-%option       with_wrap no
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/nsd/nsd-%{version}.tar.gz
@@ -60,10 +57,6 @@ PreReq:       openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
-%endif
-%if "%{with_wrap}" == "yes"
-BuildPreReq:  tcpwrappers
-PreReq:       tcpwrappers
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -88,17 +81,11 @@ AutoReqProv:  no
 
 %build
     #   configure programs
-    export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
-    export LIBS=""
-%if "%{with_wrap}" == "yes"
-    LIBS="$LIBS -lwrap"
-%endif
-%if "%{with_fsl}" == "yes"
-    LIBS="$LIBS %{l_fsl_ldflags} %{l_fsl_libs}"
-%endif
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="%{l_fsl_ldflags} %{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-configdir=%{l_prefix}/etc/nsd \
@@ -108,17 +95,11 @@ AutoReqProv:  no
         --with-zonesfile=%{l_prefix}/etc/nsd/nsd.zones \
         --with-dbfile=%{l_prefix}/var/nsd/nsd.db \
         --with-user="%{l_ruid}.%{l_rgid}" \
-        --with-namedxfer=%{l_prefix}/libexec/bind/named-xfer \
         --enable-bind8-stats \
         --enable-dnssec \
         --with-ssl=%{l_prefix} \
         --disable-shared \
         --disable-ipv6 \
-%if "%{with_wrap}" == "yes"
-        --with-libwrap=%{l_prefix} \
-%else
-        --without-libwrap \
-%endif
         --disable-nls
 
     #   build programs
@@ -136,15 +117,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/nsd
 
     #   perform default installation procedure
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        configdir=$RPM_BUILD_ROOT%{l_prefix}/etc/nsd \
-        configfile=$RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.conf \
-        pidfile=$RPM_BUILD_ROOT%{l_prefix}/var/nsd/nsd.pid \
-        zonesdir=$RPM_BUILD_ROOT%{l_prefix}/etc/nsd \
-        zonesfile=$RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.zones \
-        dbfile=$RPM_BUILD_ROOT%{l_prefix}/var/nsd/nsd.db
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   post-adjustments
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/nsd/nsd.zones.sample
