@@ -31,9 +31,9 @@
     rcService asterisk enable yes || exit 0
     rcService asterisk active no  && exit 0
     ( @l_prefix@/sbin/asterisk -rx "stop gracefully" &
+      sleep 2
+      @l_prefix@/sbin/asterisk -rx "stop now" &
     ) >/dev/null 2>&1 || true
-    sleep 2
-    @l_prefix@/sbin/asterisk -rx "stop now"
 
 %restart -u @l_susr@
     rcService asterisk enable yes || exit 0
