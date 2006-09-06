@@ -16,25 +16,25 @@ astlogdir          = @l_prefix@/var/asterisk/log
 astctlowner        = @l_rusr@
 astctlgroup        = @l_rgrp@
 astctlpermissions  = 700
-astctl             = @l_prefix@/var/asterisk/run/asterisk.ctl 
+astctl             = asterisk.ctl 
 
 [options]
 systemname         = openpkg-pbx
 runuser            = @l_rusr@
 rungroup           = @l_rgrp@
-verbose            = 3
+verbose            = 0
 alwaysfork         = yes
+dumpcore           = no
+quiet              = yes
 ;timestamp         = yes
 ;execincludes      = yes
 ;optiondebug       = no
 ;nofork            = no
-;quiet             = no
 ;console           = no
 ;highpriority      = no
 ;initcrypto        = no
 ;nocolor           = yes
 ;dontwarn          = no
-;dumpcore          = yes
 
 </file>
 <file name="modules.conf">
@@ -263,11 +263,13 @@ exten           = 7,3,Read(number,conf-getconfno,3)
 exten           = 7,n,GotoIf($[${number} >= 0 & ${number} <= 9]?7-ok,1)
 exten           = 7,n,Playback(conf-invalid)
 exten           = 7,n,Goto(7,3)
-exten           = 7-ok,1,Playback(conf-placeintoconf)
+exten           = 7-ok,1,Set(SPYGROUP=conference-${number})
+exten           = 7-ok,n,Playback(conf-placeintoconf)
 exten           = 7-ok,n,SayNumber(${number})
 exten           = 7-ok,n,Conference(conference-${number}/M)
 exten           = 7-ok,n,Hangup
 exten           = _7[0-9],1,Set(TIMEOUT(digit)=3)
+exten           = _7[0-9],n,Set(SPYGROUP=conference-${EXTEN:1})
 exten           = _7[0-9],n,Playback(conf-placeintoconf)
 exten           = _7[0-9],n,SayNumber(${EXTEN:1})
 exten           = _7[0-9],n,Conference(conference-${EXTEN:1}/M)
