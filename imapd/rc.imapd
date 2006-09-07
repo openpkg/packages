@@ -1,4 +1,4 @@
-#!@l_prefix@/bin/openpkg rc
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
 ##
 ##  rc.imapd -- Run-Commands
 ##

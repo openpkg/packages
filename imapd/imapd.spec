@@ -33,13 +33,14 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.7
-Release:      20060825
+Release:      20060907
 
 #   package options
-%option       with_fsl    yes
-%option       with_group  no
-%option       with_atvdom no
-%option       with_drac   no
+%option       with_fsl           yes
+%option       with_group         no
+%option       with_atvdom        no
+%option       with_drac          no
+%option       with_replication   no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -203,6 +204,9 @@ AutoReqProv:  no
         --with-cyrus-user=%{l_rusr} \
         --with-cyrus-group=%{l_rgrp} \
         --with-pidfile=%{l_prefix}/var/imapd/cyrus-master.pid \
+%if "%{with_replication}" == "yes"
+        --enable-replication \
+%endif
         --without-krb
 
     #   redirect the hard coded file paths
