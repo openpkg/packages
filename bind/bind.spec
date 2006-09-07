@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      9.3.2
-Release:      20060825
+Release:      20060907
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
@@ -45,6 +45,7 @@ Source6:      db.localhost.ipv6
 Source7:      named.conf
 Source8:      rndc.conf
 Source9:      rc.bind
+Patch0:       bind.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,7 @@ Conflicts:    bind8, powerdns
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
