@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      2.6.2
-Release:      20060321
+Version:      2.6.3
+Release:      20060908
 
 #   list of sources
 Source0:      http://dev.gentoo.org/~agriffis/keychain/keychain-%{version}.tar.bz2
