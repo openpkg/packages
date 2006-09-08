@@ -31,7 +31,7 @@
 
 #   package information
 Name:         asterisk
-Summary:      Private Branch Exchange (PBX) for VoIP/ISDN/POT
+Summary:      Private Branch Exchange (PBX) for VoIP
 URL:          http://www.asterisk.org/
 Vendor:       Mark Spencer et al.
 Packager:     OpenPKG
@@ -73,13 +73,14 @@ AutoReqProv:  no
     three-way calling, caller ID services, ADSI, SIP, etc. Asterisk
     needs no additional hardware for VoIP.
 
-    NOTICE: This OpenPKG packaging of Asterisk is special according
-    to three aspects: 1. for full portability this package does NOT
-    include any Asterisk support for any telephony hardware. 2. this
-    package uses a stripped down default configuration which provides an
-    out-of-the-box VoIP configuration for a small organisation, 3. this
-    package includes the addon module "app_conference", 4. this package
-    includes the Perl Asterisk::AGI module.
+    NOTICE: This OpenPKG packaging of Asterisk is special according to
+    the following aspects: 1. for full portability this package does
+    NOT include Asterisk support for any telephony hardware, 2. this
+    package uses a stripped down default configuration which provides
+    an out-of-the-box VoIP configuration for a small organisation,
+    3. this package includes the add-on Asterisk application module
+    "app_conference" for hardware-timer independent conferencing, and 4.
+    this package includes the Perl Asterisk::AGI module.
 
 %track
     prog asterisk = {
