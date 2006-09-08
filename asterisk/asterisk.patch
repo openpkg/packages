@@ -443,18 +443,6 @@ Index: codecs/Makefile
  
  CODECS+=$(MODG723) $(MODSPEEX) $(MODILBC) codec_gsm.so codec_lpc10.so  \
          codec_adpcm.so codec_ulaw.so codec_alaw.so codec_a_mu.so \
-Index: codecs/gsm/src/preprocess.c
---- codecs/gsm/src/preprocess.c.orig	2005-11-29 19:24:39 +0100
-+++ codecs/gsm/src/preprocess.c	2006-09-08 08:39:22 +0200
-@@ -46,8 +46,6 @@
- 
- 	word		SO;
- 
--	ulongword	utmp;		/* for L_ADD */
--
- 	register int		k = 160;
- 
- 	while (k--) {
 Index: codecs/gsm/src/short_term.c
 --- codecs/gsm/src/short_term.c.orig	2005-11-29 19:24:39 +0100
 +++ codecs/gsm/src/short_term.c	2006-09-08 08:39:22 +0200
