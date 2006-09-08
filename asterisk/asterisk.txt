@@ -359,7 +359,7 @@ pbxskip          = yes
 fromstring       = Asterisk PBX
 usedirectory     = yes
 emailsubject     = [PBX]: New voice message ${VM_MSGNUM} in mailbox ${VM_MAILBOX}
-emailbody        = Dear ${VM_NAME},\n\njust wanted to let you know you were just left a ${VM_DUR} long\nvoice message (number ${VM_MSGNUM}) in voice mailbox ${VM_MAILBOX}\nfrom caller ${VM_CALLERID}, on ${VM_DATE}.\nYou might want to check it when you get a chance. Thanks!\n\n\t\t\t\t-- OpenPKG Asterisk PBX\n
+emailbody        = Dear ${VM_NAME},\n\njust wanted to let you know you were left a ${VM_DUR} long\nvoice message (number ${VM_MSGNUM}) in voice mailbox ${VM_MAILBOX}\nfrom caller ${VM_CALLERID},\non ${VM_DATE}.\nYou might want to check it when you get a chance. Thanks!\n\n\t\t\t\t-- OpenPKG Asterisk PBX\n
 pagerfromstring  = Asterisk PBX
 pagersubject     = New VM
 pagerbody        = New ${VM_DUR} long msg in box ${VM_MAILBOX}\nfrom ${VM_CALLERID}, on ${VM_DATE}
@@ -367,6 +367,6 @@ emaildateformat  = %A, %d %B %Y %H:%M:%S %r
 mailcmd          = @l_prefix@/sbin/sendmail -t
 
 [default]
-10               = 10,Example,example@example.com,,|delete=yes
+1                = 1,Example,example@example.com,,|delete=yes
 
 </file>
