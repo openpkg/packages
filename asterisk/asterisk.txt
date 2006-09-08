@@ -107,6 +107,7 @@ write           = system,call,log,verbose,command,agent,user
 ;;
 
 [general]
+useragent     = OpenPKG Asterisk PBX
 realm         = example
 bindport      = 5060
 bindaddr      = 127.0.0.1
@@ -312,7 +313,7 @@ include         = internal-siponly
 [internal-siponly]
 ;   internal outgoing SIP call (part 2/2)
 ;   (notice sort-order trickery!)
-exten           = _.[@].,1,Dial(SIP/${EXTEN}@${SIPDOMAIN},60)
+exten           = _.[@].,1,Dial(SIP/${EXTEN}@${SIPDOMAIN},60,o)
 exten           = _.[@].,n,Hangup
 exten           = _.[@].,102,Busy
 
