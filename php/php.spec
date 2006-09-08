@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_php                     5.1.6
-%define       V_php_hardened            5.1.5-0.4.14
+%define       V_php_hardened            5.1.5-0.4.15
 
 #   package information
 Name:         php
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060825
+Release:      20060908
 
 #   package options
 %option       with_bc                   no
