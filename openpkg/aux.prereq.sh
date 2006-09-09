@@ -27,85 +27,11 @@
 
 mode="$1"
 
-#   determine platform ids
+#   CHECK: determine platform ids
 platform_prod=`sh ./shtool platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"`
 platform_tech=`sh ./shtool platform -n -L -S "" -C "+" -F "%<at>-%<st>"`
-
-#
-#   CHECK: amount of platform support
-#
-case "$platform_prod:$product_tech" in
-    #   official "forecasted" platforms
-    *-aix*:*              |\
-    *-irix*:*             )
-        support=forecasted
-        ;;
-    #   official "tentative" platforms
-    ia64-freebsd5.4:*     |\
-    ix86-gentoo1.12.0:*   |\
-    ix86-mandriva10.2:*   |\
-    ix86-freebsd7.0:*     )
-        support=tentative
-        ;;
-    #   official "supported" platforms
-    ix86-freebsd5.4:*     |\
-    ix86-debian3.1:*      |\
-    ix86-solaris9:*       |\
-    amd64-freebsd5.4:*    |\
-    sparc64-solaris9:*    |\
-    ix86-netbsd2.0.2:*    |\
-    ix86-fedora4:*        |\
-    ix86-suse10.0:*       |\
-    sparc64-solaris10:*   |\
-    ix86-solaris10:*      |\
-    ix86-freebsd6.0:*     |\
-    ix86-rhel4:*          )
-        support=supported
-        ;;
-    #   official "obsolete" platforms
-    sparc64-solaris8:*    |\
-    ix86-suse9.3:*        |\
-    ix86-freebsd4.11:*    )
-        support=obsolete
-        ;;
-    #   official "deprecated" platforms
-    *-tru64*:*            |\
-    *-unixware*:*         )
-        support=deprecated
-        ;;
-    #   probable platforms
-    hppa-hpux11.11:*      |\
-    ppc-darwin7.**:*      |\
-    *-debian[23].*:*      |\
-    *-fedora*:*           |\
-    *-freebsd[456].*:*    |\
-    *-gentoo1.*:*         |\
-    *-hpux11.*:*          |\
-    *-mandrake*:*         |\
-    *-netbsd*:*           |\
-    *-rhel3:*             |\
-    *-rhl9:*              |\
-    *-solaris*:*          |\
-    *-suse[789].*:*       )
-        support=probable
-        ;;
-    #   unknown platforms
-    *:* )
-        support=unknown
-        ;;
-esac
-case "$support" in
-    forecasted ) support="forecasted (still not known to work)"     ;;
-    tentative  ) support="tentative (should already work)"          ;;
-    supported  ) support="supported"                                ;;
-    obsolete   ) support="obsolete (should still work)"             ;;
-    deprecated ) support="deprecated (no longer known to work)"     ;;
-    probable   ) support="probable (untested but expected to work)" ;;
-    unknown    ) support="unknown (expect not to work)"             ;;
-esac
 echo "++ platform product:    $platform_prod"
 echo "++ platform technology: $platform_tech"
-echo "++ platform support:    $support"
 
 #
 #   CHECK: diskspace requirement
