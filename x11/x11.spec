@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20060825
+Release:      20060909
 
 #   list of sources
 Source0:      rc.x11
@@ -119,12 +119,16 @@ Provides:     X11
     for libdir in \
         /usr/openwin/lib \
         /usr/openwin/share/lib \
+        /usr/[xX]/lib64 \
         /usr/[xX]/lib \
+        /usr/[xX]11*/lib64 \
         /usr/[xX]11*/lib \
         /usr/[xX]386/lib \
         /usr/[xX]ree86/lib \
         /usr/shlib \
+        /lib64 \
         /lib \
+        /usr/lib64 \
         /usr/lib \
         /usr/lib/[xX] \
         /usr/lib/[xX]11* \
