@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_asterisk         1.2.11
+%define       V_asterisk         1.2.12
 %define       V_asterisk_addons  1.2.4
 %define       V_asterisk_sounds  1.2.1
 %define       V_app_conference   20051216
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060908
+Release:      20060909
 
 #   list of sources
 Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
