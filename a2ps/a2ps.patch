@@ -36,6 +36,30 @@ Index: lib/path-concat.c
  #ifndef DIRECTORY_SEPARATOR
  # define DIRECTORY_SEPARATOR '/'
  #endif
+Index: etc/Makefile.in
+--- etc/Makefile.in.orig	2000-02-24 18:55:34 +0100
++++ etc/Makefile.in	2006-09-10 18:56:23 +0200
+@@ -131,7 +131,7 @@
+ lispdir = @lispdir@
+ 
+ 
+-ogonkifydir = $(datadir)/ogonkify
++ogonkifydir = $(datadir)/a2ps/ogonkify
+ libpath = $(pkgdatadir)/sheets:$(pkgdatadir)/ps:$(pkgdatadir)/encoding:$(pkgdatadir)/afm:$(ogonkifydir)/afm:$(pkgdatadir)/ppd:$(pkgdatadir)/fonts:$(ogonkifydir)/fonts:$(pkgdatadir)
+ 
+ pkgdata_DATA = README
+Index: ogonkify/Makefile.in
+--- ogonkify/Makefile.in.orig	2000-01-07 14:00:49 +0100
++++ ogonkify/Makefile.in	2006-09-10 18:57:37 +0200
+@@ -33,7 +33,7 @@
+ 
+ DESTDIR =
+ 
+-pkgdatadir = $(datadir)/@PACKAGE@
++pkgdatadir = $(datadir)/a2ps/@PACKAGE@
+ pkglibdir = $(libdir)/@PACKAGE@
+ pkgincludedir = $(includedir)/@PACKAGE@
+ 
 
 http://cve.mitre.org/cgi-bin/cvename.cgi?name=CAN-2004-1170
     a2ps 4.13 allows remote attackers to execute arbitrary commands via
