@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.3.97
-Release:      20060907
+Version:      2.4.0
+Release:      20060910
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -99,6 +99,7 @@ AutoReqProv:  no
         --with-expat=%{l_prefix} \
         --with-confdir=%{l_prefix}/etc/fontconfig \
         --with-docdir=%{l_prefix}/share/fontconfig \
+        --with-cache-dir=%{l_prefix}/var/fontconfig \
         --with-default-fonts=$x11lib/X11/fonts/TTF \
         --disable-nls \
         --disable-shared
