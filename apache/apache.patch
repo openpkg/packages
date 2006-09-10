@@ -1,6 +1,32 @@
+Index: apache_1.3.37/conf/mime.types
+--- apache_1.3.37/conf/mime.types.orig	2004-11-24 20:10:19 +0100
++++ apache_1.3.37/conf/mime.types	2006-09-10 14:51:11 +0200
+@@ -265,6 +265,22 @@
+ application/vnd.novadigm.edm
+ application/vnd.novadigm.edx
+ application/vnd.novadigm.ext
++application/vnd.oasis.opendocument.text odt
++application/vnd.oasis.opendocument.spreadsheet ods
++application/vnd.oasis.opendocument.presentation odp
++application/vnd.oasis.opendocument.graphics odg
++application/vnd.oasis.opendocument.chart odc
++application/vnd.oasis.opendocument.formula odf
++application/vnd.oasis.opendocument.image odi
++application/vnd.oasis.opendocument.text-template ott
++application/vnd.oasis.opendocument.spreadsheet-template ots
++application/vnd.oasis.opendocument.presentation-template otp
++application/vnd.oasis.opendocument.graphics-template otg
++application/vnd.oasis.opendocument.chart-template otc
++application/vnd.oasis.opendocument.formula-template oft
++application/vnd.oasis.opendocument.image-template oti
++application/vnd.oasis.opendocument.text-master odm
++application/vnd.oasis.opendocument.text-web oth
+ application/vnd.obn
+ application/vnd.osa.netdeploy
+ application/vnd.palm
 Index: apache_1.3.37/configure
 --- apache_1.3.37/configure.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/configure	2006-07-28 08:07:56 +0200
++++ apache_1.3.37/configure	2006-09-10 14:49:50 +0200
 @@ -1175,10 +1175,10 @@
  ##   or we cannot support the case where the relative
  ##   path is just the emtpy one, i.e. ""]
@@ -18,7 +44,7 @@ Index: apache_1.3.37/configure
  ##  check and debug
 Index: apache_1.3.37/src/Configure
 --- apache_1.3.37/src/Configure.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/src/Configure	2006-07-28 08:07:56 +0200
++++ apache_1.3.37/src/Configure	2006-09-10 14:49:50 +0200
 @@ -1158,14 +1158,20 @@
  	    SHLIB_SUFFIX_DEPTH=0
  	    ;;
@@ -79,7 +105,7 @@ Index: apache_1.3.37/src/Configure
  ####################################################################
 Index: apache_1.3.37/src/main/util_script.c
 --- apache_1.3.37/src/main/util_script.c.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/src/main/util_script.c	2006-07-28 08:07:56 +0200
++++ apache_1.3.37/src/main/util_script.c	2006-09-10 14:49:50 +0200
 @@ -204,6 +204,7 @@
  	}
      }
