@@ -47,7 +47,7 @@
 %define       V_scalar_list_utils          1.18
 %define       V_list_moreutils             0.21
 %define       V_heap                       0.71
-%define       V_graph                      0.79
+%define       V_graph                      0.80
 
 #   package information
 Name:         perl-ds
@@ -60,7 +60,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060814
+Release:      20060911
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz
