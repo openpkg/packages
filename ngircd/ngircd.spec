@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.10.0pre1
-%define       V_dist 0.10.0-pre1
+%define       V_opkg 0.10.0pre2
+%define       V_dist 0.10.0-pre2
 
 #   package information
 Name:         ngircd
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GNU
 Version:      %{V_opkg}
-Release:      20060825
+Release:      20060911
 
 #   package options
 %option       with_fsl  yes
