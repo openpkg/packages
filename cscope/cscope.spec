@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      15.5.20060825
-Release:      20060825
+Release:      20060911
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog cscope = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cscope/
+        url       = ftp://ftp.openpkg.org/sources/CPY/cscope/
         regex     = cscope-(__VER__)\.tar\.gz
     }
 
