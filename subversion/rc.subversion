@@ -32,13 +32,11 @@
     rcService subversion active yes && exit 0
     if rcVarIsYes subversion_daemon; then
         if [ ".$subversion_daemon_root" != . ]; then
-            ( nohup @l_prefix@/bin/svnserve --daemon --foreground \
+            @l_prefix@/bin/svnserve --daemon \
                   --listen-host $subversion_daemon_host \
                   --listen-port $subversion_daemon_port \
                   --root $subversion_daemon_root \
-                  </dev/null >/dev/null 2>&1 &
-              echo $! >$subversion_daemon_pidfile
-            ) >/dev/null 2>&1
+                  --pid-file $subversion_daemon_pidfile
         fi
     fi
 
