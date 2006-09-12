@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20060524
+Release:      20060912
 
 #   package options
 %option       with_tools  no
@@ -46,11 +46,12 @@ Release:      20060524
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libungif/giflib-%{V_giflib}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/sourceforge/libungif/libungif-%{V_libungif}.tar.gz
+Patch0:       giflib.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -77,10 +78,17 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0 -d giflib-%{V_giflib}
 
 %build
     ( cd giflib-%{V_giflib}
+      %{l_prefix}/bin/autoconf
+      %{l_prefix}/bin/autoheader
       echo "ac_cv_lib_X11_main=no" >config.cache
+      AUTOCONF="true" \
+      AUTOHEADER="true" \
+      AUTOMAKE="true" \
+      ACLOCAL="true" \
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
