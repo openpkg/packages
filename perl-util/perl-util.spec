@@ -91,7 +91,7 @@
 %define       V_data_page_pageset        1.02
 %define       V_want                     0.12
 %define       V_class_insideout          1.02
-%define       V_class_trait              0.20
+%define       V_class_trait              0.21
 %define       V_hash_merge               0.08
 
 #   package information
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060908
+Release:      20060912
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
