@@ -37,7 +37,11 @@
 %start -u @l_susr@
     rcService apache2 enable yes || exit 0
     rcService apache2 active yes && exit 0
-    @l_prefix@/sbin/apache2 -k start
+    ( cd @l_prefix@/var/apache2/run
+      [ -e @l_prefix@/etc/apache2/apache2.sh ] &&
+          . @l_prefix@/etc/apache2/apache2.sh
+      @l_prefix@/sbin/apache2 -k start
+    ) || exit $?
 
 %stop -u @l_susr@
     rcService apache2 enable yes || exit 0

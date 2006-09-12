@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060825
+Release:      20060912
 
 #   package options (generic)
 %option       with_mpm                  prefork
