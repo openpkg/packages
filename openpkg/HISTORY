@@ -2,6 +2,7 @@
 2006
 ====
 
+20060913 **** RELEASE AS PART OF OPENPKG 2.20060913 ***
 20060913 if CWD is NO LONGER accessible, try to switch to home of target identity to prevent failures in e.g. GNU bash
 20060913 unpack source RPM package files as management user if called by super user ("openpkg rpm -Uvh *.src.rpm")
 20060913 do not rise privileges for "openpkg rc" when given --eval or --print options
