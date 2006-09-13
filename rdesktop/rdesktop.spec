@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      1.4.1
-Release:      20060524
+Version:      1.5.0
+Release:      20060913
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
