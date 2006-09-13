@@ -125,6 +125,7 @@ static void fatal(const char *fmt, ...)
 static void adjust_privileges(uid_t uid, gid_t gid, int login)
 {
     struct passwd *pw;
+    char cwd[MAXPATHLEN];
 
     /* optionally emulate a more complete login */
     if (login) {
@@ -152,6 +153,17 @@ static void adjust_privileges(uid_t uid, gid_t gid, int login)
     /* switch to user id (second) */
     if (setuid(uid) == -1)
         fatal("failed to set user id via setuid(2): %s", strerror(errno));
+
+    /* in case the current working directory is NO LONGER accessible,
+       try to switch to the home directory of the target identity to
+       prevent failures in subsequently called programs (e.g. GNU bash) */
+    if (login) {
+        if (getcwd(cwd, sizeof(cwd)) == NULL) {
+            warn("current working directory is no longer accessible -- switching to \"%s\"", pw->pw_dir);
+            if (chdir(pw->pw_dir) == -1)
+                fatal("unable to chdir(2) to \"%s\": %s", pw->pw_dir, strerror(errno));
+        }
+    }
 
     return;
 }
