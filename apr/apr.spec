@@ -49,7 +49,7 @@ BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    apache2, subversion
+Conflicts:    apache2
 
 %description
     Apache Portable Runtime (APR) is a library of C data structures
