@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  db
-PreReq:       db
+BuildPreReq:  db, expat
+PreReq:       db, expat
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    apache2
@@ -101,6 +101,7 @@ Conflicts:    apache2
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
           --enable-layout=GNU \
+          --with-expat=%{l_prefix} \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
