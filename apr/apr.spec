@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      Apache
 Version:      1.2.7
-Release:      20060414
+Release:      20060913
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -49,7 +49,7 @@ BuildPreReq:  db
 PreReq:       db
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    apache2
+Conflicts:    apache2, subversion
 
 %description
     Apache Portable Runtime (APR) is a library of C data structures
@@ -105,8 +105,6 @@ Conflicts:    apache2
     ( cd apr-util-%{version}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/build
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/apr.exp
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
