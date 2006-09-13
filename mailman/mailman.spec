@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      GPL
-Version:      2.1.8
-Release:      20060825
+Version:      2.1.9
+Release:      20060913
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
