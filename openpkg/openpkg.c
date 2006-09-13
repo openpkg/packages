@@ -324,7 +324,11 @@ static int check_whether_require_superuser(int argc, char *argv[])
         for (i = 2; i < argc; i++) {
             if (strcmp(argv[i], "--") == 0)
                 break;
-            else if (   strcmp(argv[i], "-q")       == 0
+            else if (   strcmp(argv[i], "-p")       == 0
+                     || strcmp(argv[i], "--print")  == 0
+                     || strcmp(argv[i], "-e")       == 0
+                     || strcmp(argv[i], "--eval")   == 0
+                     || strcmp(argv[i], "-q")       == 0
                      || strcmp(argv[i], "--query")  == 0
                      || strcmp(argv[i], "-c")       == 0
                      || strcmp(argv[i], "--config") == 0) {

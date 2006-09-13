@@ -2,6 +2,7 @@
 2006
 ====
 
+20060913 do not rise privileges for "openpkg rc" when given --eval or --print options
 20060910 OpenPKG supports all major Unix platforms - remove explicit and unmaintained platform support determination
 20060905 upgrade to OpenSSL 0.9.8c
 20060826 try to allow Perl to build under RHEL4/amd64 (attempt 2)
