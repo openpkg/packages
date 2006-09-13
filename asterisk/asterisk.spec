@@ -129,7 +129,7 @@ AutoReqProv:  no
     #   build addon modules
     ( cd app_conference
       %{l_make} %{l_mflags} \
-          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL_PREFIX=%{l_prefix} \
     ) || exit $?
 
     #   build Perl API
