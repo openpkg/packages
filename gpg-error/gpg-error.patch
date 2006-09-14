@@ -1,7 +1,7 @@
 Index: src/gpg-error.c
---- src/gpg-error.c.orig	2005-12-18 16:24:34 +0100
-+++ src/gpg-error.c	2006-03-10 11:31:17 +0100
-@@ -78,10 +78,14 @@
+--- src/gpg-error.c.orig	2006-09-05 20:21:14 +0200
++++ src/gpg-error.c	2006-09-14 16:59:50 +0200
+@@ -77,11 +77,15 @@
    locale_dir = get_locale_dir ();
    if (locale_dir)
      {
@@ -12,6 +12,7 @@ Index: src/gpg-error.c
      }
 +#ifdef ENABLE_NLS
    textdomain (PACKAGE);
+ #endif
 +#endif
  }
  
