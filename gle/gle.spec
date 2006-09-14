@@ -78,7 +78,7 @@ AutoReqProv:  no
 %track
     prog gle = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gle/
+        url       = http://www.gle-graphics.org/downloads/downloads.html
         regex     = GLE-(__VER__)-src\.zip
     }
 
