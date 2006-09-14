@@ -513,9 +513,13 @@ AutoReqProv:  no
     %setup -q -T -D -a 31
     %setup -q -T -D -a 32
     %setup -q -T -D -a 33
+    ( # FIXME: ugly workaround for partially broken tarballs
     %setup -q -T -D -a 34
+    ) || true
     %setup -q -T -D -a 35
+    ( # FIXME: ugly workaround for partially broken tarballs
     %setup -q -T -D -a 36
+    ) || true
     %setup -q -T -D -a 37
     %setup -q -T -D -a 38
     %setup -q -T -D -a 39
