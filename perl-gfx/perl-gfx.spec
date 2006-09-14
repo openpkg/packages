@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl                    5.8.8
 %define       V_image_info              1.22
-%define       V_image_size              3.0
+%define       V_image_size              3.01
 %define       V_postscript              0.06
 %define       V_postscript_simple       0.07
 %define       V_postscript_simple_table 1.02
