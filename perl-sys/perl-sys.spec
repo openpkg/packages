@@ -48,7 +48,7 @@
 %define       V_io                  1.2301
 %define       V_io_all              0.35
 %define       V_io_multiplex        1.08
-%define       V_io_interface        0.98
+%define       V_io_interface        1.01
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
 %define       V_boulder             1.30
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060912
+Release:      20060914
 
 #   package options
 %option       with_pam   no
