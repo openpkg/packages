@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real 2004g
-%define       V_here 2004g
+%define       V_real 2006
+%define       V_here 2006
 
 #   package information
 Name:         imap
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20050916
+Release:      20060915
 
 #   package options
 %option       with_ssl      yes
