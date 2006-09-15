@@ -24,6 +24,7 @@
 
 #   FIXME: rse: filesystem layout has to be still adjusted for non-versioned subdirs
 #   FIXME: rse: a run-command script is required for the daemon
+#   FIXME: rse: hard-coded -pthread might be not portable enough
 
 #   package information
 Name:         dbus
