@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20050425
-Release:      20050929
+Release:      20060915
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz
