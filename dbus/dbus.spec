@@ -35,16 +35,17 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      AFL/GPL
-Version:      0.92
-Release:      20060820
+Version:      0.93
+Release:      20060915
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz
+Patch0:       dbus.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml
 PreReq:       libxml
@@ -68,15 +69,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;#! /bin/bash;#!%{l_bash};' \
         tools/run-with-tmp-session-bus.sh
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -pthread" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} -pthread" \
     ./configure \
         --prefix=%{l_prefix} \
         --localstatedir=%{l_prefix}/var/dbus \
