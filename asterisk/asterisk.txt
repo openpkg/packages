@@ -264,13 +264,18 @@ exten           = 7,n,Playback(conf-invalid)
 exten           = 7,n,Goto(7,3)
 exten           = 7-ok,1,Playback(conf-placeintoconf)
 exten           = 7-ok,n,SayNumber(${number})
+exten           = 7-ok,n,Set(SPYGROUP=conference-${number})
+;exten          = 7-ok,n,MeetMe(${number},cps)
 exten           = 7-ok,n,Conference(conference-${number}/M)
+exten           = 7-ok,n,Playback(vm-goodbye)
 exten           = 7-ok,n,Hangup
 exten           = _7[0-9],1,Set(TIMEOUT(digit)=3)
 exten           = _7[0-9],n,Playback(conf-placeintoconf)
 exten           = _7[0-9],n,SayNumber(${EXTEN:1})
 exten           = _7[0-9],n,Set(SPYGROUP=conference-${EXTEN:1})
+;exten          = _7[0-9],n,MeetMe(${EXTEN:1},cps)
 exten           = _7[0-9],n,Conference(conference-${EXTEN:1}/M)
+exten           = _7[0-9],n,Playback(vm-goodbye)
 exten           = _7[0-9],n,Hangup
 exten           = _7X.,1,Playback(conf-invalid)
 exten           = _7X.,n,Hangup
@@ -369,5 +374,26 @@ mailcmd          = @l_prefix@/sbin/sendmail -t
 
 [default]
 1                = 1,Example,example@example.com,,|delete=yes
+
+</file>
+<file name="meetme.conf">
+;;
+;;  meetme.conf -- Asterisk conference configuration
+;;
+
+[general]
+audiobuffers     = 16
+
+[rooms]
+conf             = 0
+conf             = 1
+conf             = 2
+conf             = 3
+conf             = 4
+conf             = 5
+conf             = 6
+conf             = 7
+conf             = 8
+conf             = 9,1234,1234
 
 </file>

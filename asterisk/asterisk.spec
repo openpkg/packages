@@ -42,6 +42,9 @@ License:      GPL
 Version:      %{V_asterisk}
 Release:      20060916
 
+#   package options
+%option       with_zaptel  no
+
 #   list of sources
 Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
 Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
@@ -121,8 +124,28 @@ AutoReqProv:  no
         apps/app_mp3.c
 
 %build
+    #   sanity check
+%if "%{with_zaptel}" == "yes"
+    case "%{l_platform -t}" in
+        *-linux* )
+            if [ ! -f /usr/include/linux/zaptel.h ]; then
+                echo "option \"with_zaptel\" requires Zaptel Linux drivers installed" 1>&2; exit 1
+            fi
+            ;;
+        *-freebsd* )
+            if [ ! -f /usr/local/include/zaptel.h ]; then
+                echo "option \"with_zaptel\" requires Zaptel FreeBSD drivers installed" 1>&2; exit 1
+            fi
+            ;;
+        * ) echo "option \"with_zaptel\" supported under Linux and FreeBSD only" 1>&2; exit 1 ;;
+    esac
+%endif
+
     #   build program
     %{l_make} %{l_mflags} \
+%if "%{with_zaptel}" == "no"
+        WITHOUT_ZAPTEL=1 \
+%endif
         CC="%{l_cc}" \
         INSTALL_PREFIX=%{l_prefix}
 
