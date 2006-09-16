@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_full 3.23a
-%define       V_comp 323a
+%define       V_full  3.3
+%define       V_comp  33
+%define       V_track 330
 
 #   package information
 Name:         cryptlib
@@ -37,7 +38,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      %{V_full}
-Release:      20060830
+Release:      20060916
 
 #   list of sources
 Source0:      ftp://ftp.franken.de/pub/crypt/cryptlib/cl%{V_comp}.zip
@@ -70,9 +71,10 @@ AutoReqProv:  no
 
 %track
     prog cryptlib = {
-        version   = %{V_comp}
+        version   = %{V_track}
         url       = ftp://ftp.franken.de/pub/crypt/cryptlib/
         regex     = cl(__VER__)\.zip
+        transform = "s/^(\d\d)$/${1}0/, $_"
     }
 
 %prep
