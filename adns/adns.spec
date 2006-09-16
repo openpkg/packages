@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.3
-Release:      20060607
+Release:      20060916
 
 #   list of sources
-Source0:      ftp://ftp.chiark.greenend.org.uk/users/ian/adns/adns-%{version}.tar.gz
+Source0:      http://www.chiark.greenend.org.uk/~ian/adns/ftp/adns-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog adns = {
         version   = %{version}
-        url       = ftp://ftp.chiark.greenend.org.uk/users/ian/adns/
+        url       = http://www.chiark.greenend.org.uk/~ian/adns/ftp/
         regex     = adns-(__VER__)\.tar\.gz
     }
 
