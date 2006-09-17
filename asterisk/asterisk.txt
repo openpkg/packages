@@ -139,6 +139,24 @@ context       = external
 ;allow         = gsm
 ;context       = external
 
+;[gw]
+;type          = friend
+;username      = gw
+;callerid      = "ISDN-to-SIP" <gw>
+;fromdomain    = example.com
+;secret        = asterisk
+;host          = dynamic
+;canreinvite   = no
+;disallow      = all
+;allow         = g726
+;allow         = ulaw
+;allow         = alaw
+;allow         = gsm
+;dtmfmode      = rfc2833
+;qualify       = yes
+;insecure      = yes
+;context       = external
+
 [foo]
 type          = friend
 username      = foo
@@ -319,6 +337,15 @@ exten           = 82,n,Playback(beep)
 exten           = 82,n,Wait(1)
 exten           = 82,n,System(@l_prefix@/sbin/asterisk -rx reload)
 exten           = 82,n,Hangup
+
+;   external outgoing ISDN (via SIP-to-ISDN gateway call-through)
+;exten          = _0.,1,ENUMLookup(${EXTEN:1})
+;exten          = _0.,2,Set(enum_is_sip_url=${REGEX("^SIP/.+" ${ENUM})})
+;exten          = _0.,3,GotoIf($["${enum_is_sip_url}" = "1"]?_0.,4:_0.,6)
+;exten          = _0.,4,Dial(${ENUM},60,o)
+;exten          = _0.,5,Goto(_0.,7)
+;exten          = _0.,6,Dial(SIP/gw,60,D(w1234w0#31#${EXTEN:1}#))
+;exten          = _0.,7,Hangup
 
 ;   internal outgoing SIP call (part 1/2)
 ;   (notice sort-order trickery!)
