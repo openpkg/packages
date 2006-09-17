@@ -104,7 +104,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install installhelp DESTDIR=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install installhelp \
+        DESTDIR=$RPM_BUILD_ROOT \
+        INSTALL_PROGRAM="%{l_shtool} install -c -m 755" \
+        INSTALL_DATA="%{l_shtool} install -c -m 644"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
