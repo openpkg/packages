@@ -1,0 +1,35 @@
+--- dynamips-0.2.5-RC5/Makefile.orig	2006-09-04 23:34:03 +0200
++++ dynamips-0.2.5-RC5/Makefile	2006-09-08 11:09:51 +0200
+@@ -32,26 +32,18 @@
+ 	-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE \
+ 	-DHAS_RFC2553=$(HAS_RFC2553)
+ 
+-PCAP_LIB=/usr/local/lib/libpcap.a
+-#PCAP_LIB=-lpcap
++PCAP_LIB?=/usr/local/lib/libpcap.a
+ 
+ ifeq ($(shell uname), FreeBSD)
+    PTHREAD_LIBS?=-pthread
+-   CFLAGS+=-I/usr/local/include -I/usr/local/include/libelf $(PTHREAD_CFLAGS)
+-   LIBS=-L/usr/local/lib -L. -lelf $(PTHREAD_LIBS)
++   CFLAGS+=$(PTHREAD_CFLAGS)
++   LIBS+=-L. -lelf $(PTHREAD_LIBS)
+ else
+ ifeq ($(shell uname -s), Darwin)
+-   CFLAGS+=-I/usr/local/include -mdynamic-no-pic
+-   LIBS=-L/usr/local/lib -L. -lelf -lpthread
++   CFLAGS+=-mdynamic-no-pic
++   LIBS+=-lelf -lpthread
+ else
+-ifeq ($(shell uname -o), Cygwin)
+-   CFLAGS+=-I/usr/local/include -I/usr/local/include/libelf -DCYGWIN
+-   LIBS=-L/usr/local/lib -L. -lelf -lpthread
+-   PCAP_LIB=-lpacket -lwpcap
+-else
+-   CFLAGS+=-I/usr/include/libelf
+-   LIBS=-L. /usr/lib/libelf.a -lpthread
+-endif
++   LIBS+=-lpthread
+ endif
+ endif
+ 
