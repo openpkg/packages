@@ -1,0 +1,16 @@
+##
+##  fsl.milter-regex -- OSSP fsl configuration
+##
+
+ident (.*milter-regex)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/milter-regex/milter-regex.log",
+            perm=0644
+        )
+    }
+};
+
