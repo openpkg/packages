@@ -107,6 +107,7 @@ AutoReqProv:  no
         %{SOURCE rc.mediaproxy} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/mediaproxy/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mediaproxy'
 
 %files -f files
