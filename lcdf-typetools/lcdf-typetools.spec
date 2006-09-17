@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_typetools   2.43
+%define       V_typetools   2.44
 %define       V_t1utils     1.32
 %define       V_autofont    0.94
 %define       V_fontools    20051003
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20060824
+Release:      20060917
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
