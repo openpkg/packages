@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_epic4      2.2
+%define       V_epic4      2.4
 %define       V_epic4_help 20050315
 
 #   package information
@@ -75,7 +75,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p1
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
