@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_epic4      2.2
+%define       V_epic4_help 20050315
+
 #   package information
 Name:         epic4
 Summary:      Enhanced Programmable ircII Client
@@ -32,12 +36,12 @@ Distribution: OpenPKG
 Class:        JUNK
 Group:        Network
 License:      GPL
-Version:      2.2
+Version:      %{V_epic4}
 Release:      20060917
 
 #   list of sources
-Source0:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-2.2.tar.gz
-Source1:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-help-20050315.tar.gz
+Source0:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-%{V_epic4}.tar.gz
+Source1:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-help-%{V_epic4_help}.tar.gz
 Patch0:       epic4.patch
 
 #   build information
@@ -49,37 +53,42 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    EPIC4 is a new direction in ircII development. No longer is EPIC 100%
-    backwards compatable with ircII, but instead we have chosen to find
-    those things where compatability is undesirable, and fix them. No
-    gratuitous incompatabilities have been added, but lots of new code has
-    been added to make EPIC the best ircII client we could make.
+    EPIC4 is a new direction in ircII development. No longer is EPIC
+    100% backwards compatable with ircII, but instead we have chosen
+    to find those things where compatability is undesirable, and fix
+    them. No gratuitous incompatabilities have been added, but lots of
+    new code has been added to make EPIC the best ircII client we could
+    make.
 
 %track
     prog epic4 = {
-        version   = %{version}
-        url       = ftp://ftp.irc.org/irc/clients/unix/epic/EPIC4-PRODUCTION/
+        version   = %{V_epic4}
+        url       = ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/
         regex     = epic4-(__VER__)\.tar\.gz
+    }
+    prog epic4:help = {
+        version   = %{V_epic4_help}
+        url       = ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/
+        regex     = epic4-help-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -a 0
-    %setup -q -a 1
+    %setup -q
+    %setup -q -T -D -a 1
     %patch -p1
 
 %build
     CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} install DESTDIR="$RPM_BUILD_ROOT" epicdir=%{_datadir}/epic
+    %{l_make} install DESTDIR=$RPM_BUILD_ROOT epicdir=%{_datadir}/epic
     cp -rp help $RPM_BUILD_ROOT%{_datadir}/epic
-
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
