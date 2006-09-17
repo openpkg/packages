@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060916
+Release:      20060917
 
 #   package options
 %option       with_zaptel  no
