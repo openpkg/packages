@@ -39,6 +39,9 @@ License:      GPL
 Version:      %{V_epic4}
 Release:      20060917
 
+#   package options
+%option       with_ssl  no
+
 #   list of sources
 Source0:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-%{V_epic4}.tar.gz
 Source1:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-help-%{V_epic4_help}.tar.gz
@@ -49,6 +52,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040701
 PreReq:       OpenPKG, openpkg >= 20040701
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,10 +86,20 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+%if "%{with_ssl}" == "yes"
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
+%else
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+%endif
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datadir=%{l_prefix}/share/epic
+        --datadir=%{l_prefix}/share/epic \
+%if "%{with_ssl}" == "yes"
+        --with-ssl=%{l_prefix}
+%else
+        --without-ssl
+%endif
     %{l_make} %{l_mflags}
 
 %install

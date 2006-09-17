@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2006-03-04 17:29:39 +0100
-+++ Makefile.in	2006-09-17 22:46:37 +0200
++++ Makefile.in	2006-09-17 22:56:38 +0200
 @@ -72,9 +72,9 @@
  mandir	    = @mandir@
  
@@ -110,7 +110,7 @@ Index: Makefile.in
  	$(CC) -c @srcdir@/test.c
 Index: bsdinstall
 --- bsdinstall.orig	2000-12-05 01:11:56 +0100
-+++ bsdinstall	2006-09-17 22:44:43 +0200
++++ bsdinstall	2006-09-17 22:56:38 +0200
 @@ -1,90 +1,251 @@
 -#! /bin/sh
 +#!/bin/sh
@@ -438,3 +438,34 @@ Index: bsdinstall
 +
  
  exit 0
+Index: source/Makefile.in
+--- source/Makefile.in.orig	2003-07-16 02:56:43 +0200
++++ source/Makefile.in	2006-09-17 22:57:15 +0200
+@@ -28,7 +28,7 @@
+ all: epic
+ 
+ .c.o:
+-	$(CC) $(CFLAGS) $(ANSIFLAGS) $(INCLUDES) -c $<
++	$(CC) $(INCLUDES) $(CFLAGS) $(ANSIFLAGS) -c $<
+ 
+ #
+ # The executables
+@@ -63,15 +63,15 @@
+ # .o files needing special compilation flags
+ 
+ irc.o: Makefile ../Makefile
+-	$(CC) $(CFLAGS) $(ANSIFLAGS) $(INCLUDES) -c @srcdir@/irc.c      \
++	$(CC) $(INCLUDES) $(CFLAGS) $(ANSIFLAGS) -c @srcdir@/irc.c      \
+ 	-DIRCLIB=\"$(IRCLIB)/\"
+ 
+ vars.o: Makefile ../Makefile
+-	$(CC) $(CFLAGS) $(ANSIFLAGS) $(INCLUDES) -c @srcdir@/vars.c   \
++	$(CC) $(INCLUDES) $(CFLAGS) $(ANSIFLAGS) -c @srcdir@/vars.c   \
+ 	-DWSERV_PATH=\"$(INSTALL_WSERV)\"
+ 
+ perl.o: perl.c Makefile ../Makefile
+-	$(CC) $(CFLAGS) $(ansiflags) $(INCLUDES) -c @srcdir@/perl.c `perl -MExtUtils::Embed -e ccopts`
++	$(CC) $(INCLUDES) $(CFLAGS) $(ansiflags) -c @srcdir@/perl.c `perl -MExtUtils::Embed -e ccopts`
+ 
+ 
+ #
