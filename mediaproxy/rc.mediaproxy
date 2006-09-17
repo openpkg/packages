@@ -30,7 +30,7 @@
     rcService mediaproxy enable yes || exit 0
     rcService mediaproxy active yes && exit 0
     if rcVarIsYes mediaproxy_dispatcher; then
-      @l_prefix@/bin/python @l_prefix@/sbin/proxydispatcher
+        @l_prefix@/bin/python @l_prefix@/sbin/proxydispatcher
     fi
     @l_prefix@/bin/python @l_prefix@/sbin/mediaproxy
 
@@ -39,7 +39,7 @@
     rcService mediaproxy active no  && exit 0
     mediaproxy_signal TERM
     if rcVarIsYes mediaproxy_dispatcher; then
-      proxydispatcher_signal TERM
+        proxydispatcher_signal TERM
     fi
     sleep 2
 
