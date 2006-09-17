@@ -81,13 +81,14 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
-        --prefix=%{l_prefix}
-    %{l_make}
+        --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/epic
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} install DESTDIR=$RPM_BUILD_ROOT epicdir=%{_datadir}/epic
-    cp -rp help $RPM_BUILD_ROOT%{_datadir}/epic
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    cp -rp help $RPM_BUILD_ROOT%{_datadir}/epic/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

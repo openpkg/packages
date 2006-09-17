@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2006-03-04 17:29:39 +0100
-+++ Makefile.in	2006-09-17 22:32:54 +0200
++++ Makefile.in	2006-09-17 22:38:06 +0200
 @@ -72,9 +72,9 @@
  mandir	    = @mandir@
  
@@ -10,7 +10,7 @@ Index: Makefile.in
 -epicdir     = $(sharedir)/$(epic)
 +epic_exe    = $(epic)
 +wserv_exe   = wserv4
-+epicdir     = $(epic)
++epicdir     = $(sharedir)
  
  ############ You ought not change anything below this line ###################
  
@@ -110,7 +110,7 @@ Index: Makefile.in
  	$(CC) -c @srcdir@/test.c
 Index: bsdinstall
 --- bsdinstall.orig	2000-12-05 01:11:56 +0100
-+++ bsdinstall	2006-09-17 22:32:03 +0200
++++ bsdinstall	2006-09-17 22:35:38 +0200
 @@ -1,90 +1,251 @@
 -#! /bin/sh
 +#!/bin/sh
