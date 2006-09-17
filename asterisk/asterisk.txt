@@ -61,8 +61,9 @@ noload   = chan_skinny.so          ; not yet wished
 noload   = app_queue.so            ; not yet wished
 noload   = cdr_custom.so           ; not yet wished
 noload   = pbx_ael.so              ; not yet wished
-load     = res_musiconhold.so      ; wished
+noload   = app_meetme.so           ; not yet wished
 load     = app_conference.so       ; wished
+load     = res_musiconhold.so      ; wished
 
 [global]
 
