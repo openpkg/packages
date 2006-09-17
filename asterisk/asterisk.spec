@@ -205,6 +205,9 @@ AutoReqProv:  no
 
     #   install default configuration
     for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+%if "%{with_zaptel}" == "no"
+        [ ".$name" = ".zapata.conf" ] && continue
+%endif
         (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
         %{l_shtool} install -c -m 644 %{l_value -s -a} \

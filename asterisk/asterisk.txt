@@ -460,3 +460,10 @@ pp_dereverb_level  = 0.3
 genericplc         = true
 
 </file>
+<file name="zapata.conf">
+;;
+;;  zapata.conf -- Asterisk Zap channel configuration
+;;
+
+;   (an empty configuration is ok, but required even for dummy Zaptel support)
+</file>
