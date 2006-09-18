@@ -22,53 +22,61 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist 1.5beta6
+%define       V_opkg 1.5b6
+
 #   package information
 Name:         tcptraceroute
-Summary:      Traceroute implementation using TCP packets
+Summary:      Traceroute Using TCP Packets
 URL:          http://michael.toren.net/code/tcptraceroute/
 Vendor:       Michael C. Toren
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.5beta6
-Release:      20060917
+Version:      %{V_opkg}
+Release:      20060918
 
 #   list of sources
-Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-1.5beta6.tar.gz
+Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040701, libpcap, libnet > 1.1
+BuildPreReq:  OpenPKG, openpkg >= 20040701, gcc
 PreReq:       OpenPKG, openpkg >= 20040701
+BuildPreReq:  libpcap, libnet >= 1.1.2
+PreReq:       libpcap, libnet >= 1.1.2
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The widespread use of firewalls on the modern Internet, many of the
-    packets that traceroute(8) sends out end up being filtered, making it
-    impossible to completely trace the path to the destination. However,
-    in many cases, these firewalls will permit inbound TCP packets to
-    specific ports that hosts sitting behind the firewall are listening for
-    connections on. By sending out TCP SYN packets instead of UDP or ICMP
-    ECHO packets, tcptraceroute is able to bypass the most common firewall
-    filters.
+    packets that traceroute(8) sends out end up being filtered, making
+    it impossible to completely trace the path to the destination.
+    However, in many cases, these firewalls will permit inbound TCP
+    packets to specific ports that hosts sitting behind the firewall are
+    listening for connections on. By sending out TCP SYN packets instead
+    of UDP or ICMP ECHO packets, tcptraceroute is able to bypass the
+    most common firewall filters.
 
 %track
     prog tcptraceroute = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://michael.toren.net/code/tcptraceroute/
         regex     = tcptraceroute-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n tcptraceroute-%{V_dist}
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_ldflags} %{l_cppflags}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
