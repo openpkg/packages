@@ -60,7 +60,7 @@
 %define       V_crypt_dh              0.06
 %define       V_digest_crc            0.10
 %define       V_string_crc32          1.4
-%define       V_data_uuid             0.142
+%define       V_data_uuid             0.143
 
 #   package information
 Name:         perl-crypto
@@ -73,7 +73,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060906
+Release:      20060918
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Digest/Digest-%{V_digest}.tar.gz
