@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20060912
+Release:      20060918
 
 #   package options
 %option       with_cvs2svn  no
@@ -65,10 +65,10 @@ Patch0:       subversion.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  diffutils, libxml, db, openssl, zlib
-PreReq:       diffutils, libxml, db, openssl, zlib
+BuildPreReq:  diffutils, libxml, db >= 4.4.20.4-20060918, openssl, zlib
+PreReq:       diffutils, libxml, db >= 4.4.20.4-20060918, openssl, zlib
 %if "%{with_cvs2svn}" == "yes"
 PreReq:       rcs, python, python::with_dbm = yes
 %endif
@@ -151,7 +151,9 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L`" \
+    LIBS="`pkg-config db --libs-only-l`" \
+    CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-berkeley-db=%{l_prefix} \
