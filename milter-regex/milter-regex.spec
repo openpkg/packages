@@ -24,30 +24,33 @@
 
 #   package information
 Name:         milter-regex
-Summary:      Reject mail matching regular expressions
+Summary:      Regular Expressions Based Sendmail Filter
 URL:          http://www.benzedrine.cx/milter-regex.html
-Vendor:       daniel@benzedrine.cx
+Vendor:       Daniel Hartmeier
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.5
-Release:      20060917
+Release:      20060918
 
 #   package options
-%option       with_fsl         yes
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      http://www.benzedrine.cx/milter-regex-%{version}.tar.gz
 Source1:      rc.milter-regex
 Source2:      fsl.milter-regex
+Patch0:       milter-regex.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, sendmail >= 8.13.0
-PreReq:       OpenPKG, openpkg >= 20040130, sendmail
+BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  sendmail >= 8.13.0
+PreReq:       sendmail >= 8.13.0
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -56,45 +59,44 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    milter-regex is a very simple plugin that rejects or discards messages
-    matching regular expressions. It doesn't add much processing overhead,
-    so even a busy mail server can afford to run it.
+    milter-regex is a Sendmail "milter" API based plugin that rejects or
+    discards mail messages atching regular expressions.
 
 %track
     prog milter-regex = {
         version   = %{version}
-        url       = http://www.benzedrine.cx/
+        url       = http://www.benzedrine.cx/milter-regex.html
         regex     = milter-regex-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
-        -e 's;/etc/milter-regex.conf;%{l_prefix}/etc/milter-regex/milter-regex.conf;g' \
+        -e 's;/etc/milter-regex\.conf;%{l_prefix}/etc/milter-regex/milter-regex.conf;g' \
         milter-regex.c milter-regex.8
 
 %build
-    byacc -d parse.y
-    cf=""
-    lf=""
+    #   build program
+    CC="%{l_cc}"
+    CFLAGS="%{l_cflags -O}"
+    CPPFLAGS="%{l_cppflags}"
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    LIBS="%{l_fsl_libs} -lmilter"
     case "%{l_platform -t}" in
-          *-freebsd*) cf="-pthread"; lf="" ;;
-          *-linux*)   cf="-pthread"; lf="" ;;
-          *-hpux*)    cf="-pthread"; lf="" ;;
-          *-sunos*)   cf=""; lf="-lpthread -lsocket -lnsl -lresolv" ;;
-          *-aix*)     cf="-pthread"; lf="" ;;
+        *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
+        *-linux*   ) CFLAGS="$CFLAGS -pthread" ;;
+        *-sunos*   ) LIBS="$LIBS -lpthread -lsocket -lnsl -lresolv" ;;
+        *-hpux*    ) CFLAGS="$CFLAGS -pthread" ;;
+        *-aix*     ) CFLAGS="$CFLAGS -pthread" ;;
     esac
-    %{l_cc} \
-        -o milter-regex \
-        %{l_cflags -O} $cf %{l_cppflags} \
-        eval.c strlcpy.c y.tab.c milter-regex.c \
-        %{l_fsl_ldflags} %{l_ldflags} $lf %{l_fsl_libs} -lmilter
-
+    byacc -d parse.y
+    $CC $CFLAGS $CPPFLAGS $LDFLAGS -o milter-regex eval.c strlcpy.c y.tab.c milter-regex.c $LIBS
     touch milter-regex.conf
 
 %install
+    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
-
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/milter-regex \
@@ -103,24 +105,44 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/milter-regex \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE fsl.milter-regex} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+    #   install program, manual page and default configuration
+    %{l_shtool} install -c -m 755 \
+        milter-regex $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         milter-regex.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
         milter-regex.conf $RPM_BUILD_ROOT%{l_prefix}/etc/milter-regex/
-    %{l_shtool} install -c -m 755 \
-        milter-regex $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install OSSP fsl configuration
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.milter-regex} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.milter-regex} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        "%config (noreplace) %{l_prefix}/etc/milter-regex/milter-regex.conf"
+        '%config %{l_prefix}/etc/milter-regex/*' \
+        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/milter-regex'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} milter-regex status 2>/dev/null`
+    [ ".$milter_regex_active" = .yes ] && %{l_rc} milter-regex restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} milter-regex stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/milter-regex/* >/dev/null 2>&1 || true
+    exit 0
 

@@ -2,7 +2,7 @@
 ##  fsl.milter-regex -- OSSP fsl configuration
 ##
 
-ident (.*milter-regex)/.+ q{
+ident (milter-regex)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )

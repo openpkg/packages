@@ -1,0 +1,11 @@
+Index: parse.y
+--- parse.y.orig	2004-02-26 12:29:42 +0100
++++ parse.y	2006-09-18 08:14:37 +0200
+@@ -44,7 +44,6 @@
+ #include "eval.h"
+ 
+ int			 yyerror(char *, ...);
+-static int		 yyparse(void);
+ static int		 define_macro(const char *, struct expr *);
+ static struct expr	*find_macro(const char *);
+ 

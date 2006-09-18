@@ -5,11 +5,8 @@
 
 %config
     milter_regex_enable="$openpkg_rc_def"
-    milter_regex_pidfile="@l_prefix@/var/milter-regex/milter-regex.pid"
-    milter_regex_socket="@l_prefix@/var/milter-regex/socket"
-    milter_regex_user="root"
+    milter_regex_user="@l_rusr@"
     milter_regex_options=""
-    milter_regex_file="@l_prefix@/var/milter-regex/milter-regex.log"
     milter_regex_prolog="true"
     milter_regex_epilog="true"
     milter_regex_numfiles="10"
@@ -17,6 +14,10 @@
     milter_regex_complevel="9"
 
 %common
+    milter_regex_cfgfile="@l_prefix@/etc/milter-regex/milter-regex.conf"
+    milter_regex_pidfile="@l_prefix@/var/milter-regex/milter-regex.pid"
+    milter_regex_logfile="@l_prefix@/var/milter-regex/milter-regex.log"
+    milter_regex_socket="@l_prefix@/var/milter-regex/milter-regex.socket"
     milter_regex_signal () {
         [ -f $milter_regex_pidfile ] && kill -$1 `cat $milter_regex_pidfile`
     }
@@ -33,10 +34,10 @@
 %start -u @l_susr@
     rcService milter_regex enable yes || exit 0
     rcService milter_regex active yes && exit 0
-    rm -rf $milter_regex_socket
+    rm -f $milter_regex_socket >/dev/null 2>&2 || true
     ( nohup @l_prefix@/bin/milter-regex -d \
          -u $milter_regex_user \
-         -c @l_prefix@/etc/milter-regex/milter-regex.conf \
+         -c $milter_regex_cfgfile \
          -p $milter_regex_socket </dev/null >/dev/null 2>&1 &
       echo $! >$milter_regex_pidfile
     ) >/dev/null 2>&1
@@ -59,18 +60,10 @@
 
 %daily -u @l_susr@
     rcService milter_regex enable yes || exit 0
-
-    #   rotate logfile
-    rcTmp -i
-    hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
-        -n ${milter_regex_numfiles} -s ${milter_regex_sys_minsize} -d \
-        -z ${milter_regex_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
+        -n ${milter_regex_numfiles} -s ${milter_regex_minsize} -d \
+        -z ${milter_regex_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${milter_regex_prolog}" \
-        -E "${milter_regex_epilog}; echo 1 >$hintfile" \
-        ${milter_regex_sys_file}
-    if [ -s $hintfile ]; then
-        rc milter_regex restart
-    fi
-    rcTmp -k
+        -E "${milter_regex_epilog}; rc milter_regex restart" \
+        ${milter_regex_logfile}
 
