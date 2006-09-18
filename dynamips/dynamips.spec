@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog dynamips = {
         version   = %{version}
         url       = http://www.ipflow.utc.fr/dynamips/
-        regex     = dynamips-(__VER__)\.tar\.gz
+        regex     = dynamips-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
