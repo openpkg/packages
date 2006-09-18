@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      LGPL
-Version:      0.8.6
+Version:      0.8.9
 Release:      20060918
 
 #   list of sources
