@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Mail
 License:      BSD
-Version:      1.5
+Version:      1.6
 Release:      20060918
 
 #   package options
