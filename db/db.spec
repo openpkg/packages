@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20060912
+Release:      20060918
 
 #   package options
 %option       with_compat no
@@ -45,6 +45,7 @@ Release:      20060912
 
 #   list of sources
 Source0:      ftp://sleepycat1.inetu.net/releases/db-%{V_version}.tar.gz
+Source1:      db.pc
 Patch0:       db.patch
 Patch1:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
 Patch2:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.2
@@ -84,6 +85,7 @@ AutoReqProv:  no
         dist/Makefile.in
 
 %build
+    #   configure library
     mutex="no"
     case "%{l_platform -p}" in
         ix86-*   ) mutex="x86/gcc-assembly"   ;;
@@ -94,7 +96,6 @@ AutoReqProv:  no
         *        ) mutex="UNIX/fcntl"         ;;
     esac
     cd build_unix
-    ar -vx `%{l_cc} -print-libgcc-file-name` _udivdi3.o _muldi3.o _clz.o
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
 %if "%{with_cxx}" == "yes"
@@ -115,14 +116,20 @@ AutoReqProv:  no
 %endif
         --with-mutex="$mutex" \
         --disable-shared
+
+    #   build library
+    ar -vx `%{l_cc} -print-libgcc-file-name` _udivdi3.o _muldi3.o _clz.o
     %{l_make} %{l_mflags -O}
 
 %install
+    #   install library
     rm -rf $RPM_BUILD_ROOT
     ( cd build_unix
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
     ) || exit $?
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libdb-[0-9]*.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 %if "%{with_compat}" == "no"
@@ -132,6 +139,21 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_cxx.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/cxx_*.h
 %endif
+
+    #   install pkg-config configuration
+    libs="-ldb"
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="$libs -lrt" ;;
+    esac
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@version@;%{version};" \
+        -e "s;@libs@;$libs;" \
+        %{SOURCE db.pc} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
