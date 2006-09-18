@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.0.8
-Release:      20060822
+Version:      2.12.1.4
+Release:      20060918
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
