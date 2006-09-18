@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Network
 License:      MIT-style
-Version:      1.10
-Release:      20060524
+Version:      1.11
+Release:      20060918
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex, make, perl, perl-sys
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -56,7 +56,6 @@ AutoReqProv:  no
 
 %track
     prog libdnet = {
-        comment   = "tho:92.05.06: configure script broken in 1.11"
         version   = %{version}
         url       = http://libdnet.sourceforge.net/
         regex     = libdnet-(__VER__)\.tar\.gz
@@ -64,9 +63,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e '/ error: C[+]* preprocessor/{N;N;s/.*/:/;}' \
-        configure
+    %{l_prefix}/bin/perl \
+        -e 'use IO::All; $_<io("configure"); s/(")(\n\s+\|\| test)/$1 \\$2/sg; $_>io("configure");'
 
 %build
     case "%{l_platform -t}" in
