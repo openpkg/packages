@@ -29,11 +29,11 @@ URL:          http://www.ag-projects.com/MediaProxy.html
 Vendor:       AG Projects
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.7.2
-Release:      20060917
+Release:      20060918
 
 #   list of sources
 Source0:      http://mediaproxy.ag-projects.com/mediaproxy-%{version}.tar.gz

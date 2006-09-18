@@ -33,11 +33,11 @@ URL:          http://www.epicsol.org/
 Vendor:       EPIC Software Labs.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_epic4}
-Release:      20060917
+Release:      20060918
 
 #   package options
 %option       with_ssl  no
