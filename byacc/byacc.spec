@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      Public Domain
 Version:      20050813
-Release:      20060223
+Release:      20060918
 
 #   list of sources
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz
@@ -77,9 +77,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -s -c -m 755 \
-        yacc $RPM_BUILD_ROOT%{l_prefix}/bin/
+        yacc $RPM_BUILD_ROOT%{l_prefix}/bin/byacc
     %{l_shtool} install -c -m 644 \
-        yacc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        yacc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/byacc.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
