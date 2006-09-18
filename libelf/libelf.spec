@@ -24,19 +24,19 @@
 
 #   package information
 Name:         libelf
-Summary:      ELF object file access library
-URL:          http://www.mr511.de/software/
+Summary:      ELF Object Format File Access Library
+URL:          http://www.mr511.de/software/english.html
 Vendor:       Michael "Tired" Riepe
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
-Group:        Libraries
+Class:        EVAL
+Group:        System
 License:      LGPL
 Version:      0.8.6
-Release:      20060917
+Release:      20060918
 
 #   list of sources
-Source0:      http://www.mr511.de/software/libelf-0.8.6.tar.gz
+Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -47,14 +47,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    'Libelf' lets you read, modify or create ELF files in an architecture-independent
-    way. The library takes care of size and endian issues, e.g. you can process
-    a file for SPARC processors on an Intel-based system.
+    LibELF lets you read, modify or create ELF object format files in
+    an architecture-independent way. The library takes care of size and
+    endian issues, e.g. you can process a file for SPARC processors on
+    an Intel-based system.
 
 %track
     prog libelf = {
         version   = %{version}
-        url       = http://www.mr511.de/software/
+        url       = http://www.mr511.de/software/english.html
         regex     = libelf-(__VER__)\.tar\.gz
     }
 
@@ -63,19 +64,18 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --enable-compat \
+        --disable-shared \
+        --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install instroot=$RPM_BUILD_ROOT
-    rm -rf $RPM_BUILD_ROOT/%{l_prefix}/lib/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
