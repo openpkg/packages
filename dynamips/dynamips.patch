@@ -1,5 +1,6 @@
---- dynamips-0.2.5-RC5/Makefile.orig	2006-09-04 23:34:03 +0200
-+++ dynamips-0.2.5-RC5/Makefile	2006-09-08 11:09:51 +0200
+Index: Makefile
+--- Makefile.orig	2006-09-14 12:59:13 +0200
++++ Makefile	2006-09-18 07:56:47 +0200
 @@ -32,26 +32,18 @@
  	-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE \
  	-DHAS_RFC2553=$(HAS_RFC2553)
@@ -33,3 +34,15 @@
  endif
  endif
  
+Index: nojit_trans.h
+--- nojit_trans.h.orig	2006-09-14 12:59:13 +0200
++++ nojit_trans.h	2006-09-18 07:57:58 +0200
+@@ -38,7 +38,7 @@
+ void mips64_emit_breakpoint(insn_block_t *b);
+ 
+ /* Emit unhandled instruction code */
+-int mips64_emit_invalid_delay_slot(insn_block_t *b);
++void mips64_emit_invalid_delay_slot(insn_block_t *b);
+ 
+ /* 
+  * Increment count register and trigger the timer IRQ if value in compare 

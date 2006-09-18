@@ -25,15 +25,15 @@
 #   package information
 Name:         dynamips
 Summary:      Cisco 7200 Simulator
-URL:          http://www.ipflow.utc.fr/dynamips/
-Vendor:       Fabien Devaux, Christophe Fillot, MtvE
+URL:          http://www.ipflow.utc.fr/index.php/Cisco_7200_Simulator
+Vendor:       F. Devaux, C. Fillot, MtvE
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        JUNK
+Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.5
-Release:      20060917
+Release:      20060918
 
 #   list of sources
 Source0:      http://www.ipflow.utc.fr/dynamips/dynamips-%{version}.tar.gz
@@ -42,13 +42,18 @@ Patch0:       dynamips.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libelf, libpcap
-PreReq:       OpenPKG, openpkg >= 20040130, libelf, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libelf, libpcap
+PreReq:       libelf, libpcap
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    dynamips is Cisco 7200 simulator.
+    DynaMIPS is a Cisco 7200 (and 3600) series hardware simulator. It
+    works by emulating the MIPS64 CPU sufficiently enough to run the
+    Cisco IOS. It requires a licensed Cisco IOS image and is intended
+    for training purposes only.
 
 %track
     prog dynamips = {
@@ -59,21 +64,28 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
-    CFLAGS="%{l_cppflags}" \
-    PCAP_LIB="%{l_ldflags} %{l_prefix}/lib/libpcap.a" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cppflags}"
+    export PCAP_LIB="%{l_ldflags} -lpcap -lelf"
+    export DYNAMIPS_ARCH=nojit
+    case "%{l_platform -p}" in
+        ix86-*  ) DYNAMIPS_ARCH=x86    ;;
+        amd64-* ) DYNAMIPS_ARCH=x86_64 ;;
+    esac
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-      dynamips $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-      nvram_export $RPM_BUILD_ROOT%{l_prefix}/bin/
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+        dynamips nvram_export $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        dynamips.1 nvram_export.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
