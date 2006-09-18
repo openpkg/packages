@@ -32,7 +32,7 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.1.4
+Version:      2.12.1.5
 Release:      20060918
 
 #   list of sources
