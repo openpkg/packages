@@ -24,7 +24,7 @@
 
 #   versions of individual parts
 %define       V_perl                            5.8.8
-%define       V_poe                             0.37
+%define       V_poe                             0.38
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
