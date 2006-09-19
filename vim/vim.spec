@@ -25,7 +25,7 @@
 #   package versions
 %define       V_vl  7.0
 %define       V_vs  70
-%define       V_pl  83
+%define       V_pl  109
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20060903
+Release:      20060919
 
 #   package options
 %option       with_x11        no
@@ -136,6 +136,32 @@ Patch80:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.080
 Patch81:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.081
 Patch82:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.082
 Patch83:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.083
+Patch84:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.084
+Patch85:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.085
+Patch86:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.086
+Patch87:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.087
+Patch88:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.088
+Patch89:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.089
+Patch90:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.090
+Patch91:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.091
+Patch92:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.092
+Patch93:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.093
+Patch94:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.094
+Patch95:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.095
+Patch96:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.096
+Patch97:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.097
+Patch98:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.098
+Patch99:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.099
+Patch100:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.100
+Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.101
+Patch102:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.102
+Patch103:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.103
+Patch104:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.104
+Patch105:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.105
+Patch106:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.106
+Patch107:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.107
+Patch108:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.108
+Patch109:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.109
 
 #   build information
 Prefix:       %{l_prefix}
