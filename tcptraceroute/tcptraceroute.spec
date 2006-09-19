@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 1.5beta6
-%define       V_opkg 1.5b6
+%define       V_dist 1.5beta7
+%define       V_opkg 1.5b7
 
 #   package information
 Name:         tcptraceroute
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060918
+Release:      20060919
 
 #   list of sources
 Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-%{V_dist}.tar.gz
