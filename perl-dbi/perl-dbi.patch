@@ -43,9 +43,9 @@ Index: DBD-SQLite-1.13/Makefile.PL
 -my $libs = '';
 -$libs .= "-L$sqlite_lib " if ($sqlite_lib); 
 -$libs .= "-lsqlite3 " unless ($force_local);
-+my $inc = `pkg-config sqlite3 --cflags-only-I`;
++my $inc = `@l_prefix@/bin/pkg-config sqlite3 --cflags-only-I`;
 +$inc =~ s/\r?\n$//s;
-+my $libs = `pkg-config sqlite3 --libs`;
++my $libs = `@l_prefix@/bin/pkg-config sqlite3 --libs`;
 +$libs =~ s/\r?\n$//s;
  
  WriteMakefile(
