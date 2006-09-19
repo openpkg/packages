@@ -25,15 +25,15 @@
 #   package information
 Name:         llnextgen
 Summary:      Extended-LL(1) Parser Generator
-URL:          http://www.llnextgen.org/
+URL:          http://os.ghalkes.nl/LLnextgen/
 Vendor:       G.P. Halkes
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Language
 License:      OSL
-Version:      0.3.1
-Release:      20060722
+Version:      0.3.2
+Release:      20060919
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz
