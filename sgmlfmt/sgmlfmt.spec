@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SGML
 License:      BSD
 Version:      1.7
-Release:      20040203
+Release:      20060919
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz
@@ -50,6 +50,8 @@ AutoReqProv:  no
     The sgmlfmt program translates SGML documents based on DocBook 4.1
     and LinuxDoc 1.1 DTDs into various output formats. This tool chain
     is derived from the FreeBSD Documentation Project.
+
+%track
 
 %prep
     %setup -q
