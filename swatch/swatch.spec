@@ -34,12 +34,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      3.1.1
-Release:      20060524
+Version:      3.2.1
+Release:      20060919
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/swatch/swatch-%{version}.tar.gz
-Patch0:       swatch.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
 
