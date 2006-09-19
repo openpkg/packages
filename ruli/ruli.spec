@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      0.36
-Release:      20060903
+Release:      20060919
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/ruli/ruli_%{version}.orig.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog ruli = {
         version   = %{version}
         url       = http://download.savannah.nongnu.org/releases/ruli/
-        regex     = ruli_(__VER__)(?\.orig)?\.tar\.gz
+        regex     = ruli_(__VER__)(\.orig)?\.tar\.gz
     }
 
 %prep
