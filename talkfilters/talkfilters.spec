@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog talkfilters = {
         version   = %{version}
-        url       = http://www.hyperrealm.com/main.php?s=talkfilters
+        url       = http://www.hyperrealm.com/talkfilters/talkfilters.html
         regex     = talkfilters-(__VER__)\.tar\.gz
     }
 
