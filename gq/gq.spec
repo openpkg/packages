@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  1.1.0
-%define       V_opkg  1.1.0
+%define       V_dist  1.1.3
+%define       V_opkg  1.1.3
 
 #   package information
 Name:         gq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060827
+Release:      20060919
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-ldap-prefix=%{l_prefix} \
         --with-ssl-prefix=%{l_prefix} \
+        --disable-update-mimedb \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
