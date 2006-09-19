@@ -23,12 +23,12 @@
 ##
 
 #   package version
-%define       V_dist 2.4.beta1
-%define       V_opkg 2.4b1
+%define       V_dist 2.4.beta2
+%define       V_opkg 2.4b2
 
 #   package information
 Name:         sec
-Summary:      Simple Event Correlation
+Summary:      Simple Event Correlator
 URL:          http://kodu.neti.ee/~risto/sec/
 Vendor:       Risto Vaarandi
 Packager:     OpenPKG
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060829
+Release:      20060919
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
