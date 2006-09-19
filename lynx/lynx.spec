@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_file 2-8-5
-%define       V_real 2.8.5
-%define       V_pl   5
+%define       V_opkg   2.8.6p4
+%define       V_dist   2.8.6pre.4
+%define       V_subdir 2-8-6
 
 #   package information
 Name:         lynx
-Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
+Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP
 URL:          http://lynx.isc.org/
 Vendor:       Internet Software Consortium
 Packager:     OpenPKG
@@ -37,46 +37,35 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      %{V_real}.%{V_pl}
-Release:      20051203
+Version:      %{V_opkg}
+Release:      20060919
 
 #   list of sources
-Source0:      http://lynx.isc.org/release/lynx%{V_real}.tar.bz2
-Patch0:       lynx.patch
-Patch1:       http://lynx.isc.org/release/patches/%{V_real}rel.2.patch.gz
-Patch2:       http://lynx.isc.org/release/patches/%{V_real}rel.3.patch.gz
-Patch3:       http://lynx.isc.org/release/patches/%{V_real}rel.4.patch.gz
-Patch4:       http://lynx.isc.org/release/patches/%{V_real}rel.5.patch.gz
+Source0:      http://lynx.isc.org/current/lynx%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  slang >= 2.0, zlib, openssl
-PreReq:       slang >= 2.0, zlib, openssl
+BuildPreReq:  slang >= 2.0, zlib, bzip2, openssl
+PreReq:       slang >= 2.0, zlib, bzip2, openssl
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     Lynx is a text browser for the World Wide Web.
+    It supports the protocols HTTP, HTTPS and FTP.
 
 %track
     prog lynx = {
-        version   = %{V_real}
-        url       = http://lynx.isc.org/release/
+        version   = %{V_dist}
+        url       = http://lynx.isc.org/current/
         regex     = lynx(__VER__)\.tar\.bz2
-    }
-    prog lynx:patch = {
-        version   = %{V_pl}
-        url       = http://lynx.isc.org/release/patches/
-        regex     = __VER__rel\.(\d+)\.patch\.gz
     }
 
 %prep
-    %setup -q -n lynx%{V_file}
-    %patch -p0
-    %patch -p1 -P 1 2 3 4
+    %setup -q -n lynx%{V_subdir}
 
 %build
     CC="%{l_cc}" \
@@ -95,6 +84,8 @@ AutoReqProv:  no
         --enable-prettysrc \
         --enable-read-eta \
         --enable-scrollbar \
+        --enable-nested-tables \
+        --with-bzlib \
         --with-zlib
     %{l_make} %{l_mflags -O}
 
@@ -102,7 +93,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
         '%config %{l_prefix}/etc/lynx/*'
 
 %files -f files
