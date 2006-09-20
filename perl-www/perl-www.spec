@@ -50,7 +50,7 @@
 %define       V_cgi_session_sqlite                    1.0
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_paramcomposite                    0.02
-%define       V_cgi_gurumeditation                    1.00
+%define       V_cgi_gurumeditation                    1.10
 %define       V_cgi_builder                           1.36
 %define       V_cgi_builder_session                   1.26
 %define       V_cgi_builder_htmltmpl                  1.21
@@ -95,7 +95,7 @@ Class:        BASE
 Group:        Language
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060914
+Release:      20060920
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
