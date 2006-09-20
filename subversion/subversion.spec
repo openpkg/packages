@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20060918
+Release:      20060920
 
 #   package options
 %option       with_cvs2svn  no
@@ -80,7 +80,7 @@ PreReq:       perl, perl-xml, cvs, rcs
 BuildPreReq:  swig
 %endif
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl
+BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
 %if "%{with_python}" == "yes"
