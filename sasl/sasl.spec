@@ -263,7 +263,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(\$(CCLD)\);\1 -static;' \
         -e 's;\(noinst.*=\) *dbconverter.*;\1;' \
-        utils/Makefile
+        utils/Makefile \
+        sample/Makefile
 
     #   post adjustment: fix OpenLDAP support
 %if "%{with_ldap}" == "yes"
