@@ -30,10 +30,10 @@ Vendor:       The OpenPKG Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Bootstrap
+Group:        Bootstrapping
 License:      MIT-style
 Version:      0.9.0
-Release:      20040701
+Release:      20060921
 
 #   list of sources
 Source0:      audit.sh

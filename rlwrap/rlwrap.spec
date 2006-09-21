@@ -30,10 +30,10 @@ Vendor:       Hans Lub
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Term
+Group:        Terminal
 License:      GPL
 Version:      0.26
-Release:      20060820
+Release:      20060921
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-%{version}.tar.gz
