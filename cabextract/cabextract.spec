@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.1
-Release:      20041022
+Version:      1.2
+Release:      20060921
 
 #   list of sources
 Source0:      http://www.kyz.uklinux.net/downloads/cabextract-%{version}.tar.gz
-Patch0:       cabextract.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
