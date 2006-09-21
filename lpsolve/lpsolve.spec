@@ -34,10 +34,10 @@ Vendor:       Peter Notebaert & Kjell Eikland
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Math
+Group:        Algorithm
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060907
+Release:      20060921
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz

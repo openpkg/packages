@@ -30,10 +30,10 @@ Vendor:       INRIA/LORIA
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Math
+Group:        Algorithm
 License:      LGPL
 Version:      2.2.0
-Release:      20051006
+Release:      20060921
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{version}.tar.gz
