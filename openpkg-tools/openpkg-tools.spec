@@ -32,11 +32,12 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.71
-Release:      20060825
+Version:      0.8.72
+Release:      20060921
 
 #   package options
-%option       with_bf  no
+%option       with_bf_master  no
+%option       with_bf_slave   no
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/openpkg-tools/openpkg-tools-%{version}.tar.gz
@@ -46,9 +47,16 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040409
 PreReq:       OpenPKG, openpkg >= 20040409, perl
-%if "%{with_bf}" == "yes"
-PreReq:       apache, grep, make, openssh, rsync, screen
+%if "%{with_bf_master}" == "yes"
+BuildPreReq:  openpkg >= 20060823
+PreReq:       grep, make, openssh, rsync, screen, bash, shtool, coreutils, sed
+PreReq:       apache
 PreReq:       cfg::with_perl = yes, perl-dbi::with_dbd_sqlite = yes, perl-www
+%endif
+%if "%{with_bf_slave}" == "yes"
+BuildPreReq:  openpkg >= 20060823
+PreReq:       grep, make, openssh, rsync, screen, bash, shtool, coreutils, sed
+PreReq:       cfg::with_perl = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
