@@ -30,10 +30,10 @@ Vendor:       Jens A Nilsson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        FTP
 License:      BSD
 Version:      1.1p4
-Release:      20060825
+Release:      20060921
 
 #   package options
 %option       with_ipv6  no
