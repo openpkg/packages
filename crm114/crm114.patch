@@ -1,0 +1,12 @@
+Index: crm_bit_entropy.c
+--- crm_bit_entropy.c.orig	2006-09-20 22:46:46 +0200
++++ crm_bit_entropy.c	2006-09-21 07:58:41 +0200
+@@ -669,7 +669,7 @@
+   //      But here, we know the event has come to pass and so the
+   //     prior is 1.0 (the vent itself is a certainty at this point;
+   //     we are now counting bits needed to encode it).
+-  value =  ( - logl (
++  value =  ( - log (
+ 		     (count + BIT_ENTROPIC_PROBABILITY_NERF)
+ 		     / (total +  BIT_ENTROPIC_PROBABILITY_NERF))
+ 	     / 0.69314718 );
