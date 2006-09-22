@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060920
+Release:      20060922
 
 #   package options
 %option       with_zaptel  no
@@ -89,17 +89,17 @@ AutoReqProv:  no
     prog asterisk = {
         version   = %{V_asterisk}
         url       = http://www.asterisk.org/download
-        regex     = asterisk-(__VER__)\.tar\.gz
+        regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:addons = {
         version   = %{V_asterisk_addons}
         url       = http://www.asterisk.org/download
-        regex     = asterisk-addons-(__VER__)\.tar\.gz
+        regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:sounds = {
         version   = %{V_asterisk_sounds}
         url       = http://www.asterisk.org/download
-        regex     = asterisk-sounds-(__VER__)\.tar\.gz
+        regex     = asterisk-sounds-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:agi = {
         version   = %{V_asterisk_perl}
