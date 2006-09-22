@@ -25,8 +25,8 @@
 #   package version
 %define       V_base           98
 %define       V_rel_year       2006
-%define       V_rel_month_num  05
-%define       V_rel_month_name May
+%define       V_rel_month_num  09
+%define       V_rel_month_name Sep
 %define       V_pkg_unix       1.0.20060515
 %define       V_pkg_network    1.0.20060515
 %define       V_pkg_parsec     2.0.20060515
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      %{V_base}.%{V_rel_year}%{V_rel_month_num}
-Release:      20060809
+Release:      20060922
 
 #   list of sources
 Source0:      http://cvs.haskell.org/Hugs/downloads/%{V_rel_year}-%{V_rel_month_num}/hugs%{V_base}-%{V_rel_month_name}%{V_rel_year}.tar.gz
