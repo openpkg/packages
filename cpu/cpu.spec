@@ -34,10 +34,10 @@ Vendor:       Blake Matheny
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Database
 License:      GPL
 Version:      %{V_real}
-Release:      20060524
+Release:      20060923
 
 #   package options
 %option       with_crack   no
