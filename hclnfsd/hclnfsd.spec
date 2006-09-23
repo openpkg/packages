@@ -30,10 +30,10 @@ Vendor:       Hummingbird
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Filesystem
 License:      PD
 Version:      10.0.0.2
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/hclnfsd/hclnfsd-%{version}.tar

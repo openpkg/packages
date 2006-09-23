@@ -30,10 +30,10 @@ Vendor:       H. Peter Anvin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        FTP
 License:      GPL
 Version:      0.42
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

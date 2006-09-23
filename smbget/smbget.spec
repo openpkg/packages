@@ -30,10 +30,10 @@ Vendor:       Jelmer Vernstok
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Filesystem
 License:      GPL
 Version:      0.6
-Release:      20041006
+Release:      20060923
 
 #   list of sources
 Source0:      http://jelmer.vernstok.nl/releases/smbget-%{version}.tar.gz

@@ -39,10 +39,10 @@ Vendor:       The OpenBSD Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Security
+Group:        Network
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl          yes

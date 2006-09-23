@@ -30,10 +30,10 @@ Vendor:       Thomas Aeby
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Network
+Group:        Monitoring
 License:      GNU
 Version:      1.02
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz

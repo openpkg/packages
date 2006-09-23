@@ -30,10 +30,10 @@ Vendor:       Jim Knoble
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Security
+Group:        Network
 License:      GPL
 Version:      1.2.4.1
-Release:      20040920
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz

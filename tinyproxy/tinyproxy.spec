@@ -30,10 +30,10 @@ Vendor:       S. Young & R.J. Kaes
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Web
 License:      GPL
 Version:      1.7.0
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz
