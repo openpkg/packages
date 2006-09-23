@@ -30,10 +30,10 @@ Vendor:       Tony Graham
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      0.3.98
-Release:      20060530
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz

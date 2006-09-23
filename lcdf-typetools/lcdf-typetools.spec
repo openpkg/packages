@@ -36,10 +36,10 @@ Vendor:       Eddie Kohler
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20060918
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz

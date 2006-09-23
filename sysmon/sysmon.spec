@@ -30,10 +30,10 @@ Vendor:       Jared Mauch
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Monitoring
 License:      GPL
 Version:      0.92.2
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_snmp no

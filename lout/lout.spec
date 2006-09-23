@@ -30,10 +30,10 @@ Vendor:       Jeffrey Kingston
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      3.31
-Release:      20050824
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz

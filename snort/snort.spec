@@ -35,10 +35,10 @@ Vendor:       B. Caswell, M. Roesch
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20060919
+Release:      20060923
 
 #   package options
 %option       with_fsl    yes

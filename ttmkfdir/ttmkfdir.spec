@@ -30,10 +30,10 @@ Vendor:       Jörg Pommnitz
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Graphics
+Group:        Typesetting
 License:      GPL
 Version:      20021109
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2

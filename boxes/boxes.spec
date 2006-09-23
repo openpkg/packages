@@ -30,10 +30,10 @@ Vendor:       Thomas Jensen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      1.1
-Release:      20060724
+Release:      20060923
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz

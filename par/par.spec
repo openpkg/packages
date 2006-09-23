@@ -34,10 +34,10 @@ Vendor:       Adam M. Costello
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Typesetting
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20040422
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz

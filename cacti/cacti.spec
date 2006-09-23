@@ -30,10 +30,10 @@ Vendor:       raXnet
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Database
+Group:        Monitoring
 License:      GPL
 Version:      0.8.6h
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz

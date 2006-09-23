@@ -30,10 +30,10 @@ Vendor:       Todd Coram
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      5.096
-Release:      20050928
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz

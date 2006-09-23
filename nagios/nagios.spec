@@ -34,10 +34,10 @@ Vendor:       Ethan Galstad et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_perl   yes

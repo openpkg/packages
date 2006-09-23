@@ -34,10 +34,10 @@ Vendor:       Werner Donne
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Typesetting
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060906
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar

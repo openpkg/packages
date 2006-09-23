@@ -34,10 +34,10 @@ Vendor:       John Cowan
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Typesetting
 License:      BSD
 Version:      %{V_here}
-Release:      20050705
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz

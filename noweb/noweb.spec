@@ -30,10 +30,10 @@ Vendor:       Norman Ramsey
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      2.11b
-Release:      20060614
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz

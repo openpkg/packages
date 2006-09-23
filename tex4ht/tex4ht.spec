@@ -30,10 +30,10 @@ Vendor:       Eitan M. Gurari
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Typesetting
 License:      LPPL
 Version:      20030119
-Release:      20040203
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip

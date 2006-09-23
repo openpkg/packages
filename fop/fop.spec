@@ -30,10 +30,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Misc
+Group:        Typesetting
 License:      GPL
 Version:      0.20.5
-Release:      20050825
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/fop/fop-%{version}-bin.tar.gz

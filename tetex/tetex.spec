@@ -35,10 +35,10 @@ Vendor:       Thomas Esser et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20050926
+Release:      20060923
 
 #   package options
 %option       with_x11  no
