@@ -30,10 +30,10 @@ Vendor:       Andrew Wood
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Misc
 License:      GPL
 Version:      0.0.5
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz

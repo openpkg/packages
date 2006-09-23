@@ -30,10 +30,10 @@ Vendor:       Oliver Feiler
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Web
 License:      GPL
 Version:      1.5.7
-Release:      20060516
+Release:      20060923
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
