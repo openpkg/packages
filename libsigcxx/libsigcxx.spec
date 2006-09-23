@@ -34,10 +34,10 @@ Vendor:       Karl Nelson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        System
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20060606
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.bz2

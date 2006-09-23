@@ -30,10 +30,10 @@ Vendor:       The JBoss Group
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Web
 License:      GPL
 Version:      3.2.8
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_compat no
