@@ -30,10 +30,10 @@ Vendor:       Verisign GRS
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        WHOIS
 License:      GPL
 Version:      1.5.9.6
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz

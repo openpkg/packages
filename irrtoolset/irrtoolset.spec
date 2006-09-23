@@ -30,10 +30,10 @@ Vendor:       ISI & RIPE NCC
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Network
+Group:        WHOIS
 License:      Open Source
 Version:      4.8.2
-Release:      20040803
+Release:      20060923
 
 #   package options
 %option       with_x11 no

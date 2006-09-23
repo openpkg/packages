@@ -30,10 +30,10 @@ Vendor:       RIPE NCC
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        WHOIS
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_extobjs  no

@@ -30,10 +30,10 @@ Vendor:       Thomas Reith
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Database
+Group:        LDAP
 License:      GPL
 Version:      1.2.1
-Release:      20060311
+Release:      20060923
 
 #   list of sources
 Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz

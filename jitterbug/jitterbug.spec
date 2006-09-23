@@ -30,10 +30,10 @@ Vendor:       Andrew Tridgell
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        Ticketing
 License:      GPL
 Version:      1.6.2.3
-Release:      20060821
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz

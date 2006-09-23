@@ -30,10 +30,10 @@ Vendor:       Cable & Wireless
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        WHOIS
 License:      Commercial
 Version:      0.7.2
-Release:      20050713
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz

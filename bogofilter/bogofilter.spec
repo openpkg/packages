@@ -30,10 +30,10 @@ Vendor:       Eric S. Raymond et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Mail
 License:      GPL
 Version:      1.1.1
-Release:      20060824
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2

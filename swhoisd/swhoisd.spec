@@ -30,10 +30,10 @@ Vendor:       Dan Anderson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        WHOIS
 License:      MIT-style
 Version:      3.0.5
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz

@@ -30,7 +30,7 @@ Vendor:       Marco d'Itri
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        WHOIS
 License:      GPL
 Version:      4.7.17
 Release:      20060923

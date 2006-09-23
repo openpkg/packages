@@ -30,10 +30,10 @@ Vendor:       RIPE NCC
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        WHOIS
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20041022
+Release:      20060923
 
 #   package options
 %option       with_altport yes

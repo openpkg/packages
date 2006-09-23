@@ -42,10 +42,10 @@ Vendor:       Best Practical
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_color_primary   336699

@@ -30,10 +30,10 @@ Vendor:       OpenLDAP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Database
+Group:        LDAP
 License:      GPL
 Version:      2.3.27
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl      yes

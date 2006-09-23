@@ -30,10 +30,10 @@ Vendor:       David Lichteblau
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Database
+Group:        LDAP
 License:      GPL
 Version:      1.5
-Release:      20051212
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
