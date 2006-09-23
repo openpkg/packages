@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Archiver
 License:      LGPL
-Version:      4.42
-Release:      20060529
+Version:      4.43
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
-Patch0:       p7zip.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n p7zip_%{version}
-    %patch -p0
 
 %build
     machine=""
