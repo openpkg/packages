@@ -35,10 +35,10 @@ Vendor:       GNU
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        Ticketing
 License:      GPL
 Version:      %{V_gnats}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

@@ -34,10 +34,10 @@ Vendor:       B. Vermeulen & P. Stamfest
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Database
+Group:        LDAP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz

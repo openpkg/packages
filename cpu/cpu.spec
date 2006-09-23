@@ -34,7 +34,7 @@ Vendor:       Blake Matheny
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Database
+Group:        LDAP
 License:      GPL
 Version:      %{V_real}
 Release:      20060923
