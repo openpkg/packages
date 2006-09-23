@@ -34,10 +34,10 @@ Vendor:       Axel Belinfante
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_here}
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz

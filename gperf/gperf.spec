@@ -30,10 +30,10 @@ Vendor:       GNU
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      3.0.2
-Release:      20060702
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz

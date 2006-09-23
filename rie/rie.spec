@@ -30,10 +30,10 @@ Vendor:       M. Sassa
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Compiler
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.0.6
-Release:      20041007
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.is.titech.ac.jp/pub/Rie/rie-%{version}.tar.gz

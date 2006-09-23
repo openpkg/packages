@@ -34,10 +34,10 @@ Vendor:       Dr Adrian Johnstone
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Compiler
+Group:        CompilerCompiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20041022
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar

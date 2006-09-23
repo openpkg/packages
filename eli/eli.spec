@@ -30,10 +30,10 @@ Vendor:       Univ. of Colorado, Univ. of Paderborn, Macquarie Univ.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      4.4.3
-Release:      20060820
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/eli-project/eli-%{version}.tar.gz

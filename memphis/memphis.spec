@@ -30,10 +30,10 @@ Vendor:       GMD/FIRST
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Compiler
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.9
-Release:      20060328
+Release:      20060923
 
 #   list of sources
 Source0:      http://memphis.compilertools.net/memphis-%{version}.tar.gz

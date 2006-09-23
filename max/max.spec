@@ -30,10 +30,10 @@ Vendor:       TU München
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        CompilerCompiler
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20051011
+Release:      20060923
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz

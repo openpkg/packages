@@ -30,10 +30,10 @@ Vendor:       Lev Walkin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      MIT-style
 Version:      0.9.21
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz

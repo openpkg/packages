@@ -30,10 +30,10 @@ Vendor:       P. Breuer & J. Bowen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Compiler
+Group:        CompilerCompiler
 License:      Open Source
 Version:      2.55
-Release:      20060514
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz

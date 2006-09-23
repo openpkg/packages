@@ -30,10 +30,10 @@ Vendor:       C.W. Fraser, D.R. Hanson, and T.A. Proebsting
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Compiler
+Group:        CompilerCompiler
 License:      Open Source
 Version:      20051227
-Release:      20060127
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/iburg-%{version}.tar.gz

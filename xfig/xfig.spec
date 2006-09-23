@@ -34,10 +34,10 @@ Vendor:       Brian V. Smith et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        XWindow
+Group:        DTP
 License:      MIT-style
 Version:      %{V_major}a%{V_minor}
-Release:      20060404
+Release:      20060923
 
 #   list of sources
 Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/xfig.%{V_major}-alpha%{V_minor}.code_only.tar.gz

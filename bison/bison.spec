@@ -34,10 +34,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20060605
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz

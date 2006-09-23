@@ -30,10 +30,10 @@ Vendor:       Adrian Thurston
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Compiler
+Group:        CompilerCompiler
 License:      GPL
 Version:      5.13
-Release:      20060908
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz

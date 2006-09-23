@@ -30,10 +30,10 @@ Vendor:       Vladimir Makarov
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      0.995
-Release:      20060820
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cocom/cocom-%{version}.tar.gz

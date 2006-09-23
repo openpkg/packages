@@ -30,10 +30,10 @@ Vendor:       FIRST
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      97
-Release:      20060820
+Release:      20060923
 
 #   list of sources
 Source0:      http://gentle.compilertools.net/gentle-%{version}.tar.gz

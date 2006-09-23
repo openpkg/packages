@@ -30,10 +30,10 @@ Vendor:       Terence J. Parr
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.33mr33
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip

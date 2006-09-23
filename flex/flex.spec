@@ -35,10 +35,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Language
+Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz

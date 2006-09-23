@@ -30,10 +30,10 @@ Vendor:       Franz Schmid
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Editor
+Group:        DTP
 License:      GPL
 Version:      1.3.2
-Release:      20060310
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2

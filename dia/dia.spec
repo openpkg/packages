@@ -34,10 +34,10 @@ Vendor:       GNOME
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        DTP
 License:      GPL
 Version:      %{V_major}
-Release:      20060102
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2

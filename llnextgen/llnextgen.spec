@@ -30,10 +30,10 @@ Vendor:       G.P. Halkes
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      OSL
 Version:      0.3.2
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz

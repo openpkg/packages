@@ -30,10 +30,10 @@ Vendor:       Abi the Ant
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Editor
+Group:        DTP
 License:      GPL
 Version:      2.4.1
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz

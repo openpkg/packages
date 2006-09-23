@@ -30,10 +30,10 @@ Vendor:       Robert Corbett
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        CompilerCompiler
 License:      Public Domain
 Version:      20050813
-Release:      20060918
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz

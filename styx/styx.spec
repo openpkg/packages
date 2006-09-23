@@ -30,10 +30,10 @@ Vendor:       Lars Dölle, Heike Manns
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Compiler
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.7
-Release:      20051111
+Release:      20060923
 
 #   list of sources
 Source0:      http://speculate.de/styx/styx-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       John Plevyak
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      BSD
 Version:      1.14
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz

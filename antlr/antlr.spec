@@ -30,10 +30,10 @@ Vendor:       Terence Parr
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      2.7.6
-Release:      20060714
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{version}.tar.gz

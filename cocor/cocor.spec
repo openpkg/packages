@@ -34,10 +34,10 @@ Vendor:       Hanspeter Mössenböck, Frankie Arzu
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Compiler
+Group:        CompilerCompiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20040409
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.scifac.ru.ac.za/coco/cocorc%{V_real}.tgz

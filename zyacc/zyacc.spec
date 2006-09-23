@@ -30,10 +30,10 @@ Vendor:       Zerksis D. Umrigar
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.03
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zyacc-%{version}.tar.gz

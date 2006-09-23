@@ -30,10 +30,10 @@ Vendor:       Ceriel Jacobs
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        CompilerCompiler
 License:      MIT-style
 Version:      19990423
-Release:      20040203
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cs.vu.nl/pub/ceriel/LLgen.tar.gz

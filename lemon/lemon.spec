@@ -30,10 +30,10 @@ Vendor:       D. Richard Hipp
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        CompilerCompiler
 License:      GPL
 Version:      1.0.20060805
-Release:      20060805
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/lemon/lemon-%{version}.tar.gz
