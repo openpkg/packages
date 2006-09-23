@@ -30,10 +30,10 @@ Vendor:       The OSSP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Text
 License:      MIT-style
 Version:      0.9.11
-Release:      20060810
+Release:      20060923
 
 #   package options
 %option       with_perl no
