@@ -30,10 +30,10 @@ Vendor:       Adrian Mariano
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Algorithm
 License:      GPL
 Version:      1.85
-Release:      20050521
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       James Clark
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        SGML
 License:      MIT/X11-style
 Version:      2.0.0
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz
