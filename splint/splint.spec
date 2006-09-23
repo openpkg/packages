@@ -30,10 +30,10 @@ Vendor:       Larch
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Development
 License:      GPL
 Version:      3.1.1
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz

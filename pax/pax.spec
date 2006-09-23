@@ -35,10 +35,10 @@ Vendor:       AT&T Bell Labs
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Filesystem
+Group:        Archiver
 License:      CPL
 Version:      %{V_here}
-Release:      20060704
+Release:      20060923
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz

@@ -30,10 +30,10 @@ Vendor:       Gimpel Software
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      Commercial
 Version:      8.00u
-Release:      20060106
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz

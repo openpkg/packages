@@ -30,10 +30,10 @@ Vendor:       C. Schulte, G. Szokoli, G. Tack, M. Lagerkvist, P. Pekczynski
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Algorithm
 License:      MIT-style
 Version:      1.3.0
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
