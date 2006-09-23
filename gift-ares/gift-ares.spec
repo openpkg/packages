@@ -30,10 +30,10 @@ Vendor:       M. Kern et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      GPL
 Version:      0.3.0
-Release:      20060226
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz

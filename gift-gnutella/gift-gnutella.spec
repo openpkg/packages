@@ -30,10 +30,10 @@ Vendor:       Josh Guilfoyle et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      GPL
 Version:      0.0.11
-Release:      20060807
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gift/gift-gnutella-%{version}.tar.bz2

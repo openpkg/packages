@@ -30,10 +30,10 @@ Vendor:       Chris Schlaeger
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Finance
 License:      GPL
 Version:      2.1.1
-Release:      20051110
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.taskjuggler.org/download/taskjuggler-%{version}.tar.bz2

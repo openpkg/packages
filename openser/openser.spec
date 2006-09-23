@@ -34,10 +34,10 @@ Vendor:       FhG FOKUS
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      GPL
 Version:      %{V_openser}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

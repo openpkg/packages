@@ -30,10 +30,10 @@ Vendor:       M. Kern et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      GPL
 Version:      0.8.9
-Release:      20050104
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version}.tar.gz

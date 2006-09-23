@@ -30,10 +30,10 @@ Vendor:       The MLdonkey Team
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        P2P
 License:      MLdonkey/GPL
 Version:      2.7.7
-Release:      20060620
+Release:      20060923
 
 #   package options
 %option       with_gui  yes

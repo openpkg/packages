@@ -34,10 +34,10 @@ Vendor:       Vovida
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/stun/stund_%{V_dist}.tgz

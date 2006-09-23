@@ -37,10 +37,10 @@ Vendor:       Mark Spencer et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060922
+Release:      20060923
 
 #   package options
 %option       with_zaptel  no

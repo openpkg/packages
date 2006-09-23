@@ -30,10 +30,10 @@ Vendor:       G. Weinholt & C. Häggström
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      GPL
 Version:      0.6.2
-Release:      20051014
+Release:      20060923
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz

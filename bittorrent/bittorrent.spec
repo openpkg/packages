@@ -30,10 +30,10 @@ Vendor:       Bram Cohen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      MIT-style
 Version:      4.20.9
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Thomas Ries
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      GPL
 Version:      0.5.13
-Release:      20060901
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

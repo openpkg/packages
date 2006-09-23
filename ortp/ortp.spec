@@ -30,10 +30,10 @@ Vendor:       Simon Morlat
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      LGPL
 Version:      0.11.0
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz

@@ -35,10 +35,10 @@ Vendor:       Nils Ohlmeier
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060903
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.berlios.de/sipsak/sipsak-%{V_dist}.tar.gz

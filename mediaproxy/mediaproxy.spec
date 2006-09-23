@@ -30,10 +30,10 @@ Vendor:       AG Projects
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      GPL
 Version:      1.7.2
-Release:      20060918
+Release:      20060923
 
 #   list of sources
 Source0:      http://mediaproxy.ag-projects.com/mediaproxy-%{version}.tar.gz

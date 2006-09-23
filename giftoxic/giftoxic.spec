@@ -30,10 +30,10 @@ Vendor:       T. Sauerbeck & F. Catrin L.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        P2P
 License:      GPL
 Version:      0.0.10
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/giftoxic/giFToxic-%{version}.tar.gz

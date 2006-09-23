@@ -30,10 +30,10 @@ Vendor:       Aymeric Moizard
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        VoIP
 License:      LGPL
 Version:      2.2.3
-Release:      20060831
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.antisip.com/download/libosip2-%{version}.tar.gz
