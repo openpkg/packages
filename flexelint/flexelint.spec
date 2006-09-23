@@ -30,7 +30,7 @@ Vendor:       Gimpel Software
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Debugging
 License:      Commercial
 Version:      8.00u
 Release:      20060923

@@ -34,10 +34,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_docs  no

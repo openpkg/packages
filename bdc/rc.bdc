@@ -1,0 +1,33 @@
+#!@l_prefix@/lib/openpkg/bash @l_prefix@/etc/rc
+##
+##  rc.bdc -- Run-Commands
+##
+
+%config
+    bdc_enable="$openpkg_rc_def"
+    bdc_update="daily"
+
+%quarterly -u @l_musr@
+    rcService bdc enable yes || exit 0
+    if [ ".$bdc_update" = .quarterly ]; then
+        @l_prefix@/bin/bdc --update || exit $?
+    fi
+
+%hourly -u @l_musr@
+    rcService bdc enable yes || exit 0
+    if [ ".$bdc_update" = .hourly ]; then
+        @l_prefix@/bin/bdc --update || exit $?
+    fi
+
+%daily -u @l_musr@
+    rcService bdc enable yes || exit 0
+    if [ ".$bdc_update" = .daily ]; then
+        @l_prefix@/bin/bdc --update || exit $?
+    fi
+
+%weekly -u @l_musr@
+    rcService bdc enable yes || exit 0
+    if [ ".$bdc_update" = .weekly ]; then
+        @l_prefix@/bin/bdc --update || exit $?
+    fi
+

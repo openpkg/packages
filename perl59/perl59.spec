@@ -30,10 +30,10 @@ Vendor:       The Perl Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      5.9.4
-Release:      20060819
+Release:      20060923
 
 #   package options
 %option       with_perl  no

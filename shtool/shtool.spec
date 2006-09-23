@@ -30,10 +30,10 @@ Vendor:       Ralf S. Engelschall
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Development
+Group:        Building
 License:      GPL
 Version:      2.0.6
-Release:      20060419
+Release:      20060923
 
 #   package options
 %option       with_shtoolize  yes

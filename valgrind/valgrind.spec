@@ -32,10 +32,10 @@ Vendor:       Julian Seward
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Development
+Group:        Debugging
 License:      Development
 Version:      3.2.1
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2

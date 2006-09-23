@@ -50,10 +50,10 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060921
+Release:      20060923
 
 #   package options
 %option       with_dbd_sqlite  yes

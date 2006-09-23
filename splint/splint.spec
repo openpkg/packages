@@ -30,7 +30,7 @@ Vendor:       Larch
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        Debugging
 License:      GPL
 Version:      3.1.1
 Release:      20060923

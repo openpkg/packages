@@ -37,10 +37,10 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060618
+Release:      20060923
 
 #   package options
 %option       with_gtk1          yes

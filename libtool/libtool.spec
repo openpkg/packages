@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Development
+Group:        Building
 License:      GPL
 Version:      1.5.22
-Release:      20060307
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz

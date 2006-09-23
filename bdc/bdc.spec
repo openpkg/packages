@@ -35,10 +35,10 @@ Vendor:       Bitdefender
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Filesystem
+Group:        AntiVirus
 License:      Commercial/Free-Trail
 Version:      %{V_openpkg}
-Release:      20051204
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.bitdefender.com/freebsd/5/final/bdc-%{V_freebsd}-fbsd5.tar.gz

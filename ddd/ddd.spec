@@ -30,10 +30,10 @@ Vendor:       Dorothea Lütkehaus, Andreas Zeller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        Debugging
 License:      GPL
 Version:      3.3.11
-Release:      20050317
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       The Perl Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      5.8.8
-Release:      20060826
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz

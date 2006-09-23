@@ -30,10 +30,10 @@ Vendor:       Perforce Software, Inc.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Building
 License:      Freely distributable
 Version:      2.5
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar

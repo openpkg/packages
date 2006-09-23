@@ -57,10 +57,10 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060914
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Bit/Bit-Vector-%{V_bit_vector}.tar.gz

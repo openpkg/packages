@@ -50,7 +50,7 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
 Release:      20060923

@@ -51,10 +51,10 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz

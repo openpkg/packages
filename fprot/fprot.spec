@@ -30,10 +30,10 @@ Vendor:       FRISK Software International
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Filesystem
+Group:        AntiVirus
 License:      Commercial/Free-Private-Use
 Version:      4.6.6
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz

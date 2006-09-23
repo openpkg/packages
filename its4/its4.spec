@@ -30,10 +30,10 @@ Vendor:       Cigital
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        Debugging
 License:      OSS-style
 Version:      1.1.1
-Release:      20040209
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/::/its4-%{version}.tgz

@@ -30,10 +30,10 @@ Vendor:       Matt Dillon
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        Building
 License:      no restrictions
 Version:      1.06
-Release:      20041122
+Release:      20060923
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz

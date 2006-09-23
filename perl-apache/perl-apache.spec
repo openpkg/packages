@@ -48,10 +48,10 @@ Vendor:       Perl Community
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060822
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz

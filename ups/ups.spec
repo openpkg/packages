@@ -32,10 +32,10 @@ Vendor:       Ian Edwards
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Development
+Group:        Debugging
 License:      GPL
 Version:      3.37
-Release:      20050425
+Release:      20060923
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/ups/ups-%{version}.tar.gz

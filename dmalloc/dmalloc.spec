@@ -30,10 +30,10 @@ Vendor:       Gray Watson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Development
+Group:        Debugging
 License:      GPL
 Version:      5.4.2
-Release:      20041019
+Release:      20060923
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz

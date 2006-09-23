@@ -34,10 +34,10 @@ Vendor:       Kitware Inc., Insight Consortium
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Building
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20060820
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}.tar.gz

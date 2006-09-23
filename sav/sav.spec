@@ -35,7 +35,7 @@ Vendor:       Sophos Plc.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
 Release:      20060923

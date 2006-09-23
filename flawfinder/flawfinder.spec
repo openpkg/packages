@@ -30,10 +30,10 @@ Vendor:       David A. Wheeler
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Debugging
 License:      GPL
 Version:      1.26
-Release:      20040616
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz

@@ -35,10 +35,10 @@ Vendor:       Network Associates
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Filesystem
+Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20060920
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar

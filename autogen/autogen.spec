@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        CompilerCompiler
 License:      GPL
 Version:      5.8.4
-Release:      20060824
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz

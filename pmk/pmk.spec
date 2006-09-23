@@ -30,10 +30,10 @@ Vendor:       Damien Couderc et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        Building
 License:      BSD
 Version:      0.9.3
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz

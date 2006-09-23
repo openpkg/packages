@@ -30,10 +30,10 @@ Vendor:       Stephan Martin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Misc
+Group:        Cryptography
 License:      GPL
 Version:      0.7.5
-Release:      20060726
+Release:      20060923
 
 #   list of sources
 Source0:      http://tinyca.sm-zone.net/tinyca2-%{version}.tar.gz

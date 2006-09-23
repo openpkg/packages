@@ -35,10 +35,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Development
+Group:        Building
 License:      GPL
 Version:      %{V_latest}
-Release:      20060627
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz

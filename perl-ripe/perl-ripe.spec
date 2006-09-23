@@ -33,10 +33,10 @@ Vendor:       Timur Bakeyev
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Perl
 License:      RIPE NCC
 Version:      1.03
-Release:      20050603
+Release:      20060923
 
 #   list of sources
 Source0:      perl-ripe.tar.gz

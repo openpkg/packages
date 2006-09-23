@@ -30,10 +30,10 @@ Vendor:       Tim Smith et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        News
 License:      GPL
 Version:      4.3.2
-Release:      20050824
+Release:      20060923
 
 #   list of sources
 Source0:      http://home.comcast.net/~bobyetman/suck-%{version}.tar.gz

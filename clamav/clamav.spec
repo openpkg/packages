@@ -30,10 +30,10 @@ Vendor:       Tomasz Kojm
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Filesystem
+Group:        AntiVirus
 License:      GPL
 Version:      0.88.4
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz

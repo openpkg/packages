@@ -33,10 +33,10 @@ Vendor:       The OpenPKG Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        Perl
 License:      PD
 Version:      %{V_perl}
-Release:      20060201
+Release:      20060923
 
 #   list of sources
 Source0:      perl-openpkg.pl

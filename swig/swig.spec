@@ -30,10 +30,10 @@ Vendor:       D.M. Beazley
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Development
+Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.29
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
