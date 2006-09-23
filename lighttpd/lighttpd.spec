@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.4.11
-Release:      20060825
+Version:      1.4.12
+Release:      20060923
 
 #   package options
 %option       with_fsl    yes
