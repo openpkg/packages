@@ -30,7 +30,7 @@ Vendor:       James Clark
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        SGML
+Group:        XML
 License:      MIT/X11-style
 Version:      2.0.0
 Release:      20060923

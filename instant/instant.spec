@@ -30,10 +30,10 @@ Vendor:       Open Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      BSD
 Version:      1.0
-Release:      20060821
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/instant/instant-%{version}.tar.gz

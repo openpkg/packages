@@ -30,10 +30,10 @@ Vendor:       Unknown
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        SGML
+Group:        XML
 License:      PD
 Version:      0
-Release:      20060821
+Release:      20060923
 
 #   list of sources
 Source0:      mkcatalog

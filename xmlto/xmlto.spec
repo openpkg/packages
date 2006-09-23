@@ -30,10 +30,10 @@ Vendor:       Tim Waugh
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      GPL
 Version:      0.0.18
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2

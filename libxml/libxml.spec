@@ -30,10 +30,10 @@ Vendor:       Daniel Veillard
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        SGML
+Group:        XML
 License:      MIT-style
 Version:      2.6.26
-Release:      20060607
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       John R. Fieber
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      BSD
 Version:      1.7
-Release:      20060919
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz

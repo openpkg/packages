@@ -34,10 +34,10 @@ Vendor:       Marshall T. Rose
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        SGML
+Group:        XML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz

@@ -35,10 +35,10 @@ Vendor:       Dave Beckett
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      LGPL/GPL
 Version:      %{V_redland}
-Release:      20060828
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor-%{V_raptor}.tar.gz

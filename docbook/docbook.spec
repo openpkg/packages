@@ -42,10 +42,10 @@ Vendor:       OASIS
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        SGML
+Group:        XML
 License:      BSD
 Version:      4.2
-Release:      20060910
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip

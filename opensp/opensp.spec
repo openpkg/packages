@@ -30,10 +30,10 @@ Vendor:       James Clark
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        SGML
+Group:        XML
 License:      GPL
 Version:      1.5.2
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/openjade/OpenSP-%{version}.tar.gz

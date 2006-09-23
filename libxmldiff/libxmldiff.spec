@@ -30,7 +30,7 @@ Vendor:       Remi Peyronnet
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      GPL
 Version:      0.2.5
 Release:      20060923

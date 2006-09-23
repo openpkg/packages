@@ -34,10 +34,10 @@ Vendor:       ASPL
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        SGML
+Group:        XML
 License:      LGPL
 Version:      %{V_external}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vortexlibrary/axl-%{V_external}.%{V_internal}.tar.gz

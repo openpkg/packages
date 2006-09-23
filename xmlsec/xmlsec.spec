@@ -30,10 +30,10 @@ Vendor:       Aleksey Sanin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        SGML
+Group:        XML
 License:      MIT
 Version:      1.2.10
-Release:      20060613
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz

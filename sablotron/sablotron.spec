@@ -30,10 +30,10 @@ Vendor:       Ginger Alliance
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        SGML
+Group:        XML
 License:      MPL 1.1
 Version:      1.0.3
-Release:      20060822
+Release:      20060923
 
 #   list of sources
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz

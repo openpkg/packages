@@ -30,10 +30,10 @@ Vendor:       Paolo Casarini
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        SGML
+Group:        XML
 License:      LGPL
 Version:      0.8.1
-Release:      20051006
+Release:      20060923
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
