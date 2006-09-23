@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Development
 License:      GPL
-Version:      20060310
-Release:      20060310
+Version:      20060923
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{version}.tar.gz
