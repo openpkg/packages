@@ -82,20 +82,20 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
-    (   cd $RPM_BUILD_ROOT%{l_prefix}/bin
-        for file in erl erlc epmd run_erl to_erl dialyzer ; do
-            rm -f $file
-            ln -s ../lib/erlang/bin/$file $file
-        done
-        cd $RPM_BUILD_ROOT%{l_prefix}/lib/erlang/bin
-        rm -f epmd
-        ln -s ../erts-*/bin/epmd epmd
-        cd $RPM_BUILD_ROOT%{l_prefix}/lib/erlang/bin
-        %{l_shtool} subst \
-            -e "s;$RPM_BUILD_ROOT;;" \
-            erl start
-        cd $RPM_BUILD_ROOT%{l_prefix}
-        %{l_gzip} -c -d %{SOURCE1} | %{l_tar} xf - 'man/man1'
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
+      for file in erl erlc epmd run_erl to_erl dialyzer ; do
+          rm -f $file
+          ln -s ../lib/erlang/bin/$file $file
+      done
+      cd $RPM_BUILD_ROOT%{l_prefix}/lib/erlang/bin
+      rm -f epmd
+      ln -s ../erts-*/bin/epmd epmd
+      cd $RPM_BUILD_ROOT%{l_prefix}/lib/erlang/bin
+      %{l_shtool} subst \
+          -e "s;$RPM_BUILD_ROOT;;" \
+          erl start
+      cd $RPM_BUILD_ROOT%{l_prefix}
+      %{l_gzip} -c -d %{SOURCE1} | %{l_tar} xf - 'man/man1'
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
