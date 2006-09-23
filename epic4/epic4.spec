@@ -34,7 +34,7 @@ Vendor:       EPIC Software Labs.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        IRC
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_epic4}
 Release:      20060923

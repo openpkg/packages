@@ -30,7 +30,7 @@ Vendor:       David Leadbeater
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        IRC
+Group:        InstantMessaging
 License:      Open Source
 Version:      0.5.9
 Release:      20060923

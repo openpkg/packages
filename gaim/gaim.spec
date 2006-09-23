@@ -34,10 +34,10 @@ Vendor:       Sean Egan et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060820
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2

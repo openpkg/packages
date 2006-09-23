@@ -30,10 +30,10 @@ Vendor:       Konstantin Klyagin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        InstantMessaging
 License:      GPL
 Version:      4.21.0
-Release:      20050915
+Release:      20060923
 
 #   list of sources
 Source0:      http://thekonst.net/download/centericq-%{version}.tar.bz2

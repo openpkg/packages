@@ -30,7 +30,7 @@ Vendor:       Jarkko Oikarinen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        IRC
+Group:        InstantMessaging
 License:      BSD
 Version:      2.11.1p1
 Release:      20060923

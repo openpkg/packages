@@ -34,7 +34,7 @@ Vendor:       Alexander Barton
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        IRC
+Group:        InstantMessaging
 License:      GNU
 Version:      %{V_opkg}
 Release:      20060923

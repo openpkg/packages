@@ -34,7 +34,7 @@ Vendor:       Peter Zelezny
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        IRC
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_major}.%{V_minor}
 Release:      20060923

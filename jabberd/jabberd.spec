@@ -34,10 +34,10 @@ Vendor:       Jabber Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_mysql  no

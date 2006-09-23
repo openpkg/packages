@@ -35,7 +35,7 @@ Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        IRC
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
 Release:      20060923

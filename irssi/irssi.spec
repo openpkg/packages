@@ -34,7 +34,7 @@ Vendor:       Timo Sirainen et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        IRC
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_dist}
 Release:      20060923

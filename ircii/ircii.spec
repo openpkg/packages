@@ -30,7 +30,7 @@ Vendor:       Michael Sandrof, Matthew Green
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        IRC
+Group:        InstantMessaging
 License:      BSD
 Version:      20060725
 Release:      20060923
