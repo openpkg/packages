@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_engine   3.2.07.143
+%define       V_engine   3.2.07.145
 %define       V_ides_maj 4
-%define       V_ides_min 08
+%define       V_ides_min 09
 
 #   package information
 Name:         sav
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
