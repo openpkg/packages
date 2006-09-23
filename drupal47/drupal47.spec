@@ -102,10 +102,10 @@ Vendor:       Dries Buytaert et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://ftp.osuosl.org/pub/drupal/files/projects/drupal-%{V_drupal}.tar.gz
