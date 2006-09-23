@@ -30,10 +30,10 @@ Vendor:       Martin Pool
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Filesystem
 License:      LGPL
 Version:      0.9.7
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz

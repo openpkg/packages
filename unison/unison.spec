@@ -30,10 +30,10 @@ Vendor:       Benjamin Pierce et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Filesystem
 License:      GPL
 Version:      2.12.0
-Release:      20050312
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}.tar.gz
