@@ -34,10 +34,10 @@ Vendor:       Dan
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050917
+Release:      20060923
 
 #   list of sources
 Source0:      http://download.ofb.net/gale/gale-%{V_dist}.tar.bz2

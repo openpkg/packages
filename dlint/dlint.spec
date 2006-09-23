@@ -30,10 +30,10 @@ Vendor:       Paul A. Balyoz
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        DNS
 License:      GPL
 Version:      1.4.0
-Release:      20060814
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz

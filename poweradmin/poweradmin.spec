@@ -30,10 +30,10 @@ Vendor:       The PowerAdmin Team
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        DNS
 License:      QPL
 Version:      1.2.7
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
