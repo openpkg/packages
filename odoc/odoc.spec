@@ -30,10 +30,10 @@ Vendor:       OpenPKG
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Development
+Group:        Bootstrapping
 License:      GPL
-Version:      20050824
-Release:      20050824
+Version:      0
+Release:      20060923
 
 #   list of sources
 Source0:      odoc
