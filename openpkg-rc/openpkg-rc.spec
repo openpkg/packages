@@ -30,10 +30,10 @@ Vendor:       Michael Schloh von Bennewitz
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Utility
+Group:        Bootstrapping
 License:      GPL
 Version:      0.7.3
-Release:      20050615
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/rc/rc-%{version}.tar.gz

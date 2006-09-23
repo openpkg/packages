@@ -30,10 +30,10 @@ Vendor:       The OSSP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Patching
 License:      MIT-style
 Version:      1.0.5
-Release:      20051007
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz

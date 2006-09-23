@@ -30,10 +30,10 @@ Vendor:       Colin Percival
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Utility
+Group:        Patching
 License:      BSD Protection License
 Version:      4.3
-Release:      20050926
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz

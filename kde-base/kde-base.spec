@@ -34,10 +34,10 @@ Vendor:       KDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        KDE
+Group:        XWindow
 License:      GPL
 Version:      %{V_base}
-Release:      20060630
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2

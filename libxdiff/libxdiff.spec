@@ -30,10 +30,10 @@ Vendor:       Davide Libenzi
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Patching
 License:      LGPL
 Version:      0.21
-Release:      20060425
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.xmailserver.org/libxdiff-%{version}.tar.gz

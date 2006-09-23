@@ -30,10 +30,10 @@ Vendor:       R. Boren & M. Mullenweg et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        CMS
 License:      GPL
 Version:      2.0.4
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz

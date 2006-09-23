@@ -30,10 +30,10 @@ Vendor:       KDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        KDE
+Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20040218
+Release:      20060923
 
 #   list of sources
 Source0:      kde.sh

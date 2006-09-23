@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Utility
+Group:        Patching
 License:      GPL
 Version:      2.5.9
-Release:      20050606
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz

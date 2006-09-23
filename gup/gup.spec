@@ -30,10 +30,10 @@ Vendor:       Mark Delany
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        News
 License:      Public Domain
 Version:      0.5.11
-Release:      20051015
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz

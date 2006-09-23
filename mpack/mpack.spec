@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        Mail
 License:      GPL
 Version:      1.6
-Release:      20040508
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}.tar.gz

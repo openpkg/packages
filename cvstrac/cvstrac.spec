@@ -30,10 +30,10 @@ Vendor:       D. Richard Hipp
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Database
+Group:        SCM
 License:      GPL
 Version:      2.0.0
-Release:      20060610
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz

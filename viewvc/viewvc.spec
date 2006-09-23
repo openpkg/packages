@@ -35,10 +35,10 @@ Vendor:       The ViewCVS Group
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        SCM
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060721
+Release:      20060923
 
 #   package options
 %option       with_cvsgraph no

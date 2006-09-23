@@ -30,10 +30,10 @@ Vendor:       Peter Thoeny
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        CMS
 License:      GPL
 Version:      20041030
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://TWikiGuest:guest@twiki.org/release/TWiki%{version}beta.zip

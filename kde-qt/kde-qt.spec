@@ -30,10 +30,10 @@ Vendor:       TrollTech AS
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        KDE
+Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20060315
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2

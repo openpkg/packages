@@ -30,10 +30,10 @@ Vendor:       Thomas E. Dickey
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Patching
 License:      GPL
 Version:      1.43
-Release:      20060717
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz

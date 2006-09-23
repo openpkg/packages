@@ -34,10 +34,10 @@ Vendor:       Zope Corporation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz

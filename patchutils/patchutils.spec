@@ -30,10 +30,10 @@ Vendor:       Tim Waugh
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Patching
 License:      GPL
 Version:      0.2.31
-Release:      20050614
+Release:      20060923
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2

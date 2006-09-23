@@ -34,10 +34,10 @@ Vendor:       KDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        KDE
+Group:        XWindow
 License:      GPL
 Version:      %{V_libs}
-Release:      20060630
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2

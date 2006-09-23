@@ -30,10 +30,10 @@ Vendor:       Earl Hood
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Mail
 License:      GPL
 Version:      2.6.16
-Release:      20060610
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz

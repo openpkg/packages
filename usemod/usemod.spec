@@ -34,10 +34,10 @@ Vendor:       Clifford A. Adams
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        CMS
 License:      GPL
 Version:      %{V_real}
-Release:      20060111
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.usemod.com/wikicode/usemod%{V_comp}.tar.gz

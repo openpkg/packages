@@ -116,10 +116,10 @@ Vendor:       Brian Ingerson et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        CMS
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20060331
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz

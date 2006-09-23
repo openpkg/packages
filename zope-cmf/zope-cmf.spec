@@ -30,10 +30,10 @@ Vendor:       Zope Corporation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        CMS
 License:      Zope Public License
 Version:      2.0.0
-Release:      20060703
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz

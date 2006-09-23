@@ -34,10 +34,10 @@ Vendor:       Joshua P. MacDonald
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        SCM
+Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20060703
+Release:      20060923
 
 #   package options
 %option       with_v3  no
