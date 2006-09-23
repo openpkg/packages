@@ -24,7 +24,7 @@
 
 #   package information
 Name:         grepcidr
-Summary:      Filter IP addresses matching IPv4 CIDR/network specification
+Summary:      Filter IPs Matching IPv4 CIDR Specification
 URL:          http://www.pc-tools.net/unix/grepcidr/
 Vendor:       Jem E. Berkes
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.3
-Release:      20060116
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.pc-tools.net/files/unix/grepcidr-%{version}.tar.gz

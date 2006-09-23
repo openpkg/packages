@@ -40,7 +40,7 @@
 
 #   package information
 Name:         dsniff
-Summary:      Tools for network auditing and penetration testing
+Summary:      Network Auditing & Penetration Testing
 URL:          http://www.monkey.org/~dugsong/dsniff/
 Vendor:       Dug Song
 Packager:     OpenPKG
@@ -49,7 +49,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz

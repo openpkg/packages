@@ -24,7 +24,7 @@
 
 #   package information
 Name:         ipaudit
-Summary:      Network activity monitor
+Summary:      Network Activity Monitor
 URL:          http://ipaudit.sourceforge.net/
 Vendor:       Jonathan Rifkin
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Network
 License:      GPL
 Version:      0.95
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz
