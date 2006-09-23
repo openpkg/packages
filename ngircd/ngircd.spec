@@ -34,10 +34,10 @@ Vendor:       Alexander Barton
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        IRC
 License:      GNU
 Version:      %{V_opkg}
-Release:      20060911
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

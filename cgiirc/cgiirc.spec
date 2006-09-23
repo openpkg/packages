@@ -30,10 +30,10 @@ Vendor:       David Leadbeater
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        IRC
 License:      Open Source
 Version:      0.5.9
-Release:      20060607
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz

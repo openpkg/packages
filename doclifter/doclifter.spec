@@ -30,10 +30,10 @@ Vendor:       Eric S. Raymond
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        XML
 License:      GPL
 Version:      2.1
-Release:      20050115
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/doclifter/doclifter-%{version}.tar.gz

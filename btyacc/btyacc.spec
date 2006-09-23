@@ -34,10 +34,10 @@ Vendor:       BSD
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_here}
-Release:      20040207
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.siber.com/btyacc/btyacc-%{V_real}.tar.gz

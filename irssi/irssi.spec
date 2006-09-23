@@ -34,10 +34,10 @@ Vendor:       Timo Sirainen et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        IRC
 License:      GPL
 Version:      %{V_dist}
-Release:      20060515
+Release:      20060923
 
 #   package options
 %option       with_perl  yes

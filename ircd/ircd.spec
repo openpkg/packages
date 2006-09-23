@@ -30,10 +30,10 @@ Vendor:       Jarkko Oikarinen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        IRC
 License:      BSD
 Version:      2.11.1p1
-Release:      20060825
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

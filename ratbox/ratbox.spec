@@ -35,10 +35,10 @@ Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        IRC
 License:      GPL
 Version:      %{V_server}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz

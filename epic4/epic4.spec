@@ -34,10 +34,10 @@ Vendor:       EPIC Software Labs.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        IRC
 License:      GPL
 Version:      %{V_epic4}
-Release:      20060918
+Release:      20060923
 
 #   package options
 %option       with_ssl  no

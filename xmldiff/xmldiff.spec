@@ -30,10 +30,10 @@ Vendor:       Remi Peyronnet
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        XML
 License:      GPL
 Version:      0.2.5
-Release:      20060606
+Release:      20060923
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz

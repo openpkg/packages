@@ -30,10 +30,10 @@ Vendor:       Michael Sandrof, Matthew Green
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        IRC
 License:      BSD
 Version:      20060725
-Release:      20060902
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
