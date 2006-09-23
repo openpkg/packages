@@ -34,10 +34,10 @@ Vendor:       D. J. Berstein
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Misc
+Group:        DNS
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20060825
+Release:      20060923
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz

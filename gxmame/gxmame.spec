@@ -34,10 +34,10 @@ Vendor:       Shadow Walker
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Games
+Group:        Emulator
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       John Viega et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Network
+Group:        Mail
 License:      GPL
 Version:      2.1.9
-Release:      20060913
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz

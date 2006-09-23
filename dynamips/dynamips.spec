@@ -30,10 +30,10 @@ Vendor:       F. Devaux, C. Fillot, MtvE
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Emulator
 License:      GPL
 Version:      0.2.5
-Release:      20060918
+Release:      20060923
 
 #   list of sources
 Source0:      http://www.ipflow.utc.fr/dynamips/dynamips-%{version}.tar.gz

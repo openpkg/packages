@@ -30,10 +30,10 @@ Vendor:       Brian Carrier et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Filesystem
 License:      GPL
 Version:      2.06
-Release:      20060902
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Kevin Lawton
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Misc
+Group:        Emulator
 License:      LGPL
 Version:      2.2.6
-Release:      20060614
+Release:      20060923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Samhain Labs
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Filesystem
 License:      GPL
 Version:      2.2.4
-Release:      20060911
+Release:      20060923
 
 #   package options
 %option       with_fsl  yes

@@ -30,10 +30,10 @@ Vendor:       S. Biallas & S. Weyergraf
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Misc
+Group:        Emulator
 License:      GPL
 Version:      0.3.1
-Release:      20060524
+Release:      20060923
 
 #   package options
 %option       with_x11  yes

@@ -30,10 +30,10 @@ Vendor:       Nicola Salmoria
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Games
+Group:        Emulator
 License:      GPL
 Version:      0.104
-Release:      20060217
+Release:      20060923
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2
