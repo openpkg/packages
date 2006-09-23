@@ -30,10 +30,10 @@ Vendor:       Thomas Lotterer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Editor
+Group:        Finance
 License:      GPL
 Version:      0.6.5
-Release:      20050721
+Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/as/as-cui-%{version}.tar.gz

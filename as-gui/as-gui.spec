@@ -30,10 +30,10 @@ Vendor:       Michael Schloh von Bennewitz
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Editor
+Group:        Finance
 License:      GPL
 Version:      0.7.7
-Release:      20050721
+Release:      20060923
 
 #   package options
 %option       with_mico    yes
