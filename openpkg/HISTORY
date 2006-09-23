@@ -2,6 +2,9 @@
 2006
 ====
 
+20060923 upgrade to GNU config 20060923
+20060923 upgrade to openpkg-tools 0.8.73
+
 20060913 **** RELEASE AS PART OF OPENPKG 2.20060913 ***
 20060913 if CWD is NO LONGER accessible, try to switch to home of target identity to prevent failures in e.g. GNU bash
 20060913 unpack source RPM package files as management user if called by super user ("openpkg rpm -Uvh *.src.rpm")
