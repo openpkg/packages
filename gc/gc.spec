@@ -30,10 +30,10 @@ Vendor:       Hans Boehm et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Libraries
 License:      MIT-style
 Version:      6.8
-Release:      20060714
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz

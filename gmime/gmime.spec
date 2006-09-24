@@ -35,10 +35,10 @@ Vendor:       Jeffrey Stedfast
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060803
+Release:      20060924
 
 #   package options
 %option       with_perl  no
