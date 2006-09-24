@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        System
 License:      MIT-style
-Version:      4.6
-Release:      20060903
+Version:      4.7
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz
