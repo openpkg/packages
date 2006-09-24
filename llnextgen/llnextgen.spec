@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        CompilerCompiler
 License:      OSL
-Version:      0.3.2
-Release:      20060923
+Version:      0.3.3
+Release:      20060924
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz
