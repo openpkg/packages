@@ -34,10 +34,10 @@ Vendor:       Stathis Sideris
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar

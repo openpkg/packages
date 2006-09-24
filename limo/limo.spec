@@ -30,10 +30,10 @@ Vendor:       Fraser McCrossan
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        ShellUtils
 License:      GPL
 Version:      0.3.2
-Release:      20060821
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz

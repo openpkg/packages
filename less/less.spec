@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        ShellUtils
 License:      GPL
 Version:      394
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz

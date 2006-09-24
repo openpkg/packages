@@ -30,10 +30,10 @@ Vendor:       Renaud Deraison
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Security
+Group:        Monitoring
 License:      GPL
 Version:      2.2.8
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

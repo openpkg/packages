@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Utility
+Group:        ShellUtils
 License:      GPL
 Version:      5.97
-Release:      20060715
+Release:      20060924
 
 #   package options
 %option       with_legacy  no

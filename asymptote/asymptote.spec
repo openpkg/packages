@@ -30,10 +30,10 @@ Vendor:       A. Hammerlindl, J. Bowman, T. Prince
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Diagram
 License:      GPL
 Version:      1.13
-Release:      20060906
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz

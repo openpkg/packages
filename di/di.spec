@@ -30,7 +30,7 @@ Vendor:       Brad Lanam
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        ShellUtils
 License:      MIT-style
 Version:      4.7
 Release:      20060924

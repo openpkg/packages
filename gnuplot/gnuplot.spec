@@ -30,10 +30,10 @@ Vendor:       Thomas Williams, Colin Kelley
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Graphics
+Group:        Diagram
 License:      GPL
 Version:      4.0.0
-Release:      20060524
+Release:      20060924
 
 #   package options
 %option       with_x11 no

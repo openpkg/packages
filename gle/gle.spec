@@ -30,10 +30,10 @@ Vendor:       Chris Pugmire et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Diagram
 License:      BSD
 Version:      4.0.12
-Release:      20060914
+Release:      20060924
 
 #   package options
 %option       with_x11  no

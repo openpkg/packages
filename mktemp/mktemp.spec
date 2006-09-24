@@ -30,10 +30,10 @@ Vendor:       Todd Miller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        ShellUtils
 License:      BSD
 Version:      1.5
-Release:      20040207
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz

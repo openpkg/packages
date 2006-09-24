@@ -35,10 +35,10 @@ Vendor:       AT&T
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Graphics
+Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20060204
+Release:      20060924
 
 #   package options
 %option       with_x11   yes

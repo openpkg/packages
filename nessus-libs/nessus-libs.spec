@@ -30,10 +30,10 @@ Vendor:       Renaud Deraison
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Security
+Group:        Monitoring
 License:      GPL
 Version:      2.2.8
-Release:      20060523
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
