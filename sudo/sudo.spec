@@ -30,10 +30,10 @@ Vendor:       Todd Miller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        ShellUtils
 License:      BSD
 Version:      1.6.8p12
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl    yes

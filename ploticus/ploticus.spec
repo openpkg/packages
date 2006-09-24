@@ -34,10 +34,10 @@ Vendor:       Steve Grubb
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060603
+Release:      20060924
 
 #   package options
 %option       with_x11 no

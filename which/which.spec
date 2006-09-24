@@ -30,7 +30,7 @@ Vendor:       Carlo Wood
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        ShellUtils
 License:      GPL
 Version:      2.16
 Release:      20060924

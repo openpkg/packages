@@ -39,10 +39,10 @@ Vendor:       Aladdin Enterprises
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Graphics
+Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20060628
+Release:      20060924
 
 #   package options
 %option       with_x11     yes

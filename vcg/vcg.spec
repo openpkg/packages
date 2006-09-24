@@ -35,10 +35,10 @@ Vendor:       Georg Sander
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Graphics
+Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050206
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz

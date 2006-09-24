@@ -34,10 +34,10 @@ Vendor:       PDFlib GmbH
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Graphics
+Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20060302
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz

@@ -34,10 +34,10 @@ Vendor:       Easy Software Products
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Postscript
 License:      GPL
 Version:      %{V_espgs}
-Release:      20060524
+Release:      20060924
 
 #   package options
 %option       with_cups no

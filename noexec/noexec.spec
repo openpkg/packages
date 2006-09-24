@@ -30,10 +30,10 @@ Vendor:       Valery Reznic
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        ShellUtils
 License:      GPL
 Version:      1.1.0
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/noexec/noexec-%{version}.tar.gz

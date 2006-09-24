@@ -35,10 +35,10 @@ Vendor:       Adobe
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Postscript
 License:      Commercial
 Version:      %{V_real}
-Release:      20051207
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp_lnx}.tar.gz

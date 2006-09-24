@@ -30,10 +30,10 @@ Vendor:       Francois Pinard
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        ShellUtils
 License:      copyrighted freeware
 Version:      1.4.0
-Release:      20060820
+Release:      20060924
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz

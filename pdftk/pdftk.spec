@@ -30,10 +30,10 @@ Vendor:       Sid Steward
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Postscript
 License:      GPL
 Version:      1.12
-Release:      20041207
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz

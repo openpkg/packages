@@ -30,10 +30,10 @@ Vendor:       Wolfgang Glunz
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Postscript
 License:      GPL
 Version:      3.44
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz

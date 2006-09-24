@@ -30,10 +30,10 @@ Vendor:       Russell Lang
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        Postscript
 License:      GPL
 Version:      4.8
-Release:      20060516
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/gsview-%{version}.tar.gz

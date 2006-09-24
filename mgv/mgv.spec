@@ -30,10 +30,10 @@ Vendor:       Eric A. Howe, Matthew D. Francey
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Graphics
+Group:        Postscript
 License:      GNU
 Version:      3.1.5
-Release:      20050323
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz

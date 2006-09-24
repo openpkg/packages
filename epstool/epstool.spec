@@ -30,10 +30,10 @@ Vendor:       Russell Lang
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Graphics
+Group:        Postscript
 License:      GPL
 Version:      3.08
-Release:      20060728
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/epstool-%{version}.tar.gz

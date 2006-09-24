@@ -30,10 +30,10 @@ Vendor:       Andrew Rogers et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Misc
+Group:        Postscript
 License:      Open Source
 Version:      4.10.0
-Release:      20060806
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/pcal-%{version}.tgz

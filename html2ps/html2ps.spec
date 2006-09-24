@@ -30,10 +30,10 @@ Vendor:       Jan Kärrman
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Postscript
 License:      GPL
 Version:      1.0b5
-Release:      20051212
+Release:      20060924
 
 #   list of sources
 Source0:      http://user.it.uu.se/~jan/html2ps-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Jeff Forys
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        ShellUtils
 License:      BSD
 Version:      4.1.2
-Release:      20050408
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz

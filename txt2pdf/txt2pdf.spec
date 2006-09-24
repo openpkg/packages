@@ -30,10 +30,10 @@ Vendor:       SANFACE Software
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Postscript
 License:      Shareware
 Version:      9.1
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/txt2pdf-%{version}.tar.gz

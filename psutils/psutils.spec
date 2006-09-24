@@ -34,10 +34,10 @@ Vendor:       Angus Duggan
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Postscript
 License:      GPL
 Version:      %{V_here}
-Release:      20050810
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.knackered.org/pub/psutils/psutils-%{V_real}.tar.gz

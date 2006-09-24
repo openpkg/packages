@@ -30,10 +30,10 @@ Vendor:       Jos van Eijndhoven
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Postscript
 License:      GPL
 Version:      1.0.1
-Release:      20040209
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/printing/poster.tar.bz2

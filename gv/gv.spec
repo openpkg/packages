@@ -30,10 +30,10 @@ Vendor:       Johannes Plass
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        XWindow
+Group:        Postscript
 License:      GPL
 Version:      3.6.1
-Release:      20050223
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz

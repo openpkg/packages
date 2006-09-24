@@ -34,10 +34,10 @@ Vendor:       Alain Knaff
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20060626
+Release:      20060924
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz
