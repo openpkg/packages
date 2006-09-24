@@ -35,10 +35,10 @@ Vendor:       Mark Fullmer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl   yes

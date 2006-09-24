@@ -30,10 +30,10 @@ Vendor:       Jonathan Rifkin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Network
+Group:        Auditing
 License:      GPL
 Version:      0.95
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz

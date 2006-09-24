@@ -35,10 +35,10 @@ Vendor:       Dave Plonka
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Auditing
 License:      GPL
 Version:      %{V_flowscan}
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      http://net.doit.wisc.edu/~plonka/FlowScan/FlowScan-%{V_flowscan}.tar.gz
