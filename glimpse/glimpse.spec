@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Filesystem
 License:      Non-Profit
 Version:      4.18.5
-Release:      20060403
+Release:      20060924
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz

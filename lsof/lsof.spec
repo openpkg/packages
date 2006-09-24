@@ -30,10 +30,10 @@ Vendor:       Victor A. Abell
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Filesystem
+Group:        Debugging
 License:      BSD
 Version:      4.77
-Release:      20060410
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz

@@ -34,10 +34,10 @@ Vendor:       William LeFebvre
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        Monitoring
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20060217
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Stelios Xanthakis
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      GPL
 Version:      2.5
-Release:      20060917
+Release:      20060924
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz

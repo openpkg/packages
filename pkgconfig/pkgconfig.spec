@@ -30,10 +30,10 @@ Vendor:       Free Desktop Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Building
 License:      GPL
 Version:      0.21
-Release:      20060817
+Release:      20060924
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz

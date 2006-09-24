@@ -30,10 +30,10 @@ Vendor:       Rael Dornfest
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        CMS
 License:      GPL
 Version:      2.0
-Release:      20051010
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.blosxom.com/downloads/blosxom.zip
