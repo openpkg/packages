@@ -34,10 +34,10 @@ Vendor:       Andrew T. Veliath
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060726
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz

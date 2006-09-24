@@ -34,10 +34,10 @@ Vendor:       Freedesktop Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        RPC
 License:      AFL/GPL
 Version:      0.93
-Release:      20060915
+Release:      20060924
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz

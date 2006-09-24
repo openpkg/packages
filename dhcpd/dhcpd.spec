@@ -30,10 +30,10 @@ Vendor:       Internet Software Consortium
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        DHCP
 License:      ISC/BSD
 Version:      3.0.4
-Release:      20060923
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

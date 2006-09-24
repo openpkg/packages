@@ -32,10 +32,10 @@ Vendor:       Thamer Alharbash
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Converter
+Group:        DHCP
 License:      MIT-style
 Version:      0.41
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

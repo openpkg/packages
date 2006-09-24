@@ -34,10 +34,10 @@ Vendor:       Junichi Uekawa
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        SSH
 License:      GPL
 Version:      %{V_dsh}
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz

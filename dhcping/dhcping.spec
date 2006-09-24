@@ -30,10 +30,10 @@ Vendor:       Edwin Groothuis
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        DHCP
 License:      BSD
 Version:      1.2
-Release:      20040207
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz

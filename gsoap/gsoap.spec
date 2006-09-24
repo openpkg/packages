@@ -34,10 +34,10 @@ Vendor:       Robert A. van Engelen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz

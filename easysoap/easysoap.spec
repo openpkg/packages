@@ -30,10 +30,10 @@ Vendor:       David Crowley
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RPC
 License:      LGPL
 Version:      0.6.1
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz

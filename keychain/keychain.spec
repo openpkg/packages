@@ -30,10 +30,10 @@ Vendor:       Daniel Robbins
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        SSH
 License:      GPL
 Version:      2.6.6
-Release:      20060909
+Release:      20060924
 
 #   list of sources
 Source0:      http://dev.gentoo.org/~agriffis/keychain/keychain-%{version}.tar.bz2

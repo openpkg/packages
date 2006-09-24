@@ -37,10 +37,10 @@ Vendor:       The FreeRADIUS Server Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RADIUS
 License:      GPL
 Version:      %{V_here}
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
