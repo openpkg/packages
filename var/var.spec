@@ -30,10 +30,10 @@ Vendor:       The OSSP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Libraries
 License:      MIT/X11-style
 Version:      1.1.3
-Release:      20051003
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz

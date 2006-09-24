@@ -30,10 +30,10 @@ Vendor:       Ralf S. Engelschall
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Libraries
 License:      GPL
 Version:      2.0.7
-Release:      20060608
+Release:      20060924
 
 #   package options
 %option       with_optimize no

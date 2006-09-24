@@ -30,10 +30,10 @@ Vendor:       The GNOME Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        RPC
 License:      GPL
 Version:      0.5.17
-Release:      20040207
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz

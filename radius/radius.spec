@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RADIUS
 License:      GPL
 Version:      1.3
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz

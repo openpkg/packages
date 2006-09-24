@@ -30,10 +30,10 @@ Vendor:       Bruno Haible
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Charset
 License:      LGPL
 Version:      0.8
-Release:      20051015
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz

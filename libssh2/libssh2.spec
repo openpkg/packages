@@ -34,10 +34,10 @@ Vendor:       Sara Golemon
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20060624
+Release:      20060924
 
 #   package options
 %option       with_perl  no

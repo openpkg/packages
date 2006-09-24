@@ -30,10 +30,10 @@ Vendor:       John Polstra
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RADIUS
 License:      BSD
 Version:      20040920
-Release:      20050615
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/libradius-%{version}.tar.gz

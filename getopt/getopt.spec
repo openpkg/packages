@@ -30,10 +30,10 @@ Vendor:       FSF/OSSP
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Libraries
 License:      LGPL
 Version:      20051005
-Release:      20051005
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/getopt/getopt-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Libraries
 License:      Apache
 Version:      1.2.7
-Release:      20060913
+Release:      20060924
 
 #   package options
 %option       with_threads  no

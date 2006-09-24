@@ -34,10 +34,10 @@ Vendor:       IURTC, UTRF, HLRS, UCB, et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RPC
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20060923
+Release:      20060924
 
 #   package options
 %option       with_cxx     yes

@@ -30,10 +30,10 @@ Vendor:       Michael "Tired" Riepe
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        Compiler
 License:      LGPL
 Version:      0.8.9
-Release:      20060918
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz

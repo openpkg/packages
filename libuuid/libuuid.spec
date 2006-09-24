@@ -30,10 +30,10 @@ Vendor:       Theodore Ts'o
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Libraries
 License:      LGPL
 Version:      1.39
-Release:      20060530
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       James Antill
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Libraries
 License:      LGPL
 Version:      1.0.15
-Release:      20060606
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.and.org/vstr/latest/vstr-%{version}.tar.bz2

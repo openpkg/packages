@@ -30,10 +30,10 @@ Vendor:       Fabio Fiorina
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Libraries
 License:      LGPL
 Version:      0.3.6
-Release:      20060922
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/libtasn1/libtasn1-%{version}.tar.gz

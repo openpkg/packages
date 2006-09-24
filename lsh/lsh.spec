@@ -30,10 +30,10 @@ Vendor:       Niels Möller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        SSH
 License:      GPL
 Version:      2.0.3
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz

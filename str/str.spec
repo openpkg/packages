@@ -30,10 +30,10 @@ Vendor:       Ralf S. Engelschall
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Libraries
 License:      MIT/BSD-style
 Version:      0.9.12
-Release:      20051012
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Ralf S. Engelschall
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Libraries
 License:      BSD
 Version:      1.4.2
-Release:      20060815
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz

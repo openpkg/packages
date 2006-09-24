@@ -35,10 +35,10 @@ Vendor:       Eric Troja
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        System
+Group:        Libraries
 License:      LGPL
 Version:      %{V_popt}
-Release:      20060410
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz

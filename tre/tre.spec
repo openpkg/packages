@@ -30,10 +30,10 @@ Vendor:       Ville Laurikari
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Libraries
 License:      GPL
 Version:      0.7.4
-Release:      20060522
+Release:      20060924
 
 #   package options
 %option       with_agrep  no

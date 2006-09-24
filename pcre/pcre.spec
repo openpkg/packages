@@ -30,10 +30,10 @@ Vendor:       Philip Hazel
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Libraries
 License:      LGPL
 Version:      6.7
-Release:      20060705
+Release:      20060924
 
 #   package options
 %option       with_utf8  no

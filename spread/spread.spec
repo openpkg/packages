@@ -30,10 +30,10 @@ Vendor:       Spread Concepts LLC & CNDS
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        RPC
 License:      BSD-style
 Version:      3.17.3
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_perl   no

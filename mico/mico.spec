@@ -30,10 +30,10 @@ Vendor:       The MICO Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        RPC
 License:      LGPL/GPL
 Version:      2.3.12
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_ssl      no

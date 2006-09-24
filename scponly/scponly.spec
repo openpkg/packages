@@ -30,10 +30,10 @@ Vendor:       Joe Boyle
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl     yes

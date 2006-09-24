@@ -30,10 +30,10 @@ Vendor:       Mozilla
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Libraries
 License:      MPL
 Version:      4.6.2
-Release:      20060528
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz

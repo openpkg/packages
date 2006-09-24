@@ -30,10 +30,10 @@ Vendor:       Chris Morley
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RPC
 License:      LGPL
 Version:      0.7
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz

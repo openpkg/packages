@@ -34,10 +34,10 @@ Vendor:       NCSA
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20051121
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ncsa.uiuc.edu/HDF/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz

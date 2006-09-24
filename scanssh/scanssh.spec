@@ -30,10 +30,10 @@ Vendor:       Niels Provos
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        SSH
 License:      BSD
 Version:      2.1
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz

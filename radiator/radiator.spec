@@ -30,10 +30,10 @@ Vendor:       Open System Consultants Pty Ltd
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        RADIUS
 License:      Commercial
 Version:      3.14
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.open.com.au/radiator/downloads/dl.cgi/Radiator-%{version}.tgz

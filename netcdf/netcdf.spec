@@ -30,10 +30,10 @@ Vendor:       NASA, Unidata
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        Libraries
 License:      Open Source
 Version:      3.6.1
-Release:      20060202
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{version}.tar.gz

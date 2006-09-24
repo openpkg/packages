@@ -34,10 +34,10 @@ Vendor:       David Korn & Kiem-Phong Vo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        System
+Group:        Libraries
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060821
+Release:      20060924
 
 #   list of sources
 #   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)

@@ -30,10 +30,10 @@ Vendor:       The OSSP Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        System
+Group:        Libraries
 License:      MIT-style
 Version:      1.6.1
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl_debuglogcode   no
