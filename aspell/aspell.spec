@@ -37,10 +37,10 @@ Vendor:       Kevin Atkinson
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Writing
 License:      GPL
 Version:      %{V_aspell}
-Release:      20060712
+Release:      20060924
 
 #   package options
 %option       with_perl  no

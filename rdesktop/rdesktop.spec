@@ -30,10 +30,10 @@ Vendor:       Matt Chapman
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Terminal
+Group:        XWindow
 License:      GPL
 Version:      1.5.0
-Release:      20060913
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz

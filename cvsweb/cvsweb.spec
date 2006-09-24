@@ -30,10 +30,10 @@ Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        SCM
 License:      BSD
 Version:      3.0.6
-Release:      20050926
+Release:      20060924
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz

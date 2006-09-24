@@ -30,10 +30,10 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Charset
 License:      GPL
 Version:      0.15
-Release:      20060723
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Nelson Murilo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Filesystem
 License:      GPL
 Version:      0.46
-Release:      20051027
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz

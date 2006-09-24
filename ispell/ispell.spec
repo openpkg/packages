@@ -34,10 +34,10 @@ Vendor:       R.E. Gorin, Pace Willisson, Geoff Kuenning
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20050612
+Release:      20060924
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz

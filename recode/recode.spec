@@ -30,10 +30,10 @@ Vendor:       Francois Pinard
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Charset
 License:      GPL
 Version:      3.6
-Release:      20050206
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/recode/recode-%{version}.tar.gz

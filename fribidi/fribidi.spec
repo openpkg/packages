@@ -30,10 +30,10 @@ Vendor:       Dov Grobgeld
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Charset
 License:      LGPL
 Version:      0.10.7
-Release:      20051014
+Release:      20060924
 
 #   list of sources
 Source0:      http://fribidi.org/download/fribidi-%{version}.tar.gz

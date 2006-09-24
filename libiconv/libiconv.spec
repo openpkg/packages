@@ -30,10 +30,10 @@ Vendor:       Bruno Haible
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Charset
 License:      LGPL
 Version:      1.11
-Release:      20060723
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz

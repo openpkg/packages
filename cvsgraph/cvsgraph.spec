@@ -30,10 +30,10 @@ Vendor:       Bertho Stultiens
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        SCM
 License:      BSD
 Version:      1.6.1
-Release:      20060709
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz

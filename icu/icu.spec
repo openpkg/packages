@@ -30,10 +30,10 @@ Vendor:       IBM
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Charset
 License:      IBM Open Source
 Version:      3.4.1
-Release:      20060301
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz

@@ -30,10 +30,10 @@ Vendor:       Michael Haardt
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Writing
 License:      GPL
 Version:      1.02
-Release:      20060806
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz

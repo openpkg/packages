@@ -30,10 +30,10 @@ Vendor:       Mark Lindner
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Writing
 License:      GPL
 Version:      2.3.6
-Release:      20060919
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.hyperrealm.com/talkfilters/talkfilters-%{version}.tar.gz

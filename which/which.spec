@@ -30,10 +30,10 @@ Vendor:       Carlo Wood
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Terminal
+Group:        System
 License:      GPL
 Version:      2.16
-Release:      20040210
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
