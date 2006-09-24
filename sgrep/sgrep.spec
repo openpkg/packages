@@ -30,10 +30,10 @@ Vendor:       J. Jaakkola & P. Kilpeläinen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Searching
 License:      GPL
 Version:      1.94a
-Release:      20060417
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.cs.helsinki.fi/pub/Software/Local/Sgrep/sgrep-%{version}.tar.gz

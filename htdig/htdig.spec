@@ -30,10 +30,10 @@ Vendor:       The ht://Dig Group
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        Searching
 License:      GPL
 Version:      3.2.0b6
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz

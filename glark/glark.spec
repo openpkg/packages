@@ -30,10 +30,10 @@ Vendor:       Jeff Pace
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Searching
 License:      GPL
 Version:      1.7.10
-Release:      20060906
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz

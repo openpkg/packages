@@ -34,10 +34,10 @@ Vendor:       Ed L Cashin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        System
+Group:        Filesystem
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/integrit/integrit-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Eric S. Raymond
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Misc
+Group:        Searching
 License:      PD
 Version:      4.4.7
-Release:      20040207
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/jargon/jargon-%{version}.tar.gz

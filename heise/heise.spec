@@ -34,10 +34,10 @@ Vendor:       Heise Verlag, Andy Spiegl, Jan Starzynski
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Misc
+Group:        Searching
 License:      GPL
 Version:      %{V_vl}
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip

@@ -30,10 +30,10 @@ Vendor:       Christian Grothoff
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Filesystem
+Group:        Searching
 License:      GPL
 Version:      0.6.5
-Release:      20060827
+Release:      20060924
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Thomas Linden
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        Searching
 License:      GPL
 Version:      1.25
-Release:      20060404
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Scripts/leo-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       R. Lehti & P. Virolainen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Security
+Group:        Filesystem
 License:      GPL
 Version:      0.11
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

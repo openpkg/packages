@@ -35,10 +35,10 @@ Vendor:       Derrick Daugherty
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Misc
+Group:        Searching
 License:      PD
 Version:      %{V_rfctool}
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{V_rfctool}.tar.gz

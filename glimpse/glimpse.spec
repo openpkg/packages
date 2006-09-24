@@ -30,7 +30,7 @@ Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Filesystem
+Group:        Searching
 License:      Non-Profit
 Version:      4.18.5
 Release:      20060924
