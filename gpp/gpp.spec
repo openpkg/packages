@@ -30,10 +30,10 @@ Vendor:       Denis Auroux
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        MacroProcessor
 License:      LGPL
 Version:      2.24
-Release:      20040920
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
