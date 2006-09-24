@@ -34,10 +34,10 @@ Vendor:       Chin Huang, Jim Dickey
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz

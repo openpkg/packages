@@ -30,10 +30,10 @@ Vendor:       Rene Seindal et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Language
+Group:        MacroProcessor
 License:      GPL
 Version:      1.4.6
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz

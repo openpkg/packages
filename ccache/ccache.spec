@@ -30,10 +30,10 @@ Vendor:       Andrew Tridgell
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        Development
 License:      GPL
 Version:      2.4
-Release:      20060221
+Release:      20060924
 
 #   list of sources
 Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz

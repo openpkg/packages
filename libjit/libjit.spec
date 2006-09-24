@@ -30,10 +30,10 @@ Vendor:       Rhys Weatherley
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Compiler
 License:      GPL
 Version:      0.0.6
-Release:      20060130
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz

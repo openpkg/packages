@@ -30,10 +30,10 @@ Vendor:       K. Kubat
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        MacroProcessor
 License:      GPL
 Version:      1.31.18
-Release:      20060113
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz

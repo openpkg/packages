@@ -30,10 +30,10 @@ Vendor:       UCB, FSF et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        Development
 License:      GPL
 Version:      2.2.9
-Release:      20050923
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz

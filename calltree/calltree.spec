@@ -30,10 +30,10 @@ Vendor:       Jörg Schilling
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      GPL
 Version:      2.3
-Release:      20060516
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/calltree/calltree-%{version}.tar.bz2

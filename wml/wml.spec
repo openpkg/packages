@@ -30,10 +30,10 @@ Vendor:       Ralf S. Engelschall
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Language
+Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20060820
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz

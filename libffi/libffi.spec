@@ -30,10 +30,10 @@ Vendor:       The GCC Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Compiler
 License:      LGPL
 Version:      20060612
-Release:      20060612
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/libffi-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       AT&T et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        Development
 License:      BSD
 Version:      15.5.20060825
-Release:      20060911
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz

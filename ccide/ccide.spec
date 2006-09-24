@@ -34,10 +34,10 @@ Vendor:       The CCIDE Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz

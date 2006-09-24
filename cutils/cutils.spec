@@ -30,10 +30,10 @@ Vendor:       Sandro Sigala
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Language
+Group:        Development
 License:      MIT-style
 Version:      1.6
-Release:      20060820
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.sigala.it/sandro/files/cutils-%{version}.tar.gz

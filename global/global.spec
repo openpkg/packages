@@ -30,10 +30,10 @@ Vendor:       Tama Communications Corp.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        Development
 License:      GPL
 Version:      5.2
-Release:      20060809
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz

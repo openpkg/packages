@@ -30,10 +30,10 @@ Vendor:       Darren Hiebert
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Development
 License:      GPL
 Version:      5.6
-Release:      20060530
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz

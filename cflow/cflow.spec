@@ -34,10 +34,10 @@ Vendor:       Andrew Moore et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Language
+Group:        Development
 License:      PD
 Version:      %{V_cflow}
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz

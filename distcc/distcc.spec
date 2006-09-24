@@ -30,10 +30,10 @@ Vendor:       Martin Pool
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Development
 License:      GPL
 Version:      2.18.3
-Release:      20060825
+Release:      20060924
 
 #   package option
 %option       with_x11 no

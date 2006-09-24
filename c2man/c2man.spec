@@ -34,10 +34,10 @@ Vendor:       Graham Stoney
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Development
 License:      GPL
 Version:      %{V_here}
-Release:      20050124
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
