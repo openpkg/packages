@@ -30,10 +30,10 @@ Vendor:       Joe Laffey
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      1.2
-Release:      20040207
+Release:      20060924
 
 #   list of sources
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Stephane Bortzmeyer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      5.2.0
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz

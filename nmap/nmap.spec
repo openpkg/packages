@@ -30,10 +30,10 @@ Vendor:       Fyodor
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      4.11
-Release:      20060624
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz

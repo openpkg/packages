@@ -30,10 +30,10 @@ Vendor:       LBL
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Mapping
 License:      BSD
 Version:      1.4a12
-Release:      20041001
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz

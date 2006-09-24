@@ -35,10 +35,10 @@ Vendor:       Salvatore Sanfilippo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060516
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz

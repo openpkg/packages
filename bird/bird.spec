@@ -30,10 +30,10 @@ Vendor:       L. Forst, M. Mare, P. Machek, O. Filip
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Routing
 License:      GPL
 Version:      1.0.11
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz

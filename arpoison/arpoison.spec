@@ -30,10 +30,10 @@ Vendor:       S. Buer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      0.6
-Release:      20040518
+Release:      20060924
 
 #   list of sources
 Source0:      http://arpoison.sourceforge.net/arpoison-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Thierry FOURNIER
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      1.0.3
-Release:      20060902
+Release:      20060924
 
 #   list of sources
 Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz

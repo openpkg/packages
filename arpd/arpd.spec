@@ -30,10 +30,10 @@ Vendor:       Niels Provos, Dug Song
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GNU
 Version:      0.2
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

@@ -35,10 +35,10 @@ Vendor:       Merit GateD Consortium
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Routing
 License:      GPL
 Version:      %{V_here}
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes

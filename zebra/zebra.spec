@@ -30,10 +30,10 @@ Vendor:       Kunihiro Ishiguro
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Routing
 License:      GPL
 Version:      0.95a
-Release:      20060825
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       BitWizard B.V.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      0.71
-Release:      20060501
+Release:      20060924
 
 #   package options
 %option       with_x11   no

@@ -30,10 +30,10 @@ Vendor:       Lance O'Connor
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      2.2.1
-Release:      20060729
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz

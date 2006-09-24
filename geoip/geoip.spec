@@ -34,10 +34,10 @@ Vendor:       MaxMind
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20060807
+Release:      20060924
 
 #   package options
 %option       with_perl   no

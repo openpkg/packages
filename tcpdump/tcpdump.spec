@@ -30,10 +30,10 @@ Vendor:       The Tcpdump Group
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        Capturing
 License:      GPL
 Version:      3.9.5
-Release:      20060920
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       A. Ornaghi & M. Valleri
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      GPL
 Version:      0.7.3
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz

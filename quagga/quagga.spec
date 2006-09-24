@@ -30,10 +30,10 @@ Vendor:       Kunihiro Ishiguro
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Routing
 License:      GPL
 Version:      0.99.5
-Release:      20060828
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz

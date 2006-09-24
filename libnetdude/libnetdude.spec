@@ -30,10 +30,10 @@ Vendor:       Christian Kreibich
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      MIT-style
 Version:      0.8
-Release:      20060524
+Release:      20060924
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz

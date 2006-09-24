@@ -46,10 +46,10 @@ Vendor:       Dug Song
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20060923
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz

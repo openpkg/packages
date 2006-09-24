@@ -30,10 +30,10 @@ Vendor:       Simon Ekstrand
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      1.1.3
-Release:      20051103
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz

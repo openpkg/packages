@@ -30,10 +30,10 @@ Vendor:       Michal Zalewski
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      LGPL
 Version:      2.0.8
-Release:      20060906
+Release:      20060924
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz

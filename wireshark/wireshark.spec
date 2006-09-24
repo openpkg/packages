@@ -30,10 +30,10 @@ Vendor:       Gerald Combs
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      GPL
 Version:      0.99.3a
-Release:      20060831
+Release:      20060924
 
 #   package options
 %option       with_gui     yes

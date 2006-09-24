@@ -35,10 +35,10 @@ Vendor:       RIPE NCC
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Network
+Group:        Mapping
 License:      RIPE NCC
 Version:      %{V_asused}
-Release:      20050603
+Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{V_asused}.tar.gz

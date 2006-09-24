@@ -30,10 +30,10 @@ Vendor:       Steve Benson & Leo Costela
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      GPL
 Version:      1.1.5
-Release:      20050328
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.rhythm.cx/~steve/devel/tcptrack/release/%{version}/source/tcptrack-%{version}.tar.gz

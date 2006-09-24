@@ -34,10 +34,10 @@ Vendor:       Michael C. Toren
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Mapping
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060919
+Release:      20060924
 
 #   list of sources
 Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-%{V_dist}.tar.gz

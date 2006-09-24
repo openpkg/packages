@@ -30,10 +30,10 @@ Vendor:       Paul Warren & Chris Lightfoot
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Capturing
 License:      GPL
 Version:      0.17
-Release:      20060417
+Release:      20060924
 
 #   list of sources
 Source0:      http://www.ex-parrot.com/~pdw/iftop/download/iftop-%{version}.tar.gz

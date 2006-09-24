@@ -30,10 +30,10 @@ Vendor:       Frank Denis
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Network
+Group:        Routing
 License:      Specific
 Version:      1.2
-Release:      20060825
+Release:      20060924
 
 #   package options
 %option       with_fsl  yes
