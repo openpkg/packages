@@ -28,7 +28,7 @@
 
 #   package information
 Name:         dsh
-Summary:      Dancer's Distributed shell
+Summary:      Dancer's Distributed Shell
 URL:          http://www.netfort.gr.jp/~dancer/software/dsh.html
 Vendor:       Junichi Uekawa
 Packager:     OpenPKG
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      %{V_dsh}
-Release:      20060924
+Release:      20060925
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz

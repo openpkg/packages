@@ -24,7 +24,7 @@
 
 #   package information
 Name:         poweradmin
-Summary:      Web-based front-end for the PowerDNS
+Summary:      PowerDNS Web Front-End
 URL:          http://www.poweradmin.org/
 Vendor:       The PowerAdmin Team
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      QPL
 Version:      1.2.7
-Release:      20060923
+Release:      20060925
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -51,12 +51,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This project is a web-based front-end for the PowerDNS
-    (www.powerdns.com) DNS server. The goal is to create a web-based
-    administration system that is more comprehensive in features and
-    support than any other administration system currently existing. We
-    aim to surpass the simplicity of webmin and keep the usability of
-    phpMyAdmin.
+    This project is a web-based front-end for the PowerDNS DNS server.
+    The goal is to create a web-based administration system that is more
+    comprehensive in features and support than any other administration
+    system currently existing. We aim to surpass the simplicity of
+    webmin and keep the usability of phpMyAdmin.
 
 %track
     prog poweradmin = {

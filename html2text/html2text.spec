@@ -24,7 +24,7 @@
 
 #   package information
 Name:         html2text
-Summary:      Advanced HTML to text document converter
+Summary:      Advanced HTML To Text Converter
 URL:          http://userpage.fu-berlin.de/~mbayer/tools/html2text.html
 Vendor:       Arno Unkrig
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Converter
 License:      GPL
 Version:      1.3.2a
-Release:      20040207
+Release:      20060925
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
@@ -48,12 +48,12 @@ AutoReqProv:  no
 
 %description
     A command line utility written in C++, html2text converts HTML
-    documents (HTML 3.2) into plain text (ISO 8859-1). Each HTML document
-    is loaded from a location indicated by an URI or read from standard
-    input, and formatted into a stream of plain text characters that is
-    written to standard output or into an output-file. The input-URI may
-    specify a remote site, from that the documents are loaded with the
-    Hypertext Transfer Protocol (HTTP).
+    documents (HTML 3.2) into plain text (ISO 8859-1). Each HTML
+    document is loaded from a location indicated by an URI or read from
+    standard input, and formatted into a stream of plain text characters
+    that is written to standard output or into an output-file. The
+    input-URI may specify a remote site, from that the documents are
+    loaded with the Hypertext Transfer Protocol (HTTP).
 
 %track
     prog html2text = {

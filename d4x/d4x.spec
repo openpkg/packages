@@ -24,7 +24,7 @@
 
 #   package information
 Name:         d4x
-Summary:      FTP/HTTP download manager for the X window system
+Summary:      FTP/HTTP Download Manager
 URL:          http://www.krasu.ru/soft/chuchelo/
 Vendor:       Maxim Koshelev
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      Artistic
 Version:      2.5.6
-Release:      20051030
+Release:      20060925
 
 #   list of sources
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz
@@ -52,7 +52,6 @@ AutoReqProv:  no
     limitation. It is multithreaded by design allowing for smooth
     multiple simultaneous downloads, and provides an X11 user interface
     for those not wishing to work with its command line interface.
-
     Its feature rich set of functionality include a mass downloading
     function, FTP search, built in scheduler, automatic download resume,
     wildcard support for FTP recursion, and filter support for HTTP

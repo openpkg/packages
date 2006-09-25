@@ -24,7 +24,7 @@
 
 #   package information
 Name:         sipcalc
-Summary:      IP subnet calculator
+Summary:      IP Subnet Calculator
 URL:          http://www.routemeister.net/projects/sipcalc/
 Vendor:       Simon Ekstrand
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      1.1.3
-Release:      20060924
+Release:      20060925
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
@@ -48,7 +48,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    sipcalc is an IP subnet calculator
+    SipCalc is an IP subnet calculator.
 
 %track
     prog sipcalc = {

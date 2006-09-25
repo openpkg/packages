@@ -29,7 +29,7 @@
 
 #   package information
 Name:         hping
-Summary:      Send (almost) arbitrary TCP/IP packets to network hosts
+Summary:      Send Arbitrary TCP/IP Packets
 URL:          http://www.hping.org/
 Vendor:       Salvatore Sanfilippo
 Packager:     OpenPKG
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20060925
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz
@@ -55,7 +55,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    hping is a network tool able to send custom TCP/IP packets and to
+    Hping is a network tool able to send custom TCP/IP packets and to
     display target replies like the ping program does with ICMP replies.
     hping handles fragmentation, arbitrary packets body and size and can
     be used to transfer files encapsulated in supported protocols.

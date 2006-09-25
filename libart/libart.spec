@@ -28,7 +28,7 @@
 
 #   package information
 Name:         libart
-Summary:      A library for high-performance 2D graphics.
+Summary:      Library For High-Performance 2D Graphics
 URL:          http://www.levien.com/libart/
 Vendor:       Ralph Levien
 Packager:     OpenPKG
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20051007
+Release:      20060925
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2

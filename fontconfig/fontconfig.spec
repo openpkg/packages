@@ -24,7 +24,7 @@
 
 #   package information
 Name:         fontconfig
-Summary:      A library for configuring and customizing font access
+Summary:      Font Access Configuration And Customizing
 URL:          http://fontconfig.org/
 Vendor:       Keith Packard
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.1
-Release:      20060917
+Release:      20060925
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
