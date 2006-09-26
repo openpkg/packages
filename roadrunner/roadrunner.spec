@@ -25,7 +25,7 @@
 #   package information
 Name:         roadrunner
 Summary:      BEEP Protocol Toolkit
-URL:          http://rr.codefactory.se/
+URL:          http://www.beepcore.org/roadrunner.html
 Vendor:       Code Factory
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20060516
+Release:      20060926
 
 #   list of sources
-Source0:      ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/roadrunner-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/roadrunner/roadrunner-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,8 +58,10 @@ AutoReqProv:  no
 
 %track
     prog roadrunner = {
+        disabled
+        comment   = "rse: orphaned upstream sources, no longer available on the net"
         version   = %{version}
-        url       = ftp://ftp.codefactory.se/pub/RoadRunner/source/roadrunner/
+        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/roadrunner/
         regex     = roadrunner-(__VER__)\.tar\.gz
     }
 
