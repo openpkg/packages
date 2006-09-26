@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.0.0
-Release:      20060923
+Release:      20060926
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz

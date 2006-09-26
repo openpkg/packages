@@ -1,6 +1,6 @@
 Index: attach.c
 --- attach.c.orig	2006-05-26 16:20:28 +0200
-+++ attach.c	2006-05-26 20:59:52 +0200
++++ attach.c	2006-09-26 21:55:37 +0200
 @@ -215,12 +215,14 @@
    char **azArg,    /* Text of data in all columns */
    char **azName    /* Names of the columns */
@@ -28,7 +28,7 @@ Index: attach.c
    if( !got ){
 Index: browse.c
 --- browse.c.orig	2006-05-26 16:20:28 +0200
-+++ browse.c	2006-05-26 20:59:52 +0200
++++ browse.c	2006-09-26 21:55:37 +0200
 @@ -503,6 +503,13 @@
  ){
    int set = (zFld==zField[0]);
@@ -170,7 +170,7 @@ Index: browse.c
    }
 Index: cgi.c
 --- cgi.c.orig	2006-05-26 16:20:28 +0200
-+++ cgi.c	2006-05-26 20:59:52 +0200
++++ cgi.c	2006-09-26 21:55:37 +0200
 @@ -382,7 +382,7 @@
              continue;
            }
@@ -182,7 +182,7 @@ Index: cgi.c
      }
 Index: common.c
 --- common.c.orig	2006-05-26 16:20:28 +0200
-+++ common.c	2006-05-26 20:59:52 +0200
++++ common.c	2006-09-26 21:55:37 +0200
 @@ -394,7 +394,10 @@
      }
      @ </small>
@@ -197,7 +197,7 @@ Index: common.c
    }
 Index: db.c
 --- db.c.orig	2006-05-26 16:20:28 +0200
-+++ db.c	2006-05-26 20:59:52 +0200
++++ db.c	2006-09-26 21:55:37 +0200
 @@ -1044,12 +1044,13 @@
  @ FROM ticket");
  @ ----------------------------------------------------------------------------
@@ -218,9 +218,21 @@ Index: db.c
  @ FROM ticket GROUP BY status
  @ UNION
  @ SELECT
+Index: setup.c
+--- setup.c.orig	2006-05-26 16:20:28 +0200
++++ setup.c	2006-09-26 21:56:37 +0200
+@@ -499,7 +499,7 @@
+   @ <form action="%s(g.zPath)" method="POST">
+   @ Select a user to whom new tickets will be assigned by default:</p><p>
+   @ Assigned To:
+-  azResult = db_query("SELECT id FROM user UNION SELECT '' ORDER BY id");
++  azResult = db_query("SELECT id FROM user WHERE capabilities LIKE '%%w%%' UNION SELECT '' ORDER BY id");
+   cgi_v_optionmenu(0, "asgnto", zOldAsgnto, (const char**)azResult);
+   @ </p>
+   @
 Index: throttle.c
 --- throttle.c.orig	2006-05-26 16:20:28 +0200
-+++ throttle.c	2006-05-26 20:59:52 +0200
++++ throttle.c	2006-09-26 21:55:37 +0200
 @@ -165,7 +165,7 @@
      }
  
@@ -230,9 +242,30 @@ Index: throttle.c
    }else if( overload && exitOnOverload ){
      /* Just block the client */
      lockout();
+Index: ticket.c
+--- ticket.c.orig	2006-05-26 16:20:28 +0200
++++ ticket.c	2006-09-26 21:55:37 +0200
+@@ -388,7 +388,7 @@
+     @ <tr>
+     @   <td align="right"><nobr>
+     @     Assigned To:
+-    az = db_query("SELECT id FROM user UNION SELECT '' ORDER BY id");
++    az = db_query("SELECT id FROM user WHERE capabilities LIKE '%%w%%' UNION SELECT '' ORDER BY id");
+     cgi_v_optionmenu(0, "w", zWho, (const char **)az);
+     db_query_free(az);
+     @   </nobr></td>
+@@ -1323,7 +1323,7 @@
+   @ <nobr>
+   @ Assigned To: 
+   azUsers = (const char**)db_query(
+-              "SELECT id FROM user UNION SELECT '' ORDER BY id");
++              "SELECT id FROM user WHERE capabilities LIKE '%%w%%' UNION SELECT '' ORDER BY id");
+   cgi_v_optionmenu(0, "a", aParm[4].zNew, azUsers);
+   @ </nobr>
+   @ &nbsp;&nbsp;&nbsp;
 Index: timeline.c
 --- timeline.c.orig	2006-05-26 16:20:28 +0200
-+++ timeline.c	2006-05-26 20:59:52 +0200
++++ timeline.c	2006-09-26 21:55:37 +0200
 @@ -1105,6 +1105,9 @@
    z = db_short_query("SELECT date FROM chng WHERE cn=%d",cn);
    if( z ) cgi_modified_since(atoi(z));
