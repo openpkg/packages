@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20050920
+Release:      20060926
 
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog pari = {
         version   = %{version}
         url       = http://pari.math.u-bordeaux.fr/download.html
-        regex     = pari-(\d+\.\d+\.\d+)\.tgz
+        regex     = pari-(\d+\.\d+\.\d+)\.(tgz|tar\.gz)
     }
 
 %prep
