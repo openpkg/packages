@@ -32,17 +32,19 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        News
 License:      GPL
-Version:      0.101
-Release:      20060626
+Version:      0.114
+Release:      20060926
 
 #   list of sources
-Source0:      http://pan.rebelbase.com/download/releases/%{version}/SOURCE/pan-%{version}.tar.bz2
+Source0:      http://pan.rebelbase.com/download/releases/%{version}/source/pan-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
-PreReq:       OpenPKG, openpkg >= 20040130, X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
+PreReq:       X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,7 +61,7 @@ AutoReqProv:  no
         version   = %{version}
         url       = http://pan.rebelbase.com/download/releases/
         regex     = (0\.\d+(\.\d+)?)
-        url       = http://pan.rebelbase.com/download/releases/__NEWVER__/SOURCE/
+        url       = http://pan.rebelbase.com/download/releases/__NEWVER__/source/
         regex     = pan-(__VER__).tar.bz2
     }
 
