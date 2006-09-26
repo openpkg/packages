@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060923
+%define       V_openpkg  20060926
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -57,7 +57,7 @@
 %define       V_registry 0.7.2
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8c
-%define       V_tools    0.8.73
+%define       V_tools    0.8.74
 
 #   package information
 Name:         openpkg
