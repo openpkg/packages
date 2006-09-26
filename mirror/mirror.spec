@@ -25,7 +25,7 @@
 #   package information
 Name:         mirror
 Summary:      Batch Client for FTP Mirroring
-URL:          http://sunsite.org.uk/packages/mirror/
+URL:          http://www.etsimo.uniovi.es/mirror/
 Vendor:       Lee McLoughlin
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20050825
+Release:      20060926
 
 #   list of sources
-Source0:      ftp://sunsite.org.uk/packages/mirror/mirror-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/mirror/mirror-%{version}.tar.gz
 Source1:      mirror-summary
 Source2:      mirror.defaults
 Source3:      Makefile
@@ -57,9 +57,11 @@ AutoReqProv:  no
 
 %track
     prog mirror = {
+        disabled
+        comment   = "rse: no longer maintained and available on the net at all"
         version   = %{version}
-        url       = http://www.sunsite.org.uk/packages/mirror/
-        regex     = "latest\ version\ is\ <B>Mirror\ </B>(__VER__)\ "
+        url       = ftp://ftp.openpkg.org/sources/CPY/mirror/
+        regex     = mirror-(__VER__)\.tar\.gz
     }
 
 %prep
