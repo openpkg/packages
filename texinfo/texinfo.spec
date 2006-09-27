@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_base  4.8
+%define       V_pl    a
+
 #   package information
 Name:         texinfo
 Summary:      GNU Documentation System
@@ -32,8 +36,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      4.8
-Release:      20060923
+Version:      %{V_base}%{V_pl}
+Release:      20060927
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -63,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n texinfo-%{V_base}
     %patch -p0
     chmod u+x install-sh
 
