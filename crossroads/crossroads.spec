@@ -25,21 +25,21 @@
 #   package information
 Name:         crossroads
 Summary:      Load Balancing Daemon
-URL:          http://public.e-tunity.com/crossroads/crossroads.html
+URL:          http://crossroads.e-tunity.com/
 Vendor:       Karel Kubat
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      0.29
-Release:      20060825
+Version:      1.12
+Release:      20060927
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://public.e-tunity.com/crossroads/crossroads-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/crossroads/crossroads-%{version}.tar.gz
 Source1:      crossroads.conf
 Source2:      fsl.crossroads
 Source3:      rc.crossroads
@@ -67,15 +67,13 @@ AutoReqProv:  no
 
 %track
     prog crossroads = {
-        disabled
-        comment   = "rse: still no link to versioned tarball available"
         version   = %{version}
-        url       = http://public.e-tunity.com/crossroads/crossroads.html
-        regex     = crossroads-(__VER__)\.tar\.gz
+        url       = http://crossroads.e-tunity.com/downloads.xr
+        regex     = version.*?<b>(\d+\.[1234][02468])
     }
 
 %prep
-    %setup -q
+    %setup -q -n crossroads
     %patch -p0
 
 %build
