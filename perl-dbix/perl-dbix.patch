@@ -1,6 +1,6 @@
-Index: DBIx-SearchBuilder-1.43/Makefile.PL
---- DBIx-SearchBuilder-1.43/Makefile.PL.orig	2006-01-04 09:48:34 +0100
-+++ DBIx-SearchBuilder-1.43/Makefile.PL	2006-01-04 10:01:18 +0100
+Index: DBIx-SearchBuilder-1.45/Makefile.PL
+--- DBIx-SearchBuilder-1.45/Makefile.PL.orig	2006-05-28 01:02:22 +0200
++++ DBIx-SearchBuilder-1.45/Makefile.PL	2006-09-27 09:52:45 +0200
 @@ -7,7 +7,7 @@
  requires('Want');
  requires('Encode');
@@ -10,9 +10,9 @@ Index: DBIx-SearchBuilder-1.43/Makefile.PL
  requires('Clone');
  build_requires('Test::More' => 0.52);
  build_requires('DBD::SQLite');
-Index: DBIx-SearchBuilder-1.43/SearchBuilder/Record/Cachable.pm
---- DBIx-SearchBuilder-1.43/SearchBuilder/Record/Cachable.pm.orig	2005-07-15 23:24:29 +0200
-+++ DBIx-SearchBuilder-1.43/SearchBuilder/Record/Cachable.pm	2006-01-04 10:00:29 +0100
+Index: DBIx-SearchBuilder-1.45/SearchBuilder/Record/Cachable.pm
+--- DBIx-SearchBuilder-1.45/SearchBuilder/Record/Cachable.pm.orig	2006-09-12 01:19:30 +0200
++++ DBIx-SearchBuilder-1.45/SearchBuilder/Record/Cachable.pm	2006-09-27 09:55:18 +0200
 @@ -7,7 +7,7 @@
  use DBIx::SearchBuilder::Handle;
  @ISA = qw (DBIx::SearchBuilder::Record);
@@ -22,41 +22,34 @@ Index: DBIx-SearchBuilder-1.43/SearchBuilder/Record/Cachable.pm
  
  use strict;
  
-@@ -49,8 +49,10 @@
+@@ -39,8 +39,10 @@
+ 
  sub _SetupCache {
-     my $self  = shift;
-     my $cache = shift;
--    $_CACHES{$cache} = Cache::Simple::TimedExpiry->new();
+     my ($self, $cache) = @_;
+-    $_CACHES{$cache} = new Cache::Simple::TimedExpiry;
 -    $_CACHES{$cache}->expire_after( $self->_CacheConfig->{'cache_for_sec'} );
 +    $_CACHES{$cache} = Cache::MemoryCache->new({
 +        'namespace' => 'DBIx::SearchBuilder::Record::Cache($cache)',
 +        'default_expires_in' => $self->_CacheConfig->{'cache_for_sec'}
 +    });
+     return $_CACHES{$cache};
  }
  
- =head2 FlushCache 
-@@ -195,7 +197,7 @@
+@@ -177,7 +179,7 @@
  
  sub _fetch () {
      my ( $self, $cache_key ) = @_;
--    my $data = $self->_RecordCache->fetch($cache_key) or return;
-+    my $data = $self->_RecordCache->get($cache_key) or return;
- 
+-    my $data = $self->_RecordCache->fetch( $cache_key ) or return 0;
++    my $data = $self->_RecordCache->get($cache_key) or return 0;
      @{$self}{keys %$data} = values %$data; # deserialize
      return 1;
-@@ -306,13 +308,13 @@
-     my $alternate_key = shift;
-     return undef unless ($alternate_key);
+ }
+@@ -264,7 +266,7 @@
+ sub _lookup_primary_RecordCache_key {
+     my ($self, $key) = @_;
+     return undef unless $key;
+-    return $self->_KeyCache->fetch($key) || $key;
++    return $self->_KeyCache->get($key) || $key;
+ }
  
--    my $primary_key   = $self->_KeyCache->fetch($alternate_key);
-+    my $primary_key   = $self->_KeyCache->get($alternate_key);
-     if ($primary_key) {
-         return ($primary_key);
-     }
- 
-     # If the alternate key is really the primary one
--    elsif ( $self->_RecordCache->fetch($alternate_key) ) {
-+    elsif ( $self->_RecordCache->get($alternate_key) ) {
-         return ($alternate_key);
-     }
-     else {    # empty!
+ =head2 _CacheConfig 
