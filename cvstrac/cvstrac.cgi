@@ -1,3 +1,3 @@
 #!/bin/sh
 PATH="@l_prefix@/bin:$PATH"; export PATH
-exec @l_prefix@/bin/cvstrac cgi @l_prefix@/var/cvstrac
+exec @l_prefix@/bin/@l_scm@trac cgi @l_prefix@/var/cvstrac

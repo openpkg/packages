@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.0.0
-Release:      20060926
+Release:      20060927
 
 #   list of sources
 Source0:      http://www.cvstrac.org/cvstrac-%{version}.tar.gz
@@ -51,10 +51,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    CVSTrac is bug tracking system for use with CVS appropriate for use
-    on projects with up to a few hundred developers. CVSTrac is designed
-    for low-ceremony development - it provides mechanisms for tracking
-    changes and bugs without unnecessary restrictions.
+    CVSTrac is bug tracking system for use with the CVS, Subversion
+    and Git SCMs, appropriate for use on projects with up to a few
+    hundred developers. CVSTrac is designed for low-ceremony development
+    -- it provides mechanisms for tracking changes and bugs without
+    unnecessary restrictions.
 
 %track
     prog cvstrac = {
@@ -72,18 +73,14 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
-    %{l_make} %{l_mflags} -f main.mk \
-        SRCDIR=`pwd` \
-        BCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
-        TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
-        LIBSQLITE="%{l_ldflags} $libs" \
-        E=""
-    %{l_make} %{l_mflags} -f main.mk \
-        SRCDIR=`pwd` \
-        BCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
-        TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
-        LIBSQLITE="%{l_ldflags} $libs" \
-        APPNAME="svntrac" E=""
+    for scm in cvs svn git; do
+        %{l_make} %{l_mflags} -f main.mk \
+            SRCDIR=`pwd` \
+            BCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+            TCC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
+            LIBSQLITE="%{l_ldflags} $libs" \
+            APPNAME="${scm}trac" E=""
+    done
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -92,12 +89,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/var/cvstrac
     %{l_shtool} install -c -s -m 755 \
-        cvstrac svntrac $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/cvstrac
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;bin/cvstrac;bin/svntrac;g' \
-        %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/svntrac
+        cvstrac svntrac gittrac $RPM_BUILD_ROOT%{l_prefix}/bin/
+    for scm in cvs svn git; do
+        %{l_shtool} install -c -m 755 %{l_value -s -a} \
+            -e "s;@l_scm@;${scm};g" \
+            %{SOURCE cvstrac.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/${scm}trac
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/cvstrac'
