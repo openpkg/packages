@@ -31,7 +31,7 @@
 %define       V_psycopg2       2.0.5.1
 %define       V_dcoracle2      1.2
 %define       V_mysql_python   1.2.2b1
-%define       V_cx_oracle      4.2
+%define       V_cx_oracle      4.2.1
 
 #   package information
 Name:         python-db
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060903
+Release:      20060927
 
 #   package options
 %option       with_sqlite     yes
