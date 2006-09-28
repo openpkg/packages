@@ -1,8 +1,8 @@
 Index: session.c
---- session.c.orig	2006-02-08 00:18:55 +0100
-+++ session.c	2006-02-11 09:27:54 +0100
-@@ -67,6 +67,10 @@
- #include "ssh-gss.h"
+--- session.c.orig	2006-09-01 07:38:37 +0200
++++ session.c	2006-09-28 08:04:00 +0200
+@@ -92,6 +92,10 @@
+ #include <kafs.h>
  #endif
  
 +#ifndef SCPBINDIR
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -651,6 +655,21 @@
+@@ -680,6 +684,21 @@
  void
  do_exec(Session *s, const char *command)
  {
@@ -31,10 +31,10 @@ Index: session.c
 +		debug("Forced SCP command '%.900s'", command);
 +	}
 +
- 	if (forced_command) {
+ 	if (options.adm_forced_command) {
  		original_command = command;
- 		command = forced_command;
-@@ -675,6 +694,8 @@
+ 		command = options.adm_forced_command;
+@@ -708,6 +727,8 @@
  		do_exec_no_pty(s, command);
  
  	original_command = NULL;

@@ -23,13 +23,13 @@
 ##
 
 #   package versions
-%define       V_base        4.3
-%define       V_portable    p2
+%define       V_base        4.4
+%define       V_portable    p1
 %define       V_watchdog    4.0p1
 %define       V_ldap_base   4.3p1
 %define       V_ldap_vers   0.3.7
 %define       V_connect     1.96
-%define       V_hpn         12
+%define       V_hpn         4.3p2-hpn12
 
 #   package information
 Name:         openssh
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060924
+Release:      20060928
 
 #   package options
 %option       with_fsl          yes
@@ -78,7 +78,7 @@ Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}
 Patch4:       http://www.opendarwin.org/projects/openssh-lpk/files/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
-Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{version}-hpn%{V_hpn}.diff.gz
+Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -148,7 +148,7 @@ AutoReqProv:  no
     prog openssh:hpn = {
         version   = %{V_hpn}
         url       = http://www.psc.edu/networking/projects/hpn-ssh/
-        regex     = openssh-%{version}-hpn(__VER__)\.diff\.gz
+        regex     = openssh-(__VER__-hpn__VER__)\.diff\.gz
     }
 
 %prep
