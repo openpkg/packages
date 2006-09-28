@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  1.1.3
-%define       V_opkg  1.1.3
+%define       V_dist  1.2.0
+%define       V_opkg  1.2.0
 
 #   package information
 Name:         gq
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        LDAP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20060928
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz
