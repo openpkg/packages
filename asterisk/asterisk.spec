@@ -27,7 +27,7 @@
 %define       V_asterisk_addons  1.2.4
 %define       V_asterisk_sounds  1.2.1
 %define       V_app_conference   20051216
-%define       V_asterisk_perl    0.08
+%define       V_asterisk_perl    0.09
 
 #   package information
 Name:         asterisk
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060923
+Release:      20060928
 
 #   package options
 %option       with_zaptel  no
