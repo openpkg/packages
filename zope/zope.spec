@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  3.2.1
+%define       V_major  3.3.0
 %define       V_minor  %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20060923
+Release:      20060928
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz
