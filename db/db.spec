@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_version  4.4.20
-%define       V_revision 4
+%define       V_version  4.5.20
+%define       V_revision 0
 
 #   package information
 Name:         db
 Summary:      Berkeley-DB Library
-URL:          http://www.sleepycat.com/
+URL:          http://www.oracle.com/database/berkeley-db.html
 Vendor:       Keith Bostic
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,20 +37,16 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20060918
+Release:      20060929
 
 #   package options
 %option       with_compat no
 %option       with_cxx    no
 
 #   list of sources
-Source0:      ftp://sleepycat1.inetu.net/releases/db-%{V_version}.tar.gz
+Source0:      http://download-uk.oracle.com/berkeley-db/db-%{V_version}.tar.gz
 Source1:      db.pc
 Patch0:       db.patch
-Patch1:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.1
-Patch2:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.2
-Patch3:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.3
-Patch4:       http://www.sleepycat.com/update/%{V_version}/patch.%{V_version}.4
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,13 +68,13 @@ AutoReqProv:  no
 %track
     prog db = {
         version   = %{V_version}
-        url       = http://dev.sleepycat.com/downloads/latestreleases.html
+        url       = http://dev.sleepycat.com/downloads/releasehistorybdb.html
         regex     = db-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch -p0 -P 0 1 2 3 4
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\($(ar) cr .*\);\1 _udivdi3.o _muldi3.o _clz.o;' \
         -e 's;install_utilities install_docs;install_utilities;' \
