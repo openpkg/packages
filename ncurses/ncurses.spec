@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base}.%{V_patchL}
-Release:      20060924
+Release:      20060929
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -192,7 +192,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst -e "s;ln -s;ln;g" man/edit_man.sh
+    %{l_shtool} subst -e "s;ln -s;ln;g" edit_man.sh
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man
       for dir in man1 man3; do
