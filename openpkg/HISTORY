@@ -2,6 +2,7 @@
 2006
 ====
 
+20060929 fix error message in openpkg setuid wrapper
 20060929 make passwd/group lookups more efficient by performing key-based lookups instead of full dumps when possible
 20060929 upgrade to openpkg-tools 0.8.75
 20060928 upgrade to OpenSSL 0.9.8d

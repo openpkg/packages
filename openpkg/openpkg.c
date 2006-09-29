@@ -408,7 +408,7 @@ int main(int argc, char **argv, char **envp)
     if ((pw = getpwuid(my_uid)) == NULL)
         fatal("unable to resolve current user id %d: %s\n", my_uid, strerror(errno));
     if ((gr = getgrgid(my_gid)) == NULL)
-        fatal("unable to resolve current user id %d: %s\n", my_uid, strerror(errno));
+        fatal("unable to resolve current group id %d: %s\n", my_gid, strerror(errno));
     debug("current-user: usr=%s uid=%d euid=%d grp=%s gid=%d egid=%d",
           pw->pw_name, my_uid, my_euid, gr->gr_name, my_gid, my_egid);
 
