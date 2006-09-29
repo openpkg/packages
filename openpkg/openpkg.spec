@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20060928
+%define       V_openpkg  20060929
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -57,7 +57,7 @@
 %define       V_registry 0.7.2
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8d
-%define       V_tools    0.8.74
+%define       V_tools    0.8.75
 
 #   package information
 Name:         openpkg
@@ -1615,8 +1615,12 @@ Provides:     OpenPKG
         eval "xuid=\"\$${class}uid\""
         eval "xgid=\"\$${class}gid\""
         if [ ".$xuid" = . ]; then
-            xuid=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null |\
-                  grep "^${xusr}:" | awk -F: '{ print $3; }' | sed -e q`
+            xuid=`(getent passwd "${xusr}"; \
+                   grep "^${xusr}:" /etc/passwd; \
+                   ypmatch "${xusr}" passwd; \
+                   nismatch "${xusr}" passwd; \
+                   nidump passwd . | grep "^${xusr}:") 2>/dev/null | \
+                   sed -e 'q' | awk -F: '{ print $3; }'`
             if [ ".$xuid" = . ]; then
                 #   seek for a reasonably uid/gid pair
                 xuid=1000
@@ -1624,12 +1628,12 @@ Provides:     OpenPKG
                 while [ ".$ok" = .0 ]; do
                     eval "u_exists=\$u_exists_$xuid"
                     if [ ".$u_exists" = . ]; then
-                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null |\
+                        u_exists=`(getent passwd; cat /etc/passwd; ypcat passwd; niscat passwd; nidump passwd .) 2>/dev/null |\
                                   grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     eval "g_exists=\$g_exists_$xuid"
                     if [ ".$g_exists" = . ]; then
-                        g_exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null |\
+                        g_exists=`(getent group; cat /etc/group; ypcat group; niscat group; nidump group .) 2>/dev/null |\
                                   grep "^[^:]*:[^:]*:$xuid:"`
                     fi
                     if [ ".$u_exists" = . -a ".$g_exists" = . ]; then
@@ -1643,8 +1647,12 @@ Provides:     OpenPKG
             fi
         fi
         if [ ".$xgid" = . ]; then
-            xgid=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null |\
-                  grep "^${xgrp}:" | awk -F: '{ print $3; }' | sed -e q`
+            xgid=`(getent group "${xgrp}"; \
+                  grep "^${xgrp}:" /etc/group; \
+                  ypmatch "${xgrp}" group; \
+                  nismatch "${xgrp}" group; \
+                  nidump group . | grep "^${xgrp}:") 2>/dev/null | \
+                  sed -e 'q' | awk -F: '{ print $3; }'`
             if [ ".$xgid" = . ]; then
                 xgid="$xuid"
             fi
@@ -1682,7 +1690,12 @@ Provides:     OpenPKG
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
 
         #   check whether user already exists
-        exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^$usr:"`
+        exists=`(getent passwd "$usr"; \
+                 grep "^$usr:" /etc/passwd; \
+                 ypmatch "$usr" passwd; \
+                 nismatch "$usr" passwd; \
+                 nidump passwd . | grep "^$usr:") 2>/dev/null | \
+                 sed -e 'q'`
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class user $usr" 1>&2
@@ -1766,7 +1779,12 @@ Provides:     OpenPKG
         fi
 
         #   check whether group already exists
-        exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^$grp:"`
+        exists=`(getent group "$grp"; \
+                grep "^$grp:" /etc/group; \
+                ypmatch "$grp" group; \
+                nismatch "$grp" group; \
+                nidump group . | grep "^$grp:") 2>/dev/null | \
+                sed -e 'q'`
         if [ ".$exists" = . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping creation of OpenPKG $class group $grp" 1>&2
@@ -2459,7 +2477,12 @@ Provides:     OpenPKG
         class="$1"; usr="$2"; uid="$3"; grp="$4"; gid="$5"
 
         #   check whether user already exists
-        exists=`(getent passwd; cat /etc/passwd; ypcat passwd; nidump passwd .) 2>/dev/null | grep "^$usr:"`
+        exists=`(getent passwd "$usr"; \
+                 grep "^$usr:" /etc/passwd; \
+                 ypmatch "$usr" passwd; \
+                 nismatch "$usr" passwd; \
+                 nidump passwd . | grep "^$usr:") 2>/dev/null | \
+                 sed -e 'q'`
         if [ ".$exists" != . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class user $usr" 1>&2
@@ -2515,7 +2538,12 @@ Provides:     OpenPKG
         fi
 
         #   check whether group already exists
-        exists=`(getent group; cat /etc/group; ypcat group; nidump group .) 2>/dev/null | grep "^$grp:"`
+        exists=`(getent group "$grp"; \
+                grep "^$grp:" /etc/group; \
+                ypmatch "$grp" group; \
+                nismatch "$grp" group; \
+                nidump group . | grep "^$grp:") 2>/dev/null | \
+                sed -e 'q'`
         if [ ".$exists" != . ]; then
             if [ ".$cusr" != ".root" ]; then
                 echo "openpkg:WARNING: skipping deletion of OpenPKG $class group $grp" 1>&2
