@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.0.1
-%define       V_dist   1.0.1
-%define       V_subdir 3330/33320
+%define       V_opkg   1.0.2
+%define       V_dist   1.0.2
+%define       V_subdir 3330/34450
 
 #   package information
 Name:         viewvc
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20060930
 
 #   package options
 %option       with_cvsgraph no
@@ -75,7 +75,7 @@ AutoReqProv:  no
     prog viewvc:subdir = {
         version   = %{V_subdir}
         url       = http://viewvc.tigris.org/servlets/ProjectDocumentList?folderID=6004
-        regex     = /files/documents/(\d+/\d+)/view(?:vc|cvs)-__VER__\.tar\.gz
+        regex     = /files/documents/(\d+/\d+)/view(?:vc|cvs)-%{V_dist}\.tar\.gz
     }
 
 %prep
