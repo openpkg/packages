@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.8
-Release:      20060524
+Version:      0.8.2
+Release:      20060930
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
@@ -69,11 +69,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
-        --x-libraries=`%{l_rc} --query x11_libdir`
+        --x-libraries=`%{l_rc} --query x11_libdir` \
+        --with-zlib=%{l_prefix} \
+        --without-pthread
     %{l_make} %{l_mflags -O}
 
 %install
