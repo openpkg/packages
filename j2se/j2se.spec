@@ -24,9 +24,9 @@
 
 #   package versions
 %define       V_base    1.5.0
-%define       V_openpkg 1.5.0.08
-%define       V_sundist 1_5_0_08
-%define       V_sunfsys 1.5.0_08
+%define       V_openpkg 1.5.0.09
+%define       V_sundist 1_5_0_09
+%define       V_sunfsys 1.5.0_09
 %define       V_sunsupp 1_5_0
 %define       V_bsddist 1.5.0_07-b00
 %define       V_bsdfsys 1.5.0_07
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20060825
+Release:      20060930
 
 #   package options
 %option       with_demo     no
