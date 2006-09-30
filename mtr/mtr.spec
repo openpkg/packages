@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.71
-Release:      20060924
+Version:      0.72
+Release:      20060930
 
 #   package options
 %option       with_x11   no
@@ -90,6 +90,7 @@ AutoReqProv:  no
     esac
     ./configure -C \
         --prefix=%{l_prefix} \
+        --disable-dependency-tracking \
 %if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
