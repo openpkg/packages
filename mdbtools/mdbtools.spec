@@ -32,11 +32,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Database
 License:      LGPL/GPL
-Version:      0.5
-Release:      20060507
+Version:      0.6pre1
+Release:      20061001
 
 #   list of sources
-Source0:      http://download.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
 Patch0:       mdbtools.patch
 
 #   build information
