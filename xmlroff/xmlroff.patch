@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-05-30 17:46:37 +0200
-+++ Makefile.in	2006-05-30 21:40:49 +0200
+--- Makefile.in.orig	2006-08-10 03:01:20 +0200
++++ Makefile.in	2006-08-10 20:17:51 +0200
 @@ -321,7 +321,7 @@
  	-version-info $(LT_VERSION_INFO)	\
  	$(no_undefined)
@@ -11,8 +11,8 @@ Index: Makefile.in
  	fo-object.h		\
  	fo-node.h		\
 Index: area/Makefile.in
---- area/Makefile.in.orig	2006-05-30 17:46:38 +0200
-+++ area/Makefile.in	2006-05-30 21:40:49 +0200
+--- area/Makefile.in.orig	2006-08-10 03:01:21 +0200
++++ area/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -274,7 +274,7 @@
  @STRIP_END@
  
@@ -23,8 +23,8 @@ Index: area/Makefile.in
  	fo-area.h
  
 Index: datatype/Makefile.in
---- datatype/Makefile.in.orig	2006-05-30 17:46:39 +0200
-+++ datatype/Makefile.in	2006-05-30 21:40:49 +0200
+--- datatype/Makefile.in.orig	2006-08-10 03:01:22 +0200
++++ datatype/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -266,7 +266,7 @@
  @STRIP_END@
  
@@ -35,8 +35,8 @@ Index: datatype/Makefile.in
  	fo-datatype.h		\
  	fo-enum.h
 Index: fo/Makefile.in
---- fo/Makefile.in.orig	2006-05-30 17:46:45 +0200
-+++ fo/Makefile.in	2006-05-30 21:40:49 +0200
+--- fo/Makefile.in.orig	2006-08-10 03:01:26 +0200
++++ fo/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -407,7 +407,7 @@
  	fo-wrapper-block-area.c \
  	fo-wrapper-block-area.h
@@ -47,20 +47,32 @@ Index: fo/Makefile.in
  	fo-fo.h
  
 Index: libfo-0.4.pc.in
---- libfo-0.4.pc.in.orig	2006-05-29 16:10:17 +0200
-+++ libfo-0.4.pc.in	2006-05-30 21:40:49 +0200
-@@ -1,7 +1,7 @@
+--- libfo-0.4.pc.in.orig	2006-07-13 12:11:08 +0200
++++ libfo-0.4.pc.in	2006-08-10 20:19:56 +0200
+@@ -1,18 +1,16 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
  libdir=@libdir@
--pkgincludedir=@includedir@/libfo-@LT_RELEASE@
+-pkgincludedir=@includedir@/libfo-0.4
+-#pkgincludedir=@includedir@/libfo-@LT_RELEASE@
 +pkgincludedir=@includedir@/libfo
  
  enable_cairo=@ENABLE_CAIRO@
  enable_gp=@ENABLE_GP@
+-compat_stylesheet=@prefix@/share/xml/libfo-@VERSION@/libfo-compat.xsl
++compat_stylesheet=@prefix@/share/xml/libfo/libfo-compat.xsl
+ 
+ Name: libfo
+ Description: XSL formatter library for xmlroff
+ Version: @VERSION@
+ Requires: @GNOMEPRINT_REQUIRES@ glib-2.0 gobject-2.0 gmodule-2.0 libxslt pangoxsl gdk-pixbuf-2.0
+-#Libs: -L${libdir} -lfo-@LT_RELEASE@ @GNOMEPRINT_LIBS@
+ Libs: -L${libdir} -lfo-0.4 @GNOMEPRINT_LIBS@
+ Cflags: -I${pkgincludedir} @GNOMEPRINT_CFLAGS@
+ 
 Index: libfo/Makefile.in
---- libfo/Makefile.in.orig	2006-05-30 17:46:46 +0200
-+++ libfo/Makefile.in	2006-05-30 21:40:49 +0200
+--- libfo/Makefile.in.orig	2006-08-10 03:01:28 +0200
++++ libfo/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -327,7 +327,7 @@
  	fo-doc.h		\
  	fo-doc-private.h
@@ -71,8 +83,8 @@ Index: libfo/Makefile.in
  	$(fodoc_headers)	\
  	$(libfo_headers)
 Index: property/Makefile.in
---- property/Makefile.in.orig	2006-05-30 17:46:48 +0200
-+++ property/Makefile.in	2006-05-30 21:41:12 +0200
+--- property/Makefile.in.orig	2006-08-10 03:01:30 +0200
++++ property/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -567,7 +567,7 @@
  # libfo-text-property.la is a convenience library containing
  # properties that depend on Pango.
@@ -83,8 +95,8 @@ Index: property/Makefile.in
  	fo-property.h
  
 Index: util/Makefile.in
---- util/Makefile.in.orig	2006-05-30 17:46:50 +0200
-+++ util/Makefile.in	2006-05-30 21:40:49 +0200
+--- util/Makefile.in.orig	2006-08-10 03:01:31 +0200
++++ util/Makefile.in	2006-08-10 20:17:51 +0200
 @@ -248,7 +248,7 @@
  @STRIP_END@
  

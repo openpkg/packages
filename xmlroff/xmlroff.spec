@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.3.98
-Release:      20060923
+Version:      0.3.99
+Release:      20061001
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  popt, glib, libxml, libxslt, freetype, libgnomeprint, pango, pangoxsl
-PreReq:       popt, glib, libxml, libxslt, freetype, libgnomeprint, pango, pangoxsl
+BuildPreReq:  popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl
+PreReq:       popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,6 +75,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lfontconfig" \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-gp \
@@ -90,6 +91,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libpangoxsl*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/pangoxsl.pc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/pangoxsl
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pangoxsl
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
