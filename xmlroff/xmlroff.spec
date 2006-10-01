@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl
-PreReq:       popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl
+BuildPreReq:  popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+PreReq:       popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,6 +82,7 @@ AutoReqProv:  no
         --with-popt=%{l_prefix} \
         --with-html-dir=%{l_prefix}/share \
         --with-libxslt-prefix=%{l_prefix} \
+        --enable-cairo \
         --disable-libfo-debug \
         --disable-rebuilds \
         --disable-shared
