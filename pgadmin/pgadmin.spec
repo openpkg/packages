@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      Artistic
 Version:      1.4.3
-Release:      20060720
+Release:      20061001
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog pgadmin = {
         version   = %{version}
         url       = ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/
-        regex     = v(__VER__)
+        regex     = v(\d+\.\d+\.\d+)
         url       = ftp://ftp.de.postgresql.org/mirror/postgresql/pgadmin3/release/v__NEWVER__/src/
         regex     = pgadmin3-(__VER__)\.tar\.gz
     }
