@@ -25,7 +25,7 @@
 #   package versions
 %define       V_base        4.4
 %define       V_portable    p1
-%define       V_watchdog    4.0p1
+%define       V_watchdog    4.4p1
 %define       V_ldap_base   4.3p1
 %define       V_ldap_vers   0.3.7
 %define       V_connect     1.96
