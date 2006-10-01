@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20060928
+Release:      20061001
 
 #   package options
 %option       with_fsl          yes
@@ -214,6 +214,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags} $cflags" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} $ldflags" \
     LIBS="%{l_fsl_libs}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --sbindir=%{l_prefix}/bin \
