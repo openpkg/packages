@@ -42,6 +42,7 @@ Release:      20061002
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.tar.gz
+Patch0:       data-isocodes.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,11 +69,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n iso-codes-%{V_subdir}
+    %patch -p0
 
 %build
     ( cd iso_3166
-      python iso3166tab.py <iso_3166.xml | LC_ALL=C sort >iso_3166.tab
-      python iso3166tab.py <iso_3166_2/iso_3166_2.xml | LC_ALL=C sort >iso_3166_2/iso_3166_2.tab
+      python iso3166tab.py iso_3166.xml | LC_ALL=C sort >iso_3166.tab
+      python iso3166tab.py iso_3166_2/iso_3166_2.xml | LC_ALL=C sort >iso_3166_2/iso_3166_2.tab
     ) || exit $?
 
 %install
