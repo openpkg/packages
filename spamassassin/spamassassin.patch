@@ -1,0 +1,26 @@
+http://issues.apache.org/SpamAssassin/show_bug.cgi?id=5101
+
+Index: lib/Mail/SpamAssassin/ArchiveIterator.pm
+--- lib/Mail/SpamAssassin/ArchiveIterator.pm.orig	2006-08-29 17:16:47 +0200
++++ lib/Mail/SpamAssassin/ArchiveIterator.pm	2006-10-02 08:16:59 +0200
+@@ -1141,7 +1141,7 @@
+ 	  }
+ 
+           $self->bump_scan_progress();
+-	  $info->{"$file.$offset"} = Mail::SpamAssassin::Util::receive_date($header);
++	  $info->{$offset} = Mail::SpamAssassin::Util::receive_date($header);
+ 
+ 	  # go onto the next message
+ 	  seek(INPUT, $offset + $size, 0);
+Index: lib/Mail/SpamAssassin/Constants.pm
+--- lib/Mail/SpamAssassin/Constants.pm.orig	2006-08-29 17:16:47 +0200
++++ lib/Mail/SpamAssassin/Constants.pm	2006-10-02 08:16:59 +0200
+@@ -265,7 +265,7 @@
+ 
+ # regular expression that matches message separators in The University of
+ # Washington's MBX mailbox format
+-use constant MBX_SEPARATOR => qr/([\s|\d]\d-[a-zA-Z]{3}-\d{4}\s\d{2}:\d{2}:\d{2}.*),(\d+);([\da-f]{12})-(\w{8})/;
++use constant MBX_SEPARATOR => qr/^([\s|\d]\d-[a-zA-Z]{3}-\d{4}\s\d{2}:\d{2}:\d{2}.*),(\d+);([\da-f]{12})-(\w{8})\r?$/;
+ # $1 = datestamp (str)
+ # $2 = size of message in bytes (int)
+ # $3 = message status - binary (hex)
