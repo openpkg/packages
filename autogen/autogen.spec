@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      5.8.4
-Release:      20060923
+Release:      20061002
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog autogen = {
-        comment   = "rse: 5.8.5 segfaults at build-time under at least FreeBSD"
+        comment   = "rse: 5.8.6 segfaults at build-time under at least FreeBSD"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/autogen/
         regex     = autogen-(__VER__)\.tar\.gz
