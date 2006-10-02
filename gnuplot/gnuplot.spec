@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      4.0.0
-Release:      20060924
+Release:      20061002
 
 #   package options
 %option       with_x11 no
@@ -65,7 +65,7 @@ AutoReqProv:  no
     prog gnuplot = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/gnuplot/
-        regex     = gnuplot-(__VER__)\.tar\.gz
+        regex     = gnuplot-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
