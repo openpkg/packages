@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_major 0.53
-%define       V_minor 0.0
+%define       V_opkg   0.54
+%define       V_dist   0.54-1
+%define       V_subdir 0.54
 
 #   package information
 Name:         data-isocodes
@@ -36,11 +37,11 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Data
 License:      Open Source
-Version:      %{V_major}.%{V_minor}
-Release:      20060828
+Version:      %{V_opkg}
+Release:      20061002
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_major}.orig.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,13 +61,13 @@ AutoReqProv:  no
 
 %track
     prog data-isocodes = {
-        version   = %{V_major}
+        version   = %{V_dist}
         url       = http://ftp.debian.org/debian/pool/main/i/iso-codes/
         regex     = iso-codes_(__VER__)(\.orig)?\.tar\.gz
     }
 
 %prep
-    %setup -q -n iso-codes-%{V_major}
+    %setup -q -n iso-codes-%{V_subdir}
 
 %build
     ( cd iso_3166
