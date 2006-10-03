@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.8.6p4
-%define       V_dist   2.8.6pre.4
+%define       V_opkg   2.8.6p5
+%define       V_dist   2.8.6pre.5
 %define       V_subdir 2-8-6
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060919
+Release:      20061003
 
 #   list of sources
 Source0:      http://lynx.isc.org/current/lynx%{V_dist}.tar.bz2
