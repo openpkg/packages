@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_opkg   0.54
-%define       V_dist   0.54-1
-%define       V_subdir 0.54
+%define       V_opkg   0.55
+%define       V_dist   0.55-1
+%define       V_subdir 0.55
 
 #   package information
 Name:         data-isocodes
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20061002
+Release:      20061003
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.tar.gz
