@@ -25,15 +25,15 @@
 #   package information
 Name:         asn1c
 Summary:      ASN.1 Compiler
-URL:          http://www.asn1c.org/
+URL:          http://lionet.info/asn1c/
 Vendor:       Lev Walkin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
 Group:        CompilerCompiler
-License:      MIT-style
+License:      BSD-style
 Version:      0.9.21
-Release:      20060923
+Release:      20061003
 
 #   list of sources
 Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz
