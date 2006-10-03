@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      2.0.7
-Release:      20060924
+Release:      20061003
 
 #   package options
 %option       with_optimize no
@@ -41,6 +41,7 @@ Release:      20060924
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/pth/pth-%{version}.tar.gz
+Patch0:       pth.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
