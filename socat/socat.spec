@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060714
+Release:      20061003
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
@@ -68,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
