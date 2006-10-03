@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Debugging
 License:      BSD
 Version:      4.77
-Release:      20060924
+Release:      20061003
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -84,9 +84,10 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man8
     ( cd lsof_%{version}_src
-      %{l_shtool} install -c -s lsof $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c lsof $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c lsof.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     ) || exit $?
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/lsof >/dev/null 2>&1 || true
     setgid=""
     case "%{l_platform -t}" in
         *-freebsd* ) setgid="kmem" ;;
