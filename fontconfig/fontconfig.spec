@@ -33,10 +33,11 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.1
-Release:      20060925
+Release:      20061003
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
+Patch0:       fontconfig.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,25 +65,19 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     x11inc=`%{l_rc} --query x11_incdir`
     x11lib=`%{l_rc} --query x11_libdir`
-
-    #   make configure look only in our path
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         -e "s;/usr/X11R6/lib/X11;$x11lib/X11;g" \
         -e 's;/usr/X11/lib/X11;;g' \
         -e 's;/usr/lib/X11;;g' \
         configure
-
-    #   add iconv, freetype and expat dependencies
-    %{l_shtool} subst \
-        -e '/^Libs:/s;$; -liconv -lfreetype -lexpat;' \
-        fontconfig.pc.in
-
-    echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}' >config.cache
+    ( echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}'
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -91,6 +86,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-x \
         --x-includes=$x11inc \
         --x-libraries=$x11lib \
