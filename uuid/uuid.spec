@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.5.1
-Release:      20060924
+Release:      20061003
 
 #   package options
 %option       with_dce   no
@@ -100,6 +100,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
