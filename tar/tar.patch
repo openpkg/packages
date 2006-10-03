@@ -1,3 +1,25 @@
+Index: lib/argp-help.c
+--- lib/argp-help.c.orig	2004-10-04 11:36:16 +0200
++++ lib/argp-help.c	2006-10-03 19:53:59 +0200
+@@ -532,8 +532,7 @@
+   return val;
+ }
+ 
+-static inline int
+-__attribute__ ((always_inline))
++static int
+ hol_entry_long_iterate (const struct hol_entry *entry,
+ 			int (*func)(const struct argp_option *opt,
+ 				    const struct argp_option *real,
+@@ -557,7 +556,7 @@
+ }
+ 
+ /* Iterator that returns true for the first short option.  */
+-static inline int
++static int
+ until_short (const struct argp_option *opt, const struct argp_option *real,
+ 	     const char *domain, void *cookie)
+ {
 Index: src/incremen.c
 --- src/incremen.c.orig	2004-09-06 13:30:42 +0200
 +++ src/incremen.c	2004-12-20 19:55:06 +0100
