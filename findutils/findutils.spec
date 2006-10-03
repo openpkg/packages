@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      4.2.28
-Release:      20060924
+Release:      20061003
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     SORT="%{l_prefix}/bin/gsort" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/findutils \
