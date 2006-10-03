@@ -34,7 +34,7 @@
 %define       V_time_modules       2006.0814
 %define       V_time_tai64         2.11
 %define       V_datetime           0.34
-%define       V_datetime_timezone  0.48
+%define       V_datetime_timezone  0.49
 
 #   package information
 Name:         perl-time
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060929
+Release:      20061003
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
