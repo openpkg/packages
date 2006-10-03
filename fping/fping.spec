@@ -37,10 +37,11 @@ Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20060924
+Release:      20061003
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
+Patch0:       fping.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n fping-%{V_real}
+    %patch -p0
     touch configure
 
 %build
