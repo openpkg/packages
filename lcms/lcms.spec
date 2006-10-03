@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.15
-Release:      20050925
+Version:      1.16b
+Release:      20061003
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
-Patch0:       lcms.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n lcms-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
