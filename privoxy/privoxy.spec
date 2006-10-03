@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.0.3
-Release:      20060825
+Release:      20061003
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
@@ -79,7 +79,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/privoxy \
+        --datarootdir=%{l_prefix} \
         --datadir=%{l_prefix}/share/privoxy \
+        --mandir=%{l_prefix}/man \
         --localstatedir=%{l_prefix}/var/privoxy \
         --with-user=%{l_rusr} \
         --with-group=%{l_rgrp}
@@ -90,6 +92,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        datarootdir=$RPM_BUILD_ROOT%{l_prefix} \
+        datadir=$RPM_BUILD_ROOT%{l_prefix}/share/privoxy \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
+        localstatedir=$RPM_BUILD_ROOT%{l_prefix}/var/privoxy \
+        MAN_DIR=$RPM_BUILD_ROOT%{l_prefix}/man \
         CONF_BASE=$RPM_BUILD_ROOT%{l_prefix}/etc/privoxy \
         SHARE_DEST=$RPM_BUILD_ROOT%{l_prefix}/share/privoxy \
         VAR_DEST=$RPM_BUILD_ROOT%{l_prefix}/var/privoxy
