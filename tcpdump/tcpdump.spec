@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      3.9.5
-Release:      20060924
+Release:      20061003
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -73,6 +73,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-crypto
     %{l_make} %{l_mflags -O}
 
