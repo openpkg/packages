@@ -1,30 +1,6 @@
-diff -Nau parse.c.orig parse.c
---- parse.c.orig	Fri Nov  7 10:55:19 2003
-+++ parse.c	Fri Nov  7 11:37:53 2003
-@@ -1239,7 +1239,7 @@
- 
-       return pkg;
-     }
--  else
-+  else if (strncmp (name, "gnome", strlen("gnome")) == 0)
-     {
-       /* Check for the module in gnome-config */
-       char *output;
-@@ -1337,6 +1337,11 @@
-       g_free (output);
- 
-       return pkg;
-+    }
-+  else
-+    {
-+      g_free (pkg);
-+      return NULL;
-     }
- #endif
- }
 Index: main.c
---- main.c.orig	2005-10-16 20:04:50 +0200
-+++ main.c	2005-10-24 15:13:44 +0200
+--- main.c.orig	2006-08-16 19:54:56 +0200
++++ main.c	2006-10-03 16:21:58 +0200
 @@ -182,7 +182,8 @@
    int want_I_cflags = 0;
    int want_other_cflags = 0;
@@ -46,9 +22,9 @@ Index: main.c
      { "short-errors", 0, POPT_ARG_NONE, &want_short_errors, 0,
        "print short errors" },
      { "libs-only-l", 0, POPT_ARG_NONE, &want_l_libs, 0,
-@@ -621,6 +624,17 @@
-       need_newline = TRUE;
-     }
+@@ -415,6 +418,17 @@
+   else
+     debug_spew ("Error printing disabled\n");
  
 +  /*************************************************************************
 +  * if user explicitly specified only --static,              then recurse. *
@@ -61,6 +37,29 @@ Index: main.c
 +  if (!want_static_lib_list && !want_shared_lib_list)
 +    want_static_lib_list = ENABLE_INDIRECT_DEPS;
 +
-   if (want_l_libs)
+   if (want_static_lib_list)
+     enable_private_libs();
+   else
+Index: parse.c
+--- parse.c.orig	2006-08-16 20:45:45 +0200
++++ parse.c	2006-10-03 16:17:58 +0200
+@@ -1394,7 +1394,7 @@
+ 
+       return pkg;
+     }
+-  else
++  else if (strncmp (name, "gnome", strlen("gnome")) == 0)
      {
-       char *str = packages_get_l_libs (packages);
+       /* Check for the module in gnome-config */
+       char *output;
+@@ -1493,5 +1493,10 @@
+ 
+       return pkg;
+     }
++  else
++    {
++      g_free (pkg);
++      return NULL;
++    }
+ #endif
+ }

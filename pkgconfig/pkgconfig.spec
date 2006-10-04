@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.21
-Release:      20060924
+Release:      20061004
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e 's;-Wall;;' \
         configure glib-*/configure
 
 %build
