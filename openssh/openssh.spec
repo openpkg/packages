@@ -26,7 +26,7 @@
 %define       V_base        4.4
 %define       V_portable    p1
 %define       V_watchdog    4.4p1
-%define       V_ldap_base   4.3p1
+%define       V_ldap_base   4.4p1
 %define       V_ldap_vers   0.3.7
 %define       V_connect     1.96
 %define       V_hpn         4.3p2-hpn12
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20061001
+Release:      20061004
 
 #   package options
 %option       with_fsl          yes
@@ -75,7 +75,7 @@ Patch0:       openssh.patch
 Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
-Patch4:       http://www.opendarwin.org/projects/openssh-lpk/files/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
+Patch4:       http://dev.inversepath.com/openssh-lpk/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
 Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{V_hpn}.diff.gz
@@ -142,7 +142,7 @@ AutoReqProv:  no
     }
     prog openssh:ldap = {
         version   = %{V_ldap_base}-%{V_ldap_vers}
-        url       = http://www.opendarwin.org/projects/openssh-lpk/
+        url       = http://dev.inversepath.com/openssh-lpk/
         regex     = openssh-lpk-(__VER__)\.patch
     }
     prog openssh:hpn = {
