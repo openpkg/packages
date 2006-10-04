@@ -38,7 +38,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20060923
+Release:      20061004
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
@@ -141,10 +141,15 @@ AutoReqProv:  no
 
     #   build IRC challenge/response client
     ( cd ratbox-respond-%{V_respond}/ratbox-respond
+      libs=""
+      case "%{l_platform -t}" in
+          *-sunos* ) libs="-lnsl -lsocket" ;;
+      esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="$libs" \
       ./configure \
           --prefix=%{l_prefix} \
           --enable-openssl=%{l_prefix}
