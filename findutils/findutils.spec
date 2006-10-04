@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      4.2.28
-Release:      20061003
+Release:      20061004
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/findutils \
+        --datarootdir=%{l_prefix} \
         --localstatedir=%{l_prefix}/var/findutils \
         --disable-largefile \
         --disable-nls
