@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.5.4
-Release:      20060827
+Release:      20061004
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/source/lftp/lftp-%{version}.tar.bz2
@@ -74,7 +74,6 @@ AutoReqProv:  no
     ./configure \
         --srcdir=$srcdir \
         --prefix=%{l_prefix} \
-        --datarootdir=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lftp \
         --without-included-readline \
@@ -88,7 +87,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/liblftp*
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/lftp/*'
 
