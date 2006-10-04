@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.3.1
-Release:      20060603
+Version:      2.4.0
+Release:      20061004
 
 #   package options
 %option       with_x11  yes
