@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      0.9.21
-Release:      20061003
+Release:      20061004
 
 #   list of sources
 Source0:      http://lionet.info/soft/asn1c-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog asn1c = {
         version   = %{version}
-        url       = http://lionet.info/asn1c/
+        url       = http://lionet.info/asn1c/download.html
         regex     = asn1c-(__VER__)\.tar\.gz
     }
 
