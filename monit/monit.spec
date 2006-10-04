@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      4.8.1
-Release:      20060923
+Release:      20061004
 
 #   package options
 %option       with_fsl   yes
@@ -103,6 +103,7 @@ AutoReqProv:  no
     piddir="%{l_prefix}/var/monit" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_ssl}" == "yes"
         --with-ssl \
         --with-ssl-dir=%{l_prefix}

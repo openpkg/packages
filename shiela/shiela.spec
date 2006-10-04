@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.7
-Release:      20060725
+Release:      20061004
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
 %build
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-perl=%{l_prefix}/bin/perl \
         --with-cvs=%{l_prefix}/bin/cvs
     %{l_make} %{l_mflags -O}
