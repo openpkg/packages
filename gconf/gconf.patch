@@ -1,7 +1,25 @@
 Index: backends/Makefile.in
---- backends/Makefile.in.orig	2004-09-14 21:36:46 +0200
-+++ backends/Makefile.in	2004-10-11 14:23:31 +0200
-@@ -256,7 +256,7 @@
+--- backends/Makefile.in.orig	2006-10-05 14:48:26 +0200
++++ backends/Makefile.in	2006-10-05 22:10:03 +0200
+@@ -257,14 +257,14 @@
+ 
+ xml_test_SOURCES = xml-test.c
+ xml_test_LDADD = \
+-	$(DEPENDENT_WITH_XML_LIBS) \
+ 	$(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la \
+-	libgconfbackend-oldxml.la
++	libgconfbackend-oldxml.la \
++	$(DEPENDENT_WITH_XML_LIBS)
+ 
+ 
+ bin_PROGRAMS = gconf-merge-tree
+ gconf_merge_tree_SOURCES = gconf-merge-tree.c
+-gconf_merge_tree_LDADD = $(DEPENDENT_LIBS) $(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la
++gconf_merge_tree_LDADD = $(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la $(DEPENDENT_LIBS)
+ 
+ @LDAP_SUPPORT_TRUE@libgconfbackend_evoldap_la_SOURCES = evoldap-backend.c
+ @LDAP_SUPPORT_TRUE@libgconfbackend_evoldap_la_LDFLAGS = -avoid-version -module -no-undefined
+@@ -319,13 +319,13 @@
  gconf_merge_tree_OBJECTS = $(am_gconf_merge_tree_OBJECTS)
  gconf_merge_tree_DEPENDENCIES = \
  	$(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la
@@ -10,10 +28,52 @@ Index: backends/Makefile.in
  am_xml_test_OBJECTS = xml-test.$(OBJEXT)
  xml_test_OBJECTS = $(am_xml_test_OBJECTS)
  xml_test_DEPENDENCIES = \
+ 	$(top_builddir)/gconf/libgconf-$(MAJOR_VERSION).la \
+ 	libgconfbackend-oldxml.la
+-xml_test_LDFLAGS =
++xml_test_LDFLAGS = -static
+ 
+ DEFAULT_INCLUDES =  -I. -I$(srcdir) -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/depcomp
 Index: gconf/Makefile.in
---- gconf/Makefile.in.orig	2004-09-14 21:36:47 +0200
-+++ gconf/Makefile.in	2004-10-11 14:23:43 +0200
-@@ -330,7 +330,7 @@
+--- gconf/Makefile.in.orig	2006-10-05 14:54:51 +0200
++++ gconf/Makefile.in	2006-10-05 22:07:26 +0200
+@@ -291,7 +291,7 @@
+ 	gconfd.c
+ 
+ 
+-gconfd_2_LDADD = $(EFENCE) $(INTLLIBS) $(DEPENDENT_LIBS) libgconf-$(MAJOR_VERSION).la
++gconfd_2_LDADD = libgconf-$(MAJOR_VERSION).la $(EFENCE) $(INTLLIBS) $(DEPENDENT_LIBS)
+ 
+ 
+ # gconf_testclient_SOURCES = \
+@@ -302,13 +302,13 @@
+ 	gconftool.c
+ 
+ 
+-gconftool_2_LDADD = $(EFENCE) $(INTLLIBS) $(DEPENDENT_WITH_XML_LIBS) libgconf-$(MAJOR_VERSION).la
++gconftool_2_LDADD =  libgconf-$(MAJOR_VERSION).la $(EFENCE) $(INTLLIBS) $(DEPENDENT_WITH_XML_LIBS)
+ 
+ gconf_sanity_check_2_SOURCES = \
+ 	gconf-sanity-check.c
+ 
+ 
+-gconf_sanity_check_2_LDADD = $(EFENCE) $(INTLLIBS) $(DEPENDENT_WITH_XML_AND_GTK_LIBS) libgconf-$(MAJOR_VERSION).la
++gconf_sanity_check_2_LDADD = libgconf-$(MAJOR_VERSION).la $(EFENCE) $(INTLLIBS) $(DEPENDENT_WITH_XML_AND_GTK_LIBS)
+ 
+ @OS_WIN32_TRUE@WIN32_SOURCECODE = dllmain.c
+ 
+@@ -368,15 +368,15 @@
+ am_gconf_sanity_check_2_OBJECTS = gconf-sanity-check.$(OBJEXT)
+ gconf_sanity_check_2_OBJECTS = $(am_gconf_sanity_check_2_OBJECTS)
+ gconf_sanity_check_2_DEPENDENCIES = libgconf-$(MAJOR_VERSION).la
+-gconf_sanity_check_2_LDFLAGS =
++gconf_sanity_check_2_LDFLAGS = -static
+ am_gconfd_2_OBJECTS = gconf-database.$(OBJEXT) gconfd.$(OBJEXT)
+ gconfd_2_OBJECTS = $(am_gconfd_2_OBJECTS)
+ gconfd_2_DEPENDENCIES = libgconf-$(MAJOR_VERSION).la
+-gconfd_2_LDFLAGS =
++gconfd_2_LDFLAGS = -static
  am_gconftool_2_OBJECTS = gconftool.$(OBJEXT)
  gconftool_2_OBJECTS = $(am_gconftool_2_OBJECTS)
  gconftool_2_DEPENDENCIES = libgconf-$(MAJOR_VERSION).la
