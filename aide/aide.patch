@@ -1,19 +1,6 @@
-Index: include/util.h
---- include/util.h.orig	2006-01-22 13:00:55 +0100
-+++ include/util.h	2006-02-19 11:25:47 +0100
-@@ -57,7 +57,9 @@
- 
- void init_sighandler(void);
- 
-+#if !defined(__FreeBSD__)
- char* strnstr(char* haystack,char* needle,int n);
-+#endif
- 
- int syslog_facility_lookup(char *);
- 
 Index: src/snprintf.c
 --- src/snprintf.c.orig	2005-04-06 12:16:30 +0200
-+++ src/snprintf.c	2006-02-19 11:23:54 +0100
++++ src/snprintf.c	2006-10-05 21:57:44 +0200
 @@ -410,10 +410,10 @@
  
  /* declarations */
@@ -29,22 +16,3 @@ Index: src/snprintf.c
  
  #if defined(NEED_ASPRINTF)
  int asprintf(char **ptr, const char *fmt, /*args*/ ...) {
-Index: src/util.c
---- src/util.c.orig	2006-02-09 12:45:43 +0100
-+++ src/util.c	2006-02-19 11:26:12 +0100
-@@ -363,6 +363,7 @@
-    needle has to be NULL terminated. NULL in needle is not used in compare.
-    NULLs in haystack are ignored.
- */
-+#if !defined(__FreeBSD__)
- char* strnstr(char* haystack,char* needle,int n)
- {
-   char* h=haystack;
-@@ -393,6 +394,7 @@
-   /* If we get this far no match was found so we return NULL */
-   return NULL;
- }
-+#endif
- 
- /* Lookup syslog facilities by name */
- int syslog_facility_lookup(char *s)
