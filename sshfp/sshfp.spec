@@ -52,9 +52,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    SSHFP is a small utility for generating RFC44XX compliant Secure
+    SSHFP is a small utility for generating RFC4255 compliant Secure
     Shell (SSH) FingerPrint (FP) Resource Records (RR) for the Domain
-    Name System (DNS).
+    Name System (DNS) based on the SSH public keys stored in a
+    "known_hosts" file or SSH public keys which can be obtained by using
+    ssh-keyscan(1). If the DNS server of a DNS zone allows zone tranfers
+    (AXFR), an entire zone can be processed for all its A records.
 
 %track
     prog sshfp = {
