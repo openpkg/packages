@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: uses OSSP fsl but provides no fsl.inetutils
-
 #   package information
 Name:         inetutils
 Summary:      GNU Internet Utilities
@@ -35,18 +33,13 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20060331
+Release:      20061006
 
 #   package options
-%option       with_fsl     yes
 %option       with_legacy  no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
-Source1:      setenv.h
-Source2:      setenv.c
-Source3:      unsetenv.h
-Source4:      unsetenv.c
 Patch0:       inetutils.patch
 
 #   build information
@@ -54,19 +47,14 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-%if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
-%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     The GNU Internet Utilities are a collection of common network
-    programs.
-
-    Please note that specific to this OpenPKG version only a subset of
-    the original GNU Internet Utilities is provided.
+    programs. Please note that specific to this OpenPKG version only a
+    subset of the original GNU Internet Utilities is provided. Mainly we
+    provide networking clients only.
 
 %track
     prog inetutils = {
@@ -78,17 +66,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    cp -f %{SOURCE setenv.c} libinetutils/
-    cp -f %{SOURCE setenv.h} libinetutils/
-    cp -f %{SOURCE unsetenv.c} libinetutils/
-    cp -f %{SOURCE unsetenv.h} libinetutils/
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --program-prefix=g \
@@ -123,7 +106,8 @@ AutoReqProv:  no
         done
     done
 %endif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
         '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/gping' \
         '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/grcp' \
         '%attr(4711,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/grlogin' \
