@@ -66,7 +66,6 @@
 %define       V_string_divert            0.96
 %define       V_test                     1.25
 %define       V_test_harness             2.62
-%define       V_test_inline              2.002
 %define       V_test_manifest            1.14
 %define       V_test_simple              0.64
 %define       V_universal_moniker        0.08
@@ -105,78 +104,77 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060929
+Release:      20061006
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
-Source1:      http://www.cpan.org/modules/by-module/Test/Test-Inline-%{V_test_inline}.tar.gz
-Source2:      http://www.cpan.org/modules/by-module/Test/Test-Harness-%{V_test_harness}.tar.gz
-Source3:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Attribute/Attribute-Handlers-%{V_attribute_handlers}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/Attribute/Params-Validate-%{V_params_validate}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Class/Class-Container-%{V_class_container}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Class/Class-Data-Inheritable-%{V_class_data_inheritable}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Class/Class-Factory-%{V_class_factory}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Class/Class-Factory-Util-%{V_class_factory_util}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/Class/Class-MakeMethods-%{V_class_makemethods}.tar.gz
-Source12:     http://www.cpan.org/modules/by-module/Class/Class-MethodMaker-%{V_class_methodmaker}.tar.gz
-Source13:     http://www.cpan.org/modules/by-module/Class/Class-XPath-%{V_class_xpath}.tar.gz
-Source14:     http://www.cpan.org/modules/by-module/Data/Data-Locations-%{V_data_locations}.tar.gz
-Source15:     http://www.cpan.org/modules/by-module/Class/Class-ReturnValue-%{V_class_returnvalue}.tar.gz
-Source16:     http://www.cpan.org/modules/by-module/Exception/Exception-Class-%{V_exception_class}.tar.gz
-Source17:     http://www.cpan.org/modules/by-module/Object/Object-Realize-Later-%{V_object_realize_later}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/Object/Object-MultiType-%{V_object_multitype}.tar.gz
-Source19:     http://www.cpan.org/modules/by-module/Object/Object-Lexical-%{V_object_lexical}.tar.gz
-Source20:     http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/Startup-%{V_startup}.tar.gz
-Source21:     http://www.cpan.org/modules/by-module/String/String-Divert-%{V_string_divert}.tar.gz
-Source22:     http://www.cpan.org/modules/by-module/Test/Test-Simple-%{V_test_simple}.tar.gz
-Source23:     http://www.cpan.org/modules/by-module/Test/Test-Manifest-%{V_test_manifest}.tar.gz
-Source24:     http://www.cpan.org/modules/by-module/Geography/Geography-Countries-%{V_geography_countries}.tar.gz
-Source25:     http://www.cpan.org/modules/by-module/Data/Data-Swap-%{V_data_swap}.tar.gz
-Source26:     http://www.cpan.org/modules/by-module/Class/Class-Autouse-%{V_class_autouse}.tar.gz
-Source27:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-%{V_class_accessor}.tar.gz
-Source28:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Assert-%{V_class_accessor_assert}.tar.gz
-Source29:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Chained-%{V_class_accessor_chained}.tar.gz
-Source30:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Lvalue-%{V_class_accessor_lvalue}.tar.gz
-Source31:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Ref-%{V_class_accessor_ref}.tar.gz
-Source32:     http://www.cpan.org/modules/by-module/Class/Class-ArrayObjects-%{V_class_arrayobjects}.tar.gz
-Source33:     http://www.cpan.org/modules/by-module/Class/Class-Contract-%{V_class_contract}.tar.gz
-Source34:     http://www.cpan.org/modules/by-module/Class/Class-Declare-%{V_class_declare}.tar.gz
-Source35:     http://www.cpan.org/modules/by-module/Class/Class-Declare-Attributes-%{V_class_declare_attributes}.tar.gz
-Source36:     http://www.cpan.org/modules/by-module/Class/Class-Trigger-%{V_class_trigger}.tar.gz
-Source37:     http://www.cpan.org/modules/by-module/Class/Class-WhiteHole-%{V_class_whitehole}.tar.gz
-Source38:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-moniker-%{V_universal_moniker}.tar.gz
-Source39:     http://www.cpan.org/modules/by-module/fields/fields-aliased-%{V_fields_aliased}.tar.gz
-Source40:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Bind-%{V_regexp_bind}.tar.gz
-Source41:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Common-%{V_regexp_common}.tar.gz
-Source42:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Copy-%{V_regexp_copy}.tar.gz
-Source43:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Extended-%{V_regexp_extended}.tar.gz
-Source44:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Keep-%{V_regexp_keep}.tar.gz
-Source45:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Parser-%{V_regexp_parser}.tar.gz
-Source46:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
-Source47:     http://www.cpan.org/authors/id/A/AW/AWWAIID/Contize-%{V_contize}.tar.gz
-Source48:     http://www.cpan.org/modules/by-module/Data/Data-Flow-%{V_data_flow}.tar.gz
-Source49:     http://www.cpan.org/modules/by-module/Data/Data-Table-%{V_data_table}.tar.gz
-Source50:     http://www.cpan.org/authors/id/M/MJ/MJD/Memoize-%{V_memoize}.tar.gz
-Source51:     http://www.cpan.org/modules/by-module/Data/Data-Compare-%{V_data_compare}.tar.gz
-Source52:     http://www.cpan.org/modules/by-module/Data/Data-Dumper-Simple-%{V_data_dumper_simple}.tar.gz
-Source53:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Path-Class-%{V_path_class}.tar.gz
-Source54:     http://www.cpan.org/modules/by-module/AnyData/AnyData-%{V_anydata}.tar.gz
-Source55:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.tar.gz
-Source56:     http://www.cpan.org/modules/by-module/Data/Data-Hierarchy-%{V_data_hierarchy}.tar.gz
-Source57:     http://www.cpan.org/modules/by-module/Clone/Clone-%{V_clone}.tar.gz
-Source58:     http://www.cpan.org/modules/by-module/Clone/Clone-PP-%{V_clone_pp}.tar.gz
-Source59:     http://www.cpan.org/modules/by-module/Data/Data-Page-%{V_data_page}.tar.gz
-Source60:     http://www.cpan.org/modules/by-module/Data/Data-Page-Pageset-%{V_data_page_pageset}.tar.gz
-Source61:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
-Source62:     http://www.cpan.org/authors/id/R/RO/ROBIN/Want-%{V_want}.tar.gz
-Source63:     http://www.cpan.org/modules/by-module/Class/Class-ErrorHandler-%{V_class_errorhandler}.tar.gz
-Source64:     http://www.cpan.org/modules/by-module/Class/Class-Singleton-%{V_class_singleton}.tar.gz
-Source65:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-require-%{V_universal_require}.tar.gz
-Source66:     http://www.cpan.org/modules/by-module/Class/Class-InsideOut-%{V_class_insideout}.tar.gz
-Source67:     http://www.cpan.org/modules/by-module/Class/Class-Trait-%{V_class_trait}.tar.gz
-Source68:     http://www.cpan.org/modules/by-module/Hash/Hash-Merge-%{V_hash_merge}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Test/Test-Harness-%{V_test_harness}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Alias/Alias-%{V_alias}.tar.gz
+Source3:      http://www.cpan.org/modules/by-module/Attribute/Attribute-Handlers-%{V_attribute_handlers}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/Attribute/Params-Validate-%{V_params_validate}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Class/Class-Container-%{V_class_container}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Class/Class-Data-Inheritable-%{V_class_data_inheritable}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Class/Class-Factory-%{V_class_factory}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Class/Class-Factory-Util-%{V_class_factory_util}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Class/Class-Loader-%{V_class_loader}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Class/Class-MakeMethods-%{V_class_makemethods}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/Class/Class-MethodMaker-%{V_class_methodmaker}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/Class/Class-XPath-%{V_class_xpath}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Data/Data-Locations-%{V_data_locations}.tar.gz
+Source14:     http://www.cpan.org/modules/by-module/Class/Class-ReturnValue-%{V_class_returnvalue}.tar.gz
+Source15:     http://www.cpan.org/modules/by-module/Exception/Exception-Class-%{V_exception_class}.tar.gz
+Source16:     http://www.cpan.org/modules/by-module/Object/Object-Realize-Later-%{V_object_realize_later}.tar.gz
+Source17:     http://www.cpan.org/modules/by-module/Object/Object-MultiType-%{V_object_multitype}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/Object/Object-Lexical-%{V_object_lexical}.tar.gz
+Source19:     http://www.cpan.org/authors/id/M/MS/MSCHWARTZ/Startup-%{V_startup}.tar.gz
+Source20:     http://www.cpan.org/modules/by-module/String/String-Divert-%{V_string_divert}.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Test/Test-Simple-%{V_test_simple}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/Test/Test-Manifest-%{V_test_manifest}.tar.gz
+Source23:     http://www.cpan.org/modules/by-module/Geography/Geography-Countries-%{V_geography_countries}.tar.gz
+Source24:     http://www.cpan.org/modules/by-module/Data/Data-Swap-%{V_data_swap}.tar.gz
+Source25:     http://www.cpan.org/modules/by-module/Class/Class-Autouse-%{V_class_autouse}.tar.gz
+Source26:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-%{V_class_accessor}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Assert-%{V_class_accessor_assert}.tar.gz
+Source28:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Chained-%{V_class_accessor_chained}.tar.gz
+Source29:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Lvalue-%{V_class_accessor_lvalue}.tar.gz
+Source30:     http://www.cpan.org/modules/by-module/Class/Class-Accessor-Ref-%{V_class_accessor_ref}.tar.gz
+Source31:     http://www.cpan.org/modules/by-module/Class/Class-ArrayObjects-%{V_class_arrayobjects}.tar.gz
+Source32:     http://www.cpan.org/modules/by-module/Class/Class-Contract-%{V_class_contract}.tar.gz
+Source33:     http://www.cpan.org/modules/by-module/Class/Class-Declare-%{V_class_declare}.tar.gz
+Source34:     http://www.cpan.org/modules/by-module/Class/Class-Declare-Attributes-%{V_class_declare_attributes}.tar.gz
+Source35:     http://www.cpan.org/modules/by-module/Class/Class-Trigger-%{V_class_trigger}.tar.gz
+Source36:     http://www.cpan.org/modules/by-module/Class/Class-WhiteHole-%{V_class_whitehole}.tar.gz
+Source37:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-moniker-%{V_universal_moniker}.tar.gz
+Source38:     http://www.cpan.org/modules/by-module/fields/fields-aliased-%{V_fields_aliased}.tar.gz
+Source39:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Bind-%{V_regexp_bind}.tar.gz
+Source40:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Common-%{V_regexp_common}.tar.gz
+Source41:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Copy-%{V_regexp_copy}.tar.gz
+Source42:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Extended-%{V_regexp_extended}.tar.gz
+Source43:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Keep-%{V_regexp_keep}.tar.gz
+Source44:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Parser-%{V_regexp_parser}.tar.gz
+Source45:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
+Source46:     http://www.cpan.org/authors/id/A/AW/AWWAIID/Contize-%{V_contize}.tar.gz
+Source47:     http://www.cpan.org/modules/by-module/Data/Data-Flow-%{V_data_flow}.tar.gz
+Source48:     http://www.cpan.org/modules/by-module/Data/Data-Table-%{V_data_table}.tar.gz
+Source49:     http://www.cpan.org/authors/id/M/MJ/MJD/Memoize-%{V_memoize}.tar.gz
+Source50:     http://www.cpan.org/modules/by-module/Data/Data-Compare-%{V_data_compare}.tar.gz
+Source51:     http://www.cpan.org/modules/by-module/Data/Data-Dumper-Simple-%{V_data_dumper_simple}.tar.gz
+Source52:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Path-Class-%{V_path_class}.tar.gz
+Source53:     http://www.cpan.org/modules/by-module/AnyData/AnyData-%{V_anydata}.tar.gz
+Source54:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.tar.gz
+Source55:     http://www.cpan.org/modules/by-module/Data/Data-Hierarchy-%{V_data_hierarchy}.tar.gz
+Source56:     http://www.cpan.org/modules/by-module/Clone/Clone-%{V_clone}.tar.gz
+Source57:     http://www.cpan.org/modules/by-module/Clone/Clone-PP-%{V_clone_pp}.tar.gz
+Source58:     http://www.cpan.org/modules/by-module/Data/Data-Page-%{V_data_page}.tar.gz
+Source59:     http://www.cpan.org/modules/by-module/Data/Data-Page-Pageset-%{V_data_page_pageset}.tar.gz
+Source60:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
+Source61:     http://www.cpan.org/authors/id/R/RO/ROBIN/Want-%{V_want}.tar.gz
+Source62:     http://www.cpan.org/modules/by-module/Class/Class-ErrorHandler-%{V_class_errorhandler}.tar.gz
+Source63:     http://www.cpan.org/modules/by-module/Class/Class-Singleton-%{V_class_singleton}.tar.gz
+Source64:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-require-%{V_universal_require}.tar.gz
+Source65:     http://www.cpan.org/modules/by-module/Class/Class-InsideOut-%{V_class_insideout}.tar.gz
+Source66:     http://www.cpan.org/modules/by-module/Class/Class-Trait-%{V_class_trait}.tar.gz
+Source67:     http://www.cpan.org/modules/by-module/Hash/Hash-Merge-%{V_hash_merge}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -232,7 +230,6 @@ AutoReqProv:  no
     - String::Divert (%{V_string_divert})
     - Test (%{V_test})
     - Test::Harness (%{V_test_harness})
-    - Test::Inline (%{V_test_inline})
     - Test::Manifest (%{V_test_manifest})
     - Test::Simple (%{V_test_simple})
     - UNIVERSAL::moniker (%{V_universal_moniker})
@@ -459,13 +456,6 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Test/
         regex     = Test-Harness-(__VER__)\.tar\.gz
     }
-    prog perl-util:Test-Inline = {
-        disabled
-        comment   = "thl: inline 2.100 calls for Test::ClassAPI, File::Slurp, File::Find::Rule, File::Flat, Algorithm::Dependency and Config::Tiny"
-        version   = %{V_test_inline}
-        url       = http://www.cpan.org/modules/by-module/Test/
-        regex     = Test-Inline-(__VER__)\.tar\.gz
-    }
     prog perl-util:Test-Manifest = {
         version   = %{V_test_manifest}
         url       = http://www.cpan.org/modules/by-module/Test/
@@ -676,7 +666,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 65
     %setup -q -T -D -a 66
     %setup -q -T -D -a 67
-    %setup -q -T -D -a 68
 
 %build
 
@@ -751,7 +740,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE65} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE66} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
