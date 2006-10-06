@@ -43,14 +43,14 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060923
+Release:      20061006
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_convert_asn1}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Convert/Convert-BER-%{V_convert_ber}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Convert/Convert-EBCDIC-%{V_convert_ebcdic}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Convert/Convert-Scalar-%{V_convert_scalar}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/Convert/Convert-Units-%{V_convert_units}.tar.gz
+Source4:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/Convert-Units-%{V_convert_units}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_convert_uulib}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Convert/Convert-TNEF-%{V_convert_tnef}.tar.gz
 
@@ -95,9 +95,9 @@ AutoReqProv:  no
     }
     prog perl-conv:Convert-Units = {
         disabled
-        comment   = "rse: was removed from CPAN?"
+        comment   = "rse: disappeared from CPAN"
         version   = %{V_convert_units}
-        url       = http://www.cpan.org/modules/by-module/Convert/
+        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/
         regex     = Convert-Units-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-UUlib = {
