@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      8.0.0
-Release:      20061005
+Release:      20061006
 
 #   list of sources
 Source0:      http://www.methods.co.nz/asciidoc/asciidoc-%{version}.tar.gz
@@ -64,6 +64,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst -e 's;\r$;;' \
+        *.conf \
+        docbook-xsl/*.{patch,txt,xsl} \
+        filters/*.{conf,py,txt} \
+        stylesheets/*.css
 
 %build
     :
@@ -107,6 +112,10 @@ AutoReqProv:  no
         %{l_tar} cf - $i | %{l_tar} xf - --no-same-permissions \
             -C $RPM_BUILD_ROOT%{l_prefix}/share/asciidoc/
     done
+
+    #   strip installation
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asciidoc/{doc,examples} \
+        >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
