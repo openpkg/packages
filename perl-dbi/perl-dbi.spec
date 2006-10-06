@@ -53,7 +53,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060923
+Release:      20061006
 
 #   package options
 %option       with_dbd_sqlite  yes
@@ -68,7 +68,7 @@ Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/SQL/SQL-Statement-%{V_sql_statement}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/SQL/SQL-Abstract-%{V_sql_abstract}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/SQL/DUNCAND/SQL-Routine-v%{V_sql_routine}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/SQL/SQL-Builder-%{V_sql_builder}.tar.gz
+Source4:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/SQL-Builder-%{V_sql_builder}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/SQL/SQL-Interpolate-%{V_sql_interpolate}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/DBD/DBD-Mock-%{V_dbd_mock}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz
@@ -159,8 +159,10 @@ AutoReqProv:  no
         regex     = SQL-Routine-v(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Builder = {
+        disabled
+        comment   = "rse: disappeared from CPAN"
         version   = %{V_sql_builder}
-        url       = http://www.cpan.org/modules/by-module/SQL/
+        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/
         regex     = SQL-Builder-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Interpolate = {
