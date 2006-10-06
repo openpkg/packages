@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 2.1
-%define       V_minor 7
+%define       V_major 2.3
+%define       V_minor 1
 
 #   package information
 Name:         pari
@@ -37,16 +37,18 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060926
+Release:      20061006
 
 #   list of sources
-Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tgz
+Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gmp, readline, ncurses
+PreReq:       gmp, readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,10 +70,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
-        -e 's;-O3;-O2;g' \
-        -e 's;-D__GNUC__;;g' \
-        Configure
-    %{l_shtool} subst \
         -e 's;^\(install:.*\) install-doc \(.*\);\1 \2;' \
         config/Makefile.SH
     %{l_shtool} subst \
@@ -79,15 +77,15 @@ AutoReqProv:  no
         config/has_exp2.c
 
 %build
-    #   FIXME: mlelstv: doesn't take advantage of asm kernel (broken on Solaris)
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./Configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man/man1 \
         --datadir=%{l_prefix}/share/pari/galdata \
-        --miscdir=%{l_prefix}/share/pari \
-        --host=none \
-        --graphic=none \
+        --with-gmp=%{l_prefix} \
+        --with-readline=%{l_prefix} \
+        --with-ncurses=%{l_prefix} \
         --static
     %{l_make} %{l_mflags -O} gp
 
@@ -97,13 +95,11 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/gp
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/gp-%{V_major} \
        $RPM_BUILD_ROOT%{l_prefix}/bin/gp
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libpari.a
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libpari.a.%{V_major} \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libpari.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/gp.1
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/gp-%{V_major}.1 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man1/gp.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/tex2mail
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/tex2mail.1
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/pari/[A-Z]*
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pari/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
