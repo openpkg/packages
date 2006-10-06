@@ -36,7 +36,7 @@
 %define       V_module_scandeps          0.66
 %define       V_module_build             0.2805
 %define       V_module_corelist          2.09
-%define       V_module_info              0.290
+%define       V_module_info              0.30
 %define       V_module_locate            1.7
 %define       V_module_pluggable         3.1
 %define       V_module_pluggable_ordered 1.5
@@ -56,7 +56,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061005
+Release:      20061006
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -66,7 +66,7 @@ Source3:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-MakeMaker-
 Source4:      http://www.cpan.org/modules/by-module/Module/Module-ScanDeps-%{V_module_scandeps}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Module/Module-Build-%{V_module_build}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Module/Module-CoreList-%{V_module_corelist}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Module/Module-Info-%{V_module_info}.tar.gz
+Source7:      http://www.cpan.org/authors/id/M/MB/MBARBON/Module-Info-%{V_module_info}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Module/Module-Locate-%{V_module_locate}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Class/Class-Inspector-%{V_class_inspector}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Module/Module-Pluggable-%{V_module_pluggable}.tar.gz
@@ -134,10 +134,8 @@ AutoReqProv:  no
         regex     = Module-CoreList-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Info = {
-        disabled
-        comment   = "rse: disappeared from CPAN?"
         version   = %{V_module_info}
-        url       = http://www.cpan.org/modules/by-module/Module/
+        url       = http://www.cpan.org/authors/id/M/MB/MBARBON/
         regex     = Module-Info-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Locate = {
@@ -151,7 +149,7 @@ AutoReqProv:  no
         regex     = Module-Pluggable-(__VER__)\.tar\.gz
     }
     prog perl-module:Module-Pluggable-Ordered = {
-        version   = %{V_module_pluggable}
+        version   = %{V_module_pluggable_ordered}
         url       = http://www.cpan.org/modules/by-module/Module/
         regex     = Module-Pluggable-Ordered-(__VER__)\.tar\.gz
     }
