@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.5.13
-Release:      20060923
+Release:      20061006
 
 #   package options
 %option       with_fsl  yes
@@ -125,6 +125,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/siproxd/*' \
         '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/siproxd'
 
