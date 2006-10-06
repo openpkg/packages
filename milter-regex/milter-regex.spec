@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.6
-Release:      20060918
+Release:      20061006
 
 #   package options
 %option       with_fsl  yes
@@ -124,6 +124,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/milter-regex/*' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/milter-regex'
 
