@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      3.0
-Release:      20060524
+Release:      20061006
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
@@ -68,10 +68,8 @@ AutoReqProv:  no
     %patch -p0
     touch aclocal.m4
     mkdir libsetenv libunsetenv
-    cp -f %{SOURCE setenv.c} libsetenv/
-    cp -f %{SOURCE setenv.h} libsetenv/
-    cp -f %{SOURCE unsetenv.c} libunsetenv/
-    cp -f %{SOURCE unsetenv.h} libunsetenv/
+    cp %{SOURCE setenv.c} %{SOURCE setenv.h} libsetenv/
+    cp %{SOURCE unsetenv.c} %{SOURCE unsetenv.h} libunsetenv/
 
 %build
     CC="%{l_cc}" \

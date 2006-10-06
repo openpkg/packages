@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20060825
+Release:      20061006
 
 #   package options
 %option       with_fsl  yes
