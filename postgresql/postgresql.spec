@@ -59,7 +59,7 @@ Release:      20061007
 %option       with_kerberos     no
 %option       with_mysqlcompat  no
 %option       with_int_datetime no
-%option       with_setproctitle auto
+%option       with_setproctitle no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
