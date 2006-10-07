@@ -47,7 +47,6 @@ Release:      20061007
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
-Patch0:       imap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,7 +80,6 @@ Conflicts:    imaputils
 
 %prep
     %setup -q -n imap-%{V_real}
-    %patch -p0
 
 %build
     mflags="%{l_mflags}"
