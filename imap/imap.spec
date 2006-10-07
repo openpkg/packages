@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real 2006a
-%define       V_here 2006a
+%define       V_real 2006b
+%define       V_here 2006b
 
 #   package information
 Name:         imap
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20060923
+Release:      20061007
 
 #   package options
 %option       with_ssl      yes
@@ -47,6 +47,7 @@ Release:      20060923
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
+Patch0:       imap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,6 +81,7 @@ Conflicts:    imaputils
 
 %prep
     %setup -q -n imap-%{V_real}
+    %patch -p0
 
 %build
     mflags="%{l_mflags}"
