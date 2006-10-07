@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        WHOIS
 License:      GPL
-Version:      4.7.17
-Release:      20060923
+Version:      4.7.18
+Release:      20061007
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz
