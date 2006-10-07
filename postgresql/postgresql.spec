@@ -29,8 +29,8 @@
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0100
 %define       V_slony1          1.1.5
-%define       V_pgcluster       1.5.0rc7
-%define       V_pgcluster_dir   721
+%define       V_pgcluster       1.5.0rc8
+%define       V_pgcluster_dir   1093
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -527,8 +527,6 @@ AutoReqProv:  no
 
     #   post-adjust pgcluster configuration filenames
 %if "%{with_pgcluster}" == "yes"
-    cp $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/pglb.conf.sample \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql/pglb.conf
     cp $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/pgreplicate.conf.sample \
        $RPM_BUILD_ROOT%{l_prefix}/etc/postgresql/pgreplicate.conf
 %endif
