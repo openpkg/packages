@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_long 6.0.3
-%define       V_comp 603
+%define       V_long 7.0.0
+%define       V_comp 700
 
 #   package information
 Name:         pdflib
 Summary:      Library for Generating PDF Documents
-URL:          http://www.pdflib.com/
+URL:          http://www.pdflib.de/
 Vendor:       PDFlib GmbH
 Packager:     OpenPKG
 Distribution: OpenPKG
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20060924
+Release:      20061007
 
 #   list of sources
-Source0:      http://www.pdflib.com/products/pdflib/download/%{V_comp}src/PDFlib-Lite-%{V_long}.tar.gz
+Source0:      http://www.pdflib.de/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
 Patch0:       pdflib.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog pdflib = {
         version   = %{version}
-        url       = http://www.pdflib.com/products/pdflib/download-source.html
+        url       = http://www.pdflib.de/products/pdflib-family/pdflib-lite/
         regex     = PDFlib-Lite-(__VER__)\.tar\.gz
     }
 
@@ -118,9 +118,12 @@ AutoReqProv:  no
         progs/pdflib/text2pdf \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        doc/pdflib/PDFlib-manual.pdf \
+        doc/pdflib/PDFlib-API-reference.pdf \
+        doc/pdflib/PDFlib-tutorial.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/pdflib/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/pdflib/*'
 
 %files -f files
 
