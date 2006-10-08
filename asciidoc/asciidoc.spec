@@ -24,7 +24,7 @@
 
 #   package information
 Name:         asciidoc
-Summary:      Text based document generation
+Summary:      Text-Based Document Generation
 URL:          http://www.methods.co.nz/asciidoc/
 Vendor:       Stuart Rackham
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      8.0.0
-Release:      20061006
+Release:      20061008
 
 #   list of sources
 Source0:      http://www.methods.co.nz/asciidoc/asciidoc-%{version}.tar.gz
