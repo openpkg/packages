@@ -27,7 +27,7 @@
 %define       V_codecs_essential 20060611
 %define       V_codecs_quicktime 20040704
 %define       V_skin_blue        1.6
-%define       V_extension_live   2006.10.05
+%define       V_extension_live   2006.10.07
 
 #   package information
 Name:         mplayer
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20061005
+Release:      20061008
 
 #   build options
 %option       with_gui    yes
