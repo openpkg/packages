@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_dist 6.3.4
-%define       V_opkg 6.3.4
-
 #   package information
 Name:         fetchmail
 Summary:      Batch client for POP and IMAP protocols
@@ -36,14 +32,14 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      %{V_opkg}
-Release:      20060825
+Version:      6.3.5
+Release:      20061009
 
 #   package options
 %option       with_conf  no
 
 #   list of sources
-Source0:      http://download.berlios.de/fetchmail/fetchmail-%{V_dist}.tar.bz2
+Source0:      http://download.berlios.de/fetchmail/fetchmail-%{version}.tar.bz2
 Source1:      rc.fetchmail
 Source2:      fetchmail.master
 Source3:      fetchmail.users
@@ -72,13 +68,13 @@ AutoReqProv:  no
 
 %track
     prog fetchmail = {
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://developer.berlios.de/project/showfiles.php?group_id=1824
         regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q -n fetchmail-%{V_dist}
+    %setup -q
     %patch -p0
 
 %build
