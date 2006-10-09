@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20060630
+Release:      20061009
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
+Patch0:       libevent.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
