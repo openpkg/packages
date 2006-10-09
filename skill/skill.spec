@@ -25,18 +25,18 @@
 #   package information
 Name:         skill
 Summary:      Super-Kill
-URL:          ftp://fast.cs.utah.edu/pub/skill/
+URL:          http://surf.to/forys/software.html
 Vendor:       Jeff Forys
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      4.1.2
-Release:      20060924
+Version:      4.1.3
+Release:      20061009
 
 #   list of sources
-Source0:      ftp://fast.cs.utah.edu/pub/skill/skill-%{version}.tgz
+Source0:      ftp://ftp.flux.utah.edu/pub/skill/skill-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog skill = {
         version   = %{version}
-        url       = ftp://fast.cs.utah.edu/pub/skill/
+        url       = ftp://ftp.flux.utah.edu/pub/skill/
         regex     = skill-(__VER__)\.tgz
     }
 
@@ -65,15 +65,8 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    case "%{l_platform -t}" in
-        *-freebsd* ) OSTYPE="nbsd-44"; COPTS=""; LIBS="" ;;
-        *-netbsd*  ) OSTYPE="nbsd-44"; COPTS=""; LIBS="" ;;
-        *-linux*   ) OSTYPE="linux-1"; COPTS=-O3; LIBS="-s"; ;;
-        *-sunos*   ) OSTYPE="sys-5r4"; COPTS="-DSYSV_REGEX"; LIBS="" ;;
-        *          ) echo "Platform %{l_platform -t} still not supported." 1>&2; exit 1 ;;
-    esac
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" OSTYPE="$OSTYPE" COPTS="$COPTS" LIBS="$LIBS"
+    ./Config
+    %{l_make} %{l_mflags -O} CC="%{l_cc}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
