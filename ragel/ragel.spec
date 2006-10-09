@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      5.14
-Release:      20061002
+Release:      20061009
 
 #   list of sources
 Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz

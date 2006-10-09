@@ -1,29 +1,43 @@
 Index: rlcodegen/fsmcodegen.cpp
---- rlcodegen/fsmcodegen.cpp.orig	2006-03-07 20:02:30 +0100
-+++ rlcodegen/fsmcodegen.cpp	2006-03-13 07:53:38 +0100
+--- rlcodegen/fsmcodegen.cpp.orig	2006-09-22 23:54:58.000000000 +0200
++++ rlcodegen/fsmcodegen.cpp	2006-10-09 10:35:19.235000663 +0200
 @@ -25,6 +25,7 @@
  #include "fsmcodegen.h"
  #include "redfsm.h"
  #include "gendata.h"
 +#include <climits>
  #include <sstream>
+ #include <string>
+ #include <assert.h>
+Index: rlcodegen/fsmcodegen.h
+--- rlcodegen/fsmcodegen.h.orig	2006-09-22 23:54:58.000000000 +0200
++++ rlcodegen/fsmcodegen.h	2006-10-09 10:36:41.181483507 +0200
+@@ -29,6 +29,10 @@
+ #include <stdio.h>
+ #include "common.h"
  
- /* Determine if a string is only whitespace. Code blocks that are only
++#ifdef CS
++#undef CS
++#endif
++
+ using std::string;
+ using std::ostream;
+ 
 Index: rlcodegen/gendata.cpp
---- rlcodegen/gendata.cpp.orig	2006-03-07 20:02:30 +0100
-+++ rlcodegen/gendata.cpp	2006-03-13 07:53:38 +0100
-@@ -31,6 +31,7 @@
- #include "fgotocodegen.h"
- #include "ipgotocodegen.h"
+--- rlcodegen/gendata.cpp.orig	2006-09-22 23:54:58.000000000 +0200
++++ rlcodegen/gendata.cpp	2006-10-09 10:35:19.235433522 +0200
+@@ -33,6 +33,7 @@
+ #include "splitcodegen.h"
+ #include "javacodegen.h"
  
 +#include <climits>
  #include <iostream>
  
  using std::cerr;
 Index: rlcodegen/xmlparse.y
---- rlcodegen/xmlparse.y.orig	Sun Jul 30 22:41:37 2006
-+++ rlcodegen/xmlparse.y	Wed Aug  9 01:05:51 2006
-@@ -474,7 +474,7 @@
+--- rlcodegen/xmlparse.y.orig	2006-09-22 23:54:58.000000000 +0200
++++ rlcodegen/xmlparse.y	2006-10-09 10:35:19.235811349 +0200
+@@ -493,7 +493,7 @@
  			cgd->initStateCondList( curState, length );
  			curStateCond = 0;
  		}
@@ -32,7 +46,7 @@ Index: rlcodegen/xmlparse.y
  
  StateCondList:
  	StateCondList StateCond |
-@@ -488,7 +488,7 @@
+@@ -507,7 +507,7 @@
  		Key highKey = readKey( td, &td );
  		long condId = readOffsetPtr( td, &td );
  		cgd->addStateCond( curState, lowKey, highKey, condId );
