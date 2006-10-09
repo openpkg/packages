@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.17
-Release:      20060831
+Release:      20061009
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-sqlite \
