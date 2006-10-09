@@ -1,6 +1,6 @@
 Index: crm_bit_entropy.c
 --- crm_bit_entropy.c.orig	2006-09-20 22:46:46 +0200
-+++ crm_bit_entropy.c	2006-09-21 07:58:41 +0200
++++ crm_bit_entropy.c	2006-10-09 09:42:47 +0200
 @@ -669,7 +669,7 @@
    //      But here, we know the event has come to pass and so the
    //     prior is 1.0 (the vent itself is a certainty at this point;
@@ -10,3 +10,15 @@ Index: crm_bit_entropy.c
  		     (count + BIT_ENTROPIC_PROBABILITY_NERF)
  		     / (total +  BIT_ENTROPIC_PROBABILITY_NERF))
  	     / 0.69314718 );
+Index: crm_osb_hyperspace.c
+--- crm_osb_hyperspace.c.orig	2006-09-20 22:46:46 +0200
++++ crm_osb_hyperspace.c	2006-10-09 09:44:12 +0200
+@@ -1286,7 +1286,7 @@
+ 
+ 		//    Proper pythagorean (Euclidean) distance - best in
+ 		//   SpamConf 2006 paper
+-		dist = sqrtf (unotk + knotu) ;
++		dist = (double)sqrt ((double)(unotk + knotu)) ;
+ 
+ 		//    treat kandu better... count matches like mismatches
+ 		//     5/500 pass 1 (0 thk)
