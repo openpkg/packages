@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Postscript
 License:      Open Source
 Version:      2.0.0
-Release:      20060924
+Release:      20061009
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz
@@ -41,13 +41,14 @@ Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    LCal produces nice looking Postscript Lunar Phase Calendars for printing.
+    LCal produces nice looking Postscript Lunar Phase Calendars for
+    printing.
 
 %track
     prog lcal = {
