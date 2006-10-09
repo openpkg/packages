@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      1.8.0
-Release:      20060815
+Version:      1.8.1
+Release:      20061009
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -65,12 +65,16 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_header_complex_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --disable-error-on-warning \
         --disable-shared \
         --without-threads \
