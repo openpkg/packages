@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.12
-Release:      20061005
+Release:      20061009
 
 #   package options
 %option       with_fsl  yes
@@ -80,6 +80,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

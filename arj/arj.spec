@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      3.10.22
-Release:      20050623
+Release:      20061009
 
 #   list of sources
 Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz
@@ -70,6 +70,7 @@ AutoReqProv:  no
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       INSTALL="%{l_shtool} install -c" \
+      GREP="grep" \
       ./configure \
           --prefix=%{l_prefix}
     ) || exit $?
