@@ -32,12 +32,11 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      1.10
-Release:      20060524
+Version:      1.10.7
+Release:      20061009
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/clpbar/bar-%{version}.tar.gz
-Patch0:       bar.patch
+Source0:      http://switch.dl.sourceforge.net/clpbar/bar_%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,12 +57,11 @@ AutoReqProv:  no
     prog bar = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/clpbar/
-        regex     = bar-(\d+\.\d+)\.tar\.gz
+        regex     = bar_(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
