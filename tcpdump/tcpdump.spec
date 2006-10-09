@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      3.9.5
-Release:      20061003
+Release:      20061009
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -67,14 +67,20 @@ AutoReqProv:  no
 
 %build
     %{l_prefix}/bin/autoconf
+    options=""
+    case "%{l_platform -t}" in
+        *-freebsd[567].* | *-sunos5.1[01] | *-sunos5.9 | *-linux2.[46]* ) options="--enable-ipv6" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags openssl} -DOPENSSL_DES_LIBDES_COMPATIBILITY" \
     CPPFLAGS="%{l_cppflags openssl}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-crypto
+        --with-crypto \
+        $options
     %{l_make} %{l_mflags -O}
 
 %install
