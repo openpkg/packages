@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20051115
+Release:      20061009
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz
@@ -75,6 +75,7 @@ AutoReqProv:  no
         *-netbsd*       ) name="bsd"           ;;
         *-linux*        ) name="linux"         ;;
         i?86-sunos*     ) name="intel_solaris" ;;
+        amd64-sunos*    ) name="intel_solaris" ;;
         sun*-sunos*     ) name="solaris"       ;;
         * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
