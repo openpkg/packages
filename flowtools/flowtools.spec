@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20060924
+Release:      20061009
 
 #   package options
 %option       with_fsl   yes
