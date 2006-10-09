@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Archiver
 License:      freely distributable
 Version:      3.6.8
-Release:      20060817
+Release:      20061009
 
 #   list of sources
 Source0:      http://files.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
     defines="-DUNRAR"
     case "%{l_platform -p}" in
         ix86-*   ) defines="$defines -DLITTLE_ENDIAN" ;;
+        amd64-*  ) defines="$defines -DLITTLE_ENDIAN" ;;
         sparc*-* ) defines="$defines -DBIG_ENDIAN"    ;;
     esac
     %{l_make} %{l_mflags -O} -f makefile.unix \
