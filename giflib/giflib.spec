@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20060912
+Release:      20061009
 
 #   package options
 %option       with_tools  no
@@ -91,6 +91,7 @@ AutoReqProv:  no
       ACLOCAL="true" \
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
       ./configure \
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
@@ -102,6 +103,7 @@ AutoReqProv:  no
       echo "ac_cv_lib_X11_main=no" >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
       ./configure \
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Development
 License:      BSD
 Version:      15.5.20060825
-Release:      20060924
+Release:      20061009
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ncurses=%{l_prefix} \

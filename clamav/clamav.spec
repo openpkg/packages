@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        AntiVirus
 License:      GPL
 Version:      0.88.4
-Release:      20060923
+Release:      20061009
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -75,6 +75,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

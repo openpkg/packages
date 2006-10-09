@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT-style
 Version:      0.9.11
-Release:      20060924
+Release:      20061009
 
 #   package options
 %option       with_perl no
@@ -81,6 +81,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --datarootdir=%{l_prefix} \

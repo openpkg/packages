@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.0.13
-Release:      20060825
+Release:      20061009
 
 #   package options
 %option       with_fsl  yes
@@ -92,6 +92,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix}
 
