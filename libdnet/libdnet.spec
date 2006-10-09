@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.11
-Release:      20060918
+Release:      20061009
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz
@@ -65,6 +65,9 @@ AutoReqProv:  no
     %setup -q
     %{l_prefix}/bin/perl \
         -e 'use IO::All; $_<io("configure"); s/(")(\n\s+\|\| test)/$1 \\$2/sg; $_>io("configure");'
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     case "%{l_platform -t}" in
