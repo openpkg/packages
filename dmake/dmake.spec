@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      4.6
-Release:      20061008
+Release:      20061010
 
 #   list of sources
 Source0:      http://tools.openoffice.org/dmake/dmake_%{version}.zip
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog dmake = {
         version   = %{version}
         url       = http://tools.openoffice.org/dmake/
-        regex     = dmake-(__VER__)\.tar\.gz
+        regex     = dmake_(__VER__)\.zip
     }
 
 %prep
