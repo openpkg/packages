@@ -30,10 +30,10 @@ Vendor:       Markku Rossi
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Postscript
 License:      GPL
 Version:      1.6.3
-Release:      20060814
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.codento.com/people/mtr/genscript/enscript-%{version}.tar.gz

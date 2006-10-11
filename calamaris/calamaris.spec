@@ -30,10 +30,10 @@ Vendor:       Cord Beermann
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      2.99.4.0
-Release:      20060320
+Release:      20061011
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz
