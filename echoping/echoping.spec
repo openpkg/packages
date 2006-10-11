@@ -24,7 +24,7 @@
 
 #   package information
 Name:         echoping
-Summary:      Network Response Times Testing Tool
+Summary:      Network Services Response Times Tester
 URL:          http://echoping.sourceforge.net/
 Vendor:       Stephane Bortzmeyer
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      5.2.0
-Release:      20060925
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz
@@ -49,7 +49,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Echoping is a small tool to test approximatively response times of
+    Echoping is a small tool to approximatively test response times of
     network services.
 
 %track
