@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.8.6p6
-%define       V_dist   2.8.6pre.6
+%define       V_opkg   2.8.6
+%define       V_dist   2.8.6
 %define       V_subdir 2-8-6
 
 #   package information
@@ -41,7 +41,7 @@ Version:      %{V_opkg}
 Release:      20061011
 
 #   list of sources
-Source0:      http://lynx.isc.org/current/lynx%{V_dist}.tar.bz2
+Source0:      http://lynx.isc.org/release/lynx%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog lynx = {
         version   = %{V_dist}
-        url       = http://lynx.isc.org/current/
+        url       = http://lynx.isc.org/release/
         regex     = lynx(__VER__)\.tar\.bz2
     }
 
