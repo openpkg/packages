@@ -30,10 +30,10 @@ Vendor:       Peter Selinger
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Cryptography
 License:      GPL
 Version:      1.7
-Release:      20050809
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.mathstat.dal.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz

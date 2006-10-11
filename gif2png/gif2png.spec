@@ -30,10 +30,10 @@ Vendor:       Eric S. Raymond
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Graphics
 License:      GPL
 Version:      2.5.1
-Release:      20040207
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
