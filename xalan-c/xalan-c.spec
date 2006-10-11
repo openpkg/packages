@@ -36,10 +36,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Web
+Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20060310
+Release:      20061011
 
 #   package options
 %option       with_threads  no

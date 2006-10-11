@@ -34,10 +34,10 @@ Vendor:       Andre Simon
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Converter
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060612
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz

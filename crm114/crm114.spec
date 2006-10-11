@@ -35,10 +35,10 @@ Vendor:       William S. Yerazunis
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061009
+Release:      20061011
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz

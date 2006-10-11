@@ -34,10 +34,10 @@ Vendor:       The GNOME Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060516
+Release:      20061011
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz

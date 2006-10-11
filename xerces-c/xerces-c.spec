@@ -34,10 +34,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20041025
+Release:      20061011
 
 #   package options
 %option       with_pth           no
@@ -85,7 +85,6 @@ AutoReqProv:  no
 %endif
 
 %build
-    rm -rf $RPM_BUILD_ROOT
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
       %{l_shtool} subst \
@@ -173,6 +172,7 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
+    rm -rf $RPM_BUILD_ROOT
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
       cd $XERCESCROOT/src/xercesc

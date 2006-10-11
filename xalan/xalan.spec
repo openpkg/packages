@@ -34,10 +34,10 @@ Vendor:       Apache Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        XML
 License:      Apache
 Version:      %{V_here}
-Release:      20050814
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz

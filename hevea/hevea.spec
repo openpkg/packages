@@ -30,10 +30,10 @@ Vendor:       Luc Maranget
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        Converter
 License:      QPL
 Version:      1.08
-Release:      20050526
+Release:      20061011
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz

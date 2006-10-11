@@ -30,10 +30,10 @@ Vendor:       Przemek Borys
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Text
+Group:        Terminal
 License:      GPL
 Version:      0.6.8
-Release:      20050206
+Release:      20061011
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz

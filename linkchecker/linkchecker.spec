@@ -34,10 +34,10 @@ Vendor:       Bastian Kleineidam
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Misc
+Group:        Web
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20060929
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz

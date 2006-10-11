@@ -30,10 +30,10 @@ Vendor:       Rod Taylor
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Misc
+Group:        Database
 License:      BSD
 Version:      1.25
-Release:      20050503
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz

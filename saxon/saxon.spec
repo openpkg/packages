@@ -34,10 +34,10 @@ Vendor:       Michael H. Kay
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20060524
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip

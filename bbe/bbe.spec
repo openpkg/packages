@@ -30,10 +30,10 @@ Vendor:       Timo Savinen
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Text
+Group:        ShellUtils
 License:      GPL
 Version:      0.1.9
-Release:      20060316
+Release:      20061011
 
 #   list of sources
 Source0:      http://members.surfeu.fi/tjsa/bbe/dist/bbe-%{version}.tar.gz

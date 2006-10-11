@@ -30,10 +30,10 @@ Vendor:       Dimitri van Heesch
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        Development
 License:      GPL
 Version:      1.4.7
-Release:      20060612
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.stack.nl/pub/users/dimitri/doxygen-%{version}.src.tar.gz

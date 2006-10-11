@@ -36,10 +36,10 @@ Vendor:       Dave Raggett
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Text
+Group:        XML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060111
+Release:      20061011
 
 #   package options
 %option       with_perl  no
