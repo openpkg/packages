@@ -1,10 +1,10 @@
 ##
-##  varnish.vcl -- Varnish Configuration Language configuration file
+##  varnish.vcl -- Varnish Configuration Language (VCL) configuration file
 ##
 
 backend default {
-   set backend.host = "127.0.0.1";
-   set backend.port = "8080";
+    set backend.host = "127.0.0.1";
+    set backend.port = "8080";
 }
 
 acl purge {
