@@ -72,10 +72,10 @@ Vendor:       OpenPKG
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20060927
+Release:      20061011
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz

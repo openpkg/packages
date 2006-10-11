@@ -34,7 +34,7 @@ Vendor:       Bastian Kleineidam
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        HTML
 License:      GPL
 Version:      %{V_linkchecker}
 Release:      20061011

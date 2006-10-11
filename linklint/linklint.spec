@@ -30,10 +30,10 @@ Vendor:       James B. Bowlin
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        HTML
 License:      GPL
 Version:      2.3.5
-Release:      20060328
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.linklint.org/download/linklint-%{version}.tar.gz

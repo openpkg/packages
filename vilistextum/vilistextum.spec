@@ -30,10 +30,10 @@ Vendor:       Patric Müller
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        HTML
 License:      GPL
 Version:      2.6.7
-Release:      20041220
+Release:      20061011
 
 #   list of sources
 Source0:      http://bhaak.dyndns.org/vilistextum/vilistextum-%{version}.tar.gz

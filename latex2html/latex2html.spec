@@ -34,10 +34,10 @@ Vendor:       Nikos Drakos
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        HTML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20040207
+Release:      20061011
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz

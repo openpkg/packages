@@ -36,7 +36,7 @@ Vendor:       Dave Raggett
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        XML
+Group:        HTML
 License:      GPL
 Version:      %{V_opkg}
 Release:      20061011

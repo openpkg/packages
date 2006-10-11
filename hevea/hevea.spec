@@ -30,7 +30,7 @@ Vendor:       Luc Maranget
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        HTML
 License:      QPL
 Version:      1.08
 Release:      20061011

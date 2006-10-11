@@ -30,10 +30,10 @@ Vendor:       Peter Thatcher
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        HTML
 License:      GPL
 Version:      1.1
-Release:      20060524
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz

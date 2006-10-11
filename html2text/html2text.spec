@@ -30,10 +30,10 @@ Vendor:       Arno Unkrig
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        HTML
 License:      GPL
 Version:      1.3.2a
-Release:      20060925
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz

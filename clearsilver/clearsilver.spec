@@ -30,10 +30,10 @@ Vendor:       Brandon Long et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        HTML
 License:      Neotonic ClearSilver License and others
 Version:      0.10.3
-Release:      20060313
+Release:      20061011
 
 #   package options
 %option       with_perl           no

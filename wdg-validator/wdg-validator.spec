@@ -35,10 +35,10 @@ Vendor:       Liam Quinn
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        HTML
 License:      Artistic
 Version:      %{V_validator}
-Release:      20060417
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.htmlhelp.com/tools/validator/offline/validate-%{V_validator}
