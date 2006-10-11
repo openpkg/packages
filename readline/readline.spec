@@ -63,7 +63,6 @@ AutoReqProv:  no
         regex     = readline-(__VER__)\.tar\.gz
     }
     prog readline:patches = {
-        disabled
         comment   = "cs: no patches available at this time"
         version   = %{V_base_comp}-%{V_plvl_pad}
         url       = ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/

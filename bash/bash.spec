@@ -68,7 +68,6 @@ AutoReqProv:  no
         regex     = bash-(__VER__)\.tar\.gz
     }
     prog bash:patches = {
-        disabled
         comment   = "cs: no patches available at this time"
         version   = %{V_base_comp}-%{V_plvl_pad}
         url       = ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/
