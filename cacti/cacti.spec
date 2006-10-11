@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      0.8.6h
-Release:      20060923
+Version:      0.8.6i
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
