@@ -33,13 +33,14 @@ Class:        EVAL
 Group:        SSH
 License:      GPL
 Version:      2.0.3
-Release:      20060924
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
 Source1:      rc.lsh
 Source2:      fsl.lsh
 Source3:      lsh.cfg
+Patch0:       lsh.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure program
