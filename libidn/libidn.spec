@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.6.7
-Release:      20060913
+Release:      20061011
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    GREP=grep \
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
