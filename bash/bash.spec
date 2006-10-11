@@ -25,7 +25,7 @@
 #   package version
 %define       V_base_real 3.2
 %define       V_base_comp 32
-%define       V_plvl_raw  16
+%define       V_plvl_raw  0
 %define       V_plvl_pad  0
 
 #   package information
