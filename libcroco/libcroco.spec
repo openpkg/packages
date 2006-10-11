@@ -34,10 +34,10 @@ Vendor:       Dodji Seketeli et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Graphics
+Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061009
+Release:      20061011
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.bz2

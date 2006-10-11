@@ -30,10 +30,10 @@ Vendor:       Andrew Ford
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      1.6.2
-Release:      20060518
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz

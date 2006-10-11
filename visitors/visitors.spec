@@ -30,10 +30,10 @@ Vendor:       Salvatore Sanfilippo
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      0.7
-Release:      20060404
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz

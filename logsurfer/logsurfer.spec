@@ -30,10 +30,10 @@ Vendor:       Wolfgang Ley, Uwe Ellermann
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Security
+Group:        Logfile
 License:      MIT
 Version:      1.5b
-Release:      20041228
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.cert.dfn.de/pub/tools/audit/logsurfer/logsurfer-%{version}.tar.gz

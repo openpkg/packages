@@ -34,10 +34,10 @@ Vendor:       James Henstridge
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Graphics
+Group:        XWindow
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060923
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2

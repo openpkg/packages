@@ -30,10 +30,10 @@ Vendor:       Stephen Turner
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      6.0
-Release:      20060109
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.analog.cx/analog-%{version}.tar.gz

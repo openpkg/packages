@@ -32,10 +32,10 @@ Vendor:       Laurent Destailleur
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Mail
+Group:        Logfile
 License:      GPL
 Version:      6.6
-Release:      20060825
+Release:      20061011
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz

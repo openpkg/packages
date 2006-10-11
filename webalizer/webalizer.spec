@@ -34,10 +34,10 @@ Vendor:       Bradford L. Barrett
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      %{V_here}
-Release:      20040324
+Release:      20061011
 
 #   package options
 %option       with_dns       no

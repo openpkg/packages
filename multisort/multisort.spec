@@ -30,10 +30,10 @@ Vendor:       Zachary Beane
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      1.1
-Release:      20060925
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.xach.com/multisort/multisort-%{version}.tar.gz

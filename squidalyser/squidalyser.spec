@@ -30,10 +30,10 @@ Vendor:       Simon Burns
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        JUNK
-Group:        Web
+Group:        Logfile
 License:      GPL
 Version:      1.0b
-Release:      20060825
+Release:      20061011
 
 #   list of sources
 Source0:      http://squidalyser.sourceforge.net/dist/squidalyser-%{version}.tar.gz
