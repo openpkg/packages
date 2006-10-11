@@ -32,8 +32,8 @@ Distribution: OpenPKG
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      3.6.1
-Release:      20060924
+Version:      3.6.2
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz

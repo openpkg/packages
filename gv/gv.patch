@@ -1,15 +1,15 @@
 Index: src/file.c
---- src/file.c.orig	2004-12-08 00:37:40 +0100
-+++ src/file.c	2004-12-28 10:01:23 +0100
-@@ -296,7 +296,11 @@
-     errno = EISDIR;
-   } else if (s.st_size == 0) {
+--- src/file.c.orig	2005-08-10 13:33:21 +0200
++++ src/file.c	2006-10-11 17:52:52 +0200
+@@ -281,8 +281,10 @@
      r = 1;
-+#ifdef ENODATA
+ #ifdef EFTYPE
+     errno = EFTYPE;
+-#else
++#elif defined(ENODATA)
      errno = ENODATA;
 +#else
 +    errno = EINVAL;
-+#endif
+ #endif
    }
    IMESSAGE(r)
-   ENDMESSAGE(file_fileIsNotUseful)
