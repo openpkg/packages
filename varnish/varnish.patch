@@ -1,21 +1,19 @@
---- varnish-1.0.1.orig/bin/varnishd/mgt_child.c	Wed Sep 20 19:18:51 2006
-+++ varnish-1.0.1/bin/varnishd/mgt_child.c	Wed Oct 11 15:29:18 2006
-@@ -172,6 +172,24 @@
+Index: bin/varnishd/mgt_child.c
+--- bin/varnishd/mgt_child.c.orig	2006-09-20 19:18:51 +0200
++++ bin/varnishd/mgt_child.c	2006-10-11 22:42:04 +0200
+@@ -172,6 +172,21 @@
  
  	fprintf(stderr, "start child pid %d\n", i);
  
 +#ifdef OPKG_PIDFILE
-+	/*
-+	 *  create PID file
-+	 */
 +	{
 +		pid_t pid;
 +		FILE *fp;
 +
 +		pid = getpid();
 +		if ((fp = fopen(OPKG_PIDFILE, "w")) == NULL) {
-+			fprintf(stderr, "can't write PID file '%s'",
-+				OPKG_PIDFILE);
++			fprintf(stderr, "varnishd:ERROR: cannot write PID file '%s'\n", OPKG_PIDFILE);
++			exit(1);
 +		}
 +		fprintf(fp, "%ld\n", (long)pid);
 +		fclose(fp);

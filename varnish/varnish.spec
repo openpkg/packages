@@ -24,7 +24,7 @@
 
 #   package information
 Name:         varnish
-Summary:      High-performance HTTP accelerator
+Summary:      High-Performance HTTP Accelerator
 URL:          http://www.varnish-cache.org/
 Vendor:       Poul-Henning Kamp et al.
 Packager:     OpenPKG
@@ -36,7 +36,7 @@ Version:      1.0.1
 Release:      20061011
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
 Source1:      rc.varnish
 Source2:      varnish.vcl
 Patch0:       varnish.patch
@@ -86,7 +86,7 @@ AutoReqProv:  no
 
     #   unpack and patch Varnish distribution
     %setup -q
-    %patch -p1
+    %patch -p0
 
     #   ensure OpenPKG %{l_cc} is being used for VCL code generation
     %{l_shtool} subst \
@@ -131,6 +131,7 @@ AutoReqProv:  no
 
     #   strip installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
