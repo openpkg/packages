@@ -24,7 +24,7 @@
 
 #   package information
 Name:         fetchmail
-Summary:      Batch client for POP and IMAP protocols
+Summary:      Batch Client for POP and IMAP Protocols
 URL:          http://www.fetchmail.info/
 Vendor:       Eric S. Raymond
 Packager:     OpenPKG
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.3.5
-Release:      20061009
+Release:      20061011
 
 #   package options
 %option       with_conf  no
