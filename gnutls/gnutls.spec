@@ -30,10 +30,10 @@ Vendor:       The GnuTLS Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Cryptography
+Group:        SSL
 License:      GPL
 Version:      1.4.4
-Release:      20060922
+Release:      20061011
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnutls/gnutls-%{version}.tar.bz2

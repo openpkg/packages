@@ -30,10 +30,10 @@ Vendor:       RTFM, Inc.
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Capturing
+Group:        SSL
 License:      BSD
 Version:      0.9b3
-Release:      20060924
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.rtfm.com/ssldump/ssldump-%{version}.tar.gz

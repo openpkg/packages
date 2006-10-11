@@ -34,7 +34,7 @@ Vendor:       PeerSec
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Cryptography
+Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
 Release:      20061011

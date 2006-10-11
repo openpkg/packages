@@ -30,10 +30,10 @@ Vendor:       Michal Trojnara
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Network
+Group:        SSL
 License:      GPL
 Version:      4.16
-Release:      20060902
+Release:      20061011
 
 #   package options
 %option       with_fsl  yes

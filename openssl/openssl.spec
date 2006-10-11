@@ -30,10 +30,10 @@ Vendor:       The OpenSSL Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        CORE
-Group:        Cryptography
+Group:        SSL
 License:      BSD-style
 Version:      0.9.8d
-Release:      20060928
+Release:      20061011
 
 #   package options
 %option       with_zlib     no
