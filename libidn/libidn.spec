@@ -77,7 +77,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    GREP=grep \
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
@@ -88,6 +87,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     MAKEINFO="true" \
+    GREP=grep \
     ./configure \
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/libidn \
