@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5
-Release:      20060919
+Release:      20061011
 
 #   package options
 %option       with_readline      no
@@ -116,20 +116,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n Python-%{version}
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;-O3;-O2;g' \
-        -e 's;\(SunOS.*case \)\$CC\( in\);\1gcc\2;' \
-        configure
-    %{l_shtool} subst \
-        -e 's;add_dir_to_list(self\.compiler\.library_dirs, ./usr/local/lib.);;' \
-        -e 's;add_dir_to_list(self\.compiler\.include_dirs, ./usr/local/include.);;' \
-        -e 's;./usr/local/BerkeleyDB[0-9.]*/lib.,;;g' \
-        -e 's;./usr/local/BerkeleyDB[0-9.]*/include.,;;g' \
-        -e 's;./usr/local/lib.,;;g' \
-        -e 's;./usr/local/include/db[0-9]*.,;;g' \
-        -e 's;./usr/local/ssl/lib.,;;g' \
-        -e 's;./usr/local/ssl/include.,;;g' \
-        setup.py
     %{l_shtool} subst \
         -e 's;altinstall bininstall maninstall;altinstall maninstall;' \
         -e 's;python$(VERSION);python;g' \
