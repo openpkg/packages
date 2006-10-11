@@ -34,7 +34,7 @@ Vendor:       Andre Simon
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
 Release:      20061011

@@ -30,10 +30,10 @@ Vendor:       The wvWare Project
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        EVAL
-Group:        Converter
+Group:        Typesetting
 License:      GPL
 Version:      1.2.1
-Release:      20060524
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Martin Weber
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Graphics
 License:      GPL
 Version:      0.31.1
-Release:      20060524
+Release:      20061011
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz

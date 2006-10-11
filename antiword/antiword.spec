@@ -30,10 +30,10 @@ Vendor:       Adri van Os
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Typesetting
 License:      GPL
 Version:      0.37
-Release:      20051103
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz

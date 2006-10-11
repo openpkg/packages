@@ -30,10 +30,10 @@ Vendor:       Marc Vertes
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        PLUS
-Group:        Converter
+Group:        Typesetting
 License:      GPL
 Version:      1.4.8
-Release:      20040207
+Release:      20061011
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz

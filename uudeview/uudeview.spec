@@ -30,10 +30,10 @@ Vendor:       Frank Pilhofer
 Packager:     OpenPKG
 Distribution: OpenPKG
 Class:        BASE
-Group:        Converter
+Group:        ShellUtils
 License:      GPL
 Version:      0.5.20
-Release:      20040911
+Release:      20061011
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz
