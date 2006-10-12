@@ -33,7 +33,7 @@ URL:          http://eaccelerator.net/
 Vendor:       Dmitry Stogov et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}

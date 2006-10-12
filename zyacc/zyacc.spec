@@ -29,11 +29,11 @@ URL:          http://www.cs.binghamton.edu/~zdu/zyacc/
 Vendor:       Zerksis D. Umrigar
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.03
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zyacc-%{version}.tar.gz

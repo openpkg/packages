@@ -29,11 +29,11 @@ URL:          http://p7zip.sourceforge.net/
 Vendor:       Igor Pavlov
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Archiver
 License:      LGPL
 Version:      4.43
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2

@@ -29,11 +29,11 @@ URL:          http://www.cs.auckland.ac.nz/~pgut001/
 Vendor:       Peter Gutmann
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Security
 License:      OpenSource
 Version:      20060626
-Release:      20060715
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dumpasn1/dumpasn1-%{version}.tar.gz

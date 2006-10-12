@@ -36,11 +36,11 @@ URL:          http://www.json.org/
 Vendor:       D. Crockford et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      20060629
-Release:      20060629
+Release:      20061012
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz

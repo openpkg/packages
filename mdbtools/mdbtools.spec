@@ -29,7 +29,7 @@ URL:          http://mdbtools.sourceforge.net/
 Vendor:       Brian Bruns et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1

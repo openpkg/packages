@@ -29,11 +29,11 @@ URL:          http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff_en.p
 Vendor:       Remi Peyronnet
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      0.2.5
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz

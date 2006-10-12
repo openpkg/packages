@@ -37,11 +37,11 @@ URL:          http://www.mozilla.org/js/
 Vendor:       Brendan Eich et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20060822
+Release:      20061012
 
 #   package options
 %option       with_file        yes

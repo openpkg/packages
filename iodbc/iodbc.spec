@@ -29,11 +29,11 @@ URL:          http://www.iodbc.org/
 Vendor:       Ke Jin & Patrick van Kleef
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      3.52.4
-Release:      20060309
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.iodbc.org/downloads/iODBC/libiodbc-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://re2c.org/
 Vendor:       P. Bumbulis, B. Young, D. Nuffer, M. Boerger
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        CompilerCompiler
 License:      MIT/PD
 Version:      0.10.6
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz

@@ -33,11 +33,11 @@ URL:          ftp://ftp.xelerance.com/sshfp/
 Vendor:       P. Wouters & J. Appelbaum
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      %{V_sshfp}
-Release:      20061005
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{V_sshfp}.tar.gz

@@ -33,7 +33,7 @@ URL:          http://www.nagios.org/
 Vendor:       Ethan Galstad et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}

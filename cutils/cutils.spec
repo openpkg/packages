@@ -29,7 +29,7 @@ URL:          http://www.sigala.it/sandro/software.php
 Vendor:       Sandro Sigala
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Development
 License:      MIT-style
 Version:      1.6

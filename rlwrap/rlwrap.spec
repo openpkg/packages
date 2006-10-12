@@ -29,11 +29,11 @@ URL:          http://utopia.knoware.nl/~hlub/uck/rlwrap/
 Vendor:       Hans Lub
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.26
-Release:      20060921
+Release:      20061012
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://www.gecode.org/
 Vendor:       C. Schulte, G. Szokoli, G. Tack, M. Lagerkvist, P. Pekczynski
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
 Version:      1.3.0
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz

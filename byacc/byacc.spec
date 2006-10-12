@@ -29,11 +29,11 @@ URL:          http://dickey.his.com/byacc/byacc.html
 Vendor:       Robert Corbett
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        CompilerCompiler
 License:      Public Domain
 Version:      20050813
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz

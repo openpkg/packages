@@ -33,11 +33,11 @@ URL:          http://invisible-island.net/cproto/
 Vendor:       Chin Huang, Jim Dickey
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz

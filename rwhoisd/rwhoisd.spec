@@ -29,11 +29,11 @@ URL:          http://www.rwhois.net/
 Vendor:       Verisign GRS
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        WHOIS
 License:      GPL
 Version:      1.5.9.6
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz

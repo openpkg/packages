@@ -29,7 +29,7 @@ URL:          http://www.gnu.org/software/diction/diction.html
 Vendor:       Michael Haardt
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Writing
 License:      GPL
 Version:      1.02

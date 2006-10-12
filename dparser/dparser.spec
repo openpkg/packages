@@ -29,11 +29,11 @@ URL:          http://dparser.sourceforge.net/
 Vendor:       John Plevyak
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        CompilerCompiler
 License:      BSD
 Version:      1.14
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz

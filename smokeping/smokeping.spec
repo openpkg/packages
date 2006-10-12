@@ -29,11 +29,11 @@ URL:          http://people.ee.ethz.ch/~oetiker/webtools/smokeping/
 Vendor:       Tobias Oetiker
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      2.0.9
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz

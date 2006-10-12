@@ -34,11 +34,11 @@ URL:          http://www.viewvc.org/
 Vendor:       The ViewCVS Group
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        SCM
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060930
+Release:      20061012
 
 #   package options
 %option       with_cvsgraph no

@@ -29,11 +29,11 @@ URL:          http://os.ghalkes.nl/LLnextgen/
 Vendor:       G.P. Halkes
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        CompilerCompiler
 License:      OSL
 Version:      0.3.3
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz

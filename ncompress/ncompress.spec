@@ -29,11 +29,11 @@ URL:          ftp://ftp.ibiblio.org/pub/linux/utils/compress/
 Vendor:       James A. Woods et al.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Compression
 License:      Public Domain
 Version:      4.2.4
-Release:      20060814
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/utils/compress/ncompress-%{version}.tar.Z

@@ -33,7 +33,7 @@ URL:          http://openser.org/
 Vendor:       FhG FOKUS
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_openser}

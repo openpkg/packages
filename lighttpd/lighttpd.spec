@@ -29,11 +29,11 @@ URL:          http://www.lighttpd.net/
 Vendor:       Jan Kneschke
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      1.4.13
-Release:      20061010
+Release:      20061012
 
 #   package options
 %option       with_fsl    yes

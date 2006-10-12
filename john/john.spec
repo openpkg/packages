@@ -29,7 +29,7 @@ URL:          http://www.openwall.com/john/
 Vendor:       Solar Designer
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.7.2

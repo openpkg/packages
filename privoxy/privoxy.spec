@@ -29,7 +29,7 @@ URL:          http://www.privoxy.org/
 Vendor:       Privoxy Development Team
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.0.3
