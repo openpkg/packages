@@ -2,6 +2,7 @@
 2006
 ====
 
+20061012 remove Alpha and add PPC and AMD64 to rpmrc
 20061011 upgrade to GNU Bash 3.2.0
 20060930 upgrade to openpkg-tools 0.8.76
 20060929 fix error message in openpkg setuid wrapper

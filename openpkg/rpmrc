@@ -46,10 +46,10 @@ buildarch_compat:   ix86:       ix86 noarch
 arch_compat:        ia64:       ia64 ix86 noarch
 buildarch_compat:   ia64:       ia64 ix86 noarch
 
-#   Compaq Alpha
-arch_canon:         alpha:      alpha 2
-arch_compat:        alpha:      alpha noarch
-buildarch_compat:   alpha:      alpha noarch
+#   AMD/Intel AMD64/EM64T
+arch_canon:         amd64:      amd64 2
+arch_compat:        amd64:      amd64 ix86 noarch
+buildarch_compat:   amd64:      amd64 ix86 noarch
 
 #   Sun SPARC
 arch_canon:         sparc:      sparc   3
@@ -63,6 +63,11 @@ buildarch_compat:   sparc64:    sparc64 sparc noarch
 arch_canon:         hppa:       hppa 4
 arch_compat:        hppa:       hppa noarch
 buildarch_compat:   hppa:       hppa noarch
+
+#   IBM PowerPC
+arch_canon:         ppc:        ppc 5
+arch_compat:        ppc:        ppc noarch
+buildarch_compat:   ppc:        ppc noarch
 
 #
 #   Operating System Mappings
