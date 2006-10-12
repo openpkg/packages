@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      %{V_base}.%{V_rel_year}%{V_rel_month_num}
-Release:      20060922
+Release:      20061012
 
 #   list of sources
 Source0:      http://cvs.haskell.org/Hugs/downloads/%{V_rel_year}-%{V_rel_month_num}/hugs%{V_base}-%{V_rel_month_name}%{V_rel_year}.tar.gz
@@ -103,6 +103,7 @@ AutoReqProv:  no
 %build
     #   build HUGS
     ( cd hugs%{V_base}-%{V_rel_month_name}%{V_rel_year}
+      export GREP="grep"
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags}" \
       CPPFLAGS="%{l_cppflags}" \
@@ -140,6 +141,7 @@ AutoReqProv:  no
         mtl-%{V_pkg_mtl} \
         HaXml-%{V_pkg_haxml}; do
         ( cd $extension
+          export GREP="grep"
           runhugs -98 Setup.hs configure --hugs --prefix=%{l_prefix}
           runhugs -98 Setup.hs build
           runhugs -98 Setup.hs copy --destdir=$RPM_BUILD_ROOT

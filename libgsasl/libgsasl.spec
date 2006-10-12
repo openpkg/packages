@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.2.15
-Release:      20060822
+Release:      20061012
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libgcrypt \
