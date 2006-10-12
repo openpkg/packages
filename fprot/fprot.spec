@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Private-Use
 Version:      4.6.6
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz
@@ -66,10 +66,11 @@ AutoReqProv:  no
 
     #   unpack platform-specific Engine
     case "%{l_platform -t}" in
-        *-freebsd*  ) engine="%{SOURCE0}" ;;
-        *-linux*    ) engine="%{SOURCE1}" ;;
-        x?86-sunos* ) engine="%{SOURCE2}" ;;
-        sun*-sunos* ) engine="%{SOURCE3}" ;;
+        *-freebsd*   ) engine="%{SOURCE0}" ;;
+        *-linux*     ) engine="%{SOURCE1}" ;;
+        x?86-sunos*  ) engine="%{SOURCE2}" ;;
+        amd64-sunos* ) engine="%{SOURCE2}" ;;
+        sun*-sunos*  ) engine="%{SOURCE3}" ;;
         * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $engine | %{l_tar} xf -
