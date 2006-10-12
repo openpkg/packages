@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL/Commercial
 Version:      7.0
-Release:      20060925
+Release:      20061012
 
 #   list of sources
 Source0:      http://fy.chalmers.se/~appro/linux/DVD+RW/tools/dvd+rw-tools-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://fy.chalmers.se/~appro/linux/DVD+RW/tools/dvd+rw-tools-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.2.0, gcc
+BuildPreReq:  OpenPKG, openpkg >= 2.2.0, gcc, m4
 PreReq:       OpenPKG, openpkg >= 2.2.0, mkisofs
 AutoReq:      no
 AutoReqProv:  no
