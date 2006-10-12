@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_openser}
-Release:      20060923
+Release:      20061012
 
 #   package options
 %option       with_fsl  yes
@@ -55,7 +55,7 @@ Patch0:       openser.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, flex, bison, sed
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -124,8 +124,12 @@ AutoReqProv:  no
 
     #   build rtpproxy extension
     ( cd rtpproxy
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
+      export CC="%{l_cc}"
+      export CFLAGS="%{l_cflags -O}"
+      export LIBS=""
+      case "%{l_platform -t}" in
+          *-sunos* ) LIBS="$LIBS -lsocket -lnsl -lrt" ;;
+      esac
       ./configure
       %{l_make} %{l_mflags}
     ) || exit $?
