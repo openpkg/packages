@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.6
-Release:      20061006
+Release:      20061012
 
 #   package options
 %option       with_fsl  yes
@@ -47,7 +47,7 @@ Patch0:       milter-regex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  sendmail >= 8.13.0
 PreReq:       sendmail >= 8.13.0
