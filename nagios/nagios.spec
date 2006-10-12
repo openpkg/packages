@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20060923
+Release:      20061012
 
 #   package options
 %option       with_perl   yes
