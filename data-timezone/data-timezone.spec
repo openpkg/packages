@@ -29,11 +29,11 @@ URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      2006n
-Release:      20061011
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
