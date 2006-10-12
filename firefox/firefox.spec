@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/firefox/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Web
 License:      MPL
-Version:      1.0.7
-Release:      20051007
+Version:      1.5.0.7
+Release:      20061012
 
 #   package options
 %option       with_optimize   yes
@@ -161,6 +161,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
+        --enable-application=browser \
         --enable-default-toolkit=gtk \
         --enable-toolkit-gtk \
         --disable-toolkit-qt \
