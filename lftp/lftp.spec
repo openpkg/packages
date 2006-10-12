@@ -71,6 +71,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
+    GREP="grep" \
     ./configure \
         --srcdir=$srcdir \
         --prefix=%{l_prefix} \
