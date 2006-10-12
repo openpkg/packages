@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      2.06
-Release:      20061009
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, file
-BuildPreReq:  perl, perl-time
-PreReq:       perl, perl-time
+BuildPreReq:  perl, perl-time, openssl
+PreReq:       perl, perl-time, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,7 +83,7 @@ AutoReqProv:  no
 %build
     #   build programs
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}"
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}"
 
     #   adjust Perl scripts
     %{l_shtool} subst \
