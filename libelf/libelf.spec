@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compiler
 License:      LGPL
 Version:      0.8.9
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz
