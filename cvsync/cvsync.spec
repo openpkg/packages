@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      0.24.19
-Release:      20060825
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz
@@ -44,8 +44,10 @@ Source3:      rc.cvsync
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  openssl, zlib
+PreReq:       openssl, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,7 +71,8 @@ AutoReqProv:  no
         ZLIB_PREFIX="%{l_prefix}" \
         PREFIX="%{l_prefix}" \
         CVSYNC_DEFAULT_CONFIG="%{l_prefix}/etc/cvsync/cvsync.conf" \
-        CVSYNCD_DEFAULT_CONFIG="%{l_prefix}/etc/cvsync/cvsyncd.conf"
+        CVSYNCD_DEFAULT_CONFIG="%{l_prefix}/etc/cvsync/cvsyncd.conf" \
+        HASH_TYPE="openssl"
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -83,7 +86,8 @@ AutoReqProv:  no
         PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
         INSTALL="%{l_shtool} install" \
         INSTALL_BIN_OPTS="-c -m \${BINMODE} -s" \
-        INSTALL_MAN_OPTS="-c -m \${MANMODE}"
+        INSTALL_MAN_OPTS="-c -m \${MANMODE}" \
+        HASH_TYPE="openssl"
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cvsync.conf} %{SOURCE cvsyncd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cvsync/
