@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Writing
 License:      GPL
 Version:      1.02
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, config
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_prefix}/bin/config install
 
 %build
     CC="%{l_cc}" \
