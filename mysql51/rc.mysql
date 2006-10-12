@@ -23,10 +23,10 @@
     mysql_err_log=@l_prefix@/var/mysql/mysqld.err
     mysql_common_log=@l_prefix@/var/mysql/common.log
 
-%status -u @l_rusr@ -o
+%status -u @l_susr@ -o
     mysql_usable="unknown"
     mysql_active="no"
-    @l_prefix@/bin/mysqladmin \
+    HOME=@l_prefix@/etc/mysql @l_prefix@/bin/mysqladmin \
         --defaults-extra-file=${mysql_pwd_file} \
         ping >/dev/null 2>&1 && mysql_active="yes"
     if [ $mysql_active = "no" -a -f $mysql_pid_file ] ; then
@@ -54,7 +54,7 @@
         --defaults-extra-file=${mysql_pwd_file} \
         shutdown
 
-%restart -p 400 -u @l_rusr@
+%restart -p 400 -u @l_susr@
     rcService mysql enable yes || exit 0
     rcService mysql active no  && exit 0
     rc mysql stop start
