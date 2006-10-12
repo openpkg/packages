@@ -1,10 +1,26 @@
 Index: configure
---- configure.orig	2005-10-24 03:44:35 +0200
-+++ configure	2005-10-30 09:31:17 +0100
-@@ -6385,6 +6385,7 @@
+--- configure.orig	2006-10-02 06:23:04 +0200
++++ configure	2006-10-12 20:26:08 +0200
+@@ -7141,6 +7141,7 @@
  int main(void)
  {
-     SLutf8_enable(TRUE);
+     SLutf8_enable(1);
++    SLcurses_start_color();
+     return 0;
+ }
+ _ACEOF
+@@ -7293,6 +7294,7 @@
+ int main(void)
+ {
+     SLutf8_enable(1);
++    SLcurses_start_color();
+     return 0;
+ }
+ _ACEOF
+@@ -7358,6 +7360,7 @@
+ int main(void)
+ {
+     SLutf8_enable(1);
 +    SLcurses_start_color();
      return 0;
  }

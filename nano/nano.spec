@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_major 1.3
-%define       V_minor 12
+%define       V_opkg   1.9.99p2
+%define       V_dist   1.9.99pre2
+%define       V_subdir 1.3
 
 #   package information
 Name:         nano
@@ -36,17 +37,17 @@ Distribution: OpenPKG
 Class:        BASE
 Group:        Editor
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20060626
+Version:      %{V_opkg}
+Release:      20061012
 
 #   list of sources
-Source0:      http://www.nano-editor.org/dist/v%{V_major}/nano-%{version}.tar.gz
+Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.gz
 Patch0:       nano.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  slang >= 2.0.6-20060626
 PreReq:       slang >= 2.0.6-20060626
@@ -59,13 +60,13 @@ AutoReqProv:  no
 
 %track
     prog nano = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.nano-editor.org/download.php
-        regex     = nano-(__VER__)\.tar\.gz
+        regex     = nano-(\d+\.\d+.\d+(pre\d+)?)\s*\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n nano-%{V_dist}
     %patch -p0
 
 %build
@@ -75,6 +76,7 @@ AutoReqProv:  no
     LIBS="`pkg-config slang --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --with-slang=%{l_prefix} \
         --enable-utf8 \
         --disable-nls
