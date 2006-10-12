@@ -1,6 +1,6 @@
-Index: lsof_4.77_src/Configure
---- lsof_4.77_src/Configure.orig	2006-04-10 14:44:22 +0200
-+++ lsof_4.77_src/Configure	2006-04-10 19:51:46 +0200
+Index: Configure
+--- Configure.orig	2006-04-10 14:44:22.000000000 +0200
++++ Configure	2006-10-12 20:02:32.759096443 +0200
 @@ -395,7 +395,7 @@
        fi	# }
      fi	# }
@@ -127,9 +127,9 @@ Index: lsof_4.77_src/Configure
  if test $? -eq 0	# {
  then
    echo "-DLT_GCC" >> $LSOF_TSTCFLG
-Index: lsof_4.77_src/dialects/freebsd/machine.h
---- lsof_4.77_src/dialects/freebsd/machine.h.orig	2006-03-28 01:29:14 +0200
-+++ lsof_4.77_src/dialects/freebsd/machine.h	2006-04-10 19:51:46 +0200
+Index: dialects/freebsd/machine.h
+--- dialects/freebsd/machine.h.orig	2006-03-28 01:29:14.000000000 +0200
++++ dialects/freebsd/machine.h	2006-10-12 19:57:28.990204140 +0200
 @@ -436,6 +436,11 @@
   */
  
@@ -142,3 +142,14 @@ Index: lsof_4.77_src/dialects/freebsd/machine.h
  
  
  /*
+Index: dialects/sun/machine.h
+--- dialects/sun/machine.h.orig	2006-03-28 00:57:40.000000000 +0200
++++ dialects/sun/machine.h	2006-10-12 19:57:28.990497233 +0200
+@@ -75,6 +75,7 @@
+ #include <sys/poll.h>
+ 
+ # if	solaris>=80000
++#include <sys/types32.h>
+ #include <sys/wait.h>
+ #define	_KERNEL	1
+ #include <netinet/in.h>
