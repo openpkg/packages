@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      BSD
 Version:      0.9
-Release:      20060924
+Release:      20061012
 
 #   package options
 %option       with_fsl   yes
@@ -49,7 +49,7 @@ Patch0:       flowd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, byacc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, byacc, make
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
