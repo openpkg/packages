@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        VoIP
 License:      LGPL
 Version:      0.11.0
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
