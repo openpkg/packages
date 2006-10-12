@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      1.8.5
-Release:      20061004
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
