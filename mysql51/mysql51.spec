@@ -182,6 +182,7 @@ Provides:     mysql = %{version}-%{release}
 %endif
         --without-readline \
         --without-libedit \
+        --with-big-tables \
         --with-low-memory \
         --disable-shared \
         $opt
