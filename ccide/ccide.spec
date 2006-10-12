@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz
