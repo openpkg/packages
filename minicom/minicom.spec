@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_major}%{V_minor}
-Release:      20060827
+Release:      20061012
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_major}-%{V_minor}.tar.gz

@@ -117,3 +117,24 @@ Index: src/window.c
  
    /* Special IBM box-drawing characters */
    D_UL  = 201;
+Index: lib/Makefile.in
+--- lib/Makefile.in.orig	2006-07-30 13:45:19.000000000 +0200
++++ lib/Makefile.in	2006-10-12 20:57:25.294695588 +0200
+@@ -172,7 +172,7 @@
+ noinst_LIBRARIES = libport.a
+ noinst_HEADERS = libport.h getopt.h
+ libport_a_SOURCES = 
+-libport_a_LIBADD = @LIBOBJS@ @LIBPORT_GETOPT_LONG_DEP@
++libport_a_LIBADD = @LIBOBJS@ $(LIBPORT_GETOPT_LONG_DEP)
+ all: all-am
+ 
+ .SUFFIXES:
+@@ -226,6 +226,8 @@
+ @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/snprintf.Po@am__quote@
+ @AMDEP_TRUE@@am__include@ @am__quote@$(DEPDIR)/usleep.Po@am__quote@
+ 
++getopt_long.o: $(LIBPORT_GETOPT_LONG_DEP)
++
+ .c.o:
+ @am__fastdepCC_TRUE@	if $(COMPILE) -MT $@ -MD -MP -MF "$(DEPDIR)/$*.Tpo" -c -o $@ $<; \
+ @am__fastdepCC_TRUE@	then mv -f "$(DEPDIR)/$*.Tpo" "$(DEPDIR)/$*.Po"; else rm -f "$(DEPDIR)/$*.Tpo"; exit 1; fi
