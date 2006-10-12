@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.1
-Release:      20061003
+Release:      20061012
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -83,6 +83,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-liconv" \
+    GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
