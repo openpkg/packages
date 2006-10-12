@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.27
-Release:      20061004
+Release:      20061012
 
 #   package options
 %option       with_fsl      yes
@@ -88,6 +88,12 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;-ldb-4\.[1-9];-ldb;g' \
+        -e 's;-ldb-4-[1-9];-ldb;g' \
+        -e 's;-ldb-4[1-9];-ldb;g' \
+        -e 's;-ldb-4;-ldb;g' \
+        configure
 
 %build
     #   configuration: standard build flags
