@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
 Version:      1.1.19
-Release:      20060825
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz
@@ -78,7 +78,8 @@ AutoReqProv:  no
         --with-socks-conf=%{l_prefix}/etc/dante/socks.conf \
         --with-sockd-conf=%{l_prefix}/etc/dante/sockd.conf \
         --with-pidfile=%{l_prefix}/var/dante/sockd.pid \
-        --disable-libwrap
+        --disable-libwrap \
+        --disable-preload
 
     #   build
     %{l_make} %{l_mflags -O}
