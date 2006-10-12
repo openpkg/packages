@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2006-08-29 23:39:29 +0200
-+++ configure	2006-09-05 23:01:35 +0200
++++ configure	2006-10-12 15:10:30 +0200
 @@ -7627,7 +7627,7 @@
  
  
@@ -21,7 +21,7 @@ Index: configure
  	seektable=$with_seektable
 Index: src/httpget.c
 --- src/httpget.c.orig	2006-08-21 14:54:31 +0200
-+++ src/httpget.c	2006-09-05 23:00:28 +0200
++++ src/httpget.c	2006-10-12 15:12:41 +0200
 @@ -61,6 +61,10 @@
  #define INADDR_NONE 0xffffffff
  #endif
@@ -33,3 +33,27 @@ Index: src/httpget.c
  void writestring (int fd, char *string)
  {
  	int result, bytes = strlen(string);
+@@ -705,10 +709,12 @@
+ 
+ int readstring (char *string, int maxlen, FILE *f)
+ {
++    return 0;
+ }
+ 
+ char *url2hostport (char *url, char **hname, unsigned long *hip, unsigned int *port)
+ {
++    return NULL;
+ }
+ 
+ char *proxyurl = NULL;
+@@ -717,8 +723,9 @@
+ 
+ #define ACCEPT_HEAD "Accept: audio/mpeg, audio/x-mpegurl, */*\r\n"
+ 
+-int http_open (char *url)
++int http_open (char* url, char** content_type)
+ {
++    return 0;
+ }
+ #endif
+ 
