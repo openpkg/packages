@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       max.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, gcc, X11, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, gcc, X11, perl, config
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -69,6 +69,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\([^a-zA-Z0-9_]\)index\( *(\);\1Mindex\2;g' \
         src/max/*.c src/max/*.h src/max/*.B src/max/*.m
+    %{l_prefix}/bin/config install config
 
 %build
     CC="%{l_cc}" \
