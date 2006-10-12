@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      3.9.5
-Release:      20061009
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
