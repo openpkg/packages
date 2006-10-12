@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      0.995
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cocom/cocom-%{version}.tar.gz
@@ -61,6 +61,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
