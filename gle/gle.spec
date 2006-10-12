@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      4.0.12
-Release:      20060924
+Release:      20061012
 
 #   package options
 %option       with_x11  no
@@ -52,7 +52,7 @@ Patch0:       gle.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  jpeg, png, tiff
 PreReq:       jpeg, png, tiff
