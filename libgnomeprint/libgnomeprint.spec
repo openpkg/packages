@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061011
+Release:      20061012
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, gettext, glib2, freetype, zlib
-PreReq:       libiconv, gettext, glib2, freetype, zlib
+BuildPreReq:  libiconv, gettext, glib2, pango, freetype, fontconfig, zlib, libart, libxml
+PreReq:       libiconv, gettext, glib2, pango, freetype, fontconfig, zlib, libart, libxml
 AutoReq:      no
 AutoReqProv:  no
 
