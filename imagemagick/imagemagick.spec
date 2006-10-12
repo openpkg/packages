@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061001
+Release:      20061012
 
 #   package options
 %option       with_perl   no
@@ -101,10 +101,14 @@ AutoReqProv:  no
         magick/studio.h
 
 %build
+    cppflags=""
+    case "%{l_platform -t}" in
+        amd64-freebsd* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags tiff}" \
-    CPPFLAGS="%{l_cppflags tiff}" \
+    CPPFLAGS="%{l_cppflags tiff} $cppflags" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-liconv" \
