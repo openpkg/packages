@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      4.4.3
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/eli-project/eli-%{version}.tar.gz
@@ -70,6 +70,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-curses=%{l_prefix}
