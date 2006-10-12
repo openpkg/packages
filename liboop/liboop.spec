@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      1.0
-Release:      20051007
+Release:      20061012
 
 #   list of sources
 Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz
@@ -63,6 +63,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \

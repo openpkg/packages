@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Capturing
 License:      MIT-style
 Version:      0.7
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
@@ -66,6 +66,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     cp %{l_shtool} .
+    %{l_shtool} subst \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        configure
 
 %build
     CC="%{l_cc}" \
