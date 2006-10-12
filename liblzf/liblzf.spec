@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Compression
 License:      BSD-style
 Version:      1.6
-Release:      20060814
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
+Patch0:       liblzf.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
