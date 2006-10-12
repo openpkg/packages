@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      1.0.3
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz
