@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        RPC
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20060924
+Release:      20061012
 
 #   package options
 %option       with_cxx     yes
@@ -81,6 +81,7 @@ AutoReqProv:  no
 %endif
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/openmpi \
