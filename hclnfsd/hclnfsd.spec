@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      PD
 Version:      10.0.0.2
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/hclnfsd/hclnfsd-%{version}.tar
@@ -44,7 +44,7 @@ Patch0:       hclnfsd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gc
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
