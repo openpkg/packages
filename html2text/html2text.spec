@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        HTML
 License:      GPL
 Version:      1.3.2a
-Release:      20061011
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{ve
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gzip, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
