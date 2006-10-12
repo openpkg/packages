@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/guile/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.8.1
-Release:      20061009
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz

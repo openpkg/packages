@@ -29,7 +29,7 @@ URL:          http://www.bittorrent.com/
 Vendor:       Bram Cohen
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        EVAL
 Group:        P2P
 License:      MIT-style
 Version:      4.26.0
