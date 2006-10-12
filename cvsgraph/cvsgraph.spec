@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      1.6.1
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{versio
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gd, jpeg, png, freetype, zlib
 PreReq:       gd, jpeg, png, freetype, zlib
