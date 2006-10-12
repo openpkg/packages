@@ -1,0 +1,12 @@
+Index: Config
+--- Config.orig	2006-10-09 04:02:27 +0200
++++ Config	2006-10-12 20:54:24 +0200
+@@ -339,7 +339,7 @@
+ 	;;
+ 
+     linux*)
+-	OSTYPE=linux-1 COPTS=-O3 LIBS="-s -N"
++	OSTYPE=linux-1 COPTS=-O3 LIBS="-N"
+ 	;;
+ 
+     mach2)

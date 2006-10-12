@@ -33,10 +33,11 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      4.1.3
-Release:      20061009
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.flux.utah.edu/pub/skill/skill-%{version}.tgz
+Patch0:       skill.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ./Config
