@@ -34,11 +34,11 @@ URL:          http://crm114.sourceforge.net/
 Vendor:       William S. Yerazunis
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061012
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz

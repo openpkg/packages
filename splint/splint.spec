@@ -29,11 +29,11 @@ URL:          http://www.splint.org/
 Vendor:       Larch
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      3.1.1
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz

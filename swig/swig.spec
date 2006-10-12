@@ -29,11 +29,11 @@ URL:          http://www.swig.org/
 Vendor:       D.M. Beazley
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.29
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz

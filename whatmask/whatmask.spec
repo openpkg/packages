@@ -29,11 +29,11 @@ URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      1.2
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz

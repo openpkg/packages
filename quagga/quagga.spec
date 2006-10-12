@@ -29,11 +29,11 @@ URL:          http://www.quagga.net/
 Vendor:       Kunihiro Ishiguro
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.99.5
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://www.mathomatic.com/
 Vendor:       George Gesslein
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Algorithm
 License:      Open Source
 Version:      12.6.5
-Release:      20061011
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2

@@ -29,11 +29,11 @@ URL:          http://www.nuclearelephant.com/projects/dspam/
 Vendor:       Jonathan A. Zdziarski
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.6.8
-Release:      20060608
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{version}.tar.gz

@@ -34,11 +34,11 @@ URL:          http://www.splintered.net/sw/flow-tools/
 Vendor:       Mark Fullmer
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20061009
+Release:      20061012
 
 #   package options
 %option       with_fsl   yes

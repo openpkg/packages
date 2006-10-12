@@ -29,11 +29,11 @@ URL:          http://devel.it.su.se/projects/CSP/
 Vendor:       Leif Johansson
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      0.33
-Release:      20060422
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://portfwd.sourceforge.net/
 Vendor:       Everton da Silva Marques
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.28
-Release:      20060825
+Release:      20061012
 
 #   package options
 %option       with_fsl yes

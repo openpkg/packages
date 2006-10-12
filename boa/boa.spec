@@ -29,11 +29,11 @@ URL:          http://www.boa.org/
 Vendor:       P. Phillips, L. Doolittle, J. Nelson
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.94.14rc21
-Release:      20060825
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz

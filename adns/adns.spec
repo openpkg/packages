@@ -29,11 +29,11 @@ URL:          http://www.chiark.greenend.org.uk/~ian/adns/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      1.3
-Release:      20060916
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.chiark.greenend.org.uk/~ian/adns/ftp/adns-%{version}.tar.gz

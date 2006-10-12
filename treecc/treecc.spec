@@ -29,11 +29,11 @@ URL:          http://www.southern-storm.com.au/treecc.html
 Vendor:       Southern Storm Software
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        CompilerCompiler
 License:      GPL
 Version:      0.3.8
-Release:      20060923
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz

@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: reasonable default configuration missing
-
 #   package information
 Name:         cfengine
 Summary:      Automated System Administration Tool
@@ -31,11 +29,11 @@ URL:          http://www.cfengine.org/
 Vendor:       Oslo University College, Norway
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.1.21
-Release:      20060921
+Release:      20061012
 
 #   package options
 %option       with_fsl  yes

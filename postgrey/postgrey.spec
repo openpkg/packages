@@ -29,11 +29,11 @@ URL:          http://isg.ee.ethz.ch/tools/postgrey/
 Vendor:       David Schweikert
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.27
-Release:      20060825
+Release:      20061012
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz

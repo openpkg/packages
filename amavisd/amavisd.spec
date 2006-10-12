@@ -33,11 +33,11 @@ URL:          http://www.ijs.si/software/amavisd/
 Vendor:       Mark Martinec
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20060930
+Release:      20061012
 
 #   package options
 %option       with_milter no

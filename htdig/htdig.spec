@@ -29,11 +29,11 @@ URL:          http://www.htdig.org/
 Vendor:       The ht://Dig Group
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        PLUS
+Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      3.2.0b6
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
