@@ -25,8 +25,8 @@
 #   FIXME: rse: missing run-command support for kprop/kpropd based master/slave replication
 
 #   package version
-%define       V_major  1.4
-%define       V_minor  3
+%define       V_major  1.5
+%define       V_minor  1
 
 #   package information
 Name:         kerberos
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20060825
+Release:      20061012
 
 #   package options
 %option       with_fsl  yes
@@ -85,6 +85,10 @@ AutoReqProv:  no
     %{l_tar} xf %{SOURCE krb5-%{version}-signed.tar}
     %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
     %patch -p0
+    %{l_shtool} subst \
+        -e 's/if test "$enable_static" = yes; then/if false; then/' \
+        -e 's/if test "$enable_shared" != yes; then/if false; then/' \
+        `find . -name configure -type f -print`
     %{l_shtool} subst \
         -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
