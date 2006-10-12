@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060404
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.winterdrache.de/freeware/png2ico/data/png2ico-src-%{V_dist}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       png2ico.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
