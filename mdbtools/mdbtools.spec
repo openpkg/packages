@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1
-Release:      20061001
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       mdbtools.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, pkgconfig, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  readline, ncurses, libiconv, gettext, glib2
 PreReq:       readline, ncurses, libiconv, gettext, glib2
