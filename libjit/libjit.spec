@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.0.6
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       libjit.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
