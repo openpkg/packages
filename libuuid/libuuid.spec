@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      1.39
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
+      GREP="grep" \
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags} libuuid.a
