@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      %{V_external}
-Release:      20061008
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vortexlibrary/axl-%{V_external}.%{V_internal}.tar.gz
+Patch0:       axl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n axl-%{V_external}.%{V_internal}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
