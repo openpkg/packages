@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_gnats}
-Release:      20060923
+Release:      20061012
 
 #   package options
 %option       with_fsl  yes

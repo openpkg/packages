@@ -1,6 +1,6 @@
 Index: gnats-4.1.0/Makefile.in
 --- gnats-4.1.0/Makefile.in.orig	2005-02-24 21:35:55 +0100
-+++ gnats-4.1.0/Makefile.in	2005-12-29 13:35:41 +0100
++++ gnats-4.1.0/Makefile.in	2006-10-12 14:02:28 +0200
 @@ -48,7 +48,7 @@
  	$(MAKE) INSTALL_PROGRAM='$(INSTALL_PROGRAM) -s' $@
  
@@ -10,9 +10,22 @@ Index: gnats-4.1.0/Makefile.in
  
  uninstall:
  	for d in $(SUBDIRS); do $(MAKE) -C $$d $@; done
+Index: gnats-4.1.0/doc/Makefile.in
+--- gnats-4.1.0/doc/Makefile.in.orig	2004-11-19 05:57:37 +0100
++++ gnats-4.1.0/doc/Makefile.in	2006-10-12 14:02:55 +0200
+@@ -101,9 +101,7 @@
+ info: gnats.info gnats-faq.info
+ 
+ gnats.info: $(GNATS_SOURCES)
+-	$(MAKEINFO) -I $(srcdir) -o $@ $<
+ gnats-faq.info: $(FAQ_SOURCES)
+-	$(MAKEINFO) -I $(srcdir) -o $@ $<
+ 
+ version.texi: Makefile
+ 	echo "@set VERSION $(VERSION)" > $@-t
 Index: gnats-4.1.0/gnats/Makefile.in
 --- gnats-4.1.0/gnats/Makefile.in.orig	2005-02-24 21:35:55 +0100
-+++ gnats-4.1.0/gnats/Makefile.in	2005-12-29 13:35:41 +0100
++++ gnats-4.1.0/gnats/Makefile.in	2006-10-12 14:02:28 +0200
 @@ -93,7 +93,7 @@
  
  INSTALL = $(srcdir)/../install-sh -c
@@ -33,7 +46,7 @@ Index: gnats-4.1.0/gnats/Makefile.in
  	@if [ `whoami` = root -o `whoami` = $(GNATS_USER) ] ; then \
 Index: gnats-4.1.0/gnats/edit.c
 --- gnats-4.1.0/gnats/edit.c.orig	2005-02-24 21:22:46 +0100
-+++ gnats-4.1.0/gnats/edit.c	2005-12-29 13:35:41 +0100
++++ gnats-4.1.0/gnats/edit.c	2006-10-12 14:02:28 +0200
 @@ -134,79 +134,47 @@
  }
  
@@ -141,7 +154,7 @@ Index: gnats-4.1.0/gnats/edit.c
  
 Index: gnats-4.1.0/gnats/mail-query.sh
 --- gnats-4.1.0/gnats/mail-query.sh.orig	2001-12-09 15:38:21 +0100
-+++ gnats-4.1.0/gnats/mail-query.sh	2005-12-29 13:35:41 +0100
++++ gnats-4.1.0/gnats/mail-query.sh	2006-10-12 14:02:28 +0200
 @@ -19,12 +19,12 @@
  # along with GNU GNATS; see the file COPYING.  If not, write to
  # the Free Software Foundation, 675 Mass Ave, Cambridge, MA 02139, USA.
@@ -160,7 +173,7 @@ Index: gnats-4.1.0/gnats/mail-query.sh
  
 Index: gnats-4.1.0/send-pr/Makefile.in
 --- gnats-4.1.0/send-pr/Makefile.in.orig	2005-02-24 19:49:23 +0100
-+++ gnats-4.1.0/send-pr/Makefile.in	2005-12-29 13:35:41 +0100
++++ gnats-4.1.0/send-pr/Makefile.in	2006-10-12 14:02:28 +0200
 @@ -55,7 +55,7 @@
  INSTALL = @INSTALL@
  INSTALL_PROGRAM = @INSTALL_PROGRAM@
@@ -172,7 +185,7 @@ Index: gnats-4.1.0/send-pr/Makefile.in
  LDFLAGS = -g
 Index: gnatsweb-4.00/gnatsweb.pl
 --- gnatsweb-4.00/gnatsweb.pl.orig	2003-07-29 14:24:22 +0200
-+++ gnatsweb-4.00/gnatsweb.pl	2005-12-29 13:35:58 +0100
++++ gnatsweb-4.00/gnatsweb.pl	2006-10-12 14:02:28 +0200
 @@ -1358,7 +1358,7 @@
  			      ',' . $fields{'Reply-To'});
    }
