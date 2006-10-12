@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      0.12.6
-Release:      20060516
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz
+Patch0:       apachetop.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
