@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      1.13
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130, tetex
-BuildPreReq:  gc, ncurses, readline
-PreReq:       gc, ncurses, readline
+BuildPreReq:  gc, gsl, ncurses, readline
+PreReq:       gc, gsl, ncurses, readline
 AutoReq:      no
 AutoReqProv:  no
 
