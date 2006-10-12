@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      %{V_full}
-Release:      20060916
+Release:      20061012
 
 #   list of sources
 Source0:      ftp://ftp.franken.de/pub/crypt/cryptlib/cl%{V_comp}.zip
@@ -48,7 +48,7 @@ Patch0:       cryptlib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -81,7 +81,7 @@ AutoReqProv:  no
     %setup -q -c -T
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     %patch -p0
-    %{l_shtool} subst -e 's;\r$;;' tools/*.pl tools/*.sh
+    %{l_prefix}/bin/perl -p -i -e 's;\r$;;m' tools/*.pl tools/*.sh
 
 %build
     %{l_make} %{l_mflags} \
