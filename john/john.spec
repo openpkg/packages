@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      1.7.2
-Release:      20060522
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.openwall.com/john/f/john-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       john.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
