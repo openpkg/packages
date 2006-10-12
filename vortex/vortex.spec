@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20060825
+Release:      20061012
 
 #   package options
 %option       with_ssl     yes
@@ -51,7 +51,7 @@ Patch0:       vortex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  axl, glib2
 PreReq:       axl, glib2
