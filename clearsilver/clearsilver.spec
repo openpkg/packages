@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        HTML
 License:      Neotonic ClearSilver License and others
 Version:      0.10.3
-Release:      20061011
+Release:      20061012
 
 #   package options
 %option       with_perl           no
@@ -88,6 +88,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    INSTALL="%{l_shtool} install%{l_nil} -c" \
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_zlib}" == "yes"
