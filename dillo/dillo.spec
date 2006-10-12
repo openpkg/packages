@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.8.6
-Release:      20060504
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.dillo.org/download/dillo-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      http://www.dillo.org/download/dillo-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  x11, gtk, jpeg, png, zlib, openssl
 PreReq:       x11, gtk, jpeg, png, zlib, openssl
