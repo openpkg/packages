@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT-style
 Version:      1.6
-Release:      20060924
+Release:      20061012
 
 #   list of sources
 Source0:      http://www.sigala.it/sandro/files/cutils-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} MAKEINFO="true"
 
 %install
     rm -rf $RPM_BUILD_ROOT
