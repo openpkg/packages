@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060622
+Release:      20061013
 
 #   package options
 %option       with_cxx       yes
@@ -130,6 +130,11 @@ AutoReqProv:  no
     case "%{l_platform -t}" in
        ix86*-sunos* )
            l_with_gnu_ld_as="${l_with_gnu_ld_as} --disable-multilib" ;;
+       *-aix* )
+           if [ ".`/usr/sbin/bootinfo -K`" = .32 ]; then
+               l_with_gnu_ld_as="${l_with_gnu_ld_as} --disable-multilib"
+           fi
+           ;;
     esac
 
     #   determine threads usage
