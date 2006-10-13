@@ -76,7 +76,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
