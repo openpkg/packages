@@ -6,7 +6,7 @@ Index: Config
  
      linux*)
 -	OSTYPE=linux-1 COPTS=-O3 LIBS="-s -N"
-+	OSTYPE=linux-1 COPTS=-O3 LIBS="-N"
++	OSTYPE=linux-1 COPTS=-O3 LIBS=""
  	;;
  
      mach2)
