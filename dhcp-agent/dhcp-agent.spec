@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        DHCP
 License:      MIT-style
 Version:      0.41
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes
