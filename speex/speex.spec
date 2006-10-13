@@ -33,7 +33,7 @@ URL:          http://www.speex.org/
 Vendor:       Xiph project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        BASE
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}

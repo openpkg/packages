@@ -36,7 +36,7 @@ URL:          http://www.asterisk.org/
 Vendor:       Mark Spencer et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
