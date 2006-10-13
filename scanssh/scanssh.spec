@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD
 Version:      2.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -41,10 +41,10 @@ Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libdnet, libevent, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, libdnet, libevent
-BuildPreReq:  openssl, libpcap
-PreReq:       openssl, libpcap
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl, libpcap, libdnet, libevent
+PreReq:       openssl, libpcap, libdnet, libevent
 AutoReq:      no
 AutoReqProv:  no
 
