@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trail
 Version:      %{V_openpkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.bitdefender.com/freebsd/5/final/bdc-%{V_freebsd}-fbsd5.tar.gz
