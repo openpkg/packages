@@ -29,7 +29,7 @@ URL:          http://www.perl.com/
 Vendor:       The Perl Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        CORE
+Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.9.4

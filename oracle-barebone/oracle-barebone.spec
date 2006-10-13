@@ -34,7 +34,7 @@ URL:          -
 Vendor:       The OpenPKG Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PRIV
+Class:        EVAL
 Group:        Database
 License:      Commercial
 Version:      %{V_major}
