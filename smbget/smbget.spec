@@ -27,13 +27,13 @@ Name:         smbget
 Summary:      SMB Download Utility
 URL:          http://jelmer.vernstok.nl/oss/smbget/
 Vendor:       Jelmer Vernstok
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://jelmer.vernstok.nl/releases/smbget-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         libutf8
 Summary:      Unicode/UTF-8 Locale Library
 URL:          http://www.haible.de/bruno/packages-libutf8.html
 Vendor:       Bruno Haible
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      LGPL
 Version:      0.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz

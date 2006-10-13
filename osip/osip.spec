@@ -27,13 +27,13 @@ Name:         osip
 Summary:      GNU Open SIP Library
 URL:          http://www.osip.org/
 Vendor:       Aymeric Moizard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
 Version:      2.2.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.antisip.com/download/libosip2-%{version}.tar.gz

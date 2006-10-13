@@ -27,13 +27,13 @@ Name:         var
 Summary:      Variable Expansion Library
 URL:          http://www.ossp.org/pkg/lib/var/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.1.3
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/var/var-%{version}.tar.gz

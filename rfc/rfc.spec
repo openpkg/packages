@@ -32,13 +32,13 @@ Name:         rfc
 Summary:      Request For Comment (RFC) Retrival Tool
 URL:          http://www.dewn.com/rfc/
 Vendor:       Derrick Daugherty
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Searching
 License:      PD
 Version:      %{V_rfctool}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{V_rfctool}.tar.gz

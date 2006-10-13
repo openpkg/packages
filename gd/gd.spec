@@ -27,13 +27,13 @@ Name:         gd
 Summary:      Fast Graphics Generation Library
 URL:          http://www.boutell.com/gd/
 Vendor:       Thomas Boutell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.33
-Release:      20051223
+Release:      20061013
 
 #   package options
 %option       with_xpm         no

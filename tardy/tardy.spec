@@ -27,13 +27,13 @@ Name:         tardy
 Summary:      Tar File Post-Processor
 URL:          http://tardy.sourceforge.net/
 Vendor:       Peter Miller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      1.12
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz

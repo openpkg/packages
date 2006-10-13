@@ -31,13 +31,13 @@ Name:         rdp
 Summary:      LL(1) Recursive Descent Parser Generator
 URL:          http://www.dcs.rhbnc.ac.uk/research/languages/projects/rdp.shtml
 Vendor:       Dr Adrian Johnstone
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.rhul.ac.uk/pub/rdp/rdp%{V_real}.tar

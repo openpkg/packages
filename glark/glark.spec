@@ -27,13 +27,13 @@ Name:         glark
 Summary:      Grep-Like File Searcher
 URL:          http://www.incava.org/projects/glark/
 Vendor:       Jeff Pace
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Searching
 License:      GPL
 Version:      1.7.10
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz

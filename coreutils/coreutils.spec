@@ -27,13 +27,13 @@ Name:         coreutils
 Summary:      GNU Core Utilities
 URL:          http://www.gnu.org/software/coreutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      6.3
-Release:      20061001
+Release:      20061013
 
 #   package options
 %option       with_legacy  no

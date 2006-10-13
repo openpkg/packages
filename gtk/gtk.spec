@@ -27,13 +27,13 @@ Name:         gtk
 Summary:      The Gtk Toolkit Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20051014
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         rwhoisd
 Summary:      Referral WHOIS Daemon
 URL:          http://www.rwhois.net/
 Vendor:       Verisign GRS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        WHOIS
 License:      GPL
 Version:      1.5.9.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rwhois.net/ftp/rwhoisd-%{version}.tar.gz

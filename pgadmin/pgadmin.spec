@@ -27,13 +27,13 @@ Name:         pgadmin
 Summary:      PostgreSQL Administration GUI
 URL:          http://www.pgadmin.org/
 Vendor:       Dave Page et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Artistic
 Version:      1.4.3
-Release:      20061001
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz

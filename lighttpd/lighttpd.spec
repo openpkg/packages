@@ -27,13 +27,13 @@ Name:         lighttpd
 Summary:      Flexible High-Performance Web Server
 URL:          http://www.lighttpd.net/
 Vendor:       Jan Kneschke
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      1.4.13
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

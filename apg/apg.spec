@@ -27,13 +27,13 @@ Name:         apg
 Summary:      Automated Password Generator
 URL:          http://www.adel.nursat.kz/apg/
 Vendor:       Adel I. Mirzazhanov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.2.3
-Release:      20060213
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         scponly
 Summary:      Secure Shell (SSH) Wrapper for SCP/SFTP Access Only
 URL:          http://www.sublimation.org/scponly/
 Vendor:       Joe Boyle
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl     yes

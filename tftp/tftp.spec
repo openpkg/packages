@@ -27,13 +27,13 @@ Name:         tftp
 Summary:      TFTP Client and Server
 URL:          http://www.kernel.org/pub/software/network/tftp/
 Vendor:       H. Peter Anvin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      0.43
-Release:      20061006
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

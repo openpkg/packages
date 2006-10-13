@@ -31,13 +31,13 @@ Name:         dss
 Summary:      Darwin Streaming Server
 URL:          http://developer.apple.com/darwin/projects/streaming/
 Vendor:       Apple Computer, Incorporated
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      APSL
 Version:      %{V_openpkg}
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.opensource.apple.com/projects/streaming/release/DarwinStreamingSrvr%{V_dist}-Source.tar

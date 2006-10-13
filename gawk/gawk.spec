@@ -27,13 +27,13 @@ Name:         gawk
 Summary:      Pattern Scanning and Processing Language
 URL:          http://www.gnu.org/software/gawk/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.1.5
-Release:      20050929
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz

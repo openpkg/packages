@@ -27,13 +27,13 @@ Name:         pdnsd
 Summary:      Proxy DNS Daemon
 URL:          http://www.phys.uu.nl/~rombouts/pdnsd/
 Vendor:       Thomas Moestl
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.2.5
-Release:      20060903
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz

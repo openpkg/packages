@@ -27,13 +27,13 @@ Name:         make
 Summary:      The GNU Make
 URL:          http://www.gnu.org/software/make/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
 Version:      3.81
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz

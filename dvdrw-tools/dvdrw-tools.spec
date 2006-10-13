@@ -27,13 +27,13 @@ Name:         dvdrw-tools
 Summary:      Toolchain For Mastering Recordable DVD Media
 URL:          http://fy.chalmers.se/~appro/linux/DVD+RW/
 Vendor:       Andy Polyakov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL/Commercial
 Version:      7.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://fy.chalmers.se/~appro/linux/DVD+RW/tools/dvd+rw-tools-%{version}.tar.gz

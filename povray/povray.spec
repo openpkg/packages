@@ -27,13 +27,13 @@ Name:         povray
 Summary:      Persistence of Vision Raytracer
 URL:          http://www.povray.org/
 Vendor:       POV-Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Povray
 Version:      3.6.1
-Release:      20040920
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povray-%{version}.tar.bz2

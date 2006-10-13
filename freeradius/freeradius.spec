@@ -34,13 +34,13 @@ Name:         freeradius
 Summary:      FreeRADIUS Server
 URL:          http://www.freeradius.org/
 Vendor:       The FreeRADIUS Server Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      %{V_here}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz

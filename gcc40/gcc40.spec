@@ -31,13 +31,13 @@ Name:         gcc40
 Summary:      GNU Compiler Collection
 URL:          http://gcc.gnu.org/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20060622
+Release:      20061013
 
 #   package options
 %option       with_cxx       yes

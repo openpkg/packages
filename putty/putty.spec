@@ -27,13 +27,13 @@ Name:         putty
 Summary:      Graphical Telnet/SSH/Rlogin Client
 URL:          http://www.chiark.greenend.org.uk/~sgtatham/putty/
 Vendor:       Simon Tatham et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      MIT-style
 Version:      0.58
-Release:      20050408
+Release:      20061013
 
 #   list of sources
 Source0:      http://the.earth.li/~sgtatham/putty/%{version}/putty-%{version}.tar.gz

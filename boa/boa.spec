@@ -27,13 +27,13 @@ Name:         boa
 Summary:      Small HTTP Server
 URL:          http://www.boa.org/
 Vendor:       P. Phillips, L. Doolittle, J. Nelson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.94.14rc21
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.boa.org/boa-%{version}.tar.gz

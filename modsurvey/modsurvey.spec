@@ -27,13 +27,13 @@ Name:         modsurvey
 Summary:      Website Survey Framework
 URL:          http://www.modsurvey.org/
 Vendor:       Joel Palmius
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.4
-Release:      20060715
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.modsurvey.org/download/tarballs/modsurvey-%{version}.tgz

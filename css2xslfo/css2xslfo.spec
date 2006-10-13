@@ -31,13 +31,13 @@ Name:         css2xslfo
 Summary:      XML/CSS to XSL-FO Translator
 URL:          http://www.re.be/css2xslfo/
 Vendor:       Werner Donne
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar

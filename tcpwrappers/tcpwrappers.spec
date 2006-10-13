@@ -27,13 +27,13 @@ Name:         tcpwrappers
 Summary:      TCP Wrappers Toolkit
 URL:          http://www.web-insights.net/socket_wrappers/
 Vendor:       Wietse Venema, Steve Grubb
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      7.6k
-Release:      20051014
+Release:      20061013
 
 #   package options
 %option       with_private_namespace  no

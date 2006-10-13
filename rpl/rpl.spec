@@ -27,13 +27,13 @@ Name:         rpl
 Summary:      Recursive Text Replacement Utility
 URL:          http://www.laffeycomputer.com/rpl.html
 Vendor:       Francois Pinard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      copyrighted freeware
 Version:      1.4.0
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://downloads.laffeycomputer.com/current_builds/rpl-%{version}.tar.gz

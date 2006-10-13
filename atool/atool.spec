@@ -27,13 +27,13 @@ Name:         atool
 Summary:      Archiving Tool
 URL:          http://www.nongnu.org/atool/
 Vendor:       Oskar Liljeblad
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.32.0
-Release:      20051214
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/atool/atool-%{version}.tar.gz

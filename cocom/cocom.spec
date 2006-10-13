@@ -27,13 +27,13 @@ Name:         cocom
 Summary:      Compiler Creation Toolkit
 URL:          http://cocom.sourceforge.net/
 Vendor:       Vladimir Makarov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      0.995
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cocom/cocom-%{version}.tar.gz

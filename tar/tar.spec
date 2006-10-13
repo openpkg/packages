@@ -27,13 +27,13 @@ Name:         tar
 Summary:      Un-/Packing of TAR Archive Files
 URL:          http://www.gnu.org/software/tar/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.15.1
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz

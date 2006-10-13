@@ -27,13 +27,13 @@ Name:         awk
 Summary:      The One True Awk
 URL:          http://cm.bell-labs.com/who/bwk/
 Vendor:       Brian Kernighan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      BSD
 Version:      20050425
-Release:      20060915
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz

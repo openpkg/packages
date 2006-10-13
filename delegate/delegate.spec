@@ -31,13 +31,13 @@ Name:         delegate
 Summary:      Multi-purpose Application-Level Network Gateway
 URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      %{V_opkg}
-Release:      20060905
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{V_dist}.tar.gz

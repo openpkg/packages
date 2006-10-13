@@ -27,13 +27,13 @@ Name:         gzip
 Summary:      De-/Compression with GZIP Algorithm
 URL:          http://www.gzip.org/
 Vendor:       Jean-loup Gailly, Mark Adler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.3.5
-Release:      20060920
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz

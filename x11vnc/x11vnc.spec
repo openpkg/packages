@@ -27,13 +27,13 @@ Name:         x11vnc
 Summary:      X11 VNC Server
 URL:          http://www.karlrunge.com/x11vnc/
 Vendor:       Karl J. Runge
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.8.2
-Release:      20060714
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz

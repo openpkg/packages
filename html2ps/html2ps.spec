@@ -27,13 +27,13 @@ Name:         html2ps
 Summary:      HTML to PostScript converter
 URL:          http://user.it.uu.se/~jan/html2ps.html
 Vendor:       Jan Kärrman
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      1.0b5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://user.it.uu.se/~jan/html2ps-%{version}.tar.gz

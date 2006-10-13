@@ -27,13 +27,13 @@ Name:         asymptote
 Summary:      Vector Graphics Programming Language
 URL:          http://asymptote.sourceforge.net/
 Vendor:       A. Hammerlindl, J. Bowman, T. Prince
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      1.13
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz

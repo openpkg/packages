@@ -32,13 +32,13 @@ Name:         popt
 Summary:      Option Parsing Library
 URL:          ftp://jbj.org/pub/
 Vendor:       Eric Troja
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      %{V_popt}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz

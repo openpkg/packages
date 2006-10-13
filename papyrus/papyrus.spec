@@ -27,13 +27,13 @@ Name:         papyrus
 Summary:      XML Reporting Engine for RDBMS
 URL:          http://papyrus.treshna.com/
 Vendor:       A. Hill, A. Renaud, T. Lord
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.6.1
-Release:      20060618
+Release:      20061013
 
 #   list of sources
 Source0:      http://papyrus.treshna.com/downloads/papyrus-%{version}.tar.gz

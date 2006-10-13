@@ -27,13 +27,13 @@ Name:         amanda
 Summary:      The Advanced Maryland Automatic Network Disk Archiver
 URL:          http://www.amanda.org/
 Vendor:       University of Maryland at College Park
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.4.5p1
-Release:      20060524
+Release:      20061013
 
 #   package options
 %option       with_server      no

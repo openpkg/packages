@@ -27,13 +27,13 @@ Name:         uucp
 Summary:      Unix to Unix CoPy
 URL:          http://www.gnu.org/software/uucp/
 Vendor:       Ian Lance Taylor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz

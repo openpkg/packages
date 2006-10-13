@@ -27,13 +27,13 @@ Name:         dhcping
 Summary:      DHCP Ping Client
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DHCP
 License:      BSD
 Version:      1.2
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dhcping-%{version}.tar.gz

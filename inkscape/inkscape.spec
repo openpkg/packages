@@ -27,13 +27,13 @@ Name:         inkscape
 Summary:      Scalable Vector Graphics Editor
 URL:          http://www.inkscape.org/
 Vendor:       Bryce Harrington
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      0.43
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2

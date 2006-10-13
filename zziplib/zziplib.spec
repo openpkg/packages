@@ -27,13 +27,13 @@ Name:         zziplib
 Summary:      Zip Archive Format Library
 URL:          http://zziplib.sourceforge.net/
 Vendor:       Guido Draheim
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      0.13.47
-Release:      20060809
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/zziplib/zziplib-%{version}.tar.bz2

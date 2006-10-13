@@ -27,13 +27,13 @@ Name:         qt4
 Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
 Version:      4.2.0
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz

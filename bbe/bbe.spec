@@ -27,13 +27,13 @@ Name:         bbe
 Summary:      Binary Block Editor
 URL:          http://members.surfeu.fi/tjsa/bbe/
 Vendor:       Timo Savinen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      0.1.9
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://members.surfeu.fi/tjsa/bbe/dist/bbe-%{version}.tar.gz

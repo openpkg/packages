@@ -27,13 +27,13 @@ Name:         lzo
 Summary:      Lempel-Ziv-Oberhumer (LZO) Compression Library
 URL:          http://www.oberhumer.com/opensource/lzo/
 Vendor:       Markus F.X.J. Oberhumer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Compression
 License:      GPL
 Version:      2.02
-Release:      20051019
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/lzo/download/lzo-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         cvsd
 Summary:      CVS PServer Daemon
 URL:          http://ch.tudelft.nl/~arthur/cvsd/
 Vendor:       Arthur de Jong
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      1.0.13
-Release:      20061009
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

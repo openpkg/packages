@@ -27,13 +27,13 @@ Name:         pth
 Summary:      GNU Portable Threads
 URL:          http://www.gnu.org/software/pth/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      2.0.7
-Release:      20061003
+Release:      20061013
 
 #   package options
 %option       with_optimize no

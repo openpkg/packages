@@ -32,13 +32,13 @@ Name:         data-isocodes
 Summary:      Data: ISO Abbreviation Codes
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.tar.gz

@@ -27,13 +27,13 @@ Name:         gprolog
 Summary:      GNU Prolog Language
 URL:          http://pauillac.inria.fr/~diaz/gnu-prolog/
 Vendor:       Daniel Diaz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.2.16
-Release:      20040306
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.inria.fr/INRIA/Projects/contraintes/gprolog/gprolog-%{version}.tar.gz

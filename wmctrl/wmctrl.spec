@@ -27,13 +27,13 @@ Name:         wmctrl
 Summary:      Window Manager Control
 URL:          http://sweb.cz/tripie/utils/wmctrl/
 Vendor:       Tomas Styblo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.07
-Release:      20050530
+Release:      20061013
 
 #   list of sources
 Source0:      http://sweb.cz/tripie/utils/wmctrl/dist/wmctrl-%{version}.tar.gz

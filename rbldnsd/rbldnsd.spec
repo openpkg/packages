@@ -27,13 +27,13 @@ Name:         rbldnsd
 Summary:      Realtime Blackhole List (RBL) DNS Daemon
 URL:          http://www.corpit.ru/mjt/rbldnsd.html
 Vendor:       Michael Tokarev
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      0.996a
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

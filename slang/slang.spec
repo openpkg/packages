@@ -27,13 +27,13 @@ Name:         slang
 Summary:      Display/Screen Management Library
 URL:          http://www.s-lang.org/
 Vendor:       John E. Davis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      2.0.6
-Release:      20060626
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v2.0/slang-%{version}.tar.bz2

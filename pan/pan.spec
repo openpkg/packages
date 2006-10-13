@@ -27,13 +27,13 @@ Name:         pan
 Summary:      X11-based Usenet News Reader
 URL:          http://pan.rebelbase.com/
 Vendor:       Charles Kerr et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        News
 License:      GPL
 Version:      0.116
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/source/pan-%{version}.tar.bz2

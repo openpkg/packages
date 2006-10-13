@@ -27,13 +27,13 @@ Name:         grep
 Summary:      Global Regular Expression Print
 URL:          http://www.gnu.org/software/grep/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.5.1a
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz

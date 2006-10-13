@@ -27,13 +27,13 @@ Name:         apachetop
 Summary:      Apache Realtime Monitoring
 URL:          http://www.webta.org/projects/apachetop/
 Vendor:       Chris Elsworth
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      0.12.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.webta.org/apachetop/apachetop-%{version}.tar.gz

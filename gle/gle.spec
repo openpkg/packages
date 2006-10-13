@@ -27,13 +27,13 @@ Name:         gle
 Summary:      Graphics Layout Engine (GLE)
 URL:          http://www.gle-graphics.org/
 Vendor:       Chris Pugmire et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      4.0.12
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_x11  no

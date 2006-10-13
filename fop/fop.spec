@@ -27,13 +27,13 @@ Name:         fop
 Summary:      Formatting Objects (XML-FO) Processor
 URL:          http://xml.apache.org/fop/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.20.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/fop/fop-%{version}-bin.tar.gz

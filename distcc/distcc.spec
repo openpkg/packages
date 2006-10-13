@@ -27,13 +27,13 @@ Name:         distcc
 Summary:      Distributing C Compiler Framework
 URL:          http://distcc.samba.org/
 Vendor:       Martin Pool
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      2.18.3
-Release:      20060924
+Release:      20061013
 
 #   package option
 %option       with_x11 no

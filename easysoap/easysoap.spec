@@ -27,13 +27,13 @@ Name:         easysoap
 Summary:      SOAP Implemention in C++
 URL:          http://easysoap.sourceforge.net/
 Vendor:       David Crowley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      LGPL
 Version:      0.6.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz

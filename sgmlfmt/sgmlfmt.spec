@@ -27,13 +27,13 @@ Name:         sgmlfmt
 Summary:      Translate DocBook and LinuxDoc SGML
 URL:          -
 Vendor:       John R. Fieber
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      BSD
 Version:      1.7
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/sgmlfmt/sgmlfmt-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         dlint
 Summary:      DNS Zone Verification Utility
 URL:          http://www.domtools.com/
 Vendor:       Paul A. Balyoz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      1.4.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.domtools.com/pub/dlint%{version}.tar.gz

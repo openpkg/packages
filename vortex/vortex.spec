@@ -31,13 +31,13 @@ Name:         vortex
 Summary:      BEEP Core Network Protocol Toolkit
 URL:          http://vortex.aspl.es/
 Vendor:       ASPL
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_ssl     yes

@@ -27,13 +27,13 @@ Name:         gocr
 Summary:      Optical Character Recognition program
 URL:          http://jocr.sourceforge.net/
 Vendor:       Joerg Schulenburg
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.41
-Release:      20060830
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz

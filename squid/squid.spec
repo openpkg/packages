@@ -32,13 +32,13 @@ Name:         squid
 Summary:      World Wide Web Proxy Server
 URL:          http://www.squid-cache.org/
 Vendor:       The Squid Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl   yes

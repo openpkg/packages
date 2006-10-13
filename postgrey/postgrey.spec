@@ -27,13 +27,13 @@ Name:         postgrey
 Summary:      Postfix Greylisting Daemon
 URL:          http://isg.ee.ethz.ch/tools/postgrey/
 Vendor:       David Schweikert
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.27
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz

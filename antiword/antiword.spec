@@ -27,13 +27,13 @@ Name:         antiword
 Summary:      Microsoft Word to ASCII/PostScript converter
 URL:          http://www.winfield.demon.nl/index.html
 Vendor:       Adri van Os
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      0.37
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.winfield.demon.nl/linux/antiword-%{version}.tar.gz

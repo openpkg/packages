@@ -27,13 +27,13 @@ Name:         libevent
 Summary:      Asynchronous Event Notification Library
 URL:          http://monkey.org/~provos/libevent/
 Vendor:       Niels Provos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz

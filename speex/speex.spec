@@ -31,13 +31,13 @@ Name:         speex
 Summary:      Speech Audio Codec
 URL:          http://www.speex.org/
 Vendor:       Xiph project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20060905
+Release:      20061013
 
 #   list of sources
 Source0:      http://downloads.us.xiph.org/releases/speex/speex-%{V_dist}.tar.gz

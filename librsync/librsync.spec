@@ -27,13 +27,13 @@ Name:         librsync
 Summary:      Delta Compression of Octet Streams
 URL:          http://librsync.sourceforge.net/
 Vendor:       Martin Pool
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      LGPL
 Version:      0.9.7
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz

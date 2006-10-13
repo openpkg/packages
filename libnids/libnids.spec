@@ -27,13 +27,13 @@ Name:         libnids
 Summary:      Network Intrusion Detection System Library
 URL:          http://libnids.sourceforge.net/
 Vendor:       Rafal Wojtczuk
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.21
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz

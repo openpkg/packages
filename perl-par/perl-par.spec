@@ -32,8 +32,8 @@ Name:         perl-par
 Summary:      Perl Modules for use with Perl Archive
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      GPL/Artistic

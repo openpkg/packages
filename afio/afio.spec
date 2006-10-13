@@ -27,13 +27,13 @@ Name:         afio
 Summary:      CPIO Archiver
 URL:          http://freshmeat.net/projects/afio/
 Vendor:       Mark Brukhartz et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      LGPL
 Version:      2.5
-Release:      20041006
+Release:      20061013
 
 #   list of sources
 Source0:      http://members.brabant.chello.nl/~k.holtman/afio-%{version}.tgz

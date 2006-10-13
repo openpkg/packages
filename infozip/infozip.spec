@@ -33,13 +33,13 @@ Name:         infozip
 Summary:      Un-/Packing Tools for [PK]ZIP Files
 URL:          http://www.info-zip.org/pub/infozip/
 Vendor:       Samuel H. Smith, Greg Roelofs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      BSD
 Version:      %{V_zip_here}.%{V_unzip_here}
-Release:      20060702
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz

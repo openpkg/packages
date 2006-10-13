@@ -27,13 +27,13 @@ Name:         gdbm
 Summary:      GNU Database Library
 URL:          http://www.gnu.org/software/gdbm/
 Vendor:       FSF
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      1.8.3
-Release:      20040207
+Release:      20061013
 
 #   package options
 %option       with_ndbm    yes

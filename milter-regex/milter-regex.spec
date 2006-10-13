@@ -27,13 +27,13 @@ Name:         milter-regex
 Summary:      Regular Expressions Based Sendmail Filter
 URL:          http://www.benzedrine.cx/milter-regex.html
 Vendor:       Daniel Hartmeier
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.6
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

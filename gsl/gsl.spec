@@ -27,13 +27,13 @@ Name:         gsl
 Summary:      GNU Scientific Library
 URL:          http://sources.redhat.com/gsl/
 Vendor:       Mark Galassi et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.8
-Release:      20060411
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gsl/gsl-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         top
 Summary:      Full-Screen Process Display
 URL:          http://www.spang.uk.eu.org/top/
 Vendor:       William LeFebvre
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Monitoring
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz

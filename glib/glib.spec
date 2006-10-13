@@ -31,13 +31,13 @@ Name:         glib
 Summary:      The Gtk Utility Library
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib_major}.%{V_glib_minor}
-Release:      20050926
+Release:      20061013
 
 #   package options
 %option       with_threads  no

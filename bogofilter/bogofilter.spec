@@ -27,13 +27,13 @@ Name:         bogofilter
 Summary:      Bayesian Mail Filter
 URL:          http://www.bogofilter.org/
 Vendor:       Eric S. Raymond et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.1.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2

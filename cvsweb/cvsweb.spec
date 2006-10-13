@@ -27,13 +27,13 @@ Name:         cvsweb
 Summary:      CVS Repository Web-Browsing
 URL:          http://www.freebsd.org/projects/cvsweb.html
 Vendor:       Bill Fenner, Henner Zeller, Akinori MUSHA
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      BSD
 Version:      3.0.6
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         epm
 Summary:      ESP Package Manager
 URL:          http://www.easysw.com/epm/
 Vendor:       Easy Software Products
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
 Version:      4.0
-Release:      20060814
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2

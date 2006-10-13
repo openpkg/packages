@@ -27,13 +27,13 @@ Name:         xmlroff
 Summary:      XSL-FO Formatting Toolkit
 URL:          http://xmlroff.org/
 Vendor:       Tony Graham
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.3.99
-Release:      20061001
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz

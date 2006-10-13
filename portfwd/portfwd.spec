@@ -27,13 +27,13 @@ Name:         portfwd
 Summary:      TCP/UDP Port Forwarding Daemon
 URL:          http://portfwd.sourceforge.net/
 Vendor:       Everton da Silva Marques
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.28
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl yes

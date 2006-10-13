@@ -31,13 +31,13 @@ Name:         bison
 Summary:      Yacc-compatible LALR(1) Parser Generator
 URL:          http://www.gnu.org/software/bison/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz

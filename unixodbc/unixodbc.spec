@@ -27,13 +27,13 @@ Name:         unixodbc
 Summary:      Unix ODBC Toolkit
 URL:          http://www.unixodbc.org/
 Vendor:       Peter Harvey, Nick Gorham
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
 Version:      2.2.11
-Release:      20060310
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         heise
 Summary:      Heise Register
 URL:          http://www.heise.de/ct/ftp/register.shtml
 Vendor:       Heise Verlag, Andy Spiegl, Jan Starzynski
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      %{V_vl}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.heise.de/pub/ct/register/regpl%{V_vs}.zip

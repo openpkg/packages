@@ -31,13 +31,13 @@ Name:         lyx
 Summary:      Graphical frontend for LaTeX (nearly WYSIWYG)
 URL:          http://www.lyx.org/
 Vendor:       The LyX Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_lyx}
-Release:      20060922
+Release:      20061013
 
 #   package options
 %option       with_xforms no

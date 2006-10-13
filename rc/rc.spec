@@ -27,13 +27,13 @@ Name:         rc
 Summary:      The Plan9 Shell
 URL:          http://www.star.le.ac.uk/~tjg/rc/
 Vendor:       Byron Rakitzis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      1.7.1
-Release:      20060404
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz

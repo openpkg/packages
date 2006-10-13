@@ -31,13 +31,13 @@ Name:         libdbi
 Summary:      Database Independent (DBI) Abstraction Layer for C
 URL:          http://libdbi.sourceforge.net/
 Vendor:       David A. Parker
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20060524
+Release:      20061013
 
 #   package options
 %option       with_sqlite  yes

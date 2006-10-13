@@ -27,13 +27,13 @@ Name:         liboop
 Summary:      Event Loop Management Library
 URL:          http://www.liboop.org/
 Vendor:       Dan Egnor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      1.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz

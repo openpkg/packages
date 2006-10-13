@@ -27,13 +27,13 @@ Name:         pkgconfig
 Summary:      Package Configuration Tool
 URL:          http://pkgconfig.freedesktop.org/
 Vendor:       Free Desktop Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.21
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz

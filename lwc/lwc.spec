@@ -27,13 +27,13 @@ Name:         lwc
 Summary:      Lightweight C++
 URL:          http://students.ceid.upatras.gr/~sxanth/lwc/
 Vendor:       Stelios Xanthakis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      Freeware
 Version:      1.3.2
-Release:      20050926
+Release:      20061013
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/lwc/lwc-%{version}.tar.bz2

@@ -27,13 +27,13 @@ Name:         tsmc
 Summary:      Tivoli Storage Manager (TSM) Client
 URL:          http://www.tivoli.com/support/storage_mgr/clients.html
 Vendor:       Tivoli
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      5.1.6.2
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://service.boulder.ibm.com/storage/tivoli-storage-management/patches/client/v5r1/Linux/Linux86/v516/TIVsm-BA.i386.rpm

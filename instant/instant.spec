@@ -27,13 +27,13 @@ Name:         instant
 Summary:      Manipulate ESIS tree from parsed SGML instance
 URL:          -
 Vendor:       Open Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      BSD
 Version:      1.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/instant/instant-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         twiki
 Summary:      Wiki Wiki based Collaboration Platform
 URL:          http://twiki.org/
 Vendor:       Peter Thoeny
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      20041030
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://TWikiGuest:guest@twiki.org/release/TWiki%{version}beta.zip

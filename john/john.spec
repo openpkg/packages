@@ -27,13 +27,13 @@ Name:         john
 Summary:      Password Cracking Tool
 URL:          http://www.openwall.com/john/
 Vendor:       Solar Designer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.7.2
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.openwall.com/john/f/john-%{version}.tar.gz

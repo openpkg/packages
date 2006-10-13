@@ -27,13 +27,13 @@ Name:         netrik
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://netrik.sourceforge.net/
 Vendor:       Olaf D. Buddenhagen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.15.3
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz

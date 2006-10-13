@@ -27,8 +27,8 @@ Name:         postfix-mailgraph
 Summary:      Postfix Mail Graphing
 URL:          http://people.ee.ethz.ch/~dws/software/mailgraph/
 Vendor:       David Schweikert
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL

@@ -27,13 +27,13 @@ Name:         ragel
 Summary:      Ragel State Machine Compiler
 URL:          http://www.cs.queensu.ca/home/thurston/ragel/
 Vendor:       Adrian Thurston
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      5.14
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz

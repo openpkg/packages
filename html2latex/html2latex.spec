@@ -27,13 +27,13 @@ Name:         html2latex
 Summary:      HTML to LaTeX Conversion Tool
 URL:          http://html2latex.sourceforge.net/
 Vendor:       Peter Thatcher
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      1.1
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/html2latex/html2latex-%{version}.tar.gz

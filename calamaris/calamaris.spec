@@ -27,13 +27,13 @@ Name:         calamaris
 Summary:      Squid Logfile Statistics Tool
 URL:          http://cord.de/tools/squid/calamaris/
 Vendor:       Cord Beermann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      GPL
 Version:      2.99.4.0
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://cord.de/tools/squid/calamaris/calamaris-%{version}.tar.gz

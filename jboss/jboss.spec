@@ -27,13 +27,13 @@ Name:         jboss
 Summary:      Open Source J2EE Application Server
 URL:          http://www.jboss.org/
 Vendor:       The JBoss Group
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.8
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_compat no

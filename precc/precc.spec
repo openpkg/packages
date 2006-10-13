@@ -27,13 +27,13 @@ Name:         precc
 Summary:      Infinite-Lookahead Compiler-Compiler for Context-Dependent Grammars
 URL:          http://www.afm.sbu.ac.uk/precc/
 Vendor:       P. Breuer & J. Bowen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Open Source
 Version:      2.55
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz

@@ -27,13 +27,13 @@ Name:         sendfile
 Summary:      Simple Asynchronous File Transfer (SAFT)
 URL:          http://www.belwue.de/projekte/saft/sendfile.html
 Vendor:       Ulli Horlacher
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1b
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.belwue.de/pub/unix/sendfile/sendfile-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         openjade
 Summary:      Document Style Semantics and Specification Language (DSSSL) Processor
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      1.3.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{version}.tar.gz

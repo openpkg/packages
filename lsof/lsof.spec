@@ -27,13 +27,13 @@ Name:         lsof
 Summary:      List Open Files
 URL:          ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
 Vendor:       Victor A. Abell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      BSD
 Version:      4.77
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz

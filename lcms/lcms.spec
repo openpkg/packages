@@ -27,13 +27,13 @@ Name:         lcms
 Summary:      Little Color Management System Library
 URL:          http://www.littlecms.com/
 Vendor:       Marti Maria
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.16b
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         xar
 Summary:      XML Format File Archiver
 URL:          http://www.opendarwin.org/projects/xar/
 Vendor:       K. Van Vechten, R. Braun, L. Fuller, D. Leimbach
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      BSD
 Version:      1.4
-Release:      20060305
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.opendarwin.org/projects/xar/xar-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         gnupg
 Summary:      GNU Privacy Guard
 URL:          http://www.gnupg.org/
 Vendor:       Werner Koch
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      1.4.5
-Release:      20060801
+Release:      20061013
 
 #   package options
 %option       with_curl  no

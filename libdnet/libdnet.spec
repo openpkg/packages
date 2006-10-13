@@ -27,13 +27,13 @@ Name:         libdnet
 Summary:      Network Client Library
 URL:          http://libdnet.sourceforge.net/
 Vendor:       Dug Song
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      MIT-style
 Version:      1.11
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libdnet/libdnet-%{version}.tar.gz

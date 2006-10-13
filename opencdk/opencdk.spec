@@ -27,8 +27,8 @@ Name:         opencdk
 Summary:      OpenPGP Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/opencdk/
 Vendor:       Timo Schulz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL

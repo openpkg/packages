@@ -27,13 +27,13 @@ Name:         xmame
 Summary:      Multi Arcade Machine Emulator (MAME)
 URL:          http://www.mame.net/
 Vendor:       Nicola Salmoria
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Emulator
 License:      GPL
 Version:      0.104
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://x.mame.net/download/xmame-%{version}.tar.bz2

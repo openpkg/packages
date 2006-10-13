@@ -29,13 +29,13 @@ Name:         heartbeat
 Summary:      High-Availability Communication Daemon
 URL:          http://linux-ha.org/heartbeat/
 Vendor:       Alan Roberston
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      2.0.7
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://linux-ha.org/download/heartbeat-%{version}.tar.gz

@@ -38,13 +38,13 @@ Name:         python-db
 Summary:      Python DB-API 2.0 Modules
 URL:          http://www.python.org/
 Vendor:       Python Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20060927
+Release:      20061013
 
 #   package options
 %option       with_sqlite     yes

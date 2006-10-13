@@ -27,13 +27,13 @@ Name:         iselect
 Summary:      Interactive Selection Tool
 URL:          http://www.ossp.org/pkg/tool/iselect/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.3.1
-Release:      20051005
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz

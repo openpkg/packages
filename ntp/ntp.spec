@@ -27,13 +27,13 @@ Name:         ntp
 Summary:      Network Time Protocol (NTP) Daemon
 URL:          http://www.ntp.org/
 Vendor:       David L. Mills
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      4.2.2p3
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl     yes

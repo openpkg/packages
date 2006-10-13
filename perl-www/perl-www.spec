@@ -89,13 +89,13 @@ Name:         perl-www
 Summary:      Perl Module for WWW client and server behavior
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060929
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz

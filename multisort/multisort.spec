@@ -27,13 +27,13 @@ Name:         multisort
 Summary:      Merge Multiple Apache Logfiles
 URL:          http://www.xach.com/multisort/
 Vendor:       Zachary Beane
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      GPL
 Version:      1.1
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.xach.com/multisort/multisort-%{version}.tar.gz

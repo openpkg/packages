@@ -27,13 +27,13 @@ Name:         libxdiff
 Summary:      Binary and Text Difference/Patch Library
 URL:          http://www.xmailserver.org/xdiff-lib.html
 Vendor:       Davide Libenzi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      LGPL
 Version:      0.21
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.xmailserver.org/libxdiff-%{version}.tar.gz

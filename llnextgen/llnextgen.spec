@@ -27,13 +27,13 @@ Name:         llnextgen
 Summary:      Extended-LL(1) Parser Generator
 URL:          http://os.ghalkes.nl/LLnextgen/
 Vendor:       G.P. Halkes
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      OSL
 Version:      0.3.3
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz

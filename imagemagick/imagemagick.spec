@@ -33,13 +33,13 @@ Name:         imagemagick
 Summary:      Graphic Image Conversion Tool
 URL:          http://www.imagemagick.org/
 Vendor:       John Cristy
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_perl   no

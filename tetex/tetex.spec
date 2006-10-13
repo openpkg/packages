@@ -32,13 +32,13 @@ Name:         tetex
 Summary:      The TeX Typesetting System
 URL:          http://tug.org/teTeX/
 Vendor:       Thomas Esser et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_x11  no

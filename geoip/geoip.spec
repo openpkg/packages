@@ -31,13 +31,13 @@ Name:         geoip
 Summary:      Geographic IP Resolution
 URL:          http://www.maxmind.com/geoip/
 Vendor:       MaxMind
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_perl   no

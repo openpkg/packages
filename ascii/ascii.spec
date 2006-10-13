@@ -27,13 +27,13 @@ Name:         ascii
 Summary:      ASCII Utility
 URL:          http://www.catb.org/~esr/ascii/
 Vendor:       Eric S. Raymond
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Writing
 License:      GPL
 Version:      3.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/ascii/ascii-%{version}.tar.gz

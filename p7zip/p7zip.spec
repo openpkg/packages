@@ -27,13 +27,13 @@ Name:         p7zip
 Summary:      Archiver for 7-Zip Format
 URL:          http://p7zip.sourceforge.net/
 Vendor:       Igor Pavlov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
 Version:      4.43
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2

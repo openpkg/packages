@@ -31,13 +31,13 @@ Name:         libgnomeprint
 Summary:      GNOME Printing Engine
 URL:          http://www.gnome.org/projects/gnome-print/
 Vendor:       The GNOME Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz

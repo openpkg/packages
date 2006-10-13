@@ -30,13 +30,13 @@ Name:         perl-openpkg
 Summary:      OpenPKG Perl Module Build Utility
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      PD
 Version:      %{V_perl}
-Release:      20060930
+Release:      20061013
 
 #   list of sources
 Source0:      perl-openpkg.pl

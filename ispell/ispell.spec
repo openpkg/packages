@@ -31,13 +31,13 @@ Name:         ispell
 Summary:      Interactive Spell Checker
 URL:          http://fmg-www.cs.ucla.edu/geoff/ispell.html
 Vendor:       R.E. Gorin, Pace Willisson, Geoff Kuenning
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz

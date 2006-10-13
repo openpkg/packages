@@ -32,13 +32,13 @@ Name:         lynx
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP
 URL:          http://lynx.isc.org/
 Vendor:       Internet Software Consortium
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_dist}.tar.bz2

@@ -32,13 +32,13 @@ Name:         snort
 Summary:      Network Intrusion Detection System
 URL:          http://www.snort.org/
 Vendor:       B. Caswell, M. Roesch
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

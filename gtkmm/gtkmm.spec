@@ -33,13 +33,13 @@ Name:         gtkmm
 Summary:      C++ interface for GTK
 URL:          http://www.gtkmm.org/
 Vendor:       Daniel Elstner
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2

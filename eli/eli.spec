@@ -27,13 +27,13 @@ Name:         eli
 Summary:      Compiler Construction System
 URL:          http://eli-project.sourceforge.net/
 Vendor:       Univ. of Colorado, Univ. of Paderborn, Macquarie Univ.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL/LGPL
 Version:      4.4.3
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/eli-project/eli-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         apr
 Summary:      Apache Portable Runtime
 URL:          http://apr.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      Apache
 Version:      1.2.7
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_threads  no

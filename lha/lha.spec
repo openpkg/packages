@@ -31,13 +31,13 @@ Name:         lha
 Summary:      Archiver using LZW Compression
 URL:          http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
 Vendor:       Nobutaka Watazaki
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20041001
+Release:      20061013
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz

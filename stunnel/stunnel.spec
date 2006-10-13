@@ -27,13 +27,13 @@ Name:         stunnel
 Summary:      SSL/TLS Tunneling Tool
 URL:          http://www.stunnel.org/
 Vendor:       Michal Trojnara
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        SSL
 License:      GPL
 Version:      4.16
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

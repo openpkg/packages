@@ -27,13 +27,13 @@ Name:         python
 Summary:      The Python Programming Language
 URL:          http://www.python.org/
 Vendor:       Guido van Rossum
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_readline      no

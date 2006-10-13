@@ -31,13 +31,13 @@ Name:         djbdns
 Summary:      Collection of Domain Name System tools
 URL:          http://cr.yp.to/djbdns.html
 Vendor:       D. J. Berstein
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz

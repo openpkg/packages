@@ -33,13 +33,13 @@ Name:         perl-inline
 Summary:      Perl Modules for Inline Programming Language Embedding
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Inline/Inline-%{V_inline}.tar.gz

@@ -31,13 +31,13 @@ Name:         mkisofs
 Summary:      ISO 9660 Filesystem Image Generation Tool
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/mkisofs.html
 Vendor:       Joerg Schilling
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      %{V_mkisofs}
-Release:      20060616
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{V_cdrtools}.tar.gz

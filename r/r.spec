@@ -27,13 +27,13 @@ Name:         r
 Summary:      The R Statistical Computing System
 URL:          http://www.r-project.org/
 Vendor:       The R Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.4.0
-Release:      20061004
+Release:      20061013
 
 #   package options
 %option       with_x11  yes

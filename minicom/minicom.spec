@@ -32,13 +32,13 @@ Name:         minicom
 Summary:      Serial Line Terminal Program
 URL:          http://alioth.debian.org/projects/minicom/
 Vendor:       Jukka Lahtinen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_major}%{V_minor}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_major}-%{V_minor}.tar.gz

@@ -27,13 +27,13 @@ Name:         exim
 Summary:      Exim Mail Transfer Agent
 URL:          http://www.exim.org/
 Vendor:       Philip Hazel
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.63
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_auth_cram_md5  no

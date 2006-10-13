@@ -33,8 +33,8 @@ Name:         syslog-ng
 Summary:      Syslog Daemon
 URL:          http://www.balabit.com/products/syslog_ng/
 Vendor:       Balázs Scheidler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL

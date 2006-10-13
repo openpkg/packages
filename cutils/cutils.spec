@@ -27,13 +27,13 @@ Name:         cutils
 Summary:      C Programming Language Utilities
 URL:          http://www.sigala.it/sandro/software.php
 Vendor:       Sandro Sigala
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      MIT-style
 Version:      1.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.sigala.it/sandro/files/cutils-%{version}.tar.gz

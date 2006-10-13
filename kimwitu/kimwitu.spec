@@ -31,13 +31,13 @@ Name:         kimwitu
 Summary:      Term Processor
 URL:          http://fmt.cs.utwente.nl/kimwitu/
 Vendor:       Axel Belinfante
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_here}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz

@@ -31,13 +31,13 @@ Name:         kde-base
 Summary:      K Desktop Environment (Base Components)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_base}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2

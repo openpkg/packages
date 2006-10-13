@@ -31,13 +31,13 @@ Name:         xbase
 Summary:      Xbase DBMS Toolkit
 URL:          http://www.rekallrevealed.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_xbase}
-Release:      20060115
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rekallrevealed.org/packages/xbase-%{V_xbase}.tgz

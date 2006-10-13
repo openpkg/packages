@@ -31,13 +31,13 @@ Name:         amavisd
 Summary:      Interface Daemon between MTA and Content Checker
 URL:          http://www.ijs.si/software/amavisd/
 Vendor:       Mark Martinec
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_milter no

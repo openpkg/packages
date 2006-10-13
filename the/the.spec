@@ -27,13 +27,13 @@ Name:         the
 Summary:      The Hessling Editor (THE)
 URL:          http://hessling-editor.sourceforge.net/
 Vendor:       Hessling
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      3.2
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/hessling-editor/THE-%{version}.tar.gz

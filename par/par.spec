@@ -31,13 +31,13 @@ Name:         par
 Summary:      Paragraph Formatter
 URL:          http://www.nicemice.net/par/
 Vendor:       Adam M. Costello
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      PD/BSD-style
 Version:      %{V_real}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.nicemice.net/par/Par%{V_comp}.tar.gz

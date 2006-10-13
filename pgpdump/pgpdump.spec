@@ -27,13 +27,13 @@ Name:         pgpdump
 Summary:      OpenPGP Packet Dumper
 URL:          http://pgp.iijlab.net/pgpdump.html
 Vendor:       Kazu Yamamoto
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.24
-Release:      20050115
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz

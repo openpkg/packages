@@ -27,13 +27,13 @@ Name:         kcd
 Summary:      Interactive Change Directory
 URL:          http://kcd.sourceforge.net/
 Vendor:       Kriang Lerdsuwanakij
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      7.11.0
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz

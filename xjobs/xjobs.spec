@@ -27,13 +27,13 @@ Name:         xjobs
 Summary:      Parallel Execution of Jobs
 URL:          http://www.maier-komor.de/xjobs.html
 Vendor:       Thomas Maier-Komor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      20061008
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.maier-komor.de/xjobs/xjobs-%{version}.tgz

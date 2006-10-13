@@ -27,13 +27,13 @@ Name:         arpalert
 Summary:      ARP Network Monitoring & Alerting
 URL:          http://www.arpalert.org/
 Vendor:       Thierry FOURNIER
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      1.0.3
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz

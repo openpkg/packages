@@ -27,13 +27,13 @@ Name:         imaputils
 Summary:      Generic IMAP Utilities
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      2002
-Release:      20051014
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/imap-utils-%{version}.tar.Z

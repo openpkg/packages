@@ -27,13 +27,13 @@ Name:         zimg
 Summary:      Visualize Two-Dimensional Data
 URL:          http://zimg.sourceforge.net/
 Vendor:       Johannes Zellner
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      5.0.0
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/zimg/zimg-%{version}.tar.gz

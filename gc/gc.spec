@@ -27,13 +27,13 @@ Name:         gc
 Summary:      Conservative Garbage Collector Library for C/C++
 URL:          http://www.hpl.hp.com/personal/Hans_Boehm/gc/
 Vendor:       Hans Boehm et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      6.8
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz

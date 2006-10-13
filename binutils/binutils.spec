@@ -27,13 +27,13 @@ Name:         binutils
 Summary:      GNU Binary Utilities
 URL:          http://sources.redhat.com/binutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2

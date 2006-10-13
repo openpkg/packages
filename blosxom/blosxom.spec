@@ -27,13 +27,13 @@ Name:         blosxom
 Summary:      The Zen of Blogging
 URL:          http://www.blosxom.com/
 Vendor:       Rael Dornfest
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      2.0
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.blosxom.com/downloads/blosxom.zip

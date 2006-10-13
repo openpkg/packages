@@ -27,13 +27,13 @@ Name:         libxmldiff
 Summary:      XML Difference Library
 URL:          http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff_en.php3
 Vendor:       Remi Peyronnet
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      0.2.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz

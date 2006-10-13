@@ -32,13 +32,13 @@ Name:         gnats
 Summary:      GNU Bug Tracking System
 URL:          http://www.gnu.org/software/gnats/
 Vendor:       GNU
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_gnats}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

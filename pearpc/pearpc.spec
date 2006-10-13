@@ -27,13 +27,13 @@ Name:         pearpc
 Summary:      PowerPC Emulator
 URL:          http://pearpc.sourceforge.net/
 Vendor:       S. Biallas & S. Weyergraf
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Emulator
 License:      GPL
 Version:      0.3.1
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_x11  yes

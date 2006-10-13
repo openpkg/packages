@@ -27,13 +27,13 @@ Name:         synaptic
 Summary:      Graphical User Interface for APT/RPM
 URL:          http://www.nongnu.org/synaptic/
 Vendor:       Alfredo K. Kojima et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.57.2
-Release:      20051121
+Release:      20061013
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz

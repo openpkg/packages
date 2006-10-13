@@ -27,13 +27,13 @@ Name:         libsrs2
 Summary:      Mail Sender Rewriting Scheme (SRS) Library
 URL:          http://www.libsrs2.org/
 Vendor:       Shevek
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL/BSD
 Version:      1.0.18
-Release:      20041019
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.libsrs2.org/srs/libsrs2-%{version}.tar.gz

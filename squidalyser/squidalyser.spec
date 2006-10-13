@@ -27,13 +27,13 @@ Name:         squidalyser
 Summary:      Big Brother for Squid Logfiles
 URL:          http://squidalyser.sourceforge.net
 Vendor:       Simon Burns
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Logfile
 License:      GPL
 Version:      1.0b
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://squidalyser.sourceforge.net/dist/squidalyser-%{version}.tar.gz

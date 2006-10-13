@@ -33,13 +33,13 @@ Name:         ghc
 Summary:      Glasgow Haskell Compiler
 URL:          http://haskell.org/ghc/
 Vendor:       University of Glasgow
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2

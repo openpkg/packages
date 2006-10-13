@@ -27,13 +27,13 @@ Name:         nail
 Summary:      A MIME-capable Berkeley Mail
 URL:          http://nail.sourceforge.net/
 Vendor:       BSD, Gunnar Ritter
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      11.25
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nail/nail-%{version}.tar.bz2

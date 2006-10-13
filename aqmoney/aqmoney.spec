@@ -31,13 +31,13 @@ Name:         aqmoney
 Summary:      Homebanking Command Line Interface
 URL:          http://aqmoney.sourceforge.net/
 Vendor:       Martin Preuﬂ
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqmoney}
-Release:      20060827
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz

@@ -34,13 +34,13 @@ Name:         aqbanking
 Summary:      Banking Abstraction Library
 URL:          http://www.aquamaniac.de/aqbanking/
 Vendor:       Martin Preuﬂ
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz

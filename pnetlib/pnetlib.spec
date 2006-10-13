@@ -27,13 +27,13 @@ Name:         pnetlib
 Summary:      DotGNU Portable.NET Library
 URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20060115
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz

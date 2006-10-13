@@ -27,13 +27,13 @@ Name:         its4
 Summary:      Finds Programming Flaws in C Code
 URL:          http://www.cigital.com/its4/
 Vendor:       Cigital
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Debugging
 License:      OSS-style
 Version:      1.1.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cigital.com/its4/::/its4-%{version}.tgz

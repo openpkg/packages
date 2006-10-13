@@ -32,13 +32,13 @@ Name:         flowtools
 Summary:      NetFlow Tools
 URL:          http://www.splintered.net/sw/flow-tools/
 Vendor:       Mark Fullmer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl   yes

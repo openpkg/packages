@@ -34,13 +34,13 @@ Name:         perl-gtk
 Summary:      Perl Modules for use with the Gtk GUI
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_gtk1          yes

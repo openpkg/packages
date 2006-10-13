@@ -27,13 +27,13 @@ Name:         xscreensaver
 Summary:      X11 Screen Saver and Locker
 URL:          http://www.jwz.org/xscreensaver/
 Vendor:       Jamie Zawinski
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      5.01
-Release:      20060919
+Release:      20061013
 
 #   package options
 %option       with_pam  no

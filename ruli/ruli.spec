@@ -27,13 +27,13 @@ Name:         ruli
 Summary:      Resolver User Layer Interface
 URL:          http://www.nongnu.org/ruli/
 Vendor:       Everton da Silva Marques
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      0.36
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/ruli/ruli_%{version}.orig.tar.gz

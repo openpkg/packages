@@ -31,13 +31,13 @@ Name:         jabberd
 Summary:      Jabber Instant Messaging Daemon
 URL:          http://jabberd.jabberstudio.org/
 Vendor:       Jabber Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}%{V_minor}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_mysql  no

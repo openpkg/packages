@@ -27,13 +27,13 @@ Name:         meta-antivirus
 Summary:      OpenPKG Meta Package: AntiVirus
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20051204
+Release:      20061013
 
 #   build information
 Prefix:       %{l_prefix}

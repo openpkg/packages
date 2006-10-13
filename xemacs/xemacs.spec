@@ -31,13 +31,13 @@ Name:         xemacs
 Summary:      The XEmacs Text Editor
 URL:          http://www.xemacs.org/
 Vendor:       The XEmacs Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20060613
+Release:      20061013
 
 #   package options
 %option       with_gtk      yes

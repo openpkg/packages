@@ -27,13 +27,13 @@ Name:         xvid
 Summary:      MPEG-4 Encoding/Decoding Library
 URL:          http://www.xvid.org/
 Vendor:       The XVID Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.1.0
-Release:      20051230
+Release:      20061013
 
 #   package options
 %option       with_asm  no

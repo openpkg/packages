@@ -34,13 +34,13 @@ Name:         j2ee
 Summary:      Java 2 Platform, Enterprise Edition (J2EE)
 URL:          http://java.sun.com/j2ee/
 Vendor:       Sun Microsystems, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_docs     no

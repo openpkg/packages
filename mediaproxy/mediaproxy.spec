@@ -27,13 +27,13 @@ Name:         mediaproxy
 Summary:      NAT Traversal Solution for SIP Express Router
 URL:          http://www.ag-projects.com/MediaProxy.html
 Vendor:       AG Projects
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      1.7.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://mediaproxy.ag-projects.com/mediaproxy-%{version}.tar.gz

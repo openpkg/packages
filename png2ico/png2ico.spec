@@ -31,13 +31,13 @@ Name:         png2ico
 Summary:      PNG to ICON Converter
 URL:          http://www.winterdrache.de/freeware/png2ico/
 Vendor:       Matthias Benkmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.winterdrache.de/freeware/png2ico/data/png2ico-src-%{V_dist}.tar.gz

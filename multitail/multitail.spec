@@ -27,13 +27,13 @@ Name:         multitail
 Summary:      Multi-Logfile Tail Watcher
 URL:          http://www.vanheusden.com/multitail/
 Vendor:       Folkert van Heusden
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      4.2.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz

@@ -27,13 +27,13 @@ Name:         mpfr
 Summary:      Multiple-Precision Floating-Point Library
 URL:          http://www.mpfr.org/
 Vendor:       INRIA/LORIA
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      2.2.0
-Release:      20060921
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{version}.tar.gz

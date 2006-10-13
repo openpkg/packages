@@ -31,13 +31,13 @@ Name:         mpg123
 Summary:      MP3 Decoder/Player
 URL:          http://www.mpg123.org/
 Vendor:       Michael Hipp
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2

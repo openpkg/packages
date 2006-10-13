@@ -27,13 +27,13 @@ Name:         libpixman
 Summary:      Cairo Pixel Manipulation Library
 URL:          http://cairographics.org/
 Vendor:       The Cairo Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      0.1.6
-Release:      20050729
+Release:      20061013
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/libpixman-%{version}.tar.gz

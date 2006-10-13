@@ -27,13 +27,13 @@ Name:         htdig
 Summary:      Web Crawler
 URL:          http://www.htdig.org/
 Vendor:       The ht://Dig Group
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      3.2.0b6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz

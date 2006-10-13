@@ -31,13 +31,13 @@ Name:         star
 Summary:      Fast Tape Archiver (TAR)
 URL:          http://www.fokus.gmd.de/research/cc/glone/employees/joerg.schilling/private/star.html
 Vendor:       Jörg Schilling
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20060709
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2

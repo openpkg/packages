@@ -32,13 +32,13 @@ Name:         acroread
 Summary:      Acrobat Reader
 URL:          http://www.adobe.com/products/acrobat/
 Vendor:       Adobe
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      Commercial
 Version:      %{V_real}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.adobe.com/pub/adobe/acrobatreader/unix/5.x/linux-%{V_comp_lnx}.tar.gz

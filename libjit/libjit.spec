@@ -27,13 +27,13 @@ Name:         libjit
 Summary:      Just-In-Time Compiler/Interpreter Library
 URL:          http://www.southern-storm.com.au/libjit.html
 Vendor:       Rhys Weatherley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.0.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz

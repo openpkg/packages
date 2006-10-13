@@ -27,13 +27,13 @@ Name:         aegis
 Summary:      Software Configuration Management System
 URL:          http://aegis.sourceforge.net/
 Vendor:       Peter Miller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      4.22
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz

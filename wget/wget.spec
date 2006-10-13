@@ -27,13 +27,13 @@ Name:         wget
 Summary:      Batch Client for HTTP and FTP protocol
 URL:          http://wget.dotsrc.org/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.10.2
-Release:      20060822
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz

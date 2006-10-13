@@ -27,13 +27,13 @@ Name:         axyftp
 Summary:      Graphical FTP Client
 URL:          http://www.wxftp.seul.org/
 Vendor:       Alexander Yukhimets
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20051015
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz

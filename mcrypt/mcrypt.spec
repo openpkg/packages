@@ -27,13 +27,13 @@ Name:         mcrypt
 Summary:      Cryptography Algorithm Utility
 URL:          http://mcrypt.sourceforge.net/
 Vendor:       Nikos Mavroyanopoulos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      2.6.4
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz

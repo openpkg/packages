@@ -27,13 +27,13 @@ Name:         httptunnel
 Summary:      HTTP Tunneling
 URL:          http://www.nocrew.org/software/httptunnel.html
 Vendor:       Lars Brinkhoff
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      3.3
-Release:      20051113
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.nocrew.org/software/httptunnel/httptunnel-%{version}.tar.gz

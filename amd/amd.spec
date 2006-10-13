@@ -27,13 +27,13 @@ Name:         amd
 Summary:      Auto-Mounting Daemon
 URL:          http://www.am-utils.org/
 Vendor:       UCB
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.1.5
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz

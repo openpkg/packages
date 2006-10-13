@@ -27,13 +27,13 @@ Name:         openpkg-audit
 Summary:      OpenPKG Administration Auditing
 URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      MIT-style
 Version:      0.9.0
-Release:      20060921
+Release:      20061013
 
 #   list of sources
 Source0:      audit.sh

@@ -27,13 +27,13 @@ Name:         wv
 Summary:      Microsoft Word document conversion library
 URL:          http://wvware.sourceforge.net/
 Vendor:       The wvWare Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      1.2.1
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         unarj
 Summary:      Unpacker for ARJ Format Files
 URL:          http://www.arjsoftware.com/
 Vendor:       ARJ Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      %{V_base}
-Release:      20050116
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/unarj/unarj_%{V_base}.orig.tar.gz

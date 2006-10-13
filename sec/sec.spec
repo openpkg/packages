@@ -31,13 +31,13 @@ Name:         sec
 Summary:      Simple Event Correlator
 URL:          http://kodu.neti.ee/~risto/sec/
 Vendor:       Risto Vaarandi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz

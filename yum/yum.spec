@@ -31,13 +31,13 @@ Name:         yum
 Summary:      Automatic RPM Updater and Installer
 URL:          http://linux.duke.edu/projects/yum/
 Vendor:       Seth Vidal
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_yum_major}.%{V_yum_minor}
-Release:      20060516
+Release:      20061013
 
 #   list of sources
 Source0:      http://linux.duke.edu/projects/yum/download/%{V_yum_major}/yum-%{version}.tar.gz

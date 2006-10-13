@@ -27,13 +27,13 @@ Name:         dailystrips
 Summary:      Download Daily Online Comic Strips
 URL:          http://dailystrips.sourceforge.net/
 Vendor:       Andrew Medico
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz

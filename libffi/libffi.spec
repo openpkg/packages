@@ -27,13 +27,13 @@ Name:         libffi
 Summary:      GCC Foreign Function Interface (FFI) Library
 URL:          http://sources.redhat.com/libffi/
 Vendor:       The GCC Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
 Version:      20060612
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/libffi-%{version}.tar.gz

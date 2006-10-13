@@ -27,13 +27,13 @@ Name:         chkrootkit
 Summary:      Check for Rootkits
 URL:          http://www.chkrootkit.org/
 Vendor:       Nelson Murilo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.47
-Release:      20061010
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.pangeia.com.br/pub/seg/pac/chkrootkit-%{version}.tar.gz

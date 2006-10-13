@@ -27,13 +27,13 @@ Name:         clearsilver
 Summary:      Language-Neutral HTML Template System
 URL:          http://www.clearsilver.net/
 Vendor:       Brandon Long et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      Neotonic ClearSilver License and others
 Version:      0.10.3
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_perl           no

@@ -27,13 +27,13 @@ Name:         sgml
 Summary:      SGML DTD Framework
 URL:          http://www.sgml.com/
 Vendor:       Unknown
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      PD
 Version:      0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      mkcatalog

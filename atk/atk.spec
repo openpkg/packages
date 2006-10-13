@@ -32,13 +32,13 @@ Name:         atk
 Summary:      The Gtk Accessability Toolkit
 URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk}
-Release:      20060806
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2

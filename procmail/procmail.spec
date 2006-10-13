@@ -27,13 +27,13 @@ Name:         procmail
 Summary:      Local Mail Filtering and Delivering Tool
 URL:          http://www.procmail.org/
 Vendor:       Stephen R. van den Berg
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

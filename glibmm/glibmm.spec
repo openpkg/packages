@@ -34,13 +34,13 @@ Name:         glibmm
 Summary:      C++ interface for glib
 URL:          http://www.gtkmm.org/
 Vendor:       Daniel Elstner
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20060929
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2

@@ -27,13 +27,13 @@ Name:         drac
 Summary:      Dynamic Relay Authorization Control (DRAC)
 URL:          http://mail.cc.umanitoba.ca/drac/
 Vendor:       University of Manitoba
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.12
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl     yes

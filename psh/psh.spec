@@ -27,13 +27,13 @@ Name:         psh
 Summary:      The Perl Shell
 URL:          http://www.focusresearch.com/gregor/sw/psh/
 Vendor:       Gregor Purdy
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      Artistic/GPL
 Version:      1.8
-Release:      20061007
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.focusresearch.com/gregor/download/psh-%{version}.tar.gz

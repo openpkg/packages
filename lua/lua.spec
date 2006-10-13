@@ -27,13 +27,13 @@ Name:         lua
 Summary:      LUA Programming Language
 URL:          http://www.lua.org/
 Vendor:       Tecgraf
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.1
-Release:      20060617
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         dynamips
 Summary:      Cisco 7200 Simulator
 URL:          http://www.ipflow.utc.fr/index.php/Cisco_7200_Simulator
 Vendor:       F. Devaux, C. Fillot, MtvE
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Emulator
 License:      GPL
 Version:      0.2.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.ipflow.utc.fr/dynamips/dynamips-%{version}.tar.gz

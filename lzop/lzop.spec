@@ -27,13 +27,13 @@ Name:         lzop
 Summary:      Lempel-Ziv-Oberhumer (LZO) Compression Tool
 URL:          http://www.lzop.org/
 Vendor:       Markus F.X.J. Oberhumer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compression
 License:      GPL
 Version:      1.02rc1
-Release:      20050926
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz

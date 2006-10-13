@@ -27,13 +27,13 @@ Name:         limo
 Summary:      Alternative List ls(1) Command
 URL:          http://www.joat.ca/limo.html
 Vendor:       Fraser McCrossan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      0.3.2
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.joat.ca/limo-%{version}.tar.gz

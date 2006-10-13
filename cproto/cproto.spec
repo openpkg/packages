@@ -31,13 +31,13 @@ Name:         cproto
 Summary:      C Programming Language Prototype Generator
 URL:          http://invisible-island.net/cproto/
 Vendor:       Chin Huang, Jim Dickey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz

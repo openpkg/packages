@@ -27,13 +27,13 @@ Name:         jitterbug
 Summary:      Bug Tracking System (OSSP Version)
 URL:          http://jitterbug.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      1.6.2.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz

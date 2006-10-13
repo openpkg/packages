@@ -32,13 +32,13 @@ Name:         memcached
 Summary:      Memory Caching Daemon
 URL:          http://www.danga.com/memcached/
 Vendor:       Brad Fitzpatrick
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20060914
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz

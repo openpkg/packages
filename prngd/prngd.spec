@@ -27,13 +27,13 @@ Name:         prngd
 Summary:      Pseudo Random Number Generator Daemon
 URL:          http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
 Vendor:       Lutz Jänicke
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Security
 License:      PD
 Version:      0.9.29
-Release:      20060926
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

@@ -27,13 +27,13 @@ Name:         ncc
 Summary:      C Code Program Analysis
 URL:          http://students.ceid.upatras.gr/~sxanth/ncc/
 Vendor:       Stelios Xanthakis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz

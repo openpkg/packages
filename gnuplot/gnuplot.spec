@@ -27,13 +27,13 @@ Name:         gnuplot
 Summary:      Plotting System
 URL:          http://www.gnuplot.info/
 Vendor:       Thomas Williams, Colin Kelley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      4.0.0
-Release:      20061002
+Release:      20061013
 
 #   package options
 %option       with_x11 no

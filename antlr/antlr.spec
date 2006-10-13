@@ -27,13 +27,13 @@ Name:         antlr
 Summary:      ANother Tool for Language Recognition
 URL:          http://www.antlr.org/
 Vendor:       Terence Parr
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      2.7.6
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{version}.tar.gz

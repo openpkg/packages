@@ -27,13 +27,13 @@ Name:         xmlsec
 Summary:      XML Security Library
 URL:          http://www.aleksey.com/xmlsec/
 Vendor:       Aleksey Sanin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT
 Version:      1.2.10
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz

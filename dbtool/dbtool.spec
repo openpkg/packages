@@ -27,13 +27,13 @@ Name:         dbtool
 Summary:      Command Line Tool for GDBM
 URL:          http://www.daemon.de/en/software/dbtool/
 Vendor:       Thomas Linden
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.6
-Release:      20060617
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz

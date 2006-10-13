@@ -27,13 +27,13 @@ Name:         offlineimap
 Summary:      Offline IMAP Client
 URL:          http://gopher.quux.org:70/devel/offlineimap
 Vendor:       John Goerzen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0.12
-Release:      20060502
+Release:      20061013
 
 #   list of sources
 Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz

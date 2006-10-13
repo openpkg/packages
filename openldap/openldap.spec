@@ -27,13 +27,13 @@ Name:         openldap
 Summary:      Lightweight Directory Access Protocol (LDAP) Toolkit
 URL:          http://www.openldap.org/
 Vendor:       OpenLDAP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.27
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl      yes

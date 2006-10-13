@@ -27,13 +27,13 @@ Name:         fprot
 Summary:      F-Prot Anti-Virus
 URL:          http://www.f-prot.com/
 Vendor:       FRISK Software International
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Private-Use
 Version:      4.6.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz

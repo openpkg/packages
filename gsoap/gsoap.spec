@@ -31,13 +31,13 @@ Name:         gsoap
 Summary:      Generator Tools for Web Service and Client in C and C++
 URL:          http://gsoap2.sourceforge.net/
 Vendor:       Robert A. van Engelen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz

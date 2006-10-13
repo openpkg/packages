@@ -27,13 +27,13 @@ Name:         gv
 Summary:      User Interface for Ghostscript
 URL:          http://www.gnu.org/software/gv/
 Vendor:       Johannes Plass
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      3.6.2
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz

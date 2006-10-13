@@ -27,13 +27,13 @@ Name:         zoo
 Summary:      Archiver using Lempel-Ziv Compression
 URL:          ftp://ftp.kiarchive.ru/pub/unix/arcers/
 Vendor:       Rahul Dhesi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      BSD-style
 Version:      2.10pl1
-Release:      20041021
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.kiarchive.ru/pub/unix/arcers/zoo-%{version}.tar.gz

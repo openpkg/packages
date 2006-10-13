@@ -27,13 +27,13 @@ Name:         mldonkey
 Summary:      Multi-Platform Multi-Networks Peer-to-Peer (P2P) Client/Server
 URL:          http://mldonkey.sourceforge.net/
 Vendor:       The MLdonkey Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MLdonkey/GPL
 Version:      2.7.7
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_gui  yes

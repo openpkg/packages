@@ -27,13 +27,13 @@ Name:         di
 Summary:      Disk Information Utility
 URL:          http://www.gentoo.com/di/
 Vendor:       Brad Lanam
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      MIT-style
 Version:      4.8
-Release:      20061006
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.gentoo.com/di/di-%{version}.tar.gz

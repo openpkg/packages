@@ -27,13 +27,13 @@ Name:         orbit
 Summary:      CORBA Toolkit
 URL:          http://orbit-resource.sourceforge.net/
 Vendor:       The GNOME Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      GPL
 Version:      0.5.17
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz

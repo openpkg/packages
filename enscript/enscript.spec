@@ -27,13 +27,13 @@ Name:         enscript
 Summary:      ASCII to PostScript Converter
 URL:          http://www.codento.com/people/mtr/genscript/
 Vendor:       Markku Rossi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      1.6.3
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.codento.com/people/mtr/genscript/enscript-%{version}.tar.gz

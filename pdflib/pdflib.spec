@@ -31,13 +31,13 @@ Name:         pdflib
 Summary:      Library for Generating PDF Documents
 URL:          http://www.pdflib.de/
 Vendor:       PDFlib GmbH
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.pdflib.de/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz

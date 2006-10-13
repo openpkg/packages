@@ -27,13 +27,13 @@ Name:         gpg-error
 Summary:      GnuPG Error Library
 URL:          ftp://ftp.gnupg.org/gcrypt/libgpg-error/
 Vendor:       g10 Code GmbH
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.4
-Release:      20060914
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         libpcapnav
 Summary:      PCAP Navigation Library
 URL:          http://netdude.sourceforge.net/
 Vendor:       Christian Kreibich
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      MIT-style
 Version:      0.7
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz

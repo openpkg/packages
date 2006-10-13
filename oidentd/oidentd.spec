@@ -27,13 +27,13 @@ Name:         oidentd
 Summary:      RFC1413 Identification Daemon
 URL:          http://dev.ojnk.net/
 Vendor:       Ojnk Software Design
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      2.0.8
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ojnk/oidentd-%{version}.tar.gz

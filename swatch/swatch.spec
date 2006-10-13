@@ -29,13 +29,13 @@ Name:         swatch
 Summary:      Simple WATCHdog
 URL:          http://swatch.sourceforge.net/
 Vendor:       E. Todd Atkins
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      3.2.1
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/swatch/swatch-%{version}.tar.gz

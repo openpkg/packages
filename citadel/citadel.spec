@@ -27,13 +27,13 @@ Name:         citadel
 Summary:      Messaging and Collaboration Platform
 URL:          http://www.citadel.org/
 Vendor:       The Citadel development team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GNU
 Version:      6.84
-Release:      20060906
+Release:      20061013
 
 #   package options
 %option       with_ical   no

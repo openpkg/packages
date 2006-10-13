@@ -27,13 +27,13 @@ Name:         which
 Summary:      Locate Programs
 URL:          http://www.xs4all.nl/~carlo17/which/
 Vendor:       Carlo Wood
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      2.16
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz

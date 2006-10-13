@@ -31,13 +31,13 @@ Name:         zope
 Summary:      Content Management System and Application Server
 URL:          http://zope.org/
 Vendor:       Zope Corporation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20060928
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz

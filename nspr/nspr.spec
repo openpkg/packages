@@ -27,13 +27,13 @@ Name:         nspr
 Summary:      Netscape Portable Runtime
 URL:          http://www.mozilla.org/projects/nspr/
 Vendor:       Mozilla
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MPL
 Version:      4.6.2
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz

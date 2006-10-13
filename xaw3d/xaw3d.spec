@@ -27,13 +27,13 @@ Name:         xaw3d
 Summary:      X-Window Athena Widgets 3D
 URL:          ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/
 Vendor:       Unknown
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20040920
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         gentle
 Summary:      Compiler Construction System
 URL:          http://gentle.compilertools.net/
 Vendor:       FIRST
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      97
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://gentle.compilertools.net/gentle-%{version}.tar.gz

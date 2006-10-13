@@ -27,13 +27,13 @@ Name:         gsview
 Summary:      Ghostscript Graphical User Interface
 URL:          http://www.cs.wisc.edu/~ghost/gsview/
 Vendor:       Russell Lang
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      4.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/gsview-%{version}.tar.gz

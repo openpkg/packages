@@ -39,13 +39,13 @@ Name:         perl-biz
 Summary:      Perl Modules for Business
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Business/Business-Hours-%{V_business_hours}.tar.gz

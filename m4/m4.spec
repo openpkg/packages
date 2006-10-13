@@ -27,13 +27,13 @@ Name:         m4
 Summary:      Macro Processing Language
 URL:          http://www.gnu.org/software/m4/
 Vendor:       Rene Seindal et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        MacroProcessor
 License:      GPL
 Version:      1.4.7
-Release:      20060926
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz

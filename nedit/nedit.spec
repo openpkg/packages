@@ -31,13 +31,13 @@ Name:         nedit
 Summary:      Nirvana Text Editor
 URL:          http://www.nedit.org/
 Vendor:       Mark Edel, et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20041027
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.nedit.org/pub/NEdit/v%{V_major}_%{V_minor}/nedit-%{version}-src.tar.bz2

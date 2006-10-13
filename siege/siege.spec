@@ -27,13 +27,13 @@ Name:         siege
 Summary:      HTTP/HTTPS Stress Tester
 URL:          http://www.joedog.org/siege/
 Vendor:       Jeffrey Fulmer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      GPL
 Version:      2.65
-Release:      20060620
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz

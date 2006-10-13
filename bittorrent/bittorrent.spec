@@ -27,13 +27,13 @@ Name:         bittorrent
 Summary:      BitTorrent Peer-To-Peer Networking
 URL:          http://www.bittorrent.com/
 Vendor:       Bram Cohen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MIT-style
 Version:      4.26.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         libsigcxx
 Summary:      Callback Framework Library
 URL:          http://libsigc.sourceforge.net/
 Vendor:       Karl Nelson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_libsigcxx}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libsigc++/%{V_libsigcxx_major}/libsigc++-%{version}.tar.bz2

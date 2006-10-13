@@ -35,13 +35,13 @@ Name:         js
 Summary:      Mozilla JavaScript (JS)
 URL:          http://www.mozilla.org/js/
 Vendor:       Brendan Eich et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_file        yes

@@ -29,13 +29,13 @@ Name:         xine-lib
 Summary:      Media Player Library
 URL:          http://www.xinehq.de/
 Vendor:       Guenter Bartsch et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      1.1.1
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xine/xine-lib-%{version}.tar.gz

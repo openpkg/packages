@@ -27,13 +27,13 @@ Name:         tcpdump
 Summary:      Network Packet Dumping Tool
 URL:          http://www.tcpdump.org/
 Vendor:       The Tcpdump Group
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      3.9.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz

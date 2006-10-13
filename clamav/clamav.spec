@@ -27,13 +27,13 @@ Name:         clamav
 Summary:      Clam Antivirus
 URL:          http://www.clamav.net/
 Vendor:       Tomasz Kojm
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        AntiVirus
 License:      GPL
 Version:      0.88.4
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         mozilla
 Summary:      Graphical Internet Communication Frontend
 URL:          http://www.mozilla.org/
 Vendor:       The Mozilla Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MPL
 Version:      1.7.13
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_optimize   yes

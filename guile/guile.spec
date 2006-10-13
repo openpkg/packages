@@ -27,13 +27,13 @@ Name:         guile
 Summary:      GNU Scheme-based Extension Language
 URL:          http://www.gnu.org/software/guile/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.8.1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz

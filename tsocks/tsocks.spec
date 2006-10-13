@@ -32,13 +32,13 @@ Name:         tsocks
 Summary:      Transparent SOCKS Client Library
 URL:          http://tsocks.sourceforge.net/
 Vendor:       Shaun Clowes
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tsocks/tsocks-%{V_dist}.tar.gz

@@ -27,13 +27,13 @@ Name:         shtool
 Summary:      GNU Portable Shell Tool
 URL:          http://www.gnu.org/software/shtool/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
 Version:      2.0.6
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_shtoolize  yes

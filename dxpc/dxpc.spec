@@ -27,13 +27,13 @@ Name:         dxpc
 Summary:      Differential X Protocol Compressor
 URL:          http://www.vigor.nu/dxpc/
 Vendor:       Zachary Vonler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      BSD-style
 Version:      3.9.0
-Release:      20060516
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz

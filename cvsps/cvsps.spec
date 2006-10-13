@@ -27,13 +27,13 @@ Name:         cvsps
 Summary:      CVS Patchset Utility
 URL:          http://www.cobite.com/cvsps/
 Vendor:       David Mansfield
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      2.1
-Release:      20050526
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz

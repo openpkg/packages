@@ -36,13 +36,13 @@ Name:         opera
 Summary:      Graphical Web Browser
 URL:          http://www.opera.com/
 Vendor:       Opera Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/static/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2

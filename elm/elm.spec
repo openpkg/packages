@@ -32,13 +32,13 @@ Name:         elm
 Summary:      Electronic Mail
 URL:          http://www.elmme-mailer.org/
 Vendor:       Dave Taylor et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}%{V_pl}
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz

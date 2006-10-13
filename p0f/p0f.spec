@@ -27,13 +27,13 @@ Name:         p0f
 Summary:      Passive OS Fingerprinting Tool
 URL:          http://lcamtuf.coredump.cx/p0f.shtml
 Vendor:       Michal Zalewski
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      LGPL
 Version:      2.0.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz

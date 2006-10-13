@@ -27,13 +27,13 @@ Name:         scli
 Summary:      SNMP Command Line Interface
 URL:          http://www.ibr.cs.tu-bs.de/projects/scli/
 Vendor:       TU Braunschweig
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.12
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz

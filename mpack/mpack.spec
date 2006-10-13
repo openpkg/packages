@@ -27,13 +27,13 @@ Name:         mpack
 Summary:      MIME Packing/Unpacking Tool
 URL:          ftp://ftp.andrew.cmu.edu/pub/mpack/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      1.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/mpack/mpack-%{version}.tar.gz

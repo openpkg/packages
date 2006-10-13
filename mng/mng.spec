@@ -27,13 +27,13 @@ Name:         mng
 Summary:      PNG Animated Image Library
 URL:          http://www.libmng.com/
 Vendor:       Gerard Juyn
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      1.0.9
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         sharutils
 Summary:      GNU Shell Archive Utilities
 URL:          http://www.gnu.org/software/sharutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      4.6.3
-Release:      20060604
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sharutils/REL-%{version}/sharutils-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         cgilib
 Summary:      Common Gateway Interface (CGI) Library
 URL:          http://www.infodrom.org/projects/cgilib/
 Vendor:       Martin Schulze
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      0.5
-Release:      20050615
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.infodrom.org/projects/cgilib/download/cgilib-%{version}.tar.gz

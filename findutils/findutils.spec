@@ -27,13 +27,13 @@ Name:         findutils
 Summary:      GNU Find Utilities
 URL:          http://www.gnu.org/software/findutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      4.2.28
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz

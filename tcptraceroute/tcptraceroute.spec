@@ -31,13 +31,13 @@ Name:         tcptraceroute
 Summary:      Traceroute Using TCP Packets
 URL:          http://michael.toren.net/code/tcptraceroute/
 Vendor:       Michael C. Toren
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-%{V_dist}.tar.gz

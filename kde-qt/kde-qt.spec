@@ -27,13 +27,13 @@ Name:         kde-qt
 Summary:      K Desktop Environment (Qt Toolkit)
 URL:          http://www.kde.org/
 Vendor:       TrollTech AS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2

@@ -27,13 +27,13 @@ Name:         rsync
 Summary:      Remote Filesystem Synchronization
 URL:          http://rsync.samba.org/
 Vendor:       Andrew Tridgell & Paul Mackerras
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.8
-Release:      20060904
+Release:      20061013
 
 #   package options
 %option       with_lastmatch  no

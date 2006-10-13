@@ -31,13 +31,13 @@ Name:         ngircd
 Summary:      Next Generation IRC Server
 URL:          http://arthur.ath.cx/~alex/ngircd/
 Vendor:       Alexander Barton
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GNU
 Version:      %{V_opkg}
-Release:      20061002
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

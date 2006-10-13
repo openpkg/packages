@@ -31,13 +31,13 @@ Name:         texinfo
 Summary:      GNU Documentation System
 URL:          http://www.gnu.org/software/texinfo/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}%{V_pl}
-Release:      20060927
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         libgda
 Summary:      GNU Data Access Library
 URL:          http://www.gnome-db.org/
 Vendor:       The GNOME Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060904
+Release:      20061013
 
 #   package options
 %option       with_sqlite  yes

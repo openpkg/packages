@@ -31,13 +31,13 @@ Name:         epic4
 Summary:      Enhanced Programmable ircII Client
 URL:          http://www.epicsol.org/
 Vendor:       EPIC Software Labs.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_epic4}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_ssl  no

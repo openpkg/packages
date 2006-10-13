@@ -31,13 +31,13 @@ Name:         vmware-console
 Summary:      VMWare GSX/ESX Remote Console
 URL:          http://www.vmware.com/
 Vendor:       VMWare, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      Commercial
 Version:      %{V_version}.%{V_built}
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.vmware.com/::/VMware-console-%{V_version}-%{V_built}.tar.gz

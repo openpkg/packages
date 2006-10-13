@@ -27,13 +27,13 @@ Name:         ssmtp
 Summary:      Simple SMTP Send-Only MTA
 URL:          ftp://ftp.debian.org/debian/pool/main/s/ssmtp/
 Vendor:       Matt Ryan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      2.61
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

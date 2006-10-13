@@ -27,13 +27,13 @@ Name:         wine
 Summary:      Wine Is Not an Emulator (WINE)
 URL:          http://www.winehq.org/
 Vendor:       Bob Amstadt, Alexandre Julliard et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      0.9.22
-Release:      20061001
+Release:      20061013
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2

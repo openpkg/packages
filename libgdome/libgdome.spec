@@ -27,13 +27,13 @@ Name:         libgdome
 Summary:      GNOME XML/DOM Library
 URL:          http://gdome2.cs.unibo.it/
 Vendor:       Paolo Casarini
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      LGPL
 Version:      0.8.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz

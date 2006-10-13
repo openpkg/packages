@@ -33,13 +33,13 @@ Name:         apache2
 Summary:      Apache HTTP Server (V2)
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060912
+Release:      20061013
 
 #   package options (generic)
 %option       with_mpm                  prefork

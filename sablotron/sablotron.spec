@@ -27,13 +27,13 @@ Name:         sablotron
 Summary:      XSLT, DOM and XPath processor
 URL:          http://www.gingerall.org/sablotron.html
 Vendor:       Ginger Alliance
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      MPL 1.1
 Version:      1.0.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz

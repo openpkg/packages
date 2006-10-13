@@ -27,13 +27,13 @@ Name:         libvncserver
 Summary:      VNC Server Library
 URL:          http://libvncserver.sourceforge.net/
 Vendor:       Johannes E. Schindelin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.8.2
-Release:      20060930
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz

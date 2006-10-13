@@ -27,13 +27,13 @@ Name:         bs
 Summary:      Big Sister
 URL:          http://bigsister.graeff.com/
 Vendor:       Thomas Aeby
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Monitoring
 License:      GNU
 Version:      1.02
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz

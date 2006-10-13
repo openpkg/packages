@@ -31,13 +31,13 @@ Name:         dia
 Summary:      Graphical Diagram Editor
 URL:          http://www.gnome.org/projects/dia/
 Vendor:       GNOME
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      %{V_major}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2

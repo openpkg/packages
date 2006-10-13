@@ -27,13 +27,13 @@ Name:         sed
 Summary:      Stream Editor
 URL:          http://www.gnu.org/software/sed/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      4.1.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz

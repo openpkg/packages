@@ -27,13 +27,13 @@ Name:         xinetd
 Summary:      Extended Internet Daemon
 URL:          http://www.xinetd.org/
 Vendor:       Panos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      GPL
 Version:      2.3.14
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz

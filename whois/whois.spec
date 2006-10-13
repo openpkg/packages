@@ -27,13 +27,13 @@ Name:         whois
 Summary:      WHOIS Client
 URL:          http://www.linux.it/~md/software/
 Vendor:       Marco d'Itri
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        WHOIS
 License:      GPL
 Version:      4.7.18
-Release:      20061007
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.gz

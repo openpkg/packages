@@ -27,13 +27,13 @@ Name:         whatmask
 Summary:      Subnet Mask Calculation Tool
 URL:          http://www.laffeycomputer.com/whatmask.html
 Vendor:       Joe Laffey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      1.2
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://moog.laffeycomputer.com:8080/whatmask-%{version}.tar.gz

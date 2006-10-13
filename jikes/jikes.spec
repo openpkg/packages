@@ -27,13 +27,13 @@ Name:         jikes
 Summary:      Java Source to Bytecode Compiler
 URL:          http://jikes.sourceforge.net/
 Vendor:       IBM
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.22
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jikes/jikes-%{version}.tar.bz2

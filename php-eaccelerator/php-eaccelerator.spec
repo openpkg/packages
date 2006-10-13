@@ -31,8 +31,8 @@ Name:         php-eaccelerator
 Summary:      Zend/PHP Accelerator
 URL:          http://eaccelerator.net/
 Vendor:       Dmitry Stogov et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL

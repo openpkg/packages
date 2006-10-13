@@ -27,13 +27,13 @@ Name:         freetype
 Summary:      TrueType Font (TTF) Rendering Library
 URL:          http://freetype.sourceforge.net/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.2.1
-Release:      20060514
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz

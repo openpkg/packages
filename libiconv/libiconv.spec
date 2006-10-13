@@ -27,13 +27,13 @@ Name:         libiconv
 Summary:      Character Translation Library
 URL:          http://www.gnu.org/software/libiconv/
 Vendor:       Bruno Haible
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      LGPL
 Version:      1.11
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz

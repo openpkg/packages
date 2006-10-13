@@ -32,13 +32,13 @@ Name:         ecartis
 Summary:      Ecartis Mailing List Manager
 URL:          http://www.ecartis.org/
 Vendor:       Noderunner Computing
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      %{V_here}
-Release:      20060813
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ecartis.org/pub/ecartis/snapshots/tar/ecartis-%{V_main}-snap%{V_snap}.tar.gz

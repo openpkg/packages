@@ -27,13 +27,13 @@ Name:         imapd
 Summary:      Cyrus IMAP Server
 URL:          http://cyrusimap.web.cmu.edu/
 Vendor:       Carnegie Mellon University
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.7
-Release:      20060929
+Release:      20061013
 
 #   package options
 %option       with_fsl           yes

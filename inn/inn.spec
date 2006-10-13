@@ -27,13 +27,13 @@ Name:         inn
 Summary:      InterNetNews Usenet Server
 URL:          http://www.isc.org/products/INN/
 Vendor:       Internet Software Consortium
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.3
-Release:      20060929
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

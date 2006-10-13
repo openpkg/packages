@@ -27,13 +27,13 @@ Name:         mdbtools
 Summary:      MDB Format Tools
 URL:          http://mdbtools.sourceforge.net/
 Vendor:       Brian Bruns et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz

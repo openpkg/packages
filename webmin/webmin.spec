@@ -27,13 +27,13 @@ Name:         webmin
 Summary:      Web Interface for Unix System Administration
 URL:          http://www.webmin.com/
 Vendor:       Jamie Cameron
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD-style
 Version:      1.300
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/webadmin/webmin-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         gcrypt
 Summary:      Cryptography Library
 URL:          ftp://ftp.gnupg.org/gcrypt/libgcrypt/
 Vendor:       Werner Koch et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.2.3
-Release:      20060828
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz

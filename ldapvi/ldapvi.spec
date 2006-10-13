@@ -27,13 +27,13 @@ Name:         ldapvi
 Summary:      LDAP LDIF Editor
 URL:          http://www.lichteblau.com/src.html
 Vendor:       David Lichteblau
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      1.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz

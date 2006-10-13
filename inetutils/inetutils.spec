@@ -27,13 +27,13 @@ Name:         inetutils
 Summary:      GNU Internet Utilities
 URL:          http://www.gnu.org/software/inetutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20061006
+Release:      20061013
 
 #   package options
 %option       with_legacy  no

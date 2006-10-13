@@ -27,13 +27,13 @@ Name:         cairo
 Summary:      Cairo Vector Graphics Library
 URL:          http://cairographics.org/
 Vendor:       Carl Worth & Keith Packard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      MIT-style
 Version:      1.2.4
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_pdf   yes

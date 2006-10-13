@@ -31,13 +31,13 @@ Name:         spin
 Summary:      Formal Concurrent System Verification
 URL:          http://spinroot.com/
 Vendor:       NASA & Bell Labs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Freeware
 Version:      %{V_real}
-Release:      20060624
+Release:      20061013
 
 #   package options
 %option       with_x11  no

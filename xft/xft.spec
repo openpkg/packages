@@ -27,13 +27,13 @@ Name:         xft
 Summary:      X11 FreeType Library
 URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      2.1.6
-Release:      20051016
+Release:      20061013
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2

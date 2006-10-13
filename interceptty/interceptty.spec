@@ -27,13 +27,13 @@ Name:         interceptty
 Summary:      TTY Interceptor and Network Serial Port Client/Server Daemon
 URL:          http://www.suspectclass.com/interceptty/
 Vendor:       Scott Gifford
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.6
-Release:      20060429
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.suspectclass.com/interceptty/files/interceptty-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         netcdf
 Summary:      Network Common Data Format
 URL:          http://my.unidata.ucar.edu/content/software/netcdf/
 Vendor:       NASA, Unidata
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      3.6.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{version}.tar.gz

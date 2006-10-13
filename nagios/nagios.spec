@@ -31,13 +31,13 @@ Name:         nagios
 Summary:      System and Network Monitoring
 URL:          http://www.nagios.org/
 Vendor:       Ethan Galstad et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_perl   yes

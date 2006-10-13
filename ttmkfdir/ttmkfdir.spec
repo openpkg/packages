@@ -27,13 +27,13 @@ Name:         ttmkfdir
 Summary:      TrueType Font Directory Utility
 URL:          http://www.joerg-pommnitz.de/TrueType/xfsft.html
 Vendor:       Jörg Pommnitz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      20021109
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2

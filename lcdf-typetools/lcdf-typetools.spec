@@ -33,13 +33,13 @@ Name:         lcdf-typetools
 Summary:      LCDF Typegraphy Tools
 URL:          http://www.lcdf.org/type/
 Vendor:       Eddie Kohler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz

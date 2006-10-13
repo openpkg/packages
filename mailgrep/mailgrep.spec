@@ -27,13 +27,13 @@ Name:         mailgrep
 Summary:      Mail Folder Processing Tool
 URL:          http://www.obsidian.co.za/mailgrep/
 Vendor:       Paul Sheer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      0.5.0
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.obsidian.co.za/pub/mailgrep/mailgrep-%{version}.tar.gz

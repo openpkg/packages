@@ -27,13 +27,13 @@ Name:         tiff
 Summary:      Tag Image File Format (TIFF) Image Library
 URL:          http://www.remotesensing.org/libtiff/
 Vendor:       Sam Leffler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      3.8.2
-Release:      20060323
+Release:      20061013
 
 #   package options
 %option       with_cxx  no

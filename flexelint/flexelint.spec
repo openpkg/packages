@@ -27,13 +27,13 @@ Name:         flexelint
 Summary:      Flexible C/C++ Lint
 URL:          http://www.gimpel.com/html/flex.htm
 Vendor:       Gimpel Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      Commercial
 Version:      8.00u
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         perltidy
 Summary:      Perl Source Code Indenter and Reformatter
 URL:          http://perltidy.sourceforge.net/
 Vendor:       Steve Hancock
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Perl
 License:      GPL
 Version:      20060719
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz

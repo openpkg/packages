@@ -27,13 +27,13 @@ Name:         gift-fasttrack
 Summary:      The giFT Internet File Sharing (FastTrack P2P Protocol Plugin)
 URL:          http://gift-fasttrack.berlios.de/
 Vendor:       M. Kern et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.8.9
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version}.tar.gz

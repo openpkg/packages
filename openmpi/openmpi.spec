@@ -31,13 +31,13 @@ Name:         openmpi
 Summary:      Message Passing Interface (MPI) Toolkit
 URL:          http://www.open-mpi.org/
 Vendor:       IURTC, UTRF, HLRS, UCB, et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_cxx     yes

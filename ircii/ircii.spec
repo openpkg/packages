@@ -27,13 +27,13 @@ Name:         ircii
 Summary:      Internet Relay Chat (IRC) Client
 URL:          http://www.eterna.com.au/ircii/
 Vendor:       Michael Sandrof, Matthew Green
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
 Version:      20060725
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz

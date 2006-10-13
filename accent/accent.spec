@@ -27,13 +27,13 @@ Name:         accent
 Summary:      Compiler Compiler for all Context-Free Languages
 URL:          http://accent.compilertools.net/
 Vendor:       GMD
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      20060330
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/accent-%{version}.tar

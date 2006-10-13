@@ -29,13 +29,13 @@ Name:         valgrind
 Summary:      A memory debugger
 URL:          http://www.valgrind.org/
 Vendor:       Julian Seward
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Debugging
 License:      Development
 Version:      3.2.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2

@@ -31,13 +31,13 @@ Name:         xchat
 Summary:      Graphical IRC Client
 URL:          http://www.xchat.org/
 Vendor:       Peter Zelezny
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2

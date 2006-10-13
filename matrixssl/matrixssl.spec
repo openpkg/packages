@@ -31,13 +31,13 @@ Name:         matrixssl
 Summary:      Small-Footprint SSL/TLS Library
 URL:          http://www.matrixssl.org/
 Vendor:       PeerSec
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/matrixssl/matrixssl-%{V_dist}-open.tar.gz

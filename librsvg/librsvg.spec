@@ -31,13 +31,13 @@ Name:         librsvg
 Summary:      Scalable Vector Graphics (SVG) Library
 URL:          http://librsvg.sourceforge.net/
 Vendor:       The GNOME Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060901
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2

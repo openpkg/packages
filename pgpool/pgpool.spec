@@ -32,13 +32,13 @@ Name:         pgpool
 Summary:      PostgreSQL Connection Pooling
 URL:          http://pgpool.projects.postgresql.org/
 Vendor:       Tatsuo Ishii
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_download}/pgpool-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         gpgme
 Summary:      GnuPG Made Easy
 URL:          http://www.gnupg.org/gpgme.html
 Vendor:       Marcus Brinkmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.1.2
-Release:      20060303
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz

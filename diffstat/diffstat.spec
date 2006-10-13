@@ -27,13 +27,13 @@ Name:         diffstat
 Summary:      Difference File Statistics
 URL:          http://invisible-island.net/diffstat/diffstat.html
 Vendor:       Thomas E. Dickey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Patching
 License:      GPL
 Version:      1.43
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://invisible-island.net/diffstat/diffstat-%{version}.tgz

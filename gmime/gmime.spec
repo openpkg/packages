@@ -32,13 +32,13 @@ Name:         gmime
 Summary:      MIME Toolkit
 URL:          http://spruce.sourceforge.net/gmime/
 Vendor:       Jeffrey Stedfast
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_perl  no

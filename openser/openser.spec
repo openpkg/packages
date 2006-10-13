@@ -31,13 +31,13 @@ Name:         openser
 Summary:      Open SIP Express Router
 URL:          http://openser.org/
 Vendor:       FhG FOKUS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_openser}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

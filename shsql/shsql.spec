@@ -31,13 +31,13 @@ Name:         shsql
 Summary:      Shell SQL RDBMS
 URL:          http://quisp.sourceforge.net/sqlman/html/shsql_home.html
 Vendor:       Steve Grubb
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_real}
-Release:      20050916
+Release:      20061013
 
 #   list of sources
 Source0:      http://quisp.sourceforge.net/download/quisp%{V_comp}.tar.gz

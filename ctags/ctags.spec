@@ -27,13 +27,13 @@ Name:         ctags
 Summary:      Multi-Language Tag-File Generator
 URL:          http://ctags.sourceforge.net/
 Vendor:       Darren Hiebert
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.6
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz

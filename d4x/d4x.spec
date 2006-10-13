@@ -27,13 +27,13 @@ Name:         d4x
 Summary:      FTP/HTTP Download Manager
 URL:          http://www.krasu.ru/soft/chuchelo/
 Vendor:       Maxim Koshelev
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Artistic
 Version:      2.5.6
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz

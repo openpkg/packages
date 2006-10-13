@@ -27,13 +27,13 @@ Name:         txt2man
 Summary:      Text to Manual Page Conversion Tool
 URL:          http://mvertes.free.fr/
 Vendor:       Marc Vertes
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      1.4.8
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://mvertes.free.fr/download/txt2man-%{version}.tar.gz

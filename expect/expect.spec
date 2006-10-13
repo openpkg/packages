@@ -41,13 +41,13 @@ Name:         expect
 Summary:      Send/Expect Scripting Language
 URL:          http://expect.nist.gov/
 Vendor:       NIST
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz

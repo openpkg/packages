@@ -27,13 +27,13 @@ Name:         gecode
 Summary:      Generic Constraint Development Environment
 URL:          http://www.gecode.org/
 Vendor:       C. Schulte, G. Szokoli, G. Tack, M. Lagerkvist, P. Pekczynski
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
 Version:      1.3.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz

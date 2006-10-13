@@ -27,13 +27,13 @@ Name:         qt
 Summary:      The Qt Toolkit
 URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20060315
+Release:      20061013
 
 #   package options
 %option       with_threads  yes

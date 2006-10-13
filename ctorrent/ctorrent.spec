@@ -27,13 +27,13 @@ Name:         ctorrent
 Summary:      Console BitTorrent Client
 URL:          http://ctorrent.sourceforge.net/
 Vendor:       YuHong
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      Open Source
 Version:      1.3.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ctorrent/ctorrent-%{version}.tar.gz

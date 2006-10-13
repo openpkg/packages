@@ -31,13 +31,13 @@ Name:         libglade
 Summary:      GLADE Interface File Interface
 URL:          http://www.daa.com.au/~james/software/libglade/
 Vendor:       James Henstridge
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2

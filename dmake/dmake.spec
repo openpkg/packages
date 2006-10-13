@@ -27,13 +27,13 @@ Name:         dmake
 Summary:      Distributed Make
 URL:          http://tools.openoffice.org/dmake/
 Vendor:       Dennis Vadura et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      GPL
 Version:      4.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://tools.openoffice.org/dmake/dmake_%{version}.zip

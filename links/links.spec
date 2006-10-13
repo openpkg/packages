@@ -27,13 +27,13 @@ Name:         links
 Summary:      Interactive Full-Screen Client for HTTP/HTTPS/FTP Protocols
 URL:          http://links.twibright.com/
 Vendor:       Stranka Mikulase Patocky
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.1pre23
-Release:      20060731
+Release:      20061013
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         libssh2
 Summary:      SSH2 Protocol Client Library
 URL:          http://www.libssh2.org/
 Vendor:       Sara Golemon
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20060926
+Release:      20061013
 
 #   package options
 %option       with_perl  no

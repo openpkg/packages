@@ -32,13 +32,13 @@ Name:         git
 Summary:      Distributed Version Control System
 URL:          http://git.or.cz/
 Vendor:       Linus Torvalds, Junio C Hamano
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz

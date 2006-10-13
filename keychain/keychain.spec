@@ -27,13 +27,13 @@ Name:         keychain
 Summary:      SSH Agent Key Management
 URL:          http://www.gentoo.org/proj/en/keychain.xml
 Vendor:       Daniel Robbins
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      2.6.6
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://dev.gentoo.org/~agriffis/keychain/keychain-%{version}.tar.bz2

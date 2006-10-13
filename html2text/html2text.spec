@@ -27,13 +27,13 @@ Name:         html2text
 Summary:      Advanced HTML To Text Converter
 URL:          http://userpage.fu-berlin.de/~mbayer/tools/html2text.html
 Vendor:       Arno Unkrig
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      GPL
 Version:      1.3.2a
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/www/converters/html2text-%{version}.tar.gz

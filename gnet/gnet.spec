@@ -27,13 +27,13 @@ Name:         gnet
 Summary:      Networking Library
 URL:          http://www.gnetlibrary.org/
 Vendor:       David Helder
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      2.0.7
-Release:      20050224
+Release:      20061013
 
 #   package options
 %option       with_threads no

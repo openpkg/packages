@@ -27,13 +27,13 @@ Name:         smlnj
 Summary:      Standard ML of New Jersey (SML/NJ)
 URL:          http://www.smlnj.org/
 Vendor:       University of Chicago
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-like
 Version:      110.59
-Release:      20060518
+Release:      20061013
 
 #   package options
 %option       with_x11  no

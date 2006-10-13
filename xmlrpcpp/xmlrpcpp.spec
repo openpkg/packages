@@ -27,13 +27,13 @@ Name:         xmlrpcpp
 Summary:      XML-RPC
 URL:          http://sourceforge.net/projects/xmlrpcpp/
 Vendor:       Chris Morley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      LGPL
 Version:      0.7
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlrpcpp/xmlrpc++%{version}.tar.gz

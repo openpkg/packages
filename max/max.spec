@@ -27,13 +27,13 @@ Name:         max
 Summary:      Attributation Analyzer Generator
 URL:          http://www2.informatik.tu-muenchen.de/forschung/logpu/logpu.html
 Vendor:       TU München
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      TUM Open-Source
 Version:      7.4.2
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www2.informatik.tu-muenchen.de/pub/sw/max-%{version}.tar.gz

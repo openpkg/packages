@@ -27,13 +27,13 @@ Name:         sox
 Summary:      Audio Format Conversion Tool
 URL:          http://sox.sourceforge.net/
 Vendor:       Lance Norskog
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      12.18.2
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz

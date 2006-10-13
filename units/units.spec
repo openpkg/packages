@@ -27,13 +27,13 @@ Name:         units
 Summary:      Unit Conversion Tool
 URL:          http://www.gnu.org/software/units/
 Vendor:       Adrian Mariano
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      1.85
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz

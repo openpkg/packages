@@ -27,13 +27,13 @@ Name:         whetstone
 Summary:      The Whetstone CPU Double-Precision Floating-Point Arithmetic Benchmark
 URL:          http://www.whetstone.org/
 Vendor:       Brian Wichmann & Rich Painter
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Benchmark
 License:      Open Source
 Version:      1.2
-Release:      20040822
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.netlib.org/benchmark/whetstone.c

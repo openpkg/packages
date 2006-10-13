@@ -27,13 +27,13 @@ Name:         hevea
 Summary:      LaTeX to HTML Converter
 URL:          http://para.inria.fr/~maranget/hevea/
 Vendor:       Luc Maranget
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      QPL
 Version:      1.08
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz

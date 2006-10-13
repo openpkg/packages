@@ -27,13 +27,13 @@ Name:         teapop
 Summary:      Teapop POP3-Server
 URL:          http://toontown.org/teapop/
 Vendor:       ToonTown Consulting
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl yes

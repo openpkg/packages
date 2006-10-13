@@ -27,13 +27,13 @@ Name:         bsdiff
 Summary:      Binary Difference and Patching Tools
 URL:          http://www.daemonology.net/bsdiff/
 Vendor:       Colin Percival
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Patching
 License:      BSD Protection License
 Version:      4.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz

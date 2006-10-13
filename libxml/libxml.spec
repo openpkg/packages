@@ -27,13 +27,13 @@ Name:         libxml
 Summary:      Extensible Markup Language (XML) Parsing Library
 URL:          http://xmlsoft.org/
 Vendor:       Daniel Veillard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.6.26
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         taskjuggler
 Summary:      Project Management Tool
 URL:          http://www.taskjuggler.org/
 Vendor:       Chris Schlaeger
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      2.1.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.taskjuggler.org/download/taskjuggler-%{version}.tar.bz2

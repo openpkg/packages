@@ -27,13 +27,13 @@ Name:         parrot
 Summary:      Parrot Virtual Machine
 URL:          http://www.parrotcode.org/
 Vendor:       Leo Tötsch et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
 Version:      0.4.6
-Release:      20060811
+Release:      20061013
 
 #   package options
 %option       with_icu  no

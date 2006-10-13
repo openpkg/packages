@@ -27,13 +27,13 @@ Name:         echoping
 Summary:      Network Services Response Times Tester
 URL:          http://echoping.sourceforge.net/
 Vendor:       Stephane Bortzmeyer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      5.2.0
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz

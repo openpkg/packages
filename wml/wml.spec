@@ -27,13 +27,13 @@ Name:         wml
 Summary:      Website META Language
 URL:          http://thewml.org/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz

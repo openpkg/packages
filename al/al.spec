@@ -27,13 +27,13 @@ Name:         al
 Summary:      Assembly Line Library
 URL:          http://www.ossp.org/pkg/lib/al/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_ex  no

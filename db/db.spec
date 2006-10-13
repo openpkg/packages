@@ -31,13 +31,13 @@ Name:         db
 Summary:      Berkeley-DB Library
 URL:          http://www.oracle.com/database/berkeley-db.html
 Vendor:       Keith Bostic
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20061003
+Release:      20061013
 
 #   package options
 %option       with_compat no

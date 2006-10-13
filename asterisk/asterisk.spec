@@ -34,13 +34,13 @@ Name:         asterisk
 Summary:      Private Branch Exchange (PBX) for VoIP
 URL:          http://www.asterisk.org/
 Vendor:       Mark Spencer et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20060928
+Release:      20061013
 
 #   package options
 %option       with_zaptel  no

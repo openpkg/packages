@@ -31,13 +31,13 @@ Name:         linkchecker
 Summary:      HTML Hyperlink Checker
 URL:          http://linkchecker.sf.net/
 Vendor:       Bastian Kleineidam
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_linkchecker}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz

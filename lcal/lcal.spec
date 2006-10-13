@@ -27,13 +27,13 @@ Name:         lcal
 Summary:      Lunar Phase Calendar
 URL:          http://pcal.sourceforge.net/
 Vendor:       Andrew Rogers et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      Open Source
 Version:      2.0.0
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz

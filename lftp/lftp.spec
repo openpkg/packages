@@ -27,13 +27,13 @@ Name:         lftp
 Summary:      Interactive Client for FTP and HTTP protocol
 URL:          http://lftp.yar.ru/
 Vendor:       Alexander V. Lukyanov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.5.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/source/lftp/lftp-%{version}.tar.bz2

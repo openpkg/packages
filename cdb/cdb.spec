@@ -32,13 +32,13 @@ Name:         cdb
 Summary:      Constant Database
 URL:          http://cr.yp.to/cdb.html
 Vendor:       D. J. Bernstein
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Public Domain
 Version:      %{V_cdb}
-Release:      20060728
+Release:      20061013
 
 #   package options
 %option       with_perl   no

@@ -27,13 +27,13 @@ Name:         icewm
 Summary:      ICE Window Manager
 URL:          http://www.icewm.org/
 Vendor:       M. Macek & M. Hasselmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.28
-Release:      20060911
+Release:      20061013
 
 #   package options
 %option       with_iconv   no

@@ -27,13 +27,13 @@ Name:         mtr
 Summary:      Network Diagnostic Tool
 URL:          http://www.bitwizard.nl/mtr/
 Vendor:       BitWizard B.V.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      0.72
-Release:      20060930
+Release:      20061013
 
 #   package options
 %option       with_x11   no

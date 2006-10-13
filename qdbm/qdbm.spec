@@ -27,13 +27,13 @@ Name:         qdbm
 Summary:      Quick Database Manager
 URL:          http://qdbm.sourceforge.net/
 Vendor:       Mikio Hirabayashi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      1.8.71
-Release:      20060926
+Release:      20061013
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         ldapdiff
 Summary:      LDAP LDIF/Server Difference Tool
 URL:          http://webtomware.rhoen.de/
 Vendor:       Thomas Reith
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      1.2.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz

@@ -32,13 +32,13 @@ Name:         rrdtool
 Summary:      Round Robin Database
 URL:          http://www.rrdtool.org/
 Vendor:       Tobias Oetiker
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20060911
+Release:      20061013
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz

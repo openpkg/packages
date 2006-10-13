@@ -27,13 +27,13 @@ Name:         libradius
 Summary:      RADIUS Client Library
 URL:          ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/
 Vendor:       John Polstra
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      BSD
 Version:      20040920
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/libradius-%{version}.tar.gz

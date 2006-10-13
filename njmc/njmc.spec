@@ -27,13 +27,13 @@ Name:         njmc
 Summary:      New Jersey Machine-Code Toolkit
 URL:          http://www.eecs.harvard.edu/~nr/toolkit/
 Vendor:       M. Fernández & N. Ramsey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      0.5
-Release:      20040920
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.eecs.harvard.edu/~nr/toolkit/base.tar.gz

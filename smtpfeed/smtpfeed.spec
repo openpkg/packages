@@ -27,13 +27,13 @@ Name:         smtpfeed
 Summary:      LMTP Mailer for Mass Delivery via SMTP
 URL:          http://member.wide.ad.jp/wg/smtp/smtpfeed.html
 Vendor:       Motonori Nakamura
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.20
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl yes

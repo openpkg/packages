@@ -32,13 +32,13 @@ Name:         wdg-validator
 Summary:      Web Design Group HTMLHelp.com Offline Validator
 URL:          http://www.htmlhelp.com/tools/validator/offline/
 Vendor:       Liam Quinn
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      Artistic
 Version:      %{V_validator}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.htmlhelp.com/tools/validator/offline/validate-%{V_validator}

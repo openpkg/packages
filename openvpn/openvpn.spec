@@ -31,13 +31,13 @@ Name:         openvpn
 Summary:      Virtual Private Network Facility
 URL:          http://openvpn.sourceforge.net/
 Vendor:       James Yonan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

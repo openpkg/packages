@@ -27,8 +27,8 @@ Name:         skill
 Summary:      Super-Kill
 URL:          http://surf.to/forys/software.html
 Vendor:       Jeff Forys
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD

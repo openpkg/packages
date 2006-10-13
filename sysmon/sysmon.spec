@@ -27,13 +27,13 @@ Name:         sysmon
 Summary:      System Monitoring Tool
 URL:          http://www.sysmon.org/
 Vendor:       Jared Mauch
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.92.2
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_snmp no

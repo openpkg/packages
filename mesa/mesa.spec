@@ -27,13 +27,13 @@ Name:         mesa
 Summary:      OpenGL Toolkit
 URL:          http://www.mesa3d.org/
 Vendor:       Brian Paul
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      6.4.2
-Release:      20060524
+Release:      20061013
 
 #   package options
 %option       with_demos  no

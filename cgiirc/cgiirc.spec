@@ -27,13 +27,13 @@ Name:         cgiirc
 Summary:      CGI Interface to IRC
 URL:          http://cgiirc.sourceforge.net/
 Vendor:       David Leadbeater
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        InstantMessaging
 License:      Open Source
 Version:      0.5.9
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgiirc/cgiirc-%{version}.tar.gz

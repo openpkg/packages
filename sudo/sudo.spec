@@ -27,13 +27,13 @@ Name:         sudo
 Summary:      Flexible Switch User Command
 URL:          http://www.sudo.ws/
 Vendor:       Todd Miller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.6.8p12
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

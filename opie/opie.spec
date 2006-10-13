@@ -31,13 +31,13 @@ Name:         opie
 Summary:      One-Time Passwords In Everything (OPIE)
 URL:          http://www.inner.net/~cmetz/opie
 Vendor:       Craig Metz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      INL3
 Version:      %{V_major}.%{V_minor}
-Release:      20051107
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.inner.net/pub/opie/test/opie-%{V_major}-test%{V_minor}.tar.gz

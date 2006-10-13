@@ -27,13 +27,13 @@ Name:         expat
 Summary:      XML Parsing Library
 URL:          http://expat.sourceforge.net/
 Vendor:       James Clark
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
 Version:      2.0.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz

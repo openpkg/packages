@@ -31,13 +31,13 @@ Name:         xerces-c
 Summary:      Validating XML parser
 URL:          http://xml.apache.org/xerces-c/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_pth           no

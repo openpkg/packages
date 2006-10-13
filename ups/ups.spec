@@ -29,13 +29,13 @@ Name:         ups
 Summary:      Debugger for C/C++
 URL:          http://www.concerto.demon.co.uk/UPS/
 Vendor:       Ian Edwards
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Debugging
 License:      GPL
 Version:      3.37
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://prdownloads.sourceforge.net/ups/ups-%{version}.tar.gz

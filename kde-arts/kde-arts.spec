@@ -31,13 +31,13 @@ Name:         kde-arts
 Summary:      K Desktop Environment (Analog Real-Time Synthesizer)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        XWindow
 License:      GPL
 Version:      %{V_arts}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/arts-%{V_arts}.tar.bz2

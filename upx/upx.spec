@@ -27,13 +27,13 @@ Name:         upx
 Summary:      Ultimate Packer for eXecutables (UPX)
 URL:          http://upx.sourceforge.net/
 Vendor:       Markus F.X.J. Oberhumer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      2.90
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://upx.sourceforge.net/download/unstable/upx-%{version}-src.tar.gz

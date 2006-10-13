@@ -27,13 +27,13 @@ Name:         uuid
 Summary:      Universally Unique Identifier (UUID)
 URL:          http://www.ossp.org/pkg/lib/uuid/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.5.1
-Release:      20061003
+Release:      20061013
 
 #   package options
 %option       with_dce   no

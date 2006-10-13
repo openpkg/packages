@@ -27,13 +27,13 @@ Name:         pangoxsl
 Summary:      Pango XSL Extension Library
 URL:          http://pangopdf.sourceforge.net/
 Vendor:       Tony Graham
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.3
-Release:      20060530
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz

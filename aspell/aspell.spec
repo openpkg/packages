@@ -34,13 +34,13 @@ Name:         aspell
 Summary:      Interactive Spell Checker
 URL:          http://aspell.net/
 Vendor:       Kevin Atkinson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Writing
 License:      GPL
 Version:      %{V_aspell}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_perl  no

@@ -69,13 +69,13 @@ Name:         dhtml
 Summary:      Dynamic HTML Libraries
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz

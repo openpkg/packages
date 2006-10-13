@@ -27,13 +27,13 @@ Name:         openssl
 Summary:      Cryptography and SSL/TLS Toolkit
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8d
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_zlib     no

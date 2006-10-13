@@ -27,13 +27,13 @@ Name:         libtool
 Summary:      Library Building Tool
 URL:          http://www.gnu.org/software/libtool/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
 Version:      1.5.22
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz

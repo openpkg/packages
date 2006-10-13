@@ -27,13 +27,13 @@ Name:         libsndfile
 Summary:      Sound Format File Library
 URL:          http://www.mega-nerd.com/libsndfile/
 Vendor:       Erik de Castro Lopo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.17
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz

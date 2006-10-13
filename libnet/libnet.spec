@@ -27,13 +27,13 @@ Name:         libnet
 Summary:      Network Packet Assembly Library
 URL:          http://www.packetfactory.net/Projects/Libnet/
 Vendor:       Rafal Wojtczuk
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD-style
 Version:      1.1.2.1
-Release:      20040403
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz

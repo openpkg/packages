@@ -27,13 +27,13 @@ Name:         diffutils
 Summary:      GNU Diff Utilities
 URL:          http://www.gnu.org/software/diffutils/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      2.8.7
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz

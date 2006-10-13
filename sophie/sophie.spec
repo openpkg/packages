@@ -27,13 +27,13 @@ Name:         sophie
 Summary:      Sophie Anti-Virus Scanner Daemon
 URL:          http://www.vanja.com/tools/sophie/
 Vendor:       Vanja Hrustic et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      3.04rc2
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl yes

@@ -27,13 +27,13 @@ Name:         docutils
 Summary:      Toolset for Plain-Text to HTML/LaTeX Translation
 URL:          http://docutils.sourceforge.net/
 Vendor:       David Goodger et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      PD with exceptions
 Version:      0.4
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/docutils/docutils-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         perl
 Summary:      Practical Extraction and Reporting Language
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.8.8
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz

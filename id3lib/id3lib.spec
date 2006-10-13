@@ -27,13 +27,13 @@ Name:         id3lib
 Summary:      ID3 Tag Library
 URL:          http://id3lib.sourceforge.net/
 Vendor:       Dirk Mahoney
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      3.8.3
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/id3lib/id3lib-%{version}.tar.gz

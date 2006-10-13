@@ -27,13 +27,13 @@ Name:         dhcpd
 Summary:      DHCP Daemon
 URL:          http://www.isc.org/products/DHCP/
 Vendor:       Internet Software Consortium
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      3.0.4
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

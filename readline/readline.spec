@@ -33,13 +33,13 @@ Name:         readline
 Summary:      Terminal Line Editing Library
 URL:          http://cnswww.cns.cwru.edu/~chet/readline/rltop.html
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz

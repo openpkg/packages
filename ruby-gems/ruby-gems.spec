@@ -32,13 +32,13 @@ Name:         ruby-gems
 Summary:      Ruby Packaging Facility
 URL:          http://www.ruby-gems.org/
 Vendor:       Paul Duncan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20060628
+Release:      20061013
 
 #   list of sources
 Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz

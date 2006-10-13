@@ -27,13 +27,13 @@ Name:         netcat
 Summary:      TCP/IP Swiss Army Knife
 URL:          http://www.vulnwatch.org/netcat/
 Vendor:       @stake Research
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      no restrictions
 Version:      1.10
-Release:      20060822
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.vulnwatch.org/netcat/nc110.tgz

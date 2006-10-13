@@ -31,13 +31,13 @@ Name:         sqlite
 Summary:      SQL Lite
 URL:          http://www.sqlite.org/
 Vendor:       D. Richard Hipp
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20061009
+Release:      20061013
 
 #   package options
 %option       with_v2              yes

@@ -27,13 +27,13 @@ Name:         doodle
 Summary:      Filesystem Searching Tool
 URL:          http://gnunet.org/doodle/
 Vendor:       Christian Grothoff
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      0.6.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz

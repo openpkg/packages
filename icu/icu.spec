@@ -27,13 +27,13 @@ Name:         icu
 Summary:      International Components for Unicode
 URL:          http://ibm.com/software/globalization/icu
 Vendor:       IBM
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      3.4.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz

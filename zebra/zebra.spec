@@ -27,13 +27,13 @@ Name:         zebra
 Summary:      Internet Routing Daemon
 URL:          http://www.zebra.org/
 Vendor:       Kunihiro Ishiguro
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.95a
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz

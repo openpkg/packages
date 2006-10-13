@@ -27,13 +27,13 @@ Name:         cronolog
 Summary:      Flexible Web Log Rotation Tool
 URL:          http://www.cronolog.org/
 Vendor:       Andrew Ford
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Logfile
 License:      GPL
 Version:      1.6.2
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz

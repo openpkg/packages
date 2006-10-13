@@ -31,13 +31,13 @@ Name:         ccide
 Summary:      C-Language Decision Table Code Generator
 URL:          http://www.ccide.org/
 Vendor:       The CCIDE Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ccide/ccide-%{V_major}-%{V_minor}.tar.gz

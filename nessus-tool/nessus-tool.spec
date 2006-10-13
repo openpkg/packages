@@ -27,13 +27,13 @@ Name:         nessus-tool
 Summary:      Nessus Security Scanner (Tool)
 URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      2.2.8
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

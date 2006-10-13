@@ -31,13 +31,13 @@ Name:         nn
 Summary:      No News Is Good News
 URL:          http://www.nndev.org/
 Vendor:       Kim Fabricius Storm
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20060824
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-%{V_major}/nn-%{version}.tar.Z

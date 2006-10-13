@@ -27,13 +27,13 @@ Name:         distcache
 Summary:      Distributed SSL/TLS Session Cache
 URL:          http://distcache.sourceforge.net/
 Vendor:       Geoff Thorpe
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.5.1
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/distcache/distcache-%{version}.tar.bz2

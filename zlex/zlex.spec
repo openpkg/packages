@@ -27,13 +27,13 @@ Name:         zlex
 Summary:      Regular Expression based Scanner Generator
 URL:          http://www.cs.binghamton.edu/~zdu/zlex/
 Vendor:       Zerksis D. Umrigar
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.02
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cs.binghamton.edu/~zdu/dist/zlex-%{version}.tar.gz

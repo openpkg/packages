@@ -27,13 +27,13 @@ Name:         gettext
 Summary:      GNU National Language Support (NLS) Toolkit
 URL:          http://www.gnu.org/software/gettext/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      0.15
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         tacacs
 Summary:      TACACS+ Server
 URL:          http://www.networkforums.net/
 Vendor:       Cisco et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl     yes

@@ -27,13 +27,13 @@ Name:         global
 Summary:      GNU GLOBAL Source Code Tag System
 URL:          http://www.gnu.org/software/global/
 Vendor:       Tama Communications Corp.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.2
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz

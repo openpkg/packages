@@ -27,13 +27,13 @@ Name:         mp3c
 Summary:      MP3 Ripping User Interface
 URL:          http://mp3c.wspse.de/
 Vendor:       Matthias Hensler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.31
-Release:      20060731
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.wspse.de/pub/linux/wspse/mp3c-%{version}.tar.bz2

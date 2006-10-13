@@ -32,13 +32,13 @@ Name:         giflib
 Summary:      Graphics Interchange Format Library
 URL:          http://sourceforge.net/projects/libungif/
 Vendor:       Gershon Elbor, Eric S. Raymond, Toshio Kuratomi
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_main}
-Release:      20061009
+Release:      20061013
 
 #   package options
 %option       with_tools  no

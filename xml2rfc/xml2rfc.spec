@@ -31,13 +31,13 @@ Name:         xml2rfc
 Summary:      Request For Comment (RFC) Authoring with XML
 URL:          http://xml.resource.org/
 Vendor:       Marshall T. Rose
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz

@@ -32,13 +32,13 @@ Name:         ratbox
 Summary:      Internet Relay Chat (IRC) Server
 URL:          http://www.ircd-ratbox.org/
 Vendor:       A. Sethman, L. Hardy, E. Brocklesby et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz

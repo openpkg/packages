@@ -31,13 +31,13 @@ Name:         highlight
 Summary:      Syntax Highlighting Utility
 URL:          http://www.andre-simon.de/
 Vendor:       Andre Simon
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz

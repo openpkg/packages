@@ -27,13 +27,13 @@ Name:         cfg
 Summary:      Configuration Parsing Library
 URL:          http://www.ossp.org/pkg/lib/cfg/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MIT-style
 Version:      0.9.11
-Release:      20061009
+Release:      20061013
 
 #   package options
 %option       with_perl no

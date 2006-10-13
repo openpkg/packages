@@ -27,13 +27,13 @@ Name:         unrar
 Summary:      Extracting Tool for RAR Format Files
 URL:          http://www.rarlab.com/
 Vendor:       Eugene Roshal
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
 Version:      3.6.8
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://files.rarlab.com/rar/unrarsrc-%{version}.tar.gz

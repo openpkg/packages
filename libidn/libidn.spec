@@ -27,13 +27,13 @@ Name:         libidn
 Summary:      International Domain Name (IDN) Library
 URL:          http://josefsson.org/libidn/
 Vendor:       Simon Josefsson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      0.6.7
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz

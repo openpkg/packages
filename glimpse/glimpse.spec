@@ -27,13 +27,13 @@ Name:         glimpse
 Summary:      Text Indexing and Searching Toolkit
 URL:          http://webglimpse.net/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      Non-Profit
 Version:      4.18.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz

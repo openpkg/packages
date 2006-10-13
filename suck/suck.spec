@@ -27,13 +27,13 @@ Name:         suck
 Summary:      Suck-In Usenet News
 URL:          http://home.comcast.net/~bobyetman/index.html
 Vendor:       Tim Smith et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        News
 License:      GPL
 Version:      4.3.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://home.comcast.net/~bobyetman/suck-%{version}.tar.gz

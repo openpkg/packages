@@ -99,13 +99,13 @@ Name:         drupal47
 Summary:      Content Management Platform
 URL:          http://www.drupal.org/
 Vendor:       Dries Buytaert et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.osuosl.org/pub/drupal/files/projects/drupal-%{V_drupal}.tar.gz

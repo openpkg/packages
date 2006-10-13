@@ -27,8 +27,8 @@ Name:         wx
 Summary:      Cross-Platform GUI Library
 URL:          http://www.wxwidgets.org/
 Vendor:       wxWidgets Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL

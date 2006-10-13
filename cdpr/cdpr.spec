@@ -27,13 +27,13 @@ Name:         cdpr
 Summary:      Cisco Discovery Protocol (CDP) Reporter
 URL:          http://cdpr.sourceforge.net/
 Vendor:       Lance O'Connor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      2.2.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz

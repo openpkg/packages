@@ -31,13 +31,13 @@ Name:         kermit
 Summary:      The KERMIT Communication Package
 URL:          http://www.kermit-project.org/
 Vendor:       Columbia Univerity
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

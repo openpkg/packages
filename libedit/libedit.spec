@@ -31,13 +31,13 @@ Name:         libedit
 Summary:      Line Editing Library
 URL:          http://www.thrysoee.dk/editline/
 Vendor:       BSD
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      %{V_main}.%{V_snap}
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz

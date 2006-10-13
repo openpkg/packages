@@ -27,13 +27,13 @@ Name:         flow2rrd
 Summary:      NetFlow to Round-Robin Database
 URL:          http://www.ossp.org/pkg/tool/flow2rrd/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      GPL
 Version:      0.9.1
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz

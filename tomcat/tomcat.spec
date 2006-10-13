@@ -27,13 +27,13 @@ Name:         tomcat
 Summary:      Apache Jakarta Tomcat
 URL:          http://jakarta.apache.org/tomcat/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 1.1
 Version:      5.5.20
-Release:      20060928
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-5/v%{version}/bin/apache-tomcat-%{version}.tar.gz

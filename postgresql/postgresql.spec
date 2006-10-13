@@ -39,8 +39,8 @@ Name:         postgresql
 Summary:      PostgreSQL Database
 URL:          http://www.postgresql.org/
 Vendor:       PostgreSQL Group
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL

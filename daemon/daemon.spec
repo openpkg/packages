@@ -27,13 +27,13 @@ Name:         daemon
 Summary:      Daemon Process Manager
 URL:          http://libslack.org/daemon/
 Vendor:       Raf
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.6.3
-Release:      20040806
+Release:      20061013
 
 #   list of sources
 Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz

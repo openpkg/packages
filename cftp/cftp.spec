@@ -27,13 +27,13 @@ Name:         cftp
 Summary:      Interactive Full-Screen FTP Client
 URL:          http://ftp.giga.or.at/pub/nih/cftp/
 Vendor:       D. Baron, T. Klausner
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        FTP
 License:      GPL
 Version:      0.12
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.giga.or.at/pub/nih/cftp/cftp-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         zope-cmf
 Summary:      Zope Content Management Framework
 URL:          http://cmf.zope.org/
 Vendor:       Zope Corporation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      Zope Public License
 Version:      2.0.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz

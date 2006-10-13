@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20061012
+%define       V_openpkg  20061013
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -64,8 +64,8 @@ Name:         openpkg
 Summary:      OpenPKG Bootstrap
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Bootstrapping
 License:      GPL

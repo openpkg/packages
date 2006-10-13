@@ -27,13 +27,13 @@ Name:         rdiff-backup
 Summary:      Remote Incremental Backup
 URL:          http://www.nongnu.org/rdiff-backup/
 Vendor:       Ben Escoto
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      1.1.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz

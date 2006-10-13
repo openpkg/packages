@@ -27,13 +27,13 @@ Name:         aide
 Summary:      Advanced Intrusion Detection Environment
 URL:          http://aide.sourceforge.net/
 Vendor:       R. Lehti & P. Virolainen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.12
-Release:      20061009
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

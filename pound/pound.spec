@@ -27,13 +27,13 @@ Name:         pound
 Summary:      HTTP/HTTPS Reverse Proxy
 URL:          http://www.apsis.ch/pound/
 Vendor:       APSIS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.1.3
-Release:      20060922
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

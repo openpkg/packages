@@ -31,13 +31,13 @@ Name:         gaim
 Summary:      Graphical Instant Messaging Client
 URL:          http://gaim.sourceforge.net/
 Vendor:       Sean Egan et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2

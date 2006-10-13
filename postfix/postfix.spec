@@ -32,13 +32,13 @@ Name:         postfix
 Summary:      Mail Transfer Agent (MTA)
 URL:          http://www.postfix.org/
 Vendor:       Wietse Venema
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20060826
+Release:      20061013
 
 #   package options
 %option       with_fsl       yes

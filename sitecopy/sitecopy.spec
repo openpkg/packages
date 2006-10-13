@@ -27,13 +27,13 @@ Name:         sitecopy
 Summary:      Interactive Client for HTTP and DAV protocol
 URL:          http://www.lyra.org/sitecopy/
 Vendor:       Joe Orton
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
 Version:      0.16.3
-Release:      20060312
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.lyra.org/sitecopy/sitecopy-%{version}.tar.gz

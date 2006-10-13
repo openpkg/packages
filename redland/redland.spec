@@ -32,13 +32,13 @@ Name:         redland
 Summary:      Redland RDF Application Framework
 URL:          http://librdf.org/
 Vendor:       Dave Beckett
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
 Version:      %{V_redland}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor-%{V_raptor}.tar.gz

@@ -31,13 +31,13 @@ Name:         saxon
 Summary:      XSLT Processor
 URL:          http://saxon.sourceforge.net/
 Vendor:       Michael H. Kay
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip

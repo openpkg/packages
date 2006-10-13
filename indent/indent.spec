@@ -27,13 +27,13 @@ Name:         indent
 Summary:      C/C++ Source Code Re-Formatting
 URL:          http://www.gnu.org/software/indent/indent.html
 Vendor:       UCB, FSF et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Development
 License:      GPL
 Version:      2.2.9
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz

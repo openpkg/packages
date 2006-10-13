@@ -27,8 +27,8 @@ Name:         gmp
 Summary:      GNU Arbitrary Precision Arithmetic Library
 URL:          http://www.gnu.org/software/gmp/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      LGPL

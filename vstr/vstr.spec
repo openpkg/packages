@@ -27,13 +27,13 @@ Name:         vstr
 Summary:      Virtual String Library
 URL:          http://www.and.org/vstr/
 Vendor:       James Antill
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      1.0.15
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.and.org/vstr/latest/vstr-%{version}.tar.bz2

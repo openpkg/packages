@@ -32,13 +32,13 @@ Name:         pgp2
 Summary:      Pretty Good Privacy
 URL:          http://www.pgpi.org/
 Vendor:       Philip Zimmerman
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      %{V_long}
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz

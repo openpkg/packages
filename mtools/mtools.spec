@@ -31,13 +31,13 @@ Name:         mtools
 Summary:      Access MS-DOS disks from Unix without mounting
 URL:          http://mtools.linux.lu/
 Vendor:       Alain Knaff
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz

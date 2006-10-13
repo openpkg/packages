@@ -27,13 +27,13 @@ Name:         xmms
 Summary:      X Mulitmedia System
 URL:          http://www.xmms.org/
 Vendor:       Peter Alm
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      1.2.10
-Release:      20041022
+Release:      20061013
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2

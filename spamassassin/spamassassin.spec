@@ -32,13 +32,13 @@ Name:         spamassassin
 Summary:      Mail Filter Identifying Spam
 URL:          http://spamassassin.apache.org/
 Vendor:       Justin Mason
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20061010
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

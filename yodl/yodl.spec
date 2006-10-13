@@ -27,13 +27,13 @@ Name:         yodl
 Summary:      Yet oneOther Documentation Language
 URL:          http://www.xs4all.nl/~jantien/yodl/
 Vendor:       K. Kubat
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        MacroProcessor
 License:      GPL
 Version:      1.31.18
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.lilypond.org/pub/yodl/development/yodl-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         perl59
 Summary:      Practical Extraction and Reporting Language
 URL:          http://www.perl.com/
 Vendor:       The Perl Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.9.4
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_perl  no

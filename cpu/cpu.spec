@@ -31,13 +31,13 @@ Name:         cpu
 Summary:      Change Password Utility for LDAP
 URL:          http://cpu.sourceforge.net/
 Vendor:       Blake Matheny
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      %{V_real}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_crack   no

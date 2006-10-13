@@ -27,13 +27,13 @@ Name:         openpkg-registry
 Summary:      OpenPKG Registry
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
 Version:      0.7.2
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_client  yes

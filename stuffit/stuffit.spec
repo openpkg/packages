@@ -31,13 +31,13 @@ Name:         stuffit
 Summary:      StuffIt Expander
 URL:          http://www.stuffit.com/
 Vendor:       Aladdin Systems, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      Commercial/Free-Trial
 Version:      %{V_real}
-Release:      20040209
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.aladdinsys.com/downloads/files/stuffit%{V_dist}solaris-i386.tar.gz

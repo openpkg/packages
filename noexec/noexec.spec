@@ -27,13 +27,13 @@ Name:         noexec
 Summary:      No Execution Wrapper
 URL:          http://noexec.sourceforge.net/
 Vendor:       Valery Reznic
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      1.1.0
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/noexec/noexec-%{version}.tar.gz

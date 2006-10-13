@@ -27,13 +27,13 @@ Name:         xboard
 Summary:      Chess Graphical User Interface
 URL:          http://www.tim-mann.org/xboard.html
 Vendor:       Tim Mann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      4.2.7
-Release:      20040920
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/xboard/xboard-%{version}.tar.gz

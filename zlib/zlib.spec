@@ -27,13 +27,13 @@ Name:         zlib
 Summary:      Compression Library
 URL:          http://www.zlib.net/
 Vendor:       Jean-loup Gailly, Mark Adler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      BSD
 Version:      1.2.3
-Release:      20050722
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz

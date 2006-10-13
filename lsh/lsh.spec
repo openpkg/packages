@@ -27,13 +27,13 @@ Name:         lsh
 Summary:      GNU Secure Shell (SSH) Implementation
 URL:          http://www.lysator.liu.se/~nisse/lsh/
 Vendor:       Niels Möller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSH
 License:      GPL
 Version:      2.0.3
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz

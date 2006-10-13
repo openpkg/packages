@@ -27,13 +27,13 @@ Name:         leo
 Summary:      Command-line Interface to LEO Online-Dictionary
 URL:          ftp://ftp.daemon.de/scip/Scripts/
 Vendor:       Thomas Linden
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      1.25
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Scripts/leo-%{version}.tar.gz

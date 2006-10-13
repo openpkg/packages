@@ -27,13 +27,13 @@ Name:         cracklib
 Summary:      Filter Guessable Passwords
 URL:          http://www.crypticide.com/users/alecm/
 Vendor:       Alec Muffett
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      Artistic
 Version:      2.7
-Release:      20041011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.crypticide.com/users/alecm/security/cracklib,%{version}.tar.gz

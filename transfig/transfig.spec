@@ -31,13 +31,13 @@ Name:         transfig
 Summary:      Translate Fig Format Files
 URL:          http://xfig.org/
 Vendor:       Brian V. Smith et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      MIT-style
 Version:      %{V_major}a%{V_minor}
-Release:      20060404
+Release:      20061013
 
 #   list of sources
 Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/transfig.%{V_major}_alpha%{V_minor}.tar.gz

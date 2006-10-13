@@ -27,13 +27,13 @@ Name:         sendmail
 Summary:      Mail Transfer Agent
 URL:          http://www.sendmail.org/
 Vendor:       Eric Allman
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.8
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl       yes

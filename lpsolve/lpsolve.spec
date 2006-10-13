@@ -31,13 +31,13 @@ Name:         lpsolve
 Summary:      Mixed-Integer Linear Programming (LP) Solver
 URL:          http://lpsolve.sourceforge.net/
 Vendor:       Peter Notebaert & Kjell Eikland
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061008
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz

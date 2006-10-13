@@ -27,13 +27,13 @@ Name:         libgsasl
 Summary:      GNU SASL Library
 URL:          http://josefsson.org/libgsasl/
 Vendor:       Simon Josefsson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.2.15
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz

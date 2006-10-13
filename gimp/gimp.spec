@@ -31,13 +31,13 @@ Name:         gimp
 Summary:      GNU Image Manipulation Program
 URL:          http://www.gimp.org/
 Vendor:       Peter Mattis, Spencer Kimball
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2

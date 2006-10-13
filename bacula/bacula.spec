@@ -31,13 +31,13 @@ Name:         bacula
 Summary:      Network Backup Tool
 URL:          http://www.bacula.org/
 Vendor:       Kern Sibbald
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_server       yes

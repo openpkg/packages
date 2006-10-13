@@ -33,13 +33,13 @@ Name:         mysql51
 Summary:      Fast Relational Database Management System
 URL:          http://www.mysql.com/products/mysql/
 Vendor:       MySQL AB
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_server      yes

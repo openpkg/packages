@@ -27,13 +27,13 @@ Name:         meta-pgp
 Summary:      OpenPKG Meta Package: Pretty Good Privacy (PGP)
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20040218
+Release:      20061013
 
 #   package options
 %option       with_x11     no

@@ -27,13 +27,13 @@ Name:         pdftk
 Summary:      PDF Toolkit
 URL:          http://www.accesspdf.com/pdftk/
 Vendor:       Sid Steward
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      1.12
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz

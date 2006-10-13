@@ -27,13 +27,13 @@ Name:         str
 Summary:      String Library
 URL:          http://www.ossp.org/pkg/lib/str/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MIT/BSD-style
 Version:      0.9.12
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/str/str-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         txt2html
 Summary:      Text to HTML Converter
 URL:          http://txt2html.sourceforge.net/
 Vendor:       Seth Golub & Kathryn Andersen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL/Artistic
 Version:      2.44
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz

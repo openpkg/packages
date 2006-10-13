@@ -31,13 +31,13 @@ Name:         psutils
 Summary:      Postscript Utilities
 URL:          http://www.tardis.ed.ac.uk/~ajcd/psutils/
 Vendor:       Angus Duggan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_here}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.knackered.org/pub/psutils/psutils-%{V_real}.tar.gz

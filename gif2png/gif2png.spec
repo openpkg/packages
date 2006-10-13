@@ -27,13 +27,13 @@ Name:         gif2png
 Summary:      GIF to PNG Image Conversion Tool
 URL:          http://www.catb.org/~esr/gif2png/
 Vendor:       Eric S. Raymond
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      2.5.1
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz

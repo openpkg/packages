@@ -27,13 +27,13 @@ Name:         pccts
 Summary:      Purdue Compiler-Compiler Tool Set
 URL:          http://www.polhode.com/pccts.html
 Vendor:       Terence J. Parr
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.33mr33
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.polhode.com/pccts133mr.zip

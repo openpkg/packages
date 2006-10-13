@@ -31,13 +31,13 @@ Name:         gq
 Summary:      LDAP Adminstration GUI
 URL:          http://biot.com/gq/
 Vendor:       B. Vermeulen & P. Stamfest
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        LDAP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060928
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqclient/gq-%{V_dist}.tar.gz

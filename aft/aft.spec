@@ -27,13 +27,13 @@ Name:         aft
 Summary:      Almost Free Text
 URL:          http://www.maplefish.com/todd/aft.html
 Vendor:       Todd Coram
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      5.096
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz

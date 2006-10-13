@@ -27,13 +27,13 @@ Name:         whoson
 Summary:      WHOSON daemon for POP before SMTP
 URL:          http://whoson.sourceforge.net/
 Vendor:       Eugene Crosser
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.03
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

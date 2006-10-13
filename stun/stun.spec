@@ -31,13 +31,13 @@ Name:         stun
 Summary:      STUN Client & Server
 URL:          http://www.vovida.org/applications/downloads/stun/
 Vendor:       Vovida
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/stun/stund_%{V_dist}.tgz

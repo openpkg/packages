@@ -27,13 +27,13 @@ Name:         abiword
 Summary:      X11 Word Processor
 URL:          http://www.abisource.com/
 Vendor:       Abi the Ant
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      2.4.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz

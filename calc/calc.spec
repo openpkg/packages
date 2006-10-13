@@ -27,13 +27,13 @@ Name:         calc
 Summary:      C-Style Arbitrary Precision Calculator
 URL:          http://www.isthe.com/chongo/tech/comp/calc/
 Vendor:       David I. Bell et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      2.12.1.5
-Release:      20060918
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         tla
 Summary:      Tom Lord's Arch Revision Control System
 URL:          http://www.gnu.org/software/gnu-arch/
 Vendor:       Tom Lord
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.3.5
-Release:      20060827
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz

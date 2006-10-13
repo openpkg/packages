@@ -27,13 +27,13 @@ Name:         config
 Summary:      GNU Platform Configuration Guessing
 URL:          http://savannah.gnu.org/projects/config/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
 Version:      20060923
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{version}.tar.gz

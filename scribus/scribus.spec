@@ -27,13 +27,13 @@ Name:         scribus
 Summary:      Desktop Publishing Application
 URL:          http://www.scribus.org.uk/
 Vendor:       Franz Schmid
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      1.3.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2

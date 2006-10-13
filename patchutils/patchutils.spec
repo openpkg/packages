@@ -27,13 +27,13 @@ Name:         patchutils
 Summary:      Patch Utilities
 URL:          http://cyberelk.net/tim/patchutils/
 Vendor:       Tim Waugh
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      0.2.31
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2

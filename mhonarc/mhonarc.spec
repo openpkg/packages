@@ -27,13 +27,13 @@ Name:         mhonarc
 Summary:      Mail to HTML Conversion Tool
 URL:          http://www.mhonarc.org/
 Vendor:       Earl Hood
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.6.16
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz

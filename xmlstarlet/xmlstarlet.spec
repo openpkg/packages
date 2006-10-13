@@ -27,13 +27,13 @@ Name:         xmlstarlet
 Summary:      XML Command Line Toolkit
 URL:          http://xmlstar.sourceforge.net/
 Vendor:       Mikhail Grushinskiy
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      1.0.1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz

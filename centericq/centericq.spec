@@ -27,13 +27,13 @@ Name:         centericq
 Summary:      Text-Based Multi-Protocol Instant Messaging Client
 URL:          http://thekonst.net/en/centericq/
 Vendor:       Konstantin Klyagin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      4.21.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://thekonst.net/download/centericq-%{version}.tar.bz2

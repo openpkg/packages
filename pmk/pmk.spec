@@ -27,13 +27,13 @@ Name:         pmk
 Summary:      Pre Make Kit
 URL:          http://pmk.sourceforge.net/
 Vendor:       Damien Couderc et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      BSD
 Version:      0.9.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz

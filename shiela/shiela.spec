@@ -27,13 +27,13 @@ Name:         shiela
 Summary:      Access Control and Logging Facility for CVS Repositories
 URL:          http://www.ossp.org/pkg/tool/shiela/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.7
-Release:      20061004
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz

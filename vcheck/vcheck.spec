@@ -27,13 +27,13 @@ Name:         vcheck
 Summary:      Version Checker
 URL:          http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
 Vendor:       Marco Götze
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20050816
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz

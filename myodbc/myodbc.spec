@@ -31,13 +31,13 @@ Name:         myodbc
 Summary:      MySQL Interface to UnixODBC
 URL:          http://dev.mysql.com/downloads/connector/odbc/
 Vendor:       MySQL AB
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060614
+Release:      20061013
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/mysql-connector-odbc-%{version}.tar.gz

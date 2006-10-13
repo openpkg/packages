@@ -27,13 +27,13 @@ Name:         libuuid
 Summary:      Universally Unique Identifiers (UUID) Library
 URL:          http://e2fsprogs.sourceforge.net/
 Vendor:       Theodore Ts'o
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      1.39
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{version}.tar.gz

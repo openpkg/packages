@@ -27,13 +27,13 @@ Name:         jpeg
 Summary:      Joint Photographic Experts Group (JPEG) Image Library
 URL:          http://www.ijg.org/
 Vendor:       IJG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      6b
-Release:      20041217
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz

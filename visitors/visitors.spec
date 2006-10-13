@@ -27,13 +27,13 @@ Name:         visitors
 Summary:      Fast Web Log Analyzer
 URL:          http://www.hping.org/visitors/
 Vendor:       Salvatore Sanfilippo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      0.7
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz

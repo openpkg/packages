@@ -27,13 +27,13 @@ Name:         pinfo
 Summary:      Texinfo Info Page Viewer
 URL:          http://dione.ids.pl/~pborys/software/pinfo/
 Vendor:       Przemek Borys
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      0.6.8
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz

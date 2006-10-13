@@ -32,13 +32,13 @@ Name:         cryptlib
 Summary:      Cryptography Library
 URL:          http://www.cs.auckland.ac.nz/~pgut001/cryptlib/
 Vendor:       Peter Gutmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      %{V_full}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.franken.de/pub/crypt/cryptlib/cl%{V_comp}.zip

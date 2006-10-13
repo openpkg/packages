@@ -27,13 +27,13 @@ Name:         data-timezone
 Summary:      Data: Timezones
 URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      2006n
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz

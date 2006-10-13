@@ -27,13 +27,13 @@ Name:         tcsh
 Summary:      TENEX C-Shell
 URL:          http://www.tcsh.org/
 Vendor:       Christos Zoulas, William Joy et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.14.00
-Release:      20060111
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz

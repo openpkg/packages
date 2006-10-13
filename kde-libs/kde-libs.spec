@@ -31,13 +31,13 @@ Name:         kde-libs
 Summary:      K Desktop Environment (Common Libraries)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        XWindow
 License:      GPL
 Version:      %{V_libs}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdelibs-%{V_libs}.tar.bz2

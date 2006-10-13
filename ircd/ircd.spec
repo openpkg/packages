@@ -27,13 +27,13 @@ Name:         ircd
 Summary:      IRCnet Internet Relay Chat (IRC) Server
 URL:          http://www.irc.org/servers.html
 Vendor:       Jarkko Oikarinen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
 Version:      2.11.1p1
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

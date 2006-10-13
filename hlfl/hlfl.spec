@@ -27,13 +27,13 @@ Name:         hlfl
 Summary:      High-Level Firewall Language
 URL:          http://www.hlfl.org/
 Vendor:       Renaud Deraison, Arnaud Launay
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0.60.1
-Release:      20040529
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.hlfl.org/pub/hlfl/hlfl-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         spambouncer
 Summary:      Spam Mail Bouncer
 URL:          http://www.spambouncer.org/
 Vendor:       Catherine A. Hampton
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.0.20050624
-Release:      20050824
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/sb-%{version}.tar.gz

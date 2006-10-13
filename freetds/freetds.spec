@@ -27,13 +27,13 @@ Name:         freetds
 Summary:      Tabular DataStream (TDS) RDBMS Protocol
 URL:          http://www.freetds.org/
 Vendor:       The FreeTDS Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.64
-Release:      20060705
+Release:      20061013
 
 #   package options
 %option       with_odbc    no

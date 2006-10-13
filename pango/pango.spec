@@ -32,13 +32,13 @@ Name:         pango
 Summary:      Layout And Rendering Of Internationalized Text
 URL:          http://www.pango.org/
 Vendor:       The Gtk Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango}
-Release:      20060806
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/pango-%{V_pango}.tar.bz2

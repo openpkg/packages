@@ -32,13 +32,13 @@ Name:         ripe-asused
 Summary:      RIPE NCC Autonomous Systems Query
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      RIPE NCC
 Version:      %{V_asused}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ripe.net/tools/asused-%{V_asused}.tar.gz

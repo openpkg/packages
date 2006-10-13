@@ -27,13 +27,13 @@ Name:         mozilla-mplayer
 Summary:      Mozilla MPlayer Plugin
 URL:          http://mplayerplug-in.sourceforge.net/
 Vendor:       Kevin DeKorte
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.21
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz

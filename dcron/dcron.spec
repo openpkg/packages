@@ -31,13 +31,13 @@ Name:         dcron
 Summary:      Dillon's Cron Daemon
 URL:          http://apollo.backplane.com/FreeSrc/
 Vendor:       Matthew Dillon
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz

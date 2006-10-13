@@ -27,13 +27,13 @@ Name:         as-gui
 Summary:      Accounting System (AS) Graphical User Interface (GUI)
 URL:          http://www.ossp.org/pkg/tool/as/
 Vendor:       Michael Schloh von Bennewitz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      0.7.7
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_mico    yes

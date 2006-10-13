@@ -27,13 +27,13 @@ Name:         glpk
 Summary:      GNU Linear Programming Kit
 URL:          http://www.gnu.org/software/glpk/glpk.html
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      4.11
-Release:      20060726
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz

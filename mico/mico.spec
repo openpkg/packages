@@ -27,13 +27,13 @@ Name:         mico
 Summary:      CORBA Toolkit
 URL:          http://www.mico.org/
 Vendor:       The MICO Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      LGPL/GPL
 Version:      2.3.12
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_ssl      no

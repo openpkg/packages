@@ -31,13 +31,13 @@ Name:         ditaa
 Summary:      Diagrams Through ASCII Art
 URL:          http://ditaa.sourceforge.net/
 Vendor:       Stathis Sideris
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar

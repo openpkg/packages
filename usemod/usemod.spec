@@ -31,13 +31,13 @@ Name:         usemod
 Summary:      UseMod Wiki Engine
 URL:          http://www.usemod.com/
 Vendor:       Clifford A. Adams
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_real}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.usemod.com/wikicode/usemod%{V_comp}.tar.gz

@@ -27,13 +27,13 @@ Name:         openpkg-tools
 Summary:      OpenPKG Tool Chain
 URL:          http://www.openpkg.org/
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      0.8.77
-Release:      20061012
+Version:      0.8.78
+Release:      20061013
 
 #   package options
 %option       with_bf_master  no

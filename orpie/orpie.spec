@@ -27,13 +27,13 @@ Name:         orpie
 Summary:      Full-Screen RPN Calculator
 URL:          http://www.eecs.umich.edu/~pelzlpj/orpie/
 Vendor:       Paul Pelzl
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      1.4.3
-Release:      20051030
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz

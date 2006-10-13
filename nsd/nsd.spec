@@ -27,13 +27,13 @@ Name:         nsd
 Summary:      Name Server Daemon
 URL:          http://www.nlnetlabs.nl/nsd/
 Vendor:       NLNet Labs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      3.0.1
-Release:      20060906
+Release:      20061013
 
 #   package option
 %option       with_fsl  yes

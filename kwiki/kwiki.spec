@@ -113,13 +113,13 @@ Name:         kwiki
 Summary:      Kwiki Wiki Engine
 URL:          http://www.kwiki.org/
 Vendor:       Brian Ingerson et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz

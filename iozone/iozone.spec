@@ -31,13 +31,13 @@ Name:         iozone
 Summary:      Filesystem Benchmark
 URL:          http://www.iozone.org/
 Vendor:       William D. Norcott
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20060414
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar

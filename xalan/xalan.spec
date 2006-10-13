@@ -31,13 +31,13 @@ Name:         xalan
 Summary:      XSLT Processor
 URL:          http://xml.apache.org/xalan-j/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      Apache
 Version:      %{V_here}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz

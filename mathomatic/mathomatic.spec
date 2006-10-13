@@ -27,13 +27,13 @@ Name:         mathomatic
 Summary:      Computer Algebra System
 URL:          http://www.mathomatic.com/
 Vendor:       George Gesslein
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      Open Source
 Version:      12.6.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2

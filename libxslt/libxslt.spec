@@ -27,13 +27,13 @@ Name:         libxslt
 Summary:      XML Stylesheet Language (XSL) Transformation Library
 URL:          http://xmlsoft.org/XSLT/
 Vendor:       Daniel Veillard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      1.1.17
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz

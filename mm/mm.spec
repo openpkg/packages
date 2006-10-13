@@ -27,13 +27,13 @@ Name:         mm
 Summary:      Shared Memory Allocation Library
 URL:          http://www.ossp.org/pkg/lib/mm/
 Vendor:       Ralf S. Engelschall
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      BSD
 Version:      1.4.2
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{version}.tar.gz

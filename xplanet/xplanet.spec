@@ -27,13 +27,13 @@ Name:         xplanet
 Summary:      Planetary Image Render Program
 URL:          http://xplanet.sourceforge.net/
 Vendor:       Hari Nair
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.94
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz

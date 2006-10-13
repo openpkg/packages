@@ -27,13 +27,13 @@ Name:         fribidi
 Summary:      Unicode BiDi Algorithm
 URL:          http://fribidi.org/wiki/
 Vendor:       Dov Grobgeld
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      LGPL
 Version:      0.10.7
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://fribidi.org/download/fribidi-%{version}.tar.gz

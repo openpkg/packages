@@ -31,13 +31,13 @@ Name:         xpdf
 Summary:      Portable Document Format (PDF) Viewer
 URL:          http://foolabs.com/xpdf/
 Vendor:       FooLabs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz

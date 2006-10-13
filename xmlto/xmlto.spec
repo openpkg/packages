@@ -27,13 +27,13 @@ Name:         xmlto
 Summary:      XML/DocBook and XML/XSL-FO Converter
 URL:          http://cyberelk.net/tim/xmlto/
 Vendor:       Tim Waugh
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      0.0.18
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2

@@ -27,13 +27,13 @@ Name:         msntp
 Summary:      Simple Network Time Protocol Server/Client
 URL:          http://www.hpcf.cam.ac.uk/export/
 Vendor:       Nick Maclaren
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

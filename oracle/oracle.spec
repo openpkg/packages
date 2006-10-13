@@ -27,13 +27,13 @@ Name:         oracle
 Summary:      Information Resource for ORACLE
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_oracle_owner   none

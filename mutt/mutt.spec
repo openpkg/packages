@@ -32,13 +32,13 @@ Name:         mutt
 Summary:      Mail User Agent
 URL:          http://www.mutt.org/
 Vendor:       Michael Elkins
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20061011
+Release:      20061013
 
 #   build options
 %option       with_comp      no

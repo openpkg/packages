@@ -35,13 +35,13 @@ Name:         tripwire
 Summary:      File and Directory Integrity Checker
 URL:          http://www.tripwire.org/
 Vendor:       Tripwire, Inc
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

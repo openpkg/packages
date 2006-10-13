@@ -31,13 +31,13 @@ Name:         gale
 Summary:      Instant Messaging System
 URL:          http://www.gale.org/
 Vendor:       Dan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.ofb.net/gale/gale-%{V_dist}.tar.bz2

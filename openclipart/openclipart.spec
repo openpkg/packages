@@ -27,13 +27,13 @@ Name:         openclipart
 Summary:      Collection of Reusable Clipart
 URL:          http://www.openclipart.org/
 Vendor:       The Open Clipart Library Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Creative Commons Public Domain Dedication
 Version:      0.11
-Release:      20050310
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.openclipart.org/downloads/0.11/openclipart-%{version}.tar.bz2

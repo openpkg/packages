@@ -35,13 +35,13 @@ Name:         urpmi
 Summary:      RPM Installer
 URL:          http://www.urpmi.org/
 Vendor:       Mandrakesoft
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20060919
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RG/RGARCIA/urpmi-%{V_urpmi}.tar.gz

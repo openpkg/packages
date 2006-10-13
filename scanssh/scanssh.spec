@@ -27,8 +27,8 @@ Name:         scanssh
 Summary:      Secure Shell (SSH)
 URL:          http://www.monkey.org/~provos/scanssh/
 Vendor:       Niels Provos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      BSD

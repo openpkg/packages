@@ -27,13 +27,13 @@ Name:         adns
 Summary:      Asynchronous DNS Client Library
 URL:          http://www.chiark.greenend.org.uk/~ian/adns/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      GPL
 Version:      1.3
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.chiark.greenend.org.uk/~ian/adns/ftp/adns-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         ucblogo
 Summary:      Berkeley Logo interpreter
 URL:          http://www.cs.berkeley.edu/~bh/
 Vendor:       Brian Harvey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      5.5
-Release:      20050811
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz

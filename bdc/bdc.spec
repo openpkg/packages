@@ -32,8 +32,8 @@ Name:         bdc
 Summary:      Bitdefender Anti-Virus
 URL:          http://www.bitdefender.com/
 Vendor:       Bitdefender
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trail

@@ -31,13 +31,13 @@ Name:         dsh
 Summary:      Dancer's Distributed Shell
 URL:          http://www.netfort.gr.jp/~dancer/software/dsh.html
 Vendor:       Junichi Uekawa
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      %{V_dsh}
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz

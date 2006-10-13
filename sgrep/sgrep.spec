@@ -27,13 +27,13 @@ Name:         sgrep
 Summary:      Structured Global Regular Expression Print
 URL:          http://www.cs.helsinki.fi/u/jjaakkol/sgrep.html
 Vendor:       J. Jaakkola & P. Kilpeläinen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      1.94a
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.helsinki.fi/pub/Software/Local/Sgrep/sgrep-%{version}.tar.gz

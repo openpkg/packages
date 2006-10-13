@@ -31,13 +31,13 @@ Name:         xdelta
 Summary:      Binary Difference Tool
 URL:          http://xdelta.sourceforge.net/
 Vendor:       Joshua P. MacDonald
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_v3  no

@@ -27,13 +27,13 @@ Name:         calltree
 Summary:      C Call-Tree Graph Generator
 URL:          ftp://ftp.berlios.de/pub/calltree/
 Vendor:       Jörg Schilling
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      2.3
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/calltree/calltree-%{version}.tar.bz2

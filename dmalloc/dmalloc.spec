@@ -27,13 +27,13 @@ Name:         dmalloc
 Summary:      Debug Memory Allocator Library
 URL:          http://dmalloc.com/
 Vendor:       Gray Watson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      5.4.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz

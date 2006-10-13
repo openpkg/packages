@@ -31,13 +31,13 @@ Name:         cmake
 Summary:      Cross-Platform Build System
 URL:          http://www.cmake.org/
 Vendor:       Kitware Inc., Insight Consortium
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}.tar.gz

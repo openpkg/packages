@@ -27,13 +27,13 @@ Name:         majordomo
 Summary:      Mailing List Manager
 URL:          http://www.greatcircle.com/majordomo/
 Vendor:       Great Circle Associates
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20040702
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz

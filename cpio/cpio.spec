@@ -27,13 +27,13 @@ Name:         cpio
 Summary:      Un-/Packing of CPIO Archive Files
 URL:          http://www.gnu.org/software/cpio/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.6
-Release:      20060111
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz

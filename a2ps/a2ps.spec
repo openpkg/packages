@@ -31,13 +31,13 @@ Name:         a2ps
 Summary:      Any to Postscript Conversion Tool
 URL:          http://www.inf.enst.fr/~demaille/a2ps/
 Vendor:       Akim Demaille
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz

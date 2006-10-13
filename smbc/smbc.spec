@@ -27,13 +27,13 @@ Name:         smbc
 Summary:      SMB Text-Mode Client
 URL:          http://smbc.airm.net/
 Vendor:       Rafal Michniewicz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      1.2.2
-Release:      20050716
+Release:      20061013
 
 #   list of sources
 Source0:      http://smbc.airm.net/%{version}/smbc-%{version}.tgz

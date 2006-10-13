@@ -32,13 +32,13 @@ Name:         emacs
 Summary:      The GNU EMACS Text Editor
 URL:          http://www.gnu.org/software/emacs/
 Vendor:       Richard Stallmann et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20061003
+Release:      20061013
 
 #   package options
 %option       with_x11       no

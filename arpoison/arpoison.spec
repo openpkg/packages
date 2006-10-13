@@ -27,13 +27,13 @@ Name:         arpoison
 Summary:      ARP Request/Reply Utility
 URL:          http://arpoison.sourceforge.net/
 Vendor:       S. Buer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      0.6
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://arpoison.sourceforge.net/arpoison-%{version}.tar.gz

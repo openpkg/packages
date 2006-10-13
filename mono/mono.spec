@@ -31,13 +31,13 @@ Name:         mono
 Summary:      Unix .NET Development Framework
 URL:          http://go-mono.com/
 Vendor:       The Mono Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061007
+Release:      20061013
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz

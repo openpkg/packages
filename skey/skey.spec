@@ -27,13 +27,13 @@ Name:         skey
 Summary:      S/Key One Time Password (OTP) Facility
 URL:          http://www.sparc.spb.su/Skey/
 Vendor:       OpenBSD
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      BSD
 Version:      1.1.5
-Release:      20051007
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.sparc.spb.su/Skey/skey-%{version}.tar.bz2

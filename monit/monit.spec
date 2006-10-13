@@ -27,13 +27,13 @@ Name:         monit
 Summary:      Service Monitoring Daemon
 URL:          http://www.tildeslash.com/monit/
 Vendor:       Jan-Henrik Haukeland et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      4.8.1
-Release:      20061004
+Release:      20061013
 
 #   package options
 %option       with_fsl   yes

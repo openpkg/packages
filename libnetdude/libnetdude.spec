@@ -27,13 +27,13 @@ Name:         libnetdude
 Summary:      NetDude Library
 URL:          http://netdude.sourceforge.net/
 Vendor:       Christian Kreibich
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      MIT-style
 Version:      0.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz

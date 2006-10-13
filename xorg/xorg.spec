@@ -33,13 +33,13 @@ Name:         xorg
 Summary:      X Window System
 URL:          http://www.x.org/
 Vendor:       The X.Org Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        XWindow
 License:      X11
 Version:      6.8.2
-Release:      20060827
+Release:      20061013
 
 #   package options
 %option       with_static  yes

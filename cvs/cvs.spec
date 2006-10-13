@@ -31,13 +31,13 @@ Name:         cvs
 Summary:      Concurrent Versions Systems (CVS)
 URL:          http://www.nongnu.org/cvs/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl         yes

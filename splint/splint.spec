@@ -27,13 +27,13 @@ Name:         splint
 Summary:      C/C++ Source Lint Checker
 URL:          http://www.splint.org/
 Vendor:       Larch
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      3.1.1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz

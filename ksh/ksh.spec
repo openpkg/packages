@@ -32,13 +32,13 @@ Name:         ksh
 Summary:      The Original AT&T Korn Shell
 URL:          http://www.kornshell.com/
 Vendor:       David G. Korn, AT&T Bell Labs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20060720
+Release:      20061013
 
 #   list of sources
 #   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)

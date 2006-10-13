@@ -27,13 +27,13 @@ Name:         pv
 Summary:      Pipe Viewer
 URL:          http://www.ivarch.com/programs/pv.shtml
 Vendor:       Andrew Wood
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.9.6
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz

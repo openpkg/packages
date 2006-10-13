@@ -29,8 +29,8 @@ Name:         dhcp-agent
 Summary:      DHCP Client Suite
 URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        DHCP
 License:      MIT-style

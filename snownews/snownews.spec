@@ -27,13 +27,13 @@ Name:         snownews
 Summary:      Text-Mode RDF/RSS News Reader
 URL:          http://kiza.kcore.de/software/snownews/
 Vendor:       Oliver Feiler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.5.7
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz

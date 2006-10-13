@@ -27,13 +27,13 @@ Name:         poweradmin
 Summary:      PowerDNS Web Front-End
 URL:          http://www.poweradmin.org/
 Vendor:       The PowerAdmin Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      QPL
 Version:      1.2.7
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2

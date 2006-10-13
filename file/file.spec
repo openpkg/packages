@@ -31,13 +31,13 @@ Name:         file
 Summary:      Automatic File Content Type Recognition Tool
 URL:          ftp://ftp.astron.com/pub/file/
 Vendor:       Christos Zoulas
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20060919
+Release:      20061013
 
 #   package options
 %option       with_perl  no

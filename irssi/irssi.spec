@@ -31,13 +31,13 @@ Name:         irssi
 Summary:      Modular Internet Relay Chat (IRC) Client
 URL:          http://www.irssi.org/
 Vendor:       Timo Sirainen et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_dist}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_perl  yes

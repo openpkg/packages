@@ -27,13 +27,13 @@ Name:         dillo
 Summary:      Small Graphical Web Browser
 URL:          http://www.dillo.org/
 Vendor:       The Dillo Team
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.8.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.dillo.org/download/dillo-%{version}.tar.bz2

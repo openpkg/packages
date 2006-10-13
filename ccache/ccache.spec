@@ -27,13 +27,13 @@ Name:         ccache
 Summary:      Compiler Cache
 URL:          http://ccache.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      2.4
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz

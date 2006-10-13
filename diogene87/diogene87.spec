@@ -31,13 +31,13 @@ Name:         diogene87
 Summary:      Job Scheduling System
 URL:          http://diogene87.org/
 Vendor:       D. Parisot & S.G. Ytsma
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

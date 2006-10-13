@@ -31,13 +31,13 @@ Name:         ghostscript-esp
 Summary:      ESP Ghostscript, Postscript and PDF Rendering Engine
 URL:          http://sourceforge.net/projects/espgs/
 Vendor:       Easy Software Products
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_espgs}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_cups no

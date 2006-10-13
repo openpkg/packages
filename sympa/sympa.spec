@@ -27,13 +27,13 @@ Name:         sympa
 Summary:      Mailing List Manager
 URL:          http://www.sympa.org/
 Vendor:       CRU
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      5.2.2
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz

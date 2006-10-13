@@ -31,13 +31,13 @@ Name:         fping
 Summary:      ICMP Host Pinging Tool
 URL:          http://www.fping.com/
 Vendor:       Thomas Dzubin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz

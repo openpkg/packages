@@ -27,13 +27,13 @@ Name:         tre
 Summary:      POSIX RegEx Library with Fuzzy Matching
 URL:          http://laurikari.net/tre/
 Vendor:       Ville Laurikari
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      0.7.4
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_agrep  no

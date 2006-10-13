@@ -59,13 +59,13 @@ Name:         apache
 Summary:      Apache HTTP Server
 URL:          http://httpd.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20060910
+Release:      20061013
 
 #   package options (suexec related)
 %option       with_suexec               yes

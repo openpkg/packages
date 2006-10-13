@@ -43,13 +43,13 @@ Name:         dsniff
 Summary:      Network Auditing & Penetration Testing
 URL:          http://www.monkey.org/~dugsong/dsniff/
 Vendor:       Dug Song
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz

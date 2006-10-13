@@ -27,13 +27,13 @@ Name:         portsentry
 Summary:      Port Scanning Detection Daemon
 URL:          http://sourceforge.net/projects/sentrytools/
 Vendor:       Psionic Software, Inc
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Security
 License:      Open Source
 Version:      1.2
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

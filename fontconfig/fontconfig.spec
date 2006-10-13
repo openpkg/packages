@@ -27,8 +27,8 @@ Name:         fontconfig
 Summary:      Font Access Configuration And Customizing
 URL:          http://fontconfig.org/
 Vendor:       Keith Packard
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL

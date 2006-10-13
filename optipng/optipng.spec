@@ -27,13 +27,13 @@ Name:         optipng
 Summary:      Advanced PNG Format File Optimizer
 URL:          http://optipng.sourceforge.net/
 Vendor:       Cosmin Truta
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      0.5.4
-Release:      20060812
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz

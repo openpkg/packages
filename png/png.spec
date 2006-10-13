@@ -27,13 +27,13 @@ Name:         png
 Summary:      Portable Network Graphics (PNG) Image Format Library
 URL:          http://www.libpng.org/pub/png/
 Vendor:       Greg Roelofs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.12
-Release:      20060826
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz

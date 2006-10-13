@@ -27,13 +27,13 @@ Name:         gpa
 Summary:      GNU Pricacy Assistant
 URL:          http://www.gnupg.org/gpa.html
 Vendor:       Miguel Coca et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.7.0
-Release:      20051006
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz

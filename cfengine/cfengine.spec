@@ -27,13 +27,13 @@ Name:         cfengine
 Summary:      Automated System Administration Tool
 URL:          http://www.cfengine.org/
 Vendor:       Oslo University College, Norway
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
 Version:      2.1.21
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

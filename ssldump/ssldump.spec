@@ -27,8 +27,8 @@ Name:         ssldump
 Summary:      SSL/TLS Network Protocol Analyzer
 URL:          http://www.rtfm.com/ssldump/
 Vendor:       RTFM, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      BSD

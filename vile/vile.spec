@@ -42,13 +42,13 @@ Name:         vile
 Summary:      Vi like Emacs
 URL:          http://invisible-island.net/vile/vile.html
 Vendor:       Jim Dickey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      BeerWare
 Version:      %{V_base}%{V_patchL}
-Release:      20060925
+Release:      20061013
 
 #   package options
 %option       with_x11   no

@@ -27,13 +27,13 @@ Name:         bzip2
 Summary:      De-/Compression with BZIP2 Algorithm
 URL:          http://www.bzip.org/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.0.3
-Release:      20050506
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz

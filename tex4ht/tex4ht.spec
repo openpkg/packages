@@ -27,13 +27,13 @@ Name:         tex4ht
 Summary:      TeX-based authoring system for producing hypertext
 URL:          http://www.cis.ohio-state.edu/~gurari/TeX4ht/
 Vendor:       Eitan M. Gurari
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      LPPL
 Version:      20030119
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip

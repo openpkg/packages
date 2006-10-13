@@ -27,13 +27,13 @@ Name:         cvsync
 Summary:      CVS Repository Synchronization
 URL:          http://www.cvsync.org/
 Vendor:       Maekawa Masahide
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      0.24.19
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cvsync.org/pub/cvsync/cvsync-%{version}.tar.gz

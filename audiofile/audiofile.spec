@@ -27,13 +27,13 @@ Name:         audiofile
 Summary:      Library to handle various audio file formats
 URL:          http://www.68k.org/~michael/audiofile/
 Vendor:       SGI, Michael Pruett
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      0.2.6
-Release:      20040306
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz

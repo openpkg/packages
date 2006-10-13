@@ -27,13 +27,13 @@ Name:         bc
 Summary:      Arbitrary Precision Calculator Language
 URL:          http://www.gnu.org/software/bc/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz

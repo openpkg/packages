@@ -34,13 +34,13 @@ Name:         mplayer
 Summary:      Multimedia Player
 URL:          http://www.mplayerhq.hu/
 Vendor:       Árpád Gereöffy et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20061008
+Release:      20061013
 
 #   build options
 %option       with_gui    yes

@@ -27,13 +27,13 @@ Name:         t1lib
 Summary:      Postscript Type-1 Font Library
 URL:          http://www.ibiblio.org/pub/Linux/libs/graphics/
 Vendor:       Rainer Menzner
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.1.0
-Release:      20060822
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         kde
 Summary:      K Desktop Environment (Meta Package)
 URL:          http://www.kde.org/
 Vendor:       KDE Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      kde.sh

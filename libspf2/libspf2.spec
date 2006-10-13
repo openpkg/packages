@@ -27,13 +27,13 @@ Name:         libspf2
 Summary:      Mail Sender Policy Framework (SPF) Library
 URL:          http://www.libspf2.org/
 Vendor:       Wayne Schlitt
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      LGPL/BSD
 Version:      1.2.5
-Release:      20051114
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.libspf2.org/spf/libspf2-%{version}.tar.gz

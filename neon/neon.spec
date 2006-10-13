@@ -27,13 +27,13 @@ Name:         neon
 Summary:      HTTP and WebDAV client library
 URL:          http://www.webdav.org/neon/
 Vendor:       Joe Orton
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      LGPL
 Version:      0.26.1
-Release:      20060614
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         daemontools
 Summary:      Service Monitoring and Logging Utilities
 URL:          http://cr.yp.to/daemontools.html
 Vendor:       D. J. Bernstein
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      0.76
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://cr.yp.to/daemontools/daemontools-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         nmap
 Summary:      Network Mapping Tool
 URL:          http://www.insecure.org/nmap/
 Vendor:       Fyodor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      4.11
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz

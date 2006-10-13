@@ -27,13 +27,13 @@ Name:         xsel
 Summary:      X11 Selection Buffer Command Line Utility
 URL:          http://www.niksula.cs.hut.fi/~vherva/xsel/
 Vendor:       Ralph Swick, Ville Herva
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20050110
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/xsel-%{version}.tar.gz

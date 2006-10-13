@@ -27,13 +27,13 @@ Name:         tcptrack
 Summary:      Fullscreen TCP Connection Tracker
 URL:          http://www.rhythm.cx/~steve/devel/tcptrack/
 Vendor:       Steve Benson & Leo Costela
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
 Version:      1.1.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rhythm.cx/~steve/devel/tcptrack/release/%{version}/source/tcptrack-%{version}.tar.gz

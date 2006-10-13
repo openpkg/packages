@@ -27,13 +27,13 @@ Name:         powerdns
 Summary:      High-Performance Authoritative-Only DNS Server
 URL:          http://www.powerdns.com/products/powerdns/
 Vendor:       PowerDNS.COM BV
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.20
-Release:      20060925
+Release:      20061013
 
 #   package options
 %option       with_fsl   yes

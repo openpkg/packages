@@ -27,13 +27,13 @@ Name:         ganttproject
 Summary:      Project Planner
 URL:          http://www.ganttproject.org/
 Vendor:       Alexandre Thomas
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      2.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip

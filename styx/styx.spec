@@ -27,13 +27,13 @@ Name:         styx
 Summary:      Scanner & Parser Generator
 URL:          http://www.speculate.de/styx/
 Vendor:       Lars Dölle, Heike Manns
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.7
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://speculate.de/styx/styx-%{version}.tar.gz

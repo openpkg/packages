@@ -27,13 +27,13 @@ Name:         epstool
 Summary:      Encapsulated Postscript Tool
 URL:          http://www.cs.wisc.edu/~ghost/gsview/epstool.htm
 Vendor:       Russell Lang
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      3.08
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/epstool-%{version}.tar.gz

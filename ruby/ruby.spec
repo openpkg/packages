@@ -27,13 +27,13 @@ Name:         ruby
 Summary:      The Ruby Scripting Language
 URL:          http://www.ruby-lang.org/
 Vendor:       Yukihiro 'Matz' Matsumoto
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
 Version:      1.8.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz

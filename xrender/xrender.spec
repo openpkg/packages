@@ -31,13 +31,13 @@ Name:         xrender
 Summary:      X11 Render Extension Library
 URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_xrender}
-Release:      20051016
+Release:      20061013
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/renderext-%{V_render}.tar.bz2

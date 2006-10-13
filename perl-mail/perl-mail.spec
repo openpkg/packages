@@ -52,8 +52,8 @@ Name:         perl-mail
 Summary:      Perl Modules for use with email
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Perl
 License:      GPL/Artistic

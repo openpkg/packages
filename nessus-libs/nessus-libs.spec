@@ -27,13 +27,13 @@ Name:         nessus-libs
 Summary:      Nessus Security Scanner (Libraries)
 URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      2.2.8
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz

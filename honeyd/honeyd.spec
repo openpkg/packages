@@ -31,13 +31,13 @@ Name:         honeyd
 Summary:      Creates a Virtual Host on Network
 URL:          http://www.honeyd.org/
 Vendor:       Niels Provos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20061006
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

@@ -27,13 +27,13 @@ Name:         vilistextum
 Summary:      HTML to Text Conversion Tool
 URL:          http://bhaak.dyndns.org/vilistextum/
 Vendor:       Patric Müller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      2.6.7
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://bhaak.dyndns.org/vilistextum/vilistextum-%{version}.tar.gz

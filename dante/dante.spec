@@ -27,13 +27,13 @@ Name:         dante
 Summary:      SOCKS Proxy Toolkit
 URL:          http://www.inet.no/dante/
 Vendor:       Inferno Nettverk A/S
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
 Version:      1.1.19
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz

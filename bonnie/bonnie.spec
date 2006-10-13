@@ -27,13 +27,13 @@ Name:         bonnie
 Summary:      The Bonnie Disk I/O Benchmark
 URL:          http://www.textuality.com/bonnie/
 Vendor:       Tim Bray
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      2.0.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bonnie/bonnie-%{version}.tar.gz

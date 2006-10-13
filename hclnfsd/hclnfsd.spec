@@ -27,13 +27,13 @@ Name:         hclnfsd
 Summary:      Hummingbird NFS Authentication Daemon
 URL:          http://www.hclnfsd.org/
 Vendor:       Hummingbird
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      PD
 Version:      10.0.0.2
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/hclnfsd/hclnfsd-%{version}.tar

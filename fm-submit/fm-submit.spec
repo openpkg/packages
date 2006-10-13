@@ -27,13 +27,13 @@ Name:         fm-submit
 Summary:      Freshmeat.net XML-RPC Submission Client
 URL:          http://www.ivarch.com/programs/fm-submit.shtml
 Vendor:       Andrew Wood
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Misc
 License:      GPL
 Version:      0.0.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/fm-submit/fm-submit-%{version}.tar.gz

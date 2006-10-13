@@ -32,13 +32,13 @@ Name:         viewvc
 Summary:      Version Control Repository Viewer
 URL:          http://www.viewvc.org/
 Vendor:       The ViewCVS Group
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      BSD
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_cvsgraph no

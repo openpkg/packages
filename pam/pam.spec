@@ -27,13 +27,13 @@ Name:         pam
 Summary:      Information Resource for PAM
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      pamtool

@@ -27,13 +27,13 @@ Name:         devtodo
 Summary:      ToDo List Manager
 URL:          http://swapoff.org/DevTodo
 Vendor:       Alec Thomas
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Text
 License:      GPL
 Version:      0.1.19
-Release:      20060617
+Release:      20061013
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz

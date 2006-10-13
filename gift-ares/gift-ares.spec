@@ -27,13 +27,13 @@ Name:         gift-ares
 Summary:      The giFT Internet File Sharing (Ares P2P Protocol Plugin)
 URL:          http://gift-ares.berlios.de/
 Vendor:       M. Kern et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.3.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz

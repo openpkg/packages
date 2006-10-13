@@ -27,13 +27,13 @@ Name:         ase
 Summary:      Affiliation Services Environment
 URL:          http://www.ase.org/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Web
 License:      GPL
 Version:      0.1.8
-Release:      20050829
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/ase/ase-%{version}.tar.gz

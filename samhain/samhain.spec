@@ -27,8 +27,8 @@ Name:         samhain
 Summary:      File Integrity and Intrusion Detection System
 URL:          http://la-samhna.de/samhain/
 Vendor:       Samhain Labs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL

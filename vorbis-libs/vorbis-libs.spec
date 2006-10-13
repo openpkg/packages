@@ -33,13 +33,13 @@ Name:         vorbis-libs
 Summary:      Ogg Vorbis Libraries
 URL:          http://www.vorbis.com/
 Vendor:       The Ogg Vorbis Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/ao/libao-%{V_libao}.tar.gz

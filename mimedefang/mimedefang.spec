@@ -27,13 +27,13 @@ Name:         mimedefang
 Summary:      Mail Processing Filter for Sendmail
 URL:          http://www.mimedefang.org/
 Vendor:       Roaring Penguing Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.57
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_clamav    no

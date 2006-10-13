@@ -31,13 +31,13 @@ Name:         newt
 Summary:      S-Lang based Text Terminal Widget Toolkit
 URL:          ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/
 Vendor:       Eric Troan
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060822
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm

@@ -27,13 +27,13 @@ Name:         txt2regex
 Summary:      Regular Expression Calculator
 URL:          http://txt2regex.sourceforge.net/
 Vendor:       Aurélio Marinho Jargas
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      0.8
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://txt2regex.sourceforge.net/txt2regex-%{version}.tgz

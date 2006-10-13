@@ -27,13 +27,13 @@ Name:         ripe-whois
 Summary:      RIPE Whois Tool
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        WHOIS
 License:      RIPE NCC
 Version:      3.1.1
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_altport yes

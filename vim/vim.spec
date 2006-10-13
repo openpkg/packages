@@ -32,8 +32,8 @@ Name:         vim
 Summary:      The Vi (Improved) Text Editor
 URL:          http://www.vim.org/
 Vendor:       Bram Moolenaar et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Editor
 License:      Charityware

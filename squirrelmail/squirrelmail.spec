@@ -44,13 +44,13 @@ Name:         squirrelmail
 Summary:      SquirrelMail Webmail Client
 URL:          http://www.squirrelmail.org/
 Vendor:       Squirrelmail Developers
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20060919
+Release:      20061013
 
 #   package options
 %option       with_plugins  no

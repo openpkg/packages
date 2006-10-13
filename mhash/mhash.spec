@@ -27,13 +27,13 @@ Name:         mhash
 Summary:      Thread-safe hash library
 URL:          http://mhash.sf.net/
 Vendor:       Nikos Mavroyanopoulos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.9.7.1
-Release:      20060626
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz

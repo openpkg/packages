@@ -27,13 +27,13 @@ Name:         shared-mime-info
 Summary:      Shared MIME Type Information XML Database
 URL:          http://www.freedesktop.org/Standards/shared-mime-info-spec
 Vendor:       Freedesktop Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.15
-Release:      20060516
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/shared-mime-info/shared-mime-info-%{version}.tar.gz

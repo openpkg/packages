@@ -31,13 +31,13 @@ Name:         socat
 Summary:      Socket Client
 URL:          http://www.dest-unreach.org/socat/
 Vendor:       Gerhard Rieger
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061003
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2

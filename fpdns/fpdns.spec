@@ -27,13 +27,13 @@ Name:         fpdns
 Summary:      Fingerprint DNS Servers
 URL:          http://www.rfc.se/fpdns/
 Vendor:       ?
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT-style
 Version:      0.9.1
-Release:      20041229
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rfc.se/fpdns/distfiles/fpdns-%{version}.tar.gz

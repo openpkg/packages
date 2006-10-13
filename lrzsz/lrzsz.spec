@@ -27,13 +27,13 @@ Name:         lrzsz
 Summary:      X/Y/Z-Modem File Transfer Implementation
 URL:          http://www.ohse.de/uwe/software/lrzsz.html
 Vendor:       Uwe Ohse
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      0.12.20
-Release:      20040603
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.ohse.de/uwe/releases/lrzsz-%{version}.tar.gz

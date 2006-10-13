@@ -27,13 +27,13 @@ Name:         re2c
 Summary:      Regular Expression to C Compiler
 URL:          http://re2c.org/
 Vendor:       P. Bumbulis, B. Young, D. Nuffer, M. Boerger
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      MIT/PD
 Version:      0.10.6
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz

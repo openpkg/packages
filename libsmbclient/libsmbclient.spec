@@ -27,13 +27,13 @@ Name:         libsmbclient
 Summary:      SMB/CIFS Client Library
 URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      3.0.23c
-Release:      20060901
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz

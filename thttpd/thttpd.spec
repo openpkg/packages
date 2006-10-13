@@ -27,13 +27,13 @@ Name:         thttpd
 Summary:      Tiny HTTP Daemon
 URL:          http://www.acme.com/software/thttpd/
 Vendor:       Jef Poskanzer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      2.25b
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

@@ -27,13 +27,13 @@ Name:         ondir
 Summary:      Execute Commands On Directory Change
 URL:          http://swapoff.org/OnDir
 Vendor:       Alec Thomas
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.2.2
-Release:      20040207
+Release:      20061013
 
 #   package options
 %option       with_localrc  no

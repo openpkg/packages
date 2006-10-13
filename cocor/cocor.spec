@@ -31,13 +31,13 @@ Name:         cocor
 Summary:      LL(1) Recursive-Descent Compiler-Compiler
 URL:          http://www.scifac.ru.ac.za/coco/
 Vendor:       Hanspeter Mössenböck, Frankie Arzu
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Open Source
 Version:      %{V_here}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.scifac.ru.ac.za/coco/cocorc%{V_real}.tgz

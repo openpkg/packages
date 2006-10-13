@@ -27,13 +27,13 @@ Name:         swig
 Summary:      Scripting Language Interface Compiler for C/C++
 URL:          http://www.swig.org/
 Vendor:       D.M. Beazley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.29
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz

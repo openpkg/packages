@@ -36,8 +36,8 @@ Name:         openssh
 Summary:      Secure Shell (SSH)
 URL:          http://www.openssh.com/
 Vendor:       The OpenBSD Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSH
 License:      BSD

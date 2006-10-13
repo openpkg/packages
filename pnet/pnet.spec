@@ -27,13 +27,13 @@ Name:         pnet
 Summary:      DotGNU Portable.NET
 URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20060115
+Release:      20061013
 
 #   package options
 %option       with_threads no

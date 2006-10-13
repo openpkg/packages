@@ -27,13 +27,13 @@ Name:         unison
 Summary:      File Synchronizer
 URL:          http://www.cis.upenn.edu/~bcpierce/unison/
 Vendor:       Benjamin Pierce et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      2.12.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}.tar.gz

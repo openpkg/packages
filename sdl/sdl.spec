@@ -27,13 +27,13 @@ Name:         sdl
 Summary:      Simple DirectMedia Layer
 URL:          http://www.libsdl.org/
 Vendor:       Sam Lantinga
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
 Version:      1.2.11
-Release:      20060827
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.libsdl.org/release/SDL-%{version}.tar.gz

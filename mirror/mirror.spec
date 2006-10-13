@@ -27,13 +27,13 @@ Name:         mirror
 Summary:      Batch Client for FTP Mirroring
 URL:          http://www.etsimo.uniovi.es/mirror/
 Vendor:       Lee McLoughlin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20060926
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/mirror/mirror-%{version}.tar.gz

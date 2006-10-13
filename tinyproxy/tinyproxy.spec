@@ -27,13 +27,13 @@ Name:         tinyproxy
 Summary:      Tiny HTTP/HTTPS Proxy Daemon
 URL:          http://tinyproxy.sourceforge.net/
 Vendor:       S. Young & R.J. Kaes
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.7.0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/tinyproxy/tinyproxy-%{version}.tar.gz

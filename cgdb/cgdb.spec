@@ -27,13 +27,13 @@ Name:         cgdb
 Summary:      Curses Frontend to GNU Debugger (GDB)
 URL:          http://cgdb.sourceforge.net/
 Vendor:       R. Rossi, M. Mueller, P. Kovacs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
 Version:      0.6.3
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz

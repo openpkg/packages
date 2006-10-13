@@ -31,13 +31,13 @@ Name:         imap
 Summary:      The IMAP Library
 URL:          http://www.washington.edu/imap/
 Vendor:       University of Washington
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20061007
+Release:      20061013
 
 #   package options
 %option       with_ssl      yes

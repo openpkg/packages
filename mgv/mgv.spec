@@ -27,13 +27,13 @@ Name:         mgv
 Summary:      PostScript Viewer
 URL:          http://www.trends.net/~mu/
 Vendor:       Eric A. Howe, Matthew D. Francey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GNU
 Version:      3.1.5
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz

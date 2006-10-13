@@ -31,13 +31,13 @@ Name:         apt
 Summary:      Advanced Packaging Tool
 URL:          https://moin.conectiva.com.br/AptRpm
 Vendor:       Jason Gunthorpe et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20040509
+Release:      20061013
 
 #   list of sources
 Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2

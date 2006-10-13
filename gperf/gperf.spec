@@ -27,13 +27,13 @@ Name:         gperf
 Summary:      Generate Perfect Hash Functions
 URL:          http://www.gnu.org/software/gperf/gperf.html
 Vendor:       GNU
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      3.0.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gperf/gperf-%{version}.tar.gz

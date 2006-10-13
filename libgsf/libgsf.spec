@@ -31,8 +31,8 @@ Name:         libgsf
 Summary:      GNOME Structured Formats Library
 URL:          http://www.gnome.org/
 Vendor:       Jody Goldberg
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      LGPL

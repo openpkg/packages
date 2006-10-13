@@ -27,13 +27,13 @@ Name:         mp3info
 Summary:      MP3 Tag Utility
 URL:          http://www.ibiblio.org/mp3info/
 Vendor:       Cedric Tefft
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.8.4
-Release:      20051006
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/sound/mp3-utils/mp3info/mp3info-%{version}.tgz

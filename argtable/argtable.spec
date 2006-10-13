@@ -31,13 +31,13 @@ Name:         argtable
 Summary:      Command-Line Argument Parsing Library
 URL:          http://argtable.sourceforge.net/
 Vendor:       Stewart Heitmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz

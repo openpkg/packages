@@ -27,13 +27,13 @@ Name:         scons
 Summary:      Software Build Utility
 URL:          http://www.scons.org/
 Vendor:       The SCons Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      0.96.92
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/scons/scons-%{version}.tar.gz

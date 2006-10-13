@@ -31,13 +31,13 @@ Name:         perforce
 Summary:      The Perforce SCM System
 URL:          http://www.perforce.com/
 Vendor:       Perforce Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_full}
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_full}.tar.bz2

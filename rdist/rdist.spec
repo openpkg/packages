@@ -32,13 +32,13 @@ Name:         rdist
 Summary:      Remote File Distribution
 URL:          http://www.magnicomp.com/rdist/
 Vendor:       MagniComp
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

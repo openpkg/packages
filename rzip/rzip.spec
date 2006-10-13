@@ -27,13 +27,13 @@ Name:         rzip
 Summary:      De-/Compression with RZIP/BZIP2 Algorithm
 URL:          http://rzip.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      2.1
-Release:      20060214
+Release:      20061013
 
 #   list of sources
 Source0:      http://rzip.samba.org/ftp/rzip/rzip-%{version}.tar.gz

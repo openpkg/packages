@@ -31,13 +31,13 @@ Name:         cflow
 Summary:      C Source Code Program Flow Analysis
 URL:          http://www.ibiblio.org/pub/Linux/devel/lang/c/
 Vendor:       Andrew Moore et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      PD
 Version:      %{V_cflow}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/devel/lang/c/cflow-%{V_cflow}.tar.gz

@@ -27,13 +27,13 @@ Name:         dhrystone
 Summary:      The Dhrystone CPU Integer Arithmetic Benchmark
 URL:          http://ftp.digital.com/pub/misc/
 Vendor:       Reinhold Weicker
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Benchmark
 License:      Open Source
 Version:      2.1
-Release:      20040822
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.digital.com/pub/misc/dhry%{version}.tar.Z

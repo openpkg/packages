@@ -27,13 +27,13 @@ Name:         irrtoolset
 Summary:      Internet Routing Registry Toolset
 URL:          http://www.ripe.net/ripencc/pub-services/db/irrtoolset/
 Vendor:       ISI & RIPE NCC
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        WHOIS
 License:      Open Source
 Version:      4.8.2
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_x11 no

@@ -32,13 +32,13 @@ Name:         gated
 Summary:      Routing Daemon
 URL:          http://www.gated.org/
 Vendor:       Merit GateD Consortium
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      GPL
 Version:      %{V_here}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

@@ -27,13 +27,13 @@ Name:         diction
 Summary:      Document Characteristics Analysis Utilities
 URL:          http://www.gnu.org/software/diction/diction.html
 Vendor:       Michael Haardt
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Writing
 License:      GPL
 Version:      1.02
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz

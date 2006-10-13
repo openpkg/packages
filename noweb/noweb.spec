@@ -27,13 +27,13 @@ Name:         noweb
 Summary:      Literate Programming Tool
 URL:          http://www.eecs.harvard.edu/~nr/noweb/
 Vendor:       Norman Ramsey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      2.11b
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz

@@ -32,13 +32,13 @@ Name:         hping
 Summary:      Send Arbitrary TCP/IP Packets
 URL:          http://www.hping.org/
 Vendor:       Salvatore Sanfilippo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.hping.org/hping%{V_dst}.tar.gz

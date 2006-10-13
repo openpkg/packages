@@ -27,13 +27,13 @@ Name:         uudeview
 Summary:      UU Encode/Decoding Tool
 URL:          http://www.fpx.de/fp/Software/UUDeview/
 Vendor:       Frank Pilhofer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      0.5.20
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.fpx.de/fp/Software/UUDeview/download/uudeview-%{version}.tar.gz

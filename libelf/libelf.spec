@@ -27,13 +27,13 @@ Name:         libelf
 Summary:      ELF Object Format File Access Library
 URL:          http://www.mr511.de/software/english.html
 Vendor:       Michael "Tired" Riepe
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
 Version:      0.8.9
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz

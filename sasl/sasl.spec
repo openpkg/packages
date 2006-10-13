@@ -27,13 +27,13 @@ Name:         sasl
 Summary:      Simple Authentication and Security Layer (SASL)
 URL:          http://asg.web.cmu.edu/sasl/
 Vendor:       Cyrus Project, CMU
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20060920
+Release:      20061013
 
 #   package options
 %option       with_fsl    yes

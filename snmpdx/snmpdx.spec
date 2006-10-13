@@ -27,13 +27,13 @@ Name:         snmpdx
 Summary:      SNMP Daemon Extension
 URL:          http://www.ossp.org/pkg/tool/snmpdx/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.2.11
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz

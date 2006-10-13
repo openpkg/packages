@@ -32,13 +32,13 @@ Name:         pax
 Summary:      X/Open Archiving Tool
 URL:          http://www.research.att.com/~gsf/
 Vendor:       AT&T Bell Labs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      CPL
 Version:      %{V_here}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz

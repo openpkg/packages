@@ -27,13 +27,13 @@ Name:         curl
 Summary:      Batch Client for HTTP, HTTPS, FTP, LDAP and DICT protocol
 URL:          http://curl.haxx.se/
 Vendor:       Daniel Stenberg
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.15.5
-Release:      20060810
+Release:      20061013
 
 #   package options
 %option       with_ssl   yes

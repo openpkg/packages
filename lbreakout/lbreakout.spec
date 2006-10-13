@@ -27,13 +27,13 @@ Name:         lbreakout
 Summary:      Breakout-Style Aracade Game
 URL:          http://lgames.sourceforge.net/
 Vendor:       Michael Speck
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      2.5.2
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz

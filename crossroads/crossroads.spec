@@ -27,13 +27,13 @@ Name:         crossroads
 Summary:      Load Balancing Daemon
 URL:          http://crossroads.e-tunity.com/
 Vendor:       Karel Kubat
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      1.12
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

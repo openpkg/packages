@@ -27,13 +27,13 @@ Name:         ucspi-tcp
 Summary:      CLI for TCP Client-Server Applications
 URL:          http://cr.yp.to/ucspi-tcp.html
 Vendor:       D. J. Bernstein
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      0.88
-Release:      20050301
+Release:      20061013
 
 #   list of sources
 Source0:      http://cr.yp.to/ucspi-tcp/ucspi-tcp-%{version}.tar.gz

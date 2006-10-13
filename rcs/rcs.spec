@@ -27,13 +27,13 @@ Name:         rcs
 Summary:      Revision Control System
 URL:          http://www.cs.purdue.edu/homes/trinkle/RCS/
 Vendor:       Walter F. Tichy, Paul Eggert
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      5.7
-Release:      20040702
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.purdue.edu/pub/RCS/rcs-%{version}.tar.Z

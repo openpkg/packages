@@ -27,13 +27,13 @@ Name:         pgautodoc
 Summary:      PostgreSQL Reengineering Tool
 URL:          http://www.rbt.ca/autodoc/
 Vendor:       Rod Taylor
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      1.25
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz

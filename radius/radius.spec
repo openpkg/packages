@@ -27,13 +27,13 @@ Name:         radius
 Summary:      GNU RADIUS Server
 URL:          http://www.gnu.org/software/radius/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      1.3
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz

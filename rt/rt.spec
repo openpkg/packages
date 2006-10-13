@@ -39,13 +39,13 @@ Name:         rt
 Summary:      Request Tracker
 URL:          http://bestpractical.com/rt/
 Vendor:       Best Practical
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20060926
+Release:      20061013
 
 #   package options
 %option       with_color_primary   336699

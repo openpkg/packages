@@ -27,13 +27,13 @@ Name:         screen
 Summary:      Virtual Screen Manager
 URL:          http://www.gnu.org/software/screen/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.2
-Release:      20060713
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz

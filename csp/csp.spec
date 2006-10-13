@@ -27,13 +27,13 @@ Name:         csp
 Summary:      Certificate Service Provider
 URL:          http://devel.it.su.se/projects/CSP/
 Vendor:       Leif Johansson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      GPL
 Version:      0.33
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz

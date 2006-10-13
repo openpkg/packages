@@ -27,13 +27,13 @@ Name:         lemon
 Summary:      LALR(1) Parser Generator
 URL:          http://www.hwaci.com/sw/lemon/
 Vendor:       D. Richard Hipp
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.0.20060805
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/lemon/lemon-%{version}.tar.gz

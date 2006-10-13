@@ -27,13 +27,13 @@ Name:         ucl
 Summary:      NRV Compression Algorithm Library
 URL:          http://www.oberhumer.com/opensource/ucl/
 Vendor:       Markus F.X.J. Oberhumer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      1.03
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.oberhumer.com/opensource/ucl/download/ucl-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         bar
 Summary:      Command Line Progression Bar
 URL:          http://clpbar.sourceforge.net/
 Vendor:       Michael Peek
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      1.10.7
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clpbar/bar_%{version}.tar.gz

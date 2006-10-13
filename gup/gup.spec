@@ -27,13 +27,13 @@ Name:         gup
 Summary:      Group Update (Newsgroups Subscription Manager)
 URL:          http://packages.debian.org/stable/news/gup.html
 Vendor:       Mark Delany
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        News
 License:      Public Domain
 Version:      0.5.11
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz

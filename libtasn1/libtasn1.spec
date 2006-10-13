@@ -27,13 +27,13 @@ Name:         libtasn1
 Summary:      ASN.1 Encoding/Decoding Library
 URL:          ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/libtasn1/
 Vendor:       Fabio Fiorina
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      0.3.6
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/libtasn1/libtasn1-%{version}.tar.gz

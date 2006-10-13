@@ -27,13 +27,13 @@ Name:         quagga
 Summary:      Internet Routing Daemon
 URL:          http://www.quagga.net/
 Vendor:       Kunihiro Ishiguro
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.99.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz

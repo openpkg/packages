@@ -27,13 +27,13 @@ Name:         opensp
 Summary:      The OpenJade Group's SGML and XML parsing tools
 URL:          http://openjade.sourceforge.net/
 Vendor:       James Clark
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      1.5.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/openjade/OpenSP-%{version}.tar.gz

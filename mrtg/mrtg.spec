@@ -27,13 +27,13 @@ Name:         mrtg
 Summary:      Multi Router Traffic Grapher
 URL:          http://people.ee.ethz.ch/~oetiker/webtools/mrtg/
 Vendor:       Tobias Oetiker
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      2.14.5
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/mrtg/pub/mrtg-%{version}.tar.gz

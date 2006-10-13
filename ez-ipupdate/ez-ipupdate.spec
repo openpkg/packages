@@ -27,13 +27,13 @@ Name:         ez-ipupdate
 Summary:      Assistant to dynamic DNS services
 URL:          http://www.gusnet.cx/proj/ez-ipupdate/
 Vendor:       Angus Mackay
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20041006
+Release:      20061013
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz

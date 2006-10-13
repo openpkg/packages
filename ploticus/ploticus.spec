@@ -31,13 +31,13 @@ Name:         ploticus
 Summary:      Data Display Engine
 URL:          http://ploticus.sourceforge.net/
 Vendor:       Steve Grubb
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_x11 no

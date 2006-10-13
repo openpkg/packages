@@ -27,13 +27,13 @@ Name:         flawfinder
 Summary:      Finds Programming Flaws in C Code
 URL:          http://www.dwheeler.com/flawfinder/
 Vendor:       David A. Wheeler
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Debugging
 License:      GPL
 Version:      1.26
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz

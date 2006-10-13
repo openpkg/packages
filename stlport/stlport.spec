@@ -27,13 +27,13 @@ Name:         stlport
 Summary:      C++ Standard Template Library
 URL:          http://www.stlport.org/
 Vendor:       Boris Fomitchev et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      STLport
 Version:      5.0.2
-Release:      20060626
+Release:      20061013
 
 #   package options
 %option       with_debug  yes

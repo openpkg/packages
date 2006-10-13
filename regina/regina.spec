@@ -27,13 +27,13 @@ Name:         regina
 Summary:      Rexx Programming Language
 URL:          http://regina-rexx.sourceforge.net/
 Vendor:       Anders Christensen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.3
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz

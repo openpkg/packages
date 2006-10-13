@@ -27,13 +27,13 @@ Name:         grepmail
 Summary:      Mail Folder Grep Tool
 URL:          http://grepmail.sourceforge.net/
 Vendor:       David Coppit
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      5.3032
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz

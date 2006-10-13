@@ -31,13 +31,13 @@ Name:         boost
 Summary:      Peer-Reviewed Portable C++ Libraries
 URL:          http://www.boost.org/
 Vendor:       Boost Community
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20060702
+Release:      20061013
 
 #   package options
 %option       with_debug     yes

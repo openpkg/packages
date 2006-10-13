@@ -27,13 +27,13 @@ Name:         arpd
 Summary:      Address Resolution Protocol (ARP) Reply Daemon
 URL:          http://www.honeyd.org/tools.php
 Vendor:       Niels Provos, Dug Song
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GNU
 Version:      0.2
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

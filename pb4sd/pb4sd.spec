@@ -27,13 +27,13 @@ Name:         pb4sd
 Summary:      POP-before-SMTP Daemon
 URL:          -
 Vendor:       Cable & Wireless DE
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      PD
 Version:      1.2
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      pb4sd

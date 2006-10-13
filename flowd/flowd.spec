@@ -27,13 +27,13 @@ Name:         flowd
 Summary:      NetFlow Collector
 URL:          http://www.mindrot.org/flowd.html
 Vendor:       Damien Miller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
 Version:      0.9
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl   yes

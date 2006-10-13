@@ -27,13 +27,13 @@ Name:         ne
 Summary:      Textual Beginners Editor
 URL:          http://ne.dsi.unimi.it/
 Vendor:       Todd M. Lewis, Sebastiano Vigna
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.42
-Release:      20060122
+Release:      20061013
 
 #   list of sources
 Source0:      http://ne.dsi.unimi.it/ne-%{version}.tar.gz

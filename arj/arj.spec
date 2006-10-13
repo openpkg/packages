@@ -27,13 +27,13 @@ Name:         arj
 Summary:      Archiver for ARJ Format Files
 URL:          http://arj.sourceforge.net/
 Vendor:       ARJ Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      Open Source
 Version:      3.10.22
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      http://testcase.newmail.ru/files/arj-%{version}.tar.gz

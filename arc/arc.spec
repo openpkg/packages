@@ -31,13 +31,13 @@ Name:         arc
 Summary:      Archiver for MS-DOS ARC Format Files
 URL:          http://arc.sourceforge.net/
 Vendor:       Thom Henderson, Howard Chu
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      GPL
 Version:      %{V_arc}
-Release:      20060720
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/arc/arc-%{V_arc}.tgz

@@ -27,13 +27,13 @@ Name:         aica
 Summary:      Certification Authority and PKI Tools
 URL:          http://mars.elcom.nitech.ac.jp/security
 Vendor:       Akira Iwata Laboratory
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20040207
+Release:      20061013
 
 #   list of sources
 Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz

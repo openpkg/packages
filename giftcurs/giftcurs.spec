@@ -27,13 +27,13 @@ Name:         giftcurs
 Summary:      Text-Mode Frontend for giFT Internet File Sharing
 URL:          http://www.nongnu.org/giftcurs/
 Vendor:       G. Weinholt & C. Häggström
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.6.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         tomcat-adapter
 Summary:      Apache Jakarta Tomcat Webserver Adapter
 URL:          http://jakarta.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
 Version:      5.5.20
-Release:      20060928
+Release:      20061013
 
 #   package options
 %option       with_eapi  no

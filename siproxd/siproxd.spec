@@ -27,13 +27,13 @@ Name:         siproxd
 Summary:      SIP/RTP Proxy Server
 URL:          http://siproxd.sourceforge.net/
 Vendor:       Thomas Ries
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.5.13
-Release:      20061006
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

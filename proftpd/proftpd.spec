@@ -37,13 +37,13 @@ Name:         proftpd
 Summary:      Professional FTP Daemon
 URL:          http://www.proftpd.org/
 Vendor:       The ProFTPD Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20060904
+Release:      20061013
 
 #   package options
 %option       with_ifsession  no

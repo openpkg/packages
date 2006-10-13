@@ -27,13 +27,13 @@ Name:         x2vnc
 Summary:      X11 to VNC Connection
 URL:          http://fredrik.hubbe.net/x2vnc.html
 Vendor:       Fredrik Hubinette
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.7.2
-Release:      20060614
+Release:      20061013
 
 #   list of sources
 Source0:      http://fredrik.hubbe.net/x2vnc/x2vnc-%{version}.tar.gz

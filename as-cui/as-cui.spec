@@ -27,13 +27,13 @@ Name:         as-cui
 Summary:      Accounting System (AS) Character/Command-Line User Interface (CUI)
 URL:          http://www.ossp.org/pkg/tool/as/
 Vendor:       Thomas Lotterer
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      0.6.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/as/as-cui-%{version}.tar.gz

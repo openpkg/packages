@@ -31,13 +31,13 @@ Name:         sshfp
 Summary:      Secure Shell (SSH) FingerPrint (FP) DNS RR Generator
 URL:          ftp://ftp.xelerance.com/sshfp/
 Vendor:       P. Wouters & J. Appelbaum
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      %{V_sshfp}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{V_sshfp}.tar.gz

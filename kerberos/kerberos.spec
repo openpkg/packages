@@ -33,13 +33,13 @@ Name:         kerberos
 Summary:      Kerberos Network Authentication System
 URL:          http://web.mit.edu/kerberos/
 Vendor:       MIT
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

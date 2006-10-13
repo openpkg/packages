@@ -27,13 +27,13 @@ Name:         jasper
 Summary:      JPEG 2000 Codec Library
 URL:          http://www.ece.uvic.ca/~mdadams/jasper/
 Vendor:       Michael D. Adams
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.701.0
-Release:      20050615
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip

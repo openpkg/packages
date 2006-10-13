@@ -27,13 +27,13 @@ Name:         mailsync
 Summary:      Synchronizing Collection of Mailboxes
 URL:          http://mailsync.sourceforge.net/
 Vendor:       Tim Culver, Tomas Pospisek
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      5.2.1
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz

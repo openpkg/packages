@@ -27,13 +27,13 @@ Name:         rekall
 Summary:      RDBMS Application Frontend GUI
 URL:          http://www.rekallrevealed.org/
 Vendor:       Mike Richardson & John Dean
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      2.4.0
-Release:      20060115
+Release:      20061013
 
 #   package options
 %option       with_rt     yes

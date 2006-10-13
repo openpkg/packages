@@ -27,13 +27,13 @@ Name:         mozilla-plugger
 Summary:      Mozilla Generic Plugin
 URL:          http://mozplugger.mozdev.org/
 Vendor:       F. Hubinette, L. Bavoil
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.7.3
-Release:      20050830
+Release:      20061013
 
 #   list of sources
 Source0:      http://mozplugger.mozdev.org/files/mozplugger-%{version}.tar.gz

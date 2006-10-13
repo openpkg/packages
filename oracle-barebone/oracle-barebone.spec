@@ -32,13 +32,13 @@ Name:         oracle-barebone
 Summary:      Oracle Barebone Distribution
 URL:          -
 Vendor:       The OpenPKG Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PRIV
 Group:        Database
 License:      Commercial
 Version:      %{V_major}
-Release:      20040818
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.oracle.com/::/oracle-barebone-%{V_major}.%{V_minor_lnx}.ix86-linux.cpio.bz2

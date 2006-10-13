@@ -31,13 +31,13 @@ Name:         zoem
 Summary:      TeX-style Macro Processor
 URL:          http://micans.org/zoem/
 Vendor:       Stijn van Dongen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        MacroProcessor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz

@@ -27,13 +27,13 @@ Name:         xv
 Summary:      X Window System Graphics Viewer
 URL:          http://www.trilon.com/xv/
 Vendor:       John Bradley
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20040920
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz

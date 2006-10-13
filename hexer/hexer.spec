@@ -27,13 +27,13 @@ Name:         hexer
 Summary:      Vi-style Hexadecimal Binary Editor
 URL:          -
 Vendor:       Sascha Demetrio
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      BSD
 Version:      0.1.4c
-Release:      20050927
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.tar.gz

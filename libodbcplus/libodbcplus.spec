@@ -27,13 +27,13 @@ Name:         libodbcplus
 Summary:      Unix ODBC C++ Abstraction Library
 URL:          http://libodbcxx.sourceforge.net/
 Vendor:       Manush Dodunekov
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      0.2.3
-Release:      20060524
+Release:      20061013
 
 #   package options
 %option       with_qt       no

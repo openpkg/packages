@@ -31,13 +31,13 @@ Name:         icon
 Summary:      Icon Programming Language
 URL:          http://www.cs.arizona.edu/icon/
 Vendor:       Univerity Of Arizona
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_here}
-Release:      20061009
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.arizona.edu/icon/packages/unix/icon.v%{V_real}src.tgz

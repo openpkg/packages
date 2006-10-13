@@ -27,13 +27,13 @@ Name:         ripe-ipadm
 Summary:      IP Administration Tools Collection
 URL:          http://ipweb.eu.cw.net/
 Vendor:       Cable & Wireless
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        WHOIS
 License:      Commercial
 Version:      0.7.2
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz

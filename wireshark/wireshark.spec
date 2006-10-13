@@ -27,13 +27,13 @@ Name:         wireshark
 Summary:      Graphical Realtime Network Protocol Analyzer
 URL:          http://www.wireshark.org/
 Vendor:       Gerald Combs
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
 Version:      0.99.3a
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_gui     yes

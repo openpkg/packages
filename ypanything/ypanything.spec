@@ -27,13 +27,13 @@ Name:         ypanything
 Summary:      NIS/YP Server for Arbitrary Data Sources
 URL:          http://www.radux.com/ypAnything/
 Vendor:       Jeff McElroy
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      1.1
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ypanything/ypanything-%{version}.tar.gz

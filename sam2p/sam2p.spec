@@ -27,13 +27,13 @@ Name:         sam2p
 Summary:      Bitmap Image to PDF/PS Conversion
 URL:          http://www.inf.bme.hu/~pts/sam2p/
 Vendor:       Peter Szabo
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.45
-Release:      20060825
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/sam2p-%{version}.tar.gz

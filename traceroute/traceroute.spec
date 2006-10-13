@@ -27,13 +27,13 @@ Name:         traceroute
 Summary:      IP Route Tracing Tool
 URL:          ftp://ftp.ee.lbl.gov/
 Vendor:       LBL
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      BSD
 Version:      1.4a12
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/traceroute-%{version}.tar.gz

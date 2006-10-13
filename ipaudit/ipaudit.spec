@@ -27,13 +27,13 @@ Name:         ipaudit
 Summary:      Network Activity Monitor
 URL:          http://ipaudit.sourceforge.net/
 Vendor:       Jonathan Rifkin
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Auditing
 License:      GPL
 Version:      0.95
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://ipaudit.sourceforge.net/download/ipaudit-%{version}.tgz

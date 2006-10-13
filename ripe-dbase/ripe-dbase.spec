@@ -27,13 +27,13 @@ Name:         ripe-dbase
 Summary:      RIPE NCC Whois Server
 URL:          http://www.ripe.net/ripencc/pub-services/db/
 Vendor:       RIPE NCC
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        WHOIS
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_extobjs  no

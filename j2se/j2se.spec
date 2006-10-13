@@ -36,13 +36,13 @@ Name:         j2se
 Summary:      Java 2 Platform, Standard Edition (J2SE)
 URL:          http://java.sun.com/javase/
 Vendor:       Sun Microsystems, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20060930
+Release:      20061013
 
 #   package options
 %option       with_demo     no

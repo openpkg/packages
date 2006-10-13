@@ -27,13 +27,13 @@ Name:         xds
 Summary:      Data Serialization Library
 URL:          http://www.ossp.org/pkg/lib/xds/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/xds/xds-%{version}.tar.gz

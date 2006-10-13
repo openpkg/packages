@@ -27,13 +27,13 @@ Name:         rlwrap
 Summary:      Readline Based Command-Line Interface Wrapper
 URL:          http://utopia.knoware.nl/~hlub/uck/rlwrap/
 Vendor:       Hans Lub
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.26
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-%{version}.tar.gz

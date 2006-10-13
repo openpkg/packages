@@ -31,13 +31,13 @@ Name:         pari
 Summary:      GP/PARI number-theory library
 URL:          http://pari.math.u-bordeaux.fr/
 Vendor:       Henri Cohen et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061006
+Release:      20061013
 
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tar.gz

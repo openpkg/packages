@@ -31,13 +31,13 @@ Name:         gxmame
 Summary:      Gtk Frontend for X-MAME
 URL:          http://gxmame.sourceforge.net/
 Vendor:       Shadow Walker
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Emulator
 License:      GPL
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gxmame/gxmame-%{V_dist}.tar.gz

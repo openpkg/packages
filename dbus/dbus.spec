@@ -31,13 +31,13 @@ Name:         dbus
 Summary:      Message Bus System
 URL:          http://www.freedesktop.org/Software/dbus
 Vendor:       Freedesktop Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
 Version:      0.93
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz

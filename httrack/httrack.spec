@@ -34,13 +34,13 @@ Name:         httrack
 Summary:      Offline Browser Utility
 URL:          http://www.httrack.com/
 Vendor:       Xavier Roche
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20060715
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz

@@ -32,13 +32,13 @@ Name:         autoconf
 Summary:      GNU Source Autoconfiguration
 URL:          http://www.gnu.org/software/autoconf/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
 Version:      %{V_latest}
-Release:      20061001
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz

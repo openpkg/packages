@@ -31,13 +31,13 @@ Name:         tor
 Summary:      Anonymous Internet Communication System
 URL:          http://tor.eff.org/
 Vendor:       R. Dingledine & N. Mathewson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20061008
+Release:      20061013
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz

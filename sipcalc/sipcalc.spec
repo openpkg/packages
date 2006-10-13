@@ -27,13 +27,13 @@ Name:         sipcalc
 Summary:      IP Subnet Calculator
 URL:          http://www.routemeister.net/projects/sipcalc/
 Vendor:       Simon Ekstrand
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      1.1.3
-Release:      20060925
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz

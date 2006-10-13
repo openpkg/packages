@@ -31,13 +31,13 @@ Name:         erlang
 Summary:      Erlang Programming Language
 URL:          http://www.erlang.org/
 Vendor:       Ericsson Computer Science Laboratory
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz

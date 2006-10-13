@@ -27,13 +27,13 @@ Name:         hexcurse
 Summary:      Binary Hexadecimal Editor
 URL:          http://jewfish.net/description.php?title=HexCurse
 Vendor:       Jewfish.net
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.55
-Release:      20040621
+Release:      20061013
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz

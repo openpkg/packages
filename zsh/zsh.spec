@@ -27,13 +27,13 @@ Name:         zsh
 Summary:      Z-Shell
 URL:          http://www.zsh.org/
 Vendor:       Paul Falstad
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD-style
 Version:      4.2.6
-Release:      20060816
+Release:      20061013
 
 #   package options
 %option       with_dynamic  no

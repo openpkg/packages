@@ -27,13 +27,13 @@ Name:         pureftpd
 Summary:      Alternative FTP Server
 URL:          http://www.pureftpd.org/
 Vendor:       A.Gulbrandsen, Frank DENIS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      1.0.21
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl        yes

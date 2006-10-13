@@ -27,13 +27,13 @@ Name:         unfsd
 Summary:      User-Space NFSv3 Server
 URL:          http://unfs3.sourceforge.net/
 Vendor:       Pascal Schmidt
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.9.15
-Release:      20060825
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

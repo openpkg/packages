@@ -27,13 +27,13 @@ Name:         altermime
 Summary:      Alter MIME-Encodings
 URL:          http://www.pldaniels.com/altermime/
 Vendor:       PLD Software
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      0.3.7
-Release:      20060330
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.pldaniels.com/altermime/altermime-%{version}.tar.gz

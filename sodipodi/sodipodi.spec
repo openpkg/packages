@@ -27,13 +27,13 @@ Name:         sodipodi
 Summary:      Vector Drawing Application
 URL:          http://www.sodipodi.com/
 Vendor:       Lauris Kaplinski
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.34
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sodipodi/sodipodi-%{version}.tar.gz

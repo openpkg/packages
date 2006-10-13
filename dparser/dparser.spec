@@ -27,13 +27,13 @@ Name:         dparser
 Summary:      Scannerless GLR Parser Generator
 URL:          http://dparser.sourceforge.net/
 Vendor:       John Plevyak
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      BSD
 Version:      1.14
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz

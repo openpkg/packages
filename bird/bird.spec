@@ -27,13 +27,13 @@ Name:         bird
 Summary:      BIRD Internet Routing Daemon
 URL:          http://bird.network.cz/
 Vendor:       L. Forst, M. Mare, P. Machek, O. Filip
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      GPL
 Version:      1.0.11
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://bird.network.cz/pub/bird/bird-%{version}.tar.gz

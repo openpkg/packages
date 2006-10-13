@@ -27,13 +27,13 @@ Name:         kaffe
 Summary:      Alternative Java Virtual Machine (JVM)
 URL:          http://www.kaffe.org/
 Vendor:       The Kaffe Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.1.7
-Release:      20060516
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz

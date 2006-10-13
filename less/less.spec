@@ -27,13 +27,13 @@ Name:         less
 Summary:      Text File Pager
 URL:          http://www.greenwoodsoftware.com/less/
 Vendor:       Free Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      394
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz

@@ -31,13 +31,13 @@ Name:         ant
 Summary:      A Java based build tool
 URL:          http://ant.apache.org/
 Vendor:       Apache Software Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_opkg}
-Release:      20060923
+Release:      20061013
 
 #   package options
 %option       with_docs  no

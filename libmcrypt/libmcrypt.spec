@@ -27,13 +27,13 @@ Name:         libmcrypt
 Summary:      Cryptography Algorithm Library
 URL:          http://mcrypt.sourceforge.net/
 Vendor:       Nikos Mavroyanopoulos
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      2.5.7
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz

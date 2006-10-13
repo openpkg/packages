@@ -31,13 +31,13 @@ Name:         libcroco
 Summary:      CSS Parsing Toolkit
 URL:          http://www.freespiders.org/projects/libcroco/
 Vendor:       Dodji Seketeli et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libcroco/%{V_major}/libcroco-%{version}.tar.bz2

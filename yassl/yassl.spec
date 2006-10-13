@@ -27,13 +27,13 @@ Name:         yassl
 Summary:      Yet Another SSL Library
 URL:          http://yassl.com/
 Vendor:       T.A. Ouska & L. Stefonic
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      1.4.0
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://yassl.com/yassl-%{version}.zip

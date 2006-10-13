@@ -27,13 +27,13 @@ Name:         pdcurses
 Summary:      Public Domain Curses
 URL:          http://pdcurses.sourceforge.net/
 Vendor:       Bjorn Larsson et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      Public Domain
 Version:      2.8
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz

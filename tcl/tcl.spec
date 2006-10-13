@@ -32,13 +32,13 @@ Name:         tcl
 Summary:      Tool Command Language (TCL)
 URL:          http://www.tcl.tk/
 Vendor:       John Ousterhout
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20060524
+Release:      20061013
 
 #   package options
 %option       with_x11  no

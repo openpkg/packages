@@ -27,13 +27,13 @@ Name:         libextractor
 Summary:      File Extraction and Classification Library
 URL:          http://gnunet.org/libextractor/
 Vendor:       Christian Grothoff & Vids Samanta
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.5.14
-Release:      20060827
+Release:      20061013
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz

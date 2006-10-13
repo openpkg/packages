@@ -27,13 +27,13 @@ Name:         jam
 Summary:      Perforce Jam
 URL:          http://www.perforce.com/jam/jam.html
 Vendor:       Perforce Software, Inc.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      Freely distributable
 Version:      2.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar

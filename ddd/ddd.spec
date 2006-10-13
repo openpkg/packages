@@ -27,13 +27,13 @@ Name:         ddd
 Summary:      GNU Data Display Debugger
 URL:          http://www.gnu.org/software/ddd/
 Vendor:       Dorothea Lütkehaus, Andreas Zeller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Debugging
 License:      GPL
 Version:      3.3.11
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz

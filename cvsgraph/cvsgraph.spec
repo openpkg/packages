@@ -27,13 +27,13 @@ Name:         cvsgraph
 Summary:      CVS Repository Grapher
 URL:          http://www.akhphd.au.dk/~bertho/cvsgraph
 Vendor:       Bertho Stultiens
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
 Version:      1.6.1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz

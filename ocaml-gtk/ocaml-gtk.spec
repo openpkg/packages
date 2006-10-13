@@ -31,13 +31,13 @@ Name:         ocaml-gtk
 Summary:      Gtk/X11 Interface for OCaml
 URL:          http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/
 Vendor:       Jacques Garrigue
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20060221
+Release:      20061013
 
 #   package options
 %option       with_gtk1  yes

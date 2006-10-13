@@ -27,13 +27,13 @@ Name:         svs
 Summary:      Stupid/Silly/Simple Versioning System
 URL:          http://www.ossp.org/pkg/tool/svs/
 Vendor:       The OSSP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      MIT-style
 Version:      1.0.5
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz

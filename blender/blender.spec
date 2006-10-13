@@ -35,13 +35,13 @@ Name:         blender
 Summary:      Modeling/Rendering/Animation Engine
 URL:          http://www.blender.org/
 Vendor:       The Blender Foundation
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20050823
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.blender.org/source/blender-%{V_dist}.tar.bz2

@@ -27,13 +27,13 @@ Name:         wine-msov
 Summary:      Microsoft Office Viewer for WINE
 URL:          http://www.microsoft.com/
 Vendor:       Microsoft
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      Freeware
 Version:      20030814
-Release:      20040203
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.microsoft.com/download/excel2000/Xlviewer/2000/WIN98/EN-US/xlViewer.exe

@@ -27,13 +27,13 @@ Name:         giftoxic
 Summary:      GUI Frontend for giFT Internet File Sharing
 URL:          http://giftoxic.sourceforge.net/
 Vendor:       T. Sauerbeck & F. Catrin L.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.0.10
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/giftoxic/giFToxic-%{version}.tar.gz

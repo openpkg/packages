@@ -27,13 +27,13 @@ Name:         ettercap
 Summary:      Switched Ethernet Capturing Tool
 URL:          http://ettercap.sourceforge.net/
 Vendor:       A. Ornaghi & M. Valleri
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
 Version:      0.7.3
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ettercap/ettercap-NG-%{version}.tar.gz

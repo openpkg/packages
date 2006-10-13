@@ -31,13 +31,13 @@ Name:         webalizer
 Summary:      Graphical Web Statistics Program
 URL:          http://www.mrunix.net/webalizer/
 Vendor:       Bradford L. Barrett
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      GPL
 Version:      %{V_here}
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_dns       no

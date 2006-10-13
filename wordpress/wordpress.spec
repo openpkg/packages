@@ -27,13 +27,13 @@ Name:         wordpress
 Summary:      Weblog Publishing System
 URL:          http://www.wordpress.org/
 Vendor:       R. Boren & M. Mullenweg et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      2.0.4
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         ncftp
 Summary:      Interactive Client for FTP protocol
 URL:          http://www.ncftp.com/
 Vendor:       Mike Gleason
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      3.2.0
-Release:      20060806
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.ncftp.com/ncftp/ncftp-%{version}-src.tar.gz

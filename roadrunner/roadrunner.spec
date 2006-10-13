@@ -27,13 +27,13 @@ Name:         roadrunner
 Summary:      BEEP Protocol Toolkit
 URL:          http://www.beepcore.org/roadrunner.html
 Vendor:       Code Factory
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      OSI
 Version:      0.9.1
-Release:      20060926
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/roadrunner/roadrunner-%{version}.tar.gz

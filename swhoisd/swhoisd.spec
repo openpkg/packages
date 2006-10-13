@@ -27,13 +27,13 @@ Name:         swhoisd
 Summary:      Simple WHOIS Daemon
 URL:          http://dan.drydog.com/swhoisd/
 Vendor:       Dan Anderson
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        WHOIS
 License:      MIT-style
 Version:      3.0.5
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz

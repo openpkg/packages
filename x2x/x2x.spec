@@ -27,13 +27,13 @@ Name:         x2x
 Summary:      X11 to X11 Connection
 URL:          ftp://ftp.digital.com/pub/Digital/SRC/x2x/
 Vendor:       David Chaiken
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      1.27
-Release:      20050530
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.digital.com/pub/Digital/SRC/x2x/x2x-%{version}.tar.gz

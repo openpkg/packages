@@ -33,13 +33,13 @@ Name:         tidy
 Summary:      HTML Tidy
 URL:          http://tidy.sourceforge.net/
 Vendor:       Dave Raggett
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061011
+Release:      20061013
 
 #   package options
 %option       with_perl  no

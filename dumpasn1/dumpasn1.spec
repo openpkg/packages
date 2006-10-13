@@ -27,8 +27,8 @@ Name:         dumpasn1
 Summary:      Abstract Syntax Notation 1 (ASN.1) Format Dumper
 URL:          http://www.cs.auckland.ac.nz/~pgut001/
 Vendor:       Peter Gutmann
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      OpenSource

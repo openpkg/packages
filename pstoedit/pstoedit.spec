@@ -27,13 +27,13 @@ Name:         pstoedit
 Summary:      Postscript to Vector Graphic Format Conversion
 URL:          http://www.pstoedit.net/
 Vendor:       Wolfgang Glunz
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      3.44
-Release:      20060924
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstoedit/pstoedit-%{version}.tar.gz

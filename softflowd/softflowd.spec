@@ -27,13 +27,13 @@ Name:         softflowd
 Summary:      NetFlow-capable Network Traffic Analyser
 URL:          http://www.mindrot.org/softflowd.html
 Vendor:       Damien Miller
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Auditing
 License:      BSD
 Version:      0.9.7
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

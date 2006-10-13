@@ -27,13 +27,13 @@ Name:         dnstracer
 Summary:      DNS Delegation Tracer
 URL:          http://www.mavetju.org/unix/general.php
 Vendor:       Edwin Groothuis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      BSD
 Version:      1.8
-Release:      20060417
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mavetju.org/download/dnstracer-%{version}.tar.gz

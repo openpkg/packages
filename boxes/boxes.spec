@@ -27,13 +27,13 @@ Name:         boxes
 Summary:      Draw Boxes around Text
 URL:          http://boxes.thomasjensen.com/
 Vendor:       Thomas Jensen
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      1.1
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://boxes.thomasjensen.com/download/boxes-%{version}.src.tar.gz

@@ -32,13 +32,13 @@ Name:         xterm
 Summary:      Terminal Emulation for X11
 URL:          http://invisible-island.net/xterm/
 Vendor:       X Consortium, Thomas E. Dickey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20061002
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz

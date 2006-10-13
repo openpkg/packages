@@ -27,13 +27,13 @@ Name:         ccrypt
 Summary:      Cryptography Tool
 URL:          http://www.mathstat.dal.ca/~selinger/ccrypt/
 Vendor:       Peter Selinger
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.7
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.mathstat.dal.ca/~selinger/ccrypt/download/ccrypt-%{version}.tar.gz

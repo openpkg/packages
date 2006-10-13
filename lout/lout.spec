@@ -27,13 +27,13 @@ Name:         lout
 Summary:      The Lout Documentation System
 URL:          http://snark.ptc.spbu.ru/~uwe/lout/
 Vendor:       Jeffrey Kingston
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      3.31
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz

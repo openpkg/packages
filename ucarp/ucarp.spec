@@ -27,13 +27,13 @@ Name:         ucarp
 Summary:      Common Address Redundancy Protocol for Unix
 URL:          http://www.ucarp.org/
 Vendor:       Frank Denis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      Specific
 Version:      1.2
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_fsl  yes

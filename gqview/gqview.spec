@@ -27,13 +27,13 @@ Name:         gqview
 Summary:      Graphics File Browser Utility
 URL:          http://gqview.sourceforge.net/
 Vendor:       John Ellis
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      2.0.1
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz

@@ -27,13 +27,13 @@ Name:         ortp
 Summary:      Open RTP Library
 URL:          http://www.linphone.org/index.php/v2/code_review/ortp
 Vendor:       Simon Morlat
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
 Version:      0.11.0
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz

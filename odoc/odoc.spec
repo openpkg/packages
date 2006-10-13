@@ -27,13 +27,13 @@ Name:         odoc
 Summary:      Extended OpenPKG Documentation Support
 URL:          -
 Vendor:       OpenPKG
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      odoc

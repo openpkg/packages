@@ -31,13 +31,13 @@ Name:         php
 Summary:      Personal HomePage (PHP)
 URL:          http://www.php.net/
 Vendor:       The PHP Project
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20060909
+Release:      20061013
 
 #   package options
 %option       with_bc                   no

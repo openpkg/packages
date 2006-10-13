@@ -31,13 +31,13 @@ Name:         aalib
 Summary:      ASCII Art Graphics Library
 URL:          http://aa-project.sourceforge.net/aalib/
 Vendor:       Jan Hubicka
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20060524
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz

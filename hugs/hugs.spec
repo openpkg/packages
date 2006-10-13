@@ -38,13 +38,13 @@ Name:         hugs
 Summary:      Haskell User's Gofer System (HUGS)
 URL:          http://www.haskell.org/hugs/
 Vendor:       Mark P. Jones et al.
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      %{V_base}.%{V_rel_year}%{V_rel_month_num}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://cvs.haskell.org/Hugs/downloads/%{V_rel_year}-%{V_rel_month_num}/hugs%{V_base}-%{V_rel_month_name}%{V_rel_year}.tar.gz

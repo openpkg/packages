@@ -27,13 +27,13 @@ Name:         cacti
 Summary:      Network Monitoring and Graphing Frontend
 URL:          http://www.cacti.net/
 Vendor:       raXnet
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.6i
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz

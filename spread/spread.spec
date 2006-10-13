@@ -27,13 +27,13 @@ Name:         spread
 Summary:      Group Communication Toolkit
 URL:          http://www.spread.org/
 Vendor:       Spread Concepts LLC & CNDS
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      BSD-style
 Version:      3.17.3
-Release:      20060924
+Release:      20061013
 
 #   package options
 %option       with_perl   no

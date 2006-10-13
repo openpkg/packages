@@ -27,13 +27,13 @@ Name:         cvs2cl
 Summary:      CVS log to GNU ChangeLog conversion utility
 URL:          http://www.red-bean.com/cvs2cl/
 Vendor:       Karl Fogel
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      2.59
-Release:      20050526
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/cvs2cl-%{version}.pl

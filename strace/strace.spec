@@ -27,13 +27,13 @@ Name:         strace
 Summary:      System Call Tracing
 URL:          http://www.liacs.nl/~wichert/strace/
 Vendor:       Rick Sladkey
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
 Version:      4.5.14
-Release:      20060923
+Release:      20061013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2

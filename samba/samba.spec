@@ -27,13 +27,13 @@ Name:         samba
 Summary:      SMB/CIFS Server
 URL:          http://www.samba.org/
 Vendor:       Andrew Tridgell
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.23c
-Release:      20060901
+Release:      20061013
 
 #   package options
 %option       with_pam   no
