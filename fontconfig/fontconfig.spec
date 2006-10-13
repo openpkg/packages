@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.1
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       fontconfig.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, libiconv, freetype, expat
 PreReq:       X11, libiconv, freetype, expat
