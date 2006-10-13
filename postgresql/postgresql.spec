@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.1.4
+%define       V_postgresql      8.1.5
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_pgperl          2.0.2
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20061010
+Release:      20061013
 
 #   package options
 %option       with_server       yes
@@ -195,7 +195,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_pgcluster}" == "yes"
     %setup -q -T -D -a 6
-    cat pgcluster-*-patch |\
+    sed -e '/^diff.*libpq\.rc/,/^diff/d' pgcluster-*-patch |\
     sed -e 's;(char .)\(ptr .= readlen\);\1;' |\
     %{l_patch} -p1
 %endif
