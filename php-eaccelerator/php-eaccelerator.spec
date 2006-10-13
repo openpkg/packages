@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   package options
 %option       with_apache  yes
@@ -91,6 +91,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-php-config=%{l_prefix}/bin/php-config \
         --enable-eaccelerator \
+        --with-eaccelerator-userid=%{l_nusr} \
         --with-eaccelerator-crash-detection \
         --with-eaccelerator-optimizer \
         --with-eaccelerator-encoder \
