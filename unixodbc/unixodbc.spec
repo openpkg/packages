@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      2.2.11
+Version:      2.2.12
 Release:      20061013
 
 #   list of sources
