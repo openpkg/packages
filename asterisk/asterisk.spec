@@ -170,7 +170,8 @@ AutoReqProv:  no
     ( cd asterisk-sounds-%{V_asterisk_sounds}
       %{l_make} %{l_mflags} install \
           DESTDIR=$RPM_BUILD_ROOT \
-          ASTVARLIBDIR=%{l_prefix}/share/asterisk
+          ASTVARLIBDIR=%{l_prefix}/share/asterisk \
+          INSTALL="%{l_shtool} install -c"
     ) || exit $?
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         sounds/*.mp3 $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/mohmp3/
@@ -178,7 +179,8 @@ AutoReqProv:  no
     #   install addon modules
     ( cd app_conference
       %{l_make} %{l_mflags} install \
-          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL="%{l_shtool} install -c"
     ) || exit $?
 
     #   install Perl API
