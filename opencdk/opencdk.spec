@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.5.10
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/opencdk/opencdk-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} $defs" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="`%{l_prefix}/bin/gpg-error-config --libs`" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \

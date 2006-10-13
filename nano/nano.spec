@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061012
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="`pkg-config slang --cflags`" \
     LIBS="`pkg-config slang --libs`" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --datarootdir=%{l_prefix} \
