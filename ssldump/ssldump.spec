@@ -24,16 +24,16 @@
 
 #   package information
 Name:         ssldump
-Summary:      SSL/TLS network protocol analyzer
+Summary:      SSL/TLS Network Protocol Analyzer
 URL:          http://www.rtfm.com/ssldump/
 Vendor:       RTFM, Inc.
 Packager:     OpenPKG
 Distribution: OpenPKG
-Class:        EVAL
+Class:        PLUS
 Group:        SSL
 License:      BSD
 Version:      0.9b3
-Release:      20061011
+Release:      20061013
 
 #   list of sources
 Source0:      http://www.rtfm.com/ssldump/ssldump-%{version}.tar.gz

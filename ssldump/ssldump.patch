@@ -1,6 +1,6 @@
 Index: base/pcap-snoop.c
 --- base/pcap-snoop.c.orig	2002-09-09 23:02:58 +0200
-+++ base/pcap-snoop.c	2004-12-28 10:40:01 +0100
++++ base/pcap-snoop.c	2006-10-12 22:05:05 +0200
 @@ -49,7 +49,7 @@
  
  #include <pcap.h>
@@ -10,3 +10,14 @@ Index: base/pcap-snoop.c
  #ifndef _WIN32
  #include <sys/param.h>
  #endif
+Index: ssl/ssldecode.c
+--- ssl/ssldecode.c.orig	2002-08-17 03:33:17 +0200
++++ ssl/ssldecode.c	2006-10-13 07:39:29 +0200
+@@ -52,6 +52,7 @@
+ #include <openssl/hmac.h>
+ #include <openssl/evp.h>
+ #include <openssl/x509v3.h>
++#include <openssl/md5.h>
+ #endif
+ #include "ssldecode.h"
+ #include "ssl_rec.h"
