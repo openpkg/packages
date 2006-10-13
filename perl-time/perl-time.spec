@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl               5.8.8
 %define       V_time_date          1.16
-%define       V_time_hires         1.91
+%define       V_time_hires         1.92
 %define       V_time_local         1.13
 %define       V_date_manip         5.44
 %define       V_date_calc          5.4
