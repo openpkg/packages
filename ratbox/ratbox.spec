@@ -38,7 +38,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
@@ -55,8 +55,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  openssl, zlib, sqlite
-PreReq:       openssl, zlib, sqlite
+BuildPreReq:  openssl, zlib, sqlite, sqlite::with_v2 = yes
+PreReq:       openssl, zlib, sqlite, sqlite::with_v2 = yes
 AutoReq:      no
 AutoReqProv:  no
 

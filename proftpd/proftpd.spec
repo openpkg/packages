@@ -43,7 +43,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_ifsession  no
@@ -96,8 +96,8 @@ BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
 %endif
 %if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite
-PreReq:       sqlite
+BuildPreReq:  sqlite, sqlite::with_v2 = yes
+PreReq:       sqlite, sqlite::with_v2 = yes
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl

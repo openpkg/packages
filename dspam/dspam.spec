@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.6.8
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  sqlite
-PreReq:       sqlite
+BuildPreReq:  sqlite, sqlite::with_v2 = yes
+PreReq:       sqlite, sqlite::with_v2 = yes
 AutoReq:      no
 AutoReqProv:  no
 
