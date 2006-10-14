@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_v2              yes
@@ -85,6 +85,8 @@ AutoReqProv:  no
         regex     = sqlite-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog sqlite:v2 = {
+        disabled
+        comment   = "rse: SQLite 2.x no longer available for download"
         version   = %{V_v2}
         url       = http://www.sqlite.org/download.html
         regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
