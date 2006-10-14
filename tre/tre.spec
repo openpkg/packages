@@ -29,11 +29,11 @@ URL:          http://laurikari.net/tre/
 Vendor:       Ville Laurikari
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      0.7.4
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_agrep  no
