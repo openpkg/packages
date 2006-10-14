@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      3.6.2
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
@@ -84,6 +84,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/gv \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
