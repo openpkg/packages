@@ -59,7 +59,7 @@ Patch0:       asterisk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, curl, openssl, ncurses, speex
 PreReq:       zlib, curl, openssl, ncurses, speex
