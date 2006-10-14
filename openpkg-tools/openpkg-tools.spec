@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Bootstrapping
 License:      MIT
 Version:      0.8.78
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_bf_master  no
