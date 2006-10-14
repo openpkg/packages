@@ -13,6 +13,17 @@ Index: configure
  SQLITE="libsqlite.so.0"
  SQLITE3="libsqlite3.so.0"
  X11="libX11.so"
+Index: mono/mini/aot-runtime.c
+--- mono/mini/aot-runtime.c.orig	2006-10-12 02:10:21 +0200
++++ mono/mini/aot-runtime.c	2006-10-14 09:07:11 +0200
+@@ -10,6 +10,7 @@
+ 
+ #include "config.h"
+ #include <sys/types.h>
++#include <sys/wait.h>
+ #include <unistd.h>
+ #include <fcntl.h>
+ #include <string.h>
 Index: mono/Makefile.in
 --- mono/Makefile.in.orig	2006-04-01 04:05:44 +0200
 +++ mono/Makefile.in	2006-04-03 08:41:32 +0200

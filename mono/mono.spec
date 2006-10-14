@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.1
-%define       V_minor 17.2
+%define       V_minor 18
 
 #   package information
 Name:         mono
@@ -33,11 +33,11 @@ URL:          http://go-mono.com/
 Vendor:       The Mono Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz
