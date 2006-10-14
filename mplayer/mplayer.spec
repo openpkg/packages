@@ -27,7 +27,7 @@
 %define       V_codecs_essential 20060611
 %define       V_codecs_quicktime 20040704
 %define       V_skin_blue        1.6
-%define       V_extension_live   2006.10.07
+%define       V_extension_live   2006.10.12a
 
 #   package information
 Name:         mplayer
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20061013
+Release:      20061014
 
 #   build options
 %option       with_gui    yes
@@ -94,7 +94,7 @@ AutoReqProv:  no
     prog mplayer:extension_live = {
         version   = %{V_extension_live}
         url       = http://www.live555.com/liveMedia/public/
-        regex     = live\.(200\d\.\d+\.\d+)\.tar\.gz
+        regex     = live\.(200\d\.\d+\.\d+[a-z]?)\.tar\.gz
     }
 
 %prep
