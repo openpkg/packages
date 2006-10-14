@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      0.43
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_fsl  yes
@@ -93,7 +93,7 @@ AutoReqProv:  no
         --without-tcpwrappers \
         --without-readline
     %{l_shtool} subst -e 's; -W[^ ]*;;g' MCONFIG
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
