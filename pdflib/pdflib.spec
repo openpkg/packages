@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_long 7.0.0
+%define       V_long 7.0.0p1
 %define       V_comp 700
 
 #   package information
 Name:         pdflib
 Summary:      Library for Generating PDF Documents
-URL:          http://www.pdflib.de/
+URL:          http://www.pdflib.com/
 Vendor:       PDFlib GmbH
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20061013
+Release:      20061014
 
 #   list of sources
-Source0:      http://www.pdflib.de/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
+Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
 Patch0:       pdflib.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog pdflib = {
         version   = %{version}
-        url       = http://www.pdflib.de/products/pdflib-family/pdflib-lite/
+        url       = http://www.pdflib.com/download/pdflib-family/pdflib-lite/
         regex     = PDFlib-Lite-(__VER__)\.tar\.gz
     }
 

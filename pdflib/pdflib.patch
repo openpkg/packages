@@ -83,3 +83,37 @@ diff -Nau configure.orig configure
  
  
  
+
+Index: libs/tiff/tif_ojpeg.c
+--- libs/tiff/tif_ojpeg.c.orig	2006-10-12 10:24:39 +0200
++++ libs/tiff/tif_ojpeg.c	2006-10-14 11:16:02 +0200
+@@ -141,7 +141,9 @@
+ #undef JPEG_INTERNALS
+ 
+ /* Hack for files produced by Wang Imaging application on Microsoft Windows */
++#if 0
+ extern void jpeg_reset_huff_decode(j_decompress_ptr);
++#endif
+ 
+ /* PDFlib GmbH */
+ #if defined(__ia64__) && defined (__linux__)
+@@ -1110,7 +1112,9 @@
+     "jdshuff.c", if Ken Murchison's lossless-Huffman patch is applied), and we
+     invoke that interface here after decoding each "strip".
+  */
++#if 0
+     if (sp->is_WANG) jpeg_reset_huff_decode(&sp->cinfo.d);
++#endif
+     return 1;
+   }
+ 
+@@ -1209,7 +1213,9 @@
+     "jdshuff.c", if Ken Murchison's lossless-Huffman patch is applied), and we
+     invoke that interface here after decoding each "strip".
+  */
++#if 0
+     if (sp->is_WANG) jpeg_reset_huff_decode(&sp->cinfo.d);
++#endif
+     return 1;
+   }
+ 
