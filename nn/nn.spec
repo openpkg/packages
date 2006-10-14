@@ -37,7 +37,7 @@ Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-%{V_major}/nn-%{version}.tar.Z
@@ -79,6 +79,7 @@ AutoReqProv:  no
         i?86-linux*       ) S="linux";   M="i80386" ;;
         sun4*-sunos5*     ) S="sunos5";  M="sparc"  ;;
         i?86*-sunos5*     ) S="sunos5";  M="i80386" ;;
+        amd64-sunos5*     ) S="sunos5";  M="i80386" ;;
         * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     %{l_shtool} install -c -m 644 \
