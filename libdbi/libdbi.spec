@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_sqlite  yes
@@ -122,10 +122,10 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --with-dbi-incdir=`pwd`/../libdbi-%{V_dbi}/include \
 %if "%{with_sqlite}" == "yes"
-          --with-sqlite \
-          --with-sqlite-dir=%{l_prefix} \
-          --with-sqlite-incdir=%{l_prefix}/include \
-          --with-sqlite-libdir=%{l_prefix}/lib \
+          --with-sqlite3 \
+          --with-sqlite3-dir=%{l_prefix} \
+          --with-sqlite3-incdir=%{l_prefix}/include \
+          --with-sqlite3-libdir=%{l_prefix}/lib \
 %endif
 %if "%{with_mysql}" == "yes"
           --with-mysql \
