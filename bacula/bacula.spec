@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20061013
+Release:      20061014
 
 #   package options
 %option       with_server       yes
@@ -79,8 +79,8 @@ BuildPreReq:  tcpwrappers
 PreReq:       tcpwrappers
 %endif
 %if "%{with_db_sqlite}" == "yes"
-BuildPreReq:  sqlite
-PreReq:       sqlite
+BuildPreReq:  sqlite, sqlite::with_v2 = yes
+PreReq:       sqlite, sqlite::with_v2 = yes
 %endif
 %if "%{with_db_mysql}" == "yes"
 BuildPreReq:  mysql
