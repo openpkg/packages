@@ -31,7 +31,7 @@
 %define       V_net_server            0.94
 %define       V_net_ext               1.011
 %define       V_libnet                1.19
-%define       V_net_netmask           1.9013
+%define       V_net_netmask           1.9014
 %define       V_net_ftp_common        5.32
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.16
