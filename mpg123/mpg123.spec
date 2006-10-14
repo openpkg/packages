@@ -33,11 +33,11 @@ URL:          http://www.mpg123.org/
 Vendor:       Michael Hipp
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061014
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2
