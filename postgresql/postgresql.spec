@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20061013
+Release:      20061015
 
 #   package options
 %option       with_server       yes
@@ -181,8 +181,14 @@ AutoReqProv:  no
                 -e 's;strerror_r(err, buf, sizeof(buf));strerror(err);g' \
                 libpqxx-%{V_libpqxx}/src/largeobject.cxx \
                 libpqxx-%{V_libpqxx}/configure
+            %{l_shtool} subst \
+                -e 's;\(strerror(err) ==\) -1;\1 (char *)-1;' \
+                libpqxx-%{V_libpqxx}/src/largeobject.cxx
             ;;
     esac
+    %{l_shtool} subst \
+        -e 's;^function \(add_compiler_opts() {\);\1;' \
+        libpqxx-%{V_libpqxx}/configure
 %endif
 %if "%{with_perl}" == "yes"
     %setup -q -T -D -a 3
