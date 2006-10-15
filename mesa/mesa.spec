@@ -32,15 +32,16 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XWindow
 License:      LGPL
-Version:      6.4.2
-Release:      20061013
+Version:      6.5
+Release:      20061015
 
 #   package options
 %option       with_demos  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
-Source1:      http://switch.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
+Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
+Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaGLUT-%{version}.tar.bz2
+Source2:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
 Patch0:       mesa.patch
 Patch1:       mesa.patch.demos
 
@@ -59,36 +60,43 @@ AutoReqProv:  no
     Silicon Graphics, Inc. (SGI).
 
 %track
-    prog mesa:MesaDemos = {
-        version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaDemos-(6\.[02468]\.\d+)\.tar\.bz2
-    }
     prog mesa:MesaLib = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaLib-(6\.[02468]\.\d+)\.tar\.bz2
+        regex     = MesaLib-(6\.\d+)\.tar\.bz2
+    }
+    prog mesa:MesaGLUT = {
+        version   = %{version}
+        url       = http://prdownloads.sourceforge.net/mesa3d/
+        regex     = MesaGLUT-(6\.\d+)\.tar\.bz2
+    }
+    prog mesa:MesaDemos = {
+        version   = %{version}
+        url       = http://prdownloads.sourceforge.net/mesa3d/
+        regex     = MesaDemos-(6\.\d+)\.tar\.bz2
     }
 
 %prep
     %setup -q -n Mesa-%{version}
+    %setup -q -n Mesa-%{version} -T -D -b 1
     %patch -p0
 %if "%{with_demos}" == "yes"
-    %setup -q -n Mesa-%{version} -T -D -b 1
+    %setup -q -n Mesa-%{version} -T -D -b 2
+    chmod 644 progs/demos/glslnoise.c
     %patch -p0 -P 1
-    files=`find . -type f -exec grep "\"\.\.\/images" {} \; -print | grep "^\.\/"`
-    %{l_shtool} subst \
-        -e 's;"\.\./images;"%{l_prefix}/lib/mesa/images;g' \
-        $files
 %endif
+    %{l_shtool} subst \
+        -e "s;@l_x11bindir@;`%{l_rc} --query x11_bindir`;g" \
+        configs/default
 
 %build
     case "%{l_platform -t}" in
-        *-freebsd*   ) plat="freebsd"         ;;
-        *-netbsd*    ) plat="netbsd"          ;;
-        *-linux*     ) plat="linux"           ;;
-        i?86*-sunos* ) plat="solaris-x86-gcc" ;;
-        sun*-sunos*  ) plat="sunos5-gcc"      ;;
+        *-freebsd*   ) plat="freebsd"          ;;
+        *-netbsd*    ) plat="netbsd"           ;;
+        i?86*-linux* ) plat="linux-x86-static" ;;
+        *-linux*     ) plat="linux-static"     ;;
+        i?86*-sunos* ) plat="solaris-x86-gcc"  ;;
+        *-sunos*     ) plat="sunos5-gcc"       ;;
         * ) echo "platform %{l_platform -t} not supported" 2>&1; exit 1; ;;
     esac
     CC="%{l_cc}" \
