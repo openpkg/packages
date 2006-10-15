@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      0.7.7
-Release:      20061013
+Release:      20061015
 
 #   package options
 %option       with_mico    yes
@@ -72,6 +72,9 @@ AutoReqProv:  no
 %prep
     %setup -q -n as-gui-%{version}
     cp %{l_shtool} .
+    %{l_shtool} subst \
+        -e 's;\($(IDL) --c++-suffix=cpp\) \($<\);\1 --use-quotes \2;' \
+        Makefile.in
 
 %build
     CC="%{l_cc}" \

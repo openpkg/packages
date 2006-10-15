@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      2.0.6
-Release:      20061013
+Release:      20061015
 
 #   package options
 %option       with_shtoolize  yes
@@ -55,10 +55,10 @@ AutoReqProv:  no
 %description
     GNU shtool is a compilation of small but very stable and portable
     shell scripts into a single shell tool. All ingredients were in
-    successful use over many years in var- ious free software projects.
+    successful use over many years in various free software projects.
     The compiled shtool script is intended to be used inside the source
     tree of those free software packages. There it can take over
-    various (usu- ally non-portable) tasks related to the building and
+    various (usually non-portable) tasks related to the building and
     installation of such packages.
 
 %track
