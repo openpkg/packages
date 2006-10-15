@@ -40,7 +40,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20061014
+Release:      20061015
 
 #   package options
 %option       with_zaptel  no
@@ -253,6 +253,7 @@ AutoReqProv:  no
     [ $1 -eq 0 ] || exit 0
     %{l_rc} asterisk stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/log/*       >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/log/cdr-*/* >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/run/*       >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/spool/*/*   >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/spool/astdb >/dev/null 2>&1 || true
