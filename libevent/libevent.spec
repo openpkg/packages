@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      1.2
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz

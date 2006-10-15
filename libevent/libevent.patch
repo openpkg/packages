@@ -1,6 +1,32 @@
+Index: event.h
+--- event.h.orig	2005-12-06 04:16:01.000000000 +0100
++++ event.h	2006-10-15 12:40:36.125816239 +0200
+@@ -76,6 +76,22 @@
+ }
+ #endif /* !RB_ENTRY */
+ 
++/* provide fallbacks for unportable use of u_int*_t declarations */
++#if !defined(__FreeBSD__) && !defined(__linux__)
++#ifndef u_int64_t
++#define u_int64_t unsigned long long
++#endif
++#ifndef u_int32_t
++#define u_int32_t unsigned int
++#endif
++#ifndef u_int16_t
++#define u_int16_t unsigned short
++#endif
++#ifndef u_int6_t
++#define u_int8_t unsigned char
++#endif
++#endif
++
+ struct event_base;
+ struct event {
+ 	TAILQ_ENTRY (event) ev_next;
 Index: event_tagging.c
 --- event_tagging.c.orig	2005-09-09 09:03:32.000000000 +0200
-+++ event_tagging.c	2006-10-09 10:25:08.161143399 +0200
++++ event_tagging.c	2006-10-15 12:39:09.171109180 +0200
 @@ -39,7 +39,7 @@
  #include <sys/time.h>
  #endif
