@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20061013
+Release:      20061015
 
 #   package options
 %option       with_threads  yes
@@ -104,7 +104,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;freetype2/freetype/;freetype/;g' \
         -e 's;freetype2;freetype;g' \
-        -e "s;-lfontconfig;`%{l_prefix}/bin/pkg-config --libs fontconfig`;" \
+        -e "s;-lfontconfig;`%{l_prefix}/bin/pkg-config --libs-only-l fontconfig`;" \
         config.tests/x11/xfreetype.test
 
     #   repair nonstandard posix thread test macro usage
