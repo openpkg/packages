@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      0.43
-Release:      20061013
+Version:      0.44
+Release:      20061015
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl-xml
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib2, gtk2, gtkmm, xft, gc, libsigcxx
-PreReq:       glib2, gtk2, gtkmm, xft, gc, libsigcxx
+BuildPreReq:  glib2, gtk2, gtkmm, xft, gc, libsigcxx, libxslt, popt
+PreReq:       glib2, gtk2, gtkmm, xft, gc, libsigcxx, libxslt, popt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,6 +74,16 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^LIBS="-lgc -lpthread -ldl $LIBS";LIBS="-lgc $LIBS";' \
         configure
+    %{l_shtool} subst \
+        -e 's;ieefp.h;ieeefp.h;g' \
+        src/display/bezier-utils.cpp
+    case "%{l_platform -t}" in
+        *-freebsd* )
+            %{l_shtool} subst \
+                -e 's;(int)log2(engine.getMultiScanNrColors())+2;4;g' \
+                src/trace/potrace/inkscape-potrace.cpp
+            ;;
+    esac
 
 %build
     CC="%{l_cc}" \
