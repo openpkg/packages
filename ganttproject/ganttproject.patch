@@ -1,15 +1,17 @@
 Index: ganttproject.sh
---- ganttproject.sh.orig	2006-02-06 17:31:40 +0100
-+++ ganttproject.sh	2006-03-10 11:18:39 +0100
-@@ -1,25 +1,7 @@
- #!/bin/sh
+--- ganttproject.sh.orig	2006-06-05 21:19:05 +0200
++++ ganttproject.sh	2006-08-06 10:45:39 +0200
+@@ -1,27 +1,7 @@
+ #!/bin/bash
 -
 -GP_HOME=.
+-COMMAND_PATH=`echo ${0} | sed -e "s/\(.*\)\/.*$/\1/g"`
+-cd ${COMMAND_PATH}
 -
 +GP_HOME=@l_prefix@/libexec/ganttproject
  LOCAL_CLASSPATH=$GP_HOME/eclipsito.jar
 -
--CONFIGURATION_FILE=$GP_HOME/ganttproject-eclipsito-config.xml
+-CONFIGURATION_FILE=ganttproject-eclipsito-config.xml
 +CONFIGURATION_FILE=@l_prefix@/etc/ganttproject/ganttproject-eclipsito-config.xml
  BOOT_CLASS=org.bardsoftware.eclipsito.Boot
 -

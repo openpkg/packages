@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
-Version:      2.0
-Release:      20061013
+Version:      2.0.2
+Release:      20061015
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
@@ -77,16 +77,17 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
     cp -rp eclipsito.jar plugins \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/
-    %{l_shtool} install -c -m 644 \
-        ganttproject-eclipsito-config.xml \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/ganttproject/
+    touch $RPM_BUILD_ROOT%{l_prefix}/etc/ganttproject/ganttproject-eclipsito-config.xml
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;/bin/bash;%{l_bash};' \
         ganttproject.sh \
         $RPM_BUILD_ROOT%{l_prefix}/bin/ganttproject
     %{l_shtool} install -c -m 644 \
         %{SOURCE gan2svg.xsl} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/ganttproject/*'
 
 %files -f files
 
