@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061014
+Release:      20061015
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz

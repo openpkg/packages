@@ -47,7 +47,7 @@ Index: mono/mini/mini-x86.c
 +union IEEEd2bits {
 +    double d;
 +    struct {
-+#if _BYTE_ORDER == _LITTLE_ENDIAN
++#if _BYTE_ORDER == G_LITTLE_ENDIAN
 +	unsigned int    manl    :32;
 +	unsigned int    manh    :20;
 +	unsigned int    exp     :11;
