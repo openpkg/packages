@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
@@ -71,6 +71,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %{l_shtool} subst \
+        -e 's;^\(gladeincludedir = \$(includedir)\)/.*\(/glade\)$;\1\2;' \
+        glade/Makefile.in
 
 %build
     CC="%{l_cc}" \
