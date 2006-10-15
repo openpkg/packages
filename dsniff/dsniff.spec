@@ -49,7 +49,7 @@ Class:        EVAL
 Group:        Capturing
 License:      BSD-style
 Version:      %{V_dsniff}
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      http://www.monkey.org/~dugsong/dsniff/dsniff-%{V_dsniff}.tar.gz
@@ -112,6 +112,10 @@ AutoReqProv:  no
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags -O}
     ) || exit $?
+    libs=""
+    case "%{l_platform -t}" in
+        *-sunos* ) libs="-lrt" ;;
+    esac
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CFLAGS="$CFLAGS -I`pwd`/Libnet-%{V_libnet}/include"
@@ -122,9 +126,11 @@ AutoReqProv:  no
     LDFLAGS="-L`pwd`/Libnet-%{V_libnet}/lib"
     LDFLAGS="$LDFLAGS -L`pwd`/libnids-%{V_libnids}/src"
     LDFLAGS="$LDFLAGS %{l_ldflags}"
+    LIBS="$libs"
     export CC
     export CFLAGS
     export LDFLAGS
+    export LIBS
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/share/dsniff \
