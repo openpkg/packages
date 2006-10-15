@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      0.0.18
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
@@ -41,8 +41,10 @@ Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, libxslt, docbook, getopt, mktemp
-PreReq:       OpenPKG, openpkg >= 20040130, libxml, libxslt, docbook, getopt, mktemp
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libxml, libxslt, tetex, docbook, getopt, mktemp
+PreReq:       libxml, libxslt, tetex, docbook, getopt, mktemp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,8 +67,11 @@ AutoReqProv:  no
         -e 's;/bin/bash;@BASH@;g' \
         xmlto.in
     %{l_shtool} subst \
-        -e 's;/usr/bin/\([a-z]*\);`which \1`;g' \
+        -e 's;/usr/bin/\([a-z0-9\-\.]*\);`which \1`;g' \
         format/docbook/txt
+    %{l_shtool} subst \
+        -e 's;sh \("\$(dirname "\$0")\);%{l_bash} \1;g' \
+        format/docbook/dvi format/docbook/pdf format/docbook/ps
     %{l_shtool} subst \
         -e 's;bash ;$(BASH) ;g' \
         Makefile.in
