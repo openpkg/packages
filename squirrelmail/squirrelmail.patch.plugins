@@ -2,7 +2,7 @@ Index: etc/squirrelmail/config.php
 diff -Nau etc/squirrelmail/config.php.orig etc/squirrelmail/config.php
 --- etc/squirrelmail/config.php.orig	2005-03-16 13:02:25 +0100
 +++ etc/squirrelmail/config.php	2005-03-16 12:31:51 +0100
-@@ -89,6 +89,18 @@
+@@ -89,6 +89,19 @@
  $plugins[13] = 'squirrel_logger';
  $plugins[14] = 'translate';
  
@@ -17,6 +17,7 @@ diff -Nau etc/squirrelmail/config.php.orig etc/squirrelmail/config.php
 +$plugins[23] = 'show_user_and_ip';
 +$plugins[24] = 'smallcal';
 +$plugins[25] = 'vkeyboard';
++$plugins[26] = 'username';
 +
  /* NOP, for patch line placeholder (avoids fuzz) */
  $theme_css = '';
