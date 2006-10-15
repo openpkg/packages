@@ -33,11 +33,11 @@ URL:          http://www.inner.net/~cmetz/opie
 Vendor:       Craig Metz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Cryptography
 License:      INL3
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      http://www.inner.net/pub/opie/test/opie-%{V_major}-test%{V_minor}.tar.gz
