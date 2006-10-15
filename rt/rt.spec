@@ -27,12 +27,12 @@
 #   package versions
 %define       V_rt                         3.4.5
 %define       V_log_dispatch               2.13
-%define       V_html_mason                 1.33
+%define       V_html_mason                 1.34
 %define       V_mldbm                      2.01
 %define       V_html_format                2.04
 %define       V_html_scrubber              0.08
 %define       V_module_version             1.02
-%define       V_cache_simple_timedexpiry   0.23
+%define       V_cache_simple_timedexpiry   0.26
 
 #   package information
 Name:         rt
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20061013
+Release:      20061015
 
 #   package options
 %option       with_color_primary   336699
