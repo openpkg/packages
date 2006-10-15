@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      2.4.1
-Release:      20061013
+Release:      20061015
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/abiword/abiword-%{version}.tar.gz
@@ -53,12 +53,12 @@ Patch0:       abiword.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-BuildPreReq:  glib2, glib2::with_threads = yes, expat
-BuildPreReq:  fontconfig, fribidi, jpeg, libiconv
-BuildPreReq:  libglade, popt, png, xft, libxml, zlib, cairo
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  glib2, glib2::with_threads = yes, expat
 PreReq:       glib2, glib2::with_threads = yes, expat
+BuildPreReq:  fontconfig, fribidi, jpeg, libiconv
 PreReq:       fontconfig, fribidi, jpeg, libiconv
+BuildPreReq:  libglade, popt, png, xft, libxml, zlib, cairo
 PreReq:       libglade, popt, png, xft, libxml, zlib, cairo
 AutoReq:      no
 AutoReqProv:  no

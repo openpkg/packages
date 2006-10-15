@@ -107,3 +107,15 @@ Index: abi/src/af/util/xp/ut_uuid.cpp
          }
          s_bInitDone = bRet;
      }
+Index: abi/src/wp/impexp/xp/ie_mailmerge.h
+--- abi/src/wp/impexp/xp/ie_mailmerge.h.orig	2005-11-18 16:11:18 +0100
++++ abi/src/wp/impexp/xp/ie_mailmerge.h	2005-11-18 16:12:08 +0100
+@@ -28,6 +28,8 @@
+ typedef UT_sint32 IEMergeType;
+ #define IEMT_Unknown ((IEMergeType)-1)
+ 
++class IE_MailMerge; // forward to 'friend' construct in IE_MergeSniffer
++
+ class ABI_EXPORT IE_MergeSniffer : public UT_AbiObject
+ {
+   friend class IE_MailMerge;
