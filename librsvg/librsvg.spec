@@ -33,11 +33,11 @@ URL:          http://librsvg.sourceforge.net/
 Vendor:       The GNOME Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, gtk2, pango, popt
-PreReq:       libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, gtk2, pango, popt
+BuildPreReq:  libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, pango, popt, gdk-pixbuf
+PreReq:       libxml, cairo, libcroco, libgsf, glib2 >= 2.11.0, pango, popt, gdk-pixbuf
 AutoReq:      no
 AutoReqProv:  no
 
