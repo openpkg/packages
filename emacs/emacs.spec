@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_x11       no
@@ -50,7 +50,7 @@ Release:      20061013
 %option       with_leim      no
 
 #   package option dependencies
-%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes"
+%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes" || "%{with_xaw3d}" == "yes"
 %undefine     with_x11
 %define       with_x11       yes
 %endif
