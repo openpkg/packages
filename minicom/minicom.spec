@@ -23,9 +23,8 @@
 ##
 
 #   package version
-%define       V_major  2.2
-%define       V_minor  rc2
-%define       V_subdir 1721
+%define       V_dist   2.2
+%define       V_subdir 1806
 
 #   package information
 Name:         minicom
@@ -37,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Communication
 License:      BSD
-Version:      %{V_major}%{V_minor}
+Version:      %{V_dist}
 Release:      20061016
 
 #   list of sources
-Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_major}-%{V_minor}.tar.gz
+Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
 Patch0:       minicom.patch
 
 #   build information
@@ -61,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog minicom = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{V_dist}
         url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
         regex     = minicom-(__VER__)\.tar\.gz
     }
@@ -72,7 +71,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n minicom-%{V_major}-%{V_minor}
+    %setup -q
     %patch -p0
     %{l_shtool} subst \
         -e 's;wprintf;minicom_wprintf;g' \
