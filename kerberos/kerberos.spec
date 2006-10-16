@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_fsl  yes
@@ -88,13 +88,14 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's/if test "$enable_static" = yes; then/if false; then/' \
         -e 's/if test "$enable_shared" != yes; then/if false; then/' \
+        -e 's/if test "$enable_static" = no && test "$krb5_force_static" != yes; then/if false; then/' \
         `find . -name configure -type f -print`
     %{l_shtool} subst \
         -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
         -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
         -e 's;DEFAULT_KDC_PROFILE."@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
-        src/include/krb5/stock/osconf.h
+        src/include/stock/osconf.h
     %{l_shtool} subst \
         -e 's;/etc/krb5\.keytab;%{l_prefix}/etc/kerberos/krb5.keytab;' \
         src/kadmin/cli/k5srvutil.sh \
@@ -116,6 +117,10 @@ AutoReqProv:  no
         --without-krb4 \
         --enable-static \
         --disable-shared
+    %{l_shtool} subst \
+        -e 's;^\(OBJLISTS *= *OBJS.SH\);\1 OBJS.ST;' \
+        -e 's;^\(LIBINSTLIST\) *=.*$;\1=install-static;' \
+        `find plugins/kdb/db2/ -name Makefile`
     %{l_make} %{l_mflags}
 
 %install

@@ -90,3 +90,18 @@ Index: src/plugins/kdb/db2/configure
  build_dynobj=yes
  ac_reltopdir="../../.."
  if test ! -r "$srcdir/../../../aclocal.m4"; then
+Index: src/plugins/kdb/db2/Makefile.in
+--- src/plugins/kdb/db2/Makefile.in.orig	2006-08-24 02:14:09 +0200
++++ src/plugins/kdb/db2/Makefile.in	2006-10-16 09:00:47 +0200
+@@ -64,7 +64,10 @@
+ 	pol_xdr.o \
+ 	db2_exp.o
+ 
+-all-unix:: $(LIBBASE)$(SO_EXT)
++install-static:
++db2.a: OBJS.ST
++
++all-unix:: $(LIBBASE).a
+ install-unix:: install-libs
+ clean-unix:: clean-libs clean-libobjs
+ 
