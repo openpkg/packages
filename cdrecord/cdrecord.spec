@@ -29,11 +29,11 @@ URL:          http://www.fokus.fhg.de/research/cc/glone/employees/joerg.schillin
 Vendor:       Joerg Schilling
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      2.01
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/cdrecord/cdrtools-%{version}.tar.gz
