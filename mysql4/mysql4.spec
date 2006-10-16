@@ -35,11 +35,11 @@ URL:          http://www.mysql.com/products/mysql/
 Vendor:       MySQL AB
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_server    yes
