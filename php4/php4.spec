@@ -33,11 +33,11 @@ URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_bc                   no
