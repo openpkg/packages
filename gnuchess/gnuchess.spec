@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/chess
 Vendor:       Chua Kong-Sian
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Games
 License:      GPL
 Version:      5.07
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/chess/gnuchess-%{version}.tar.gz
