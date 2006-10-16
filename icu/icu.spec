@@ -22,21 +22,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  3.6
+%define       V_dist  3_6
+
 #   package information
 Name:         icu
 Summary:      International Components for Unicode
-URL:          http://ibm.com/software/globalization/icu
+URL:          http://icu.sourceforge.net/
 Vendor:       IBM
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
-Version:      3.4.1
-Release:      20061013
+Version:      %{V_opkg}
+Release:      20061016
 
 #   list of sources
-Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{version}/icu-%{version}.tgz
+Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{V_opkg}/icu4c-%{V_dist}-src.tgz
 Patch0:       icu.patch
 
 #   build information
@@ -58,8 +62,8 @@ AutoReqProv:  no
 %track
     prog icu = {
         version   = %{version}
-        url       = http://www-306.ibm.com/software/globalization/icu/downloads.jsp
-        regex     = icu-(__VER__)\.tgz
+        url       = http://icu.sourceforge.net/download/
+        regex     = >ICU\s+(__VER__)<
     }
 
 %prep
