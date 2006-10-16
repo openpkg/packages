@@ -29,11 +29,11 @@ URL:          http://pangopdf.sourceforge.net/
 Vendor:       Tony Graham
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.3
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
