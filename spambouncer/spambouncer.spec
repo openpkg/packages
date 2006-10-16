@@ -29,11 +29,11 @@ URL:          http://www.spambouncer.org/
 Vendor:       Catherine A. Hampton
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.0.20050624
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/sb-%{version}.tar.gz
