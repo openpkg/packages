@@ -29,11 +29,11 @@ URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        JUNK
 Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      kde.sh

@@ -33,11 +33,11 @@ URL:          http://www.kde.org/
 Vendor:       KDE Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        JUNK
 Group:        XWindow
 License:      GPL
 Version:      %{V_base}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/stable/%{V_kde}/src/kdebase-%{V_base}.tar.bz2
