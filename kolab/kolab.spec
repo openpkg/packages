@@ -34,11 +34,11 @@ URL:          http://kolab.kde.org/
 Vendor:       Erfrakon, Intevation, Code Fusion
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      20041215
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_genuine   no
