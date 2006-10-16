@@ -24,24 +24,24 @@
 
 #   package versions
 %define       V_rpm_class  4.4.x
-%define       V_rpm        4.4.6
-%define       V_popt       1.10.6
+%define       V_rpm        4.4.7
+%define       V_popt       1.10.7
 
 #   package information
 Name:         popt
 Summary:      Option Parsing Library
 URL:          ftp://jbj.org/pub/
-Vendor:       Eric Troja
+Vendor:       Eric Troja, Jeff Johnson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      %{V_popt}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
-Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz
+Source0:      ftp://jbj.org/pub/rpm-%{V_rpm_class}/popt-%{V_popt}.tar.gz
 Source1:      popt.pc
 Patch0:       popt.patch
 
@@ -61,14 +61,19 @@ AutoReqProv:  no
     functions for parsing strings into argv[] style arrays, etc.
 
 %track
-    prog popt = {
+    prog popt:rpm = {
         version   = %{V_rpm}
         url       = ftp://jbj.org/pub/rpm-%{V_rpm_class}/
         regex     = rpm-(__VER__)\.tar\.gz
     }
+    prog popt:popt = {
+        version   = %{V_popt}
+        url       = ftp://jbj.org/pub/rpm-%{V_rpm_class}/
+        regex     = popt-(__VER__)\.tar\.gz
+    }
 
 %prep
-    %setup -q -n rpm-%{V_rpm}/popt
+    %setup -q
     %patch -p0
 
 %build
