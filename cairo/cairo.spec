@@ -29,11 +29,11 @@ URL:          http://cairographics.org/
 Vendor:       Carl Worth & Keith Packard
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.2.4
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_pdf   yes

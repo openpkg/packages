@@ -36,11 +36,11 @@ URL:          http://www.gtk.org/
 Vendor:       The Gtk Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz

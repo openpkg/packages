@@ -29,11 +29,11 @@ URL:          http://www.trolltech.com/products/qt/x11.html
 Vendor:       TrollTech AS
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20061015
+Release:      20061016
 
 #   package options
 %option       with_threads  yes

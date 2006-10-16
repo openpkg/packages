@@ -29,11 +29,11 @@ URL:          http://fontconfig.org/
 Vendor:       Freedesktop Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      2.1.6
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2

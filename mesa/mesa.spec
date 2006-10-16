@@ -29,11 +29,11 @@ URL:          http://www.mesa3d.org/
 Vendor:       Brian Paul
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      6.5
-Release:      20061015
+Release:      20061016
 
 #   package options
 %option       with_demos  no
