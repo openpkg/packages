@@ -26,7 +26,7 @@
 %define       V_api_c   0.6
 %define       V_api_pl1 1.07
 %define       V_api_pl2 0.01
-%define       V_api_js  20060510
+%define       V_api_js  20061005
 %define       V_draft   01
 
 #   package information
@@ -39,8 +39,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      Open Source
-Version:      20060629
-Release:      20061013
+Version:      20061016
+Release:      20061016
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz

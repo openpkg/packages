@@ -1,7 +1,7 @@
 Index: json.js
---- json.js.orig	2006-06-29 08:25:57 +0200
-+++ json.js	2006-06-29 08:36:15 +0200
-@@ -4,22 +4,28 @@
+--- json.js.orig	2006-10-16 08:16:54 +0200
++++ json.js	2006-10-16 08:20:19 +0200
+@@ -4,16 +4,19 @@
  
      This file adds these methods to JavaScript:
  
@@ -21,23 +21,21 @@ Index: json.js
          string.parseJSON()
  
              This method parses a JSON text to produce an object or
-             array. It will return false if there is an error.
+@@ -23,7 +26,8 @@
+     JavaScript Programming Language in the Fourth Edition of the
+     ECMAScript standard.
  */
 -(function () {
-+
 +var JSON = {};
-+
 +JSON.encode = function (obj) {
      var m = {
              '\b': '\\b',
              '\t': '\\t',
-@@ -99,22 +105,28 @@
+@@ -103,21 +107,22 @@
                  return '"' + x + '"';
              }
          };
-+    return s.object(obj);
-+};
- 
+-
 -    Object.prototype.toJSONString = function () {
 -        return s.object(this);
 -    };
@@ -48,27 +46,24 @@ Index: json.js
 -})();
 -
 -String.prototype.parseJSON = function () {
++    return s.object(obj);
++};
 +JSON.decode = function (str) {
      try {
-         return !(/[^,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t]/.test(
--                this.replace(/"(\\.|[^"\\])*"/g, ''))) &&
+-        return (/^("(\\.|[^"\\\n\r])*?"|[,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t])+?$/.test(this)) &&
 -            eval('(' + this + ')');
-+                str.replace(/"(\\.|[^"\\])*"/g, ''))) &&
++        return (/^("(\\.|[^"\\\n\r])*?"|[,:{}\[\]0-9.\-+Eaeflnr-u \n\r\t])+?$/.test(str)) &&
 +            eval('(' + str + ')');
      } catch (e) {
          return false;
      }
  };
-+
 +String.prototype.parseJSON = function () {
 +    return JSON.decode(this);
 +};
-+
 +Object.prototype.toJSONString = function () {
 +    return JSON.encode(this);
 +};
-+
 +Array.prototype.toJSONString = function () {
 +    return JSON.encode(this);
 +};
-+
