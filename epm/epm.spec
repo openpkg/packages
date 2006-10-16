@@ -29,11 +29,11 @@ URL:          http://www.easysw.com/epm/
 Vendor:       Easy Software Products
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      4.0
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.easysw.com/pub/epm/%{version}/epm-%{version}-source.tar.bz2
