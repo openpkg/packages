@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Network
 License:      BSD-style
-Version:      4.2.2p3
-Release:      20061013
+Version:      4.2.2p4
+Release:      20061016
 
 #   package options
 %option       with_fsl     yes
