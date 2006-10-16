@@ -36,11 +36,11 @@ URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_gtk1          yes
