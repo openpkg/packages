@@ -29,11 +29,11 @@ URL:          http://www.trilon.com/xv/
 Vendor:       John Bradley
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      XV
 Version:      3.10a
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz

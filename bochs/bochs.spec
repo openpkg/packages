@@ -29,11 +29,11 @@ URL:          http://bochs.sourceforge.net/
 Vendor:       Kevin Lawton
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Emulator
 License:      LGPL
 Version:      2.2.6
-Release:      20061014
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bochs/bochs-%{version}.tar.gz
