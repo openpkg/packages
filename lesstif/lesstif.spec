@@ -29,11 +29,11 @@ URL:          http://www.lesstif.org/
 Vendor:       Chris Toshok
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      0.95.0
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
