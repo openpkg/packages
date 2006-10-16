@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/inetutils/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.4.2
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_legacy  no

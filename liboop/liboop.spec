@@ -29,11 +29,11 @@ URL:          http://www.liboop.org/
 Vendor:       Dan Egnor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      1.0
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://www.nongnu.org/ruli/
 Vendor:       Everton da Silva Marques
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      0.36
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/ruli/ruli_%{version}.orig.tar.gz
