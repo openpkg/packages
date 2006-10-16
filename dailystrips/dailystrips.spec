@@ -29,11 +29,11 @@ URL:          http://dailystrips.sourceforge.net/
 Vendor:       Andrew Medico
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.0.28
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/dailystrips/dailystrips-%{version}.tar.gz
