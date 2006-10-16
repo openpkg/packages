@@ -39,18 +39,18 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061016
 
 #   package options
-%option       with_server    yes
-%option       with_bdb       yes
-%option       with_innodb    yes
-%option       with_archive   yes
-%option       with_csv       yes
-%option       with_blackhole yes
-%option       with_ndb       no
-%option       with_ssl       no
-%option       with_embedded  no
+%option       with_server      yes
+%option       with_bdb         yes
+%option       with_innobase    yes
+%option       with_archive     no
+%option       with_blackhole   no
+%option       with_federated   no
+%option       with_ndbcluster  no
+%option       with_ssl         no
+%option       with_embedded    no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -75,11 +75,12 @@ AutoReqProv:  no
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
-    which is controlled through Structured Query Language (SQL) operating in
-    full multi-threading mode. The main goals of MySQL are speed, robustness
-    and ease of use. MySQL was originally developed because of the need for
-    a SQL server that could handle very big databases with magnitude higher
-    speed than what any database vendor could offer.
+    which is controlled through Structured Query Language (SQL)
+    operating in full multi-threading mode. The main goals of MySQL are
+    speed, robustness and ease of use. MySQL was originally developed
+    because of the need for a SQL server that could handle very big
+    databases with magnitude higher speed than what any database vendor
+    could offer.
 
 %track
     prog mysql = {
@@ -122,38 +123,51 @@ AutoReqProv:  no
         --with-comment="%{l_openpkg_release}" \
 %if "%{with_server}" != "yes"
         --without-server \
-%endif
+%else
+        --with-server \
+        --with-csv-storage-engine \
 %if "%{with_bdb}" == "yes"
         --with-berkeley-db \
+%else
+        --without-berkeley-db \
 %endif
-%if "%{with_innodb}" == "no"
-        --without-innodb \
+%if "%{with_innobase}" == "yes"
+        --with-innobase \
+%else
+        --without-innobase \
 %endif
 %if "%{with_archive}" == "yes"
         --with-archive-storage-engine \
-%endif
-%if "%{with_csv}" == "yes"
-        --with-csv-storage-engine \
+%else
+        --without-archive-storage-engine \
 %endif
 %if "%{with_blackhole}" == "yes"
         --with-blackhole-storage-engine \
+%else
+        --without-blackhole-storage-engine \
+%endif
+%if "%{with_federated}" == "yes"
+        --with-federated-storage-engine \
+%else
+        --without-federated-storage-engine \
+%endif
+%if "%{with_ndbcluster}" == "yes"
+        --with-ndbcluster \
+        --with-ndb-shm \
+%else
+        --without-ndbcluster \
+%endif
 %endif
 %if "%{with_ssl}" == "yes"
         --with-openssl \
         --with-openssl-includes=%{l_prefix}/include \
         --with-openssl-libs=%{l_prefix}/lib \
 %endif
-%if "%{with_ndb}" == "yes"
-        --with-ndbcluster \
-        --with-ndb-shm \
-%endif
 %if "%{with_embedded}" == "yes"
         --with-embedded-server \
 %endif
         --without-readline \
         --without-libedit \
-        --with-vio \
-        --with-named-z-libs=no \
         --with-big-tables \
         --with-low-memory \
         --disable-shared \
@@ -190,28 +204,19 @@ AutoReqProv:  no
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/mysql/* 2>/dev/null || true
 
-    #   determine default parameters
-%if "%{with_bdb}" == "yes"
-    l_mysql_bdb_cache_size=8M
-    l_mysql_bdb_log_buffer_size=32k
-    l_mysql_bdb_max_lock=10000
-%else
-    l_mysql_bdb_cache_size=0
-    l_mysql_bdb_log_buffer_size=0
-    l_mysql_bdb_max_lock=0
-%endif
-%if "%{with_bdb}" == "yes" || "%{with_innodb}" == "yes"
-    l_mysqld=mysqld
-%else
-    l_mysqld=mysqld-max
-%endif
-
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        -e "s;@l_mysql_bdb_cache_size@;${l_mysql_bdb_cache_size};g" \
-        -e "s;@l_mysql_bdb_log_buffer_size@;${l_mysql_bdb_log_buffer_size};g" \
-        -e "s;@l_mysql_bdb_max_lock@;${l_mysql_bdb_max_lock};g" \
+    %{l_shtool} install%{l_nil} -c -m 644 %{l_value -s -a} \
+%if "%{with_bdb}" == "yes"
+        -e '/<\/\{0,1\}with_bdb>/d' \
+%else
+        -e '/<with_bdb>/,/<\/with_bdb>/d' \
+%endif
+%if "%{with_innobase}" == "yes"
+        -e '/<\/\{0,1\}with_innobase>/d' \
+%else
+        -e '/<with_innobase>/,/<\/with_innobase>/d' \
+%endif
         %{SOURCE my.cnf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mysql/
     %{l_shtool} install -c -m 600 \
@@ -221,7 +226,6 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e "s;@l_mysqld@;${l_mysqld};g" \
         %{SOURCE rc.mysql} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   make sure the database directory exists

@@ -42,14 +42,14 @@
     echo "mysql_usable=\"$mysql_usable\""
     echo "mysql_active=\"$mysql_active\""
 
-%start -p 400 -u @l_rusr@
+%start -p 400 -u @l_susr@
     rcService mysql enable yes || exit 0
     rcService mysql active yes && exit 0
     cd @l_prefix@
-    @l_prefix@/bin/mysqld_safe >/dev/null 2>&1 \
-        --mysqld=@l_mysqld@ \
-        --pid-file="$mysql_pid_file" \
-        --log-error="$mysql_err_log" &
+    cmd="@l_prefix@/bin/mysqld_safe"
+    cmd="$cmd --pid-file=$mysql_pid_file"
+    cmd="$cmd --log-error=$mysql_err_log"
+    su @l_rusr@ -c "$cmd </dev/null >/dev/null 2>&1 &" </dev/null >/dev/null 2>&1
 
 %stop -p 600 -u @l_susr@
     rcService mysql enable yes || exit 0
