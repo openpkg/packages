@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061015
+Release:      20061016
 
 #   list of sources
 Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz
