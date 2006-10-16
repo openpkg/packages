@@ -24,7 +24,7 @@
 
 #   package information
 Name:         libwmf
-Summary:      Windows Metafile Format (WMF) conversion library
+Summary:      Windows Metafile Format (WMF) Conversion Library
 URL:          http://www.wvware.com/libwmf.html
 Vendor:       Francis James Franklin
 Packager:     OpenPKG Foundation e.V.
@@ -33,7 +33,10 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.4
-Release:      20061013
+Release:      20061016
+
+#   package options
+%option       with_x11  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
@@ -41,8 +44,10 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{versi
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
-PreReq:       OpenPKG, openpkg >= 20040130, X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
+PreReq:       X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,9 +80,13 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-docdir=%{l_prefix}/share/libwmf \
+%if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
+%else
+        --without-x \
+%endif
         --with-zlib=%{l_prefix} \
         --with-jpeg=%{l_prefix} \
         --with-png=%{l_prefix} \
