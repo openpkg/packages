@@ -29,11 +29,11 @@ URL:          http://www.vigor.nu/dxpc/
 Vendor:       Zachary Vonler
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      BSD-style
 Version:      3.9.0
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz

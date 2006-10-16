@@ -29,11 +29,11 @@ URL:          http://www.nessus.org/
 Vendor:       Renaud Deraison
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Monitoring
 License:      GPL
 Version:      2.2.8
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_fsl  yes

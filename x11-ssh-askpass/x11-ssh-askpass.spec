@@ -29,11 +29,11 @@ URL:          http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/
 Vendor:       Jim Knoble
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        SSH
 License:      GPL
 Version:      1.2.4.1
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
