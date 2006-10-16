@@ -29,11 +29,11 @@ URL:          http://www.obsession.se/gentoo/
 Vendor:       Emil Brink
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        System
 License:      GPL
 Version:      0.11.56
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gentoo/gentoo-%{version}.tar.gz

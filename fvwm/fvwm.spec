@@ -29,11 +29,11 @@ URL:          http://www.fvwm.org/
 Vendor:       Dan Espen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      2.4.19
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.fvwm.org/pub/fvwm/version-2/fvwm-%{version}.tar.bz2

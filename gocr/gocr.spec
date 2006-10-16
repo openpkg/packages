@@ -29,11 +29,11 @@ URL:          http://jocr.sourceforge.net/
 Vendor:       Joerg Schulenburg
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.41
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz

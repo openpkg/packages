@@ -34,11 +34,11 @@ URL:          http://invisible-island.net/xterm/
 Vendor:       X Consortium, Thomas E. Dickey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz

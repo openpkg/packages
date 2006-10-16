@@ -29,11 +29,11 @@ URL:          http://www.mew.org/mgp/
 Vendor:       WIDE Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.11a
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz

@@ -29,11 +29,11 @@ URL:          http://www.trends.net/~mu/
 Vendor:       Eric A. Howe, Matthew D. Francey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Postscript
 License:      GNU
 Version:      3.1.5
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz

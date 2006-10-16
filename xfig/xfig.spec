@@ -33,11 +33,11 @@ URL:          http://xfig.org/
 Vendor:       Brian V. Smith et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        DTP
 License:      MIT-style
 Version:      %{V_major}a%{V_minor}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/xfig.%{V_major}-alpha%{V_minor}.code_only.tar.gz

@@ -29,11 +29,11 @@ URL:          http://sweb.cz/tripie/utils/wmctrl/
 Vendor:       Tomas Styblo
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.07
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://sweb.cz/tripie/utils/wmctrl/dist/wmctrl-%{version}.tar.gz

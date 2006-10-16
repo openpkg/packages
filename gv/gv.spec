@@ -29,11 +29,11 @@ URL:          http://www.gnu.org/software/gv/
 Vendor:       Johannes Plass
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      3.6.2
-Release:      20061014
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz

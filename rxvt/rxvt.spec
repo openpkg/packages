@@ -29,11 +29,11 @@ URL:          http://www.rxvt.org/
 Vendor:       Rob Nation et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      2.7.10
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/rxvt/rxvt-%{version}.tar.gz

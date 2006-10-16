@@ -29,11 +29,11 @@ URL:          http://www.wxftp.seul.org/
 Vendor:       Alexander Yukhimets
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        FTP
 License:      Artistic
 Version:      0.5.1
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.wxftp.seul.org/pub/wxftp/axyftp-%{version}.tar.gz

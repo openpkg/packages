@@ -34,11 +34,11 @@ URL:          http://rw4.cs.uni-sb.de/users/sander/html/gsvcg1.html
 Vendor:       Georg Sander
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.cs.uni-sb.de/pub/graphics/vcg/vcg.%{V_vendor}.tgz

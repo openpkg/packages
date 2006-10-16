@@ -29,11 +29,11 @@ URL:          http://www.niksula.cs.hut.fi/~vherva/xsel/
 Vendor:       Ralph Swick, Ville Herva
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      0.04.1
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/xsel-%{version}.tar.gz
