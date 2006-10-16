@@ -54,7 +54,7 @@
 %define       V_bash     3.2
 %define       V_uuid     1.5.1
 %define       V_config   20060923
-%define       V_registry 0.7.2
+%define       V_registry 1.0.0
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8d
 %define       V_tools    0.8.80

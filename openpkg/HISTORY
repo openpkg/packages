@@ -2,6 +2,7 @@
 2006
 ====
 
+20060808 upgrade to openpkg-registry 1.0.0 with no functional change to 0.7.2
 20061016 upgrade to openpkg-tools 0.8.80
 20061013 allow %{l_cc} and %{l_cxx} to be set in ~/.rpmmacros to values containing spaces
 20061013 new world order for "Packager" and "Distribution" headers
