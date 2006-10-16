@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Bootstrapping
 License:      BSD-style
-Version:      0.7.2
-Release:      20061013
+Version:      1.0.0
+Release:      20061016
 
 #   package options
 %option       with_client  yes
