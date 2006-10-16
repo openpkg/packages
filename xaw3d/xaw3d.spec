@@ -26,14 +26,14 @@
 Name:         xaw3d
 Summary:      X-Window Athena Widgets 3D
 URL:          ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/
-Vendor:       Unknown
+Vendor:       X11
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.5
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
@@ -47,9 +47,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    xaw3d is a set of 3D widgets based on the R6.1 Athena Widget set, which
-    adds a three dimensional appearance on some of the widgets of X11
-    applications linked against libXaw3d instead of libXaw.
+    Xaw3d is a set of 3D widgets based on the X11R6.3 Athena Widget set,
+    which adds a three dimensional appearance on some of the widgets of
+    X11 applications linked against libXaw3d instead of libXaw.
 
 %track
     prog xaw3d = {
