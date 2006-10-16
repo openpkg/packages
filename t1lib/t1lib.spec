@@ -33,7 +33,10 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      5.1.0
-Release:      20061013
+Release:      20061016
+
+#   package options
+%option       with_x11  no
 
 #   list of sources
 Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
@@ -41,8 +44,12 @@ Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.ta
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, config
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, config
+PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -72,6 +79,13 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/etc \
+%if "%{with_x11}" == "yes"
+        --with-x \
+        --x-includes=`%{l_rc} --query x11_incdir` \
+        --x-libraries=`%{l_rc} --query x11_libdir` \
+%else
+        --without-x \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O} without_doc
 
