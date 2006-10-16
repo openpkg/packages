@@ -29,11 +29,11 @@ URL:          http://www.ossp.org/pkg/lib/sio/
 Vendor:       The OSSP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Libraries
 License:      MIT/X11-style
 Version:      0.9.3
-Release:      20061013
+Release:      20061016
 
 #   package options
 %option       with_ex    no
