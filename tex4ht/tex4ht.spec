@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      LPPL
 Version:      20030119
-Release:      20061013
+Release:      20061016
 
 #   list of sources
 Source0:      http://www.cis.ohio-state.edu/~gurari/TeX4ht/ufiles.zip
@@ -55,6 +55,15 @@ AutoReqProv:  no
     postprocessors, leaving the processing of the source files to the native
     TeX compiler. Consequently, TeX4ht can handle the features of TeX-based
     systems in general, and of the LaTeX and AMS style files in particular.
+
+%track
+    prog tex4ht = {
+        disabled
+        comment   = "rse: unversioned distribution files only"
+        version   = %{version}
+        url       = http://www.cis.ohio-state.edu/~gurari/TeX4ht/
+        regex     = .+
+    }
 
 %prep
     rm -rf $RPM_BUILD_DIR/tex4ht-%{version}
