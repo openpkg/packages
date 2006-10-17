@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-05-27 00:43:15 +0200
-+++ Makefile.in	2006-06-19 10:02:23 +0200
-@@ -286,7 +286,7 @@
+--- Makefile.in.orig	2006-10-13 19:51:14 +0200
++++ Makefile.in	2006-10-17 10:46:09 +0200
+@@ -356,7 +356,7 @@
+ sharedstatedir = @sharedstatedir@
  sysconfdir = @sysconfdir@
  target_alias = @target_alias@
- 
 -SUBDIRS = pango modules examples docs tools tests
 +SUBDIRS = pango modules docs tools tests
- 
  EXTRA_DIST = \
  	autogen.sh		\
+ 	pango.pc.in		\
 Index: pango.pc.in
 --- pango.pc.in.orig	2005-01-09 01:30:45 +0100
-+++ pango.pc.in	2006-06-19 10:02:23 +0200
++++ pango.pc.in	2006-10-17 10:46:09 +0200
 @@ -10,5 +10,5 @@
  Version: @VERSION@
  Requires: glib-2.0,gobject-2.0,gmodule-no-export-2.0
@@ -21,18 +21,18 @@ Index: pango.pc.in
 +Cflags: -I${includedir}/pango-1.0 -I${includedir}
  
 Index: pango/Makefile.in
---- pango/Makefile.in.orig	2006-05-27 00:43:44 +0200
-+++ pango/Makefile.in	2006-06-19 10:03:38 +0200
-@@ -356,7 +356,7 @@
+--- pango/Makefile.in.orig	2006-10-13 19:51:13 +0200
++++ pango/Makefile.in	2006-10-17 10:46:09 +0200
+@@ -516,7 +516,7 @@
+ 	$(X_CFLAGS)
  
  BUILT_SOURCES = pango-enum-types.h pango-enum-types.c
- 
 -pangoincludedir = $(includedir)/pango-1.0/pango
 +pangoincludedir = $(includedir)/pango-1.0
- 
  @OS_WIN32_FALSE@libm = -lm
  
-@@ -437,10 +437,7 @@
+ # ------------------- libpango -------------------
+@@ -593,10 +593,7 @@
  libpangox_1_0_la_LDFLAGS = $(LIBRARY_LIBTOOL_OPTIONS)
  libpangox_1_0_la_LIBADD = \
  	libpango-$(PANGO_API_VERSION).la	\
@@ -44,9 +44,9 @@ Index: pango/Makefile.in
  
  libpangox_1_0_la_DEPENDENCIES = \
  	libpango-$(PANGO_API_VERSION).la	\
-@@ -459,10 +456,7 @@
+@@ -615,10 +612,7 @@
  libpangoft2_1_0_la_LIBADD = \
- 	opentype/libmini-harfbuzz.la		\
+ 	opentype/libharfbuzz-1.la		\
  	libpango-$(PANGO_API_VERSION).la	\
 -	$(INCLUDED_FC_MODULES)			\
 -	$(GLIB_LIBS)				\
@@ -54,9 +54,9 @@ Index: pango/Makefile.in
 -	$(libm)
 +	$(INCLUDED_FC_MODULES)
  
- libpangoft2_1_0_la_DEPENDENCIES = \
- 	opentype/libmini-harfbuzz.la		\
-@@ -490,10 +484,7 @@
+ libpangoft2_1_0_la_DEPENDENCIES = opentype/libharfbuzz-1.la \
+ 	libpango-$(PANGO_API_VERSION).la $(INCLUDED_FC_MODULES) \
+@@ -643,10 +637,7 @@
  libpangoxft_1_0_la_LDFLAGS = $(LIBRARY_LIBTOOL_OPTIONS)
  libpangoxft_1_0_la_LIBADD = \
  	libpangoft2-$(PANGO_API_VERSION).la	\
@@ -68,32 +68,18 @@ Index: pango/Makefile.in
  
  libpangoxft_1_0_la_DEPENDENCIES = \
  	libpangoft2-$(PANGO_API_VERSION).la	\
-@@ -508,10 +499,7 @@
- 
- libpangocairo_1_0_la_LDFLAGS = $(LIBRARY_LIBTOOL_OPTIONS) $(am__append_13)
- libpangocairo_1_0_la_LIBADD = \
--	libpango-$(PANGO_API_VERSION).la	\
--	$(GLIB_LIBS)				\
--	$(CAIRO_LIBS)				\
--	$(libm)\
-+	libpango-$(PANGO_API_VERSION).la \
- $(am__append_15) $(am__append_17)
- libpangocairo_1_0_la_DEPENDENCIES = \
- 	libpango-$(PANGO_API_VERSION).la\
-Index: pango/opentype/Makefile.in
---- pango/opentype/Makefile.in.orig	2006-05-27 00:43:46 +0200
-+++ pango/opentype/Makefile.in	2006-06-19 10:02:23 +0200
-@@ -311,7 +311,6 @@
- libmini_harfbuzz_la_LIBADD = \
- 	$(x_ldflags)	\
- 	$(x_libs)	\
--	$(GLIB_LIBS)	\
- 	-lm
- 
- 
+@@ -661,7 +652,7 @@
+ libpangocairo_1_0_la_LDFLAGS = $(LIBRARY_LIBTOOL_OPTIONS) \
+ 	$(am__append_13) $(am__append_21)
+ libpangocairo_1_0_la_LIBADD = libpango-$(PANGO_API_VERSION).la \
+-	$(GLIB_LIBS) $(CAIRO_LIBS) $(libm) $(am__append_15) \
++	$(libm) $(am__append_15) \
+ 	$(am__append_17)
+ libpangocairo_1_0_la_DEPENDENCIES = libpango-$(PANGO_API_VERSION).la \
+ 	$(am__append_14) $(am__append_18)
 Index: pango/querymodules.c
---- pango/querymodules.c.orig	2006-02-15 06:39:20 +0100
-+++ pango/querymodules.c	2006-06-19 10:02:23 +0200
+--- pango/querymodules.c.orig	2006-04-05 00:53:04 +0200
++++ pango/querymodules.c	2006-10-17 10:46:09 +0200
 @@ -240,7 +240,6 @@
        path = pango_config_key_get ("Pango/ModulesPath");
        if (!path)
@@ -104,7 +90,7 @@ Index: pango/querymodules.c
  
 Index: pangoft2.pc.in
 --- pangoft2.pc.in.orig	2002-06-06 21:28:19 +0200
-+++ pangoft2.pc.in	2006-06-19 10:02:23 +0200
++++ pangoft2.pc.in	2006-10-17 10:46:09 +0200
 @@ -8,5 +8,5 @@
  Version: @VERSION@
  Requires: pango
@@ -114,7 +100,7 @@ Index: pangoft2.pc.in
  
 Index: pangox.pc.in
 --- pangox.pc.in.orig	2002-03-05 18:20:57 +0100
-+++ pangox.pc.in	2006-06-19 10:02:23 +0200
++++ pangox.pc.in	2006-10-17 10:46:09 +0200
 @@ -8,5 +8,5 @@
  Version: @VERSION@
  Requires: pango
@@ -124,7 +110,7 @@ Index: pangox.pc.in
  
 Index: pangoxft.pc.in
 --- pangoxft.pc.in.orig	2005-06-15 00:32:46 +0200
-+++ pangoxft.pc.in	2006-06-19 10:02:23 +0200
++++ pangoxft.pc.in	2006-10-17 10:46:09 +0200
 @@ -8,4 +8,4 @@
  Version: @VERSION@
  Requires: pango pangoft2
