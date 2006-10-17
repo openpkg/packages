@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_atk         1.10.3
-%define       V_glib_major  2.8
-%define       V_gtk_major   2.8
+%define       V_glib_major  2.12
+%define       V_atk_major   1.12
+%define       V_atk_minor   3
 
 #   package information
 Name:         atk
@@ -37,11 +37,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      %{V_atk}
-Release:      20061016
+Version:      %{V_atk_major}.%{V_atk_minor}
+Release:      20061017
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/atk-%{V_atk}.tar.bz2
+Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{version}.tar.bz2
 Patch0:       atk.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog atk = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/
+        url       = ftp://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/
         regex     = atk-(__VER__)\.tar\.(gz|bz2)
     }
 
