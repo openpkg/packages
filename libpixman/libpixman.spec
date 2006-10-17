@@ -29,11 +29,11 @@ URL:          http://cairographics.org/
 Vendor:       The Cairo Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.1.6
-Release:      20061013
+Release:      20061017
 
 #   list of sources
 Source0:      http://cairographics.org/snapshots/libpixman-%{version}.tar.gz
