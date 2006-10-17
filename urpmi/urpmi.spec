@@ -26,7 +26,7 @@
 
 #   package version
 %define       V_urpmi           4.8.18
-%define       V_urpm            1.46
+%define       V_urpm            1.47
 %define       V_mdv_packdrakeng 1.01
 %define       V_mdv_distribconf 1.01
 
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20061013
+Release:      20061017
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RG/RGARCIA/urpmi-%{V_urpmi}.tar.gz
