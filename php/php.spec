@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20061013
+Release:      20061017
 
 #   package options
 %option       with_bc                   no
@@ -104,6 +104,7 @@ Release:      20061013
 Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
 Source1:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
+Patch1:       php.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -251,8 +252,9 @@ AutoReqProv:  no
 %prep
     %setup -q
 %if "%{with_hardened}" == "yes"
-    %patch -p1
+    %patch -p1 -P 0
 %endif
+    %patch -p0 -P 1
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
