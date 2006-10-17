@@ -23,11 +23,11 @@
 ##
 
 #   package version
-%define       V_gtk         2.10.4
 %define       V_gtk_major   2.10
+%define       V_gtk_minor   4
 %define       V_glib_major  2.12
-%define       V_pango_major 1.12
-%define       V_atk_major   1.10
+%define       V_pango_major 1.14
+%define       V_atk_major   1.12
 
 #   package information
 Name:         gtk2
@@ -39,11 +39,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      %{V_gtk}
-Release:      20061016
+Version:      %{V_gtk_major}.%{V_gtk_minor}
+Release:      20061017
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{V_gtk}.tar.gz
+Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
