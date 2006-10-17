@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.24
-Release:      20061013
+Version:      0.25
+Release:      20061017
 
 #   list of sources
-Source0:      ftp://pgp.iijlab.net/pub/pgp/tools/pgpdump-%{version}.tar.gz
+Source0:      http://pgp.iijlab.net/pgpdump/pgpdump-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
