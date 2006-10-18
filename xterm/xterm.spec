@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_xterm        221
+%define       V_xterm        222
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.8
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20061016
+Release:      20061018
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
