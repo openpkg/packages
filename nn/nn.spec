@@ -37,7 +37,7 @@ Class:        BASE
 Group:        News
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20061014
+Release:      20061018
 
 #   list of sources
 Source0:      ftp://ftp.nndev.org/pub/nn-%{V_major}/nn-%{version}.tar.Z
@@ -57,9 +57,8 @@ AutoReqProv:  no
 
 %track
     prog nn = {
-        comment   = "rse: FTP server is picky and works with Extended Passive Mode only"
         version   = %{version}
-        url       = ftp://ftp.nndev.org/pub/nn-%{V_major}/
+        url       = http://www.nndev.org/
         regex     = nn-(__VER__)\.tar\.Z
     }
 
