@@ -32,14 +32,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL with exceptions
-Version:      1.2.3
-Release:      20061013
+Version:      1.2.4
+Release:      20061018
 
 #   package options
 %option       with_ssl   no
 
 #   list of sources
-Source0:      ftp://ftp.easysw.com/pub/cups/%{version}/cups-%{version}-source.tar.bz2
+Source0:      http://ftp.easysw.com/pub/cups/%{version}/cups-%{version}-source.tar.bz2
 Source1:      rc.cups
 Source2:      cupsd.conf
 Patch0:       cups.patch
@@ -69,12 +69,9 @@ AutoReqProv:  no
 
 %track
     prog cups = {
-        comment   = "rse: FTP service supports active mode only"
         version   = %{version}
-        url       = ftp://ftp.easysw.com/pub/cups/
-        regex     = ((\d+\.)+\d+)
-        url       = ftp://ftp.easysw.com/pub/cups/__NEWVER__/
-        regex     = cups-(__VER__)-source\.tar\.bz2
+        url       = http://www.cups.org/software.php
+        regex     = cups-(\d+(\.\d+)+)-source\.tar\.bz2
     }
 
 %prep
