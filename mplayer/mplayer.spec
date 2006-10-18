@@ -33,7 +33,7 @@
 %define       V_skin_orange      1.3
 %define       V_skin_powerplayer 1.1
 %define       V_skin_proton      1.2
-%define       V_extension_live   2006.10.12a
+%define       V_extension_live   2006.10.18a
 
 #   package information
 Name:         mplayer
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20061015
+Release:      20061018
 
 #   build options
 %option       with_gui    yes
