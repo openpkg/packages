@@ -25,8 +25,8 @@
 #   package version
 %define       V_base_real 3.2
 %define       V_base_comp 32
-%define       V_plvl_raw  0
-%define       V_plvl_pad  0
+%define       V_plvl_raw  1
+%define       V_plvl_pad  001
 
 #   package information
 Name:         bash
@@ -39,12 +39,13 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20061013
+Release:      20061018
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
 Source1:      profile
 Patch0:       bash.patch
+Patch1:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +69,6 @@ AutoReqProv:  no
         regex     = bash-(__VER__)\.tar\.gz
     }
     prog bash:patches = {
-        comment   = "cs: no patches available at this time"
         version   = %{V_base_comp}-%{V_plvl_pad}
         url       = ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/
         regex     = bash(\S+-\d+)
@@ -77,7 +77,7 @@ AutoReqProv:  no
 %prep
     #   unpack and patch distribution
     %setup -q -n bash-%{V_base_real}
-    %patch -p0
+    %patch -p0 -P 0 1
     sleep 1
     touch y.tab.[ch]
 
