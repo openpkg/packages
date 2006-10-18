@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      0.6.7
-Release:      20061013
+Version:      0.6.8
+Release:      20061018
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
-Patch0:       libidn.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,10 +75,18 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
+    %{l_shtool} subst \
+        -e 's;^\(SUBDIRS = .*\) doc \(.*\)$;\1 \2;' \
+        Makefile.in
+    %{l_shtool} subst \
+        -e 's;^\(Libs: -L${libdir} -lidn\)$;\1 @LTLIBICONV@;' \
+        libidn.pc.in
+    %{l_shtool} subst \
+        -e 's;^\(#if \)\(@HAVE_SYS_BITYPES_H@\)\( && ! defined __BIT_TYPES_DEFINED__.*\)$;\1(\2+0)\3;' \
+        lib/gl/stdint_.h
 
 %build
     CC="%{l_cc}" \
@@ -94,7 +101,7 @@ AutoReqProv:  no
         --with-libiconv-prefix=%{l_prefix} \
         --disable-shared \
         --disable-nls
-    ./config.status --file=gl/stdint.h:gl/stdint_.h
+    ./config.status --file=lib/gl/stdint.h:lib/gl/stdint_.h
     %{l_make} %{l_mflags -O}
 
 %install
