@@ -1,12 +1,12 @@
 Index: Makefile
---- Makefile.orig	2006-02-19 01:19:00 +0100
-+++ Makefile	2006-02-20 13:42:06 +0100
-@@ -293,9 +293,9 @@
+--- Makefile.orig	2006-10-19 01:32:58 +0200
++++ Makefile	2006-10-19 07:59:35 +0200
+@@ -432,9 +432,9 @@
  	ifdef CURLDIR
  		# This is still problematic -- gcc does not always want -R.
- 		ALL_CFLAGS += -I$(CURLDIR)/include
+ 		BASIC_CFLAGS += -I$(CURLDIR)/include
 -		CURL_LIBCURL = -L$(CURLDIR)/lib -R$(CURLDIR)/lib -lcurl
-+		CURL_LIBCURL = -L$(CURLDIR)/lib -R$(CURLDIR)/lib -lcurl -lssl -lcrypto
++		CURL_LIBCURL = -L$(CURLDIR)/lib -R$(CURLDIR)/lib -lcurl -lssl -lcrypto 
  	else
 -		CURL_LIBCURL = -lcurl
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
