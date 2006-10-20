@@ -115,8 +115,8 @@ Conflicts:    exim, postfix, sendmail
         -e 's;.B /usr/lib/sendmail;.B %{l_prefix}/sbin/sendmail;' \
         ssmtp.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
-        -e 's;.B /etc/ssmtp/ssmtp\.conf;.B %{l_prefix}/etc/ssmtp/ssmtp.conf;' \
-        -e 's;.B /usr/lib/sendmail;.B %{l_prefix}/sbin/sendmail;' \
+        -e 's;/etc/ssmtp/ssmtp\.conf;%{l_prefix}/etc/ssmtp/ssmtp.conf;' \
+        -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
         newaliases.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_shtool} install -c -m 644 \
         ssmtp.conf.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
