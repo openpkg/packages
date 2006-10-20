@@ -69,6 +69,7 @@ AutoReqProv:  no
 
 %track
     prog expect:expect = {
+        comment   = "rse: 5.44.0-5.44.1: has optional X11/Tk support but fails to build without it"
         version   = %{version}
         url       = http://expect.nist.gov/src/
         regex     = expect-(__VER__)\.tar\.gz
