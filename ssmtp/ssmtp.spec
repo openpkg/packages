@@ -25,7 +25,7 @@
 #   package information
 Name:         ssmtp
 Summary:      Simple SMTP Send-Only MTA
-URL:          ftp://ftp.debian.org/debian/pool/main/s/ssmtp/
+URL:          http://alioth.debian.org/projects/ssmtp/
 Vendor:       Matt Ryan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      2.61
-Release:      20061013
+Release:      20061020
 
 #   package options
 %option       with_fsl  yes
@@ -105,6 +105,7 @@ Conflicts:    exim, postfix, sendmail
         $RPM_BUILD_ROOT%{l_prefix}/var/ssmtp \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ssmtp \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/ssmtp
     %{l_shtool} install -c -s -m 755 \
@@ -113,8 +114,16 @@ Conflicts:    exim, postfix, sendmail
         -e 's;.B ssmtp;.B %{l_prefix}/sbin/ssmtp;' \
         -e 's;.B /usr/lib/sendmail;.B %{l_prefix}/sbin/sendmail;' \
         ssmtp.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        -e 's;.B /etc/ssmtp/ssmtp\.conf;.B %{l_prefix}/etc/ssmtp/ssmtp.conf;' \
+        -e 's;.B /usr/lib/sendmail;.B %{l_prefix}/sbin/sendmail;' \
+        newaliases.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        ssmtp.conf.5 $RPM_BUILD_ROOT%{l_prefix}/man/man5/
     ln  $RPM_BUILD_ROOT%{l_prefix}/sbin/ssmtp \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/sendmail
+    ln  $RPM_BUILD_ROOT%{l_prefix}/sbin/ssmtp \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/newaliases
     ln  $RPM_BUILD_ROOT%{l_prefix}/man/man8/ssmtp.8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/sendmail.8
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
