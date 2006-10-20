@@ -43,7 +43,7 @@
 %define       V_email_messageid         1.35
 %define       V_email_mime_contenttype  1.011
 %define       V_email_mime_encodings    1.310
-%define       V_email_mime              1.854
+%define       V_email_mime              1.855
 %define       V_email_mime_modifier     1.440
 %define       V_email_mime_creator      1.451
 
