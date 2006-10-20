@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_nagios          2.5
-%define       V_nagios_plugins  1.4.3
+%define       V_nagios_plugins  1.4.4
 
 #   package information
 Name:         nagios
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20061013
+Release:      20061020
 
 #   package options
 %option       with_perl   yes
@@ -137,8 +137,6 @@ AutoReqProv:  no
           --prefix=%{l_prefix}/libexec/nagios \
           --libexecdir=%{l_prefix}/libexec/nagios \
           --with-cgiurl=/nagios/cgi \
-          --with-nagios-user=%{l_rusr} \
-          --with-nagios-group=%{l_rgrp} \
           --with-openssl=%{l_prefix} \
           --with-perl=%{l_prefix}/bin/perl \
           --with-df-command="%{l_prefix}/bin/gdf" \
