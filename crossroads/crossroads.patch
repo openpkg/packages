@@ -1,24 +1,6 @@
-Index: src/ansistamp.c
---- src/ansistamp.c.orig	2006-09-27 04:00:04.000000000 +0200
-+++ src/ansistamp.c	2006-10-12 10:59:54.002333735 +0200
-@@ -9,12 +9,12 @@
-     time (&now);
-     if (t == tm_localtime) {
- 	tmp = localtime (&now);
--	hrs_off = tmp->tm_gmtoff / 3600;
-+	hrs_off = 0;
- 	snprintf (buf, sizeof(buf),
- 		  "%4.4d-%2.2d-%2.2d/%2.2d:%2.2d:%2.2d(%.1f,%s)",
- 		  tmp->tm_year + 1900, tmp->tm_mon + 1, tmp->tm_mday,
- 		  tmp->tm_hour, tmp->tm_min, tmp->tm_sec,
--		  hrs_off, tmp->tm_zone ? tmp->tm_zone : "UNK");
-+		  hrs_off, "UTC");
-     } else {
- 	tmp = gmtime (&now);
- 	snprintf (buf, sizeof(buf), "%4.4d-%2.2d-%2.2d/%2.2d:%2.2d:%2.2d",
 Index: src/crossroads.h
---- src/crossroads.h.orig	2006-09-27 04:00:04.000000000 +0200
-+++ src/crossroads.h	2006-10-12 10:56:21.114143535 +0200
+--- src/crossroads.h.orig	2006-10-20 04:00:03 +0200
++++ src/crossroads.h	2006-10-20 19:52:23 +0200
 @@ -4,9 +4,7 @@
  #include <errno.h>
  #include <fcntl.h>
