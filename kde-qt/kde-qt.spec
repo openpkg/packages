@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        XWindow
 License:      GPL
 Version:      3.3.6
-Release:      20061016
+Release:      20061020
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
@@ -64,6 +64,8 @@ AutoReqProv:  no
 
 %track
     prog kde-qt = {
+        disabled
+        comment   = "rse: disabled as it is of JUNK class"
         version   = %{version}
         url       = ftp://ftp.trolltech.com/pub/qt/source/
         regex     = qt-x11-free-(3\.3\.\d+)\.tar\.gz
