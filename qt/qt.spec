@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      3.3.6
-Release:      20061016
+Version:      3.3.7
+Release:      20061020
 
 #   package options
 %option       with_threads  yes
