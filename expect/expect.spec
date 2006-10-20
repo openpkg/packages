@@ -34,7 +34,7 @@
 #   package versions
 %define       V_expect_tar  5.43.0
 %define       V_expect_dir  5.43
-%define       V_tcl         8.4.13
+%define       V_tcl         8.4.14
 
 #   package information
 Name:         expect
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20061013
+Release:      20061020
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
@@ -69,7 +69,6 @@ AutoReqProv:  no
 
 %track
     prog expect:expect = {
-        comment   = "rse: 5.44.0-5.44.1: has optional X11/Tk support but fails to build without it"
         version   = %{version}
         url       = http://expect.nist.gov/src/
         regex     = expect-(__VER__)\.tar\.gz
