@@ -80,3 +80,15 @@ Index: test/programs
  demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field
  demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
  demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
+Index: misc/Makefile.in
+--- misc/Makefile.in.orig	2006-10-21 09:50:43 +0200
++++ misc/Makefile.in	2006-10-21 09:53:11 +0200
+@@ -104,7 +104,7 @@
+ NCURSES_CONFIG	= ncurses@DFT_ARG_SUFFIX@@cf_cv_abi_version@-config
+ 
+ install.scripts :	ncurses-config
+-	$(INSTALL_PROG) ncurses-config $(bindir)/$(NCURSES_CONFIG)
++	$(INSTALL_PROG) ncurses-config $(DESTDIR)$(bindir)/$(NCURSES_CONFIG)
+ 
+ terminfo.tmp : run_tic.sed $(source)
+ 	echo '** adjusting tabset paths'
