@@ -33,14 +33,14 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20061013
+Release:      20061022
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/petidomo/petidomo-%{version}.tar.gz
-Source1:      etc.petidomo.tar
+Source1:      petidomo.txt
 Source2:      fsl.petidomo
 Source3:      rc.petidomo
 Patch0:       petidomo.patch
@@ -72,7 +72,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %setup -q -T -D -a 1
     %patch -p0
     for i in . ./etc/shtool; do cp %{l_shtool} $i; done
 
@@ -109,9 +108,13 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         /dev/null $RPM_BUILD_ROOT%{l_prefix}/var/petidomo/petidomo.log
     l_hostname=`%{l_shtool} echo -e '%h%d'`
-    %{l_shtool} install -c -m - \
-        -e "s;@l_hostname@;${l_hostname};g" %{l_value -s -a} \
-        etc.petidomo/* $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
+    for name in `grep "^<file" %{SOURCE petidomo.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE petidomo.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            -e "s;@l_hostname@;${l_hostname};g" \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/petidomo/
+    done
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
