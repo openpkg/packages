@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      0.88.5
-Release:      20061020
+Release:      20061022
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog clamav = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/clamav/
-        regex     = clamav-(__VER__(-rc)?)\.tar\.gz
+        regex     = clamav-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
