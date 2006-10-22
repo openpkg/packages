@@ -30,14 +30,14 @@
 Name:         tin
 Summary:      News User Agent
 URL:          http://www.tin.org/
-Vendor:       Ian Lea et al.
+Vendor:       Ian Lea, Urs Janﬂen et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        News
-License:      GPL
+License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2

@@ -30,14 +30,14 @@
 Name:         dialog
 Summary:      Curses Dialog Scripting Tool
 URL:          http://invisible-island.net/dialog/dialog.html
-Vendor:       Savio Lam
+Vendor:       Thomas E. Dickey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
-License:      BSD
+License:      LGPL
 Version:      %{V_maj}.%{V_min}
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://invisible-island.net/dialog/dialog-%{V_maj}-%{V_min}.tgz
