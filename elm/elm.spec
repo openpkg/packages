@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}%{V_pl}
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -116,8 +116,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install
 
     #   strip down installation
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elm/elm.filelist
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/elm/elm.map.*
+    chmod 775 $RPM_BUILD_ROOT%{l_prefix}/bin/*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/elm.filelist
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/lib/elm/* >/dev/null 2>&1 || true
