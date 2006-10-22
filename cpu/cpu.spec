@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      %{V_real}
-Release:      20061013
+Release:      20061022
 
 #   package options
 %option       with_crack   no
@@ -90,6 +90,7 @@ AutoReqProv:  no
     LIBS="-lldap -llber -lssl -lcrypto $libs" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/cpu \
         --sysconfdir=%{l_prefix}/etc/cpu \
 %if "%{with_crack}" == "yes"
         --with-libcrack=%{l_prefix} \
@@ -101,7 +102,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/cpu-ldap.8
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/cpu/*'
 
 %files -f files
 
