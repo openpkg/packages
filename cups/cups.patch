@@ -1,6 +1,51 @@
+Index: Makedefs.in
+--- Makedefs.in.orig	2006-08-03 02:54:38 +0200
++++ Makedefs.in	2006-10-22 16:24:14 +0200
+@@ -238,7 +238,7 @@
+ # Rules...
+ #
+ 
+-.SILENT:
++
+ .SUFFIXES:	.1 .1.gz .1m .1m.gz .5 .5.gz .7 .7.gz .8 .8.gz .a .c .cxx .h .man .o .32.o .64.o .gz
+ 
+ .c.o:
+Index: configure
+--- configure.orig	2006-10-20 17:11:43 +0200
++++ configure	2006-10-22 16:24:28 +0200
+@@ -7636,7 +7636,7 @@
+ 
+ if test x$cachedir = x; then
+ 	if test "x$uname" = xDarwin; then
+-		CUPS_CACHEDIR="$localstatedir/spool/cups/cache"
++		CUPS_CACHEDIR="$localstatedir/spool/cache"
+ 	else
+ 		CUPS_CACHEDIR="$localstatedir/cache/cups"
+ 	fi
+@@ -7750,9 +7750,9 @@
+ 
+ 
+ # Longer-term spool data
+-CUPS_REQUESTS="$localstatedir/spool/cups"
++CUPS_REQUESTS="$localstatedir/spool"
+ cat >>confdefs.h <<_ACEOF
+-#define CUPS_REQUESTS "$localstatedir/spool/cups"
++#define CUPS_REQUESTS "$localstatedir/spool"
+ _ACEOF
+ 
+ 
+@@ -12458,7 +12458,7 @@
+ 				# Solaris requires _POSIX_PTHREAD_SEMANTICS to
+ 				# be POSIX-compliant... :(
+ 				if test $uname = SunOS; then
+-					PTHREAD_FLAGS="$PTHREAD_FLAGS _POSIX_PTHREAD_SEMANTICS"
++					PTHREAD_FLAGS="$PTHREAD_FLAGS -D_POSIX_PTHREAD_SEMANTICS"
+ 				fi
+ 				break
+ 			fi
 Index: scheduler/main.c
---- scheduler/main.c.orig	2006-05-04 22:53:35 +0200
-+++ scheduler/main.c	2006-05-14 20:26:13 +0200
+--- scheduler/main.c.orig	2006-08-24 17:55:42 +0200
++++ scheduler/main.c	2006-10-22 16:24:14 +0200
 @@ -315,6 +315,25 @@
  
      chdir("/");

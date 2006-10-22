@@ -24,16 +24,16 @@
 
 #   package information
 Name:         cups
-Summary:      Common Unix Printing System
+Summary:      Common Unix Printing System (CUPS)
 URL:          http://www.cups.org/
 Vendor:       Easy Software Products
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
-License:      GPL/LGPL with exceptions
+License:      GPL/LGPL (with exceptions)
 Version:      1.2.5
-Release:      20061021
+Release:      20061022
 
 #   package options
 %option       with_ssl   no
@@ -60,12 +60,10 @@ AutoReqProv:  no
 
 %description
     CUPS provides a portable printing layer for Unix-based operating
-    systems. It has been developed by Easy Software Products to promote
-    a standard printing solution for all Unix vendors and users.
-
-    CUPS provides the System V and Berkeley command-line interfaces and
-    uses the Internet Printing Protocol (IPP) as the basis for managing
-    print jobs and queues.
+    systems. It has been developed to promote a standard printing
+    solution for all Unix vendors and users. CUPS provides the System V
+    and Berkeley command-line interfaces and uses the Internet Printing
+    Protocol (IPP) as the basis for managing print jobs and queues.
 
 %track
     prog cups = {
@@ -77,14 +75,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;^.SILENT:.*$;;' \
-        Makedefs.in
-    %{l_shtool} subst \
-        -e 's;$libdir/cups;$exec_prefix/libexec/cups;g' \
-        -e 's;/spool/cups;/spool;g' \
-        config-scripts/cups-directories.m4 \
-        configure
 
 %build
     CC="%{l_cc}" \
