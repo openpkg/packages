@@ -75,24 +75,21 @@ AutoReqProv:  no
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst -v \
-        -e "s;\\(prefix *= *\\).*;\\1 $RPM_BUILD_ROOT%{l_prefix};" \
-        Makefile */Makefile
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
-        %{SOURCE tar.1} \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
+        %{SOURCE tar.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
