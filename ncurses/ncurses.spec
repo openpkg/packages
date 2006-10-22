@@ -43,9 +43,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
-License:      GPL
+License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20061021
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
