@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20061013
+Release:      20061022
 
 #   package options
 %option       with_fsl       yes
@@ -53,7 +53,7 @@ Release:      20061013
 #   list of sources
 Source0:      ftp://ftp.porcupine.org/mirrors/postfix-release/official/postfix-%{V_postfix}.tar.gz
 Source1:      http://jimsun.linxnet.com/downloads/pflogsumm-%{V_pflogsumm}.tar.gz
-Source2:      etc.tar
+Source2:      postfix.txt
 Source3:      fsl.postfix
 Source4:      rc.postfix
 Patch0:       postfix.patch
@@ -138,7 +138,6 @@ Conflicts:    exim, sendmail, ssmtp
     #   unpack distribution files
     %setup -q
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
 
     #   apply OpenPKG patches
     %patch -p0
@@ -252,29 +251,25 @@ Conflicts:    exim, sendmail, ssmtp
     strip $RPM_BUILD_ROOT%{l_prefix}/libexec/postfix/* >/dev/null 2>&1 || true
 
     #   post-adjust configuration
-    %{l_shtool} subst \
-        -e "s;^\\(mail_owner[^=]*=\\).*;\\1 %{l_musr};" \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/main.cf
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/*.orig
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/*LICENSE
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/makedefs.out
+    for cfg in \
+        *LICENSE makedefs.out bounce.cf.default access aliases \
+        canonical header_checks relocated transport virtual \
+        main.cf master.cf main.cf.default; do
+        rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/$cfg
+    done
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script*
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/post-install \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-install
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/postfix
-      %{l_shtool} mkdir -f -p -m 755 sample
-      for cfg in access aliases canonical header_checks \
-                 relocated transport virtual \
-                 main.cf master.cf main.cf.default; do
-          mv $cfg sample/
-      done
-    ) || exit $?
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/
+    for name in `grep "^<file" %{SOURCE postfix.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE postfix.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/
+    done
 
     #   pre-create variable stuff
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix
