@@ -33,12 +33,12 @@ Class:        BASE
 Group:        Communication
 License:      GPL
 Version:      1.07
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/uucp/uucp-%{version}.tar.gz
 Source1:      uucpd.tar.gz
-Source2:      etc.tar
+Source2:      uucp.txt
 Source3:      rc.uucp
 Patch0:       uucp.patch
 
@@ -65,7 +65,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
     %patch -p0 -d uucp-%{version}
     %{l_shtool} subst \
         -e 's;chown;true;g' \
@@ -109,8 +108,12 @@ AutoReqProv:  no
     ) || exit $?
     %{l_shtool} install -c -s -m 755 \
         uucpd/uucpd $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -m 640 %{l_value -s -a} \
-        etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/uucp/
+    for name in `grep "^<file" %{SOURCE uucp.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE uucp.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/uucp/
+    done
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.uucp} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
