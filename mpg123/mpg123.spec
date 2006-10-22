@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.60
-%define       V_dist 0.60
+%define       V_opkg 0.61
+%define       V_dist 0.61
 
 #   package information
 Name:         mpg123
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061014
+Release:      20061022
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2
