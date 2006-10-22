@@ -24,7 +24,7 @@
 
 #   package information
 Name:         tar
-Summary:      Un-/Packing of TAR Archive Files
+Summary:      Management of TAR Archive Format Files
 URL:          http://www.gnu.org/software/tar/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.15.1
-Release:      20061013
+Version:      1.16
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
