@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      2.6
-Release:      20061013
+Version:      2.7
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
@@ -69,13 +69,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix} \
         --libexecdir=%{l_prefix}/libexec/cpio
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/mt.1 \
        $RPM_BUILD_ROOT%{l_prefix}/man/man1/rmt.1
