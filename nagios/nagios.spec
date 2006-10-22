@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20061020
+Release:      20061022
 
 #   package options
 %option       with_perl   yes
@@ -46,7 +46,7 @@ Release:      20061020
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/nagios/nagios-%{V_nagios}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/sourceforge/nagiosplug/nagios-plugins-%{V_nagios_plugins}.tar.gz
-Source2:      etc.tar
+Source2:      nagios.txt
 Source3:      rc.nagios
 Source4:      fsl.nagios
 Patch0:       nagios.patch
@@ -87,7 +87,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
     %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/nagios/var/;%{l_prefix}/var/nagios/log;' \
@@ -177,8 +176,12 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/share
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        etc/* $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
+    for name in `grep "^<file" %{SOURCE nagios.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE nagios.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/nagios/
+    done
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -197,7 +200,7 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nagios' \
         '%config %{l_prefix}/etc/nagios/*' \
-        '%attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
+        '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*' \
         '%attr(2775,%{l_rusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'
 
