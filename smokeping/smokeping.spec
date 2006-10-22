@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      2.0.9
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
@@ -84,7 +84,7 @@ AutoReqProv:  no
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/smokeping \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/smokeping \
         $RPM_BUILD_ROOT%{l_prefix}/lib/smokeping \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -98,7 +98,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/sbin/smokeping
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         htdocs/smokeping.cgi.dist \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/smokeping/smokeping.cgi
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/smokeping
     ( cd lib
       umask 022
       %{l_tar} cf - . | %{l_tar} xf - -C $RPM_BUILD_ROOT%{l_prefix}/lib/smokeping/
