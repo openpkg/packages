@@ -25,18 +25,18 @@
 #   package information
 Name:         scribus
 Summary:      Desktop Publishing Application
-URL:          http://www.scribus.org.uk/
+URL:          http://www.scribus.net/
 Vendor:       Franz Schmid
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      1.3.2
-Release:      20061013
+Version:      1.3.3.4
+Release:      20061022
 
 #   list of sources
-Source0:      http://www.scribus.org.uk/downloads/%{version}/scribus-%{version}.tar.bz2
+Source0:      http://www.scribus.net/downloads/%{version}/scribus-%{version}.tar.bz2
 Patch0:       scribus.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog scribus = {
         version   = %{version}
-        url       = http://www.scribus.org.uk/modules.php?op=modload&name=Downloads&file=index
+        url       = http://www.scribus.net/modules.php?op=modload&name=Downloads&file=index
         regex     = (1\.\d+(\.\d+)*).Release
     }
 
