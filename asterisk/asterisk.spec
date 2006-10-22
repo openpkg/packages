@@ -28,6 +28,7 @@
 %define       V_asterisk_sounds  1.2.1
 %define       V_app_conference   20051216
 %define       V_asterisk_perl    0.09
+%define       V_chan_capi        1_6_1
 
 #   package information
 Name:         asterisk
@@ -40,10 +41,11 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20061019
+Release:      20061022
 
 #   package options
 %option       with_zaptel  no
+%option       with_capi    no
 %option       with_mp3     no
 
 #   list of sources
@@ -52,8 +54,9 @@ Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_ast
 Source2:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
 Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
 Source4:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
-Source5:      asterisk.txt
-Source6:      rc.asterisk
+Source5:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source6:      asterisk.txt
+Source7:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
@@ -110,6 +113,11 @@ AutoReqProv:  no
         url       = http://asterisk.gnuinter.net/files/
         regex     = asterisk-perl-(__VER__)\.tar\.gz
     }
+    prog asterisk:chan_capi = {
+        version   = %{V_chan_capi}
+        url       = http://www.turbocat.net/~hselasky/capi4pbx/releases/
+        regex     = chan_capi_(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q
@@ -117,6 +125,7 @@ AutoReqProv:  no
     %setup -q -D -T -a 2
     %setup -q -D -T -a 3
     %setup -q -D -T -a 4
+    %setup -q -D -T -a 5
     %patch -p0
 %if "%{with_mp3}" == "yes"
     mpg123="%{l_prefix}/bin/mpg123"
@@ -145,6 +154,16 @@ AutoReqProv:  no
         * ) echo "option \"with_zaptel\" supported under Linux and FreeBSD only" 1>&2; exit 1 ;;
     esac
 %endif
+%if "%{with_capi}" == "yes"
+    case "%{l_platform -t}" in
+        *-freebsd* | *-netbsd* )
+            if [ ! -f /usr/include/i4b/include/capi20.h ]; then
+                echo "option \"with_chan_capi\" requires I4B 1.6 or newer installed" 1>&2; exit 1
+            fi
+            ;;
+        * ) echo "option \"with_capi\" supported under FreeBSD and NetBSD only" 1>&2; exit 1 ;;
+    esac
+%endif
 
     #   build program
     %{l_make} %{l_mflags} \
@@ -157,8 +176,14 @@ AutoReqProv:  no
     #   build addon modules
     ( cd app_conference
       %{l_make} %{l_mflags} \
-          INSTALL_PREFIX=%{l_prefix} \
+          INSTALL_PREFIX=%{l_prefix}
     ) || exit $?
+%if "%{with_capi}" == "yes"
+    ( cd chan_capi_*
+      %{l_make} %{l_mflags} \
+          INSTALL_PREFIX=%{l_prefix}
+    ) || exit $?
+%endif
 
     #   build Perl API
     %{l_prefix}/bin/perl-openpkg prepare
@@ -189,6 +214,13 @@ AutoReqProv:  no
           INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
           INSTALL="%{l_shtool} install -c"
     ) || exit $?
+%if "%{with_capi}" == "yes"
+    ( cd chan_capi_*
+      %{l_make} %{l_mflags} install \
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL="%{l_shtool} install -c"
+    ) || exit $?
+%endif
 
     #   install Perl API
     %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} install
@@ -216,6 +248,9 @@ AutoReqProv:  no
     for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
 %if "%{with_zaptel}" == "no"
         [ ".$name" = ".zapata.conf" ] && continue
+%endif
+%if "%{with_capi}" == "no"
+        [ ".$name" = ".capi.conf" ] && continue
 %endif
         (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
