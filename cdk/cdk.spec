@@ -30,14 +30,14 @@
 Name:         cdk
 Summary:      Curses Development Kit
 URL:          http://invisible-island.net/cdk/cdk.html
-Vendor:       Mike Glover, Thomas E. Dickey
+Vendor:       Thomas E. Dickey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
