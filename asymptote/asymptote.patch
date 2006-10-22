@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in	2006-09-06 06:52:39 +0200
-+++ Makefile.in	2006-09-06 16:20:27 +0200
+--- Makefile.in.orig	2006-10-22 07:11:18 +0200
++++ Makefile.in	2006-10-22 19:46:27 +0200
 @@ -29,8 +29,8 @@
  OPTS = $(DEFS) $(CFLAGS)
  INCL = -I . @INCL@
@@ -12,7 +12,7 @@ Index: Makefile.in
  MAKEDEPEND = $(OPTS) -O0 -M -DDEPEND
  BISON = bison
  LEX = @LEX@
-@@ -105,9 +105,9 @@
+@@ -104,9 +104,9 @@
  
  install: install-asy install-man
  
@@ -25,18 +25,18 @@ Index: Makefile.in
  	-${INSTALL} -d $(latexdir)
  	${INSTALL} -p -m 755 $(NAME) $(EXTRABIN) $(bindir)
 Index: doc/Makefile
---- doc/Makefile	2006-09-06 06:52:34 +0200
-+++ doc/Makefile	2006-09-06 16:29:50 +0200
-@@ -5,7 +5,7 @@
+--- doc/Makefile.orig	2006-10-22 07:11:09 +0200
++++ doc/Makefile	2006-10-22 19:53:06 +0200
+@@ -6,7 +6,7 @@
  
  doc:	asymptote.dvi asymptote.info html man
  
--man:	asymptote.pdf
-+man:
+-man:	asymptote.pdf CAD.pdf
++man:	
  
  faq:	
  	cd FAQ; $(MAKE) faq
-@@ -55,10 +55,9 @@
+@@ -59,10 +59,9 @@
  	rm -f asymptote.{aux,cp,cps,dvi,fn,info,ky,log,pg,pdf,toc,tp,vr}
  	rm -rf asymptote
  
@@ -44,7 +44,7 @@ Index: doc/Makefile
 +install: faq
  	cd FAQ; $(MAKE) install
  	${INSTALL} -d -m 755 $(docdir) $(mandir)/man1
--	${INSTALL} -p -m 644 asymptote.pdf $(docdir)
+-	${INSTALL} -p -m 644 {$(DOCFILES)} $(docdir)
  	${INSTALL} -p -m 644 $(MANFILES) $(mandir)/man1
  
  install-all: doc install
