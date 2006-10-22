@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20061013
+Release:      20061022
 
 #   package options
 %option       with_threads no
@@ -98,6 +98,7 @@ Conflicts:    pth::with_pthread = yes
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" SHELL="%{l_bash}"
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man*/*.gz
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
