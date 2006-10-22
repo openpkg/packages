@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20061016
+%define       V_openpkg  20061022
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -50,7 +50,7 @@
 %define       V_make     3.81
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9
-%define       V_tar      1.15.1
+%define       V_tar      1.16
 %define       V_bash     3.2
 %define       V_uuid     1.5.1
 %define       V_config   20060923
@@ -68,7 +68,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        CORE
 Group:        Bootstrapping
-License:      GPL
+License:      MIT/BSD/LGPL/GPL
 Version:      %{V_openpkg}
 Release:      %{V_openpkg}
 
@@ -556,6 +556,7 @@ Provides:     OpenPKG
           -e 's;^rm conftest\.sed;rm -f conftest.sed;' \
           configure
       CC="${l_cc}" \
+      GREP="grep" \
       ./configure \
           --cache-file=./config.cache \
           --prefix=%{l_prefix} \
