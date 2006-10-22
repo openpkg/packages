@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.8
-Release:      20061013
+Release:      20061022
 
 #   package options
 %option       with_fsl       yes
@@ -47,8 +47,8 @@ Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{version}.tar.gz
-Source1:      etc.sendmail.tar
-Source2:      cf.tar
+Source1:      sendmail.etc.txt
+Source2:      sendmail.cf.txt
 Source3:      fsl.sendmail
 Source4:      rc.sendmail
 Patch0:       sendmail.patch
@@ -101,7 +101,6 @@ Conflicts:    exim, postfix, ssmtp
 %prep
     #   unpack standard tarballs
     %setup -q
-    %setup -q -T -D -a 1
     %patch -p0
 
     #   make install process unprivileged
@@ -117,7 +116,12 @@ Conflicts:    exim, postfix, ssmtp
         devtools/bin/install.sh
 
     #   add own M4 stuff to Sendmail configuration set
-    %{l_tar} xf %{SOURCE cf.tar}
+    for name in `grep "^<file" %{SOURCE sendmail.cf.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        %{l_shtool} mkdir -f -p -m 755 `echo "$name" | sed -e 's;/[^/]*$;;'`
+        pattern=`echo "$name" | sed -e 's;/;\\\\/;g'`
+        (echo ""; cat %{SOURCE sendmail.cf.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$pattern\">/d" -e "/<\/file>/,\$d" >$name
+    done
 
     #   override platform-specific definitions
     ( echo "#ifdef _PATH_SENDMAIL"
@@ -283,23 +287,27 @@ Conflicts:    exim, postfix, ssmtp
         contrib/qtool.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/qtool.8
 
     #   install a reasonable default configuration
-    ( cd etc.sendmail
-      l_hostname=`%{l_shtool} echo -e %h`
-      l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
-      l_ostype=bsd4.4
-      case "%{l_platform -t}" in
-          *-freebsd4*)  l_ostype=freebsd4 ;;
-          *-freebsd*)   l_ostype=bsd4.4   ;;
-          *-sunos5.8)   l_ostype=solaris8 ;;
-          *-sunos*)     l_ostype=solaris2 ;;
-          *-linux*)     l_ostype=linux    ;;
-      esac
-      %{l_shtool} install -c -m 644 %{l_value -s -a} \
-          -e "s;@l_hostname@;${l_hostname};g" \
-          -e "s;@l_domainname@;${l_domainname};g" \
-          -e "s;@l_ostype@;${l_ostype};g" \
-          * $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/
-    ) || exit $?
+    l_hostname=`%{l_shtool} echo -e %h`
+    l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
+    l_ostype=bsd4.4
+    case "%{l_platform -t}" in
+        *-freebsd[6-7]*              ) l_ostype=freebsd6 ;;
+        *-freebsd5*                  ) l_ostype=freebsd5 ;;
+        *-freebsd4*                  ) l_ostype=freebsd4 ;;
+        *-freebsd*                   ) l_ostype=bsd4.4   ;;
+        *-sunos5.[8-9] | *-sunos5.10 ) l_ostype=solaris8 ;;
+        *-sunos*                     ) l_ostype=solaris2 ;;
+        *-linux*                     ) l_ostype=linux    ;;
+    esac
+    for name in `grep "^<file" %{SOURCE sendmail.etc.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE sendmail.etc.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            -e "s;@l_hostname@;${l_hostname};g" \
+            -e "s;@l_domainname@;${l_domainname};g" \
+            -e "s;@l_ostype@;${l_ostype};g" \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/
+    done
 
     #   install the run-command script
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
