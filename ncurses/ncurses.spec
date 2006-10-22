@@ -30,9 +30,10 @@
 %define       V_patch4  20060930
 %define       V_patch5  20061007
 %define       V_patch6  20061014
+%define       V_patch7  20061021
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch6}
-%define       V_patches 6
+%define       V_patchL  %{V_patch7}
+%define       V_patches 7
 
 #   package information
 Name:         ncurses
@@ -55,6 +56,7 @@ Patch3:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch4:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
 Patch5:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
 Patch6:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
+Patch7:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
