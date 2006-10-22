@@ -25,15 +25,15 @@
 #   package information
 Name:         byacc
 Summary:      Berkeley YACC Parser Generator
-URL:          http://dickey.his.com/byacc/byacc.html
-Vendor:       Robert Corbett
+URL:          http://invisible-island.net/byacc/byacc.html
+Vendor:       Robert Corbett, Thomas E. Dickey
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Public Domain
 Version:      20050813
-Release:      20061013
+Release:      20061022
 
 #   list of sources
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz
