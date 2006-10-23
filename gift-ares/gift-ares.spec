@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.3.0
-Release:      20061013
+Release:      20061023
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
