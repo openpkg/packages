@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      GPL
-Version:      4.0.2
-Release:      20061013
+Version:      4.0.3
+Release:      20061023
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
