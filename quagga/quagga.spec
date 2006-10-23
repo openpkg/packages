@@ -33,7 +33,10 @@ Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.99.5
-Release:      20061013
+Release:      20061023
+
+#   package options
+%option       with_ipv6  no
 
 #   list of sources
 Source0:      http://www.quagga.net/download/quagga-%{version}.tar.gz
@@ -93,9 +96,14 @@ Conflicts:    zebra
         --sysconfdir=%{l_prefix}/etc/quagga \
         --localstatedir=%{l_prefix}/var/quagga \
         --enable-vtysh \
-        --disable-ospf6d \
-        --disable-ripngd \
+%if "%{with_ipv6}" == "yes"
+        --enable-ipv6 \
+        --enable-ospf6d \
+%else
         --disable-ipv6 \
+        --disable-ospf6d \
+%endif
+        --disable-ripngd \
         --without-libpam \
         --disable-shared \
         $ISISD

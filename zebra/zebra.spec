@@ -33,7 +33,10 @@ Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.95a
-Release:      20061013
+Release:      20061023
+
+#   package options
+%option       with_ipv6  no
 
 #   list of sources
 Source0:      ftp://ftp.zebra.org/pub/zebra/zebra-%{version}.tar.gz
@@ -94,9 +97,14 @@ Conflicts:    quagga
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/zebra \
         --enable-vtysh \
-        --disable-ospf6d \
-        --disable-ripngd \
+%if "%{with_ipv6}" == "yes"
+        --enable-ipv6 \
+        --enable-ospf6d \
+%else
         --disable-ipv6 \
+        --disable-ospf6d \
+%endif
+        --disable-ripngd \
         --without-libpam
 
     #   rebuild vtysh command list
