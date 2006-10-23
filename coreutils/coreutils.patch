@@ -1,7 +1,7 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2006-09-30 11:09:22 +0200
-+++ doc/Makefile.in	2006-10-01 16:53:13 +0200
-@@ -725,7 +725,7 @@
+--- doc/Makefile.in.orig	2006-10-22 22:36:24 +0200
++++ doc/Makefile.in	2006-10-23 09:43:48 +0200
+@@ -824,7 +824,7 @@
  	mv t-$@ $@
  
  $(DVIS): $(EXTRA_DIST)
@@ -12,7 +12,7 @@ Index: doc/Makefile.in
  # E.g., use @sc{nul}, not `NUL'
 Index: lib/mountlist.c
 --- lib/mountlist.c.orig	2006-09-14 11:53:59 +0200
-+++ lib/mountlist.c	2006-10-01 16:56:44 +0200
++++ lib/mountlist.c	2006-10-23 09:43:48 +0200
 @@ -168,6 +168,11 @@
  
  #if MOUNTED_GETMNTINFO
@@ -26,8 +26,8 @@ Index: lib/mountlist.c
  static char *
  fstype_to_string (short int t)
 Index: src/nice.c
---- src/nice.c.orig	2005-12-28 11:28:13 +0100
-+++ src/nice.c	2006-10-01 16:53:13 +0200
+--- src/nice.c.orig	2006-10-22 18:54:15 +0200
++++ src/nice.c	2006-10-23 09:43:48 +0200
 @@ -20,6 +20,7 @@
  #include <config.h>
  #include <stdio.h>
@@ -37,9 +37,9 @@ Index: src/nice.c
  
  #include "system.h"
 Index: src/stat.c
---- src/stat.c.orig	2006-10-01 16:53:13 +0200
-+++ src/stat.c	2006-10-01 16:53:13 +0200
-@@ -154,6 +154,12 @@
+--- src/stat.c.orig	2006-10-22 18:54:15 +0200
++++ src/stat.c	2006-10-23 09:43:48 +0200
+@@ -148,6 +148,12 @@
  #define hextobin(c) ((c) >= 'a' && (c) <= 'f' ? (c) - 'a' + 10 : \
  		     (c) >= 'A' && (c) <= 'F' ? (c) - 'A' + 10 : (c) - '0')
  
