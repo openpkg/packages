@@ -1,0 +1,16 @@
+##
+##  fsl.fprobe -- OSSP fsl configuration
+##
+
+ident (fprobe)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/fprobe/fprobe.log",
+            perm=0664
+        )
+    }
+};
+
