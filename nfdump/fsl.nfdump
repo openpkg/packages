@@ -1,0 +1,16 @@
+##
+##  fsl.nfdump -- OSSP fsl configuration
+##
+
+ident (nfcapd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/nfdump/nfdump.log",
+            perm=0664
+        )
+    }
+};
+
