@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.14
-Release:      20061020
+Version:      1.15
+Release:      20061024
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,7 @@ AutoReqProv:  no
     prog crossroads = {
         version   = %{version}
         url       = http://crossroads.e-tunity.com/downloads.xr
-        regex     = version.*?<b>(\d+\.[1234][02468])
+        regex     = version.*?<b>(\d+\.\d+)
     }
 
 %prep
