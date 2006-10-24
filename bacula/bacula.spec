@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20061015
+Release:      20061024
 
 #   package options
 %option       with_server       yes
@@ -66,7 +66,7 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gzip
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
@@ -223,10 +223,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/bacula/run/subsys \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/bacula/docs \
         $RPM_BUILD_ROOT%{l_prefix}/share/bacula/examples \
-        $RPM_BUILD_ROOT%{l_prefix}/share/bacula/examples/default-config \
-        $RPM_BUILD_ROOT%{l_docdir}/bacula
+        $RPM_BUILD_ROOT%{l_prefix}/share/bacula/examples/default-config
 
     #   install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -285,7 +283,6 @@ AutoReqProv:  no
         '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bconsole.conf'
 
 %files -f files
-    %docdir %{l_docdir}
 
 %clean
     rm -rf $RPM_BUILD_ROOT
