@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20061022
+Release:      20061024
 
 #   package options
 %option       with_threads no
@@ -81,6 +81,10 @@ Conflicts:    pth::with_pthread = yes
     esac
 
 %build
+    opt=""
+    case "%{l_platform -t}" in
+        amd64-freebsd* ) opt="--without-libffi --without-libgc" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -92,7 +96,8 @@ Conflicts:    pth::with_pthread = yes
 %else
         --disable-threads \
 %endif
-        --disable-shared
+        --disable-shared \
+        $opt
     %{l_make} %{l_mflags}
 
 %install
