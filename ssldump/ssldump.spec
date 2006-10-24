@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSL
 License:      BSD
 Version:      0.9b3
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://www.rtfm.com/ssldump/ssldump-%{version}.tar.gz
