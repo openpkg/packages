@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
@@ -77,7 +77,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
