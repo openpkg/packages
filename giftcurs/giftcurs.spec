@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.6.2
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz
@@ -66,10 +66,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    libs=""
+    case "%{l_platform -t}" in
+        *-linux* | *-sunos* ) libs="-lrt" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ncurses=%{l_prefix} \
