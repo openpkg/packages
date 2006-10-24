@@ -1,6 +1,15 @@
 Index: Makefile.defs
 --- Makefile.defs.orig	2006-07-10 19:57:20.000000000 +0200
-+++ Makefile.defs	2006-10-12 16:46:28.371048766 +0200
++++ Makefile.defs	2006-10-24 14:37:21.637521203 +0200
+@@ -628,7 +628,7 @@
+ ifeq			($(CC_SHORTVER), 4.x)
+ 					CPU ?= ultrasparc
+ 					#use 32bit for now
+-					CFLAGS+=-mcpu=ultrasparc -minline-all-stringops \
++					CFLAGS+=-mcpu=ultrasparc \
+ 							-mtune=$(CPU) \
+ 							-ftree-vectorize
+ else
 @@ -987,6 +987,8 @@
  
  endif #mode=release
@@ -23,7 +32,7 @@ Index: Makefile.defs
  ifneq ($(found_lock_method), yes)
 Index: cfg.y
 --- cfg.y.orig	2006-07-10 15:37:02.000000000 +0200
-+++ cfg.y	2006-10-12 16:46:28.371878474 +0200
++++ cfg.y	2006-10-24 14:36:05.572200941 +0200
 @@ -854,7 +854,7 @@
  								tos=IPTOS_THROUGHPUT;
  							} else if (strcasecmp($3,"IPTOS_RELIABILITY")) {
@@ -35,7 +44,7 @@ Index: cfg.y
  #endif
 Index: rtpproxy/main.c
 --- rtpproxy/main.c.orig	2006-07-05 02:14:19.000000000 +0200
-+++ rtpproxy/main.c	2006-10-12 18:52:30.244787676 +0200
++++ rtpproxy/main.c	2006-10-24 14:36:05.573430941 +0200
 @@ -38,7 +38,7 @@
  #include <sys/select.h>
  #include <sys/stat.h>
@@ -101,7 +110,7 @@ Index: rtpproxy/main.c
  	    err(1, "can't switch into daemon mode");
 Index: rtpproxy/rtpp_util.h
 --- rtpproxy/rtpp_util.h.orig	2006-04-13 06:29:19.000000000 +0200
-+++ rtpproxy/rtpp_util.h	2006-10-12 16:50:58.099769521 +0200
++++ rtpproxy/rtpp_util.h	2006-10-24 14:36:05.573806775 +0200
 @@ -83,7 +83,7 @@
  #define	DEFFILEMODE	(S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP|S_IROTH|S_IWOTH)
  #endif

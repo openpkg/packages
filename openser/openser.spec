@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_openser}
-Release:      20061013
+Release:      20061024
 
 #   package options
 %option       with_fsl  yes
@@ -139,6 +139,7 @@ AutoReqProv:  no
 
     #   install program
     %{l_make} %{l_mflags} \
+        INSTALL="%{l_shtool} install%{l_nil} -c" \
         basedir=$RPM_BUILD_ROOT \
         prefix=%{l_prefix} \
         cfg-prefix=$RPM_BUILD_ROOT \
@@ -149,6 +150,7 @@ AutoReqProv:  no
 
     #   install modules
     %{l_make} %{l_mflags} \
+        INSTALL="%{l_shtool} install%{l_nil} -c" \
         basedir=$RPM_BUILD_ROOT \
         prefix=%{l_prefix} \
         cfg-prefix=$RPM_BUILD_ROOT \
