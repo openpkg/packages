@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Development
 License:      BSD
 Version:      15.5.20060825
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz
+Patch0:       cscope.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cscope
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
