@@ -25,7 +25,7 @@
 #   package versions
 %define       V_vl  7.0
 %define       V_vs  70
-%define       V_pl  146
+%define       V_pl  148
 
 #   package information
 Name:         vim
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20061021
+Release:      20061024
 
 #   package options
 %option       with_x11        no
@@ -199,6 +199,8 @@ Patch143:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.143
 Patch144:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.144
 Patch145:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.145
 Patch146:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.146
+Patch147:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.147
+Patch148:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.148
 
 #   build information
 Prefix:       %{l_prefix}
