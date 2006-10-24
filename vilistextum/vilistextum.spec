@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
-Version:      2.6.7
-Release:      20061013
+Version:      2.6.9
+Release:      20061024
 
 #   list of sources
 Source0:      http://bhaak.dyndns.org/vilistextum/vilistextum-%{version}.tar.gz
