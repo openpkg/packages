@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Development
 License:      MIT-style
 Version:      1.6
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://www.sigala.it/sandro/files/cutils-%{version}.tar.gz
@@ -70,7 +70,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O} MAKEINFO="true"
+    %{l_make} %{l_mflags} MAKEINFO="true"
 
 %install
     rm -rf $RPM_BUILD_ROOT
