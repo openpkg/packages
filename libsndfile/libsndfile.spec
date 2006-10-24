@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      1.0.17
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
@@ -62,6 +62,7 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e 's;@SHELL@;%{l_bash};g' \
+        -e 's;\(SUBDIRS.*\)examples;\1;' \
         Makefile.in */Makefile.in
     chmod a+x install-sh
 
@@ -71,6 +72,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-sqlite \
         --disable-shared
     %{l_make} %{l_mflags}
@@ -80,6 +82,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/octave
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/lib/pkgconfig'
