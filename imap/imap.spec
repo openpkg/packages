@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real 2006b
-%define       V_here 2006b
+%define       V_real 2006c
+%define       V_here 2006c
 
 #   package information
 Name:         imap
