@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      5.2.1
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailsync/mailsync_%{version}.orig.tar.gz
@@ -58,7 +58,6 @@ AutoReqProv:  no
 
 %track
     prog mailsync = {
-        comment   = "ms: 5.2 tarball is a almost empty file"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mailsync/
         regex     = mailsync_(__VER__)\.orig\.tar\.gz
@@ -70,9 +69,6 @@ AutoReqProv:  no
         -e 's;CCLIENT_LIBS="";CCLIENT_LIBS="%{l_prefix}/lib/libimap.a";' \
         -e 's;/include/c-client;/include/imap;' \
         configure
-    %{l_shtool} subst \
-        -e '75s;^;#include <assert.h>;' \
-        src/mailsync.cc
 
 %build
     libs="-lcrypt"
