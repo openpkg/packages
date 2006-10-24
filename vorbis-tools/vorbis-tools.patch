@@ -1,0 +1,16 @@
+Index: configure
+--- configure.orig	2003-11-17 17:51:14.000000000 +0100
++++ configure	2006-10-24 18:29:47.070909153 +0200
+@@ -10373,9 +10373,9 @@
+                 PROFILE="-Wall -W -pg -g -O20 -ffast-math -fsigned-char"
+                 ;;
+         sparc-sun-*)
+-                DEBUG="-g -Wall -fsigned-char -mv8"
+-                CFLAGS="-O20 -ffast-math -fsigned-char -mv8"
+-                PROFILE="-pg -g -O20 -fsigned-char -mv8"
++                DEBUG="-g -Wall -fsigned-char"
++                CFLAGS="-O20 -ffast-math -fsigned-char"
++                PROFILE="-pg -g -O20 -fsigned-char"
+                 ;;
+         *-*-darwin*)
+                 DEBUG="-fno-common -g -Wall -fsigned-char"
