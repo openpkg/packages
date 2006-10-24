@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20061023
+%define       V_openpkg  20061024
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -556,6 +556,7 @@ Provides:     OpenPKG
           -e 's;^rm conftest\.sed;rm -f conftest.sed;' \
           configure
       CC="${l_cc}" \
+      MAKEINFO="true" \
       GREP="grep" \
       ./configure \
           --cache-file=./config.cache \
