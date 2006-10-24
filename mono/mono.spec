@@ -33,7 +33,7 @@ URL:          http://go-mono.com/
 Vendor:       The Mono Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}

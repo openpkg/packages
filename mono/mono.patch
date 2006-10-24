@@ -143,3 +143,15 @@ Index: support/stdio.c
  	return errno == 0 ? 0 : -1;
  }
  
+Index: mono/utils/mono-codeman.c
+--- mono/utils/mono-codeman.c.orig	2006-10-12 02:10:22 +0200
++++ mono/utils/mono-codeman.c	2006-10-24 14:47:36 +0200
+@@ -45,7 +45,7 @@
+ #endif
+ #endif
+ 
+-#ifdef __x86_64__
++#if defined(__x86_64__) && !defined(__FreeBSD__)
+ #define ARCH_MAP_FLAGS MAP_32BIT
+ #else
+ #define ARCH_MAP_FLAGS 0
