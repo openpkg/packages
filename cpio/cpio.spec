@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      2.7
-Release:      20061022
+Release:      20061024
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/cpio/cpio-%{version}.tar.gz
