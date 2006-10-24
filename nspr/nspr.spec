@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/projects/nspr/
 Vendor:       Mozilla
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        Libraries
 License:      MPL
 Version:      4.6.2
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
