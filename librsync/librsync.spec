@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Filesystem
 License:      LGPL
 Version:      0.9.7
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/librsync/librsync-%{version}.tar.gz
+Patch0:       librsync.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
