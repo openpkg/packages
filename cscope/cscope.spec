@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      BSD
-Version:      15.5.20060825
+Version:      15.6
 Release:      20061024
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/cscope/cscope-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
 Patch0:       cscope.patch
 
 #   build information
@@ -56,12 +56,12 @@ AutoReqProv:  no
 %track
     prog cscope = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/cscope/
+        url       = http://prdownloads.sourceforge.net/cscope/
         regex     = cscope-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n cscope
+    %setup -q
     %patch -p0
 
 %build
