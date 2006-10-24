@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSL
 License:      GPL
 Version:      1.4.4
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnutls/gnutls-%{version}.tar.bz2
@@ -77,6 +77,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs`" \
+    GREP="grep" \
     ./configure \
         --cache-file=config.cache \
         --prefix=%{l_prefix} \
