@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      1.7.2
-Release:      20061013
+Release:      20061024
 
 #   list of sources
 Source0:      http://www.openwall.com/john/f/john-%{version}.tar.gz
@@ -69,9 +69,13 @@ AutoReqProv:  no
     ( cd src
       platform="generic"
       case "%{l_platform -t}" in
-          i?86-freebsd* ) platform="freebsd-x86-any"     ;;
-          i?86-linux*   ) platform="linux-x86-any"       ;;
-          sun4u-sunos*  ) platform="solaris-sparc64-gcc" ;;
+          i?86-freebsd*  ) platform="freebsd-x86-any"     ;;
+          amd64-freebsd* ) platform="freebsd-x86-64"      ;;
+          i?86-linux*    ) platform="linux-x86-any"       ;;
+          amd64-linux*   ) platform="linux-x86-64"        ;;
+          sun4u-sunos*   ) platform="solaris-sparc64-gcc" ;;
+          i?86-sunos*    ) platform="solaris-x86-any"     ;;
+          amd64-sunos*   ) platform="solaris-x86-any"     ;;
       esac
       %{l_make} %{l_mflags} $platform CC="%{l_cc}"
     ) || exit $?
