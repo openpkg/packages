@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      0.1.9
-Release:      20061013
+Version:      0.2.0
+Release:      20061025
 
 #   list of sources
 Source0:      http://members.surfeu.fi/tjsa/bbe/dist/bbe-%{version}.tar.gz
