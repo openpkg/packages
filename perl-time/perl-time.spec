@@ -35,7 +35,7 @@
 %define       V_time_tai64         2.11
 %define       V_datetime_locale    0.31
 %define       V_datetime           0.35
-%define       V_datetime_timezone  0.53
+%define       V_datetime_timezone  0.54
 
 #   package information
 Name:         perl-time
