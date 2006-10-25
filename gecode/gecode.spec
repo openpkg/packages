@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
-Version:      1.3.0
-Release:      20061024
+Version:      1.3.1
+Release:      20061025
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
