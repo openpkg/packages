@@ -95,7 +95,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061013
+Release:      20061025
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -620,7 +620,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/embpcgi \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi/embpcgi
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/embpcgi || true
 
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
