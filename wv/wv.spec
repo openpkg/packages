@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      1.2.3
-Release:      20061020
+Version:      1.2.4
+Release:      20061026
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/wv-%{version}.tar.gz
