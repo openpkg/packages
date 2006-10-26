@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      1.5
-Release:      20061013
+Release:      20061026
 
 #   list of sources
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog ldapvi = {
         version   = %{version}
         url       = http://www.lichteblau.com/ldapvi.html
-        regex     = ldapvi-(__VER__)\.tar\.gz
+        regex     = ldapvi-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
