@@ -363,7 +363,7 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:FreeBSD:[45].*:* )
+                *:FreeBSD:[4567].*:* )
                     n=`/sbin/sysctl hw.ncpu | awk '{ print $2; }'`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
@@ -375,7 +375,7 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:NetBSD:1.[56]*:* )
+                *:NetBSD:1.[56]*:* | *:NetBSD:[234].*:* )
                     n=`/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
