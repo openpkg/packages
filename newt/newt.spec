@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_major 0.52.2
-%define       V_minor 9
+%define       V_major 0.52.4
+%define       V_minor 1
+%define       V_tag   fc7
 
 #   package information
 Name:         newt
@@ -37,10 +38,10 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061027
 
 #   list of sources
-Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/newt-%{V_major}-%{V_minor}.src.rpm
+Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/newt-%{V_major}-%{V_minor}.%{V_tag}.src.rpm
 Source1:      newt.pc
 Patch0:       newt.patch
 
@@ -63,9 +64,9 @@ AutoReqProv:  no
 
 %track
     prog newt = {
-        version   = %{V_major}-%{V_minor}
+        version   = %{V_major}-%{V_minor}.%{V_tag}
         url       = ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/
-        regex     = newt-(__VER__)\.src\.rpm
+        regex     = newt-(__VER__(\.fc\d+)?)\.src\.rpm
     }
 
 %prep
