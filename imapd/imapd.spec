@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.7
-Release:      20061013
+Release:      20061027
 
 #   package options
 %option       with_fsl           yes
@@ -102,7 +102,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;-L/usr/local/lib;;g' \
         -e 's;-I/usr/local/include;;g' \
-        -e 's;db-4.1;db;g' \
+        -e 's;db-4.4;db;g' \
         configure
 
     #   ensure local et/com_err can be found
