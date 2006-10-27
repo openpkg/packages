@@ -1,0 +1,36 @@
+Index: tree.c
+--- tree.c.orig	2004-08-16 03:07:21 +0200
++++ tree.c	2006-10-27 20:16:19 +0200
+@@ -19,9 +19,6 @@
+ 
+ #ifdef LINUX_BIGFILE
+ #  define _LARGEFILE64_SOURCE
+-#else
+-#  define stat64 stat
+-#  define lstat64 lstat
+ #endif
+ 
+ #include <stdlib.h>
+@@ -38,6 +35,12 @@
+ #include <limits.h>
+ #include <pwd.h>
+ #include <grp.h>
++
++#if !defined(LINUX_BIGFILE)
++#  define stat64 stat
++#  define lstat64 lstat
++#endif
++
+ #ifdef __EMX__  /* for OS/2 systems */
+ #  define INCL_DOSFILEMGR
+ #  define INCL_DOSNLS
+@@ -189,7 +192,9 @@
+ FILE *outfile;
+ int *dirs, maxdirs;
+ 
++#ifdef __linux__
+ extern size_t MB_CUR_MAX;
++#endif
+ 
+ int main(int argc, char **argv)
+ {
