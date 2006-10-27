@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.6.2
-Release:      20061024
+Release:      20061027
 
 #   list of sources
-Source0:      http://savannah.nongnu.org/download/giftcurs/giFTcurs-%{version}.tar.gz
+Source0:      http://download.savannah.nongnu.org/releases/giftcurs/giFTcurs-%{version}.tar.gz
 Patch0:       giftcurs.patch
 
 #   build information
