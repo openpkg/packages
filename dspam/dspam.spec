@@ -25,7 +25,7 @@
 #   package information
 Name:         dspam
 Summary:      Statistical Anti-Spam Filter
-URL:          http://www.nuclearelephant.com/projects/dspam/
+URL:          http://dspam.nuclearelephant.com/
 Vendor:       Jonathan A. Zdziarski
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.6.8
-Release:      20061014
+Release:      20061027
 
 #   list of sources
-Source0:      http://www.nuclearelephant.com/projects/dspam/sources/dspam-%{version}.tar.gz
+Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog dspam = {
         version   = %{version}
-        url       = http://www.nuclearelephant.com/projects/dspam/sources/
+        url       = http://dspam.nuclearelephant.com/download.shtml
         regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
