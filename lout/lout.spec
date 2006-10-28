@@ -32,12 +32,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      3.31
-Release:      20061013
+Version:      3.32
+Release:      20061028
 
 #   list of sources
 Source0:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.tar.gz
-Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}.user.ps.gz
+Source1:      ftp://ftp.cs.usyd.edu.au/jeff/lout/lout-%{version}-user.ps.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,7 +76,7 @@ AutoReqProv:  no
 %build
     %{l_make} %{l_mflags -O} lout prg2lout \
         BINDIR=%{l_prefix}/bin \
-        LIBDIR=%{l_prefix}/share/lout \
+        LOUTLIBDIR=%{l_prefix}/share/lout \
         MANDIR=%{l_prefix}/man/man1 \
         OSUNIX=1 DEBUGGING=0 TRACING= \
         PDF_COMPRESSION=1 \
@@ -96,7 +96,7 @@ AutoReqProv:  no
     export LOUTLIB
     %{l_make} %{l_mflags} install installman \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
-        LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/lout \
+        LOUTLIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/lout \
         MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc
@@ -108,10 +108,11 @@ AutoReqProv:  no
             $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc/$doc.ps
     done
     %{l_shtool} install -c -m 644 \
-        %{SOURCE lout-%{version}.user.ps.gz} \
-        $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc/user.ps.gz
+        %{SOURCE1} $RPM_BUILD_ROOT%{l_prefix}/share/lout/doc/user.ps.gz
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/lout/doc/*'
 
 %files -f files
 
