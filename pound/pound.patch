@@ -26,3 +26,15 @@
  #if HAVE_STRING_H
  #include    <string.h>
  #else
+Index: Makefile.in
+--- Makefile.in.orig	2006-10-28 09:38:58 +0200
++++ Makefile.in	2006-10-28 09:41:08 +0200
+@@ -44,7 +44,7 @@
+ 		${CC} @LDFLAGS@ -o pound $(OBJS) $(LIBS)
+ 
+ poundctl:	poundctl.o
+-		${CC} -o poundctl poundctl.o
++		${CC} @LDFLAGS@ -o poundctl poundctl.o $(LIBS)
+ 
+ $(OBJS):	pound.h
+ 
