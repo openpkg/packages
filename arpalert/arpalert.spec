@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
-Version:      1.0.3
-Release:      20061013
+Version:      2.0.1
+Release:      20061029
 
 #   list of sources
-Source0:      http://perso.numericable.fr/~fourthie/arpalert/src/arpalert-%{version}.tar.gz
+Source0:      http://www.arpalert.org/src/arpalert-%{version}.tar.gz
 Source1:      arpalert.conf
 Source2:      rc.arpalert
 Patch0:       arpalert.patch
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog arpalert = {
         version   = %{version}
-        url       = http://perso.numericable.fr/~fourthie/arpalert/index.php?page=download
+        url       = http://www.arpalert.org/index.php?page=download
         regex     = arpalert-(__VER__)\.tar\.gz
     }
 
