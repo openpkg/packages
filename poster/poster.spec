@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      1.0.1
+Version:      20060221
 Release:      20061030
 
 #   list of sources
-Source0:      ftp://ftp.kde.org/pub/kde/printing/poster.tar.bz2
+Source0:      ftp://ftp.kde.org/pub/kde/printing/poster-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,15 +54,13 @@ AutoReqProv:  no
 
 %track
     prog poster = {
-        disabled
-        comment   = "non-versioned tarball"
         version   = %{version}
-        url       = http://printing.kde.org/downloads/
-        regex     = poster\.tar\.gz
+        url       = ftp://ftp.kde.org/pub/kde/printing/
+        regex     = poster-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n poster-20060221
+    %setup -q
 
 %build
     %{l_cc} %{l_cflags -O} -o poster poster.c -lm
