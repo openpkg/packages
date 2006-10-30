@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        VoIP
 License:      LGPL
 Version:      2.2.3
-Release:      20061013
+Release:      20061030
 
 #   list of sources
 Source0:      http://www.antisip.com/download/libosip2-%{version}.tar.gz
@@ -55,9 +55,10 @@ AutoReqProv:  no
 
 %track
     prog osip = {
+        comment   = "rse: 3.0.1: still incompatible with siproxd"
         version   = %{version}
         url       = http://www.antisip.com/download/
-        regex     = libosip2-(2\.\d+\.\d+|3\.0\.[1-9]|3\.[1-9].\d+)\.tar\.gz
+        regex     = libosip2-(2\.\d+\.\d+|3\.0\.[2-9]|3\.[1-9].\d+)\.tar\.gz
     }
 
 %prep
@@ -70,6 +71,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
