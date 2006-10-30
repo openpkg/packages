@@ -2,7 +2,9 @@
 2006
 ====
 
+20061030 switch from a single OpenPGP key openpkg.pgp (.org) to three openpkg.{org,com,net}.pgp keys
 20061026 fix number of CPU detection in rpmtool to support recent FreeBSDs & NetBSDs
+
 20061024 **** RELEASE AS PART OF OPENPKG 2.20061024 ***
 20061024 try to workaround GNU tar build problems
 

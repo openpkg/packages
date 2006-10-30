@@ -98,7 +98,9 @@
   man.sh .................. helper script for "openpkg man" command
   install.sh .............. helper script for "openpkg install" command
 
-  openpkg.pgp ............. the OpenPGP public key of "The OpenPKG Project"
+  openpkg.org.pgp ......... the OpenPGP public key "OpenPKG <openpkg@openpkg.org>"
+  openpkg.com.pgp ......... the OpenPGP public key "OpenPKG GmbH <openpkg@openpkg.com>"
+  openpkg.net.pgp ......... the OpenPGP public key "OpenPKG Foundation e.V. <openpkg@openpkg.net>"
 
   The Bootstrapping Procedure
   ---------------------------

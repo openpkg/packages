@@ -240,7 +240,7 @@ db_init () {
     #   perform some real RPM work, so more database files
     #   magically spring into existence
     verbose 2 "operating on new RPM database"
-    rpm --import $prefix/etc/openpkg/openpkg.pgp || true
+    rpm --import $prefix/etc/openpkg/openpkg.org.pgp || true
     rpm -e gpg-pubkey-63c4cb9f-3c591eda --allmatches || true
 
     #   perform official "rebuilddb" operation in the hope it
@@ -314,12 +314,17 @@ db_rebuild () {
 db_operate () {
     #   perform some read/write operation on RPM database
     #   (we have no package available, but removing and reimporting
-    #   the OpenPKG OpenPGP key is a harmless thing and always possible)
+    #   the OpenPKG OpenPGP keys is a harmless thing and always possible)
     verbose 2 "performing read/write operation on RPM database"
-    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 && \
-        rpm -e gpg-pubkey-63c4cb9f-3c591eda --allmatches || true
-    rpm -q gpg-pubkey-63c4cb9f-3c591eda >/dev/null 2>&1 || \
-        rpm --import $prefix/etc/openpkg/openpkg.pgp || true
+    for spec in \
+        openpkg.org.pgp:gpg-pubkey-63c4cb9f-3c591eda \
+        openpkg.com.pgp:gpg-pubkey-61b7ae34-4544a6af \
+        openpkg.net.pgp:gpg-pubkey-52197903-4544a74d \
+    ; do
+        eval `echo "$spec" | sed -e 's/^\(.*\):\(.*\)$/file="\1"; package="\2"/'`
+        rpm -q $package >/dev/null 2>&1 && rpm -e $package --allmatches || true
+        rpm -q $package >/dev/null 2>&1 || rpm --import $prefix/etc/openpkg/$file || true
+    done
     rpm -qa >/dev/null 2>&1
 }
 
@@ -412,6 +417,7 @@ case "$mode" in
     fixate )
         verbose 1 "FIXATING EXISTING RPM DATABASE ($dbpath)"
         db_extend
+        db_operate
         db_fixate
         ;;
 

@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20061026
+%define       V_openpkg  20061030
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -106,7 +106,7 @@ Source29:     install.sh
 Source30:     man.sh
 Source31:     openpkg.1
 Source32:     openpkg.boot
-Source33:     openpkg.pgp
+Source33:     openpkg.org.pgp
 Source34:     openpkg.pod
 Source35:     openpkg.sh
 Source36:     pod2man.sh
@@ -146,6 +146,8 @@ Source69:     release.sh
 Source70:     release.pod
 Source71:     release.8
 Source72:     openpkg.c
+Source73:     openpkg.com.pgp
+Source74:     openpkg.net.pgp
 
 #   build information
 Prefix:       %{l_prefix}
@@ -1347,8 +1349,12 @@ Provides:     OpenPKG
         -e "s:@NGRP@:$ngrp:g" \
         <`SOURCE rpmmacros` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/rpmmacros
-    cp `SOURCE openpkg.pgp` \
-       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.pgp
+    cp `SOURCE openpkg.org.pgp` \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.org.pgp
+    cp `SOURCE openpkg.com.pgp` \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.com.pgp
+    cp `SOURCE openpkg.net.pgp` \
+       $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/openpkg.net.pgp
 
     #   display verbosity header
     set +x; VERBOSE "INSTALL: Done. Thank you for flying OpenPKG..."; set -x
@@ -1381,7 +1387,9 @@ Provides:     OpenPKG
     %ghost %{l_prefix}/etc/openpkg/register.tran
     %ghost %{l_prefix}/etc/openpkg/register.util
     %config %attr(664,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/openpkg/managers
-    %{l_prefix}/etc/openpkg/openpkg.pgp
+    %{l_prefix}/etc/openpkg/openpkg.org.pgp
+    %{l_prefix}/etc/openpkg/openpkg.com.pgp
+    %{l_prefix}/etc/openpkg/openpkg.net.pgp
     %dir %{l_prefix}/include
     %dir %{l_prefix}/include/openpkg
     %dir %{l_prefix}/include/openpkg/rpm
