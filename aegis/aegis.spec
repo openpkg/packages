@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      4.22
-Release:      20061013
+Release:      20061030
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz

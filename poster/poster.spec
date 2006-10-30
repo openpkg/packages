@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      1.0.1
-Release:      20061013
+Release:      20061030
 
 #   list of sources
 Source0:      ftp://ftp.kde.org/pub/kde/printing/poster.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n poster
+    %setup -q -n poster-20060221
 
 %build
     %{l_cc} %{l_cflags -O} -o poster poster.c -lm
