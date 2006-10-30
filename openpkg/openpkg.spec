@@ -46,7 +46,7 @@
 %define       V_zlib     1.2.3
 %define       V_bzip2    1.0.3
 %define       V_beecrypt 4.1.2
-%define       V_curl     7.15.5
+%define       V_curl     7.16.0
 %define       V_make     3.81
 %define       V_gzip     1.3.5
 %define       V_patch    2.5.9

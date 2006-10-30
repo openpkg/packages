@@ -2,6 +2,8 @@
 2006
 ====
 
+20061030 upgrade to cURL 7.16.0
+
 20061030 **** RELEASE AS PART OF OPENPKG 2.20061030 ***
 20061030 upgrade to openpkg-tools 1.1.0
 20061030 switch from a single OpenPGP key openpkg.pgp (.org) to three openpkg.{org,com,net}.pgp keys
