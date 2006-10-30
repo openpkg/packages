@@ -51,11 +51,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    CVSTrac is bug tracking system for use with the CVS, Subversion
-    and Git SCMs, appropriate for use on projects with up to a few
-    hundred developers. CVSTrac is designed for low-ceremony development
-    -- it provides mechanisms for tracking changes and bugs without
-    unnecessary restrictions.
+    CVSTrac provides repository browsing, changeset tracking, issue
+    tracking and Wiki-based community documentation functionality for
+    use with the CVS, Subversion and Git source code management (SCM)
+    systems. It is appropriate for use on projects with up to a few
+    hundred developers and is designed for low-ceremony workflows.
 
 %track
     prog cvstrac = {
