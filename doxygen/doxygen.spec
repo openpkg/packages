@@ -25,7 +25,7 @@
 #   package information
 Name:         doxygen
 Summary:      Source Code Documentation Extraction Tool
-URL:          http://www.stack.nl/~dimitri/doxygen/
+URL:          http://www.doxygen.org/
 Vendor:       Dimitri van Heesch
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
