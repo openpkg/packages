@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061030
 
 #   package options
 %option       with_cvs2svn  no
@@ -245,6 +245,7 @@ AutoReqProv:  no
     #   strip down installation
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/apr-config
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/apr.exp
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/aprutil.exp
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon
     rmdir  $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/apr-0
