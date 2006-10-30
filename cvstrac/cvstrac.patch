@@ -208,6 +208,17 @@ Index: common.c
 Index: db.c
 --- db.c.orig	2006-05-26 16:20:28 +0200
 +++ db.c	2006-09-28 17:43:45 +0200
+@@ -109,6 +109,10 @@
+ ){
+   if( type==SQLITE_SELECT ){
+     return SQLITE_OK;
++#ifdef SQLITE_FUNCTION
++  }else if( type==SQLITE_FUNCTION ){
++    return SQLITE_OK;
++#endif
+   }else if( type==SQLITE_READ ){
+     if( sqlite3StrICmp(zArg1,"user")==0 ){
+       if( sqlite3StrICmp(zArg2,"passwd")==0 || sqlite3StrICmp(zArg2,"email")==0 ){
 @@ -602,7 +602,7 @@
    }
    if( argc>1 && g.nAux<MX_AUX ){
