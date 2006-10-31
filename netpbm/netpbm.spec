@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.26.32
-Release:      20061024
+Version:      10.26.33
+Release:      20061031
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
