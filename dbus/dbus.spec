@@ -34,11 +34,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
-Version:      0.93
-Release:      20061015
+Version:      0.94
+Release:      20061031
 
 #   list of sources
-Source0:      http://dbus.freedesktop.org/releases/dbus-%{version}.tar.gz
+Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
 Source1:      rc.dbus
 Patch0:       dbus.patch
 
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog dbus = {
         version   = %{version}
-        url       = http://dbus.freedesktop.org/releases/
+        url       = http://dbus.freedesktop.org/releases/dbus/
         regex     = dbus-(__VER__)\.tar\.gz
     }
 
