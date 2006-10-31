@@ -57,7 +57,7 @@
 %define       V_xml_sax                 0.14
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.37
-%define       V_xml_simple              2.15
+%define       V_xml_simple              2.16
 %define       V_xml_simpleobject_libxml 0.60
 %define       V_xml_twig                3.26
 %define       V_xml_writer              0.601
@@ -93,7 +93,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061026
+Release:      20061031
 
 #   package options
 %option       with_libxml            no
