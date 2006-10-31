@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Monitoring
 License:      GPL
-Version:      2.2.8
-Release:      20061016
+Version:      2.2.9
+Release:      20061031
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
