@@ -164,12 +164,14 @@ AutoReqProv:  no
         fi
 
         #   display hint
-        ( echo "SKS database initialized. Now you can startup SKS with"
+        ( echo "SKS database initialized. Now you can start SKS with"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc sks start"
-          echo "and for instance lookup the OpenPKG OpenPGP keys under"
+          echo "and, for instance, lookup the OpenPKG OpenPGP keys under"
           echo "    http://localhost:11371/pks/lookup?op=index&search=openpkg"
           echo "or access the SKS internal statistic page under"
           echo "    http://localhost:11371/pks/lookup?op=stats"
+          echo "or access the simple top-level SKS web form under"
+          echo "    http://localhost:11371/"
           echo "If you want to load a full dump of all keys in the existing"
           echo "SKS key servers, run the following command to download and"
           echo "merge all their latest dumps into your local database:"

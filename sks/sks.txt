@@ -3,14 +3,20 @@
 ##  sksconf -- SKS main configuration
 ##
 
-debuglevel:    5
-hostname:      keyserver.example.com
-hkp_address:   127.0.0.1
-hkp_port:      11371
-recon_address: 127.0.0.1
-recon_port:    11370
-from_addr:     pgp-public-keys@keyserver.example.com
-sendmail_cmd:  @l_prefix@/sbin/sendmail -t -oi
+basedir:          @l_prefix@/var/sks
+debuglevel:       5
+
+hostname:         keyserver.example.com
+hkp_address:      127.0.0.1
+hkp_port:         11371
+recon_address:    127.0.0.1
+recon_port:       11370
+
+from_addr:        pgp-public-keys@keyserver.example.com
+sendmail_cmd:     @l_prefix@/sbin/sendmail -t -oi
+
+dontgossip:       1
+disable_mailsync: 1
 
 </file>
 <file name="mailsync">

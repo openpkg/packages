@@ -8,7 +8,10 @@ cd @l_prefix@/var/sks || exit $?
 test -d dump || mkdir dump
 
 #   fetch and load the latest dumps
-url_root="http://ftp.prato.linux.it/pub/keyring/dump-latest/"
+url_root="$1"
+if [ ".$url_root" = . ]; then
+    url_root="http://ftp.prato.linux.it/pub/keyring/dump-latest/"
+fi
 i=0
 while true; do
     dump_file=`printf "sks-dump-%04d.pgp" $i`
