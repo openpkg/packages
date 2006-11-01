@@ -1,6 +1,6 @@
 Index: kd_delete.c
 --- kd_delete.c.orig	2002-11-12 06:03:36 +0100
-+++ kd_delete.c	2006-11-01 13:10:29 +0100
++++ kd_delete.c	2006-11-01 13:20:18 +0100
 @@ -207,7 +207,7 @@
     /* fatal errors */
  
@@ -12,7 +12,7 @@ Index: kd_delete.c
  
 Index: kd_generic.c
 --- kd_generic.c.orig	2002-09-08 22:54:24 +0200
-+++ kd_generic.c	2006-11-01 13:10:29 +0100
++++ kd_generic.c	2006-11-01 13:20:18 +0100
 @@ -41,7 +41,7 @@
  DB *worddb = NULL;
  DB *timedb = NULL;
@@ -56,7 +56,7 @@ Index: kd_generic.c
  
 Index: kd_get.c
 --- kd_get.c.orig	2002-10-08 06:04:42 +0200
-+++ kd_get.c	2006-11-01 13:10:29 +0100
++++ kd_get.c	2006-11-01 13:20:18 +0100
 @@ -163,7 +163,7 @@
     /* fatal errors */
  
@@ -68,7 +68,7 @@ Index: kd_get.c
  
 Index: kd_index.c
 --- kd_index.c.orig	2003-01-26 20:54:45 +0100
-+++ kd_index.c	2006-11-01 13:10:29 +0100
++++ kd_index.c	2006-11-01 13:20:18 +0100
 @@ -107,7 +107,7 @@
     char buf[512];
  
@@ -89,7 +89,7 @@ Index: kd_index.c
     if (!xbuffer_append_str(s->xb, buf))
 Index: kd_since.c
 --- kd_since.c.orig	2002-09-04 23:00:23 +0200
-+++ kd_since.c	2006-11-01 13:10:29 +0100
++++ kd_since.c	2006-11-01 13:20:18 +0100
 @@ -220,7 +220,7 @@
     /* fatal errors */
  
@@ -101,7 +101,7 @@ Index: kd_since.c
  
 Index: mail_req.c
 --- mail_req.c.orig	2002-09-08 21:27:34 +0200
-+++ mail_req.c	2006-11-01 13:11:50 +0100
++++ mail_req.c	2006-11-01 13:20:18 +0100
 @@ -236,6 +236,7 @@
  
     if (hfrom == -1 || hfrom_len == 0) {
@@ -112,7 +112,7 @@ Index: mail_req.c
  
 Index: pgputil.c
 --- pgputil.c.orig	2003-01-26 17:08:58 +0100
-+++ pgputil.c	2006-11-01 13:10:29 +0100
++++ pgputil.c	2006-11-01 13:20:42 +0100
 @@ -121,6 +121,11 @@
     if (!decode_num(data, 2, &(mpi->nbits)))
        return(0);
@@ -125,9 +125,19 @@ Index: pgputil.c
     return(decode_bytestr(data, (mpi->nbits+7)/8, &(mpi->number)));
  }
  
+@@ -433,7 +438,8 @@
+ 	 data, so making it a pointer to static data will work
+ 	 fine. */
+       if (keyid->size == 0) {
+-	 static unsigned char boguskeyid[8] = "????????";
++	 static unsigned char boguskeyid[8];
++	 memset((void *)&boguskeyid, 0, (size_t)8);
+ 	 keyid->data = boguskeyid;
+ 	 keyid->size = sizeof(boguskeyid);
+ 	 keyid->offset = 0;
 Index: pkscheck.c
 --- pkscheck.c.orig	2003-02-07 02:01:21 +0100
-+++ pkscheck.c	2006-11-01 13:10:29 +0100
++++ pkscheck.c	2006-11-01 13:20:18 +0100
 @@ -83,6 +83,12 @@
        log_error("main", buf);
     }
@@ -153,7 +163,7 @@ Index: pkscheck.c
  		    ((unsigned char *) kkey.data)[1],
 Index: www.c
 --- www.c.orig	2003-02-07 02:01:21 +0100
-+++ www.c	2006-11-01 13:10:29 +0100
++++ www.c	2006-11-01 13:20:18 +0100
 @@ -33,7 +33,6 @@
  	#define TCPDSERVICE "pksd"
  	int allow_severity=LOG_WARNING ;
