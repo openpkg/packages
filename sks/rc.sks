@@ -5,15 +5,7 @@
 
 %config
     sks_enable="$openpkg_rc_def"
-    sks_db_hostname="keyserver.example.com"
-    sks_db_bind="127.0.0.1"
-    sks_db_port="11371"
-    sks_db_debuglevel="5"
     sks_db_flags=""
-    sks_recon_hostname="keyserver.example.com"
-    sks_recon_bind="127.0.0.1"
-    sks_recon_port="11370"
-    sks_recon_debuglevel="5"
     sks_recon_flags=""
     sks_log_prolog="true"
     sks_log_epilog="true"
@@ -49,10 +41,6 @@
     rcService sks active yes && exit 0
     ( cd $sks_db_rundir || exit $?
       cmd="@l_prefix@/sbin/sks"
-      cmd="$cmd -hostname \"$sks_db_hostname\""
-      cmd="$cmd -hkp_address \"$sks_db_bind\""
-      cmd="$cmd -hkp_port \"$sks_db_port\""
-      cmd="$cmd -debug -debuglevel \"$sks_db_debuglevel\""
       cmd="$cmd $sks_db_flags"
       cmd="$cmd db"
       eval "nohup $cmd </dev/null >/dev/null 2>&1 &"
@@ -61,10 +49,6 @@
     sleep 1
     ( cd $sks_recon_rundir || exit $?
       cmd="@l_prefix@/sbin/sks"
-      cmd="$cmd -hostname \"$sks_recon_hostname\""
-      cmd="$cmd -recon_address \"$sks_recon_bind\""
-      cmd="$cmd -recon_port \"$sks_recon_port\""
-      cmd="$cmd -debug -debuglevel \"$sks_recon_debuglevel\""
       cmd="$cmd $sks_recon_flags"
       cmd="$cmd recon"
       eval "nohup $cmd </dev/null >/dev/null 2>&1 &"

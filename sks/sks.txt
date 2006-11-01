@@ -1,0 +1,31 @@
+<file name="sksconf">
+##
+##  sksconf -- SKS main configuration
+##
+
+debuglevel:    5
+hostname:      keyserver.example.com
+hkp_address:   127.0.0.1
+hkp_port:      11371
+recon_address: 127.0.0.1
+recon_port:    11370
+from_addr:     pgp-public-keys@keyserver.example.com
+sendmail_cmd:  @l_prefix@/sbin/sendmail -t -oi
+
+</file>
+<file name="mailsync">
+##
+##  mailsync -- SKS mail synchronization to PKS network
+##
+
+#pgp-public-keys@keyserver.kjsl.com
+
+</file>
+<file name="membership">
+##
+##  membership -- SKS reconciliation synchronization to SKS network
+##
+
+#keyserver2.example.com 11371
+
+</file>

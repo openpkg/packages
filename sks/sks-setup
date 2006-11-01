@@ -6,7 +6,7 @@ cd @l_prefix@/var/sks || exit $?
 
 #   create an initial SKS key database (KGB)
 echo "++ creating initial SKS key database"
-@l_prefix@/sbin/sks fastbuild -n 10 -cache 100
+@l_prefix@/sbin/sks fastbuild -n 4 -cache 100
 
 #   import at least the OpenPKG OpenPGP keys
 #   into the key database as SKS cleandb and
@@ -33,7 +33,13 @@ echo "++ generating SKS prefix-tree index"
 rm -f fastbuild.log merge.log clean.log pbuild.log
 
 #   generate top-level web page
-echo "++ generating SKS top-level web form"
+echo "++ generating SKS top-level web form symlink"
 mkdir web
-cp @l_prefix@/share/sks/sks.html web/index.html
+ln -s ../../../etc/sks/sks.html web/index.html
+
+#   generate initial configuration files
+echo "++ generating SKS configuration file symlinks"
+for file in sksconf mailsync membership; do
+    ln -s ../../etc/sks/$file $file
+done
 
