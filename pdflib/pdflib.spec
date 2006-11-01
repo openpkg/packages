@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_long 7.0.0p1
+%define       V_long 7.0.0p3
 %define       V_comp 700
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20061014
+Release:      20061101
 
 #   list of sources
 Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       pdflib.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, coreutils, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, coreutils, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  png, zlib, jpeg
 PreReq:       png, zlib, jpeg
