@@ -172,8 +172,10 @@ AutoReqProv:  no
         #   create initial database
         su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/pksclient \
             $RPM_INSTALL_PREFIX/var/pks/db create" >/dev/null 2>&1
-        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/pksclient \
-            $RPM_INSTALL_PREFIX/var/pks/db add $RPM_INSTALL_PREFIX/etc/openpkg/openpkg.pgp" >/dev/null 2>&1
+        for key in $RPM_INSTALL_PREFIX/etc/openpkg/*.pgp; do \
+            su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/pksclient \
+                $RPM_INSTALL_PREFIX/var/pks/db add $key" >/dev/null 2>&1
+        done
 
         #   activate in MTA configuration
         aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
