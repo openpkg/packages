@@ -1,0 +1,32 @@
+#!@l_prefix@/lib/openpkg/bash
+
+#   enter the SKS run-time directory as all
+#   other SKS commands work relatively to it
+cd @l_prefix@/var/sks || exit $?
+
+#   create dumps directory
+test -d dumps || mkdir dumps
+
+#   fetch and load the latest dumps
+url_root="http://ftp.prato.linux.it/pub/keyring/dump-latest/"
+i=0
+while true; do
+    dump_file=`printf "sks-dump-%04d.pgp" $i`
+    dump_url="$url_root$dump_file"
+    echo "++ downloading $dump_url"
+    @l_prefix@/lib/openpkg/curl -s -k -R -o dumps/$dump_file $dump_url
+    if [ $# -ne 0 ]; then
+        rm -f dumps/$dump_file*
+        exit 0
+    fi
+    echo "++ merging into KDB $dump_file"
+    @l_prefix@/sbin/sks merge dumps/$dump_file
+    if [ $# -ne 0 ]; then
+        echo "$0:ERROR: failed to merge dump file"
+        rm -f dumps/$dump_file*
+        exit 1
+    fi
+    rm -f dumps/$dump_file*
+    i=$[$i + 1]
+done
+
