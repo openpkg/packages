@@ -1,6 +1,27 @@
+Index: kd_index.c
+--- kd_index.c.orig	2003-01-26 20:54:45 +0100
++++ kd_index.c	2006-11-01 12:48:44 +0100
+@@ -107,7 +107,7 @@
+    char buf[512];
+ 
+    sprintf(buf, "                               %.*s\n",
+-	   (int) ue->uidplen, ue->uidprint);
++	   ue->uidplen < 255 ? (int) ue->uidplen : 255, ue->uidprint);
+ 
+    if (!xbuffer_append_str(s->xb, buf))
+       return(0);
+@@ -197,7 +197,7 @@
+ 	   c_tm->tm_year+1900, c_tm->tm_mon+1, c_tm->tm_mday,
+ 	   (ke->revocation.len?
+ 	    "*** KEY REVOKED ***\n                              ":""),
+-	   (int) ke->primary->uidplen,
++	   ke->primary->uidplen < 255 ? (int) ke->primary->uidplen : 255,
+ 	   ke->primary->uidprint);
+ 
+    if (!xbuffer_append_str(s->xb, buf))
 Index: pgputil.c
 --- pgputil.c.orig	2003-01-26 17:08:58 +0100
-+++ pgputil.c	2006-11-01 12:22:32 +0100
++++ pgputil.c	2006-11-01 12:46:39 +0100
 @@ -121,6 +121,11 @@
     if (!decode_num(data, 2, &(mpi->nbits)))
        return(0);
