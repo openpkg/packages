@@ -1,0 +1,15 @@
+Index: pgputil.c
+--- pgputil.c.orig	2003-01-26 17:08:58 +0100
++++ pgputil.c	2006-11-01 12:22:32 +0100
+@@ -121,6 +121,11 @@
+    if (!decode_num(data, 2, &(mpi->nbits)))
+       return(0);
+ 
++   /* skip packets with 0-length MPIs for GPG's benefit (gnupg-1.4.2) */
++   if (mpi->nbits == 0) {
++     return (0);
++   }
++
+    return(decode_bytestr(data, (mpi->nbits+7)/8, &(mpi->number)));
+ }
+ 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      0.9.6
-Release:      20061013
+Release:      20061101
 
 #   package options
 %option       with_fsl  yes
@@ -46,6 +46,7 @@ Source3:      pksd.conf
 Source4:      pks-mail.c
 Source5:      pks.html
 Source6:      pks-apache.conf
+Patch0:       pks.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure and build programs
