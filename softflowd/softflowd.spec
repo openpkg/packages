@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Auditing
 License:      BSD
-Version:      0.9.7
-Release:      20061013
+Version:      0.9.8
+Release:      20061102
 
 #   package options
 %option       with_fsl  yes
