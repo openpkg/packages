@@ -36,15 +36,15 @@ Version:      2.5
 Release:      20061102
 
 #   package options
-%option       with_readline      no
+%option       with_readline      yes
 %option       with_db            no
-%option       with_dbm           no
-%option       with_curses        no
-%option       with_bzip2         no
-%option       with_xml           no
-%option       with_tkinter       no
-%option       with_locale        no
-%option       with_ssl           no
+%option       with_dbm           yes
+%option       with_curses        yes
+%option       with_zlib          yes
+%option       with_bzip2         yes
+%option       with_xml           yes
+%option       with_locale        yes
+%option       with_ssl           yes
 
 #   list of sources
 Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.bz2
@@ -73,6 +73,10 @@ PreReq:       gdbm::with_ndbm = yes
 BuildPreReq:  ncurses
 PreReq:       ncurses
 %endif
+%if "%{with_zlib}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
+%endif
 %if "%{with_bzip2}" == "yes"
 BuildPreReq:  bzip2
 PreReq:       bzip2
@@ -80,10 +84,6 @@ PreReq:       bzip2
 %if "%{with_xml}" == "yes"
 BuildPreReq:  expat
 PreReq:       expat
-%endif
-%if "%{with_tkinter}" == "yes"
-BuildPreReq:  tcl
-PreReq:       tcl
 %endif
 %if "%{with_locale}" == "yes"
 BuildPreReq:  gettext, libiconv
@@ -133,21 +133,51 @@ AutoReqProv:  no
 
 %build
     echo "" >config.cache
-    libs=""
+%if "%{with_readline}" == "yes"
+    ( echo "readline readline.c %{l_cppflags} %{l_ldflags} -lreadline -ltermcap"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_db}" == "yes"
+    ( echo "_bsddb  _bsddb.c %{l_cppflags} %{l_ldflags} -ldb"
+    ) >>Modules/Setup.local
+%endif
 %if "%{with_dbm}" == "yes"
-    libs="$libs -lndbm -lgdbm"
+    ( echo "dbm  dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
+      echo "gdbm gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_curses}" == "yes"
+    ( echo "_curses_panel _curses_panel.c %{l_cppflags} %{l_ldflags} -lpanel -lncurses"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_zlib}" == "yes"
+    ( echo "zlib zlibmodule.c %{l_cppflags} %{l_ldflags} -lz"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_bzip2}" == "yes"
+    ( echo "bz2 bz2module.c %{l_cppflags} %{l_ldflags} -lbz2"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_xml}" == "yes"
+    ( echo "EXPAT_DIR=%{l_prefix}"
+      echo "pyexpat pyexpat.c -DHAVE_EXPAT_H %{l_cppflags} %{l_ldflags} -lexpat"
+    ) >>Modules/Setup.local
 %endif
 %if "%{with_locale}" == "yes"
-    echo 'ac_cv_lib_intl_textdomain=yes' >>config.cache
-    %{l_shtool} subst -s \
-        -e 's/locale_libs =.*intl.*/locale_libs = ["intl", "iconv"]/' \
-        setup.py
+    ( echo "_locale _localemodule.c %{l_cppflags} %{l_ldflags} -lintl -liconv"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_ssl}" == "yes"
+    ( echo "_socket socketmodule.c"
+      echo "SSL=%{l_prefix}"
+      echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl .} %{l_ldflags} -lssl -lcrypto"
+    ) >>Modules/Setup.local
 %endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags} $libs" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix}
