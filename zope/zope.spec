@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20061013
+Release:      20061102
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz
@@ -138,15 +138,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    #   compile python modules in place after installation
-    echo "Compiling Python modules. Just be patient." |\
-        %{l_rpmtool} msg -b -t info
-    ( cd $RPM_INSTALL_PREFIX/lib/zope
-      find . -name "*.pyc" | xargs rm -f || true
-      $RPM_INSTALL_PREFIX/bin/python \
-          $RPM_INSTALL_PREFIX/libexec/zope/compilezpy.py
-    ) >/dev/null 2>&1 || true
-
     #   give information about next steps
     if [ $1 -eq 1 ]; then
         ( echo "You have successfully installed Zope. In order to use it, you first"
@@ -163,15 +154,9 @@ AutoReqProv:  no
     fi
 
 %preun
+    #   stop service on deinstallation
     [ $1 -eq 0 ] || exit 0
-
-    #   stop service
     %{l_rc} zope stop 2>/dev/null
-
-    #   remove compiled python modules
-    ( cd $RPM_INSTALL_PREFIX/lib/zope
-      find . -name "*.pyc" | xargs rm -f || true
-    ) || true
 
     #   remove log files
     rm -rf $RPM_INSTALL_PREFIX/var/zope/var/* >/dev/null 2>&1 || true
