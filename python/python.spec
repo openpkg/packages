@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5
-Release:      20061013
+Release:      20061102
 
 #   package options
 %option       with_readline      no
@@ -123,10 +123,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(lib/python"\) *VERSION;\1;g' \
         Modules/getpath.c
-    %{l_shtool} subst -q \
+    find Lib -name "*.py" -print |\
+    xargs %{l_shtool} subst -q \
         -e 's;\+ *sys\.version\[:3\];;g' \
-        -e 's;\+ *get_python_version();;g' \
-        Lib/*.py Lib/*/*.py Lib/*/*/*.py
+        -e 's;\+ *get_python_version();;g'
     %{l_shtool} subst \
         -e 's;python\$py_version_short;python;g' \
         Lib/distutils/command/install.py
