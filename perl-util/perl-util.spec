@@ -53,7 +53,7 @@
 %define       V_data_swap                0.05
 %define       V_data_flow                0.09
 %define       V_data_table               1.50
-%define       V_data_compare             0.13
+%define       V_data_compare             0.14
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.31
 %define       V_exception_class          1.23
@@ -78,7 +78,7 @@
 %define       V_regexp_keep              0.02
 %define       V_regexp_parser            0.20
 %define       V_regexp_shellish          0.93
-%define       V_regexp_assemble          0.26
+%define       V_regexp_assemble          0.27
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
 %define       V_path_class               0.15
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061026
+Release:      20061102
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
