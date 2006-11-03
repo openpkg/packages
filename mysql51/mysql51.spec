@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   5.1
-%define       V_minor   11
+%define       V_minor   12
 %define       V_mysql   %{V_major}.%{V_minor}-beta
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061026
+Release:      20061103
 
 #   package options
 %option       with_server      yes
@@ -119,6 +119,7 @@ Provides:     mysql = %{version}-%{release}
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="-L`pwd`/libmysql %{l_ldflags}" \
+    LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
