@@ -42,8 +42,8 @@ Patch0:       linkchecker.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python, python-net, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, python, python-net
 AutoReq:      no
 AutoReqProv:  no
 
