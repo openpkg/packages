@@ -532,7 +532,7 @@ AutoReqProv:  no
           ext/mssql/php_mssql.h
 %endif
 %if "%{with_mod_php_hardened}" == "yes"
-      %patch -p0 -P 2
+      %patch -p1 -P 2
 %endif
     ) || exit $?
 %endif
