@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_linkchecker 4.5
-%define       V_pydns       2.3.0
-
 #   package information
 Name:         linkchecker
 Summary:      HTML Hyperlink Checker
@@ -36,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
-Version:      %{V_linkchecker}
-Release:      20061013
+Version:      4.5
+Release:      20061103
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{V_linkchecker}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
+Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{version}.tar.gz
 Patch0:       linkchecker.patch
 
 #   build information
@@ -61,27 +56,16 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/linkchecker/
         regex     = linkchecker-(__VER__)\.tar\.gz
     }
-    prog linkchecker:pydns = {
-        version   = %{V_pydns}
-        url       = http://prdownloads.sourceforge.net/pydns/
-        regex     = pydns-(__VER__)\.tgz
-    }
 
 %prep
-    %setup -q -c
-    %setup -q -T -D -a 1
+    %setup -q
     %patch -p0
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd pydns-%{V_pydns}
-      %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    ) || exit $?
-    ( cd linkchecker-%{V_linkchecker}
-      %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT --prefix=%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/{de,fr}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
