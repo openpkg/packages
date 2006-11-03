@@ -1,15 +1,3 @@
-Index: Include/code.h
---- Include/code.h.orig	2006-05-23 12:37:38 +0200
-+++ Include/code.h	2006-11-03 19:29:53 +0100
-@@ -52,7 +52,7 @@
- /* This should be defined if a future statement modifies the syntax.
-    For example, when a keyword is added.
- */
--#define PY_PARSER_REQUIRES_FUTURE_KEYWORD
-+#undef PY_PARSER_REQUIRES_FUTURE_KEYWORD
- 
- #define CO_MAXBLOCKS 20 /* Max static block nesting within a function */
- 
 Index: Include/pyport.h
 --- Include/pyport.h.orig	2006-06-10 14:23:46 +0200
 +++ Include/pyport.h	2006-11-03 19:29:10 +0100
