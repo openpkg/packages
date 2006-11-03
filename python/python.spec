@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5
-Release:      20061102
+Release:      20061103
 
 #   package options
 %option       with_readline      yes
