@@ -22,21 +22,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  9.3.2p2
+%define       V_dist  9.3.2-P2
+
 #   package information
 Name:         bind
 Summary:      Berkeley Internet Name Domain (BIND)
-URL:          http://www.isc.org/products/BIND/
+URL:          http://www.isc.org/sw/bind/
 Vendor:       Internet Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      ISC
-Version:      9.3.2
-Release:      20061013
+Version:      %{V_opkg}
+Release:      20061104
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/bind9/%{version}/bind-%{version}.tar.gz
+Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
 Source2:      db.root
 Source3:      db.root.sh
 Source4:      db.localhost
@@ -45,7 +49,6 @@ Source6:      db.localhost.ipv6
 Source7:      named.conf
 Source8:      rndc.conf
 Source9:      rc.bind
-Patch0:       bind.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,17 +70,15 @@ Conflicts:    bind8, powerdns
 
 %track
     prog bind = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/bind9/
-        regex     = (\d+\.\d+\.\d+[^a-z].*)
-        transform = "s/(\\d+\\.\\d+\\.\\d+)([^a-z].*$)/$1/; $_"
+        regex     = (\d+\.\d+\.\d+(-P\d+)?)
         url       = ftp://ftp.isc.org/isc/bind9/__NEWVER__/
         regex     = bind-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n bind-%{V_dist}
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
