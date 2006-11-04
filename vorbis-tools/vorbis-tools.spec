@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_tools}
-Release:      20061024
+Release:      20061104
 
 #   list of sources
 Source0:      http://www.vorbis.com/files/%{V_whole}/unix/vorbis-tools-%{V_tools}.tar.gz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, bison
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  vorbis-libs, curl, libiconv
-PreReq:       vorbis-libs, curl, libiconv
+BuildPreReq:  vorbis-libs, curl >= 7.16, libiconv
+PreReq:       vorbis-libs, curl >= 7.16, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
