@@ -1,19 +1,7 @@
-Index: crm_bit_entropy.c
---- crm_bit_entropy.c.orig	2006-09-20 22:46:46 +0200
-+++ crm_bit_entropy.c	2006-10-09 09:42:47 +0200
-@@ -669,7 +669,7 @@
-   //      But here, we know the event has come to pass and so the
-   //     prior is 1.0 (the vent itself is a certainty at this point;
-   //     we are now counting bits needed to encode it).
--  value =  ( - logl (
-+  value =  ( - log (
- 		     (count + BIT_ENTROPIC_PROBABILITY_NERF)
- 		     / (total +  BIT_ENTROPIC_PROBABILITY_NERF))
- 	     / 0.69314718 );
 Index: crm_osb_hyperspace.c
---- crm_osb_hyperspace.c.orig	2006-09-20 22:46:46 +0200
-+++ crm_osb_hyperspace.c	2006-10-09 09:44:12 +0200
-@@ -1286,7 +1286,7 @@
+--- crm_osb_hyperspace.c.orig	2006-11-03 16:19:12 +0100
++++ crm_osb_hyperspace.c	2006-11-04 20:32:00 +0100
+@@ -1290,7 +1290,7 @@
  
  		//    Proper pythagorean (Euclidean) distance - best in
  		//   SpamConf 2006 paper

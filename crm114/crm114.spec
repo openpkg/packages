@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20060920
-%define       V_opkg 20060920
-%define       V_name BlameNico
+%define       V_dist 20061103
+%define       V_opkg 20061103
+%define       V_name BlameDalkey
 
 #   package information
 Name:         crm114
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061104
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
