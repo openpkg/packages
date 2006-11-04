@@ -33,18 +33,18 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5
-Release:      20061103
+Release:      20061104
 
 #   package options
-%option       with_readline      yes
+%option       with_readline      no
 %option       with_db            no
-%option       with_dbm           yes
-%option       with_curses        yes
-%option       with_zlib          yes
-%option       with_bzip2         yes
-%option       with_xml           yes
-%option       with_locale        yes
-%option       with_ssl           yes
+%option       with_dbm           no
+%option       with_curses        no
+%option       with_zlib          no
+%option       with_bzip2         no
+%option       with_xml           no
+%option       with_locale        no
+%option       with_ssl           no
 
 #   list of sources
 Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.bz2
