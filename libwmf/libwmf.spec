@@ -25,7 +25,7 @@
 #   package information
 Name:         libwmf
 Summary:      Windows Metafile Format (WMF) Conversion Library
-URL:          http://www.wvware.com/libwmf.html
+URL:          http://wvware.sourceforge.net/libwmf.html
 Vendor:       Francis James Franklin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
