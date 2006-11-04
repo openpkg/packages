@@ -33,13 +33,14 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      0.2.8.4
-Release:      20061016
+Release:      20061104
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{version}.tar.gz
+Patch0:       libwmf.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;-lfreetype;-lfreetype -lz;' \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
@@ -103,6 +105,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtk-2.0
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/caolan
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/libwmf/*.html
