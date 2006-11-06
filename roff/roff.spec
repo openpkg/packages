@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD/CDDL
-Version:      061010
+Version:      061106
 Release:      20061106
 
 #   list of sources
@@ -41,7 +41,7 @@ Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-doctools-%{vers
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, make, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -69,6 +69,8 @@ Conflicts:    groff
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
+        LEX="flex" \
+        YACC="bison -y" \
         BINDIR=%{l_prefix}/bin \
         LIBDIR=%{l_prefix}/lib \
         MANDIR=%{l_prefix}/man \
