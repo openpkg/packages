@@ -30,7 +30,7 @@ Vendor:       Sun, Gunnar Ritter et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        CompilerCompiler
+Group:        Typesetting
 License:      BSD/CDDL
 Version:      061106
 Release:      20061106
