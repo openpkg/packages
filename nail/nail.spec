@@ -24,19 +24,19 @@
 
 #   package information
 Name:         nail
-Summary:      A MIME-capable Berkeley Mail
-URL:          http://nail.sourceforge.net/
+Summary:      MIME-capable Berkeley Mail Command
+URL:          http://heirloom.sourceforge.net/mailx.html
 Vendor:       BSD, Gunnar Ritter
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      11.25
-Release:      20061013
+Version:      12.1
+Release:      20061106
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/nail/nail-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -49,22 +49,22 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Nail is a mail user agent derived from Berkeley Mail 8.1 and
-    contains builtin support for MIME messages. This means it can handle
-    international character sets as well as attachments. In recent
-    system environments, nail is Unicode/UTF-8 capable. It further
-    contains some minor enhancements like the ability to set a From:
-    Address.
+    Heirloom "mailx" (formerly "nail") is a mail user agent derived from
+    Berkeley Mail 8.1 and contains builtin support for MIME messages.
+    This means it can handle international character sets as well as
+    attachments. In recent system environments, nail is Unicode/UTF-8
+    capable. It further contains some minor enhancements like the
+    ability to set a From Address.
 
 %track
     prog nail = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nail/
-        regex     = nail-(__VER__)\.tar\.bz2
+        url       = http://prdownloads.sourceforge.net/heirloom/
+        regex     = mailx-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n mailx-%{version}
 
 %build
     %{l_make} %{l_mflags} \
@@ -87,10 +87,14 @@ AutoReqProv:  no
         SENDMAIL=%{l_prefix}/sbin/sendmail \
         UCBINSTALL="%{l_shtool} install -c" \
         DESTDIR=$RPM_BUILD_ROOT
-    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/nail \
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/mailx \
         $RPM_BUILD_ROOT%{l_prefix}/bin/mail
-    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/nail.1 \
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/mailx \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/nail
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/mailx.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/mail.1
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/mailx.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/nail.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
