@@ -1,6 +1,6 @@
-Index: Net-Packet-3.00/Makefile.PL
---- Net-Packet-3.00/Makefile.PL.orig	2006-10-29 14:31:13 +0100
-+++ Net-Packet-3.00/Makefile.PL	2006-10-30 08:10:22 +0100
+Index: Net-Packet-3.01/Makefile.PL
+--- Net-Packet-3.01/Makefile.PL.orig	2006-10-29 14:31:13 +0100
++++ Net-Packet-3.01/Makefile.PL	2006-10-30 08:10:22 +0100
 @@ -3,9 +3,6 @@
  #
  use ExtUtils::MakeMaker;
