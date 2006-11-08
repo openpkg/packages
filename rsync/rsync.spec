@@ -36,8 +36,8 @@ Version:      2.6.9
 Release:      20061108
 
 #   package options
-%option       with_lastmatch  no
 %option       with_timelimit  no
+%option       with_linkbyhash no
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -74,11 +74,11 @@ AutoReqProv:  no
     #   unpack vendor sources
     %setup -q
     %patch -p0
-%if "%{with_lastmatch}" == "yes"
-    %{l_patch} -p1 <patches/last-match.diff
-%endif
 %if "%{with_timelimit}" == "yes"
     %{l_patch} -p1 <patches/time-limit.diff
+%endif
+%if "%{with_linkbyhash}" == "yes"
+    %{l_patch} -p1 <patches/link-by-hash.diff
 %endif
 
 %build
