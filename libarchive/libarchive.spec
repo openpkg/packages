@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT-style
 Version:      2.0a1
-Release:      20061101
+Release:      20061108
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/libarchive-%{version}.tar.gz
+Patch0:       libarchive.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
