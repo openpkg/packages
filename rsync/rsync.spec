@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.8
-Release:      20061013
+Version:      2.6.9
+Release:      20061108
 
 #   package options
 %option       with_lastmatch  no
@@ -87,6 +87,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-rsyncd-conf=%{l_prefix}/etc/rsync/rsync.conf \
         --disable-debug \
         --disable-locale \
@@ -99,9 +100,7 @@ AutoReqProv:  no
 %install
     #   perform vendor installation
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   post-adjust vendor installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
