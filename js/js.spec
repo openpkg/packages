@@ -27,7 +27,7 @@
 %define       V_javascript              1.00_02
 %define       V_javascript_spidermonkey 0.17
 %define       V_javascript_squish       0.05
-%define       V_javascript_code         0.05
+%define       V_javascript_code         0.08
 %define       V_javascript_jslint       0.04
 
 #   package information
@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20061013
+Release:      20061109
 
 #   package options
 %option       with_file        yes
