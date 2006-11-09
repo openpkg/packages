@@ -26,7 +26,7 @@
 %define       V_dhtml                    20060816
 %define       V_prototype                1.4.0
 %define       V_prototype_snap           1.4.20051216
-%define       V_scriptaculous            1.6.4
+%define       V_scriptaculous            1.6.5
 %define       V_rico                     1.1.0
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20061024
+Release:      20061109
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
