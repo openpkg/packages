@@ -1,7 +1,25 @@
+Index: dbus/dbus-internals.c
+--- dbus/dbus-internals.c.orig	2006-10-24 22:25:01 +0200
++++ dbus/dbus-internals.c	2006-11-11 00:32:03 +0100
+@@ -517,6 +517,14 @@
+   
+   _dbus_generate_random_bytes_buffer (p,
+                                       sizeof (uuid->as_bytes) - ts_size);
++
++  /* brand UUID as variant DCE 1.1 */
++  uuid->as_bytes[8] &= ~0xc0;
++  uuid->as_bytes[8] |= (0x02 << 6);
++
++  /* brand UUID as version 4 */
++  uuid->as_bytes[6] &= ~0xf0;
++  uuid->as_bytes[6] |= (0x04 << 4);
+ }
+ 
+ /**
 Index: dbus/dbus-sysdeps-util-unix.c
---- dbus/dbus-sysdeps-util-unix.c.orig	2006-09-14 07:41:41 +0200
-+++ dbus/dbus-sysdeps-util-unix.c	2006-09-15 08:08:48 +0200
-@@ -30,6 +30,7 @@
+--- dbus/dbus-sysdeps-util-unix.c.orig	2006-11-02 20:19:08 +0100
++++ dbus/dbus-sysdeps-util-unix.c	2006-11-11 00:31:49 +0100
+@@ -31,6 +31,7 @@
  #include "dbus-test.h"
  
  #include <sys/types.h>
@@ -9,7 +27,7 @@ Index: dbus/dbus-sysdeps-util-unix.c
  #include <stdlib.h>
  #include <string.h>
  #include <signal.h>
-@@ -514,6 +515,8 @@
+@@ -526,6 +527,8 @@
  #   else
  #       if defined(NAME_MAX)
  	 name_max = NAME_MAX;
