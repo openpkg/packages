@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL (with exceptions)
-Version:      1.2.5
-Release:      20061022
+Version:      1.2.6
+Release:      20061110
 
 #   package options
 %option       with_ssl   no
@@ -47,7 +47,7 @@ Patch0:       cups.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib, jpeg, png, tiff
 PreReq:       zlib, jpeg, png, tiff

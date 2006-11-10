@@ -34,15 +34,6 @@ Index: configure
  _ACEOF
  
  
-@@ -12458,7 +12458,7 @@
- 				# Solaris requires _POSIX_PTHREAD_SEMANTICS to
- 				# be POSIX-compliant... :(
- 				if test $uname = SunOS; then
--					PTHREAD_FLAGS="$PTHREAD_FLAGS _POSIX_PTHREAD_SEMANTICS"
-+					PTHREAD_FLAGS="$PTHREAD_FLAGS -D_POSIX_PTHREAD_SEMANTICS"
- 				fi
- 				break
- 			fi
 Index: scheduler/main.c
 --- scheduler/main.c.orig	2006-08-24 17:55:42 +0200
 +++ scheduler/main.c	2006-10-22 16:24:14 +0200
