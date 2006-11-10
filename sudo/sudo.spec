@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.6.8p12
-Release:      20061013
+Release:      20061110
 
 #   package options
 %option       with_fsl    yes
@@ -43,7 +43,7 @@ Release:      20061013
 %option       with_ldap   no
 
 #   list of sources
-Source0:      ftp://ftp.courtesan.com/pub/sudo/sudo-%{version}.tar.gz
+Source0:      http://www.sudo.ws/sudo/dist/sudo-%{version}.tar.gz
 Source1:      rc.sudo
 Source2:      fsl.sudo
 
@@ -83,7 +83,7 @@ AutoReqProv:  no
 %track
     prog sudo = {
         version   = %{version}
-        url       = ftp://ftp.courtesan.com/pub/sudo/
+        url       = http://www.sudo.ws/sudo/dist/
         regex     = sudo-(__VER__)\.tar\.gz
     }
 
