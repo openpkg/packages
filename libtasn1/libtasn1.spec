@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      0.3.6
-Release:      20061013
+Release:      20061110
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/libtasn1/libtasn1-%{version}.tar.gz
@@ -66,6 +66,8 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSL
 License:      GPL
 Version:      1.4.5
-Release:      20061108
+Release:      20061110
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnutls/gnutls-%{version}.tar.bz2
@@ -81,6 +81,8 @@ AutoReqProv:  no
     ./configure \
         --cache-file=config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-libopencdk-prefix=%{l_prefix} \
         --with-zlib \
@@ -94,6 +96,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%not %dir %{l_prefix}/share/aclocal'
