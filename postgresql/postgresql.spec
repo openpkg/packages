@@ -26,6 +26,7 @@
 %define       V_postgresql      8.1.5
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
+%define       V_perl            5.8.8
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.1.5
@@ -45,7 +46,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20061025
+Release:      20061110
 
 #   package options
 %option       with_server       yes
@@ -82,8 +83,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
-PreReq:       perl
+BuildPreReq:  perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20061013
+PreReq:       perl >= %{V_perl}
 %endif
 %if "%{with_odbc}" == "yes"
 BuildPreReq:  unixodbc
