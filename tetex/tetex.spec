@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20061015
+Release:      20061110
 
 #   package options
 %option       with_x11  no
@@ -55,7 +55,7 @@ Patch0:       tetex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, infozip, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, infozip, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
