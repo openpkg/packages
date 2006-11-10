@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2005-04-19 17:02:39 +0200
-+++ configure	2005-08-14 11:11:35 +0200
-@@ -24097,11 +24097,11 @@
+--- configure.orig	2006-11-10 11:54:51 +0100
++++ configure	2006-11-10 22:18:23 +0100
+@@ -24202,11 +24202,11 @@
  
  
  
@@ -16,11 +16,11 @@ Index: configure
  
  
 Index: libgnomeprint/Makefile.in
---- libgnomeprint/Makefile.in.orig	2005-06-11 15:54:03 +0200
-+++ libgnomeprint/Makefile.in	2005-08-14 11:11:35 +0200
-@@ -344,7 +344,7 @@
+--- libgnomeprint/Makefile.in.orig	2006-11-10 11:54:53 +0100
++++ libgnomeprint/Makefile.in	2006-11-10 22:18:23 +0100
+@@ -424,7 +424,7 @@
+ 	$(font_sources) \
  	$(temp_sources)
- 
  
 -libgnomeprintincdir = $(includedir)/libgnomeprint-2.2/libgnomeprint
 +libgnomeprintincdir = $(includedir)/libgnomeprint
@@ -28,20 +28,20 @@ Index: libgnomeprint/Makefile.in
  	$(nox_headers) \
  	$(font_headers) \
 Index: libgnomeprint/gpa/Makefile.in
---- libgnomeprint/gpa/Makefile.in.orig	2005-04-19 17:02:42 +0200
-+++ libgnomeprint/gpa/Makefile.in	2005-08-14 11:14:34 +0200
-@@ -246,7 +246,7 @@
+--- libgnomeprint/gpa/Makefile.in.orig	2006-11-10 11:54:54 +0100
++++ libgnomeprint/gpa/Makefile.in	2006-11-10 22:19:12 +0100
+@@ -297,7 +297,7 @@
+ 	\
  	gpa-utils.c    gpa-utils.h
- 
  
 -libgpaincdir = $(includedir)/libgnomeprint-2.2/libgnomeprint/private
 +libgpaincdir = $(includedir)/libgnomeprint/private
- 
  libgpainc_HEADERS = \
  	gpa-node.h \
+ 	gpa-utils.h \
 Index: libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in
---- libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in.orig	2004-03-05 13:02:29 +0100
-+++ libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in	2005-08-14 11:11:35 +0200
+--- libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in.orig	2005-10-05 18:23:14 +0200
++++ libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in	2006-11-10 22:18:23 +0100
 @@ -3,7 +3,7 @@
  libdir=@libdir@
  includedir=@includedir@
@@ -52,8 +52,8 @@ Index: libgnomeprint/libgnomeprint-2.2-uninstalled.pc.in
  Name: libgnomeprint-2.2
  Description: libgnomeprint - Printing library for gtk+ based applications
 Index: libgnomeprint/libgnomeprint-2.2.pc.in
---- libgnomeprint/libgnomeprint-2.2.pc.in.orig	2003-06-25 00:16:05 +0200
-+++ libgnomeprint/libgnomeprint-2.2.pc.in	2005-08-14 11:11:35 +0200
+--- libgnomeprint/libgnomeprint-2.2.pc.in.orig	2005-10-05 18:23:14 +0200
++++ libgnomeprint/libgnomeprint-2.2.pc.in	2006-11-10 22:19:38 +0100
 @@ -3,11 +3,11 @@
  libdir=@libdir@
  includedir=@includedir@
@@ -63,15 +63,15 @@ Index: libgnomeprint/libgnomeprint-2.2.pc.in
  
  Name: libgnomeprint-2.2
  Description: libgnomeprint - Printing library for gtk+ based applications
- Requires: libart-2.0 glib-2.0 gmodule-2.0 gobject-2.0 libxml-2.0 pango
+ Requires: libart-2.0 glib-2.0 gmodule-no-export-2.0 gobject-2.0 libxml-2.0 pango
  Version: @VERSION@
  Libs: -L${libdir} -lgnomeprint-2-2 -lz
 -Cflags: -I${includedir}/libgnomeprint-2.2
 +Cflags: -I${includedir}
 Index: tests/tools/xmlfix.c
---- tests/tools/xmlfix.c.orig	2002-08-29 19:12:52 +0200
-+++ tests/tools/xmlfix.c	2005-08-14 11:11:35 +0200
-@@ -30,13 +30,9 @@
+--- tests/tools/xmlfix.c.orig	2006-10-30 12:12:03 +0100
++++ tests/tools/xmlfix.c	2006-11-10 22:18:23 +0100
+@@ -32,13 +32,9 @@
  	exit (-1);
  }
  
