@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 1.1
-%define       V_minor 18
+%define       V_major 1
+%define       V_minor 2
 
 #   package information
 Name:         mono
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061024
+Release:      20061110
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz
@@ -131,6 +131,7 @@ Conflicts:    pnet
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/mono/*' \
+        '%config %{l_prefix}/etc/mono/*/*' \
         '%not %dir %{l_prefix}/lib/pkgconfig'
 
 %files -f files
