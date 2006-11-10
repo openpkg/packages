@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20061014
+Release:      20061110
 
 #   package options
 %option       with_compat no
@@ -53,6 +53,9 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc::with_cxx = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
