@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      1.7.1
-Release:      20061013
+Release:      20061111
 
 #   list of sources
 Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog rc = {
+        disabled
         comment   = "rse: homepage disappeared, new homepage still not found"
         version   = %{version}
         url       = http://www.star.le.ac.uk/~tjg/rc/
