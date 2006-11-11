@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20061013
+Release:      20061111
 
 #   package options
 %option       with_fsl    yes
@@ -62,6 +62,7 @@ AutoReqProv:  no
 
 %track
     prog msntp = {
+        comment   = "rse: website seems to have been disappeared"
         version   = %{version}
         url       = http://www.hpcf.cam.ac.uk/export/
         regex     = msntp-(__VER__)\.tar\.gz
