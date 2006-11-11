@@ -25,19 +25,19 @@
 #   package information
 Name:         magicpoint
 Summary:      Slideset Presentation Tool
-URL:          http://www.mew.org/mgp/
+URL:          http://member.wide.ad.jp/wg/mgp/
 Vendor:       WIDE Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.11a
-Release:      20061016
+Version:      20061106
+Release:      20061111
 
 #   list of sources
-Source0:      ftp://ftp.mew.org/pub/mgp/magicpoint-%{version}.tar.gz
-Source1:      ftp://ftp.mew.org/pub/mgp/ttf.tar.gz
+Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/mgp-snap/mgp-snap-%{version}.tar.gz
+Source1:      ftp://sh.wide.ad.jp/WIDE/free-ware/mgp/ttf.tar.gz
 Source2:      default.mgp
 Patch0:       magicpoint.patch
 
@@ -56,13 +56,13 @@ AutoReqProv:  no
 %track
     prog magicpoint = {
         version   = %{version}
-        url       = ftp://ftp.mew.org/pub/mgp/
-        regex     = magicpoint-(__VER__)\.tar\.gz
+        url       = ftp://sh.wide.ad.jp/WIDE/free-ware/mgp-snap/
+        regex     = mgp-snap-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
+    %setup -q -n kit
+    %setup -q -n kit -T -D -a 1
     %patch -p0
 
 %build
