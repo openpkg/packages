@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GNU
 Version:      3.1.5
-Release:      20061016
+Release:      20061111
 
 #   list of sources
 Source0:      http://www.trends.net/~mu/mgv-%{version}.tar.gz
@@ -56,6 +56,7 @@ AutoReqProv:  no
 
 %track
     prog mgv = {
+        disabled
         comment   = "rse: homepage disappeared"
         version   = %{version}
         url       = http://www.trends.net/~mu/
