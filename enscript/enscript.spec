@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Postscript
 License:      GPL
 Version:      1.6.3
-Release:      20061013
+Release:      20061111
 
 #   list of sources
 Source0:      http://www.codento.com/people/mtr/genscript/enscript-%{version}.tar.gz
@@ -57,10 +57,11 @@ AutoReqProv:  no
 
 %track
     prog enscript = {
+        disabled
         comment   = "rse: 1.6.4 is beta and slightly broken"
         version   = %{version}
         url       = http://www.codento.com/people/mtr/genscript/
-        regex     = enscript-(\d+\.6\.[5-9]|\d+\.[7-9]\.\d+)\.tar\.gz
+        regex     = enscript-(\d+\.6\.[1-35-9]|\d+\.[7-9]\.\d+)\.tar\.gz
     }
 
 %prep
