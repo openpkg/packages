@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061108
+Release:      20061111
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -477,6 +477,8 @@ AutoReqProv:  no
         regex     = mod_ssl-(__VER__)\.tar\.gz
     }
     prog apache:mod_throttle = {
+        disabled
+        comment   = "rse: currently no longer publically available"
         version   = %{V_mod_throttle}
         url       = http://www.snert.com/Software/mod_throttle/
         regex     = mod_throttle(__VER__)\.tgz
