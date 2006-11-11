@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20061111
 
 #   list of sources
 Source0:      http://download.ofb.net/gale/gale-%{V_dist}.tar.bz2
@@ -59,7 +59,8 @@ AutoReqProv:  no
 
 %track
     prog gale = {
-        comment   = "rse: tracking impossible due to non-numerical version extensions"
+        disabled
+        comment   = "rse: tracking impossible due to non-numerical version extensions; nothing happened upstream since years anyway"
         version   = %{V_dist}
         url       = http://download.ofb.net/gale/
         regex     = gale-(__VER__)\.tar\.bz2
