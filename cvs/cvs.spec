@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20061013
+Release:      20061111
 
 #   package options
 %option       with_fsl         yes
@@ -46,7 +46,7 @@ Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/non-gnu/cvs/source/feature/cvs-%{V_cvs}.tar.bz2
-Source1:      ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/cvslock-%{V_cvslock}.tar.gz
+Source1:      http://www.does-not-exist.org/roessler/cvslock-%{V_cvslock}.tar.gz
 Source2:      rc.cvs
 Source3:      fsl.cvs
 Patch0:       cvs.patch
@@ -93,7 +93,7 @@ AutoReqProv:  no
     }
     prog cvs:cvslock = {
         version   = %{V_cvslock}
-        url       = ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/
+        url       = http://www.does-not-exist.org/roessler/bits.html
         regex     = cvslock-(__VER__)\.tar\.gz
     }
 
