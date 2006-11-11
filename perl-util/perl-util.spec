@@ -67,7 +67,7 @@
 %define       V_test                     1.25
 %define       V_test_harness             2.64
 %define       V_test_manifest            1.14
-%define       V_test_simple              0.64
+%define       V_test_simple              0.65
 %define       V_universal_moniker        0.08
 %define       V_universal_require        0.10
 %define       V_fields_aliased           1.05
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061105
+Release:      20061111
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
