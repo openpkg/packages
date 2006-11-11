@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.14
-Release:      20061013
+Version:      0.5.15
+Release:      20061111
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -80,6 +80,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib \
+        --mandir=%{l_prefix}/man \
         --enable-shared \
         --enable-static \
         --enable-ltdl-install \
