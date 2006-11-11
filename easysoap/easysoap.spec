@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      LGPL
-Version:      0.6.1
-Release:      20061013
+Version:      0.8.0
+Release:      20061111
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/easysoap/EasySoap++-%{version}.tar.gz
