@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.6
-%define       V_minor 6
+%define       V_minor 8
 
 #   package information
 Name:         xchat
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061111
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
@@ -72,6 +72,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/`$PKG_CONFIG /s,--libs,--static --libs,' \
         -e '/`$pkgconfigpath /s,--libs,--static --libs,' \
+        -e 's/-Wl,--version-script,[^"]*//' \
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
