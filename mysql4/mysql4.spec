@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061026
+Release:      20061111
 
 #   package options
 %option       with_server    yes
@@ -48,6 +48,8 @@ Release:      20061026
 %option       with_ssl       no
 %option       with_ndb       no
 %option       with_embedded  no
+%option       with_charset   utf8
+%option       with_collation utf8_unicode_ci
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -135,6 +137,8 @@ Provides:     mysql = %{version}-%{release}
 %if "%{with_embedded}" == "yes"
         --with-embedded-server \
 %endif
+        --with-charset=%{with_charset} \
+        --with-collation=%{with_collation} \
         --without-readline \
         --without-libedit \
         --with-vio \
