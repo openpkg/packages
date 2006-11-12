@@ -30,7 +30,7 @@ Vendor:       Timo Savinen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        XML
+Group:        ShellUtils
 License:      GPL
 Version:      0.1.7
 Release:      20061112

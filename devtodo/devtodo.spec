@@ -30,10 +30,10 @@ Vendor:       Alec Thomas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Text
+Group:        Terminal
 License:      GPL
 Version:      0.1.19
-Release:      20061013
+Release:      20061112
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz
