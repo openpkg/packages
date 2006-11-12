@@ -23,9 +23,10 @@
 ##
 
 #   versions of individual parts
-%define       V_perl          5.8.8
-%define       V_cache         2.04
-%define       V_cache_cache   1.05
+%define       V_perl                       5.8.8
+%define       V_cache                      2.04
+%define       V_cache_cache                1.05
+%define       V_cache_simple_timedexpiry   0.26
 
 #   package information
 Name:         perl-cache
@@ -38,11 +39,12 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061013
+Release:      20061112
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Cache/Cache-%{V_cache}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Cache/Cache-Cache-%{V_cache_cache}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/Cache/Cache-Simple-TimedExpiry-%{V_cache_simple_timedexpiry}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +60,7 @@ AutoReqProv:  no
     Perl modules for caching.
     - Cache (%{V_cache})
     - Cache::Cache (%{V_cache_cache})
+    - Cache::Simple::TimedExpiry (%{V_cache_simple_timedexpiry})
 
 %track
     prog perl-cache:Cache = {
@@ -70,10 +73,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Cache/
         regex     = Cache-Cache-(__VER__)\.tar\.gz
     }
+    prog perl-cache:Cache-Simple-TimedExpiry = {
+        version   = %{V_cache_simple_timedexpiry}
+        url       = http://www.cpan.org/modules/by-module/Cache/
+        regex     = Cache-Simple-TimedExpiry-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -82,6 +91,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
