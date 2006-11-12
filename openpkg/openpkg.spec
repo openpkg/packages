@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20061030
+%define       V_openpkg  20061112
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1056,6 +1056,7 @@ Provides:     OpenPKG
     #   add additional development files
     cp rpm-%{V_rpm}/misc/glob.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp zlib-%{V_zlib}/zlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
+    cp zlib-%{V_zlib}/zconf.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp zlib-%{V_zlib}/libz.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmz.a
     cp bzip2-%{V_bzip2}/bzlib.h $RPM_BUILD_ROOT%{l_prefix}/include/rpm/
     cp bzip2-%{V_bzip2}/libbz2.a $RPM_BUILD_ROOT%{l_prefix}/lib/librpmbz2.a
@@ -1428,6 +1429,7 @@ Provides:     OpenPKG
     %{l_prefix}/include/openpkg/rpm/stringbuf.h
     %{l_prefix}/include/openpkg/rpm/ugid.h
     %{l_prefix}/include/openpkg/rpm/zlib.h
+    %{l_prefix}/include/openpkg/rpm/zconf.h
     %dir %{l_prefix}/info
     %dir %{l_prefix}/lib
     %dir %{l_prefix}/lib/openpkg
