@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.2.6
-Release:      20061103
+Release:      20061112
 
 #   package options
 %option       with_pdf   yes

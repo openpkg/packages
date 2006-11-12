@@ -1,7 +1,19 @@
+Index: configure
+--- configure.orig	2006-11-12 12:09:11 +0100
++++ configure	2006-11-12 12:10:38 +0100
+@@ -26071,7 +26071,7 @@
+ fi
+ 
+     if test "x$freetype_pkgconfig" = "xyes"; then
+-      ft_REQUIRES="freetype2 >= $FREETYPE_MIN_VERSION $ft_REQUIRES"
++      ft_REQUIRES="$ft_REQUIRES freetype2 >= $FREETYPE_MIN_VERSION"
+     else
+ 
+       if test -z "$FREETYPE_CONFIG"; then
 Index: src/cairoint.h
---- src/cairoint.h.orig	2006-06-30 02:05:59 +0200
-+++ src/cairoint.h	2006-07-15 10:20:06 +0200
-@@ -160,8 +160,6 @@
+--- src/cairoint.h.orig	2006-11-02 23:53:40 +0100
++++ src/cairoint.h	2006-11-12 12:09:11 +0100
+@@ -171,8 +171,6 @@
  #endif
  
  #ifndef CAIRO_MUTEX_DECLARE
