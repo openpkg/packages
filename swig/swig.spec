@@ -33,7 +33,7 @@ Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.29
-Release:      20061013
+Release:      20061112
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog swig = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/swig/
-        regex     = swig-(__VER__)\.tar\.gz
+        regex     = swig-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
