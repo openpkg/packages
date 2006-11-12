@@ -25,9 +25,9 @@
 #   package versions
 %define       V_perl               5.8.8
 %define       V_gtk_perl           0.7009
-%define       V_cairo              0.03
-%define       V_glib               1.120
-%define       V_gtk2               1.130
+%define       V_cairo              1.021
+%define       V_glib               1.140
+%define       V_gtk2               1.140
 
 #   package information
 Name:         perl-gtk
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061016
+Release:      20061112
 
 #   package options
 %option       with_gtk1          yes
