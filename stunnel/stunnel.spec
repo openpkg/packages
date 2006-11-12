@@ -25,22 +25,22 @@
 #   package information
 Name:         stunnel
 Summary:      SSL/TLS Tunneling Tool
-URL:          http://www.stunnel.org/
+URL:          http://stunnel.mirt.net/
 Vendor:       Michal Trojnara
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        SSL
 License:      GPL
-Version:      4.16
-Release:      20061013
+Version:      4.19
+Release:      20061112
 
 #   package options
 %option       with_fsl  yes
 %option       with_wrap no
 
 #   list of sources
-Source0:      http://www.stunnel.org/download/stunnel/src/stunnel-%{version}.tar.gz
+Source0:      ftp://stunnel.mirt.net/stunnel/stunnel-%{version}.tar.gz
 Source1:      stunnel.pem
 Source2:      rc.stunnel
 Source3:      fsl.stunnel
@@ -77,7 +77,7 @@ AutoReqProv:  no
 %track
     prog stunnel = {
         version   = %{version}
-        url       = http://www.stunnel.org/download/stunnel/src/
+        url       = ftp://stunnel.mirt.net/stunnel/
         regex     = stunnel-(__VER__)\.tar\.gz
     }
 
