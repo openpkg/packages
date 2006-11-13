@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20061013
+Release:      20061113
 
 #   package options
 %option       with_cxx       yes
@@ -119,7 +119,7 @@ AutoReqProv:  no
     l_with_gnu_ld_as=""
 %if "%{with_binutils}" == "yes"
     l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-ld --with-ld=%{l_prefix}/bin/ld"
-    l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-as=%{l_prefix}/bin/as"
+    l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-as=%{l_prefix}/bin/as --disable-multilib"
 %else
     case "%{l_platform -t}" in
        *-linux* | *-freebsd* )
