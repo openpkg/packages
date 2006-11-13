@@ -32,11 +32,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      4.11
-Release:      20061013
+Version:      4.12
+Release:      20061113
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/glpk/glpk-%{version}.tar.gz
+Patch0:       glpk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,12 +63,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LIBS="-lm" \
     ./configure \
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/glpk

@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2006-11-04 10:00:00 +0100
++++ configure	2006-11-13 07:32:25 +0100
+@@ -1364,7 +1364,7 @@
+ sed -e 's/#undef GLP_USE_GMP/#define GLP_USE_GMP/' \
+ 	./include/glpcfg.hin > ./include/glpcfg.h
+ rm -f ./include/glpcfg.hin
+-LIBS="-lgmp"
++LIBS="-lgmp $LIBS"
+ else
+ echo "*** WARNING ***"
+ echo "To attain a much better performance on using exact arithmetic"
