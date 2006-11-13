@@ -35,10 +35,10 @@ Vendor:       Philip Zimmerman
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Cryptography
+Group:        PGP
 License:      GPL
 Version:      %{V_long}
-Release:      20061013
+Release:      20061113
 
 #   list of sources
 Source0:      ftp://ftp.pgpi.org/pub/pgp/%{V_short}/src/pgp%{V_strip}is.tar.gz

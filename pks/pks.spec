@@ -30,10 +30,10 @@ Vendor:       Marc Horowitz et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Cryptography
+Group:        PGP
 License:      GPL
 Version:      0.9.6
-Release:      20061101
+Release:      20061113
 
 #   package options
 %option       with_fsl  yes

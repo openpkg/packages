@@ -30,10 +30,10 @@ Vendor:       Yaron Minsky
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Cryptography
+Group:        PGP
 License:      GPL
 Version:      1.0.10
-Release:      20061101
+Release:      20061113
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/sks/sks-%{version}.tgz

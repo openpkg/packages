@@ -30,10 +30,10 @@ Vendor:       Kazu Yamamoto
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Cryptography
+Group:        PGP
 License:      GPL
 Version:      0.25
-Release:      20061017
+Release:      20061113
 
 #   list of sources
 Source0:      http://pgp.iijlab.net/pgpdump/pgpdump-%{version}.tar.gz

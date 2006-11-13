@@ -30,10 +30,10 @@ Vendor:       Werner Koch
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Cryptography
+Group:        PGP
 License:      GPL
 Version:      1.4.5
-Release:      20061013
+Release:      20061113
 
 #   package options
 %option       with_curl  no
