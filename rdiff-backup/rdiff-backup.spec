@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      1.1.6
-Release:      20061112
+Version:      1.1.7
+Release:      20061113
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
