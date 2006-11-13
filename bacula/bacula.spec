@@ -23,7 +23,7 @@
 ##
 
 #   package component versions
-%define       V_bacula     1.39.26
+%define       V_bacula     1.39.28
 %define       V_doc        1.38.11
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_bacula}
-Release:      20061024
+Release:      20061113
 
 #   package options
 %option       with_server       yes
