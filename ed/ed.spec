@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 0.3-rc2
-%define       V_opkg 0.3rc2
+%define       V_dist 0.3
+%define       V_opkg 0.3
 
 #   package information
 Name:         ed
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061027
+Release:      20061114
 
 #   list of sources
-Source0:      http://es.geocities.com/ant_diaz2001/ed-%{V_dist}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,10 +62,9 @@ AutoReqProv:  no
 
 %track
     prog ed = {
-        comment   = "rse: still not trackable"
         version   = %{V_dist}
-        url       = http://es.geocities.com/ant_diaz2001/
-        regex     = ed-(__VER__)\.tar\.gz
+        url       = ftp://ftp.gnu.org/gnu/ed/
+        regex     = ed-(__VER__)\.tar\.bz2
     }
 
 %prep
