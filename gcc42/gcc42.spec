@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20061108
+Release:      20061114
 
 #   package options
 %option       with_cxx       yes
@@ -49,6 +49,7 @@ Release:      20061108
 %option       with_profile   no
 %option       with_binutils  yes
 %option       with_threads   yes
+%option       with_multilib  no
 %option       with_gcc       no
 
 #   list of sources
@@ -189,6 +190,11 @@ Provides:     gcc = %{version}-%{release}
         --disable-nls \
 %if "%{with_java}" == "yes"
         --with-system-zlib \
+%endif
+%if "%{with_multilib}" == "yes"
+        --enable-multilib \
+%else
+        --disable-multilib \
 %endif
         ${l_with_gnu_ld_as}
 
