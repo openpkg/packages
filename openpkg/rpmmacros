@@ -263,6 +263,8 @@
 %l_flex                  %{l_tool_locate flex     flex}
 %l_bison                 %{l_tool_locate bison    bison}
 %l_perl                  %{l_tool_locate perl     perl}
+%l_miniperl              %{l_tool_locate miniperl miniperl}
+%l_openssl               %{l_tool_locate openssl  openssl}
 %l_xmkmf                 %{l_tool_locate xmkmf    xmkmf}
 %l_vcheck                %{l_tool_locate vcheck   vcheck}
 
