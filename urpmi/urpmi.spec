@@ -144,15 +144,17 @@ AutoReqProv:  no
       #   fix superuser message (l_muid)
       %{l_shtool} subst \
           -e "s;$< != 0;$< != %{l_muid};" \
+          -e 's;Only superuser is allowed;Only %{l_musr} is allowed;' \
           urpmi.addmedia urpmi.update urpmi.removemedia rurpmi urpmi urpmq
       %{l_shtool} subst \
           -e "s;$<;($< != %{l_muid});" \
+          -e 's;Only superuser is allowed;Only %{l_musr} is allowed;' \
           urpme urpmi.recover urpm.pm
 
       #   fix common tool paths (coreutils)
       %{l_shtool} subst \
-          -e "s;/bin/cp;%{l_prefix}/bin/cp;" \
-          -e "s;/bin/mv;%{l_prefix}/bin/mv;" \
+          -e "s;/bin/cp;%{l_prefix}/bin/gcp;" \
+          -e "s;/bin/mv;%{l_prefix}/bin/gmv;" \
           -e "s;/usr/bin/md5sum;%{l_prefix}/bin/urpmi.md5sum;" \
           urpm/util.pm
       %{l_shtool} subst \
@@ -212,8 +214,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        '%dir %{l_prefix}/var/urpmi/*' \
-        '%not %dir %{l_prefix}/etc/urpmi' \
         '%config %{l_prefix}/etc/urpmi/inst.list' \
         '%config %{l_prefix}/etc/urpmi/skip.list'
 
