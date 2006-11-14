@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}%{V_pl}
-Release:      20061013
+Release:      20061114
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz

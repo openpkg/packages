@@ -1,8 +1,8 @@
-Security Bugfix (CVE-2005-3011)
+Security Bugfixes (CVE-2005-3011, CVE-2006-4810)
 
 Index: util/texindex.c
 --- util/texindex.c.orig	2004-04-11 19:56:47 +0200
-+++ util/texindex.c	2005-10-21 08:18:13 +0200
++++ util/texindex.c	2006-11-14 23:39:23 +0100
 @@ -390,11 +390,12 @@
  maketempname (int count)
  {
@@ -31,3 +31,12 @@ Index: util/texindex.c
  }
  
  
+@@ -837,7 +843,7 @@
+         {
+           buffer = (char *) xrealloc (buffer, linebuffer->size *= 2);
+           p += buffer - linebuffer->buffer;
+-          end += buffer - linebuffer->buffer;
++          end = buffer + linebuffer->size;
+           linebuffer->buffer = buffer;
+         }
+       if (c < 0 || c == '\n')
