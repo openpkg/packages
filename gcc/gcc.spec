@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20061113
+Release:      20061114
 
 #   package options
 %option       with_cxx       yes
@@ -48,6 +48,7 @@ Release:      20061113
 %option       with_profile   no
 %option       with_binutils  yes
 %option       with_threads   yes
+%option       with_multilib  no
 
 #   list of sources
 Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.tar.bz2
@@ -119,7 +120,7 @@ AutoReqProv:  no
     l_with_gnu_ld_as=""
 %if "%{with_binutils}" == "yes"
     l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-ld --with-ld=%{l_prefix}/bin/ld"
-    l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-as=%{l_prefix}/bin/as --disable-multilib"
+    l_with_gnu_ld_as="${l_with_gnu_ld_as} --with-gnu-as --with-as=%{l_prefix}/bin/as"
 %else
     case "%{l_platform -t}" in
        *-linux* | *-freebsd* )
@@ -127,15 +128,6 @@ AutoReqProv:  no
            ;;
     esac
 %endif
-    case "%{l_platform -t}" in
-       ix86*-sunos* )
-           l_with_gnu_ld_as="${l_with_gnu_ld_as} --disable-multilib" ;;
-       *-aix* )
-           if [ ".`/usr/sbin/bootinfo -K`" = .32 ]; then
-               l_with_gnu_ld_as="${l_with_gnu_ld_as} --disable-multilib"
-           fi
-           ;;
-    esac
 
     #   determine threads usage
 %if "%{with_threads}" == "yes"
@@ -193,6 +185,11 @@ AutoReqProv:  no
         --disable-nls \
 %if "%{with_java}" == "yes"
         --with-system-zlib \
+%endif
+%if "%{with_multilib}" == "yes"
+        --enable-multilib \
+%else
+        --disable-multilib \
 %endif
         ${l_with_gnu_ld_as}
 
