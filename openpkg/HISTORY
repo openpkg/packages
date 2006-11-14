@@ -2,6 +2,7 @@
 2006
 ====
 
+20061114 upgrade to openpkg-tools 1.1.1
 20061114 provide %{l_miniperl} and %{l_openssl} macros
 20061112 install zlib's zconf.h header as it is required by zlib.h
 20061030 upgrade to cURL 7.16.0
