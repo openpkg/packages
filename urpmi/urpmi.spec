@@ -31,6 +31,8 @@
 %define       V_mdv_distribconf_rpm 3.06-1mdv2007.0
 %define       V_mdv_packdrakeng     1.01
 %define       V_mdv_packdrakeng_rpm 1.01-2mdk
+%define       V_rpmtools            5.1.0
+%define       V_rpmtools_rpm        5.1.0-1mdv2007.0
 
 #   package information
 Name:         urpmi
@@ -55,13 +57,14 @@ Source0:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cook
 Source1:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/perl-URPM-%{V_urpm_rpm}.src.rpm
 Source2:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/perl-MDV-Distribconf-%{V_mdv_distribconf_rpm}.src.rpm
 Source3:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/perl-MDV-Packdrakeng-%{V_mdv_packdrakeng_rpm}.src.rpm
+Source4:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/rpmtools-%{V_rpmtools_rpm}.src.rpm
 Patch0:       urpmi.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg, cpio
-PreReq:       OpenPKG, openpkg >= 20040130, perl, coreutils
+PreReq:       OpenPKG, openpkg >= 20040130, perl, coreutils, openssl
 PreReq:       perl-parse, perl-crypto, perl-locale
 %if "%{with_wget}" == "yes"
 PreReq:       wget
@@ -100,6 +103,11 @@ AutoReqProv:  no
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
         regex     = perl-MDV-Distribconf-(__VER__)\.src\.rpm
     }
+    prog urpmi:rpmtools = {
+        version   = %{V_rpmtools}
+        url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
+        regex     = rpmtools-(__VER__)\.src\.rpm
+    }
 
 %prep
     %setup -q -T -c
@@ -107,16 +115,20 @@ AutoReqProv:  no
     %{l_rpm2cpio} %{SOURCE perl-URPM-%{V_urpm_rpm}.src.rpm}                       | cpio -idvmu
     %{l_rpm2cpio} %{SOURCE perl-MDV-Distribconf-%{V_mdv_distribconf_rpm}.src.rpm} | cpio -idvmu
     %{l_rpm2cpio} %{SOURCE perl-MDV-Packdrakeng-%{V_mdv_packdrakeng_rpm}.src.rpm} | cpio -idvmu
+    %{l_rpm2cpio} %{SOURCE rpmtools-%{V_rpmtools_rpm}.src.rpm}                    | cpio -idvmu
     %{l_bzip2} -d -c       urpmi-%{V_urpmi}.tar.bz2                               | %{l_tar} xf -
     %{l_bzip2} -d -c       URPM-%{V_urpm}.tar.bz2                                 | %{l_tar} xf -
     %{l_bzip2} -d -c       MDV-Packdrakeng-%{V_mdv_packdrakeng}.tar.bz2           | %{l_tar} xf -
     %{l_gzip}  -d -c       MDV-Distribconf-%{V_mdv_distribconf}.tar.gz            | %{l_tar} xf -
+    %{l_bzip2} -d -c       rpmtools-%{V_rpmtools}.tar.bz2                         | %{l_tar} xf -
     %patch -p0
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   adjust URPMI sources
     ( cd urpmi-%{V_urpmi}
       #   adjust path to configuration files
       %{l_shtool} subst \
@@ -141,7 +153,7 @@ AutoReqProv:  no
       %{l_shtool} subst \
           -e "s;/bin/cp;%{l_prefix}/bin/cp;" \
           -e "s;/bin/mv;%{l_prefix}/bin/mv;" \
-          -e "s;/usr/bin/md5sum;%{l_prefix}/bin/md5sum;" \
+          -e "s;/usr/bin/md5sum;%{l_prefix}/bin/urpmi.md5sum;" \
           urpm/util.pm
       %{l_shtool} subst \
           -e "s;/usr/bin/curl;%{l_prefix}/lib/openpkg/curl;" \
@@ -156,6 +168,11 @@ AutoReqProv:  no
 %endif
           urpm/download.pm
     ) || exit $?
+    ( cd rpmtools-%{V_rpmtools}
+      %{l_shtool} subst \
+          -e 's;/usr/bin/md5sum;%{l_prefix}/bin/urpmi.md5sum;g' \
+          genhdlist
+    ) || exit $?
 
     #   install addon Perl modules
     %{l_prefix}/bin/perl-openpkg prepare
@@ -163,7 +180,34 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d MDV-Packdrakeng-%{V_mdv_packdrakeng} configure build install
     %{l_prefix}/bin/perl-openpkg -d URPM-%{V_urpm} configure build install
     %{l_prefix}/bin/perl-openpkg -d urpmi-%{V_urpmi} configure build install
+    %{l_prefix}/bin/perl-openpkg -d rpmtools-%{V_rpmtools} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+
+    #   install helper utility
+    ( echo "#!/bin/sh"
+      echo "%{l_prefix}/bin/openssl md5 \"\$@\" | sed -e 's;^MD5(\\(.*\\))= *\\(.*\\);\\2  \\1;'"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.md5sum
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.md5sum
+
+    #   post-adjust installation
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/packdrake \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.packdrake
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/dumpdistribconf \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.dumpdistribconf
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/checkdistrib \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.checkdistrib
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/parsehdlist \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.parsehdlist
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/gendistrib \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.gendistrib
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/genhdlist \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.genhdlist
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm-find-leaves \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.rpmfindleaves
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm2cpio.pl \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.rpm2cpio
+    mv $RPM_BUILD_ROOT%{l_prefix}/bin/rpm2header \
+       $RPM_BUILD_ROOT%{l_prefix}/bin/urpmi.rpm2header
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
