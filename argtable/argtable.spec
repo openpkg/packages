@@ -34,10 +34,10 @@ Vendor:       Stewart Heitmann
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        System
+Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061114
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz

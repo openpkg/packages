@@ -30,10 +30,10 @@ Vendor:       Freedesktop Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        System
+Group:        Data
 License:      GPL
 Version:      0.15
-Release:      20061013
+Release:      20061114
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/shared-mime-info/shared-mime-info-%{version}.tar.gz
