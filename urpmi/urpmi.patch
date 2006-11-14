@@ -88,3 +88,40 @@ Index: URPM-1.47/URPM.xs
  
  #undef Fflush
  #undef Mkdir
+
+--- urpmi-4.8.29/Makefile.PL.bla	2006-03-21 18:28:24.000000000 +0100
++++ urpmi-4.8.29/Makefile.PL	2006-11-12 00:39:36.000000000 +0100
+@@ -64,6 +64,7 @@
+     my $po = $with_po ? ' installpo' : '';
+     my $gui = $with_gui ? ' installgurpmi2' : '';
+     $inherited =~ s/^install ::/$& installconfigfiles installstatedir$po$gui/gm;
++    $inherited =~ s/^pure_install ::/$& installconfigfiles installstatedir$po$gui/gm;
+     $inherited;
+ }
+ 
+@@ -104,10 +105,10 @@
+ 	install -m 644 inst.list skip.list \$(SYSCONFDIR)/urpmi
+ 
+ installstatedir:
+-	install -d \$(LOCALSTATEDIR)/urpmi
+-	install -d \$(DESTDIR)/var/cache/urpmi/partial
+-	install -d \$(DESTDIR)/var/cache/urpmi/headers
+-	install -d \$(DESTDIR)/var/cache/urpmi/rpms
++	install -d \$(LOCALSTATEDIR)/urpmi/lib
++	install -d \$(DESTDIR)/\$(PREFIX)/var/urpmi/cache/partial
++	install -d \$(DESTDIR)/\$(PREFIX)/var/urpmi/cache/headers
++	install -d \$(DESTDIR)/\$(PREFIX)/var/urpmi/cache/rpms
+ 
+ installgurpmi2: pure_install
+ 	ln -s -f consolehelper \$(DESTINSTALLSCRIPT)/gurpmi2
+@@ -151,8 +152,8 @@
+ 	INST_MAN5DIR		=> 'blib/man5',
+ 	INST_MAN8DIR		=> 'blib/man8',
+ 	# We could read those values from rpm macros.
+-	SYSCONFDIR		=> '$(DESTDIR)/etc',
+-	LOCALSTATEDIR		=> '$(DESTDIR)/var/lib',
++	SYSCONFDIR		=> '$(DESTDIR)$(PREFIX)/etc',
++	LOCALSTATEDIR		=> '$(DESTDIR)$(PREFIX)/var',
+     },
+     EXE_FILES		=> [ @bin_scripts, @sbin_scripts ],
+     PMLIBDIRS		=> [ qw(urpm) ],
