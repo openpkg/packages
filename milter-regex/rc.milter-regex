@@ -25,15 +25,15 @@
 %status -u @l_susr@ -o
     milter_regex_usable="unknown"
     milter_regex_active="no"
-    rcService milter_regex enable yes && \
+    rcService milter-regex enable yes && \
         milter_regex_signal 0 && milter_regex_active="yes"
     echo "milter_regex_enable=\"$milter_regex_enable\""
     echo "milter_regex_usable=\"$milter_regex_usable\""
     echo "milter_regex_active=\"$milter_regex_active\""
 
 %start -u @l_susr@
-    rcService milter_regex enable yes || exit 0
-    rcService milter_regex active yes && exit 0
+    rcService milter-regex enable yes || exit 0
+    rcService milter-regex active yes && exit 0
     rm -f $milter_regex_socket >/dev/null 2>&2 || true
     ( nohup @l_prefix@/bin/milter-regex -d \
          -u $milter_regex_user \
@@ -43,23 +43,23 @@
     ) >/dev/null 2>&1
 
 %stop -u @l_susr@
-    rcService milter_regex enable yes || exit 0
-    rcService milter_regex active no  && exit 0
+    rcService milter-regex enable yes || exit 0
+    rcService milter-regex active no  && exit 0
     milter_regex_signal TERM
     rm -rf $milter_regex_socket
     sleep 2
 
 %restart -u @l_susr@
-    rcService milter_regex enable yes || exit 0
-    rcService milter_regex active no  && exit 0
+    rcService milter-regex enable yes || exit 0
+    rcService milter-regex active no  && exit 0
     rc milter_regex stop start
 
 %reload -u @l_susr@
-    rcService milter_regex enable yes || exit 0
+    rcService milter-regex enable yes || exit 0
     milter_regex_signal HUP
 
 %daily -u @l_susr@
-    rcService milter_regex enable yes || exit 0
+    rcService milter-regex enable yes || exit 0
     shtool rotate -f \
         -n ${milter_regex_numfiles} -s ${milter_regex_minsize} -d \
         -z ${milter_regex_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \

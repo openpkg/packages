@@ -21,7 +21,7 @@
     echo "openpkg_registry_active=\"$openpkg_registry_active\""
 
 %daily -u @l_susr@
-    rcService openpkg_registry enable yes || exit 0
+    rcService openpkg-registry enable yes || exit 0
 
     #   create backup
     shtool install -c -m 640 -o @l_musr@ -g @l_rgrp@ \
@@ -40,7 +40,7 @@
         $openpkg_registry_dumpfile-daily
 
 %weekly -u @l_susr@
-    rcService openpkg_registry enable yes || exit 0
+    rcService openpkg-registry enable yes || exit 0
 
     #   rotate backup files
     shtool rotate -f \
@@ -51,7 +51,7 @@
         $openpkg_registry_dumpfile-weekly
 
 %monthly -u @l_susr@
-    rcService openpkg_registry enable yes || exit 0
+    rcService openpkg-registry enable yes || exit 0
 
     #   rotate backup files
     shtool rotate -f \

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        WHOIS
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20061013
+Release:      20061114
 
 #   package options
 %option       with_extobjs  no

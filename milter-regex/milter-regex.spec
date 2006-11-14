@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.6
-Release:      20061013
+Release:      20061114
 
 #   package options
 %option       with_fsl  yes
