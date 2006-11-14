@@ -24,12 +24,12 @@
 
 #   package version
 %define       V_base 0.5.15
-%define       V_rev  6
+%define       V_rev  3.2
 
 #   package information
 Name:         apt
 Summary:      Advanced Packaging Tool
-URL:          https://moin.conectiva.com.br/AptRpm
+URL:          http://apt-rpm.org/
 Vendor:       Jason Gunthorpe et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20061013
+Release:      20061114
 
 #   list of sources
-Source0:      http://moin.conectiva.com.br/files/AptRpm/attachments/apt-%{V_base}cnc%{V_rev}.tar.bz2
+Source0:      http://apt-rpm.org/releases/apt-%{V_base}lorg%{V_rev}.tar.bz2
 Source1:      apt.conf
 Source2:      sources.list
 Source3:      vendors.list
@@ -67,15 +67,13 @@ AutoReqProv:  no
 
 %track
     prog apt = {
-        disabled
-        comment   = "rse: vcheck does not support HTTPS and HTTP access is not possible"
-        version   = %{V_base}cnc%{V_rev}
-        url       = http://moin.conectiva.com.br/AptRpm
-        regex     = apt-(__VER__)\.tar\.bz2
+        version   = %{V_base}lorg%{V_rev}
+        url       = http://apt-rpm.org/releases/
+        regex     = apt-(__VER__lorg__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n apt-%{V_base}cnc%{V_rev}
+    %setup -q -n apt-%{V_base}lorg%{V_rev}
     %patch -p0
 
     #   replace hard-coded paths with OpenPKG ones
@@ -120,6 +118,16 @@ AutoReqProv:  no
         -e 's;^DUMMYPOFILES =.*$;DUMMYPOFILES =;g' \
         -e 's;^CATALOGS =.*$;CATALOGS =;g' \
         po/Makefile
+
+    #   disable some libtool specials
+    %{l_shtool} subst \
+        -e "s;--tag=CC;;g" \
+        -e "s;--tag=CXX;;g" \
+        apt-pkg/Makefile \
+        cmdline/Makefile \
+        lua/Makefile \
+        methods/Makefile \
+        tools/Makefile
 
     #   build package
     %{l_make} %{l_mflags}
@@ -168,7 +176,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/apt/apt.conf' \
+        '%config %{l_prefix}/etc/apt/apt.conf*' \
         '%config %{l_prefix}/etc/apt/rpmpriorities' \
         '%config %{l_prefix}/etc/apt/preferences' \
         '%config %{l_prefix}/etc/apt/*.list'
