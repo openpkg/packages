@@ -75,6 +75,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/pktstat \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
@@ -82,7 +83,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/pktstat
+    ( echo "##"
+      echo "##  pktstat -- packet flow abbreviation configuration"
+      echo "##"
+      echo ""
+    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/pktstat/pktstatrc
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/pktstat/pktstatrc'
 
 %files -f files
 
