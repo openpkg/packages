@@ -30,13 +30,13 @@ Vendor:       Miguel Coca et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Cryptography
+Group:        PGP
 License:      GPL
-Version:      0.7.0
-Release:      20061013
+Version:      0.7.3
+Release:      20061114
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.gz
+Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog gpa = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/alpha/gpa/
-        regex     = gpa-(__VER__)\.tar\.gz
+        regex     = gpa-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
@@ -84,6 +84,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/applications
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
