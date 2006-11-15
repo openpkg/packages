@@ -1,0 +1,18 @@
+Index: configure
+--- configure.orig	2006-11-11 14:37:23 +0100
++++ configure	2006-11-15 20:58:27 +0100
+@@ -5929,13 +5929,13 @@
+ #
+ # Check wether it is necessary to link against libdl.
+ #
+-LIBS=""
+ echo "$as_me:$LINENO: checking for library containing dlopen" >&5
+ echo $ECHO_N "checking for library containing dlopen... $ECHO_C" >&6
+ if test "${ac_cv_search_dlopen+set}" = set; then
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+   ac_func_search_save_LIBS=$LIBS
++  LIBS=""
+ ac_cv_search_dlopen=no
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
