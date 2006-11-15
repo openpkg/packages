@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.4.6
-Release:      20061013
+Version:      0.4.7
+Release:      20061115
 
 #   package options
 %option       with_icu  no
