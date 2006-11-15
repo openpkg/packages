@@ -25,7 +25,7 @@
 #   package information
 Name:         pinentry
 Summary:      Interactive PIN Entry Dialogs
-URL:          http://www.gnupg.org/(en)/related_software/pinentry/index.html
+URL:          http://www.gnupg.org/related_software/pinentry/
 Vendor:       R. Bihlmeyer, W. Koch, S. Hansen, M. Brinkmann
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community

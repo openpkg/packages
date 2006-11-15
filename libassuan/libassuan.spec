@@ -25,7 +25,7 @@
 #   package information
 Name:         libassuan
 Summary:      GnuPG IPC Library
-URL:          http://www.gnupg.org/(en)/related_software/libassuan/
+URL:          http://www.gnupg.org/related_software/libassuan/
 Vendor:       Werner Koch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community

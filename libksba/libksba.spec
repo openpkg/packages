@@ -25,7 +25,7 @@
 #   package information
 Name:         libksba
 Summary:      CMS/X.509 Access Library
-URL:          http://www.gnupg.org/(en)/related_software/libksba/
+URL:          http://www.gnupg.org/related_software/libksba/
 Vendor:       Werner Koch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
