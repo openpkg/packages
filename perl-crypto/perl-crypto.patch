@@ -1,6 +1,6 @@
-Index: Data-UUID-0.145/UUID.h
---- Data-UUID-0.145/UUID.h.orig	2006-09-20 00:24:54 +0200
-+++ Data-UUID-0.145/UUID.h	2006-09-20 07:42:24 +0200
+Index: Data-UUID-0.146/UUID.h
+--- Data-UUID-0.146/UUID.h.orig	2006-09-20 00:24:54 +0200
++++ Data-UUID-0.146/UUID.h	2006-09-20 07:42:24 +0200
 @@ -61,7 +61,11 @@
  #define UUID_NODEID_NV_STORE		_STDIR"/"UUID_NODEID
  #endif
@@ -14,9 +14,9 @@ Index: Data-UUID-0.145/UUID.h
  #if defined(_WIN32)
  #define I64(C) C##i64
  #else
-Index: Data-UUID-0.145/UUID.pm
---- Data-UUID-0.145/UUID.pm.orig	2006-02-25 21:33:17 +0100
-+++ Data-UUID-0.145/UUID.pm	2006-02-26 09:13:35 +0100
+Index: Data-UUID-0.146/UUID.pm
+--- Data-UUID-0.146/UUID.pm.orig	2006-02-25 21:33:17 +0100
++++ Data-UUID-0.146/UUID.pm	2006-02-26 09:13:35 +0100
 @@ -108,7 +108,7 @@
     $ug->create_from_name_bin(<namespace>, <name>);
  
@@ -35,9 +35,9 @@ Index: Data-UUID-0.145/UUID.pm
  
  =head1 SEE ALSO
  
-Index: Data-UUID-0.145/UUID.xs
---- Data-UUID-0.145/UUID.xs.orig	2006-02-21 12:51:07 +0100
-+++ Data-UUID-0.145/UUID.xs	2006-02-26 09:20:04 +0100
+Index: Data-UUID-0.146/UUID.xs
+--- Data-UUID-0.146/UUID.xs.orig	2006-02-21 12:51:07 +0100
++++ Data-UUID-0.146/UUID.xs	2006-02-26 09:20:04 +0100
 @@ -105,11 +105,11 @@
  }
  
