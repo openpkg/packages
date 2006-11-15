@@ -30,7 +30,7 @@ Vendor:       Werner Koch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Libraries
+Group:        Cryptography
 License:      GPL/LGPL
 Version:      1.0.0
 Release:      20061115
