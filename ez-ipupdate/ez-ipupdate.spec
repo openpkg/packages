@@ -25,7 +25,7 @@
 #   package information
 Name:         ez-ipupdate
 Summary:      Assistant to dynamic DNS services
-URL:          http://www.gusnet.cx/proj/ez-ipupdate/
+URL:          http://www.ez-ipupdate.com/
 Vendor:       Angus Mackay
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,11 +33,12 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20061013
+Release:      20061115
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
 Source1:      ez-ipupdate.conf
+Source2:      rc.ez-ipupdate
 Patch0:       ez-ipupdate.patch
 
 #   build information
@@ -57,7 +58,7 @@ AutoReqProv:  no
 %track
     prog ez-ipupdate = {
         version   = %{version}
-        url       = http://ez-ipupdate.com/
+        url       = http://www.ez-ipupdate.com/
         regex     = ez-ipupdate-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
@@ -78,10 +79,21 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/sbin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/ez-ipupdate
-    %{l_shtool} install -c -s ez-ipupdate $RPM_BUILD_ROOT%{l_prefix}/sbin/
-    %{l_shtool} install -c -m 644 %{SOURCE ez-ipupdate.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ez-ipupdate/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/ez-ipupdate \
+        $RPM_BUILD_ROOT%{l_prefix}/var/ez-ipupdate
+    %{l_shtool} install -c -s \
+        ez-ipupdate $RPM_BUILD_ROOT%{l_prefix}/sbin/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE ez-ipupdate.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ez-ipupdate/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.ez-ipupdate} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/ez-ipupdate/ez-ipupdate.conf'
