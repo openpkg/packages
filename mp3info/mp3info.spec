@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      0.8.5
-Release:      20061106
+Version:      0.8.5a
+Release:      20061115
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/sound/mp3-utils/mp3info/mp3info-%{version}.tgz
