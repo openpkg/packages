@@ -24,6 +24,8 @@
 
 #   package versions
 %define       V_php                     5.2.0
+%define       V_php_suhosin_p           5.2.0-0.9.6.2
+%define       V_php_suhosin_e           0.9.12
 %define       V_php_hardened            5.1.6-0.4.15
 
 #   package information
@@ -37,9 +39,11 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20061108
+Release:      20061115
 
 #   package options
+%option       with_suhosin              no
+%option       with_hardened             no
 %option       with_bc                   no
 %option       with_bdb                  no
 %option       with_bzip2                no
@@ -54,7 +58,6 @@ Release:      20061108
 %option       with_gd                   no
 %option       with_gdbm                 no
 %option       with_gettext              no
-%option       with_hardened             no
 %option       with_iconv                no
 %option       with_imap                 no
 %option       with_mbregex              no
@@ -99,18 +102,27 @@ Release:      20061108
 %undefine     with_ssl
 %define       with_ssl           yes
 %endif
+%if "%{with_suhosin}" == "yes" && "%{with_hardened}" == "yes"
+%undefine     with_hardened
+%define       with_hardened      no
+%endif
 
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
-Source1:      php.ini
+Source1:      http://www.hardened-php.net/suhosin/_media/suhosin-%{V_php_suhosin_e}.tgz
+Source2:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
-Patch1:       php.patch
+Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
+Patch2:       php.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20050615, MTA
+%if "%{with_suhosin}" == "yes"
+BuildPreReq:  autoconf
+%endif
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
@@ -248,13 +260,32 @@ AutoReqProv:  no
         url       = http://www.hardened-php.net/downloads.13.html
         regex     = hardening-patch-(5\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
+    prog php:suhosin-patch = {
+        version   = %{V_php_suhosin_p}
+        url       = http://www.hardened-php.net/suhosin/download.html
+        regex     = suhosin-patch-(5\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
+    }
+    prog php:suhosin-ext = {
+        version   = %{V_php_suhosin_e}
+        url       = http://www.hardened-php.net/suhosin/download.html
+        regex     = suhosin-(\d+(\.\d+)+)\.tgz
+    }
 
 %prep
     %setup -q
 %if "%{with_hardened}" == "yes"
     %patch -p1 -P 0
 %endif
-    %patch -p0 -P 1
+%if "%{with_suhosin}" == "yes"
+    %setup -q -T -D -a 1
+    %patch -p1 -P 1
+    mv suhosin-%{V_php_suhosin_e} ext/suhosin
+    rm -f package.xml
+    export PHP_AUTOCONF=autoconf-213
+    ./buildconf --copy --force
+    $PHP_AUTOCONF
+%endif
+    %patch -p0 -P 2
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
@@ -305,6 +336,9 @@ AutoReqProv:  no
         --libdir=%{l_prefix}/lib/php \
         --disable-all \
         --enable-pdo \
+%if "%{with_suhosin}" == "yes"
+        --enable-suhosin \
+%endif
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
