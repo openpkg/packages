@@ -106,6 +106,7 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
+        --datadir=%{l_prefix}/share/gnupg2 \
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
         --with-readline=%{l_prefix} \
