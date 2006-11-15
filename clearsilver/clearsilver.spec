@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      Neotonic ClearSilver License and others
-Version:      0.10.3
-Release:      20061013
+Version:      0.10.4
+Release:      20061115
 
 #   package options
 %option       with_perl           no
@@ -77,6 +77,14 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^#!.*$;#!%{l_prefix}/bin/python;' \
         scripts/document.py
+    case "%{l_platform -t}" in
+        *-linux* ) ;;
+        * )
+            %{l_shtool} subst \
+                -e '/^#include <features.h>/d' \
+                cgi/cgiwrap.c
+            ;;
+    esac
 %if "%{with_zlib}" == "yes"
     %{l_shtool} subst \
         -e 's;^\(LIBS[    ]*+=.*\)$;\1 -lz;' \
