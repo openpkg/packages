@@ -81,7 +81,7 @@ Index: src/main.c
 +          *bufsz <= 0) {
 +	pr_log_pri(PR_LOG_WARNING, "invalid CommandBufferSize size (%d) "
 +          "given, resetting to default buffer size (%u)",
-+          *bufsz, (unsigned int) PR_DEFAULT_CMD_BUFSZ);
++          bufsz != NULL ? *bufsz : 0, (unsigned int) PR_DEFAULT_CMD_BUFSZ);
 +        cmd_buf_size = PR_DEFAULT_CMD_BUFSZ;
 +
 +      } else if (*bufsz + 1 > sizeof(buf)) {
