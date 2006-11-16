@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Artistic
-Version:      1.4.3
-Release:      20061013
+Version:      1.6.0
+Release:      20061116
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, wx >= 2.6.2-20051106, postgresql, openssl
-PreReq:       X11, wx >= 2.6.2-20051106, postgresql, openssl
+BuildPreReq:  X11, wx >= 2.6.2-20051106, postgresql, openssl, libxml, libxslt
+PreReq:       X11, wx >= 2.6.2-20051106, postgresql, openssl, libxml, libxslt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -78,6 +78,8 @@ AutoReqProv:  no
         --with-wx-config=wx-config \
         --with-pgsql-include=%{l_prefix}/include/postgresql \
         --with-pgsql=%{l_prefix} \
+        --with-libxml2=%{l_prefix} \
+        --with-libxslt=%{l_prefix} \
         --enable-static
     %{l_make} %{l_mflags -O}
 
