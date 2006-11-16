@@ -31,8 +31,8 @@ Name:         top
 Summary:      Full-Screen Process Display
 URL:          http://www.spang.uk.eu.org/top/
 Vendor:       William LeFebvre
-Packager:     OpenPKG
-Distribution: OpenPKG
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Monitoring
 License:      Freely Redistributable
