@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        PGP
 License:      GPL
 Version:      2.0.0
-Release:      20061115
+Release:      20061116
 
 #   package options
 %option       with_curl  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
      uses only IDEA, patented worldwide).
 
 %track
-    prog gnupg = {
+    prog gnupg2 = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
         regex     = gnupg-(__VER__)\.tar\.gz
