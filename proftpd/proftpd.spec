@@ -43,7 +43,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20061024
+Release:      20061116
 
 #   package options
 %option       with_ifsession  no
