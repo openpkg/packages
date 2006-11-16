@@ -23,7 +23,7 @@
     ez_ipupdate_once () {
         daemon=""
         if [ ".$ez_ipupdate_mode" = .daemon -a ".$ez_ipupdate_interface" != . ]; then
-            daemon="--daemon --pid-file $ez_ipupdate_pidfile --interface $ez_ipupdate_interface "
+            daemon="--daemon --pid-file $ez_ipupdate_pidfile --interface $ez_ipupdate_interface"
         fi
         @l_prefix@/sbin/ez-ipupdate \
             --config-file $ez_ipupdate_cfgfile \
