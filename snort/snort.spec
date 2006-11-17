@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_snort      2.6.0.2
+%define       V_snort      2.6.1
 %define       V_rules      2.4
 %define       V_oinkmaster 2.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20061013
+Release:      20061117
 
 #   package options
 %option       with_fsl    yes
@@ -150,7 +150,7 @@ AutoReqProv:  no
         --enable-perfmonitor
 
     #   build program
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   create installation hierarchy
