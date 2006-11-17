@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20061013
+Release:      20061117
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -97,6 +97,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --includedir=%{l_prefix}/include/binutils \
         --libdir=%{l_prefix}/lib/binutils \
+        --disable-werror \
         --disable-nls \
         $ARGS
 
