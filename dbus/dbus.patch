@@ -1,10 +1,10 @@
 Index: dbus/dbus-internals.c
---- dbus/dbus-internals.c.orig	2006-10-24 22:25:01 +0200
-+++ dbus/dbus-internals.c	2006-11-11 00:32:03 +0100
-@@ -517,6 +517,14 @@
+--- dbus/dbus-internals.c.orig	2006-11-17 20:12:18 +0100
++++ dbus/dbus-internals.c	2006-11-18 12:35:56 +0100
+@@ -512,6 +512,14 @@
+   uuid->as_uint32s[DBUS_UUID_LENGTH_WORDS - 1] = DBUS_UINT32_TO_BE (now);
    
-   _dbus_generate_random_bytes_buffer (p,
-                                       sizeof (uuid->as_bytes) - ts_size);
+   _dbus_generate_random_bytes_buffer (uuid->as_bytes, DBUS_UUID_LENGTH_BYTES - 4);
 +
 +  /* brand UUID as variant DCE 1.1 */
 +  uuid->as_bytes[8] &= ~0xc0;
@@ -18,7 +18,7 @@ Index: dbus/dbus-internals.c
  /**
 Index: dbus/dbus-sysdeps-util-unix.c
 --- dbus/dbus-sysdeps-util-unix.c.orig	2006-11-02 20:19:08 +0100
-+++ dbus/dbus-sysdeps-util-unix.c	2006-11-11 00:31:49 +0100
++++ dbus/dbus-sysdeps-util-unix.c	2006-11-18 12:33:22 +0100
 @@ -31,6 +31,7 @@
  #include "dbus-test.h"
  
