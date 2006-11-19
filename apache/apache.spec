@@ -393,7 +393,7 @@ BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_suphp}" == "yes"
-BuildPreReq:  php, gcc, libtool
+BuildPreReq:  php, gcc
 PreReq:       php
 %endif
 AutoReq:      no
@@ -1048,6 +1048,10 @@ AutoReqProv:  no
       chmod +rx configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      AUTOCONF="true" \
+      AUTOHEADER="true" \
+      AUTOMAKE="true" \
+      ACLOCAL="true" \
       ./configure \
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/apache \
