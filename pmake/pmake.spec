@@ -55,7 +55,7 @@ AutoReqProv:  no
     prog pmake = {
         version   = %{version}
         url       = ftp://ftp.icsi.berkeley.edu/pub/ai/stolcke/software/
-        regex     = pmake-(__VER__)\.tar\.gz
+        regex     = pmake-(__VER__)\.tar\.Z
     }
 
 %prep
