@@ -54,7 +54,7 @@
 %define       V_mod_relocate       1.0
 %define       V_mod_security       1.9.4
 %define       V_mod_evasive        1.10.1
-%define       V_suphp              0.6.1
+%define       V_suphp              0.6.2
 
 #   package information
 Name:         apache
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061115
+Release:      20061119
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -393,7 +393,7 @@ BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_suphp}" == "yes"
-BuildPreReq:  php, gcc
+BuildPreReq:  php, gcc, libtool
 PreReq:       php
 %endif
 AutoReq:      no
