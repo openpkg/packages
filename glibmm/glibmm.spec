@@ -47,7 +47,7 @@ Patch0:       glibmm.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libsigcxx, glib2
 PreReq:       libsigcxx, glib2
