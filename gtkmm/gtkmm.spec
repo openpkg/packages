@@ -22,11 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: msvb: Still needs renaming of versioned libs
-
 #   package version
-%define       V_gtkmm        2.8.9
-%define       V_gtkmm_major  2.8
+%define       V_gtkmm        2.10.3
+%define       V_gtkmm_major  2.10
 
 #   package information
 Name:         gtkmm
@@ -39,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20061013
+Release:      20061121
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
@@ -47,16 +45,18 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkm
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk2, glibmm >= 2.8.11, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gtk2, glibmm >= 2.8.11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gtk2, glibmm >= 2.10, cairomm >= 1.2
+PreReq:       gtk2, glibmm >= 2.10, cairomm >= 1.2
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    gtkmm is the official C++ interface for the popular GUI library
-    GTK+. Highlights include typesafe callbacks, widgets extensible via
+    GTKmm is the official C++ API for the popular GUI library GTK+.
+    Highlights include typesafe callbacks, widgets extensible via
     inheritance and a comprehensive set of widgets. The programmer can
-    create user interfaces either in code or with glade.
+    create user interfaces either in code or with Glade.
 
 %track
     prog gtkmm = {
@@ -111,6 +111,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/pangomm-*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtkmm-*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gdkmm-*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtkmm/devhelp
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtkmm/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
