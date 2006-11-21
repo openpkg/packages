@@ -80,6 +80,8 @@ AutoReqProv:  no
         --datadir=%{l_prefix}/share/glibmm \
         --sysconfdir=%{l_prefix}/etc/glibmm \
         --localstatedir=%{l_prefix}/var/glibmm \
+        --disable-maintainer-mode \
+        --disable-fulldocs \
         --disable-deprecated-api \
         --disable-shared
     %{l_make} %{l_mflags -O}
