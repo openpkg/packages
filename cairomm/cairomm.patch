@@ -1,0 +1,22 @@
+Index: cairomm-1.0.pc.in
+--- cairomm-1.0.pc.in.orig	2006-04-21 18:01:30 +0200
++++ cairomm-1.0.pc.in	2006-11-21 15:30:37 +0100
+@@ -8,5 +8,5 @@
+ Requires: cairo
+ Version: @VERSION@
+ Libs: -L${libdir} -lcairomm-1.0
+-Cflags: -I${includedir}/cairomm-1.0
++Cflags: -I${includedir}
+ 
+Index: cairomm/Makefile.in
+--- cairomm/Makefile.in.orig	2006-08-21 21:17:17 +0200
++++ cairomm/Makefile.in	2006-11-21 15:31:02 +0100
+@@ -230,7 +230,7 @@
+ libcairomm_1_0_la_SOURCES = $(cc_sources) $(h_sources_public) $(h_sources_private) $(cc_sources_private)
+ 
+ # Install the headers:
+-library_includedir = $(includedir)/cairomm-1.0/cairomm
++library_includedir = $(includedir)/cairomm
+ library_include_HEADERS = $(h_sources_public)
+ all: all-recursive
+ 
