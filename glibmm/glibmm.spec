@@ -22,12 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: msvb: still needs renaming of versioned libs
-
 #   package version
-%define       V_glibmm         2.8.12
-%define       V_glibmm_major   2.8
-%define       V_glib_major     2.8
+%define       V_glibmm         2.12.3
+%define       V_glibmm_major   2.12
+%define       V_glib_major     2.12
 
 #   package information
 Name:         glibmm
@@ -40,22 +38,24 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20061013
+Release:      20061121
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
+Patch0:       glibmm.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libsigcxx, glib2, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, libsigcxx, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libsigcxx, glib2
+PreReq:       libsigcxx, glib2
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    glibmm provides C++ header files and libraries for use in programming
-    with glib in a standard C++ development environment.
+    GLibMM provides a corresponding C++ API for the GLib C API.
 
 %track
     prog glibmm = {
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -79,6 +80,7 @@ AutoReqProv:  no
         --datadir=%{l_prefix}/share/glibmm \
         --sysconfdir=%{l_prefix}/etc/glibmm \
         --localstatedir=%{l_prefix}/var/glibmm \
+        --disable-deprecated-api \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

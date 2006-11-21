@@ -1,0 +1,12 @@
+Index: tests/glibmm_value/Makefile.in
+--- tests/glibmm_value/Makefile.in.orig	2006-11-21 11:06:31 +0100
++++ tests/glibmm_value/Makefile.in	2006-11-21 15:17:43 +0100
+@@ -88,7 +88,7 @@
+ CCDEPMODE = @CCDEPMODE@
+ CFLAGS = @CFLAGS@
+ CPP = @CPP@
+-CPPFLAGS = @CPPFLAGS@
++CPPFLAGS = @CPPFLAGS@ $(DISABLE_DEPRECATED_CFLAGS) $(DISABLE_DEPRECATED_API_CFLAGS)
+ CXX = @CXX@
+ CXXCPP = @CXXCPP@
+ CXXDEPMODE = @CXXDEPMODE@
