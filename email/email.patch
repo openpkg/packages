@@ -1,0 +1,124 @@
+Index: configure
+--- configure.orig	2006-11-20 21:13:54 +0100
++++ configure	2006-11-21 10:36:51 +0100
+@@ -2509,9 +2509,6 @@
+ 
+ 
+ 
+-if test -n "$GCC"; then
+-    CFLAGS="$CFLAGS -Wall -W"
+-fi
+ 
+ # Checks for libraries.
+ 
+Index: email.address.template
+--- email.address.template.orig	2003-07-11 20:14:29 +0200
++++ email.address.template	2006-11-21 10:44:28 +0100
+@@ -1,23 +1,10 @@
+-# This is the Address book for 'email'
+-# Groups should be comma delimited email addresses with 
+-# Spaces are allowed, and newline escapes are too. Newline escapes are '\'
+-#
+-# Example:
+-#group: MyGroup = Dean, John, Geekoid \ 
+-#                 Scott, Josh, John
+-#
+-# See? The newline escape char let's you specify stuff on a seperate line.  kinda cool, eh?
+-# Have fun!
+-#
+-
+-# These are regular email addresses
+-single: Tim               = tim@somedomain.org        #This is me!
+-single: Someone            = someone@somedomain.org   #Just someone...
+-single: Her                = hot_girl@somedomain.org  #Yeah right...
+-single: "Geekoid Software" = software@somedomain.org
+-
+-# This is my group of friends...
+-group: All = Dean, 'Geekoid Software', \
+-		Someone, Her
++##
++##  email.address -- Email address book
++##
+ 
++#single: foo                = foo@example.com           # Mr. Foo
++#single: bar.baz            = bar@example.com           # Mr. Bar
++#single: "Mr. Quux"         = quux@example.com          # Mr. Quux
++#group:  All                = foo, bar.baz \
++#                             'Mr. Quux'
+ 
+Index: email.conf
+--- email.conf.orig	2006-06-13 21:58:00 +0200
++++ email.conf	2006-11-21 10:39:57 +0100
+@@ -1,8 +1,6 @@
+-# This is the DEFAULT configuration file for email. 
+-#
+-# Please CHANGE THE VALUES below to suit your environment.
+-# Don't forget to set the shell environment variable EDITOR
+-############################################################
++##
++##  email.conf -- Email main configuration
++##
+ 
+ ############################################################
+ # SMTP Server and Port number you use
+@@ -41,7 +39,7 @@
+ # want address book functionality, just comment it out and
+ # use regular email addresses.
+ ############################################################
+-ADDRESS_BOOK = '&/email.address.template'
++#ADDRESS_BOOK = '&/email.address'
+ 
+ ############################################################
+ # If you would like to have a copy Of your final email saved
+@@ -70,7 +68,7 @@
+ # just putting "gpg" will suffice if GPG is in your PATH
+ # environment variable path.
+ ############################################################
+-# GPG_BIN = '/usr/bin/gpg'
++# GPG_BIN = '@l_prefix@/bin/gpg'
+ 
+ ###########################################################
+ # You can bypass email asking you for a password for gpg
+Index: email.sig
+--- email.sig.orig	2003-07-11 20:14:29 +0200
++++ email.sig	2006-11-21 10:39:25 +0100
+@@ -1,5 +1,4 @@
+-Sent using Email %v
+-http://email.cleancode.org
+ 
+-Sent on: %c
+-On System: %h
++Time:   %c
++Agent:  OpenPKG's Email %v
++System: %h
+Index: install.sh
+--- install.sh.orig	2005-02-16 02:18:16 +0100
++++ install.sh	2006-11-21 10:36:51 +0100
+@@ -251,16 +251,5 @@
+     exit 2
+ fi
+ 
+-echo " Success!"
+-cat << EOF
+-
+-#######################################################
+-# Done installing E-Mail client.                      #
+-# Please read README for information on setup and use.#
+-#                                                     #
+-# If you have any questions or concerns...            #
+-# Please e-mail: software@cleancode.org               #
+-#######################################################
+-EOF
+ 
+ 
+Index: src/getopt.c
+--- src/getopt.c.orig	2006-06-13 05:34:52 +0200
++++ src/getopt.c	2006-11-21 10:36:51 +0100
+@@ -30,6 +30,7 @@
+ # define _NO_PROTO
+ #endif
+ 
++#include "config.h"
+ #include <stdio.h>
+ 
+ /* Comment out all this code if we are using the GNU C Library, and are not
