@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
-Version:      1.3.5
-Release:      20061013
+Version:      1.3.6
+Release:      20061123
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
@@ -75,7 +75,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --cache-file=./config.cache \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --datarootdir=%{l_prefix}
 
     #   build package
     %{l_make} %{l_mflags -O}
