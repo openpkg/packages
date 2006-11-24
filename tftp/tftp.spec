@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      0.43
-Release:      20061014
+Release:      20061124
 
 #   package options
 %option       with_fsl  yes

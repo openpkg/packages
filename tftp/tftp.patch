@@ -27,3 +27,39 @@ Index: configure
  int
  main ()
  {
+Index: tftpd/tftpd.c
+--- tftpd/tftpd.c.orig	2004-09-15 00:38:46 +0200
++++ tftpd/tftpd.c	2005-06-11 13:43:54 +0200
+@@ -35,6 +35,9 @@
+  * SUCH DAMAGE.
+  */
+ 
++#if defined(__NetBSD__)
++#define _NETBSD_SOURCE
++#endif
+ #include "config.h"		/* Must be included first */
+ #include "tftpd.h"
+ 
+@@ -502,6 +505,22 @@
+ #ifdef HAVE_SETSID
+       setsid();
+ #endif
++#ifdef PID_FILE
++  /* Write PID file */
++  {
++    mode_t old_umask;
++    pid_t  pid;
++    FILE   *fp;
++
++    old_umask = umask((mode_t) 0022);
++    pid = getpid();
++    if ((fp = fopen(PID_FILE, "w")) == NULL)
++      syslog(LOG_ERR, "cannot write PID file '%s'", PID_FILE);
++    fprintf(fp, "%ld\n", (long)pid);
++    fclose(fp);
++    umask(old_umask);
++  }
++#endif
+     }
+   } else {
+     /* 0 is our socket descriptor */
