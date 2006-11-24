@@ -1,30 +1,28 @@
-#
-# Put your global fetchmail daemon options in
-# the fetchmail.master file.
-# Do not edit the fetchmailrc file directly
-#
-#
-# Global Options
-#
+##
+##  fetchmail.master -- fetchmail(1) master option configuration file
+##  
+##  NOTICE: put your global fetchmail(1) daemon options here
+##          instead of editin the fetchmailrc file directly!
+##
 
-# set daemon mode and poll every XX seconds
+#   set daemon mode and poll every XX seconds
 set daemon 160 
 
-# where to send anything to
+#   where to send anything to
 set postmaster postmaster@localhost
 
-# Direct error  mail  to  postmaster
+#   direct error mail to postmaster
 set no bouncemail
 
-# Send spam bounces top postmaster
+#   send spam bounces top postmaster
 set no spambounce 
 
-#  Name  of  a file to dump error and status messages to
+#   name of a file to dump error and status messages
 set logfile @l_prefix@/var/fetchmail/fetchmail.log
 
-# Name of  the  file  to  store  UID lists in
+#   name of the file to store UID lists
 set idfile @l_prefix@/var/fetchmail/fetchmail.uid
 
-# Turn  off  error  logging  through syslog
+#   turn off syslog based error logging
 set no syslog
 

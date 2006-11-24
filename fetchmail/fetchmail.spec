@@ -78,6 +78,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -89,31 +90,42 @@ AutoReqProv:  no
         --without-kerberos5 \
         --without-hesiod \
         --disable-nls
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/fetchmail \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE fetchmail.master} \
-        %{SOURCE fetchmail.users} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail/
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE rc.fetchmail} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
 %if "%{with_conf}" != "yes"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/fetchmailconf
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/fetchmailconf.1
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python
 %endif
 
+    #   create global service run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/fetchmail
+
+    #   install global service configuration files
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fetchmail.master} %{SOURCE fetchmail.users} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fetchmail/
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE rc.fetchmail} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/fetchmail/fetchmail.master' \

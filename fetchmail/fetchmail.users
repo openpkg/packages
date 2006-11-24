@@ -1,4 +1,7 @@
-#
-# put here the login names of users who are allowed to use the global service
-# one per line
-#
+##
+##  fetchmail.master -- fetchmail(1) username configuration file
+##
+##  NOTICE: put here (one per line) the login names of users 
+##          who are allowed to use the global fetchmail(1) service
+##  
+
