@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  3.3.0
+%define       V_major  2.9.6
 %define       V_minor  %nil
 
 #   package information
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20061102
+Release:      20061124
 
 #   list of sources
-Source0:      http://www.zope.org/Products/Zope3/%{V_major}/Zope-%{V_major}.tgz
+Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-final.tgz
 Source1:      rc.zope
 Source2:      zoperun
 Source3:      zopectl
@@ -68,26 +68,31 @@ AutoReqProv:  no
     prog zope = {
         version   = %{V_major}
         url       = http://zope.org/Products/
-        regex     = Download\s+Zope\s+(\d+\.\d+\.\d+(-\d+)?)<
+        regex     = Download\s+Zope\s+(2\.9\.\d+(-\d+)?)<
     }
 
 %prep
-    %setup -q -n Zope-%{V_major}
+    %setup -q -n Zope-%{V_major}-final
 
 %build
-    #   build package
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --prefix=%{l_prefix}/lib/zope \
         --with-python=%{l_prefix}/bin/python
+
+    #   build package
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
     #   install package
-    %{l_prefix}/bin/python install.py \
-        -q install --skip-build --home $RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install \
+        LN=true INSTALL_FLAGS="--root=$RPM_BUILD_ROOT"
+    ln -s %{l_prefix}/bin/python \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/zope/bin/python
 
     #   install addon utilities
     %{l_shtool} mkdir -f -p -m 755 \
@@ -138,6 +143,14 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    #   compile python modules in place after installation
+    echo "Compiling Python modules. Just be patient." |\
+        %{l_rpmtool} msg -b -t info
+    find $RPM_INSTALL_PREFIX/lib/zope -name "*.pyc" | xargs rm -f || true
+    $RPM_INSTALL_PREFIX/bin/python \
+        $RPM_INSTALL_PREFIX/libexec/zope/compilezpy.py \
+        >/dev/null 2>&1 || true
+
     #   give information about next steps
     if [ $1 -eq 1 ]; then
         ( echo "You have successfully installed Zope. In order to use it, you first"
@@ -154,9 +167,13 @@ AutoReqProv:  no
     fi
 
 %preun
-    #   stop service on deinstallation
     [ $1 -eq 0 ] || exit 0
+
+    #   stop service
     %{l_rc} zope stop 2>/dev/null
+
+    #   remove compiled python modules
+    find $RPM_INSTALL_PREFIX/lib/zope -name "*.pyc" | xargs rm -f || true
 
     #   remove log files
     rm -rf $RPM_INSTALL_PREFIX/var/zope/var/* >/dev/null 2>&1 || true
