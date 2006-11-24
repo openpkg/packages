@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-10-29 10:05:12 +0100
-+++ Makefile.in	2006-10-29 16:40:30 +0100
+--- Makefile.in.orig	2006-11-24 11:32:34 +0100
++++ Makefile.in	2006-11-24 18:06:57 +0100
 @@ -17,16 +17,16 @@
  mandir = @mandir@
  includedir = @includedir@
@@ -24,53 +24,51 @@ Index: Makefile.in
  	$(src_dir)/arpalert.o \
  	$(src_dir)/loadconfig.o \
 Index: doc/arpalert.8
---- doc/arpalert.8.orig	2006-10-29 10:05:12 +0100
-+++ doc/arpalert.8	2006-10-29 16:42:14 +0100
-@@ -82,19 +82,19 @@
+--- doc/arpalert.8.orig	2006-11-24 11:32:34 +0100
++++ doc/arpalert.8	2006-11-24 18:08:24 +0100
+@@ -88,10 +88,10 @@
  \fBuse syslog\fR = true
  If this option is false, the syslog system is disabled
  .TP
 -\fBmaclist file\fR = /etc/arpalert/maclist.allow
-+\fBarpalert file\fR = /etc/arpalert/arpalert.allow
- white list
++\fBmaclist file\fR = /etc/arpalert/arpalert.allow
+ White list
  .TP
 -\fBmaclist alert file\fR = /etc/arpalert/maclist.deny
-+\fBarpalert alert file\fR = /etc/arpalert/arpalert.deny
- black list
++\fBmaclist alert file\fR = /etc/arpalert/arpalert.deny
+ Black list
  .TP
--\fBmaclist leases file\fR = /var/lib/arpalert/arpalert.leases
-+\fBarpalert leases file\fR = /var/lib/arpalert/arpalert.leases
- dump fil
- .TP
+ \fBmaclist leases file\fR = /var/lib/arpalert/arpalert.leases
+@@ -100,7 +100,7 @@
  \fBdump inter\fR = 5
- minimun time to wait between two leases dump
+ Minimun time to wait between two leases dump
  .TP
 -\fBauth request file\fR = /etc/arpalert/authrq.conf
-+\fBauth request file\fR = /etc/arpalert/arpalert.authrq
- list of authorized request"
++\fBauth request file\fR = /etc/arpalert/arpalert.authreq
+ List of authorized request
  .TP
  \fBlock file\fR = /var/run/arpalert.lock
-@@ -237,7 +237,7 @@
+@@ -243,7 +243,7 @@
  .\"
  .SH DATA FILES FORMATS
  .TP
 -\fB/etc/arpalert/maclist.allow\fR and \fB/etc/arpalert/maclist.deny\fR:
 +\fB/etc/arpalert/arpalert.allow\fR and \fB/etc/arpalert/arpalert.deny\fR:
- all the line with # as a \fBfirst\fR caracter are ignored
+ All the line with # as a \fBfirst\fR caracter are ignored
  .br
  The data on this file take this form
-@@ -258,7 +258,7 @@
+@@ -264,7 +264,7 @@
  .br
  \fBmac_change:\fR Ignore mac change for this mac address
  .TP
 -\fB/etc/arpalert/authrq.conf\fR:
 +\fB/etc/arpalert/arpalert.authreq\fR:
- all the word after # caracter are ignored
+ All the words after # character are ignored
  .br
- all the blank characters are ignored
+ All the blank characters are ignored
 Index: install.sh.in
---- install.sh.in.orig	2006-10-29 10:04:03 +0100
-+++ install.sh.in	2006-10-29 16:41:38 +0100
+--- install.sh.in.orig	2006-11-24 11:28:21 +0100
++++ install.sh.in	2006-11-24 18:06:57 +0100
 @@ -42,14 +42,14 @@
  # if doesn't exist conf
  if [ ! -f ${DESTDIR}${config_dir}/arpalert.conf ]; then
