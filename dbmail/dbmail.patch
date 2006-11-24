@@ -1,0 +1,19 @@
+Index: configure
+--- configure.orig	2006-11-18 14:36:23 +0100
++++ configure	2006-11-24 20:08:37 +0100
+@@ -2097,13 +2097,13 @@
+   else
+   	DM_LOGDIR="$logdirname"
+   fi
+-  if test "x$localstatedir" = 'x${prefix}/var'
++  if false
+   then
+   	DM_STATEDIR='/var/run'
+   else
+   	DM_STATEDIR=$localstatedir
+   fi
+-  if test "x$sysconfdir" = 'x${prefix}/etc'
++  if false
+   then
+   	DM_CONFDIR='/etc'
+   else
