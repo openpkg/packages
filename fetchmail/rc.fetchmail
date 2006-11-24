@@ -37,13 +37,14 @@
     rcService fetchmail active yes && exit 0
     rcVarIsYes fetchmail_daemon || exit 0
     rc fetchmail quarterly
-    @l_prefix@/bin/fetchmail -f ${fetchmail_rc} -L ${fetchmail_log_file}
+    @l_prefix@/bin/fetchmail -f ${fetchmail_rc} -L ${fetchmail_log_file} \
+        --pidfile ${fetchmail_pidfile}
 
 %stop -p 800 -u @l_susr@
     rcService fetchmail enable yes || exit 0
     rcService fetchmail active no  && exit 0
     rcVarIsYes fetchmail_daemon || exit 0
-    @l_prefix@/bin/fetchmail --quit
+    fetchmail_signal 15
     rm -f ${fetchmail_pidfile} 2>/dev/null || true
 
 %restart -p 200 -u @l_susr@
