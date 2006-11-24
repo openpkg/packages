@@ -42,12 +42,12 @@
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
 %define       V_xml_gdome               0.86
-%define       V_xml_libxml              1.58_1
+%define       V_xml_libxml              1.62
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.00
 %define       V_xml_libxml_perl         0.08
 %define       V_xml_libxml_xpathcontext 0.07
-%define       V_xml_libxslt             1.58
+%define       V_xml_libxslt             1.62
 %define       V_xml_namespacesupport    1.09
 %define       V_xml_nodefilter          0.01
 %define       V_xml_parser              2.34
@@ -72,7 +72,7 @@
 %define       V_xml_mini                1.2.8
 %define       V_xml_smart               1.6.9
 %define       V_xml_stream              1.22
-%define       V_xml_dt                  0.46
+%define       V_xml_dt                  0.47
 %define       V_svg                     2.33
 %define       V_xml_elemental           2.0
 %define       V_xml_rss_parser          4.0
@@ -93,7 +93,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061113
+Release:      20061124
 
 #   package options
 %option       with_libxml            no
@@ -138,7 +138,7 @@ Source23:     http://www.cpan.org/modules/by-module/HTML/HTML-Table-%{V_html_tab
 Source24:     http://www.cpan.org/modules/by-module/HTML/HTML-TagReader-%{V_html_tagreader}.tar.gz
 Source25:     http://www.cpan.org/modules/by-module/HTML/HTML-SimpleParse-%{V_html_simpleparse}.tar.gz
 Source26:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Common-%{V_xml_libxml_common}.tar.gz
-Source27:     http://www.cpan.org/authors/id/P/PH/PHISH/XML-LibXML-%{V_xml_libxml}.tar.gz
+Source27:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-%{V_xml_libxml}.tar.gz
 Source28:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-Iterator-%{V_xml_libxml_iterator}.tar.gz
 Source29:     http://www.cpan.org/modules/by-module/XML/XML-LibXML-XPathContext-%{V_xml_libxml_xpathcontext}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/XML/XML-XUpdate-LibXML-%{V_xml_xupdate_libxml}.tar.gz
