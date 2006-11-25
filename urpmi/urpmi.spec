@@ -23,10 +23,10 @@
 ##
 
 #   package version
-%define       V_urpmi               4.8.29
-%define       V_urpmi_rpm           4.8.29-1mdv2007.1
-%define       V_urpm                1.47
-%define       V_urpm_rpm            1.47-1mdv2007.1
+%define       V_urpmi               4.9.4
+%define       V_urpmi_rpm           4.9.4-1mdv2007.1
+%define       V_urpm                1.49
+%define       V_urpm_rpm            1.49-1mdv2007.1
 %define       V_mdv_distribconf     3.06
 %define       V_mdv_distribconf_rpm 3.06-1mdv2007.0
 %define       V_mdv_packdrakeng     1.01
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20061114
+Release:      20061125
 
 #   package options
 %option       with_wget      no
@@ -86,7 +86,7 @@ AutoReqProv:  no
     prog urpmi:urpmi = {
         version   = %{V_urpmi}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = urpmi-(__VER__)\.src\.gmz
+        regex     = urpmi-(__VER__)\.src\.rpm
     }
     prog urpmi:URPM = {
         version   = %{V_urpm}
