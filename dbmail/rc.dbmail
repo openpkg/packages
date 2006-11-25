@@ -91,7 +91,7 @@
         if [ -f $dbmail_logdir/dbmail-$tag.log ]; then
             shtool rotate -f \
                 -n ${dbmail_log_numfiles} -s ${dbmail_log_minsize} -d \
-                -z ${dbmail_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
+                -z ${dbmail_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
                 -P "${dbmail_log_prolog}" \
                 -E "${dbmail_log_epilog}" \
                 $dbmail_logdir/dbmail-$tag.log
