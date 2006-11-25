@@ -15,7 +15,7 @@
     dbmail_log_numfiles="10"
     dbmail_log_minsize="1M"
     dbmail_log_complevel="9"
-    dbmail_log_tags="imapd lmtpd pop3d timsieved smtp maint sievecmd adduser misc output"
+    dbmail_log_tags="imapd lmtpd pop3d timsieved smtp sievecmd adduser maint misc output"
 
 %common
     dbmail_logdir="@l_prefix@/var/dbmail/log"

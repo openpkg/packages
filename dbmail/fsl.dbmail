@@ -26,30 +26,6 @@ ident (dbmail/lmtpd)/.+ q{
     }
 };
 
-ident (dbmail/smtp)/.+ q{
-    prefix(
-        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    )
-    -> {
-        debug: file(
-            path="@l_prefix@/var/dbmail/log/dbmail-smtp.log",
-            perm=0600
-        )
-    }
-};
-
-ident (dbmail/maintenance)/.+ q{
-    prefix(
-        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    )
-    -> {
-        debug: file(
-            path="@l_prefix@/var/dbmail/log/dbmail-maint.log",
-            perm=0600
-        )
-    }
-};
-
 ident (dbmail/pop3d)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
@@ -57,18 +33,6 @@ ident (dbmail/pop3d)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/dbmail/log/dbmail-pop3d.log",
-            perm=0600
-        )
-    }
-};
-
-ident (dbmail/sievecmd)/.+ q{
-    prefix(
-        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    )
-    -> {
-        debug: file(
-            path="@l_prefix@/var/dbmail/log/dbmail-sievecmd.log",
             perm=0600
         )
     }
@@ -86,6 +50,30 @@ ident (dbmail/timsieved)/.+ q{
     }
 };
 
+ident (dbmail/smtp)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dbmail/log/dbmail-smtp.log",
+            perm=0600
+        )
+    }
+};
+
+ident (dbmail/sievecmd)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dbmail/log/dbmail-sievecmd.log",
+            perm=0600
+        )
+    }
+};
+
 ident (dbmail/adduser)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
@@ -93,6 +81,18 @@ ident (dbmail/adduser)/.+ q{
     -> {
         debug: file(
             path="@l_prefix@/var/dbmail/log/dbmail-adduser.log",
+            perm=0600
+        )
+    }
+};
+
+ident (dbmail/maintenance)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dbmail/log/dbmail-maint.log",
             perm=0600
         )
     }
