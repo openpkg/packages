@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061124
+Release:      20061125
 
 #   package options
 %option       with_fsl    yes
@@ -149,7 +149,8 @@ AutoReqProv:  no
 %else
         --without-auth-ldap \
 %endif
-        --disable-shared
+        --disable-shared \
+        --enable-static
     %{l_make} %{l_mflags -O}
 
 %install
@@ -161,24 +162,13 @@ AutoReqProv:  no
     #   create additional directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dbmail \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/dbmail \
         $RPM_BUILD_ROOT%{l_prefix}/var/dbmail/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/dbmail/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/dbmail/run
 
-    #   wrap executables for DSO run-time environment
-    for i in dbmail-export dbmail-imapd dbmail-lmtpd dbmail-pop3d \
-        dbmail-sievecmd dbmail-smtp dbmail-timsieved dbmail-users dbmail-util; do
-        mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/$i \
-            $RPM_BUILD_ROOT%{l_prefix}/libexec/dbmail/$i
-        strip $RPM_BUILD_ROOT%{l_prefix}/libexec/dbmail/$i >/dev/null 2>&1 || true
-        ( echo "#!/bin/sh"
-          echo "LD_LIBRARY_PATH='%{l_prefix}/lib/dbmail:/usr/lib:/lib'"
-          echo "export LD_LIBRARY_PATH"
-          echo "exec %{l_prefix}/libexec/dbmail/$i \${1+\"\$@\"}"
-        ) >$RPM_BUILD_ROOT%{l_prefix}/sbin/$i
-        chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/$i
-    done
+    #   strip down installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/dbmail >/dev/null 2>&1 || true
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -236,8 +226,8 @@ AutoReqProv:  no
         -e 's;^\(EFFECTIVE_GROUP[^=]*=\).*$;\1 %{l_rgrp};' \
         -e 's;^\(BINDIP[^=]*=\).*$;\1 127.0.0.1;' \
         -e 's;^\(RESOLVE_IP[^=]*=\).*$;\1 no;' \
-        -e 's;^\(logfile[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/log/dbmail.log;' \
-        -e 's;^\(errorlog[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/log/dbmail.log;' \
+        -e 's;^\(logfile[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/log/dbmail-output.log;' \
+        -e 's;^\(errorlog[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/log/dbmail-output.log;' \
         -e 's;^\(pid_directory[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/run;' \
         -e 's;^\(state_directory[^=]*=\).*$;\1 %{l_prefix}/var/dbmail/run;' \
         -e 's;dc=mydomain;dc=example;g' \
@@ -257,8 +247,7 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.dbmail' \
         '%doc %{l_prefix}/share/dbmail/README.*' \
-        '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/dbmail' \
-        '%dir %attr(0770,%{l_musr},%{l_rgrp}) %{l_prefix}/var/dbmail/*'
+        '%dir %attr(0770,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/dbmail/*'
 
 %files -f files
 
@@ -267,8 +256,14 @@ AutoReqProv:  no
 
 %post
     if [ $1 -eq 1 ]; then
+%if "%{with_sqlite}" == "yes"
+        ( echo "Establishing initial DBMail SQLite database"
+        ) | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/sbin/dbmail-setup install
+%endif
         #   display final hints on initial installation
         ( echo "To complete this installation of DBMail,"
+%if "%{with_sqlite}" != "yes"
 %if "%{with_mysql}" == "yes"
           echo "after starting your MySQL RDBMS with"
           echo "  \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
@@ -278,7 +273,8 @@ AutoReqProv:  no
           echo "  \$ $RPM_INSTALL_PREFIX/etc/rc postgresql start"
 %endif
           echo "please establish the initial DBMail database with:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-setup"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-setup install"
+%endif
           echo "Then hook DBMail into your particular MTA manually"
           echo "and add each of your users to DBMail with the commands:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-users -a <username> -w <password>"
@@ -297,6 +293,8 @@ AutoReqProv:  no
         #   before erase, stop service and remove log files
         [ $1 -eq 0 ] || exit 0
         %{l_rc} dbmail stop 2>/dev/null
+        $RPM_INSTALL_PREFIX/sbin/dbmail-setup uninstall >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/dbmail/db/*  >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/dbmail/run/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/dbmail/log/* >/dev/null 2>&1 || true
     fi
