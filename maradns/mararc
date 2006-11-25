@@ -1,0 +1,21 @@
+##
+##  mararc -- MaraDNS server configuration
+##
+
+#   server
+maradns_uid          = @l_ruid@
+maradns_gid          = @l_rgid@
+chroot_dir           = "@l_prefix@/etc/maradns"
+verbose_level        = 4
+hide_disclaimer      = "YES"
+
+#   network
+ipv4_bind_addresses  = "127.0.0.1"
+recursive_acl        = "127.0.0.1/8"
+zone_transfer_acl    = "0.0.0.0/0"
+
+#   zones
+csv2                 = {}
+csv2["example.net."] = "db.example.net"
+csv2["example.com."] = "db.example.com"
+
