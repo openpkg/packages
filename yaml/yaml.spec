@@ -46,7 +46,7 @@ Version:      20061126
 Release:      20061126
 
 #   package options
-%option       with_perl   yes
+%option       with_perl   no
 %option       with_php    no
 %option       with_ruby   no
 
