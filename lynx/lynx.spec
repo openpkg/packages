@@ -38,7 +38,11 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061022
+Release:      20061126
+
+#   package options
+%option       with_ssl  yes
+%option       with_cgi  no
 
 #   list of sources
 Source0:      http://lynx.isc.org/release/lynx%{V_dist}.tar.bz2
@@ -48,8 +52,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  slang >= 2.0, zlib, bzip2, openssl
-PreReq:       slang >= 2.0, zlib, bzip2, openssl
+BuildPreReq:  slang >= 2.0, zlib, bzip2
+PreReq:       slang >= 2.0, zlib, bzip2
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,7 +87,16 @@ AutoReqProv:  no
         --disable-trace \
         --disable-nls \
         --with-screen=slang \
+%if "%{with_ssl}" == "yes"
         --with-ssl=%{l_prefix} \
+%else
+        --without-ssl \
+%endif
+%if "%{with_cgi}" == "yes"
+        --enable-cgi-links \
+%else
+        --disable-cgi-links \
+%endif
         --enable-default-colors \
         --enable-prettysrc \
         --enable-read-eta \
