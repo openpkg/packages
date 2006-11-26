@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.1pre24
-Release:      20061112
+Release:      20061126
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
@@ -42,8 +42,9 @@ Patch0:       links.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, openssl
-PreReq:       OpenPKG, openpkg >= 20040130, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
