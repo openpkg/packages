@@ -31,7 +31,7 @@
 
 #   package information
 Name:         json
-Summary:      JavaScript Object Notation
+Summary:      JavaScript Object Notation (JSON)
 URL:          http://www.json.org/
 Vendor:       D. Crockford et al.
 Packager:     OpenPKG Foundation e.V.
@@ -39,8 +39,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      Open Source
-Version:      20061016
-Release:      20061016
+Version:      20061126
+Release:      20061126
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
