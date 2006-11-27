@@ -42,8 +42,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
-Version:      20061126
-Release:      20061126
+Version:      20061127
+Release:      20061127
 
 #   package options
 %option       with_perl   no
@@ -126,6 +126,8 @@ AutoReqProv:  no
         regex     = yaml-javascript-(__VER__)\.tar\.gz
     }
     prog yaml:yaml-spec = {
+        disabled
+        comment   = "rse: website references not existing 2004-12-30 and no updates since recently anyway"
         version   = %{V_yaml_spec}
         url       = http://yaml.org/spec/
         regex     = (\d{4}-\d{2}-\d{2})\.pdf
