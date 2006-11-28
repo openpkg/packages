@@ -10,3 +10,16 @@ Index: socket.c
  #include <ctype.h> /* isspace() */
  #ifdef HAVE_MEMORY_H
  #include <memory.h>
+Index: daemon.c
+--- daemon.c.orig	2006-08-07 11:22:40 +0200
++++ daemon.c	2006-11-28 12:45:27 +0100
+@@ -218,8 +218,7 @@
+       if ((logfd = open(logfile, O_CREAT|O_WRONLY|O_APPEND, 0666)) < 0) {	/* stdout */
+ 	  report(stderr, "cannot open %s: %s\n", logfile, strerror(errno));
+ 	  return PS_IOERR;
+-      } else
+-	  logfd = 0;	/* use /dev/null */
++      }
+   } else
+       logfd = 0;    /* this is /dev/null */
+ 
