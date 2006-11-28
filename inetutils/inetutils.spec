@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.4.2
-Release:      20061024
+Version:      1.5
+Release:      20061128
 
 #   package options
 %option       with_legacy  no
