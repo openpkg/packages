@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      3.0.3
-Release:      20061013
+Version:      3.0.6
+Release:      20061128
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
