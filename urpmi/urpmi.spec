@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20061125
+Release:      20061128
 
 #   package options
 %option       with_wget      no
@@ -84,29 +84,29 @@ AutoReqProv:  no
 
 %track
     prog urpmi:urpmi = {
-        version   = %{V_urpmi}
+        version   = %{V_urpmi_rpm}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = urpmi-(__VER__)\.src\.rpm
+        regex     = urpmi-(__VER__-\d+mdv[\d.]+)\.src\.rpm
     }
     prog urpmi:URPM = {
-        version   = %{V_urpm}
+        version   = %{V_urpm_rpm}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = perl-URPM-(__VER__)\.src\.rpm
+        regex     = perl-URPM-(__VER__-\d+mdv[\d.]+)\.src\.rpm
     }
     prog urpmi:MDV-Packdrakeng = {
-        version   = %{V_mdv_packdrakeng}
+        version   = %{V_mdv_packdrakeng_rpm}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = perl-MDV-Packdrakeng-(__VER__)\.src\.rpm
+        regex     = perl-MDV-Packdrakeng-(__VER__-\d+mdk)\.src\.rpm
     }
     prog urpmi:MDV-Distribconf = {
-        version   = %{V_mdv_distribconf}
+        version   = %{V_mdv_distribconf_rpm}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = perl-MDV-Distribconf-(__VER__)\.src\.rpm
+        regex     = perl-MDV-Distribconf-(__VER__-\d+mdv[\d.]+)\.src\.rpm
     }
     prog urpmi:rpmtools = {
-        version   = %{V_rpmtools}
+        version   = %{V_rpmtools_rpm}
         url       = ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cooker/SRPMS/main/release/
-        regex     = rpmtools-(__VER__)\.src\.rpm
+        regex     = rpmtools-(__VER__-\d+mdv[\d.]+)\.src\.rpm
     }
 
 %prep
