@@ -42,8 +42,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
-Version:      20061127
-Release:      20061127
+Version:      20061128
+Release:      20061128
 
 #   package options
 %option       with_perl   no
@@ -121,7 +121,7 @@ AutoReqProv:  no
         regex     = YAML-AppConfig-(__VER__)\.tar\.gz
     }
     prog yaml:yaml-javascript = {
-        version   = %{V_perl_yaml_appconfig}
+        version   = %{V_yaml_javascript}
         url       = http://prdownloads.sourceforge.net/yaml-javascript/
         regex     = yaml-javascript-(__VER__)\.tar\.gz
     }
