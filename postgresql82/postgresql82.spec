@@ -26,7 +26,7 @@
 
 #   package versions
 %define       V_postgresql_base 8.2
-%define       V_postgresql_beta 3
+%define       V_postgresql_rc   1
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_pgperl          2.0.2
@@ -47,8 +47,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      %{V_postgresql_base}b%{V_postgresql_beta}
-Release:      20061121
+Version:      %{V_postgresql_base}rc%{V_postgresql_rc}
+Release:      20061128
 
 #   package options
 %option       with_server       yes
@@ -65,7 +65,7 @@ Release:      20061121
 %option       with_setproctitle no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_base}beta/postgresql-%{V_postgresql_base}beta%{V_postgresql_beta}.tar.gz
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_base}rc/postgresql-%{V_postgresql_base}rc%{V_postgresql_rc}.tar.gz
 Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}.tar.gz
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
@@ -128,11 +128,11 @@ Conflicts:    postgresql
 
 %track
     prog postgresql82 = {
-        version   = %{V_postgresql_base}beta%{V_postgresql_beta}
+        version   = %{V_postgresql_base}rc%{V_postgresql_rc}
         url       = ftp://ftp.postgresql.org/pub/source/
-        regex     = v(8\.2(\.\d+)*(beta)?)
+        regex     = v(8\.2(\.\d+)*(rc|beta)?)
         url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
-        regex     = postgresql-(\d+\.\d+(\.\d+)*(beta\d+)?)\.tar\.(?:gz|bz2)
+        regex     = postgresql-(\d+\.\d+(\.\d+)*((?:rc|beta)\d+)?)\.tar\.(?:gz|bz2)
     }
     prog postgresql82:libpq++ = {
         version   = %{V_libpqpp}
@@ -173,11 +173,11 @@ Conflicts:    postgresql
     }
 
 %prep
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta}
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc}
     %patch -p0
 %if "%{with_cxx}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 1
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 2
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 1
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 2
     case "%{l_platform -t}" in
         *-sunos* )
             %{l_shtool} subst \
@@ -198,22 +198,22 @@ Conflicts:    postgresql
         libpqxx-%{V_libpqxx}/configure
 %endif
 %if "%{with_perl}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 3
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 3
 %endif
 %if "%{with_odbc}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 4
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 4
 %endif
 %if "%{with_slony1}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 5
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 5
 %endif
 %if "%{with_pgcluster}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 6
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 6
     sed -e '/^diff.*libpq\.rc/,/^diff/d' pgcluster-*-patch |\
     sed -e 's;(char .)\(ptr .= readlen\);\1;' |\
     %{l_patch} -p1
 %endif
 %if "%{with_mysqlcompat}" == "yes"
-    %setup -q -n postgresql-%{V_postgresql_base}beta%{V_postgresql_beta} -T -D -a 7
+    %setup -q -n postgresql-%{V_postgresql_base}rc%{V_postgresql_rc} -T -D -a 7
 %endif
 %if "%{with_kerberos}" == "yes"
     %{l_shtool} subst \
@@ -605,7 +605,7 @@ Conflicts:    postgresql
         #   database migration dumping hint
         v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
         v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
-        v_new_all="%{V_postgresql_base}b%{V_postgresql_beta}"
+        v_new_all="%{V_postgresql_base}rc%{V_postgresql_rc}"
         v_new_maj=`echo "$v_new_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
         if [ ".$v_old_maj" != ".$v_new_maj" ]; then
            if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 -a ".$RPM_POSTGRESQL_MIGRATE" != .ignore ]; then
@@ -712,7 +712,7 @@ Conflicts:    postgresql
             #   database migration restoring hint
             v_old_all=`cat $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION`
             v_old_maj=`echo "$v_old_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
-            v_new_all="%{V_postgresql_base}b%{V_postgresql_beta}"
+            v_new_all="%{V_postgresql_base}rc%{V_postgresql_rc}"
             v_new_maj=`echo "$v_new_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
             if [ ".$v_old_maj" != ".$v_new_maj" ]; then
                 ( echo "You upgraded from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
