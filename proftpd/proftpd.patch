@@ -52,7 +52,7 @@ Index: modules/mod_auth_unix.c
 
 -----------------------------------------------------------------------------
 
-Security Fix (CVE-2006-5815)
+Security Fix (CVE-2006-5815, according to CVE, but vendor thinks differently)
 
 Index: src/main.c
 --- src/main.c.orig	2006-03-15 20:41:01 +0100
