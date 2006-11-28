@@ -135,7 +135,7 @@ AutoReqProv:  no
     prog proftpd = {
         version   = %{V_proftpd}
         url       = ftp://ftp.proftpd.org/distrib/source/
-        regex     = proftpd-(__VER__)\.tar\.bz2
+        regex     = proftpd-(\d+\.\d+\.\d+[a-z]?)\.tar\.bz2
     }
     prog proftpd:mod_exec = {
         version   = %{V_mod_exec}
