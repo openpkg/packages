@@ -16,3 +16,22 @@ Index: configure
  ac_cv_search_dlopen=no
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
+
+-----------------------------------------------------------------------------
+
+Security Fix
+http://lists.gnupg.org/pipermail/gnupg-announce/2006q4/000241.html
+
+Index: g10/openfile.c
+--- g10/openfile.c.orig	2006-07-31 16:00:19 +0200
++++ g10/openfile.c	2006-11-28 08:04:21 +0100
+@@ -144,8 +144,8 @@
+ 
+     s = _("Enter new filename");
+ 
+-    n = strlen(s) + namelen + 10;
+     defname = name && namelen? make_printable_string( name, namelen, 0): NULL;
++    n = strlen(s) + (defname ? strlen(defname) : 0) + 10;
+     prompt = xmalloc(n);
+     if( defname )
+ 	sprintf(prompt, "%s [%s]: ", s, defname );

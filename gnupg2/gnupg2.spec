@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        PGP
 License:      GPL
 Version:      2.0.0
-Release:      20061116
+Release:      20061128
 
 #   package options
 %option       with_curl  yes
