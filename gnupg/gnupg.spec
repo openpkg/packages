@@ -33,7 +33,7 @@ Class:        BASE
 Group:        PGP
 License:      GPL
 Version:      1.4.5
-Release:      20061128
+Release:      20061129
 
 #   package options
 %option       with_curl  no
@@ -75,7 +75,7 @@ AutoReqProv:  no
     prog gnupg = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
-        regex     = gnupg-(__VER__)\.tar\.gz
+        regex     = gnupg-(1\.__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
