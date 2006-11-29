@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MLdonkey/GPL
-Version:      2.8.1
-Release:      20061022
+Version:      2.8.2
+Release:      20061129
 
 #   package options
-%option       with_gui  yes
+%option       with_gui  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mldonkey/mldonkey-%{version}.tar.bz2
