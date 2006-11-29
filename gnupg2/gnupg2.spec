@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      2.0.0
-Release:      20061128
+Version:      2.0.1
+Release:      20061129
 
 #   package options
 %option       with_curl  yes
@@ -75,7 +75,7 @@ AutoReqProv:  no
     prog gnupg2 = {
         version   = %{version}
         url       = ftp://ftp.gnupg.org/gcrypt/gnupg/
-        regex     = gnupg-(__VER__)\.tar\.gz
+        regex     = gnupg-(2\.__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
@@ -107,6 +107,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gnupg2 \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
         --with-readline=%{l_prefix} \
