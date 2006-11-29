@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_base  2.2.0
-%define       V_patch 16
+%define       V_base  2.2.1
+%define       V_patch 0
 
 #   package information
 Name:         mpfr
@@ -37,26 +37,10 @@ Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20061119
+Release:      20061129
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
-Patch1:       http://www.mpfr.org/mpfr-current/patch01
-Patch2:       http://www.mpfr.org/mpfr-current/patch02
-Patch3:       http://www.mpfr.org/mpfr-current/patch03
-Patch4:       http://www.mpfr.org/mpfr-current/patch04
-Patch5:       http://www.mpfr.org/mpfr-current/patch05
-Patch6:       http://www.mpfr.org/mpfr-current/patch06
-Patch7:       http://www.mpfr.org/mpfr-current/patch07
-Patch8:       http://www.mpfr.org/mpfr-current/patch08
-Patch9:       http://www.mpfr.org/mpfr-current/patch09
-Patch10:      http://www.mpfr.org/mpfr-current/patch10
-Patch11:      http://www.mpfr.org/mpfr-current/patch11
-Patch12:      http://www.mpfr.org/mpfr-current/patch12
-Patch13:      http://www.mpfr.org/mpfr-current/patch13
-Patch14:      http://www.mpfr.org/mpfr-current/patch14
-Patch15:      http://www.mpfr.org/mpfr-current/patch15
-Patch16:      http://www.mpfr.org/mpfr-current/patch16
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,7 +76,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mpfr-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 
 %build
     CC="%{l_cc}" \
