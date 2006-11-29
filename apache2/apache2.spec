@@ -26,7 +26,7 @@
 
 #   package version
 %define       V_apache       2.2.3
-%define       V_mod_perl     2.0.2
+%define       V_mod_perl     2.0.3
 
 #   package information
 Name:         apache2
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061013
+Release:      20061129
 
 #   package options (generic)
 %option       with_mpm                  prefork
