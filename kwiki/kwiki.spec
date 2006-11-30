@@ -101,7 +101,7 @@
 %define       V_kwiki_footnote              0.01
 %define       V_kwiki_raw                   0.02
 %define       V_kwiki_trackback             0.01
-%define       V_kwiki_typekey               0.07
+%define       V_kwiki_typekey               0.08
 %define       V_kwiki_keywords              0.14
 %define       V_kwiki_blog                  0.10
 %define       V_kwiki_listpages             0.11
@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20061013
+Release:      20061130
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
