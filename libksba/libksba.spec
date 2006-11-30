@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.0.0
-Release:      20061115
+Version:      1.0.1
+Release:      20061130
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libksba/libksba-%{version}.tar.bz2
@@ -69,6 +69,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --with-gpg-error-prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags -O}
