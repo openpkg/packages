@@ -22,9 +22,9 @@ Index: Crypt-SSLeay-0.51/SSLeay.xs
  	       bNotFirstTime = 1;
          }
  
-Index: IO-Socket-SSL-1.01/SSL.pm
---- IO-Socket-SSL-1.01/SSL.pm.orig	2006-07-17 17:01:06 +0200
-+++ IO-Socket-SSL-1.01/SSL.pm	2006-07-18 08:30:06 +0200
+Index: IO-Socket-SSL-1.02/SSL.pm
+--- IO-Socket-SSL-1.02/SSL.pm.orig	2006-07-17 17:01:06 +0200
++++ IO-Socket-SSL-1.02/SSL.pm	2006-07-18 08:30:06 +0200
 @@ -343,10 +343,7 @@
  
  sub read {
