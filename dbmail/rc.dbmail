@@ -81,12 +81,12 @@
 %hourly -u @l_susr@
     rcService dbmail enable yes || exit 0
     rcService dbmail active no  && exit 0
-    %{l_prefix}/sbin/dbmail-util -l 1h -qq
+    @l_prefix@/sbin/dbmail-util -l 1h -qq
 
 %daily -u @l_susr@
     rcService dbmail enable yes || exit 0
     rcService dbmail active no  && exit 0
-    %{l_prefix}/sbin/dbmail-util -ay
+    @l_prefix@/sbin/dbmail-util -aqy
     for tag in $dbmail_log_tags; do
         if [ -f $dbmail_logdir/dbmail-$tag.log ]; then
             shtool rotate -f \
