@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.2.1
-Release:      20061020
+Version:      4.2.2
+Release:      20061201
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
@@ -99,7 +99,7 @@ AutoReqProv:  no
         -lfreetype -lexpat -liconv
 
     #   make components
-    %{l_make} %{l_mflags -O} MAKE="%{l_make} %{l_mflags -O}"
+    %{l_make} %{l_mflags} MAKE="%{l_make} %{l_mflags}"
 
 %install
     rm -rf $RPM_BUILD_ROOT
