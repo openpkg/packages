@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Private-Use
-Version:      4.6.6
-Release:      20061013
+Version:      4.6.7
+Release:      20061201
 
 #   list of sources
 Source0:      ftp://ftp.f-prot.com/pub/bsd/fp-freebsd-ws-%{version}.tar.gz
