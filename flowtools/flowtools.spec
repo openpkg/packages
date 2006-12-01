@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_flowtools   0.68
-%define       V_flowextract 2.5
+%define       V_flowextract 2.61
 %define       V_cflow       1.053
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20061013
+Release:      20061201
 
 #   package options
 %option       with_fsl   yes
@@ -48,7 +48,7 @@ Release:      20061013
 
 #   list of sources
 Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
-Source1:      http://security.uchicago.edu/tools/net-forensics/files/flowextract-%{V_flowextract}.cpio.gz
+Source1:      http://security.uchicago.edu/tools/net-forensics/files/flow-extract-%{V_flowextract}.tar.gz
 Source2:      http://net.doit.wisc.edu/~plonka/Cflow/Cflow-%{V_cflow}.tar.gz
 Source3:      rc.flowtools
 Source4:      fsl.flowtools
@@ -57,7 +57,7 @@ Patch0:       flowtools.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, cpio, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, bison
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -99,7 +99,7 @@ AutoReqProv:  no
     prog flowtools:flowextract = {
         version   = %{V_flowextract}
         url       = http://security.uchicago.edu/tools/net-forensics/
-        regex     = flowextract-(__VER__)\.cpio\.gz
+        regex     = flow-extract-(__VER__)\.tar\.gz
     }
     prog flowtools:Cflow = {
         version   = %{V_cflow}
@@ -109,7 +109,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %{l_gzip} -d -c %{SOURCE1} | %{l_prefix}/bin/cpio -idmu
+    %setup -q -D -T -a 1
     %setup -q -D -T -a 2
     %patch -p0
 
@@ -151,7 +151,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   build flow-extract addon
-    ( cd flowextract-%{V_flowextract}
+    ( cd flow-extract
       INCLUDES="-I../flow-tools-%{V_flowtools}/lib %{l_cppflags}"
       LIBS="-L../flow-tools-%{V_flowtools}/lib %{l_ldflags} -lft -lz"
       case "%{l_platform -t}" in
@@ -184,7 +184,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install flow-extract addon
-    ( cd flowextract-%{V_flowextract}
+    ( cd flow-extract
       %{l_shtool} install -c -s -m 755 \
           flow-extract $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
