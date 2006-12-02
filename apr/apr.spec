@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      Apache
-Version:      1.2.7
-Release:      20061013
+Version:      1.2.8
+Release:      20061202
 
 #   package options
 %option       with_threads  no
@@ -41,7 +41,6 @@ Release:      20061013
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
 Source1:      http://www.apache.org/dist/apr/apr-util-%{version}.tar.gz
-Patch0:       apr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,7 +73,6 @@ Conflicts:    apache2
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
-    %patch -p0
 
 %build
     ( cd apr-%{version}
