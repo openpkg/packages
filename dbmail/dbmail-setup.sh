@@ -8,6 +8,7 @@ db_type="@db_type@"
 db_script="@l_prefix@/share/dbmail/dbmail-setup.sql"
 
 #   determine database details
+#   FIXME: bail out if extracted values are empty or don't make sense
 db_dir="@l_prefix@/var/dbmail/db"
 db_name=`grep "^db"   @l_prefix@/etc/dbmail/dbmail.conf | sed -e 's;^[^=]*= *;;'`
 db_user=`grep "^user" @l_prefix@/etc/dbmail/dbmail.conf | sed -e 's;^[^=]*= *;;'`

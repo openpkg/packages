@@ -22,6 +22,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: cs:  MySQL backend support broken cause of conflicting
+#               symbol 'list_length' in libmysqlclient and libgmime
+
 #   package component versions
 %define       V_major     2.2
 %define       V_minor     1
@@ -37,7 +40,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061201
+Release:      20061203
 
 #   package options
 %option       with_fsl    yes
@@ -62,8 +65,8 @@ Patch0:       dbmail.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20060823, MTA
 BuildPreReq:  libiconv, gettext, gc, glib2, gmime
 PreReq:       libiconv, gettext, gc, glib2, gmime
 %if "%{with_fsl}" == "yes"
@@ -95,9 +98,9 @@ AutoReqProv:  no
 
 %description
     DBMail is a collection of programs that enables Email to be
-    stored in and retrieved from a RDBMS. Currently SQLite, MySQL and
-    PostgreSQL can be used as the RDBMS db. Advantages of dbmail
-    are in the areas of scalability, manageability, speed, security and
+    stored in and retrieved from a RDBMS. Currently SQLite, MySQL
+    and PostgreSQL can be used as RDBMS. Advantages of DBMail are
+    in the areas of scalability, manageability, speed, security and
     flexibility.
 
 %track
@@ -117,6 +120,9 @@ AutoReqProv:  no
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
     export LIBS="%{l_fsl_libs}"
+%if "%{with_pgsql}" == "yes"
+    LIBS="$LIBS -lssl -lcrypto"
+%endif
 %if "%{with_ldap}" == "yes"
     LIBS="$LIBS -llber -lssl -lcrypto"
 %endif
@@ -206,6 +212,7 @@ AutoReqProv:  no
 
     #   install default configuration file
     %{l_shtool} install%{l_nil} -c -m 600 %{l_value -s -a} \
+        -e 's;[ 	]*$;;' \
         -e "s;^\\(driver[^=]*=\\).*$;\\1 $db_type;" \
 %if "%{with_ldap}" == "yes"
         -e 's;^\(authdriver[^=]*=\).*$;\1 ldap;' \
@@ -262,7 +269,11 @@ AutoReqProv:  no
         $RPM_INSTALL_PREFIX/sbin/dbmail-setup install
 %endif
         #   display final hints on initial installation
-        ( echo "To complete this installation of DBMail,"
+        ( echo "First, please adjust the configuration file"
+          echo "    $RPM_INSTALL_PREFIX/etc/dbmail/dbmail.conf"
+          echo "especially in terms of database configuration because"
+          echo "those settings are relevant to the dbmail-setup utility."
+          echo "To complete this installation of DBMail,"
 %if "%{with_sqlite}" != "yes"
 %if "%{with_mysql}" == "yes"
           echo "after starting your MySQL RDBMS with"
