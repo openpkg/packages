@@ -25,18 +25,18 @@
 #   package information
 Name:         offlineimap
 Summary:      Offline IMAP Client
-URL:          http://gopher.quux.org:70/devel/offlineimap
+URL:          http://software.complete.org/offlineimap
 Vendor:       John Goerzen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.0.12
-Release:      20061013
+Version:      4.0.16
+Release:      20061203
 
 #   list of sources
-Source0:      http://gopher.quux.org:70/devel/offlineimap/offlineimap_%{version}.tar.gz
+Source0:      http://software.complete.org/offlineimap/static/download_area/%{version}/offlineimap_%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog offlineimap = {
         version   = %{version}
-        url       = http://gopher.quux.org:70/devel/offlineimap
+        url       = http://software.complete.org/offlineimap/downloads
         regex     = offlineimap_(__VER__)\.tar\.gz
     }
 
