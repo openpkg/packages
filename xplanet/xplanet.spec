@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.94
-Release:      20061013
+Version:      1.2.0
+Release:      20061203
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/xplanet/xplanet-nomap-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/xplanet/xplanet-%{version}.tar.gz
 Source1:      http://www.zewall.com/globe/earthmap2k.jpg
 
 #   build information
@@ -50,16 +50,16 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Xplanet was inspired by Xearth, which renders an image of the earth into
-    the X root window. Azimuthal, Mercator, Mollweide, orthographic, or
-    rectangular projections can be shown. The other planets and some
-    satellites may also be displayed.
+    Xplanet was inspired by Xearth, which renders an image of the
+    earth into the X root window. Azimuthal, Mercator, Mollweide,
+    orthographic, or rectangular projections can be shown. The other
+    planets and some satellites may also be displayed.
 
 %track
     prog xplanet = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/xplanet/
-        regex     = xplanet-nomap-(__VER__)\.tar\.gz
+        regex     = xplanet-(__VER__)\.tar\.gz
     }
 
 %prep
