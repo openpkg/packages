@@ -42,7 +42,7 @@
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
 %define       V_xml_gdome               0.86
-%define       V_xml_libxml              1.62
+%define       V_xml_libxml              1.62001
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.00
 %define       V_xml_libxml_perl         0.08
@@ -93,7 +93,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061124
+Release:      20061203
 
 #   package options
 %option       with_libxml            no
@@ -331,12 +331,12 @@ AutoReqProv:  no
     }
     prog perl-xml:XML-LibXML = {
         version   = %{V_xml_libxml}
-        url       = http://www.cpan.org/authors/id/P/PH/PHISH/
+        url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-LibXML-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Common = {
         version   = %{V_xml_libxml_common}
-        url       = http://www.cpan.org/authors/id/P/PH/PHISH/
+        url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-LibXML-Common-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Iterator = {
@@ -351,7 +351,7 @@ AutoReqProv:  no
     }
     prog perl-xml:XML-LibXSLT = {
         version   = %{V_xml_libxslt}
-        url       = http://www.cpan.org/authors/id/M/MS/MSERGEANT/
+        url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-LibXSLT-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-NamespaceSupport = {
