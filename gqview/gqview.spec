@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      2.0.3
-Release:      20061105
+Version:      2.0.4
+Release:      20061203
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/gqview/gqview-%{version}.tar.gz
