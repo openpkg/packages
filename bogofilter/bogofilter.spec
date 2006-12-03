@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      1.1.2
+Version:      1.1.3
 Release:      20061203
 
 #   list of sources
