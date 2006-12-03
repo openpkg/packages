@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061203
 
 #   package options
 %option       with_perl  no

@@ -86,3 +86,22 @@ Index: gmime/gmime-gpg-context.c
  #include <sys/ioctl.h>
  #include <sys/stat.h>
  #include <sys/wait.h>
+Index: util/list.h
+--- util/list.h.orig	2006-06-21 22:07:53 +0200
++++ util/list.h	2006-12-03 22:18:58 +0100
+@@ -25,6 +25,15 @@
+ 
+ #include <string.h>
+ 
++#define list_init         gmime_list_init
++#define list_is_empty     gmime_list_is_empty
++#define list_length       gmime_list_length
++#define list_unlink_head  gmime_list_unlink_head
++#define list_unlink_tail  gmime_list_unlink_tail
++#define list_prepend_node gmime_list_prepend_node
++#define list_append_node  gmime_list_append_node
++#define list_node_unlink  gmime_list_node_unlink
++
+ G_BEGIN_DECLS
+ 
+ typedef struct _ListNode {
