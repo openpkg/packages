@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.16b
-Release:      20061013
+Version:      1.16
+Release:      20061204
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
