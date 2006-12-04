@@ -22,20 +22,3 @@ Index: ext/dbm/extconf.rb
      db_check(dblib) and break
    end
  end
-
------------------------------------------------------------------------------
-
-Security Fix (CVE-2006-5467)
-
-Index: lib/cgi.rb
---- lib/cgi.rb.orig	2006-08-22 11:38:19 +0200
-+++ lib/cgi.rb	2006-11-04 14:11:46 +0100
-@@ -1018,7 +1018,7 @@
-               else
-                 stdinput.read(content_length)
-               end
--          if c.nil?
-+          if c.nil? || c.empty?
-             raise EOFError, "bad content body"
-           end
-           buf.concat(c)

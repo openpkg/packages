@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_dst   1.8.5-p2
+%define       V_opkg  1.8.5p2
+
 #   package information
 Name:         ruby
 Summary:      The Ruby Scripting Language
@@ -32,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      1.8.5
-Release:      20061104
+Version:      %{V_opkg}
+Release:      20061204
 
 #   list of sources
-Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{version}.tar.gz
+Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dst}.tar.gz
 Patch0:       ruby.patch
 
 #   build information
@@ -55,13 +59,13 @@ AutoReqProv:  no
 
 %track
     prog ruby = {
-        version   = %{version}
+        version   = %{V_dst}
         url       = ftp://ftp.ruby-lang.org/pub/ruby/
         regex     = ruby-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n ruby-%{V_dst}
     %patch -p0
 
 %build
