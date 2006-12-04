@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061203
+Release:      20061204
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -211,7 +211,7 @@ Source15:     ftp://ftp.freeradius.org/pub/radius/mod_auth_radius-%{V_mod_auth_r
 Source16:     http://switch.dl.sourceforge.net/modauthmysql/mod_auth_mysql-%{V_mod_auth_mysql}.tar.gz
 Source17:     http://www.suphp.org/download/suphp-%{V_suphp}.tar.gz
 Source18:     http://www.modsecurity.org/download/modsecurity-apache_%{V_mod_security}.tar.gz
-Source19:     http://www.nuclearelephant.com/projects/mod_evasive/mod_evasive_%{V_mod_evasive}.tar.gz
+Source19:     http://www.zdziarski.com/projects/mod_evasive/mod_evasive_%{V_mod_evasive}.tar.gz
 Source20:     http://www.sharemation.com/~dmcmahon/unix_all.tgz
 Source21:     http://www.hardened-php.net/suhosin/_media/suhosin-%{V_mod_php_suhosin_e}.tgz
 Source22:     apache.conf
@@ -517,7 +517,7 @@ AutoReqProv:  no
     }
     prog apache:mod_evasive = {
         version   = %{V_mod_evasive}
-        url       = http://www.nuclearelephant.com/projects/mod_evasive/
+        url       = http://www.zdziarski.com/projects/mod_evasive/
         regex     = mod_evasive[._-](__VER__)\.tar\.gz
     }
 
