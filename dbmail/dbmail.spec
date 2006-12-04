@@ -22,9 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: cs:  MySQL backend support broken cause of conflicting
-#               symbol 'list_length' in libmysqlclient and libgmime
-
 #   package component versions
 %define       V_major     2.2
 %define       V_minor     1
@@ -40,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061203
+Release:      20061204
 
 #   package options
 %option       with_fsl    yes
