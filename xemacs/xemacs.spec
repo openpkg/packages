@@ -37,15 +37,15 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20061013
+Release:      20061204
 
 #   package options
 %option       with_gtk      yes
 %option       with_sumo     yes
 
 #   list of sources
-Source0:      ftp://ftp.xemacs.org/pub/xemacs/stable/xemacs-%{V_xemacs}.tar.gz
-Source1:      ftp://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar.gz
+Source0:      http://ftp.xemacs.org/pub/xemacs/stable/xemacs-%{V_xemacs}.tar.gz
+Source1:      http://ftp.xemacs.org/pub/xemacs/packages/xemacs-sumo-%{V_sumo}.tar.gz
 Patch0:       xemacs.patch
 
 #   build information
@@ -74,12 +74,12 @@ AutoReqProv:  no
 %track
     prog xemacs = {
         version   = %{V_xemacs}
-        url       = ftp://ftp.xemacs.org/pub/xemacs/stable/
+        url       = http://ftp.xemacs.org/pub/xemacs/stable/
         regex     = xemacs-(__VER__)\.tar\.gz
     }
     prog xemacs:sumo = {
         version   = %{V_sumo}
-        url       = ftp://ftp.xemacs.org/pub/xemacs/packages/
+        url       = http://ftp.xemacs.org/pub/xemacs/packages/
         regex     = xemacs-sumo-([\d-]+)\.tar\.bz2
     }
 
