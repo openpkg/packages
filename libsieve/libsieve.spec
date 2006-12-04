@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      LGPL/MIT
 Version:      2.2.3
-Release:      20061202
+Release:      20061204
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/libsieve/libsieve-%{version}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    #   configure library library
+    #   configure library
     cd src
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
