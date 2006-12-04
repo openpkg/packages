@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      BSD
-Version:      1.2
-Release:      20061016
+Version:      1.2a
+Release:      20061204
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{version}.tar.gz
