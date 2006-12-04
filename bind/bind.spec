@@ -37,7 +37,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20061104
+Release:      20061204
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ BuildPreReq:  openssl
 PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    bind8, powerdns
+Conflicts:    powerdns
 
 %description
     Berkeley Internet Name Domain (BIND) is an implementation of
@@ -72,9 +72,9 @@ Conflicts:    bind8, powerdns
     prog bind = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/bind9/
-        regex     = (\d+\.\d+\.\d+(-P\d+)?)
+        regex     = (\d+\.\d+\.\d+(?:-P\d+)?)
         url       = ftp://ftp.isc.org/isc/bind9/__NEWVER__/
-        regex     = bind-(__VER__)\.tar\.gz
+        regex     = bind-(\d+\.\d+\.\d+(?:-P\d+)?)\.tar\.gz
     }
 
 %prep
