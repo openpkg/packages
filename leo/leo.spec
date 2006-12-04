@@ -25,7 +25,7 @@
 #   package information
 Name:         leo
 Summary:      Command-line Interface to LEO Online-Dictionary
-URL:          ftp://ftp.daemon.de/scip/Scripts/
+URL:          http://www.daemon.de/ScriptsLeo
 Vendor:       Thomas Linden
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog leo = {
         version   = %{version}
-        url       = ftp://ftp.daemon.de/scip/Scripts/
+        url       = http://www.daemon.de/ScriptsLeo
         regex     = leo-(__VER__)\.tar\.gz
     }
 
