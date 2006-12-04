@@ -23,12 +23,12 @@
 ##
 
 #   package version
-%define       V_dist   2.7.1
+%define       V_dist   2.7.9a
 %define       V_subdir 2.7
 
 #   package information
 Name:         gsoap
-Summary:      Generator Tools for Web Service and Client in C and C++
+Summary:      C/C++ Generator for SOAP Client/Server
 URL:          http://gsoap2.sourceforge.net/
 Vendor:       Robert A. van Engelen
 Packager:     OpenPKG Foundation e.V.
@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20061013
+Release:      20061204
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
+Patch0:       gsoap.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,11 +63,12 @@ AutoReqProv:  no
     prog gsoap = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/gsoap2/
-        regex     = gsoap-(__VER__)\.tar\.gz
+        regex     = gsoap_(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n gsoap-%{V_subdir}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
