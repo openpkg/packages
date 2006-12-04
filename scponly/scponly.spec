@@ -25,7 +25,7 @@
 #   package information
 Name:         scponly
 Summary:      Secure Shell (SSH) Wrapper for SCP/SFTP Access Only
-URL:          http://www.sublimation.org/scponly/
+URL:          http://sublimation.org/scponly/
 Vendor:       Joe Boyle
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,14 +33,14 @@ Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20061013
+Release:      20061204
 
 #   package options
 %option       with_fsl     yes
 %option       with_chroot  no
 
 #   list of sources
-Source0:      http://www.sublimation.org/scponly/scponly-%{version}.tgz
+Source0:      http://sublimation.org/scponly/scponly-%{version}.tgz
 Source1:      rc.scponly
 Source2:      fsl.scponly
 
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog scponly = {
         version   = %{version}
-        url       = http://www.sublimation.org/scponly/
+        url       = http://sublimation.org/scponly/wiki/index.php/Download
         regex     = scponly-(__VER__)\.tgz
     }
 
