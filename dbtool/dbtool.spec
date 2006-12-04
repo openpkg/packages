@@ -25,7 +25,7 @@
 #   package information
 Name:         dbtool
 Summary:      Command Line Tool for GDBM
-URL:          http://www.daemon.de/en/software/dbtool/
+URL:          http://www.daemon.de/DBTOOL
 Vendor:       Thomas Linden
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,7 +33,10 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      1.6
-Release:      20061013
+Release:      20061204
+
+#   package option
+%option       with_db  no
 
 #   list of sources
 Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz
@@ -44,8 +47,15 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  pcre, gdbm
-PreReq:       pcre, gdbm
+BuildPreReq:  pcre
+PreReq:       pcre
+%if "%{with_db}" == "yes"
+BuildPreReq:  db, db::with_cxx = yes
+PreReq:       db, db::with_cxx = yes
+%else
+BuildPreReq:  gdbm
+PreReq:       gdbm
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,7 +70,7 @@ AutoReqProv:  no
 %track
     prog dbtool = {
         version   = %{version}
-        url       = ftp://ftp.daemon.de/scip/Apps/dbtool/
+        url       = http://www.daemon.de/DbtoolDownload
         regex     = dbtool-(__VER__)\.tar\.gz
     }
 
@@ -77,7 +87,12 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --without-berkeley
+%if "%{with_db}" == "yes"
+        --with-berkeley=%{l_prefix} \
+%else
+        --without-berkeley \
+%endif
+        --enable-static
     %{l_make} %{l_mflags -O}
 
 %install

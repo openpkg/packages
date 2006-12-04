@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2003-03-22 21:55:48 +0100
-+++ Makefile.in	2006-06-17 22:17:02 +0200
++++ Makefile.in	2006-12-04 19:28:59 +0100
 @@ -66,7 +66,7 @@
  dbtool_SOURCES = cipher.cc  config.cc  dbtool.cc  digest.cc  engine.cc  rijndael.cc
  man_MANS = dbtool.1
@@ -12,7 +12,7 @@ Index: Makefile.in
  CONFIG_CLEAN_FILES = 
 Index: cipher.h
 --- cipher.h.orig	2003-03-22 21:39:42 +0100
-+++ cipher.h	2006-06-17 22:16:22 +0200
++++ cipher.h	2006-12-04 19:28:59 +0100
 @@ -62,12 +62,12 @@
    MD5Digest dig;
    unsigned char key[32];
@@ -30,7 +30,7 @@ Index: cipher.h
  };
 Index: config.cc
 --- config.cc.orig	2003-03-22 21:36:41 +0100
-+++ config.cc	2006-06-17 22:15:51 +0200
++++ config.cc	2006-12-04 19:28:59 +0100
 @@ -55,7 +55,7 @@
  Config::Config() {
    /* konstructor */ 
@@ -42,7 +42,7 @@ Index: config.cc
      "\nUsage: " + pkg + " -d database [DirusSfwVhtRFpP] [-k key] [-v value]\n"
 Index: config.h
 --- config.h.orig	2003-03-22 21:37:59 +0100
-+++ config.h	2006-06-17 22:16:39 +0200
++++ config.h	2006-12-04 19:28:59 +0100
 @@ -71,7 +71,7 @@
  
   public:
@@ -54,7 +54,7 @@ Index: config.h
    string  filename, key, value, usage, token, phrase;
 Index: dbtool.cc
 --- dbtool.cc.orig	2003-03-22 21:38:20 +0100
-+++ dbtool.cc	2006-06-17 22:15:51 +0200
++++ dbtool.cc	2006-12-04 19:28:59 +0100
 @@ -129,7 +129,7 @@
  string readpass() {
    char *pass;
@@ -66,7 +66,7 @@ Index: dbtool.cc
      return pw;
 Index: dbtool.h
 --- dbtool.h.orig	2003-03-22 21:37:47 +0100
-+++ dbtool.h	2006-06-17 22:15:51 +0200
++++ dbtool.h	2006-12-04 19:28:59 +0100
 @@ -61,12 +61,12 @@
  #endif
  
@@ -84,3 +84,24 @@ Index: dbtool.h
  #endif
  
  #include <string>
+Index: engine.cc
+--- engine.cc.orig	2003-03-22 21:38:40 +0100
++++ engine.cc	2006-12-04 19:31:41 +0100
+@@ -81,7 +81,7 @@
+ 
+   if(config.force == 1) {
+ #ifdef HAVE_BERKELEY
+-    if ((err = db->open(config.filename.c_str(), NULL, DB_HASH, mode, FILEMODE)) != 0) {
++    if ((err = db->open(NULL, config.filename.c_str(), NULL, DB_HASH, mode, FILEMODE)) != 0) {
+       cerr << "Failed to open " + config.filename << "(" << strerror(err) << ")" << endl;
+       exit(1);
+     }
+@@ -98,7 +98,7 @@
+   }
+   else {
+ #ifdef HAVE_BERKELEY
+-    if ((err = db->open(config.filename.c_str(), NULL, DB_HASH, mode, FILEMODE)) != 0) {
++    if ((err = db->open(NULL, config.filename.c_str(), NULL, DB_HASH, mode, FILEMODE)) != 0) {
+       cerr << "Failed to open " + config.filename << "(" << strerror(err) << ")" << endl;
+       exit(1);
+     }
