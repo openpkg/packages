@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.18
-Release:      20061130
+Version:      1.19
+Release:      20061205
 
 #   package options
 %option       with_fsl  yes
@@ -113,7 +113,7 @@ AutoReqProv:  no
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/crossroads/*' \
-        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/crossroads/'
+        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/crossroads'
 
 %files -f files
 
