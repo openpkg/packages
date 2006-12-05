@@ -32,11 +32,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.41
-Release:      20061016
+Version:      0.42
+Release:      20061205
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
+Patch0:       gocr.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
