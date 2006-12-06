@@ -6,7 +6,7 @@
 20061206 enhance "openpkg release" robustness when config file defines same value repeatedly
 20061205 skip build of irrelevant parts of the GNU tar distribution
 20061129 upgrade to GNU gzip 1.3.6
-20061129 ajust wordings in package class hints according to current classification
+20061129 adjust wordings in package class hints according to current classification
 20061114 upgrade to openpkg-tools 1.1.1
 20061114 provide %{l_miniperl} and %{l_openssl} macros
 20061112 install zlib's zconf.h header as it is required by zlib.h
