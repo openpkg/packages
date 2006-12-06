@@ -25,7 +25,6 @@
 #   package version
 %define       V_proftpd         1.3.0a
 %define       V_mod_exec        0.9
-%define       V_mod_exec        0.9
 %define       V_mod_otp         0.9
 %define       V_mod_shaper      0.6.2
 %define       V_mod_sql_sqlite  0.1
