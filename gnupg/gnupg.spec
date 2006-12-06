@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        PGP
 License:      GPL
-Version:      1.4.5
-Release:      20061129
+Version:      1.4.6
+Release:      20061206
 
 #   package options
 %option       with_curl  no
@@ -43,7 +43,6 @@ Release:      20061129
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.gz
 Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
-Patch0:       gnupg.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,7 +79,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 %if "%{with_idea}" == "yes"
     %{l_gzip} -d -c %{SOURCE idea.c.gz} >cipher/idea.c
 %endif
