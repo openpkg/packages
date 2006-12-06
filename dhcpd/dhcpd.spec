@@ -33,7 +33,7 @@ Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
 Version:      3.0.5
-Release:      20061106
+Release:      20061206
 
 #   package options
 %option       with_fsl  yes
