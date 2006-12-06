@@ -74,8 +74,8 @@ elif [ -f "$prefix/etc/openpkg/release" ]; then
     tag=`(cat $prefix/etc/openpkg/release; echo "") | sed \
         -e 's;^;X;' \
         -e 's;^X *TAG *= *\([^ ][^ ]*\).*;\1;' \
-        -e '/^X/d' \
-        | sed -n '$p'`
+        -e '/^X/d' | \
+        sed -n -e '$p'`
 else
     tag=`$prefix/bin/openpkg rpm \
         -q --qf '%{VERSION}\n' openpkg | number_to_tag`
@@ -91,8 +91,8 @@ if [ -f "$prefix/etc/openpkg/release" ]; then
     url=`(cat $prefix/etc/openpkg/release; echo "") | sed \
         -e 's;^;X;' \
         -e 's;^X *URL *= *\([^ ][^ ]*\).*;\1;' \
-        -e '/^X/d' \
-        | sed -n '$p'`
+        -e '/^X/d' | \
+        sed -n -e '$p'`
 fi
 if [ ".$url" = . ]; then
     url="ftp://ftp.openpkg.org/*"
