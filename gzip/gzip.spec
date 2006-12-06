@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.3.6
-Release:      20061123
+Release:      20061206
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
