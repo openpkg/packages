@@ -29,6 +29,7 @@
 %define       V_mod_otp         0.9
 %define       V_mod_shaper      0.6.2
 %define       V_mod_sql_sqlite  0.1
+%define       V_mod_sql_odbc    0.3.1
 %define       V_mod_time        2.2.1
 %define       V_mod_vroot       0.7.2
 
@@ -53,6 +54,7 @@ Release:      20061206
 %option       with_mysql      no
 %option       with_pgsql      no
 %option       with_sqlite     no
+%option       with_odbc       no
 %option       with_ldap       no
 %option       with_skey       no
 %option       with_opie       no
@@ -68,12 +70,13 @@ Source1:      http://www.castaglia.net/proftpd/modules/proftpd-mod-exec-%{V_mod_
 Source2:      http://www.castaglia.net/proftpd/modules/proftpd-mod-otp-%{V_mod_otp}.tar.gz
 Source3:      http://www.castaglia.net/proftpd/modules/proftpd-mod-shaper-%{V_mod_shaper}.tar.gz
 Source4:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-sqlite-%{V_mod_sql_sqlite}.tar.gz
-Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
-Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
-Source7:      proftpd.conf
-Source8:      proftpd.msg.goaway
-Source9:      proftpd.msg.login
-Source10:     rc.proftpd
+Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-odbc-%{V_mod_sql_odbc}.tar.gz
+Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
+Source7:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
+Source8:      proftpd.conf
+Source9:      proftpd.msg.goaway
+Source10:     proftpd.msg.login
+Source11:     rc.proftpd
 Patch0:       proftpd.patch
 
 #   build information
@@ -98,6 +101,10 @@ PreReq:       postgresql, openssl
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite, sqlite::with_v2 = yes
 PreReq:       sqlite, sqlite::with_v2 = yes
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  ODBC
+PreReq:       ODBC
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
@@ -152,6 +159,11 @@ AutoReqProv:  no
         url       = http://www.castaglia.net/proftpd/
         regex     = proftpd-mod-sql-sqlite-(__VER__)\.tar\.gz
     }
+    prog proftpd:mod_sql_odbc = {
+        version   = %{V_mod_sql_odbc}
+        url       = http://www.castaglia.net/proftpd/
+        regex     = proftpd-mod-sql-odbc-(__VER__)\.tar\.gz
+    }
     prog proftpd:mod_time = {
         version   = %{V_mod_time}
         url       = http://www.castaglia.net/proftpd/
@@ -171,6 +183,7 @@ AutoReqProv:  no
     %setup -q -D -T -a 4
     %setup -q -D -T -a 5
     %setup -q -D -T -a 6
+    %setup -q -D -T -a 7
     %patch -p0
 
     %{l_shtool} subst \
@@ -222,9 +235,21 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   prepare mod_sql_odbc module
+%if "%{with_odbc}" == "yes"
+    ( cd mod_sql_odbc
+      if [ -f %{l_prefix}/etc/unixodbc/odbc.ini ]; then
+          ./configure --enable-unixodbc
+      else
+          ./configure --enable-iodbc
+      fi
+    ) || exit $?
+%endif
+
     #   prepare optional add-on modules
     cp mod_exec/mod_exec.c contrib/
     cp mod_sql_sqlite/mod_sql_sqlite.c contrib/
+    cp mod_sql_odbc/mod_sql_odbc.[ch] contrib/
     cp mod_time/mod_time.c contrib/
     cp mod_vroot/mod_vroot.c contrib/
 %if "%{with_ctrls}" == "yes"
@@ -259,7 +284,7 @@ AutoReqProv:  no
 %if "%{with_radius}" == "yes"
     MOD="$MOD:mod_radius"
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes" || "%{with_odbc}" == "yes"
     MOD="$MOD:mod_sql"
 %if "%{with_mysql}" == "yes"
     MOD="$MOD:mod_sql_mysql"
@@ -271,6 +296,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_sqlite}" == "yes"
     MOD="$MOD:mod_sql_sqlite"
+%endif
+%if "%{with_odbc}" == "yes"
+    MOD="$MOD:mod_sql_odbc"
 %endif
 %endif
 %if "%{with_ldap}" == "yes"
