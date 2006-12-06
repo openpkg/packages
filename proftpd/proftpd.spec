@@ -30,7 +30,7 @@
 %define       V_mod_shaper      0.6.2
 %define       V_mod_sql_sqlite  0.1
 %define       V_mod_time        2.2.1
-%define       V_mod_vroot       0.7.1
+%define       V_mod_vroot       0.7.2
 
 #   package information
 Name:         proftpd
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20061128
+Release:      20061206
 
 #   package options
 %option       with_ifsession  no
