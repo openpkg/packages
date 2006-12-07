@@ -33,7 +33,7 @@ Class:        BASE
 Group:        PGP
 License:      GPL
 Version:      1.4.6
-Release:      20061206
+Release:      20061207
 
 #   package options
 %option       with_curl  no
@@ -103,6 +103,8 @@ AutoReqProv:  no
     LIBS="$LIBS" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-zlib=%{l_prefix} \
         --with-bzip2=%{l_prefix} \
         --with-readline=%{l_prefix} \
