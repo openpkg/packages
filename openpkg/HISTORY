@@ -2,7 +2,7 @@
 2006
 ====
 
-20061206 **** RELEASE AS PART OF OPENPKG 2.20061206 ***
+20061207 upgrade to "openpkg" executable version 2.0.0-C
 20061206 apply the GNU Bash 3.2 upstream patches 001-005
 20061206 switch GNU gzip from pre-patched OpenPKG tarball to pristine upstream tarball plus OpenPKG "update" tarball
 20061206 enhance "openpkg release" robustness when config file defines same value repeatedly
