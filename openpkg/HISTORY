@@ -3,6 +3,7 @@
 ====
 
 20061207 **** RELEASE AS PART OF OPENPKG 2.20061207 ****
+20061207 remove obsolete references to openpkg-bugdb@openpkg.org and rt.openpkg.org
 20061207 fix incorrect double-import of OpenPGP keys by first fixating the RPM DB
 20061207 fix Solaris build issues with the newer GNU gzip 1.3.6
 20061207 upgrade to "openpkg" executable version 2.0.0-C
@@ -17,21 +18,21 @@
 20061112 install zlib's zconf.h header as it is required by zlib.h
 20061030 upgrade to cURL 7.16.0
 
-20061030 **** RELEASE AS PART OF OPENPKG 2.20061030 ***
+20061030 **** RELEASE AS PART OF OPENPKG 2.20061030 ****
 20061030 upgrade to openpkg-tools 1.1.0
 20061030 switch from a single OpenPGP key openpkg.pgp (.org) to three openpkg.{org,com,net}.pgp keys
 20061026 fix number of CPU detection in rpmtool to support recent FreeBSDs & NetBSDs
 
-20061024 **** RELEASE AS PART OF OPENPKG 2.20061024 ***
+20061024 **** RELEASE AS PART OF OPENPKG 2.20061024 ****
 20061024 try to workaround GNU tar build problems
 
-20061023 **** RELEASE AS PART OF OPENPKG 2.20061023 ***
+20061023 **** RELEASE AS PART OF OPENPKG 2.20061023 ****
 20061023 upgrade to openpkg-tools 1.0.1
 20061022 upgrade to openpkg-registry 1.0.1
 20061022 upgrade to GNU tar 1.16
 20061022 fix License header of "openpkg" package
 
-20061018 **** RELEASE AS PART OF OPENPKG 2.20061018 ***
+20061018 **** RELEASE AS PART OF OPENPKG 2.20061018 ****
 20061016 upgrade to openpkg-tools 1.0.0 with no functional change to 0.8.80
 20061008 upgrade to openpkg-registry 1.0.0 with no functional change to 0.7.2
 20061016 upgrade to openpkg-tools 0.8.80
@@ -48,7 +49,7 @@
 20060923 upgrade to GNU config 20060923
 20060923 upgrade to openpkg-tools 0.8.73
 
-20060913 **** RELEASE AS PART OF OPENPKG 2.20060913 ***
+20060913 **** RELEASE AS PART OF OPENPKG 2.20060913 ****
 20060913 if CWD is NO LONGER accessible, try to switch to home of target identity to prevent failures in e.g. GNU bash
 20060913 unpack source RPM package files as management user if called by super user ("openpkg rpm -Uvh *.src.rpm")
 20060913 do not rise privileges for "openpkg rc" when given --eval or --print options
@@ -59,21 +60,21 @@
 20060825 cleanup build procedure of Perl to allow it to build under RHEL4/amd64 (attempt 1)
 20060825 cleanup and bring up-to-date the source tree documentation
 
-20060824 **** RELEASE AS PART OF OPENPKG 2.20060824 ***
+20060824 **** RELEASE AS PART OF OPENPKG 2.20060824 ****
 20060823 upgrade to openpkg-tools 0.8.70
 20060823 create fallback/override directories with owner/group musr/mgrp
 20060823 make <prefix>/bin/openpkg "set-uid" for allowing it to downgrade/upgrade privileges automatically
 20060823 upgrade to openpkg-tools 0.8.69 (no longer uses "curl -q" in "openpkg build")
 20060823 fix "openpkg release" with workaround for Solaris sed(1) which ignores lines without trailing newlines
 
-20060818 **** RELEASE AS PART OF OPENPKG 2.20060818 ***
+20060818 **** RELEASE AS PART OF OPENPKG 2.20060818 ****
 20060818 upgrade to openpkg-tools 0.8.68
 20060818 try to workaround "grep -e" Autoconf issues on Solaris with OSSP uuid.
 
-20060815 **** RELEASE AS PART OF OPENPKG 2.20060815 ***
+20060815 **** RELEASE AS PART OF OPENPKG 2.20060815 ****
 20060815 upgrade to openpkg-tools 0.8.67 (finally allows "openpkg build" to really run under miniperl)
 
-20060812 **** RELEASE AS PART OF OPENPKG 2.20060812 ***
+20060812 **** RELEASE AS PART OF OPENPKG 2.20060812 ****
 20060811 let old "openpkg install" command use the "openpkg build" command
 20060811 replace "openpkg build" wrapper with a copy of the real "openpkg build" command
 20060808 make "openpkg uuid update" processing more robust by detecting empty UUID_REGISTRY
@@ -85,7 +86,7 @@
 20060801 upgrade to OSSP uuid 1.5.1
 20060728 upgrade to OSSP uuid 1.5.0
 
-20060726 **** RELEASE AS PART OF OPENPKG 2.20060726 ***
+20060726 **** RELEASE AS PART OF OPENPKG 2.20060726 ****
 20060725 upgrade to openpkg-registry 0.6.3 which comes with prerendered manual page
 20060725 upgrade to openpkg-registry 0.6.2 fixes broken URL rewriting code and
 20060725 upgrade to openpkg-registry 0.6.1 remove gpg-pubkey and similar improper data from preparation step
@@ -95,7 +96,7 @@
 20060625 align configure call of GNU make with the "make" package
 20060625 upgrade to cURL 7.15.4 by using the GREP=grep workaround.
 
-20060622 **** RELEASE AS PART OF OPENPKG 2.20060622 ***
+20060622 **** RELEASE AS PART OF OPENPKG 2.20060622 ****
 20060622 replace release tag fiddling in openpkg.boot with "openpkg release" functionality, too.
 20060622 do not rely on RPM's smartness to not expand "%x" when we actually meant "%%x"
 20060621 use new "openpkg release" for "openpkg install" and "openpkg build" commands
@@ -116,7 +117,7 @@
 20060513 major change: build and install OpenSSL 0.9.8b (for adding SSL support to cURL)
 20060513 major change: build and install Perl 5.8.8 miniperl (for building OpenSSL, rpmtool files, etc)
 
-20060512 **** RELEASE AS PART OF OPENPKG 2.5.2 ***
+20060512 **** RELEASE AS PART OF OPENPKG 2.5.2 ****
 20060512 upgrade to OpenPKG Registry 0.4.0
 20060512 add a bootstrap wrapper for "openpkg build" command similar to "openpkg install"
 20060512 fix "openpkg install" command under OpenPKG Registry world order by using RDF index files
@@ -143,13 +144,13 @@
 2005
 ====
 
-20051210 **** RELEASE AS PART OF OPENPKG 2.5.1 ***
+20051210 **** RELEASE AS PART OF OPENPKG 2.5.1 ****
 20051209 upgrade to GNU Bash 3.1 (excluded in 2.5.2)
 20051207 upgrade to cURL 7.15.1
 20051206 upgrade to OSSP uuid 1.3.2
 20051017 cleanup the source tree by removing trailing blanks from HISTORY
 
-20051016 **** RELEASE AS PART OF OPENPKG 2.5.0 ***
+20051016 **** RELEASE AS PART OF OPENPKG 2.5.0 ****
 20051016 adjust aux.prereq.sh for the official set of platforms in OpenPKG 2.5
 20051016 be pendantic and add /lib also to LD_LIBRARY_PATH under NetBSD & FreeBSD
 20051014 upgrade to cURL 7.15.0
@@ -175,18 +176,18 @@
 20050727 remove dependency to binutils tools size(1) and strip(1)
 20050727 added to rpmtool the detection for "number of CPUs" under AIX for "make -j"
 
-20050726 **** RELEASE AS PART OF OPENPKG 2.4.2 ***
+20050726 **** RELEASE AS PART OF OPENPKG 2.4.2 ****
 20050726 Cosmetics in "openpkg rpm --help" output
 20050726 Add %{l_ar} and %{l_ld} macros for easier bootstrapping
 20050724 "better" patch for GNU gzip, OpenPKG-SA-2005.009 (CAN-2005-1228)
 20050722 Upgraded to Zlib 1.2.3
 
-20050706 **** RELEASE AS PART OF OPENPKG 2.4.1 ***
+20050706 **** RELEASE AS PART OF OPENPKG 2.4.1 ****
 20050706 Fixed zlib security issue (OpenPKG-SA-2005.013, CAN-2005-2096)
 20050706 upgrade to latest version 20050606 of GNU config.* scripts
 20050706 upgrade to latest CVS snapshot of GNU shtool to correctly detect FreeBSD/amd64 on ix86+EM64T
 
-20050615 **** RELEASE AS PART OF OPENPKG 2.4.0 ***
+20050615 **** RELEASE AS PART OF OPENPKG 2.4.0 ****
 20050615 update the platform support list (aux.prereq.sh) for OpenPKG 2.4
 20050615 upgrade to GNU shtool 2.0.2 (fixing CAN-2005-1751 and CAN-2005-1759)
 20050613 part 4 of AIX port: cleanups and fixes for system hooks
@@ -207,7 +208,7 @@
 20050513 upgrade to latest version 20050513 of GNU config.* scripts
 20050405 upgrade to cURL 7.13.2
 
-20050323 **** RELEASE AS PART OF OPENPKG 2.3.1 ***
+20050323 **** RELEASE AS PART OF OPENPKG 2.3.1 ****
 20050323 give a more precise hint at the end of the .src.sh bootstrap procedure
 20050314 fix rc env processing: do not assign to the variable "_" (which is read-only in some shells like zsh)
 20050308 remove GNU gcc specific and unused stuff from <beecrypt/gnu.h>, because it breaks under non-GCC
@@ -216,7 +217,7 @@
 20050224 upgrade to GNU shtool 2.0.1
 20050224 update aux.prereq.sh for OpenPKG 2.3's list of platforms
 
-20050223 **** RELEASE AS PART OF OPENPKG 2.3.0 ***
+20050223 **** RELEASE AS PART OF OPENPKG 2.3.0 ****
 20050223 fix %clean procedure to correctly remove build area
 20050223 apply cURL 7.13.0 security fixes
 20050221 upgrade to ZLib 1.2.2 (excluded in 2.2.3)
@@ -242,7 +243,7 @@
 20041220 upgrade to cURL 7.12.3 (excluded in 2.2.3)
 20041220 add "tool override" support for Debian-based Ubuntu Linux distribution
 
-20041211 **** RELEASE AS PART OF OPENPKG 2.2.2 ***
+20041211 **** RELEASE AS PART OF OPENPKG 2.2.2 ****
 20041211 fix system start/stop transfer script for FreeBSD 5 (II)
 20041210 fix system start/stop transfer script for FreeBSD 5
 20041125 port RPM to NetBSD 2.0 (pre-release)
@@ -252,7 +253,7 @@
 20041118 fix rc(1) command processing for "%cmd -u foo" situations under umask 027 and similar
 20041008 port to MacOS X 10.3.6 by disabling assembly code in gzip
 
-20041004 **** RELEASE AS PART OF OPENPKG 2.2.1 ***
+20041004 **** RELEASE AS PART OF OPENPKG 2.2.1 ****
 20041104 apply GNU bash patch for brain-dead Linux platforms with broken WCONTINUE
 20041103 upgrade to OSSP uuid 1.1.0 (excluded in 2.2.1)
 20041024 synchronize GNU bash patches with OpenPKG "bash" package
@@ -260,7 +261,7 @@
 20041018 upgrade to OSSP uuid 1.0.4 (excluded in 2.2.1)
 20041015 upgrade to OSSP uuid 1.0.3 (excluded in 2.2.1)
 
-20041002 **** RELEASE AS PART OF OPENPKG 2.2.0 ***
+20041002 **** RELEASE AS PART OF OPENPKG 2.2.0 ****
 20041002 cleanup more shtool usages
 20040928 fix broken shtool usage introduced in 20040924
 20040924 remove the beecrypt C++ preprocessor configure test
@@ -270,10 +271,10 @@
 20040920 remove <prefix>/lib/openpkg/override directory and its files on deinstallation
 20040912 upgrade to OSSP uuid 1.0.2
 
-20040825 **** RELEASE AS PART OF OPENPKG 2.1.2 ***
+20040825 **** RELEASE AS PART OF OPENPKG 2.1.2 ****
 20040825 applied security bugfixes for ZLIB 1.2.1
 
-20040811 **** RELEASE AS PART OF OPENPKG 2.1.1 ***
+20040811 **** RELEASE AS PART OF OPENPKG 2.1.1 ****
 20040811 upgrade to cURL 7.12.1
 20040811 apply more fixes for GNU Bash 3.0
 20040810 fix uid/gid determination loops by not being confused by multiple query results
@@ -284,7 +285,7 @@
 20040721 fixed paths in manual pages
 20040716 upgrade to OSSP uuid 1.0.1
 
-20040712 **** RELEASE AS PART OF OPENPKG 2.1.0 ***
+20040712 **** RELEASE AS PART OF OPENPKG 2.1.0 ****
 20040712 make --prefix optional in aux.wrapsrc.sh and default to /openpkg
 20040712 let the --susr/--sgrp default to "root" only if --user/--group was specified
 20040712 emulate GNU libtool environment for bzip2 to make sure RPM picks it up before a vendor version
@@ -316,7 +317,7 @@
 20040510 fix GNU tar patch
 20040508 upgraded to GNU shtool 2.0b3
 
-20040507 **** RELEASE AS PART OF OPENPKG 2.0.3 ***
+20040507 **** RELEASE AS PART OF OPENPKG 2.0.3 ****
 20040507 synchronize aux.prereq.sh platform checks with official list as of OpenPKG 2.0
 20040507 fix disk space detection in aux.prereq.sh script
 20040506 finally remove <prefix>/bin/{rpm,rpm2cpio} wrappers in preparation to OpenPKG 2.1 (excluded in 2.0.3)
@@ -332,7 +333,7 @@
 20040421 add hack to "rpmtool cflags -O" processing because Tru64 doesn't know plain "-O" option (excluded in 2.0.3)
 20040421 POSIX compliance: replace "head -1" with "sed -e 'q'" and "tail -1" with "sed -n -e '$p'"
 
-20040418 **** RELEASE AS PART OF OPENPKG 2.0.2 ***
+20040418 **** RELEASE AS PART OF OPENPKG 2.0.2 ****
 20040418 port RPM to Tru64 5.1 (again) (excluded in 2.0.2)
 20040418 remove left-over object files from RPM distribution tarball before building
 20040418 use "openpkg lsync" consistently in lsync manual page (excluded in 2.0.2)
@@ -345,7 +346,7 @@
 20040407 upgraded to GNU shtool 2.0b2
 20040406 upgraded to GNU tar 1.13.94 (excluded in 2.0.2)
 
-20040405 **** RELEASE AS PART OF OPENPKG 2.0.1 ***
+20040405 **** RELEASE AS PART OF OPENPKG 2.0.1 ****
 20040405 fix "openpkg man" command for embedded POD manual page rendering
 20040403 fix tracking of GNU tar
 20040401 fix "openpkg install openpkg-tool" bootstrapping command
@@ -353,7 +354,7 @@
 20040320 upgrade to cURL 7.11.1 (excluded in 2.0.1)
 20040320 bump provide for 2.0.0-2.0.0
 
-20040224 **** RELEASE AS PART OF OPENPKG 2.0.0 ***
+20040224 **** RELEASE AS PART OF OPENPKG 2.0.0 ****
 20040224 use ~/.openpkg/warning instead of ~/.openpkg/timestamp for warning timestamp file
 20040223 change BeeCrypt building to use no assembly code at all
 20040223 use a more smart rpm/rpm2cpio execution wrapper warning
@@ -491,7 +492,7 @@
 20030805 trick cURL to skip some useless F77 autoconf checks to get it working under NetBSD again
 20030805 allow variables with other characters than A-Z (e.g. LD_LIBRARY_PATH) to be set in %env, too.
 
-20030802 **** RELEASE AS PART OF OPENPKG 1.3.0 ***
+20030802 **** RELEASE AS PART OF OPENPKG 1.3.0 ****
 20030730 add entry to /etc/shells only if /etc/shells already exists at all
 20030729 aux.wrap{src,bin}.sh: exit immediately if uudecode cannot be found
 20030729 rc: fixed processing of $openpkg_rc_def (requires pre-inclusion of rc.conf)
@@ -555,7 +556,7 @@
 20030130 fix rpmtool PATH fiddling
 20030128 fix typo
 
-20030121 **** RELEASE AS PART OF OPENPKG 1.2.0 ***
+20030121 **** RELEASE AS PART OF OPENPKG 1.2.0 ****
 20030114 upgrade to cURL 7.10.3
 20030113 make sure we stop on errors
 20030110 some vendor tar complain about setuid bits and other flags, but work fine
@@ -596,6 +597,6 @@
 20020829 fix for more modern SuSE
 20020826 also add sbin directory to $PATH
 
-20020826 **** RELEASE AS PART OF OPENPKG 1.1.0 ***
+20020826 **** RELEASE AS PART OF OPENPKG 1.1.0 ****
 ...
 

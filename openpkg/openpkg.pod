@@ -45,7 +45,6 @@ $ B<openpkg> B<man> I<cmd>
  http://www.openpkg.org/       web service
  http://cvs.openpkg.org/       repository service
  http://pgp.openpkg.org/       OpenPGP service
- http://rt.openpkg.org/        request tracking service
  ftp://ftp.openpkg.org/        download service
 
 =item Project Forums
@@ -54,7 +53,6 @@ $ B<openpkg> B<man> I<cmd>
  openpkg-announce@openpkg.org  project announcements
  openpkg-dev@openpkg.org       developer forum
  openpkg-users@openpkg.org     users forum
- openpkg-bugdb@openpkg.org     users forum
 
 =item Local Documentation
 
