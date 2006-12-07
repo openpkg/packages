@@ -1,9 +1,7 @@
-Security Fix
-
 Index: gzip.c
---- gzip.c.orig	2006-11-20 09:40:33 +0100
-+++ gzip.c	2006-12-06 12:02:25 +0100
-@@ -167,7 +167,7 @@
+--- gzip.c.orig	2006-12-07 07:58:13 +0100
++++ gzip.c	2006-12-07 16:43:35 +0100
+@@ -176,7 +176,7 @@
  DECLARE(uch, inbuf,  INBUFSIZ +INBUF_EXTRA);
  DECLARE(uch, outbuf, OUTBUFSIZ+OUTBUF_EXTRA);
  DECLARE(ush, d_buf,  DIST_BUFSIZE);
@@ -12,18 +10,9 @@ Index: gzip.c
  #ifndef MAXSEG_64K
      DECLARE(ush, tab_prefix, 1L<<BITS);
  #else
-
------------------------------------------------------------------------------
-
-Security Fixes 
-- OOB write        (CVE-2006-4335)
-- Buffer underflow (CVE-2006-4336)
-- Buffer overflow  (CVE-2006-4337)
-- Infinite loop    (CVE-2006-4338)
-
 Index: gzip.h
 --- gzip.h.orig	2006-11-20 09:40:33 +0100
-+++ gzip.h	2006-11-23 17:49:52 +0100
++++ gzip.h	2006-12-07 16:43:35 +0100
 @@ -220,6 +220,8 @@
  extern int to_stdout;      /* output to stdout (-c) */
  extern int save_orig_name; /* set if original name must be saved */
@@ -35,7 +24,7 @@ Index: gzip.h
  
 Index: unlzh.c
 --- unlzh.c.orig	2006-11-20 09:40:34 +0100
-+++ unlzh.c	2006-11-23 18:02:12 +0100
++++ unlzh.c	2006-12-07 16:43:35 +0100
 @@ -145,12 +145,17 @@
      unsigned i, k, len, ch, jutbits, avail, nextcode, mask;
  
@@ -165,7 +154,7 @@ Index: unlzh.c
      }
 Index: unpack.c
 --- unpack.c.orig	2006-11-20 09:40:34 +0100
-+++ unpack.c	2006-11-23 17:49:52 +0100
++++ unpack.c	2006-12-07 16:43:35 +0100
 @@ -26,7 +26,6 @@
  #include "gzip.h"
  #include "crypt.h"
