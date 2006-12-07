@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.9.4
-Release:      20061206
+Version:      0.9.5
+Release:      20061207
 
 #   list of sources
 Source0:      http://www.microbrew.org/tools/md5sha1sum/md5sha1sum-%{version}.tar.gz

@@ -44,18 +44,3 @@ Index: md5sum.c
  #include <sys/stat.h>
  
  #include "parseopts.h"
-@@ -161,11 +162,11 @@
-                    wrong */
- 
-                 hashsize = strlen(opts->hashes[i]);
--                if(strstr(argv[0], "sha1sum") && (hashsize != 40))
-+                if(strstr(argv[0], "sha1sum") && (hashsize != (SHA_DIGEST_LENGTH * 2)))
-                     fputs("Warning: Hash size is wrong, maybe you want to use 'md5sum'\n", stderr);
--                if(strstr(argv[0], "ripemd160sum") && (hashsize != 40))
-+                if(strstr(argv[0], "ripemd160sum") && (hashsize != (RIPEMD160_DIGEST_LENGTH * 2)))
-                     fputs("Warning: Hash size is wrong, maybe you want to use 'md5sum'\n", stderr);
--                if(!strstr(argv[0], "md5sum") && hashsize != 32)
-+                if(strstr(argv[0], "md5sum") && (hashsize != (MD5_DIGEST_LENGTH * 2)))
-                     fputs("Warning: Hash size is wrong, maybe you want to use 'sha1sum' or 'ripemd160sum'\n", stderr);
- 
-                 if(opts->vmode == VMODE_SILENT) {
