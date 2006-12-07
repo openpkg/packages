@@ -2,6 +2,7 @@
 2006
 ====
 
+20061207 fix Solaris build issues with the newer GNU gzip 1.3.6
 20061207 upgrade to "openpkg" executable version 2.0.0-C
 20061206 apply the GNU Bash 3.2 upstream patches 001-005
 20061206 switch GNU gzip from pre-patched OpenPKG tarball to pristine upstream tarball plus OpenPKG "update" tarball

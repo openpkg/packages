@@ -515,6 +515,7 @@ Provides:     OpenPKG
           Darwin/* ) echo "gzip_cv_assembler=no" >>config.cache ;;
       esac
       CC="${l_cc}" \
+      GREP="grep" \
       ./configure \
           --cache-file=./config.cache
       ${l_make} || exit $?
