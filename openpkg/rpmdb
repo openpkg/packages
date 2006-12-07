@@ -391,8 +391,8 @@ case "$mode" in
         db_init
         db_extend
         db_rebuild
-        db_operate
         db_fixate
+        db_operate
         ;;
 
     rebuild )
@@ -401,8 +401,8 @@ case "$mode" in
         db_extend
         db_reload
         db_rebuild
-        db_operate
         db_fixate
+        db_operate
         ;;
 
     cleanup )
@@ -410,15 +410,15 @@ case "$mode" in
         db_unbreak
         db_extend
         db_rebuild
-        db_operate
         db_fixate
+        db_operate
         ;;
 
     fixate )
         verbose 1 "FIXATING EXISTING RPM DATABASE ($dbpath)"
         db_extend
-        db_operate
         db_fixate
+        db_operate
         ;;
 
     list )
