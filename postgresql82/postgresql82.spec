@@ -22,7 +22,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: at least pgcluster patch still not ported to 8.2
+#   FIXME: rse: pgcluster patch still does not link correctly
 
 #   package versions
 %define       V_postgresql_base 8.2
@@ -32,8 +32,8 @@
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.1.5
-%define       V_pgcluster       1.5.0rc10
-%define       V_pgcluster_dir   1165
+%define       V_pgcluster       1.7.0rc1
+%define       V_pgcluster_dir   1186
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql_base}.%{V_postgresql_pl}
-Release:      20061202
+Release:      20061208
 
 #   package options
 %option       with_server       yes
