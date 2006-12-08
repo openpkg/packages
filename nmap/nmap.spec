@@ -25,18 +25,18 @@
 #   package information
 Name:         nmap
 Summary:      Network Mapping Tool
-URL:          http://www.insecure.org/nmap/
+URL:          http://insecure.org/nmap/
 Vendor:       Fyodor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      4.11
-Release:      20061013
+Version:      4.20
+Release:      20061208
 
 #   list of sources
-Source0:      http://www.insecure.org/nmap/dist/nmap-%{version}.tgz
+Source0:      http://insecure.org/nmap/dist/nmap-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog nmap = {
         version   = %{version}
-        url       = http://www.insecure.org/nmap/dist/
+        url       = http://insecure.org/nmap/dist/
         regex     = nmap-(\d+\.\d+)\.tgz
     }
 
