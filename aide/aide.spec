@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      0.12
-Release:      20061013
+Version:      0.13
+Release:      20061208
 
 #   package options
 %option       with_fsl  yes
@@ -75,6 +75,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_func_ustat=no"
+      echo "ac_cv_header_ustat_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -82,11 +85,13 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     GREP="grep" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/aide \
         --with-dbhmactype=sha1 \
-        --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy
+        --with-dbhmackey=T3BlblBLRyBNYWludGFpbmVy \
+        --disable-static
     %{l_make} %{l_mflags}
 
 %install
