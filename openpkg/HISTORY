@@ -2,6 +2,8 @@
 2006
 ====
 
+20061208 upgrade to GNU gzip 1.3.7
+
 20061207 **** RELEASE AS PART OF OPENPKG 2.20061207 ****
 20061207 remove obsolete references to openpkg-bugdb@openpkg.org and rt.openpkg.org
 20061207 fix incorrect double-import of OpenPGP keys by first fixating the RPM DB
