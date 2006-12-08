@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.701.0
-Release:      20061013
+Version:      1.900.0
+Release:      20061208
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
-Patch0:       jasper.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
     ( cd ..
       %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     ) || exit $?
-    %patch -p0
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
         -e 's;[ \t]*-I/usr/local/include;;g' \
