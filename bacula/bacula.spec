@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package component versions
-%define       V_bacula     1.39.30
-%define       V_doc        1.38.11
-
 #   package information
 Name:         bacula
 Summary:      Network Backup Tool
@@ -36,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      %{V_bacula}
+Version:      1.39.30
 Release:      20061210
 
 #   package options
@@ -57,10 +53,9 @@ Release:      20061210
 %endif
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/bacula/bacula-%{V_bacula}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/bacula/bacula-docs-%{V_doc}.tar.gz
-Source2:      rc.bacula
-Source3:      bexec.sh
+Source0:      http://switch.dl.sourceforge.net/bacula/bacula-%{version}.tar.gz
+Source1:      rc.bacula
+Source2:      bexec.sh
 Patch0:       bacula.patch
 
 #   build information
@@ -116,21 +111,15 @@ AutoReqProv:  no
 
 %track
     prog bacula = {
-        version   = %{V_bacula}
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/bacula/
         regex     = bacula-(\d+\.\d+\.\d+)\.tar\.gz
-    }
-    prog bacula:doc = {
-        version   = %{V_doc}
-        url       = http://prdownloads.sourceforge.net/bacula/
-        regex     = bacula-docs-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %setup -q -D -T -b 1
     %patch -p0
-    rm src/lib/tcpd.h
+    rm -f src/lib/tcpd.h
 
 %build
     #   delay generation of default passwords until installation, else
