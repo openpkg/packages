@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.3.2p2
-%define       V_dist  9.3.2-P2
+%define       V_opkg  9.3.3
+%define       V_dist  9.3.3
 
 #   package information
 Name:         bind
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20061204
+Release:      20061210
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
