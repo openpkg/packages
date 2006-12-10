@@ -42,7 +42,7 @@ Patch0:       gengen.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -86,7 +86,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%doc %{l_prefix}/share/gengen/gengen.html'
+        '%doc %{l_prefix}/share/gengen/*.html'
 
 %files -f files
 
