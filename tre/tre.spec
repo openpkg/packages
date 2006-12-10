@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      GPL
-Version:      0.7.4
-Release:      20061014
+Version:      0.7.5
+Release:      20061210
 
 #   package options
 %option       with_agrep  no
