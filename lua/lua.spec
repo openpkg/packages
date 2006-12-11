@@ -33,7 +33,10 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.1
-Release:      20061013
+Release:      20061211
+
+#   package options
+%option       with_readline  no
 
 #   list of sources
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
@@ -44,6 +47,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_readline}" == "yes"
+BuildPreReq:  readline, pkgconfig
+PreReq:       readline
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,9 +82,16 @@ AutoReqProv:  no
         *-freebsd* ) platform="bsd"     ;;
         *-sunos*   ) platform="solaris" ;;
     esac
+    export MYCFLAGS=""
+    export MYLIBS=""
+%if "%{with_readline}" == "yes"
+    MYCFLAGS="$MYCFLAGS -DLUA_USE_READLINE `pkg-config readline --cflags`"
+    MYLIBS="$MYLIBS `pkg-config readline --libs`"
+%endif
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        MYCFLAGS="%{l_cflags -O}" \
+        CC="%{l_cc} %{l_cflags -O}" \
+        MYCFLAGS="$MYCFLAGS" \
+        MYLIBS="$MYLIBS" \
         INSTALL_TOP="%{l_prefix}" \
         INSTALL_INC="\$(INSTALL_ROOT)/include/lua" \
         $platform
@@ -87,11 +101,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         INSTALL_TOP=$RPM_BUILD_ROOT%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/lua
     %{l_shtool} install -c -m 644 \
         doc/manual.html $RPM_BUILD_ROOT%{l_prefix}/share/lua/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/lua/manual.html'
 
 %files -f files
 
