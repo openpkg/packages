@@ -107,7 +107,7 @@ AutoReqProv:  no
         doc/manual.html $RPM_BUILD_ROOT%{l_prefix}/share/lua/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
-    libs="-lua"
+    libs="-llua"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -ldl" ;;
     esac
