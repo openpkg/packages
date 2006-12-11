@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_sshfp     1.1.1
-%define       V_dnspython 1.4.0
-
 #   package information
 Name:         sshfp
 Summary:      Secure Shell (SSH) FingerPrint (FP) DNS RR Generator
@@ -36,18 +32,17 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
-Version:      %{V_sshfp}
-Release:      20061013
+Version:      1.1.1
+Release:      20061211
 
 #   list of sources
-Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{V_sshfp}.tar.gz
-Source1:      http://www.dnspython.org/kits/stable/dnspython-%{V_dnspython}.tar.gz
+Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python
-PreReq:       OpenPKG, openpkg >= 20040130, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python, python-net
+PreReq:       OpenPKG, openpkg >= 20040130, python, python-net
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,19 +56,13 @@ AutoReqProv:  no
 
 %track
     prog sshfp = {
-        version   = %{V_sshfp}
+        version   = %{version}
         url       = ftp://ftp.xelerance.com/sshfp/
         regex     = sshfp-(__VER__)\.tar\.gz
-    }
-    prog sshfp:dnspython = {
-        version   = %{V_dnspython}
-        url       = http://www.dnspython.org/kits/stable/
-        regex     = dnspython-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %setup -q -D -T -a 1
 
 %build
 
@@ -85,9 +74,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/python;#!%{l_prefix}/bin/python;' \
         sshfp $RPM_BUILD_ROOT%{l_prefix}/bin/
-    ( cd dnspython-%{V_dnspython}
-      %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT
-    ) || exit $?
     %{l_shtool} install -c -m 644 \
         sshfp.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
