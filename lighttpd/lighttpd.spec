@@ -33,14 +33,16 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.13
-Release:      20061016
+Release:      20061211
 
 #   package options
 %option       with_fsl    yes
+%option       with_pcre   yes
+%option       with_bzip2  no
 %option       with_ipv6   no
 %option       with_mysql  no
-%option       with_pcre   yes
 %option       with_ssl    no
+%option       with_lua    no
 
 #   list of sources
 Source0:      http://www.lighttpd.net/download/lighttpd-%{version}.tar.gz
@@ -53,6 +55,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  zlib
+PreReq:       zlib
+%if "%{with_bzip2}" == "yes"
+BuildPreReq:  bzip2
+PreReq:       bzip2
+%endif
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.5.0
 PreReq:       fsl >= 1.5.0
@@ -68,6 +76,10 @@ PreReq:       pcre
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
+%endif
+%if "%{with_lua}" == "yes"
+BuildPreReq:  lua
+PreReq:       lua
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -97,9 +109,6 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    case "%{l_platform -t}" in
-        *-sunos* | *-freebsd* ) %{l_shtool} subst -e 's;-D_XOPEN_SOURCE=600;;' configure ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
@@ -124,6 +133,16 @@ AutoReqProv:  no
         --with-pcre \
 %else
         --without-pcre \
+%endif
+%if "%{with_bzip2}" == "yes"
+        --with-bzip2 \
+%else
+        --without-bzip2 \
+%endif
+%if "%{with_lua}" == "yes"
+        --with-lua \
+%else
+        --without-lua \
 %endif
 %if "%{with_ssl}" == "yes"
         --with-openssl=%{l_prefix}
