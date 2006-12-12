@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_pgfouine      0.7.1
-%define       V_pgfouine_dir  1142
+%define       V_pgfouine      0.7.2
+%define       V_pgfouine_dir  1191
 
 #   package information
 Name:         pgfouine
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_pgfouine}
-Release:      20061030
+Release:      20061212
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgfouine_dir}/pgfouine-%{V_pgfouine}.tar.gz
