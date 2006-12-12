@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.42
-Release:      20061205
+Version:      0.43
+Release:      20061212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/jocr/gocr-%{version}.tar.gz
