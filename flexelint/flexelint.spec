@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      Commercial
-Version:      8.00u
-Release:      20061013
+Version:      8.00v
+Release:      20061212
 
 #   list of sources
 Source0:      http://www.gimpel.com/::/flexelint-%{version}.tar.gz
