@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      2.7.1
-Release:      20061013
+Version:      2.8.0
+Release:      20061212
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
-Patch0:       wx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +65,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n wxGTK-%{version}
-    %patch -p0
 
 %build
     #   configure package
