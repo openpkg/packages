@@ -24,7 +24,7 @@
 
 #   package information
 Name:         xmake
-Summary:      Powerful project making make program
+Summary:      Powerful Project Making
 URL:          http://apollo.backplane.com/xmake/
 Vendor:       Matt Dillon
 Packager:     OpenPKG Foundation e.V.
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Building
 License:      no restrictions
 Version:      1.06
-Release:      20061013
+Release:      20061212
 
 #   list of sources
 Source0:      http://apollo.backplane.com/xmake/xmake-%{version}.tgz
