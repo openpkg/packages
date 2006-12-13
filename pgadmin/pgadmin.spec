@@ -33,18 +33,19 @@ Class:        EVAL
 Group:        Database
 License:      Artistic
 Version:      1.6.1
-Release:      20061201
+Release:      20061213
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
+Patch0:       pgadmin.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, wx >= 2.6.2-20051106, postgresql, openssl, libxml, libxslt
-PreReq:       X11, wx >= 2.6.2-20051106, postgresql, openssl, libxml, libxslt
+BuildPreReq:  X11, wx >= 2.8.0, postgresql, openssl, libxml, libxslt
+PreReq:       X11, wx >= 2.8.0, postgresql, openssl, libxml, libxslt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pgadmin3-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -74,6 +76,7 @@ AutoReqProv:  no
     LIBS="`wx-config --libs` `wx-config --libs stc ogl` -lpq -lssl -lcrypto -lcrypt `pkg-config gtk+-2.0 --static --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-wx-version=2.8 \
         --with-wx=%{l_prefix} \
         --with-wx-config=wx-config \
         --with-pgsql-include=%{l_prefix}/include/postgresql \
