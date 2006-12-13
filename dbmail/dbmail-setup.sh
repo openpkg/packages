@@ -1,6 +1,6 @@
 #!/bin/sh
 ##
-##  dbmail-setup.sh -- Sympa RDBMS Setup Utility
+##  dbmail-setup.sh -- DBMail RDBMS Setup Utility
 ##
 
 #   package configuration
