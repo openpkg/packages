@@ -42,7 +42,7 @@ Patch0:       steghide.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc3, gcc3::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libmcrypt, mhash, zlib, jpeg
 PreReq:       libmcrypt, mhash, zlib, jpeg
@@ -70,8 +70,8 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_prefix}/bin/gcc3" \
-    CXX="%{l_prefix}/bin/g++3" \
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
