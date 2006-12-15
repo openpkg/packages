@@ -42,7 +42,7 @@
 %define       V_net_imap_simple       1.14
 %define       V_net_bgp               0.08
 %define       V_net_pcap              0.14
-%define       V_net_radius            1.50
+%define       V_net_radius            1.51
 %define       V_net_ip                1.25
 %define       V_class_gomor_hash      0.22
 %define       V_net_packet            3.23
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061201
+Release:      20061216
 
 #   package options
 %option       with_curl   no
