@@ -103,7 +103,7 @@ AutoReqProv:  no
 %build
     cppflags=""
     case "%{l_platform -t}" in
-        amd64-freebsd* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;
+        amd64-* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;
     esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
