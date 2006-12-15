@@ -30,7 +30,7 @@
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.2.2
-%define       V_slony1_dir      1196
+%define       V_slony1_dir      1198
 %define       V_pgcluster       1.5.0rc10
 %define       V_pgcluster_dir   1165
 %define       V_mysqlcompat     1.0b3
