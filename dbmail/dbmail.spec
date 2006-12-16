@@ -285,8 +285,8 @@ AutoReqProv:  no
 %endif
           echo "Then hook DBMail into your particular MTA manually"
           echo "and add each of your users to DBMail with the commands:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-users -a <username> -w <password>"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-users -c <username> -s <user>@<domain>"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-users \\%{l_nil}"
+          echo "    -a <username> -w <password> -s <user>@<domain>"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
