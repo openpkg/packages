@@ -16,6 +16,8 @@
     dbmail_log_minsize="1M"
     dbmail_log_complevel="9"
     dbmail_log_tags="imapd lmtpd pop3d timsieved smtp sievecmd adduser maint misc output"
+    POP_type="dbmail"
+    POP_logfile="@l_prefix@/var/dbmail/log/dbmail-pop3.log"
 
 %common
     dbmail_logdir="@l_prefix@/var/dbmail/log"
