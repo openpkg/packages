@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_asterisk         1.2.13
+%define       V_asterisk         1.2.14
 %define       V_asterisk_addons  1.2.5
 %define       V_asterisk_sounds  1.2.1
 %define       V_app_conference   20051216
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20061022
+Release:      20061216
 
 #   package options
 %option       with_zaptel  no
