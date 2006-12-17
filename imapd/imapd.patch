@@ -1,6 +1,6 @@
 Index: et/com_err.c
 --- et/com_err.c.orig	2004-05-25 03:28:00 +0200
-+++ et/com_err.c	2006-12-16 21:28:26 +0100
++++ et/com_err.c	2006-12-17 14:10:03 +0100
 @@ -51,7 +51,7 @@
  #include <string.h>
  #include "mit-sipb-copyright.h"
@@ -10,9 +10,79 @@ Index: et/com_err.c
  #include <stdarg.h>
  #else
  #include <varargs.h>
+Index: et/com_err.h
+--- et/com_err.h.orig	2003-02-13 21:15:21 +0100
++++ et/com_err.h	2006-12-17 14:10:03 +0100
+@@ -99,5 +99,7 @@
+ extern void (*reset_com_err_hook ()) ();
+ #endif
+ 
++struct et_list;
++
+ #define __COM_ERR_H
+ #endif /* ! defined(__COM_ERR_H) */
+Index: imap/fud.c
+--- imap/fud.c.orig	2005-04-13 17:43:36 +0200
++++ imap/fud.c	2006-12-17 14:10:03 +0100
+@@ -102,26 +102,26 @@
+ 
+ char who[16];
+ 
+-#define MAXLOGNAME 16		/* should find out for real */
+-#define MAXDOMNAME 20		/* should find out for real */
++#define MY_MAXLOGNAME 16		/* should find out for real */
++#define MY_MAXDOMNAME 20		/* should find out for real */
+ 
+ int begin_handling(void)
+ {
+         struct sockaddr_storage sfrom;
+         socklen_t sfromsiz = sizeof(sfrom);
+         int r;
+-        char    buf[MAXLOGNAME + MAXDOMNAME+ MAX_MAILBOX_NAME + 1];
+-        char    username[MAXLOGNAME + MAXDOMNAME];
++        char    buf[MY_MAXLOGNAME + MY_MAXDOMNAME+ MAX_MAILBOX_NAME + 1];
++        char    username[MY_MAXLOGNAME + MY_MAXDOMNAME];
+         char    mbox[MAX_MAILBOX_NAME+1];
+         char    *q;
+         int     off;
+-	int     maxuserlen = MAXLOGNAME + config_virtdomains ? MAXDOMNAME : 0;
++	int     maxuserlen = MY_MAXLOGNAME + config_virtdomains ? MY_MAXDOMNAME : 0;
+ 
+         while(1) {
+             /* For safety */
+-            memset(username,'\0',MAXLOGNAME + MAXDOMNAME);	
++            memset(username,'\0',MY_MAXLOGNAME + MY_MAXDOMNAME);	
+             memset(mbox,'\0',MAX_MAILBOX_NAME+1);
+-            memset(buf, '\0', MAXLOGNAME + MAX_MAILBOX_NAME + 1);
++            memset(buf, '\0', MY_MAXLOGNAME + MAX_MAILBOX_NAME + 1);
+ 
+ 	    if (signals_poll() == SIGHUP) {
+ 		/* caught a SIGHUP, return */
+Index: imap/idle.c
+--- imap/idle.c.orig	2005-12-12 22:23:58 +0100
++++ imap/idle.c	2006-12-17 14:10:03 +0100
+@@ -53,6 +53,7 @@
+ #include <unistd.h>
+ #endif
+ #include <signal.h>
++#include <string.h>
+ 
+ #include "idle.h"
+ #include "idled.h"
+Index: imap/idled.c
+--- imap/idled.c.orig	2005-12-12 22:23:58 +0100
++++ imap/idled.c	2006-12-17 14:10:03 +0100
+@@ -50,6 +50,7 @@
+ #include <syslog.h>
+ #include <sys/stat.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <errno.h>
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
 Index: imap/mboxname.c
 --- imap/mboxname.c.orig	2005-02-14 07:43:17 +0100
-+++ imap/mboxname.c	2006-12-16 21:28:26 +0100
++++ imap/mboxname.c	2006-12-17 14:10:03 +0100
 @@ -128,7 +128,11 @@
  		sprintf(result, "%s!", cp);
  	    }
@@ -25,9 +95,20 @@ Index: imap/mboxname.c
  	    /* mailbox specified as mbox@domain */
  	    namelen = cp - name;
  
+Index: imap/sync_log.c
+--- imap/sync_log.c.orig	2005-05-12 21:56:17 +0200
++++ imap/sync_log.c	2006-12-17 14:10:03 +0100
+@@ -57,6 +57,7 @@
+ #include <varargs.h>
+ #endif
+ #include <stdlib.h>
++#include <string.h>
+ #include <stdio.h>
+ #include <syslog.h>
+ #include <errno.h>
 Index: imap/xversion.sh
 --- imap/xversion.sh.orig	2003-10-22 20:03:00 +0200
-+++ imap/xversion.sh	2006-12-16 21:28:26 +0100
++++ imap/xversion.sh	2006-12-17 14:10:03 +0100
 @@ -22,4 +22,4 @@
  	match ($0, pattern) {
  	    printf "\"%s\"\n", substr($0, RSTART, RLENGTH)
@@ -36,7 +117,7 @@ Index: imap/xversion.sh
 +	sort | sed -n -e '$p' >> xversion.h
 Index: lib/cyrusdb_berkeley.c
 --- lib/cyrusdb_berkeley.c.orig	2006-02-28 13:58:07 +0100
-+++ lib/cyrusdb_berkeley.c	2006-12-16 21:28:26 +0100
++++ lib/cyrusdb_berkeley.c	2006-12-17 14:10:03 +0100
 @@ -169,6 +169,7 @@
  
      dbenv->set_lk_detect(dbenv, CONFIG_DEADLOCK_DETECTION);
@@ -54,15 +135,17 @@ Index: lib/cyrusdb_berkeley.c
      if ((opt = libcyrus_config_getint(CYRUSOPT_BERKELEY_TXNS_MAX)) < 0) {
  	syslog(LOG_WARNING,
 Index: lib/cyrusdb_skiplist.c
---- lib/cyrusdb_skiplist.c.orig	2004-06-09 21:42:47 +0200
-+++ lib/cyrusdb_skiplist.c	2006-12-16 21:28:26 +0100
-@@ -71,6 +71,11 @@
- 
- #define PROB (0.5)
+--- lib/cyrusdb_skiplist.c.orig	2006-12-17 14:10:03 +0100
++++ lib/cyrusdb_skiplist.c	2006-12-17 14:10:03 +0100
+@@ -76,6 +76,13 @@
+ #define O_DSYNC 0
+ #endif
  
 +#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__)
 +/* #define fdatasync(fd) fsync(fd) */
++#ifndef O_DSYNC
 +#define O_DSYNC 0
++#endif
 +#endif
 +
  /* 
@@ -70,7 +153,7 @@ Index: lib/cyrusdb_skiplist.c
   * disk format; all numbers in network byte order
 Index: lib/prot.h
 --- lib/prot.h.orig	2006-02-01 20:25:42 +0100
-+++ lib/prot.h	2006-12-16 21:28:26 +0100
++++ lib/prot.h	2006-12-17 14:10:03 +0100
 @@ -49,6 +49,7 @@
  #include <time.h>
  #include <stdio.h>
@@ -79,9 +162,33 @@ Index: lib/prot.h
  
  #include <sasl/sasl.h>
  
+Index: lib/xstrlcat.h
+--- lib/xstrlcat.h.orig	2006-03-22 22:38:48 +0100
++++ lib/xstrlcat.h	2006-12-17 14:10:03 +0100
+@@ -48,6 +48,8 @@
+ #include <stdio.h>
+ /* for free() */
+ #include <stdlib.h>
++/* for strlen() */
++#include <string.h>
+ 
+ #ifndef HAVE_STRLCAT
+ extern size_t strlcat(char *dst, const char *src, size_t len);
+Index: lib/xstrlcpy.h
+--- lib/xstrlcpy.h.orig	2006-03-22 22:38:49 +0100
++++ lib/xstrlcpy.h	2006-12-17 14:10:03 +0100
+@@ -48,6 +48,8 @@
+ #include <stdio.h>
+ /* for free() */
+ #include <stdlib.h>
++/* for strlen() */
++#include <string.h>
+ 
+ /* handy string manipulation functions */
+ #ifndef HAVE_STRLCPY
 Index: perl/Makefile.in
 --- perl/Makefile.in.orig	2003-10-22 20:50:17 +0200
-+++ perl/Makefile.in	2006-12-16 21:28:26 +0100
++++ perl/Makefile.in	2006-12-17 14:10:03 +0100
 @@ -82,7 +82,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
@@ -94,7 +201,7 @@ Index: perl/Makefile.in
  	done
 Index: perl/sieve/Makefile.in
 --- perl/sieve/Makefile.in.orig	2003-10-22 20:50:24 +0200
-+++ perl/sieve/Makefile.in	2006-12-16 21:28:26 +0100
++++ perl/sieve/Makefile.in	2006-12-17 14:10:03 +0100
 @@ -84,7 +84,8 @@
  			   BDB_LIB="$(BDB_LIB)" BDB_INC="$(BDB_INC)" \
  			   OPENSSL_LIB="$(OPENSSL_LIB)" OPENSSL_INC="$(OPENSSL_INC)" \
@@ -107,7 +214,7 @@ Index: perl/sieve/Makefile.in
  	done
 Index: perl/sieve/lib/isieve.c
 --- perl/sieve/lib/isieve.c.orig	2005-04-21 23:04:50 +0200
-+++ perl/sieve/lib/isieve.c	2006-12-16 21:28:26 +0100
++++ perl/sieve/lib/isieve.c	2006-12-17 14:10:03 +0100
 @@ -41,9 +41,7 @@
  
  /* $Id: isieve.c,v 1.27.2.2 2005/04/21 21:04:50 shadow Exp $ */

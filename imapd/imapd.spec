@@ -115,7 +115,8 @@ AutoReqProv:  no
     #   ensure local et/com_err can be found
     %{l_shtool} subst -s \
         -e 's;#include <et/com_err.h>;#include "et/com_err.h";' \
-        configure
+        imap/nntp_err.h imap/mupdate_err.h imap/imap_err.h \
+        sieve/sieve_err.h config.h.in configure
 
     #   fix Berkeley-DB detection
     %{l_shtool} subst \
@@ -333,9 +334,10 @@ AutoReqProv:  no
     #   before erase, stop service and remove log and temporary files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} imapd stop 2>/dev/null
-    rm -f  $RPM_INSTALL_PREFIX/var/imapd/*.db      >/dev/null 2>&1 || true
-    rm -f  $RPM_INSTALL_PREFIX/var/imapd/log/*.log >/dev/null 2>&1 || true
-    rm -f  $RPM_INSTALL_PREFIX/var/imapd/socket/*  >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/imapd/tmp/*     >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/*.db       >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/db.backup* >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/log/*.log  >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/socket/*   >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/imapd/tmp/*      >/dev/null 2>&1 || true
     exit 0
 
