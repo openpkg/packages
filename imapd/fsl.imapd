@@ -14,18 +14,6 @@ ident (imapd|imaps|imap)/.+ q{
     }
 };
 
-ident (pop3)/.+ q{
-    prefix(
-        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
-    )
-    -> {
-        debug: file(
-            path="@l_prefix@/var/imapd/log/pop3d.log",
-            perm=0644
-        )
-    }
-};
-
 ident (pop3.)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
@@ -104,7 +92,7 @@ ident (master)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/imapd/log/master.log",
+            path="@l_prefix@/var/imapd/log/cyrmaster.log",
             perm=0644
         )
     }

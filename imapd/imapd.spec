@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.7
-Release:      20061027
+Release:      20061217
 
 #   package options
 %option       with_fsl           yes
@@ -41,6 +41,9 @@ Release:      20061027
 %option       with_atvdom        no
 %option       with_drac          no
 %option       with_replication   no
+%option       with_murder        no
+%option       with_listext       no
+%option       with_nntp          no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
@@ -54,13 +57,17 @@ Patch1:       imapd.patch.group
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl >= 5.8.3, perl-openpkg >= 5.8.3, make, config
-PreReq:       OpenPKG, openpkg >= 20060823, perl >= 5.8.3, MTA
-BuildPreReq:  sasl, db >= 4.2.52, openssl
-PreReq:       sasl, db >= 4.2.52, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg, make, config
+PreReq:       OpenPKG, openpkg >= 20060823, perl, MTA
+BuildPreReq:  sasl, db >= 4.4, openssl
+PreReq:       sasl, db >= 4.4, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_drac}" == "yes"
+BuildPreReq:  drac
+PreReq:       drac
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -87,30 +94,37 @@ AutoReqProv:  no
     #   upgrade config scripts for better platform support
     %{l_prefix}/bin/config install
 
+    #   add optional group file support
 %if "%{with_group}" == "yes"
     %patch -p0 -P 1
     %{l_shtool} subst \
         -e 's;/etc/imapd\.group;%{l_prefix}/etc/imapd/imapd.group;' \
         lib/auth_unix.c
 %endif
+
+    #   add optional DRAC file support
 %if "%{with_drac}" == "yes"
     %{l_shtool} subst -e 's;@DRACLIBS@;-ldrac;g' contrib/drac_auth.patch
     %{l_patch} -p0 <contrib/drac_auth.patch
     sleep 1
     touch configure
+    touch lib/imapoptions
+    rm -f lib/imapopts.[ch]
 %endif
-    %{l_shtool} subst \
-        -e 's;-L/usr/local/lib;;g' \
-        -e 's;-I/usr/local/include;;g' \
-        -e 's;db-4.4;db;g' \
-        configure
 
     #   ensure local et/com_err can be found
     %{l_shtool} subst -s \
         -e 's;#include <et/com_err.h>;#include "et/com_err.h";' \
         configure
 
-    #   ensure linking of Berkeley DB
+    #   fix Berkeley-DB detection
+    %{l_shtool} subst \
+        -e 's;-L/usr/local/lib;;g' \
+        -e 's;-I/usr/local/include;;g' \
+        -e 's;db-4.4;db;g' \
+        configure
+
+    #   ensure correct linking of Berkeley-DB in perl bindings
     loclibs=""
     case "%{l_platform -t}" in
         *-sunos* )
@@ -127,7 +141,7 @@ AutoReqProv:  no
         ;;
     esac
 
-    #   ensure invocation of correct perl
+    #   ensure invocation of correct Perl
     %{l_shtool} subst \
         -e 's;^\(.) exec\) \(perl .*\)$;\1 %{l_prefix}/bin/\2;' \
         perl/imap/cyradm.sh
@@ -137,7 +151,7 @@ AutoReqProv:  no
         snmp/[a-z]* \
         tools/[a-z]*
 
-    #   adjust hard coded location of sieve
+    #   adjust hard-coded location of sieve
     %{l_shtool} subst \
         -e 's;"/usr/sieve";"%{l_prefix}/var/imapd/sieve";g' \
         lib/imapopts.c \
@@ -146,73 +160,75 @@ AutoReqProv:  no
         tools/translatesieve \
         tools/upgradesieve
 
-    #   adjust default config to install environment for use in mkimap install helper script
+    #   adjust default config to install environment for use in "mkimap" install helper script
     %{l_shtool} install -c -m 644 \
-        -e "s;\(@l_prefix@\);$RPM_BUILD_ROOT\1;g" \
-        %{l_value -s -a} \
-        %{SOURCE imapd.conf} \
-        imapd.conf-mkimap
+        -e "s;\\(@l_prefix@\\);$RPM_BUILD_ROOT\\1;g" %{l_value -s -a} \
+        %{SOURCE imapd.conf} imapd.conf-mkimap
     %{l_shtool} subst \
         -e 's;^exec perl ;exec %{l_prefix}/bin/perl ;' \
-        -e "s;/etc/imapd.conf;%{l_prefix}/etc/imapd/imapd.conf;" \
-        -e "s;^\(\$sievedir = \).*$;\1 shift || \"%{l_prefix}/var/imapd/sieve\"\;;" \
+        -e 's;/etc/imapd.conf;%{l_prefix}/etc/imapd/imapd.conf;' \
+        -e 's;^\($sievedir = \).*$;\1 shift || "%{l_prefix}/var/imapd/sieve"\;;' \
         tools/mkimap
 
-    #   ajdust syslog ident of deliver program
+    #   ajdust syslog identifier of "deliver" program
     %{l_shtool} subst \
         -e '/alt_config/s;"deliver";"cyrdeliver";' \
         imap/deliver.c
 
 %build
-    cflags="%{l_cppflags}"
+    #   configure program
+    export CC="%{l_cc}"
+    export CPPFLAGS="%{l_cppflags}"
+    export CFLAGS="%{l_cflags -O}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs}"
 %if "%{with_atvdom}" == "yes"
-    cflags="$cflags -DATVDOM=yes"
+    CPPFLAGS="$CPPFLAGS -DATVDOM"
 %endif
-    ldflags="%{l_ldflags} %{l_fsl_ldflags}"
-    case "%{l_platform -t}" in
-        *-sunos*   ) ldflags="$ldflags -lsocket -lnsl" ;;
-    esac
 %if "%{with_drac}" == "yes"
-    cflags="$cflags -DDRAC_AUTH"
+    CPPFLAGS="$CPPFLAGS -DDRAC_AUTH"
 %endif
-    loclibs=""
     case "%{l_platform -t}" in
-        *-sunos* )
-            loclibs="-lrt"
-        ;;
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl -lrt" ;;
     esac
-    CC="%{l_cc}" \
-    CPPFLAGS="$cflags" \
-    CFLAGS="%{l_cflags -O} $cflags" \
-    LDFLAGS="$ldflags" \
-    LIBS="%{l_fsl_libs} $loclibs" \
     ./configure \
-        --cache-file=./cache.config \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/imapd \
+        --with-service-path=%{l_prefix}/bin \
+        --with-lib-subdir=%{l_prefix}/lib \
         --with-openssl=%{l_prefix} \
-        --with-dbdir=%{l_prefix} \
+        --with-bdb=%{l_prefix} \
+        --with-bdb-incdir=%{l_prefix}/include \
+        --with-bdb-libdir=%{l_prefix}/lib \
         --with-sasl=%{l_prefix} \
-        --with-statedir=%{l_prefix}/var/imapd \
-        --with-auth=unix \
+        --with-staticsasl=%{l_prefix} \
+        --with-com_err \
         --without-libwrap \
+        --enable-idled \
         --disable-gssapi \
         --without-gss_impl \
-        --with-perl \
-        --without-ucdsnmp \
+        --with-perl=%{l_prefix}/bin/perl \
+        --without-snmp \
         --with-cyrus-prefix=%{l_prefix} \
         --with-cyrus-user=%{l_rusr} \
         --with-cyrus-group=%{l_rgrp} \
-        --with-pidfile=%{l_prefix}/var/imapd/cyrus-master.pid \
+        --with-pidfile=%{l_prefix}/var/imapd/cyrmaster.pid \
 %if "%{with_replication}" == "yes"
         --enable-replication \
 %endif
+%if "%{with_murder}" == "yes"
+        --enable-murder \
+%endif
+%if "%{with_listext}" == "yes"
+        --enable-listext \
+%endif
+%if "%{with_nntp}" == "yes"
+        --enable-nntp \
+%endif
+        --with-extraident=openpkg \
         --without-krb
 
-    #   redirect the hard coded file paths
-    %{l_shtool} subst \
-        -e 's;/etc/\(.*\).conf;%{l_prefix}/etc/imapd/\1.conf;' \
-        imap/*.c imap/*.h master/*.c master/*.h
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
@@ -232,7 +248,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/imapd/spool \
         $RPM_BUILD_ROOT%{l_prefix}/bin
 
-    #   install sieve adminstration script
+    #   install sieve administration script
     %{l_shtool} install -c -m 755 \
         perl/sieve/scripts/sieveshell.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sieveshell
@@ -242,22 +258,24 @@ AutoReqProv:  no
         sieve/sievec \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sievec
 
-    #   offer a sane configuration
+    #   offer a sane default configuration
     l_hostname=`%{l_shtool} echo -e %h`
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_hostname@;$l_hostname;g" \
         -e "s;@l_domainname@;$l_domainname;g" \
-        %{SOURCE cyrus.conf} \
-        %{SOURCE imapd.conf} \
+        %{SOURCE cyrus.conf} %{SOURCE imapd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/imapd/
 
-    #   install the run command file
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   use mkimap to create many directories for us
-    tools/mkimap imapd.conf-mkimap $RPM_BUILD_ROOT%{l_prefix}/var/imapd/sieve
+    #   use "mkimap" to create additional directories and install the tool
+    ./tools/mkimap imapd.conf-mkimap \
+        $RPM_BUILD_ROOT%{l_prefix}/var/imapd/sieve
+    %{l_shtool} install -c -m 755 \
+        tools/mkimap $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   rename files which are likely to cause namespace conflicts
     ( cd $RPM_BUILD_ROOT%{l_prefix}
@@ -267,21 +285,16 @@ AutoReqProv:  no
       done
     ) || exit $?
 
-    #   install from tools
-    %{l_shtool} install -c -m 755 \
-        tools/mkimap \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
-
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE fsl.imapd} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+        %{SOURCE fsl.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
     #   strip binaries
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
-    #   determine files
+    #   determine installation files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -317,10 +330,12 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    #   before erase, stop service and remove log and temp files
+    #   before erase, stop service and remove log and temporary files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} imapd stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/imapd/log/*.log >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/imapd/tmp >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/*.db      >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/log/*.log >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/imapd/socket/*  >/dev/null 2>&1 || true
+    rm -rf $RPM_INSTALL_PREFIX/var/imapd/tmp/*     >/dev/null 2>&1 || true
     exit 0
 
