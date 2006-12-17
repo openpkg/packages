@@ -36,9 +36,10 @@
 %define       V_patch10 20061125
 %define       V_patch11 20061202
 %define       V_patch12 20061209
-%define       V_patchB  %{V_patch12}
-%define       V_patchL  %{V_patch12}
-%define       V_patches 12
+%define       V_patch13 20061216
+%define       V_patchB  %{V_patch13}
+%define       V_patchL  %{V_patch13}
+%define       V_patches 13
 
 #   package information
 Name:         ncurses
@@ -51,7 +52,7 @@ Class:        BASE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20061210
+Release:      20061217
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -67,6 +68,7 @@ Patch9:       ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch10:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch10}.patch.gz
 Patch11:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
 Patch12:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch12}.patch.gz
+Patch13:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch13}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
