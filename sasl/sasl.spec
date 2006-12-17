@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20061014
+Release:      20061217
 
 #   package options
 %option       with_fsl    yes
@@ -130,7 +130,7 @@ AutoReqProv:  no
 %if "%{with_ldap}" == "yes"
     echo 'ac_cv_lib_ldap_ldap_initialize=yes' >config.cache
     %{l_shtool} subst \
-        -e "s;\(\$LDAP_LIBS\) *\(-lcrypto\);\1 -lssl \2;" \
+        -e "s;\(\$LDAP_LIBS\) *\(-lcrypto\);\1 -lssl -lcrypto \2;" \
         saslauthd/configure
 %endif
 
@@ -251,14 +251,17 @@ AutoReqProv:  no
         -e 's;^\(deplibs_check_method=\).*;\1"pass_all";' \
         -e 's/\(eval libobjs=.*$whole_archive_flag_spec.*\)$/case $archive_cmds in \\$LD* ) wl= ;; esac; \1/' \
         libtool
+
     #   post adjustment: do not reference static plugins
     %{l_shtool} subst \
         -e '58s;.*;#define PIC;' \
         lib/dlopen.c
+
     #   post adjustment: do not pull static plugins into static library
     %{l_shtool} subst \
         -e 's;-ln -s $(SASL_STATIC_SRCS) .;-ln ../sasldb/*.o ../plugins/*.o $(SASL_STATIC_SRCS) .;' \
         lib/Makefile
+
     #   post adjustment: build utils against static library
     %{l_shtool} subst \
         -e 's;\(\$(CCLD)\);\1 -static;' \
