@@ -28,8 +28,8 @@
 
 #   package information
 Name:         myodbc
-Summary:      MySQL Interface to UnixODBC
-URL:          http://dev.mysql.com/downloads/connector/odbc/
+Summary:      MySQL ODBC Driver
+URL:          http://www.mysql.com/products/connector/odbc/
 Vendor:       MySQL AB
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20061218
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MyODBC3/mysql-connector-odbc-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    MyODBC is a MySQL extension which interfaces to UnixODBC.
+    MyODBC is the MySQL ODBC driver.
 
 %track
     prog myodbc = {
@@ -68,6 +68,19 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    options=""
+    case "`(odbc_config --odbcini) 2>&1`" in
+        */unixodbc/* )
+            options="$options --with-unixODBC=%{l_prefix}"
+            options="$options --with-unixODBC-libs=%{l_prefix}/lib"
+            options="$options --with-unixODBC-includes=%{l_prefix}/include"
+            ;;
+        * )
+            options="$options --with-iODBC=%{l_prefix}"
+            options="$options --with-iODBC-libs=%{l_prefix}/lib"
+            options="$options --with-iODBC-includes=%{l_prefix}/include"
+            ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="-lm" \
@@ -76,14 +89,12 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/myodbc \
         --libdir=%{l_prefix}/lib/myodbc \
         --with-mysql-path=%{l_prefix} \
-        --with-unixODBC=%{l_prefix} \
-        --with-unixODBC-libs=%{l_prefix}/lib \
-        --with-unixODBC-includes=%{l_prefix}/include \
         --disable-thread-safe \
         --disable-gui \
         --without-x \
         --enable-shared \
-        --disable-static
+        --disable-static \
+        $options
     %{l_make} %{l_mflags -O}
 
 %install
@@ -100,4 +111,21 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    if [ $1 -eq 1 ]; then
+        #   optionally link into ODBC
+        ( echo "[MySQL]"
+          echo "Description     = MySQL ODBC Driver"
+          echo "Driver          = $RPM_INSTALL_PREFIX/lib/libmyodbc3.so"
+        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -n "MySQL" -r >/dev/null 2>&1 || true
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        #   optionally unlink from ODBC
+        $RPM_INSTALL_PREFIX/bin/odbcinst -u -d -n "MySQL" >/dev/null 2>&1 || true
+    fi
+    exit 0
 
