@@ -50,7 +50,7 @@
 %define       V_net_jabber            2.0
 %define       V_net_patricia          1.014
 %define       V_net_irc               0.75
-%define       V_ip_country            2.21
+%define       V_ip_country            2.22
 
 #   package information
 Name:         perl-net
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061217
+Release:      20061218
 
 #   package options
 %option       with_curl   no
