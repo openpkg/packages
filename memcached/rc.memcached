@@ -5,6 +5,8 @@
 
 %config
     memcached_enable="$openpkg_rc_def"
+    memcached_bind="127.0.0.1"
+    memcached_port="11211"
     memcached_flags=""
     memcached_log_prolog="true"
     memcached_log_epilog="true"
@@ -12,9 +14,17 @@
     memcached_log_minsize="1M"
     memcached_log_complevel="9"
 
+%common
+    memcached_pidfile="@l_prefix@/var/memcached/memcached.pid"
+    memcached_signal () {
+        [ -f $memcached_pidfile ] && kill -$1 `cat $memcached_pidfile`
+    }
+
 %status -u @l_susr@ -o
     memcached_usable="no"
     memcached_active="no"
+    rcService memcached enable yes && \
+        memcached_signal 0 && memcached_active="yes"
     echo "memcached_enable=\"$memcached_enable\""
     echo "memcached_usable=\"$memcached_usable\""
     echo "memcached_active=\"$memcached_active\""
@@ -22,13 +32,17 @@
 %start -p 100 -u @l_susr@
     rcService memcached enable yes || exit 0
     rcService memcached active yes && exit 0
-    @l_prefix@/bin/memcached ${memcached_flags}
+    @l_prefix@/bin/memcached \
+        -d -u @l_nusr@ \
+        -P $memcached_pidfile \
+        $memcached_flags
 
 %stop -p 900 -u @l_susr@
     rcService memcached enable yes || exit 0
     rcService memcached active no  && exit 0
-    #   FIXME
+    memcached_signal TERM
     sleep 2
+    rm -f $memcached_pidfile >/dev/null 2>&1 || true
 
 %restart -p 100 -u @l_susr@
     rcService memcached enable yes || exit 0
@@ -38,9 +52,9 @@
 %daily -u @l_susr@
     rcService memcached enable yes || exit 0
     shtool rotate -f \
-        -n ${memcached_log_numfiles} -s ${memcached_log_minsize} -d \
-        -z ${memcached_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${memcached_log_prolog}" \
-        -E "${memcached_log_epilog} && rc memcached reload" \
+        -n $memcached_log_numfiles -s $memcached_log_minsize -d \
+        -z $memcached_log_complevel -m 644 -o @l_nusr@ -g @l_ngrp@ \
+        -P "$memcached_log_prolog" \
+        -E "$memcached_log_epilog && rc memcached reload" \
         @l_prefix@/var/memcached/memcached.log
 

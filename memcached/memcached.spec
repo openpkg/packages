@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20061013
+Release:      20061218
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -142,11 +142,31 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.memcached} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install daemon run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/memcached
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/memcached'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} memcached status 2>/dev/null`
+    [ ".$memcached_active" = .yes ] && %{l_rc} memcached restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} memcached stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/memcached/* >/dev/null 2>&1 || true
+    exit 0
 
