@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql_base}.%{V_postgresql_pl}
-Release:      20061215
+Release:      20061218
 
 #   package options
 %option       with_server       yes
@@ -697,13 +697,13 @@ Conflicts:    postgresql
           echo "    \$ psql"
         ) | %{l_rpmtool} msg -b -t notice
 
-        #   optionally link into unixODBC
+        #   optionally link into ODBC
 %if "%{with_odbc}" == "yes"
         ( echo "[PostgreSQL]"
           echo "Description     = PostgreSQL ODBC driver"
           echo "Driver          = $RPM_INSTALL_PREFIX/lib/psqlodbc.so"
           echo "Threading       = 2"
-        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -r
+        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -r -n "PostgreSQL"
 %endif
     fi
     if [ $1 -eq 2 ]; then
@@ -739,6 +739,10 @@ Conflicts:    postgresql
     [ $1 -eq 0 ] || exit 0
     %{l_rc} postgresql stop 2>/dev/null
     rm -f $RPM_INSTALL_PREFIX/var/postgresql/run/* >/dev/null 2>&1 || true
+    #   optionally unlink from ODBC
+%if "%{with_odbc}" == "yes"
+    $RPM_INSTALL_PREFIX/bin/odbcinst -u -d -n "PostgreSQL"
+%endif
     exit 0
 %endif
 
