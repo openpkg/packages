@@ -113,9 +113,9 @@ Index: sqlite-3.3.8/sqlite3.pc.in
 -Libs: -L${libdir} -lsqlite3
 +Libs: -L${libdir} -lsqlite3 @TARGET_LIBS@
  Cflags: -I${includedir}
-Index: sqliteodbc-0.69/Makefile.in
---- sqliteodbc-0.69/Makefile.in.orig	2006-07-03 07:51:27 +0200
-+++ sqliteodbc-0.69/Makefile.in	2006-12-18 09:51:12 +0100
+Index: sqliteodbc-0.70/Makefile.in
+--- sqliteodbc-0.70/Makefile.in.orig	2006-07-03 07:51:27 +0200
++++ sqliteodbc-0.70/Makefile.in	2006-12-18 09:51:12 +0100
 @@ -6,7 +6,7 @@
  CC =		@CC@
  INSTALL =	@INSTALL@

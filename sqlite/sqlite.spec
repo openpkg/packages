@@ -25,7 +25,7 @@
 #   package version
 %define       V_v3   3.3.8
 %define       V_v2   2.8.17
-%define       V_odbc 0.69
+%define       V_odbc 0.70
 
 #   package information
 Name:         sqlite
