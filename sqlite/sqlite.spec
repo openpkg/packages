@@ -37,13 +37,14 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20061014
+Release:      20061218
 
 #   package options
 %option       with_v2              yes
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
+%option       with_fts1            no
 
 #   list of sources
 Source0:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
@@ -147,11 +148,13 @@ AutoReqProv:  no
               -e 's;-DNDEBUG;;' \
               Makefile
 %endif
-%if "%{with_v2}" == "yes"
-          %{l_make} %{l_mflags -O}
-%else
-          %{l_make} %{l_mflags -O} LIBPTHREAD=""
+          MFLAGS=""
+%if "%{with_fts1}" == "yes"
+          case $v in
+              3.* ) MFLAGS="$MFLAGS FTS1=1" ;;
+          esac
 %endif
+          %{l_make} %{l_mflags -O} $MFLAGS
         ) || exit $?
     done
 
