@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      OSS-style
 Version:      1.6
-Release:      20061111
+Release:      20061219
 
 #   package options
 %option       with_fsl    yes
@@ -58,11 +58,11 @@ AutoReqProv:  no
 
 %description
     MSNTP is a small client and server for the Simple Network Time
-    Protocol (SNTP, RFC2030).
+    Protocol (SNTP, RFC 2030).
 
 %track
     prog msntp = {
-        comment   = "rse: website seems to have been disappeared"
+        comment   = "rse: website has been disappeared"
         version   = %{version}
         url       = http://www.hpcf.cam.ac.uk/export/
         regex     = msntp-(__VER__)\.tar\.gz
@@ -70,9 +70,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1
+    %patch -p0
 
 %build
+    #   configure program
+    %{l_shtool} subst \
+        -e 's;/etc/msntp\.pid;%{l_prefix}/var/msntp/msntp.pid;g' \
+        -e 's;/etc/msntp\.state;%{l_prefix}/var/msntp/msntp.state;g' \
+        header.h
+
+    #   build program
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     LDFLAGS="%{l_fsl_ldflags}"
@@ -87,6 +94,7 @@ AutoReqProv:  no
          LIBS="$LIBS"
 
 %install
+    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -140,6 +148,6 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} msntp stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/msntp/*.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/msntp/* >/dev/null 2>&1 || true
     exit 0
 
