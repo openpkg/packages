@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      0.44
-Release:      20061015
+Version:      0.44.1
+Release:      20061219
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/inkscape/inkscape-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/inkscape/inkscape-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +66,7 @@ AutoReqProv:  no
     prog inkscape = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/inkscape/
-        regex     = inkscape-(__VER__)\.tar\.bz2
+        regex     = inkscape-(__VER__)\.tar\.gz
     }
 
 %prep
