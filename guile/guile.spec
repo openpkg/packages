@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.8.1
-Release:      20061013
+Release:      20061219
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
