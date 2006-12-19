@@ -25,7 +25,7 @@
 #   package version
 %define       V_glib_major  2.12
 %define       V_atk_major   1.12
-%define       V_atk_minor   3
+%define       V_atk_minor   4
 
 #   package information
 Name:         atk
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk_major}.%{V_atk_minor}
-Release:      20061017
+Release:      20061219
 
 #   list of sources
-Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{version}.tar.bz2
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{version}.tar.bz2
 Patch0:       atk.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog atk = {
         version   = %{version}
-        url       = ftp://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/
         regex     = atk-(__VER__)\.tar\.(gz|bz2)
     }
 
