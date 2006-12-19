@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
-Version:      6.7
-Release:      20061013
+Version:      7.0
+Release:      20061219
 
 #   package options
 %option       with_utf8  no
@@ -70,6 +70,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_utf8}" == "yes"
         --enable-utf8 \
 %endif
