@@ -38,13 +38,14 @@ Class:        BASE
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20061201
+Release:      20061220
 
 #   package options
-%option       with_fsl   yes
-%option       with_perl  yes
-%option       with_mysql no
-%option       with_pgsql no
+%option       with_fsl    yes
+%option       with_perl   yes
+%option       with_mysql  no
+%option       with_pgsql  no
+%option       with_crypto no
 
 #   list of sources
 Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
@@ -76,6 +77,10 @@ PreReq:       mysql
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
+%endif
+%if "%{with_crypto}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -141,6 +146,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_pgsql}" == "yes"
           --with-pgsql=%{l_prefix} \
+%endif
+%if "%{with_crypto}" == "yes"
+          --with-openssl=%{l_prefix} \
 %endif
           --prefix=%{l_prefix} \
           --sysconfdir=%{l_prefix}/etc/flowtools \
