@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
-Version:      1.1.5
-Release:      20061013
+Version:      1.2.0
+Release:      20061221
 
 #   list of sources
 Source0:      http://www.rhythm.cx/~steve/devel/tcptrack/release/%{version}/source/tcptrack-%{version}.tar.gz
