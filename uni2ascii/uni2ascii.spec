@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      3.10
-Release:      20061204
+Version:      3.11
+Release:      20061221
 
 #   list of sources
 Source0:      http://billposer.org/Software/Downloads/uni2ascii-%{version}.tgz
