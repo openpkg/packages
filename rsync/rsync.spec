@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.9
-Release:      20061108
+Release:      20061221
 
 #   package options
 %option       with_timelimit  no
@@ -85,6 +85,7 @@ AutoReqProv:  no
     #   configure vendor sources
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      0.7.5
-Release:      20061210
+Release:      20061221
 
 #   package options
 %option       with_agrep  no
@@ -83,6 +83,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_agrep}" == "yes"

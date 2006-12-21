@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.16
-Release:      20061204
+Release:      20061221
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags tiff .}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        PGP
 License:      GPL
 Version:      1.4.6
-Release:      20061207
+Release:      20061221
 
 #   package options
 %option       with_curl  no
@@ -101,6 +101,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="$LIBS" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
