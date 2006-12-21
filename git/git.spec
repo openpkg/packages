@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_git       1.4.4.2
+%define       V_git       1.4.4.3
 %define       V_cogito    0.18.2
 %define       V_stgit     0.11
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20061207
+Release:      20061221
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -133,6 +133,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix}
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
