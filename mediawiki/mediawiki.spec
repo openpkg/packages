@@ -121,9 +121,9 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/mediawiki/*' \
-        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki' \
-        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki/*' \
-        '%attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki/*/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/mediawiki/*/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/mediawiki'
 
 %files -f files
