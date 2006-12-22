@@ -25,7 +25,7 @@
 #   FIXME: rse: Error: MM: mm:core: failed to open semaphore file (Permission denied): OS: No such file or directory
 
 #   package versions
-%define       V_rt                         3.6.2
+%define       V_rt                         3.6.3
 %define       V_log_dispatch               2.16
 %define       V_html_mason                 1.35
 %define       V_mldbm                      2.01
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20061220
+Release:      20061222
 
 #   package options
 %option       with_db_sqlite       no
