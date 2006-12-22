@@ -112,7 +112,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
     paridir=".."
     parihdr="-I$paridir/`./config/objdir`"
-    parilib="-L$paridir/`./config/objdir` -lpari"
+    parilib="-L$paridir/`./config/objdir` -lpari %{l_ldflags} -lgmp"
     %{l_prefix}/bin/perl-openpkg \
         -d Math-Pari-%{V_perl} \
         --args "paridir=\"$paridir\"" \
