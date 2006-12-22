@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MPL
-Version:      1.5.0.7
-Release:      20061013
+Version:      2.0.0.1
+Release:      20061222
 
 #   package options
 %option       with_optimize   yes
