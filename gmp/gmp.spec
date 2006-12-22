@@ -25,7 +25,7 @@
 #   package information
 Name:         gmp
 Summary:      GNU Arbitrary Precision Arithmetic Library
-URL:          http://www.gnu.org/software/gmp/
+URL:          http://swox.com/gmp/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Algorithm
 License:      LGPL
 Version:      4.2.1
-Release:      20061013
+Release:      20061222
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
