@@ -26,7 +26,7 @@
 %define       V_mplayer          1.0pre8
 %define       V_codecs_essential 20060611
 %define       V_codecs_quicktime 20040704
-%define       V_skin_blue        1.4
+%define       V_skin_blue        1.7
 %define       V_skin_dvdplayer   1.1
 %define       V_skin_industrial  1.0
 %define       V_skin_osxbrushed  2.3
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20061018
+Release:      20061223
 
 #   build options
 %option       with_gui    yes
