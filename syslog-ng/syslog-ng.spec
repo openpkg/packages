@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_sl_major 2.0
-%define       V_sl_minor 0
+%define       V_sl_minor 1
 %define       V_ol_major 0.3
 %define       V_ol_minor 18
 %define       V_el_major 0.2
@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20061114
+Release:      20061223
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
@@ -49,6 +49,7 @@ Source1:      http://www.balabit.com/downloads/libol/%{V_ol_major}/libol-%{V_ol_
 Source2:      http://www.balabit.com/downloads/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
 Source3:      rc.syslog-ng
 Source4:      syslog-ng.conf
+Patch0:       syslog-ng.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -96,6 +97,7 @@ AutoReqProv:  no
     %setup -q
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %patch -p0
 
 %build
     #   configure and build libol
@@ -133,7 +135,8 @@ AutoReqProv:  no
     EVTLOG_CFLAGS="-I`pwd`/eventlog-%{V_el_major}.%{V_el_minor}/src" \
     EVTLOG_LIBS="-L`pwd`/eventlog-%{V_el_major}.%{V_el_minor}/src/.libs -levtlog" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
