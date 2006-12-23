@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20061216
+Release:      20061223
 
 #   package options
 %option       with_zaptel  no
@@ -95,17 +95,17 @@ AutoReqProv:  no
 %track
     prog asterisk = {
         version   = %{V_asterisk}
-        url       = http://www.asterisk.org/download
+        url       = ftp://ftp.digium.com/pub/asterisk/releases/
         regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:addons = {
         version   = %{V_asterisk_addons}
-        url       = http://www.asterisk.org/download
+        url       = ftp://ftp.digium.com/pub/asterisk/releases/
         regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:sounds = {
         version   = %{V_asterisk_sounds}
-        url       = http://www.asterisk.org/download
+        url       = ftp://ftp.digium.com/pub/asterisk/releases/
         regex     = asterisk-sounds-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:agi = {
