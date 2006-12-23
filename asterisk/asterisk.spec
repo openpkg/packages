@@ -26,6 +26,7 @@
 %define       V_asterisk         1.2.14
 %define       V_asterisk_addons  1.2.5
 %define       V_asterisk_sounds  1.2.1
+%define       V_asterisk_libiax  0.2.2
 %define       V_app_conference   20051216
 %define       V_asterisk_perl    0.09
 %define       V_chan_capi        1_6_1
@@ -52,11 +53,12 @@ Release:      20061223
 Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
 Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
 Source2:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
-Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
-Source4:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
-Source5:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
-Source6:      asterisk.txt
-Source7:      rc.asterisk
+Source3:      ftp://ftp.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
+Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
+Source5:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source6:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source7:      asterisk.txt
+Source8:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
@@ -108,6 +110,11 @@ AutoReqProv:  no
         url       = ftp://ftp.digium.com/pub/asterisk/releases/
         regex     = asterisk-sounds-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
+    prog asterisk:libiax = {
+        version   = %{V_asterisk_libiax}
+        url       = ftp://ftp.digium.com/pub/libiax/
+        regex     = iax-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
     prog asterisk:agi = {
         version   = %{V_asterisk_perl}
         url       = http://asterisk.gnuinter.net/files/
@@ -126,16 +133,8 @@ AutoReqProv:  no
     %setup -q -D -T -a 3
     %setup -q -D -T -a 4
     %setup -q -D -T -a 5
+    %setup -q -D -T -a 6
     %patch -p0
-%if "%{with_mp3}" == "yes"
-    mpg123="%{l_prefix}/bin/mpg123"
-%else
-    mpg123="`which false`"
-%endif
-    %{l_shtool} subst \
-        -e "s;/usr/local/bin/mpg123;$mpg123;" \
-        -e "s;/usr/bin/mpg123;$mpg123;" \
-        res/res_musiconhold.c apps/app_mp3.c
 
 %build
     #   sanity check
@@ -165,6 +164,17 @@ AutoReqProv:  no
     esac
 %endif
 
+    #   re-configure music-on-hold to find mpg123
+%if "%{with_mp3}" == "yes"
+    mpg123="%{l_prefix}/bin/mpg123"
+%else
+    mpg123="`which false`"
+%endif
+    %{l_shtool} subst \
+        -e "s;/usr/local/bin/mpg123;$mpg123;" \
+        -e "s;/usr/bin/mpg123;$mpg123;" \
+        res/res_musiconhold.c apps/app_mp3.c
+
     #   build program
     %{l_make} %{l_mflags} \
 %if "%{with_zaptel}" == "no"
@@ -184,6 +194,16 @@ AutoReqProv:  no
           INSTALL_PREFIX=%{l_prefix}
     ) || exit $?
 %endif
+
+    #   build libiax
+    ( cd iax-%{V_asterisk_libiax}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
     #   build Perl API
     %{l_prefix}/bin/perl-openpkg prepare
@@ -221,6 +241,11 @@ AutoReqProv:  no
           INSTALL="%{l_shtool} install -c"
     ) || exit $?
 %endif
+
+    #   install libiax
+    ( cd iax-%{V_asterisk_libiax}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   install Perl API
     %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} install
