@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      7.0
-Release:      20061221
+Release:      20061225
 
 #   package options
-%option       with_utf8  no
+%option       with_utf8  yes
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
