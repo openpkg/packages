@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.2.29
-Release:      20061204
+Version:      1.2.30
+Release:      20061225
 
 #   package options
 %option       with_iconv   no
