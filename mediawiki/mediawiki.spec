@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      1.8.2
-Release:      20061222
+Release:      20061225
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wikipedia/mediawiki-%{version}.tar.gz
@@ -141,7 +141,7 @@ AutoReqProv:  no
           echo "2. create the MediaWiki database in the MySQL RDBMS:"
           echo "   \$ $RPM_INSTALL_PREFIX/sbin/mediawiki-setup install"
           echo "3. run the MediaWiki setup:"
-          echo "   http://localhost/mediawiki/config/index.php"
+          echo "   http://localhost:8080/mediawiki/config/"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
