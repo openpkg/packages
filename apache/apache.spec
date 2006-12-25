@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061204
+Release:      20061225
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1268,10 +1268,10 @@ AutoReqProv:  no
 
     #   install shell environment script
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-         -e 's;@l_path@;%{l_build_path};' \
-         -e 's;@l_ld_library_path@;%{l_build_ldlp};' \
-         %{SOURCE apache.sh} \
-         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
+        -e 's;@l_path@;%{l_build_path};' \
+        -e 's;@l_ld_library_path@;%{l_build_ldlp};' \
+        %{SOURCE apache.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
 
 %if "%{with_mod_fastcgi}" == "yes"
     #   provide mod_fastcgi IPC directory
