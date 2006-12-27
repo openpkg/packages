@@ -1296,6 +1296,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/php/build
     rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/php >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/{php-config,phpextdist,phpize}
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/{php-config,phpize}.1
 %endif
 
     #   optionally install suPHP wrapper binary
