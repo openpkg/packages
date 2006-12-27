@@ -80,5 +80,4 @@
     if [ -s $hintfile ]; then
         rc cups restart
     fi
-    rcTmp -k
 
