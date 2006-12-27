@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061225
+Release:      20061227
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -393,7 +393,7 @@ BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
 %endif
 %if "%{with_suphp}" == "yes"
-BuildPreReq:  php, gcc
+BuildPreReq:  php, gcc, gcc::with_cxx = yes
 PreReq:       php
 %endif
 AutoReq:      no
