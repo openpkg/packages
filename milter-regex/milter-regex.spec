@@ -47,10 +47,10 @@ Patch0:       milter-regex.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  sendmail >= 8.13.0
-PreReq:       sendmail >= 8.13.0
+BuildPreReq:  milter
+PreReq:       milter
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -79,10 +79,10 @@ AutoReqProv:  no
 %build
     #   build program
     CC="%{l_cc}"
-    CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="%{l_cppflags}"
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
-    LIBS="%{l_fsl_libs} -lmilter"
+    CFLAGS="%{l_cflags -O} `pkg-config milter --cflags-only-other`"
+    CPPFLAGS="%{l_cppflags} `pkg-config milter --cflags-only-I`"
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} `pkg-config milter --libs-only-other`"
+    LIBS="%{l_fsl_libs} `pkg-config milter --libs-only-l`"
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
         *-linux*   ) CFLAGS="$CFLAGS -pthread" ;;
