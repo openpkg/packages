@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.6
-Release:      20061114
+Release:      20061228
 
 #   package options
 %option       with_fsl  yes
@@ -60,7 +60,7 @@ AutoReqProv:  no
 
 %description
     milter-regex is a Sendmail "milter" API based plugin that rejects or
-    discards mail messages atching regular expressions.
+    discards mail messages matching regular expressions.
 
 %track
     prog milter-regex = {
