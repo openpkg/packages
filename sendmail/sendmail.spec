@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.13.8
-Release:      20061022
+Release:      20061228
 
 #   package options
 %option       with_fsl       yes
@@ -195,7 +195,6 @@ Conflicts:    exim, postfix, ssmtp
 %endif
 %if "%{with_milter}" == "yes"
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DMILTER=1')dnl"
-        echo "APPENDDEF(\`conf_libmilter_ENVDEF', \`-D_FFR_MILTER_ROOT_UNSAFE')dnl"
 %else
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DMILTER=0')dnl"
 %endif
@@ -211,7 +210,6 @@ Conflicts:    exim, postfix, ssmtp
 %endif
 %if "%{with_ipv6}" == "yes"
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DNETINET6')dnl"
-        echo "APPENDDEF(\`conf_libmilter_ENVDEF', \`-DNETINET6')dnl"
 %endif
         echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DPICKY_HELO_CHECK')dnl"
 %if "%{with_socketmap}" == "yes"
@@ -221,13 +219,6 @@ Conflicts:    exim, postfix, ssmtp
 
     #   build Sendmail package
     %{l_make} %{l_mflags}
-
-%if "%{with_milter}" == "yes"
-    #   have to separately invoke "Build" script in libmilter dir
-    ( cd libmilter
-      ./Build
-    ) || exit $?
-%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -255,21 +246,6 @@ Conflicts:    exim, postfix, ssmtp
        MAILDIR=%{l_prefix}/etc/sendmail
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/rmail \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/rmail
-
-%if "%{with_milter}" == "yes"
-    #   install libraries and includes for building milters
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/libmilter
-    %{l_shtool} install -c -m 644 \
-        include/libmilter/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/libmilter/
-    %{l_shtool} install -c -m 644 \
-        obj.*/libsm/libsm.a \
-        obj.*/libsmutil/libsmutil.a \
-        obj.*/libsmdb/libsmdb.a \
-        obj.*/libmilter/libmilter.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
-%endif
 
     #   remember the Sendmail M4 stuff for re-configuration
     ( %{l_tar} cf $RPM_BUILD_ROOT%{l_prefix}/etc/sendmail/cf.tar cf ) || exit $?
