@@ -30,7 +30,7 @@
 #   package information
 Name:         milter
 Summary:      Mail Filtering API
-URL:          http://www.milter.org/
+URL:          http://www.sendmail.org/doc/sendmail-current/libmilter/docs/
 Vendor:       Eric Allman, Todd Vierling
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
