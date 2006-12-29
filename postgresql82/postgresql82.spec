@@ -33,8 +33,8 @@
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.2.2
 %define       V_slony1_dir      1202
-%define       V_pgcluster       1.7.0rc1
-%define       V_pgcluster_dir   1186
+%define       V_pgcluster       1.7.0rc2
+%define       V_pgcluster_dir   1209
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql_base}.%{V_postgresql_pl}
-Release:      20061220
+Release:      20061229
 
 #   package options
 %option       with_server       yes
@@ -252,6 +252,7 @@ Conflicts:    postgresql
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags readline} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
 %if "%{with_slony1}" == "yes"
     CFLAGS="$CFLAGS -pthread"
 %endif
@@ -262,6 +263,11 @@ Conflicts:    postgresql
 %if "%{with_kerberos}" == "yes"
     CPPFLAGS="$CPPFLAGS %{l_cppflags kerberos}"
     LDFLAGS="$LDFLAGS %{l_ldflags kerberos}"
+%endif
+%if "%{with_pgcluster}" == "yes"
+    case "%{l_platform -t}" in
+        *-freebsd* ) LIBS="$LIBS -lcompat" ;;
+    esac
 %endif
     export TAR="%{l_tar}"
     export YACC="bison -y"
