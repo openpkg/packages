@@ -1,16 +1,16 @@
 Index: Makefile.in
---- Makefile.in.orig	2004-04-13 21:35:26 +0200
-+++ Makefile.in	2005-04-25 09:31:02 +0200
-@@ -31,7 +31,7 @@
- CPPFLAGS = @DEFS@ @CPPFLAGS@ -I$(top_srcdir)/src
- CFLAGS = @CFLAGS@ @SDEFS@ 
+--- Makefile.in	2006-12-28 22:34:36 +0100
++++ Makefile.in	2006-12-29 08:43:16 +0100
+@@ -33,7 +33,7 @@
+ CFLAGS = @CFLAGS@
+ ALL_CFLAGS = $(CPPFLAGS) $(INCLUDES) $(CFLAGS)
  LDFLAGS = @LDFLAGS@
 -LIBS = @LIBS@ @NEON_LIBS@
 +LIBS = @NEON_LIBS@ @LIBS@
  
  TARGET = $(PACKAGE)
- SUBDIRS = libneon @SUBDIRS@
-@@ -53,7 +53,7 @@
+ SUBDIRS = lib/neon lib/intl
+@@ -55,7 +55,7 @@
  .PHONY: subdirs install again clean
  
  $(TARGET): $(ALLOBJS) subdirs
@@ -18,25 +18,4 @@ Index: Makefile.in
 +	$(CC) -o $(TARGET) $(ALLOBJS) $(LDFLAGS) $(LIBS)
  
  .c.o:
- 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ -c $<
-Index: configure
---- configure.orig	2005-12-31 14:18:31 +0100
-+++ configure	2006-05-16 08:51:44 +0200
-@@ -8732,7 +8732,7 @@
- echo "${ECHO_T}$ne_cv_lib_neon" >&6
-     if test "$ne_cv_lib_neon" = "yes"; then
-        ne_cv_lib_neonver=no
--       for v in 24 25; do
-+       for v in 24 25 26; do
-           case $ne_libver in
-           0.$v.*) ne_cv_lib_neonver=yes ;;
-           esac
-@@ -8988,7 +8988,7 @@
- echo "${ECHO_T}$ne_cv_lib_neon" >&6
-     if test "$ne_cv_lib_neon" = "yes"; then
-        ne_cv_lib_neonver=no
--       for v in 24 25; do
-+       for v in 24 25 26; do
-           case $ne_libver in
-           0.$v.*) ne_cv_lib_neonver=yes ;;
-           esac
+ 	$(CC) $(ALL_CFLAGS) -o $@ -c $<
