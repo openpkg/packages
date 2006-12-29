@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20061218
+Release:      20061229
 
 #   package options
 %option       with_v2              yes
@@ -240,7 +240,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    if [ $1 -eq 1 ]; then
+    if [ $1 -eq 1 ]; then : ;
         #   optionally link into ODBC
 %if "%{with_odbc}" == "yes"
         ( echo "[SQLite3]"
@@ -267,7 +267,7 @@ AutoReqProv:  no
     fi
 
 %preun
-    if [ $1 -eq 0 ]; then
+    if [ $1 -eq 1 ]; then : ;
         #   optionally unlink from ODBC
 %if "%{with_odbc}" == "yes"
         $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "SQLite3 DataSource" >/dev/null 2>&1 || true
