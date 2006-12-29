@@ -29,11 +29,11 @@ URL:          http://www.ez-ipupdate.com/
 Vendor:       Angus Mackay
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      3.0.10
-Release:      20061116
+Release:      20061229
 
 #   list of sources
 Source0:      http://ez-ipupdate.com/dist/ez-ipupdate-%{version}.tar.gz
