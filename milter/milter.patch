@@ -1,0 +1,16 @@
+Index: Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm
+--- Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm.orig	2004-08-04 19:07:51 +0200
++++ Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm	2006-12-29 18:09:48 +0100
+@@ -245,6 +245,12 @@
+ 					$this->{symbols}{$code}{$name} = $value;
+ 				}
+ 			} elsif ($cmd eq SMFIC_BODYEOB) {
++				#   SMFIC_BODYEOB is a single MILTER protocol
++				#   command, but is carries two MILTER API
++				#   semantics and hence (also closely following
++				#   Sendmail's libmilter) we have to call both
++				#   the MILTER API 'body' and 'eom' callbacks!
++				$this->call_hooks('body', $buf, length($buf)) if (length($buf) > 0);
+ 				$this->call_hooks('eom');
+ 			} elsif ($cmd eq SMFIC_HELO) {
+ 				my $helo = &$split_buf;

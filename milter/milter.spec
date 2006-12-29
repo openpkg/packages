@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20061228
+Release:      20061229
 
 #   package options
 %option       with_perl  no
@@ -48,6 +48,7 @@ Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_libmilter}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/sourceforge/pmilter/Sendmail-PMilter-%{V_sendmail_pmilter}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/sourceforge/pmilter/Mail-Milter-%{V_mail_milter}.tar.gz
 Source3:      milter.pc
+Patch0:       milter.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -87,10 +88,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-%if "%{with_perl}" == "yes"
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-%endif
+    %patch -p0
 
 %build
     #   build C API
