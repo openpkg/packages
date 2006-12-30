@@ -126,7 +126,7 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/*' \
         '%config %{l_prefix}/etc/milter-regex/*' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/milter-regex'
+        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/milter-regex'
 
 %files -f files
 
