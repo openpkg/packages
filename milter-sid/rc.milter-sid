@@ -21,7 +21,7 @@
         [ -f $milter_sid_pidfile ] && kill -$1 `cat $milter_sid_pidfile`
     }
 
-%status -u @l_rusr@ -o
+%status -u @l_susr@ -o
     milter_sid_usable="unknown"
     milter_sid_active="no"
     rcService milter-sid enable yes && \
@@ -30,17 +30,19 @@
     echo "milter_sid_usable=\"$milter_sid_usable\""
     echo "milter_sid_active=\"$milter_sid_active\""
 
-%start -u @l_rusr@
+%start -u @l_susr@
     rcService milter-sid enable yes || exit 0
     rcService milter-sid active yes && exit 0
     rm -f $milter_sid_socket >/dev/null 2>&2 || true
-    @l_prefix@/sbin/sid-filter \
-         -l -u $milter_sid_user \
-         -p local:$milter_sid_socket \
-         -P $milter_sid_pidfile \
-         $milter_sid_flags
+    ( umask 002
+      @l_prefix@/sbin/sid-filter \
+           -l -u $milter_sid_user \
+           -p local:$milter_sid_socket \
+           -P $milter_sid_pidfile \
+           $milter_sid_flags
+    ) || exit $?
 
-%stop -u @l_rusr@
+%stop -u @l_susr@
     rcService milter-sid enable yes || exit 0
     rcService milter-sid active no  && exit 0
     milter_sid_signal TERM
@@ -48,12 +50,12 @@
     rm -f $milter_sid_pidfile >/dev/null 2>&1 || true
     rm -f $milter_sid_socket  >/dev/null 2>&1 || true
 
-%restart -u @l_rusr@
+%restart -u @l_susr@
     rcService milter-sid enable yes || exit 0
     rcService milter-sid active no  && exit 0
     rc milter-sid stop start
 
-%daily -u @l_rusr@
+%daily -u @l_susr@
     rcService milter-sid enable yes || exit 0
     shtool rotate -f \
         -n $milter_sid_numfiles -s $milter_sid_minsize -d \

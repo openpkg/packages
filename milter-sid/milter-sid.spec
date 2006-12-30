@@ -102,7 +102,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/*' \
-        '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/milter-sid'
+        '%attr(755,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/milter-sid'
 
 %files -f files
 
