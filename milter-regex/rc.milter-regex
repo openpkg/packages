@@ -64,6 +64,6 @@
         -n ${milter_regex_numfiles} -s ${milter_regex_minsize} -d \
         -z ${milter_regex_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
         -P "${milter_regex_prolog}" \
-        -E "${milter_regex_epilog}; rc milter_regex restart" \
+        -E "${milter_regex_epilog}; rc milter-regex restart" \
         ${milter_regex_logfile}
 
