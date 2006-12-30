@@ -48,8 +48,6 @@
     dbmail_usable="unknown"
     dbmail_active="no"
     rcService dbmail enable yes && \
-        dbmail_enable="yes"
-    rcService dbmail enable yes && \
         dbmail_signal 0 && dbmail_active="yes"
     echo "dbmail_enable=\"$dbmail_enable\""
     echo "dbmail_usable=\"$dbmail_usable\""
