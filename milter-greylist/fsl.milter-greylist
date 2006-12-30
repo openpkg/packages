@@ -1,0 +1,16 @@
+##
+##  fsl.milter-greylist -- OSSP fsl configuration
+##
+
+ident (milter-greylist)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/milter-greylist/milter-greylist.log",
+            perm=0644
+        )
+    }
+};
+

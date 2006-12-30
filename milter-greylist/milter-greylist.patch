@@ -1,0 +1,53 @@
+Index: acl.c
+--- acl.c.orig	2006-12-29 21:38:17 +0100
++++ acl.c	2006-12-30 12:52:01 +0100
+@@ -627,7 +627,7 @@
+ 		exit(EX_OSERR);
+ 	}
+ 
+-	memset(acl, 0, sizeof (acl));
++	memset(acl, 0, sizeof(*acl));
+ 	acl->a_delay = -1;
+ 	acl->a_autowhite = -1;
+ 	LIST_INIT(&acl->a_clause);
+Index: milter-greylist.c
+--- milter-greylist.c.orig	2006-12-29 19:32:44 +0100
++++ milter-greylist.c	2006-12-30 12:59:15 +0100
+@@ -1313,6 +1313,11 @@
+ 	 */
+ 	if (conf.c_user != NULL) {
+ 		struct passwd *pw = NULL;
++		struct group *gr = NULL;
++		char *c_group = NULL;
++
++		if ((c_group = strchr(conf.c_user, ':')) != NULL)
++			*c_group++ = '\0';
+ 
+ 		if ((pw = getpwnam(conf.c_user)) == NULL) {
+ 			mg_log(LOG_ERR, "%s: cannot get user %s data: %s",
+@@ -1320,6 +1325,15 @@
+ 			exit(EX_OSERR);
+ 		}
+ 
++		if (c_group != NULL) {
++			if ((gr = getgrnam(c_group)) == NULL) {
++				mg_log(LOG_ERR, "%s: cannot get group %s data: %s",
++			    	argv[0], c_group, strerror(errno));
++				exit(EX_OSERR);
++			}
++			pw->pw_gid = gr->gr_gid;
++		}
++
+ #ifdef HAVE_INITGROUPS
+ 		if (initgroups(conf.c_user, pw->pw_gid) != 0) {
+ 		        mg_log(LOG_ERR, "%s: cannot change "
+@@ -1370,6 +1384,9 @@
+ 	 * Here we go!
+ 	 */
+ 	conf_release();
++	umask(S_IWOTH);
++	smfi_opensocket(1);
++	umask(S_IWGRP|S_IWOTH);
+ 	exitval = smfi_main();
+ 	mg_log(LOG_ERR, "smfi_main() returned %d", exitval);
+ 	
