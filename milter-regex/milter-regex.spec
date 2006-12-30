@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  milter
-PreReq:       milter
+BuildPreReq:  milter, pcre
+PreReq:       milter, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -72,17 +72,17 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;/etc/milter-regex\.conf;%{l_prefix}/etc/milter-regex/milter-regex.conf;g' \
-        milter-regex.c milter-regex.8
 
 %build
     #   build program
+    %{l_shtool} subst \
+        -e 's;/etc/milter-regex\.conf;%{l_prefix}/etc/milter-regex/milter-regex.conf;g' \
+        milter-regex.c milter-regex.8
     CC="%{l_cc}"
-    CFLAGS="%{l_cflags -O} `pkg-config milter --cflags-only-other`"
-    CPPFLAGS="%{l_cppflags} `pkg-config milter --cflags-only-I`"
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} `pkg-config milter --libs-only-other`"
-    LIBS="%{l_fsl_libs} `pkg-config milter --libs-only-l`"
+    CFLAGS="%{l_cflags -O} `pkg-config milter libpcre --cflags-only-other`"
+    CPPFLAGS="%{l_cppflags} `pkg-config milter libpcre --cflags-only-I`"
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} `pkg-config milter libpcre --libs-only-other`"
+    LIBS="%{l_fsl_libs} `pkg-config milter --libs-only-l` -lpcreposix -lpcre"
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -pthread" ;;
         *-linux*   ) CFLAGS="$CFLAGS -pthread" ;;
