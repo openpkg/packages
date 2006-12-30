@@ -130,7 +130,9 @@ AutoReqProv:  no
           --with-user="%{l_rusr}" \
           --with-milterinc="%{l_prefix}/include/milter" \
           --with-milterlib="%{l_prefix}/lib"
-      %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} \
+          AMAVIS_USER="%{l_rusr}" \
+          AMAVIS_GROUP="%{l_mgrp}"
     ) || exit $?
 %endif
 
@@ -176,7 +178,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/amavisd/amavisd.conf' \
         '%doc %{l_prefix}/share/amavisd/*' \
-        '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd' \
+        '%attr(0750,%{l_rusr},%{l_mgrp}) %{l_prefix}/var/amavisd' \
         '%attr(0750,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/amavisd/*'
 
 %files -f files
@@ -202,6 +204,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} amavisd stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/amavisd/.spamassassin >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/amavisd/*.log* >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/amavisd/*.sum* >/dev/null 2>&1 || true
     exit 0
