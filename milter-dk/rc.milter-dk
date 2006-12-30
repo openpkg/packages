@@ -53,7 +53,7 @@
 %restart -u @l_rusr@
     rcService milter-dk enable yes || exit 0
     rcService milter-dk active no  && exit 0
-    rc milter_dk stop start
+    rc milter-dk stop start
 
 %daily -u @l_rusr@
     rcService milter-dk enable yes || exit 0

@@ -51,7 +51,7 @@
 %restart -u @l_rusr@
     rcService milter-sid enable yes || exit 0
     rcService milter-sid active no  && exit 0
-    rc milter_sid stop start
+    rc milter-sid stop start
 
 %daily -u @l_rusr@
     rcService milter-sid enable yes || exit 0
