@@ -42,6 +42,7 @@ Release:      20061230
 Source0:      http://switch.dl.sourceforge.net/dk-milter/dk-milter-%{version}.tar.gz
 Source1:      rc.milter-dk
 Source2:      fsl.milter-dk
+Patch0:       milter-dk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dk-milter-%{version}
+    %patch -p0
 
 %build
     extlibs="%{l_fsl_libs}"
