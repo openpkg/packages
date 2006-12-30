@@ -22,7 +22,7 @@
         [ -f $milter_dk_pidfile ] && kill -$1 `cat $milter_dk_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     milter_dk_usable="unknown"
     milter_dk_active="no"
     rcService milter-dk enable yes && \
