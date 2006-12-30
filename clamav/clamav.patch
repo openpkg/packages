@@ -1,0 +1,16 @@
+Index: clamav-milter/clamav-milter.c
+--- clamav-milter/clamav-milter.c.orig	2006-12-11 01:42:18 +0100
++++ clamav-milter/clamav-milter.c	2006-12-30 10:42:08 +0100
+@@ -830,10 +830,12 @@
+ 	}
+ 	port = argv[optind];
+ 
++#if 0
+ 	if(verifyIncomingSocketName(port) < 0) {
+ 		fprintf(stderr, _("%s: socket-addr (%s) doesn't agree with sendmail.cf\n"), argv[0], port);
+ 		return EX_CONFIG;
+ 	}
++#endif
+ 	if(strncasecmp(port, "inet:", 5) == 0)
+ 		if(!lflag) {
+ 			/*

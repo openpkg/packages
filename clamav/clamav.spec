@@ -33,11 +33,15 @@ Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      0.88.7
-Release:      20061211
+Release:      20061230
+
+#   package options
+%option       with_milter  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/clamav/clamav-%{version}.tar.gz
 Source1:      rc.clamav
+Patch0:       clamav.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -46,6 +50,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, bzip2
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib, curl, gmp
 PreReq:       zlib, curl, gmp
+%if "%{with_milter}" == "yes"
+BuildPreReq:  milter
+PreReq:       milter
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +76,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
@@ -84,10 +93,17 @@ AutoReqProv:  no
         --with-libcurl \
         --with-user=%{l_rusr} \
         --with-group=%{l_rgrp} \
+        --without-tcpwrappers \
         --disable-clamav \
         --disable-clamuko \
         --disable-urandom \
         --disable-cr \
+%if "%{with_milter}" == "yes"
+        --enable-milter \
+        --with-sendmail=/dev/null \
+%else
+        --disable-milter \
+%endif
         --disable-shared
 
     #   build package
@@ -130,7 +146,9 @@ AutoReqProv:  no
     #   strip-down installation hierarchy
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/clamav-milter.1
+%if "%{with_milter}" == "no"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/clamav-milter.8
+%endif
 
     #   create additional installation directory
     %{l_shtool} mkdir -f -p -m 755 \
