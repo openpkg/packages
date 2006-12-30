@@ -116,7 +116,7 @@ AutoReqProv:  no
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} milter-dk status 2>/dev/null`
-    [ ".$milter_dk" = .yes ] && %{l_rc} milter-dk restart
+    [ ".$milter_dk_active" = .yes ] && %{l_rc} milter-dk restart
     exit 0
 
 %preun
