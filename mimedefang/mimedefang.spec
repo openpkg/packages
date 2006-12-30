@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.58
-Release:      20061108
+Release:      20061230
 
 #   package options
 %option       with_clamav    no
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  sendmail > 8.12.0, perl, perl-mail, perl-crypto, perl-ds
-PreReq:       sendmail > 8.12.0, perl, perl-mail, perl-crypto, perl-ds
+BuildPreReq:  milter, perl, perl-mail, perl-crypto, perl-ds
+PreReq:       milter, perl, perl-mail, perl-crypto, perl-ds
 %if "%{with_clamav}" == "yes"
 BuildPreReq:  clamav
 PreReq:       clamav
@@ -84,7 +84,14 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mimedefang \
         --with-confsubdir="" \
+        --with-sendmail=%{l_prefix}/sbin/sendmail \
+        --with-milterinc=%{l_prefix}/include \
+        --with-milterlib=%{l_prefix}/lib \
+        --with-spooldir=%{l_prefix}/var/mimedefang/spool \
+        --with-quarantinedir=%{l_prefix}/var/mimedefang/quarantine \
+        --with-user=%{l_rusr} \
 %if "%{with_clamav}" == "yes"
+        --enable-anti-virus \
         --enable-clamav \
         --enable-clamd \
         --disable-antivir \
@@ -100,14 +107,10 @@ AutoReqProv:  no
         --disable-fprot \
         --disable-sophie \
         --disable-nvcc \
-        --disable-trophie \
+        --disable-trophie
 %else
-        --disable-anti-virus \
+        --disable-anti-virus
 %endif
-        --with-sendmail=%{l_prefix}/sbin/sendmail \
-        --with-spooldir=%{l_prefix}/var/mimedefang/spool \
-        --with-quarantinedir=%{l_prefix}/var/mimedefang/quarantine \
-        --with-user=%{l_rusr}
 
     #   build program
     %{l_make} %{l_mflags} install RPM_INSTALL_ROOT=$RPM_BUILD_ROOT
