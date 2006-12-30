@@ -24,7 +24,7 @@
 
 #   package information
 Name:         milter-regex
-Summary:      Regular Expressions Based Sendmail Filter
+Summary:      Mail Filter for Regular Expressions based ACL
 URL:          http://www.benzedrine.cx/milter-regex.html
 Vendor:       Daniel Hartmeier
 Packager:     OpenPKG Foundation e.V.
