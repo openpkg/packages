@@ -5,8 +5,8 @@
 
 %config
     milter_regex_enable="$openpkg_rc_def"
+    milter_regex_flags=""
     milter_regex_user="@l_rusr@"
-    milter_regex_options=""
     milter_regex_prolog="true"
     milter_regex_epilog="true"
     milter_regex_numfiles="10"
@@ -38,7 +38,9 @@
     ( nohup @l_prefix@/bin/milter-regex -d \
          -u $milter_regex_user \
          -c $milter_regex_cfgfile \
-         -p $milter_regex_socket </dev/null >/dev/null 2>&1 &
+         -p $milter_regex_socket \
+         $milter_regex_flags \
+         </dev/null >/dev/null 2>&1 &
       echo $! >$milter_regex_pidfile
     ) >/dev/null 2>&1
 
