@@ -5,7 +5,7 @@
 
 %config
     milter_sid_enable="$openpkg_rc_def"
-    milter_sid_flags="-D -r0 -t"
+    milter_sid_flags="-D -h -r0 -t"
     milter_sid_user="@l_rusr@"
     milter_sid_prolog="true"
     milter_sid_epilog="true"
