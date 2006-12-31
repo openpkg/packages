@@ -31,7 +31,8 @@ fi
 #   key generation   
 echo "++ generating $keysize bit RSA key $keyfile"
 if [ ! -f $keyfile ]; then
-    @l_prefix@/bin/openssl genrsa -out $keyfile $keysize
+    (umask 027; @l_prefix@/bin/openssl genrsa -out $keyfile $keysize)
+    chown @l_rusr@:@l_musr@ $keyfile; chmod 640 $keyfile
 else
     echo "** FILE ALREADY EXISTS, NOT OVERRIDDEN, KEPT AS IS"
 fi

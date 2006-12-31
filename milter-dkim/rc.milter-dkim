@@ -8,7 +8,7 @@
     milter_dkim_selector="main"
     milter_dkim_domain="example.com"
     milter_dkim_keyfile="@l_prefix@/etc/milter-dkim/main.example.com.pem"
-    milter_dkim_flags="-c relaxed"
+    milter_dkim_flags="-c relaxed -h"
     milter_dkim_prolog="true"
     milter_dkim_epilog="true"
     milter_dkim_numfiles="10"
