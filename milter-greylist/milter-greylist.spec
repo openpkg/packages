@@ -37,6 +37,8 @@ Release:      20061231
 
 #   package options
 %option       with_fsl  yes
+%option       with_curl no
+%option       with_spf  no
 
 #   list of sources
 Source0:      ftp://ftp.espci.fr/pub/milter-greylist/milter-greylist-%{version}.tgz
@@ -50,11 +52,19 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  milter, db, curl, libspf2
-PreReq:       milter, db, curl, libspf2
+BuildPreReq:  milter, db
+PreReq:       milter, db
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_curl}" == "yes"
+BuildPreReq:  curl
+PreReq:       curl
+%endif
+%if "%{with_spf}" == "yes"
+BuildPreReq:  libspf2
+PreReq:       libspf2
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -76,19 +86,33 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} `pkg-config libcurl db --cflags-only-other`" \
-    CPPFLAGS="%{l_cppflags} `pkg-config libcurl db --cflags-only-I`" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags} `pkg-config libcurl db --libs-only-other`" \
-    LIBS="%{l_fsl_libs} `pkg-config libcurl db --libs-only-l`" \
+    export CC="%{l_cc}" \
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs}"
+    CFLAGS="$CFLAGS `pkg-config db --cflags-only-other`"
+    CPPFLAGS="$CPPFLAGS `pkg-config db --cflags-only-I`"
+    LDFLAGS="$LDFLAGS `pkg-config db --libs-only-other`"
+    LIBS="$LIBS `pkg-config db --libs-only-l`"
+%if "%{with_curl}" == "yes"
+    CFLAGS="$CFLAGS `pkg-config libcurl --cflags-only-other`"
+    CPPFLAGS="$CPPFLAGS `pkg-config libcurl --cflags-only-I`"
+    LDFLAGS="$LDFLAGS `pkg-config libcurl --libs-only-other`"
+    LIBS="$LIBS `pkg-config libcurl --libs-only-l`"
+%endif
     sh ./configure \
         --prefix=%{l_prefix} \
         --with-conffile=%{l_prefix}/etc/milter-greylist/greylist.conf \
         --with-dumpfile=%{l_prefix}/var/milter-greylist/greylist.db \
         --with-libmilter=%{l_prefix} \
         --with-db=%{l_prefix} \
+%if "%{with_curl}" == "yes"
         --with-libcurl=%{l_prefix} \
+%endif
+%if "%{with_spf}" == "yes"
         --with-libspf2=%{l_prefix} \
+%endif
         --with-user=%{l_rusr} \
         --enable-dnsrbl
 
