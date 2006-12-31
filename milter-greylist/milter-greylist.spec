@@ -52,8 +52,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  milter, db
-PreReq:       milter, db
+BuildPreReq:  milter, pcre
+PreReq:       milter, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
@@ -101,12 +101,12 @@ AutoReqProv:  no
     LDFLAGS="$LDFLAGS `pkg-config libcurl --libs-only-other`"
     LIBS="$LIBS `pkg-config libcurl --libs-only-l`"
 %endif
+    LIBS="$LIBS -lpcreposix -lpcre"
     sh ./configure \
         --prefix=%{l_prefix} \
         --with-conffile=%{l_prefix}/etc/milter-greylist/greylist.conf \
-        --with-dumpfile=%{l_prefix}/var/milter-greylist/greylist.db \
+        --with-dumpfile=%{l_prefix}/var/milter-greylist/greylist.dump \
         --with-libmilter=%{l_prefix} \
-        --with-db=%{l_prefix} \
 %if "%{with_curl}" == "yes"
         --with-libcurl=%{l_prefix} \
 %endif
