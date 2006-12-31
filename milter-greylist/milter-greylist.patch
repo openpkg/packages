@@ -1,6 +1,6 @@
 Index: milter-greylist.8
 --- milter-greylist.8.orig	2006-08-30 22:50:42 +0200
-+++ milter-greylist.8	2006-12-31 09:57:22 +0100
++++ milter-greylist.8	2006-12-31 12:39:02 +0100
 @@ -46,7 +46,7 @@
  [\fB-r\fR]
  [\fB-S\fR]
@@ -35,8 +35,38 @@ Index: milter-greylist.8
  Matthieu Herrb,
 Index: milter-greylist.c
 --- milter-greylist.c.orig	2006-12-29 19:32:44 +0100
-+++ milter-greylist.c	2006-12-31 09:58:12 +0100
-@@ -1313,6 +1313,11 @@
++++ milter-greylist.c	2006-12-31 12:41:45 +0100
+@@ -334,7 +334,9 @@
+ 	priv = (struct mlfi_priv *) smfi_getpriv(ctx);
+ 
+ 	if ((priv->priv_queueid = smfi_getsymval(ctx, "{i}")) == NULL) {
++#if 0
+ 		mg_log(LOG_DEBUG, "smfi_getsymval failed for {i}");
++#endif
+ 		priv->priv_queueid = "(unknown id)";
+ 	}
+ 
+@@ -618,6 +620,10 @@
+ 
+ 	priv = (struct mlfi_priv *) smfi_getpriv(ctx);
+ 
++	if (priv->priv_queueid == NULL || strcmp(priv->priv_queueid, "(unknown id)") == 0)
++		if ((priv->priv_queueid = smfi_getsymval(ctx, "{i}")) == NULL)
++			priv->priv_queueid = "(unknown id)";
++
+ 	if (priv->priv_msgcount > conf.c_maxpeek) {
+ 		mg_log(LOG_DEBUG, "ignoring message beyond maxpeek = %d", 
+ 		    conf.c_maxpeek);
+@@ -820,6 +826,8 @@
+ 			ip = "IPv6:::1";
+ 	}
+ #endif
++	if (ip == NULL)
++		ip = smfi_getsymval(ctx, "{client_addr}");
+ 	if (ip == NULL) {
+ 		mg_log(LOG_DEBUG, "smfi_getsymval failed for {if_addr}");
+ 		ip = "0.0.0.0";
+@@ -1313,6 +1321,11 @@
  	 */
  	if (conf.c_user != NULL) {
  		struct passwd *pw = NULL;
@@ -48,7 +78,7 @@ Index: milter-greylist.c
  
  		if ((pw = getpwnam(conf.c_user)) == NULL) {
  			mg_log(LOG_ERR, "%s: cannot get user %s data: %s",
-@@ -1320,6 +1325,15 @@
+@@ -1320,6 +1333,15 @@
  			exit(EX_OSERR);
  		}
  
@@ -64,7 +94,7 @@ Index: milter-greylist.c
  #ifdef HAVE_INITGROUPS
  		if (initgroups(conf.c_user, pw->pw_gid) != 0) {
  		        mg_log(LOG_ERR, "%s: cannot change "
-@@ -1370,6 +1384,9 @@
+@@ -1370,6 +1392,9 @@
  	 * Here we go!
  	 */
  	conf_release();
@@ -74,7 +104,7 @@ Index: milter-greylist.c
  	exitval = smfi_main();
  	mg_log(LOG_ERR, "smfi_main() returned %d", exitval);
  	
-@@ -1396,7 +1413,7 @@
+@@ -1396,7 +1421,7 @@
  	mg_log(LOG_ERR,
  	    "       [-f configfile] [-h] [-l] [-q] [-r] [-S] [-T]");
  	mg_log(LOG_ERR,
