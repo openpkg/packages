@@ -1,8 +1,8 @@
 #!/bin/sh
 ##
 ##  openpkg.boot -- OpenPKG bootstrap procedure (look Ma, without hands ;)
-##  Copyright (c) 2000-2006 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2006 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that

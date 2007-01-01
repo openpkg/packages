@@ -1,7 +1,7 @@
 ##
 ##  rpm.patch.feature -- Annotated OpenPKG RPM Patch file
-##  Copyright (c) 2000-2006 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2006 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
 ##
 ##  This file assembles changes to existing RPM source files between
 ##  the original RedHat RPM and the OpenPKG RPM variant. It can be
