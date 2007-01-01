@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_yum_major  3.0
-%define       V_yum_minor  1
+%define       V_yum_minor  2
 
 #   package information
 Name:         yum
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_yum_major}.%{V_yum_minor}
-Release:      20061114
+Release:      20070101
 
 #   list of sources
 Source0:      http://linux.duke.edu/projects/yum/download/%{V_yum_major}/yum-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         docs/Makefile etc/Makefile Makefile
     %{l_shtool} subst \
         -e 's;$(PYVER);;g' \
-        yum/Makefile rpmUtils/Makefile repomd/Makefile
+        yum/Makefile rpmUtils/Makefile
     find . -name "*.py" -print |\
     xargs %{l_shtool} subst \
         -e 's;^#!/usr/bin/python;#!%{l_prefix}/bin/python;'
