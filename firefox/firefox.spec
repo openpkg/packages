@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/firefox/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        JUNK
 Group:        Web
 License:      MPL
 Version:      2.0.0.1
-Release:      20061222
+Release:      20070102
 
 #   package options
 %option       with_optimize   yes
@@ -71,6 +71,8 @@ AutoReqProv:  no
 
 %track
     prog firefox = {
+        disabled
+        comment   = "rse: JUNK class, so not need to track"
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/firefox/releases/
         regex     = (\d+\.\d+(\.\d+)+)
