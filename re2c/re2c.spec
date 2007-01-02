@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      MIT/PD
-Version:      0.10.6
-Release:      20061013
+Version:      0.11.0
+Release:      20070102
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/re2c/re2c-%{version}.tar.gz
