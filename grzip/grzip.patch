@@ -1,0 +1,57 @@
+Index: Makefile
+--- Makefile.orig	2007-01-01 22:22:25 +0100
++++ Makefile	2007-01-02 11:50:46 +0100
+@@ -6,21 +6,16 @@
+ # Modified compressor client program par Jean-Pierre Demailly
+ # (command line options matching more closely those of gzip/bzip2)
+ 
+-GRZIPLIB = -lgrzip -L.
++GRZIPLIB = -L. -lgrzip
+ 
+ CC       = gcc
+-WARNING  = -Wno-error
+-OPTFLAGS = -O6 -ffast-math -fomit-frame-pointer -fforce-addr \
+-   -DENABLE_NLS -DLOCALEDIR=\"/usr/share/locale\"
+-# CPUARCH  = -mcpu=pentium
+-CPUARCH  = -march=pentium
++WARNING  =
++OPTFLAGS = -O2 -ffast-math -fomit-frame-pointer -fforce-addr
++CPUARCH  =
+ 
+-CFLAGS   = $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -lm
++CFLAGS   = $(OPTFLAGS) $(WARNING)
+ 
+-static: grzip_static
+-	@echo "\nType 'make all' to generate shared library\n"
+-
+-all: libgrzip.so GRZipII grzip grzip_static 
++all: libgrzip.a grzip
+ 
+ install: static
+ 	if [ -x grzip_static ] ; then install -c -s grzip_static /usr/bin/grzip ; fi
+@@ -33,21 +28,21 @@
+ 
+ GRZipII: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
+ 	libgrzip.c GRZipII.c
+-	$(CC) $(CFLAGS) GRZipII.c -o GRZipII
++	$(CC) $(CFLAGS) GRZipII.c -o GRZipII -lm
+ 
+ grzip: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
+ 	libgrzip.c main.c grzip.c
+-	$(CC) $(CFLAGS) $(GRZIPLIB) grzip.c -o grzip
++	$(CC) $(CFLAGS) grzip.c -o grzip $(GRZIPLIB) -lm
+ 
+ grzip_static: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
+   Rec_Flt.c libgrzip.c main.c grzip.c
+ 	$(CC) $(CFLAGS) grzip_static.c -o grzip_static
+ 	cd po ; make
+ 
+-libgrzip.so: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
++libgrzip.a: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
+   Rec_Flt.c main.c libgrzip.c
+ 	$(CC) $(CFLAGS) -c libgrzip.c -o libgrzip.o
+-	$(CC) -shared -Wl,-soname,libgrzip.so libgrzip.o -o libgrzip.so
++	ar rc libgrzip.a libgrzip.o
+ 	
+ pot:
+ 	xgettext --keyword=_ -o grzip.pot main.c
