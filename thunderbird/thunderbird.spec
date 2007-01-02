@@ -29,11 +29,11 @@ URL:          http://www.mozilla.org/products/thunderbird/
 Vendor:       The Mozilla Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        JUNK
 Group:        Web
 License:      MPL
 Version:      1.0.7
-Release:      20061013
+Release:      20070102
 
 #   package options
 %option       with_optimize   yes
@@ -74,6 +74,8 @@ AutoReqProv:  no
 
 %track
     prog thunderbird = {
+        disabled
+        comment   = "rse: JUNK class, so not need to track"
         version   = %{version}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/thunderbird/releases/
         regex     = (\d+\.\d+(\.\d+)+)
