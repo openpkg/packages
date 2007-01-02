@@ -25,7 +25,7 @@
 #   package information
 Name:         bbe
 Summary:      Binary Block Editor
-URL:          http://members.surfeu.fi/tjsa/bbe/
+URL:          http://sourceforge.net/projects/bbe-/
 Vendor:       Timo Savinen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      0.2.2
-Release:      20061105
+Release:      20070102
 
 #   list of sources
-Source0:      http://members.surfeu.fi/tjsa/bbe/dist/bbe-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/bbe-/bbe-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog bbe = {
         version   = %{version}
-        url       = http://members.surfeu.fi/tjsa/bbe/
+        url       = http://prdownloads.sourceforge.net/bbe-/
         regex     = bbe-(__VER__)\.tar\.gz
     }
 
