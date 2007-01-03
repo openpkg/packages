@@ -30,7 +30,7 @@
 %define       V_devel_size_report               0.10
 %define       V_devel_trace                     0.10
 %define       V_devel_dumpvar                   0.02
-%define       V_data_treedumper                 0.31
+%define       V_data_treedumper                 0.32
 %define       V_data_treedumper_oo              0.07
 %define       V_data_treedumper_renderer_ascii  0.03
 %define       V_data_treedumper_renderer_dhtml  0.07
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061013
+Release:      20070103
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Devel/Devel-CallStack-%{V_devel_callstack}.tar.gz
