@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      0.6.5
-Release:      20061013
+Version:      0.6.6
+Release:      20070103
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
