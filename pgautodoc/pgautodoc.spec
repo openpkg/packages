@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      BSD
-Version:      1.25
-Release:      20061013
+Version:      1.30
+Release:      20070103
 
 #   list of sources
 Source0:      http://www.rbt.ca/autodoc/binaries/postgresql_autodoc-%{version}.tar.gz
