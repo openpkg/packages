@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2007-01-01 22:22:25 +0100
-+++ Makefile	2007-01-02 11:50:46 +0100
-@@ -6,21 +6,16 @@
+--- Makefile.orig	2007-01-02 21:50:16 +0100
++++ Makefile	2007-01-03 10:04:43 +0100
+@@ -6,24 +6,16 @@
  # Modified compressor client program par Jean-Pierre Demailly
  # (command line options matching more closely those of gzip/bzip2)
  
@@ -9,27 +9,29 @@ Index: Makefile
 +GRZIPLIB = -L. -lgrzip
  
  CC       = gcc
--WARNING  = -Wno-error
--OPTFLAGS = -O6 -ffast-math -fomit-frame-pointer -fforce-addr \
--   -DENABLE_NLS -DLOCALEDIR=\"/usr/share/locale\"
--# CPUARCH  = -mcpu=pentium
--CPUARCH  = -march=pentium
+-# WARNING  = -Wno-error
+-WARNING  = -Wall
+-# OPTFLAGS = -O6 -ffast-math -fomit-frame-pointer -fforce-addr
+-OPTFLAGS = -O2 -DENABLE_NLS -DLOCALEDIR=\"/usr/share/locale\"
+-# CPUARCH  = -march=pentium
 +WARNING  =
-+OPTFLAGS = -O2 -ffast-math -fomit-frame-pointer -fforce-addr
++OPTFLAGS = -O2
 +CPUARCH  =
  
--CFLAGS   = $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -lm
-+CFLAGS   = $(OPTFLAGS) $(WARNING)
+ CFLAGS = $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -lm
  
 -static: grzip_static
 -	@echo "\nType 'make all' to generate shared library\n"
+-	@echo "grzip has been reported to be 64-bit unsafe. Further testing/correction"
+-	@echo "is thus needed on 64-bit machines. Tests on smallendian machines"
+-	@echo "(e.g. LinuxPPC) are equally welcome.\n"
 -
 -all: libgrzip.so GRZipII grzip grzip_static 
 +all: libgrzip.a grzip
  
  install: static
  	if [ -x grzip_static ] ; then install -c -s grzip_static /usr/bin/grzip ; fi
-@@ -33,21 +28,21 @@
+@@ -37,21 +29,21 @@
  
  GRZipII: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
  	libgrzip.c GRZipII.c
