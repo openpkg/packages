@@ -41,7 +41,7 @@ Source0:      http://pan.rebelbase.com/download/releases/%{version}/source/pan-%
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
 PreReq:       X11, glib2::with_threads = yes, gtk2, gnet, libxml, libiconv
