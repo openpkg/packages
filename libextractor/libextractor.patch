@@ -1,19 +1,31 @@
 Index: configure
---- configure.orig	2006-11-12 05:56:28 +0100
-+++ configure	2006-11-12 09:58:43 +0100
-@@ -35550,8 +35550,3 @@
+--- configure.orig	2007-01-03 04:14:39 +0100
++++ configure	2007-01-04 08:55:01 +0100
+@@ -30450,20 +30450,6 @@
+ Usually this means the macro was only invoked conditionally." >&2;}
     { (exit 1); exit 1; }; }
  fi
- 
--if test "x$HAVE_MPEG2_TRUE" = "x#"
--then
-- { echo "$as_me:$LINENO: NOTICE: libmpeg2 not found" >&5
--echo "$as_me: NOTICE: libmpeg2 not found" >&6;}
+-if test -z "${HAVE_MPEG2_TRUE}" && test -z "${HAVE_MPEG2_FALSE}"; then
+-  { { echo "$as_me:$LINENO: error: conditional \"HAVE_MPEG2\" was never defined.
+-Usually this means the macro was only invoked conditionally." >&5
+-echo "$as_me: error: conditional \"HAVE_MPEG2\" was never defined.
+-Usually this means the macro was only invoked conditionally." >&2;}
+-   { (exit 1); exit 1; }; }
 -fi
+-if test -z "${HAVE_MPEG2_TRUE}" && test -z "${HAVE_MPEG2_FALSE}"; then
+-  { { echo "$as_me:$LINENO: error: conditional \"HAVE_MPEG2\" was never defined.
+-Usually this means the macro was only invoked conditionally." >&5
+-echo "$as_me: error: conditional \"HAVE_MPEG2\" was never defined.
+-Usually this means the macro was only invoked conditionally." >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ if test -z "${HAVE_GLIB_TRUE}" && test -z "${HAVE_GLIB_FALSE}"; then
+   { { echo "$as_me:$LINENO: error: conditional \"HAVE_GLIB\" was never defined.
+ Usually this means the macro was only invoked conditionally." >&5
 Index: src/main/Makefile.in
---- src/main/Makefile.in.orig	2006-11-12 05:56:22 +0100
-+++ src/main/Makefile.in	2006-11-12 09:59:41 +0100
-@@ -72,6 +72,7 @@
+--- src/main/Makefile.in.orig	2007-01-03 04:14:47 +0100
++++ src/main/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -73,6 +73,7 @@
  	getopt1.$(OBJEXT)
  extract_OBJECTS = $(am_extract_OBJECTS)
  extract_DEPENDENCIES = $(top_builddir)/src/main/libextractor.la
@@ -21,7 +33,7 @@ Index: src/main/Makefile.in
  am_test_binary_OBJECTS = test_binary.$(OBJEXT)
  test_binary_OBJECTS = $(am_test_binary_OBJECTS)
  test_binary_DEPENDENCIES = $(top_builddir)/src/main/libextractor.la
-@@ -286,7 +287,8 @@
+@@ -293,7 +294,8 @@
    libextractor.la 
  
  extract_LDADD = \
@@ -32,9 +44,9 @@ Index: src/main/Makefile.in
  @MINGW_FALSE@@SOMEBSD_FALSE@dlflag = -ldl
  @HAVE_ZLIB_TRUE@zlib = -lz
 Index: src/plugins/Makefile.in
---- src/plugins/Makefile.in.orig	2006-11-12 05:56:23 +0100
-+++ src/plugins/Makefile.in	2006-11-12 10:00:14 +0100
-@@ -111,7 +111,7 @@
+--- src/plugins/Makefile.in.orig	2007-01-03 04:14:48 +0100
++++ src/plugins/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -112,7 +112,7 @@
  libextractor_mp3_la_OBJECTS = $(am_libextractor_mp3_la_OBJECTS)
  libextractor_mpeg_la_DEPENDENCIES =
  am__libextractor_mpeg_la_SOURCES_DIST = mpegextractor.c
@@ -43,7 +55,7 @@ Index: src/plugins/Makefile.in
  libextractor_mpeg_la_OBJECTS = $(am_libextractor_mpeg_la_OBJECTS)
  libextractor_nsf_la_DEPENDENCIES =  \
  	$(top_builddir)/src/main/libextractor.la
-@@ -365,12 +365,12 @@
+@@ -374,12 +374,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -58,7 +70,7 @@ Index: src/plugins/Makefile.in
  
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
-@@ -1280,21 +1280,6 @@
+@@ -1336,21 +1336,6 @@
  
  
  install-exec-hook:
@@ -81,9 +93,9 @@ Index: src/plugins/Makefile.in
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
 Index: src/plugins/exiv2/Makefile.in
---- src/plugins/exiv2/Makefile.in.orig	2006-11-12 05:56:23 +0100
-+++ src/plugins/exiv2/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -191,12 +191,12 @@
+--- src/plugins/exiv2/Makefile.in.orig	2007-01-03 04:14:48 +0100
++++ src/plugins/exiv2/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -192,12 +192,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -99,9 +111,9 @@ Index: src/plugins/exiv2/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/hash/Makefile.in
---- src/plugins/hash/Makefile.in.orig	2006-11-12 05:56:23 +0100
-+++ src/plugins/hash/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -180,12 +180,12 @@
+--- src/plugins/hash/Makefile.in.orig	2007-01-03 04:14:48 +0100
++++ src/plugins/hash/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -181,12 +181,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -117,9 +129,9 @@ Index: src/plugins/hash/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/ole2/Makefile.in
---- src/plugins/ole2/Makefile.in.orig	2006-11-12 05:56:23 +0100
-+++ src/plugins/ole2/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -162,12 +162,12 @@
+--- src/plugins/ole2/Makefile.in.orig	2007-01-03 04:14:49 +0100
++++ src/plugins/ole2/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -163,12 +163,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -135,9 +147,9 @@ Index: src/plugins/ole2/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/oo/Makefile.in
---- src/plugins/oo/Makefile.in.orig	2006-11-12 05:56:24 +0100
-+++ src/plugins/oo/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -166,12 +166,12 @@
+--- src/plugins/oo/Makefile.in.orig	2007-01-03 04:14:49 +0100
++++ src/plugins/oo/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -167,12 +167,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -153,9 +165,9 @@ Index: src/plugins/oo/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/pdf/Makefile.in
---- src/plugins/pdf/Makefile.in.orig	2006-11-12 05:56:24 +0100
-+++ src/plugins/pdf/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -183,12 +183,12 @@
+--- src/plugins/pdf/Makefile.in.orig	2007-01-03 04:14:49 +0100
++++ src/plugins/pdf/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -184,12 +184,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -171,9 +183,9 @@ Index: src/plugins/pdf/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/printable/Makefile.in
---- src/plugins/printable/Makefile.in.orig	2006-11-12 05:56:25 +0100
-+++ src/plugins/printable/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -492,12 +492,12 @@
+--- src/plugins/printable/Makefile.in.orig	2007-01-03 04:14:50 +0100
++++ src/plugins/printable/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -493,12 +493,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -189,9 +201,9 @@ Index: src/plugins/printable/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/rpm/Makefile.in
---- src/plugins/rpm/Makefile.in.orig	2006-11-12 05:56:25 +0100
-+++ src/plugins/rpm/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -165,12 +165,12 @@
+--- src/plugins/rpm/Makefile.in.orig	2007-01-03 04:14:50 +0100
++++ src/plugins/rpm/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -166,12 +166,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -207,9 +219,9 @@ Index: src/plugins/rpm/Makefile.in
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
 Index: src/plugins/thumbnail/Makefile.in
---- src/plugins/thumbnail/Makefile.in.orig	2006-11-12 05:56:25 +0100
-+++ src/plugins/thumbnail/Makefile.in	2006-11-12 09:58:43 +0100
-@@ -161,12 +161,12 @@
+--- src/plugins/thumbnail/Makefile.in.orig	2007-01-03 04:14:51 +0100
++++ src/plugins/thumbnail/Makefile.in	2007-01-04 08:53:22 +0100
+@@ -162,12 +162,12 @@
  LDFLAGS = @LDFLAGS@
  LIBADD_DL = @LIBADD_DL@
  LIBEXT = @LIBEXT@
@@ -224,7 +236,7 @@ Index: src/plugins/thumbnail/Makefile.in
  
  LIBTOOL = @LIBTOOL@
  LN_S = @LN_S@
-@@ -271,7 +271,7 @@
+@@ -278,7 +278,7 @@
    $(GLIB_CFLAGS) $(GTK_CFLAGS)
  
  libextractor_thumbnailgtk_la_LIBADD = \
