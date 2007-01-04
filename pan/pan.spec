@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        News
 License:      GPL
-Version:      0.119
-Release:      20061111
+Version:      0.120
+Release:      20070104
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/source/pan-%{version}.tar.bz2
@@ -57,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog pan = {
-        comment   = "rse: requires gnet which is currently broken under newer GCC world-order"
         version   = %{version}
         url       = http://pan.rebelbase.com/download/releases/
         regex     = (0\.\d+(\.\d+)?)
@@ -82,7 +81,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/{gnome,locale,pixmaps}
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/{applications,gnome,locale,pixmaps}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
