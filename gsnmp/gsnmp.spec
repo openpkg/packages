@@ -24,8 +24,8 @@
 
 #   package information
 Name:         gsnmp
-Summary:      Simple Network Management Protocol (SNMP) Library
-URL:          http://www.ibr.cs.tu-bs.de/projects/scli/
+Summary:      SNMP Library
+URL:          ftp://ftp.ibr.cs.tu-bs.de/pub/local/gsnmp/
 Vendor:       Juergen Schoenwaelder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
