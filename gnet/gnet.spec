@@ -33,13 +33,14 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      2.0.7
-Release:      20061013
+Release:      20070104
 
 #   package options
-%option       with_threads no
+%option       with_threads yes
 
 #   list of sources
 Source0:      http://www.gnetlibrary.org/src/gnet-%{version}.tar.gz
+Patch0:       gnet.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_prefix}/bin/config install
 
 %build
@@ -90,7 +92,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
