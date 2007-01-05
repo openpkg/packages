@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2007-01-02 21:50:16 +0100
-+++ Makefile	2007-01-03 10:04:43 +0100
-@@ -6,24 +6,16 @@
+--- Makefile.orig	2007-01-04 23:19:12 +0100
++++ Makefile	2007-01-05 08:46:31 +0100
+@@ -6,14 +6,12 @@
  # Modified compressor client program par Jean-Pierre Demailly
  # (command line options matching more closely those of gzip/bzip2)
  
@@ -15,23 +15,12 @@ Index: Makefile
 -OPTFLAGS = -O2 -DENABLE_NLS -DLOCALEDIR=\"/usr/share/locale\"
 -# CPUARCH  = -march=pentium
 +WARNING  =
-+OPTFLAGS = -O2
++OPTFLAGS =
 +CPUARCH  =
  
  CFLAGS = $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -lm
  
--static: grzip_static
--	@echo "\nType 'make all' to generate shared library\n"
--	@echo "grzip has been reported to be 64-bit unsafe. Further testing/correction"
--	@echo "is thus needed on 64-bit machines. Tests on smallendian machines"
--	@echo "(e.g. LinuxPPC) are equally welcome.\n"
--
--all: libgrzip.so GRZipII grzip grzip_static 
-+all: libgrzip.a grzip
- 
- install: static
- 	if [ -x grzip_static ] ; then install -c -s grzip_static /usr/bin/grzip ; fi
-@@ -37,21 +29,21 @@
+@@ -42,21 +40,21 @@
  
  GRZipII: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
  	libgrzip.c GRZipII.c
@@ -51,7 +40,7 @@ Index: Makefile
 -libgrzip.so: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
 +libgrzip.a: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
    Rec_Flt.c main.c libgrzip.c
- 	$(CC) $(CFLAGS) -c libgrzip.c -o libgrzip.o
+ 	$(CC) $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -c libgrzip.c -o libgrzip.o
 -	$(CC) -shared -Wl,-soname,libgrzip.so libgrzip.o -o libgrzip.so
 +	ar rc libgrzip.a libgrzip.o
  	
