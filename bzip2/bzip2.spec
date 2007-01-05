@@ -37,6 +37,7 @@ Release:      20070105
 
 #   list of sources
 Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
+Patch0:       bzip2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;#!/bin/sh;#!%{l_bash};g' \
         -e 's;^\(PATH="\)\(.*\)$;\1%{l_prefix}/bin:\2;' \
