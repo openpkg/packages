@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      BSD
-Version:      1.2.14
-Release:      20061221
+Version:      1.2.15
+Release:      20070105
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --man=%{l_prefix}/man \
         --with-libpng-compat \
         --disable-shared
     %{l_make} %{l_mflags -O}
