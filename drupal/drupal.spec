@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_drupal_major               4.7
-%define       V_drupal                     4.7.4
+%define       V_drupal                     4.7.5
 %define       V_module_adminblock          %{V_drupal_major}.0
 %define       V_module_adsense             %{V_drupal_major}.0
 %define       V_module_article             %{V_drupal_major}.0
@@ -105,7 +105,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20061019
+Release:      20070105
 
 #   list of sources
 Source0:      http://ftp.osuosl.org/pub/drupal/files/projects/drupal-%{V_drupal}.tar.gz
