@@ -63,6 +63,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %{l_shtool} subst \
+        -e 's;#!/bin/sh;#!%{l_bash};g' \
         -e 's;^\(PATH="\)\(.*\)$;\1%{l_prefix}/bin:\2;' \
         bzdiff bzgrep bzmore
     %{l_shtool} subst \
