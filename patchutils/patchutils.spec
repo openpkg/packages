@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      0.2.31
-Release:      20061013
+Release:      20070106
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
+Patch0:       patchutils.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
