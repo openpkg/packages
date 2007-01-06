@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.1.6
+%define       V_postgresql      8.2.1
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_perl            5.8.8
@@ -31,8 +31,8 @@
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.2.5
 %define       V_slony1_dir      1211
-%define       V_pgcluster       1.5.0rc13
-%define       V_pgcluster_dir   1207
+%define       V_pgcluster       1.7.0rc2
+%define       V_pgcluster_dir   1209
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -64,7 +64,7 @@ Release:      20070106
 %option       with_setproctitle no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.gz
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.bz2
 Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}.tar.gz
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
@@ -123,12 +123,11 @@ AutoReqProv:  no
 
 %track
     prog postgresql = {
-        comment   = "cs: stick with 8.1.x releases til all addons are ported to 8.2"
         version   = %{V_postgresql}
         url       = ftp://ftp.postgresql.org/pub/source/
-        regex     = v(8\.1(\.\d+)*)(?!beta)
+        regex     = v(\d+\.\d+(\.\d+)*)
         url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
-        regex     = postgresql-(8\.1(\.\d+)*)\.tar\.(?:gz|bz2)
+        regex     = postgresql-(\d+(\.\d+)+)\.tar\.(bz2|gz)
     }
     prog postgresql:libpq++ = {
         version   = %{V_libpqpp}
@@ -159,7 +158,7 @@ AutoReqProv:  no
     prog postgresql:pgcluster = {
         version   = %{V_pgcluster}.%{V_pgcluster_dir}
         url       = http://pgfoundry.org/frs/?group_id=1000072
-        regex     = /(\d+/pgcluster-1\.[56]\.__VER__)-patch\.tar\.gz
+        regex     = /(\d+/pgcluster-__VER__)-patch\.tar\.gz
         transform = "s/^(\\d+)\/pgcluster-(.+)$/$2.$1/; $_"
     }
     prog postgresql:mysqlcompat = {
@@ -247,6 +246,7 @@ AutoReqProv:  no
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags readline}"
     export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
 %if "%{with_slony1}" == "yes"
     CFLAGS="$CFLAGS -pthread"
 %endif
@@ -257,6 +257,11 @@ AutoReqProv:  no
 %if "%{with_kerberos}" == "yes"
     CPPFLAGS="$CPPFLAGS %{l_cppflags kerberos}"
     LDFLAGS="$LDFLAGS %{l_ldflags kerberos}"
+%endif
+%if "%{with_pgcluster}" == "yes"
+    case "%{l_platform -t}" in
+        *-freebsd* ) LIBS="$LIBS -lcompat" ;;
+    esac
 %endif
     export TAR="%{l_tar}"
     export YACC="bison -y"
