@@ -1,6 +1,6 @@
 Index: backend/Makefile.in
---- backend/Makefile.in.orig	2005-09-14 02:14:17 +0200
-+++ backend/Makefile.in	2006-04-30 09:53:16 +0200
+--- backend/Makefile.in.orig	2006-10-10 09:53:36 +0200
++++ backend/Makefile.in	2007-01-06 10:46:22 +0100
 @@ -116,7 +116,7 @@
  
  papyrus_backend_SOURCES = backend.c $(libpapyrus_backend_la_SOURCES)
@@ -11,8 +11,8 @@ Index: backend/Makefile.in
  
  libpapyrus_binding_pg_la_SOURCES = binding_pg.c
 Index: backend/binding_gda.c
---- backend/binding_gda.c.orig	2004-03-16 04:52:22 +0100
-+++ backend/binding_gda.c	2006-04-30 09:53:16 +0200
+--- backend/binding_gda.c.orig	2006-10-10 09:53:36 +0200
++++ backend/binding_gda.c	2007-01-06 10:51:45 +0100
 @@ -27,6 +27,7 @@
  	GdaCommand *command;
  	GdaConnection *conn = connection;
@@ -26,11 +26,11 @@ Index: backend/binding_gda.c
  				  GDA_COMMAND_OPTION_STOP_ON_ERRORS);
  
 -	dm = gda_connection_execute_single_command(conn, command, NULL);
-+	dm = gda_connection_execute_single_command(conn, command, NULL, &error);
++	dm = gda_connection_execute_select_command(conn, command, NULL, &error);
  
  	if (!dm) {
  		g_error("LibGda error returning data model from SQL query");
-@@ -130,6 +131,21 @@
+@@ -130,13 +131,28 @@
  	return (q->cur_record <= (pap_query_length(query) - 1));
  }
  
@@ -52,7 +52,15 @@ Index: backend/binding_gda.c
  gchar *
  pap_query_get_value(void *query, gchar *field)
  {
-@@ -148,7 +164,7 @@
+ 	gda_query *q = query;
+ 	gint fieldno;
+ 	gchar *retval;
+-	GdaValue *value;
++	GValue *value;
+ 
+ 	if (q == NULL || q->res == NULL) {
+ 		errormsg("Invalid query recordset");
+@@ -148,13 +164,13 @@
  		return NULL;
  	}
  
@@ -60,6 +68,13 @@ Index: backend/binding_gda.c
 +	fieldno = OLD_gda_data_model_get_column_position(q->res, field);
  	if (fieldno == -1) {
  		errormsg("Invalid field: %s in query %s", field, q->string);
+ 		return NULL;
+ 	}
+ 
+-	value = (GdaValue *)gda_data_model_get_value_at(q->res, fieldno, q->cur_record);
++	value = (GValue *)gda_data_model_get_value_at(q->res, fieldno, q->cur_record);
+ 	if (!value) {
+ 		g_error("Failed to get value at row %d, col %d", q->cur_record, fieldno);
  		return NULL;
 @@ -177,6 +193,7 @@
  	GdaConnection *conn;
@@ -69,19 +84,20 @@ Index: backend/binding_gda.c
  
  	client = gda_client_new();
  	
-@@ -187,7 +204,7 @@
+@@ -187,7 +204,8 @@
  	conn = gda_client_open_connection_from_string(client,
  						      provider,
  						      newconnectstr,
 -						      GDA_CONNECTION_OPTIONS_READ_ONLY);
++                              NULL, NULL,
 +						      GDA_CONNECTION_OPTIONS_READ_ONLY, &error);
  
  	if (!GDA_IS_CONNECTION(conn)) {
  		g_error("Could not open connection from string `%s', using provider `%s'", 
 Index: backend/convert.c
---- backend/convert.c.orig	2005-12-21 04:29:53 +0100
-+++ backend/convert.c	2006-04-30 09:53:16 +0200
-@@ -337,6 +337,9 @@
+--- backend/convert.c.orig	2006-10-10 09:53:36 +0200
++++ backend/convert.c	2007-01-06 10:46:11 +0100
+@@ -618,6 +618,9 @@
  	xmlNodePtr child;
  	char *old, *eq_str = NULL;
  	char *data;
@@ -92,13 +108,16 @@ Index: backend/convert.c
  
  	for (child = equation->children; child != NULL; child = child->next)
 Index: equation/lexer.l
---- equation/lexer.l.orig	2005-09-14 02:14:18 +0200
-+++ equation/lexer.l	2006-04-30 09:53:16 +0200
-@@ -3,21 +3,18 @@
+--- equation/lexer.l.orig	2006-10-10 09:53:35 +0200
++++ equation/lexer.l	2007-01-06 10:46:11 +0100
+@@ -3,24 +3,18 @@
  #include <stdio.h>
  #include <stdlib.h>
  #include <math.h>
+-#ifndef WIN32
 -#include <bits/nan.h>
+-#else
+-#endif
  
  #include "parser.h"
  
@@ -119,11 +138,11 @@ Index: equation/lexer.l
 +"NaN"      { eqnlval.d = __builtin_nan(""); return NUMBER;}
  "lt"		{ return '<';}
  "gt"		{ return '>';}
- [a-zA-Z_]+	{ eqnlval.string = strdup (eqntext); return STRING; }
+ [a-zA-Z_]+	{ eqnlval.string = g_strdup (eqntext); return STRING; }
 Index: html/xml2html.c
---- html/xml2html.c.orig	2005-11-23 02:34:13 +0100
-+++ html/xml2html.c	2006-04-30 09:53:16 +0200
-@@ -215,7 +215,8 @@
+--- html/xml2html.c.orig	2006-10-10 09:53:36 +0200
++++ html/xml2html.c	2007-01-06 10:46:11 +0100
+@@ -220,7 +220,8 @@
  		/* Calculate size of number. e.g. "123cm" would be 3 and
  		"12345cm" would be 5 */
  		for (i = 0; i < str_size && isdigit(size[i]); i++);
@@ -133,7 +152,7 @@ Index: html/xml2html.c
  
  		for (i = 0; i < atoi(size); i++) {
  			fputs("<BR>", output);
-@@ -235,7 +236,8 @@
+@@ -240,7 +241,8 @@
  		/* Calculate size of number. e.g. "123cm" would be 3 and
  		"12345cm" would be 5 */
  		for (i = 0; i < str_size && isdigit(size[i]); i++);

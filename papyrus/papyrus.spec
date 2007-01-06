@@ -25,27 +25,27 @@
 #   package information
 Name:         papyrus
 Summary:      XML Reporting Engine for RDBMS
-URL:          http://papyrus.treshna.com/
+URL:          http://www.treshna.com/papyrus/
 Vendor:       A. Hill, A. Renaud, T. Lord
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.6.1
-Release:      20061013
+Version:      1.6.2
+Release:      20070106
 
 #   list of sources
-Source0:      http://papyrus.treshna.com/downloads/papyrus-%{version}.tar.gz
+Source0:      http://www.treshna.com/downloads/papyrus-%{version}.tar.gz
 Patch0:       papyrus.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, gcc, make, pkgconfig, config
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib2, gettext, libiconv, libxml, libxslt, libgda
-PreReq:       glib2, gettext, libiconv, libxml, libxslt, libgda
+BuildPreReq:  glib2, gettext, libiconv, libxml, libxslt, libgda >= 2.99
+PreReq:       glib2, gettext, libiconv, libxml, libxslt, libgda >= 2.99
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,12 +66,14 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
+    %setup -q -n papyrus
     %patch -p0
 
 %build
+    rm -f config.guess config.sub
+    %{l_prefix}/bin/config install .
     %{l_shtool} subst \
-        -e 's;pkg-config libgda;pkg-config libgda-2.0;g' \
+        -e 's;pkg-config libgda;pkg-config libgda-3.0;g' \
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
