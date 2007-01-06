@@ -2,7 +2,7 @@
 ##  fetchmail.master -- fetchmail(1) master option configuration file
 ##  
 ##  NOTICE: put your global fetchmail(1) daemon options here
-##          instead of editin the fetchmailrc file directly!
+##          instead of editing the fetchmailrc file directly!
 ##
 
 #   set daemon mode and poll every XX seconds
