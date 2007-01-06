@@ -245,7 +245,7 @@ AutoReqProv:  no
     ) >config.cache
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags readline} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
+    export CPPFLAGS="%{l_cppflags readline}"
     export LDFLAGS="%{l_ldflags}"
 %if "%{with_slony1}" == "yes"
     CFLAGS="$CFLAGS -pthread"
