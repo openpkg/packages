@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MIT-style
-Version:      5.0.3
-Release:      20061205
+Version:      5.0.4
+Release:      20070106
 
 #   list of sources
 Source0:      http://download.bittorrent.com/dl/BitTorrent-%{version}.tar.gz
