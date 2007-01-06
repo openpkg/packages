@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.1.5
+%define       V_postgresql      8.1.6
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_perl            5.8.8
