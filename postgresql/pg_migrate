@@ -36,15 +36,17 @@ export LC_CTYPE
 umask 022
 
 #   check command line
-if [ $# -ne 1 ]; then
+if [ $# -ne 1 -a $# -ne 2 ]; then
     echo "$0:ERROR: invalid command line" 1>&2
-    echo "$0:USAGE: $0 dump|restore" 1>&2
+    echo "$0:USAGE: $0 dump|restore [<password>]" 1>&2
     exit 1
+fi
+cmd="$1"; shift
+if [ $# -eq 1 ]; then
+    l_pgpass="$1"; shift
 fi
 
 #   dispatch into commands
-cmd="$1"
-shift
 case $cmd in
     dump )
         echo "++ enforcing full-superuser access policy"
