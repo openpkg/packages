@@ -27,7 +27,7 @@
 #   package version
 %define       V_full         4.3
 %define       V_comp         43
-%define       V_snap         20061202
+%define       V_snap         20070105
 
 #   package information
 Name:         gcc43
@@ -40,14 +40,14 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20061203
+Release:      20070106
 
 #   package options
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
-%option       with_optimize  yes
+%option       with_optimize  no
 %option       with_profile   no
 %option       with_binutils  yes
 %option       with_threads   yes
