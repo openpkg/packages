@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Postscript
 License:      Shareware
 Version:      9.2
-Release:      20061213
+Release:      20070106
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/txt2pdf-%{version}.tar.gz
