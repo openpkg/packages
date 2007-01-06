@@ -42,8 +42,8 @@ Patch0:       patchutils.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, patch, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, patch, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, patch, diffutils, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, patch, diffutils, perl, mktemp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,16 +79,20 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    rm -f gendiff.in.orig
 
 %build
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
-        editdiff.in espdiff.in
+        -e 's;diff;%{l_prefix}/bin/diff;g' \
+        editdiff.in espdiff.in gendiff.in tests/combine[23]/run-test
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-diff=%{l_prefix}/bin/diff \
+        --with-patch=%{l_prefix}/bin/patch \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
