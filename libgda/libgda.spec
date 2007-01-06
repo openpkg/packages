@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 1.99
-%define       V_minor 1
+%define       V_major 2.99
+%define       V_minor 2
 
 #   package information
 Name:         libgda
@@ -37,12 +37,15 @@ Class:        EVAL
 Group:        Database
 License:      GPL/LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061112
+Release:      20070106
 
 #   package options
 %option       with_sqlite  yes
 %option       with_pgsql   no
 %option       with_mysql   no
+%option       with_mdb     no
+%option       with_odbc    no
+%option       with_db      no
 %option       with_ldap    no
 
 #   list of sources
@@ -67,6 +70,18 @@ PreReq:       postgresql
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
+%endif
+%if "%{with_mdb}" == "yes"
+BuildPreReq:  mdbtools
+PreReq:       mdbtools
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  ODBC
+PreReq:       ODBC
+%endif
+%if "%{with_db}" == "yes"
+BuildPreReq:  db
+PreReq:       db
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
@@ -106,6 +121,7 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags}"
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_sqlite}" == "yes"
         --with-sqlite=%{l_prefix} \
 %else
@@ -121,12 +137,26 @@ AutoReqProv:  no
 %else
         --without-mysql \
 %endif
+%if "%{with_mdb}" == "yes"
+        --with-mdb=%{l_prefix} \
+%else
+        --without-mdb \
+%endif
+%if "%{with_odbc}" == "yes"
+        --with-odbc=%{l_prefix} \
+%else
+        --without-odbc \
+%endif
+%if "%{with_db}" == "yes"
+        --with-bdb=%{l_prefix} \
+%else
+        --without-bdb \
+%endif
 %if "%{with_ldap}" == "yes"
         --with-ldap=%{l_prefix} \
 %else
         --without-ldap \
 %endif
-        --without-bdb \
         --disable-rebuilds \
         --enable-shared \
         --enable-static
