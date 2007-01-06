@@ -1,12 +1,8 @@
 Index: Makefile
---- Makefile.orig	2007-01-04 23:19:12 +0100
-+++ Makefile	2007-01-05 08:46:31 +0100
-@@ -6,14 +6,12 @@
- # Modified compressor client program par Jean-Pierre Demailly
- # (command line options matching more closely those of gzip/bzip2)
- 
--GRZIPLIB = -lgrzip -L.
-+GRZIPLIB = -L. -lgrzip
+--- Makefile.orig	2007-01-05 23:16:34 +0100
++++ Makefile	2007-01-06 10:24:52 +0100
+@@ -9,11 +9,9 @@
+ GRZIPLIB = -L. -lgrzip
  
  CC       = gcc
 -# WARNING  = -Wno-error
@@ -18,31 +14,23 @@ Index: Makefile
 +OPTFLAGS =
 +CPUARCH  =
  
- CFLAGS = $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -lm
+ CFLAGS = $(CPUARCH) $(OPTFLAGS) $(WARNING)
+ LDFLAGS = -lm
+@@ -31,7 +29,7 @@
+ 	@echo "by using grzip with <stdin> and <stdout> rather than directly on files"
+ 	@echo ""	
  
-@@ -42,21 +40,21 @@
+-all: libgrzip.so libgrzip.a grzip grzip_static 
++all: libgrzip.a grzip
  
- GRZipII: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
- 	libgrzip.c GRZipII.c
--	$(CC) $(CFLAGS) GRZipII.c -o GRZipII
-+	$(CC) $(CFLAGS) GRZipII.c -o GRZipII -lm
+ install: static
+ 	if [ -x grzip_static ] ; then install -c -s grzip_static /usr/bin/grzip ; fi
+@@ -57,7 +55,7 @@
  
- grzip: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c Rec_Flt.c \
- 	libgrzip.c main.c grzip.c
--	$(CC) $(CFLAGS) $(GRZIPLIB) grzip.c -o grzip
-+	$(CC) $(CFLAGS) grzip.c -o grzip $(GRZIPLIB) -lm
+ libgrzip.a: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
+    Rec_Flt.c main.c libgrzip.c
+-	$(CC) $(CFLAGS) -s -c libgrzip.c -o libgrzip.o
++	$(CC) $(CFLAGS) -c libgrzip.c -o libgrzip.o
+ 	ar rc libgrzip.a libgrzip.o
  
- grzip_static: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
-   Rec_Flt.c libgrzip.c main.c grzip.c
- 	$(CC) $(CFLAGS) grzip_static.c -o grzip_static
- 	cd po ; make
- 
--libgrzip.so: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
-+libgrzip.a: libGRZip.h CRC32.c BWT.c LZP.c ST4.c MTF_Ari.c WFC_Ari.c \
-   Rec_Flt.c main.c libgrzip.c
- 	$(CC) $(CPUARCH) $(OPTFLAGS) $(WARNING) -s -c libgrzip.c -o libgrzip.o
--	$(CC) -shared -Wl,-soname,libgrzip.so libgrzip.o -o libgrzip.so
-+	ar rc libgrzip.a libgrzip.o
- 	
- pot:
- 	xgettext --keyword=_ -o grzip.pot main.c
+ # Original compressor client program par Ilya Grebnov  = GRZipII

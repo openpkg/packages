@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      LGPL
-Version:      0.2.7
-Release:      20070105
+Version:      0.2.8
+Release:      20070106
 
 #   list of sources
 Source0:      ftp://ftp.ac-grenoble.fr/ge/compression/grzip-%{version}.tar.bz2
