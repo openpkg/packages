@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.13
-Release:      20061208
+Release:      20070106
 
 #   package options
 %option       with_fsl  yes

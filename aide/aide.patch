@@ -9,7 +9,7 @@ Index: src/snprintf.c
 -@(#)snprintf.c, v2.2: Mark Martinec, <mark.martinec@ijs.si>\n\
 -@(#)snprintf.c, v2.2: Copyright 1999, Mark Martinec. Frontier Artistic License applies.\n\
 -@(#)snprintf.c, v2.2: http://www.ijs.si/software/snprintf/\n";
-+static char credits[] = "\n\"
++static char credits[] = "\n"
 +"@(#)snprintf.c, v2.2: Mark Martinec, <mark.martinec@ijs.si>\n"
 +"@(#)snprintf.c, v2.2: Copyright 1999, Mark Martinec. Frontier Artistic License applies.\n"
 +"@(#)snprintf.c, v2.2: http://www.ijs.si/software/snprintf/\n";
