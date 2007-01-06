@@ -31,8 +31,8 @@
 %define       V_libpqxx         2.5.5
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0200
-%define       V_slony1          1.2.2
-%define       V_slony1_dir      1202
+%define       V_slony1          1.2.5
+%define       V_slony1_dir      1211
 %define       V_pgcluster       1.7.0rc2
 %define       V_pgcluster_dir   1209
 %define       V_mysqlcompat     1.0b3
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql_base}.%{V_postgresql_pl}
-Release:      20061229
+Release:      20070106
 
 #   package options
 %option       with_server       yes
@@ -520,6 +520,9 @@ Conflicts:    postgresql
     #   install Slony-1 replication engine
 %if "%{with_slony1}" == "yes"
     ( cd slony1-%{V_slony1}
+      %{l_shtool} subst \
+          -e 's;$(SQL_NAME80);$(SQL_NAME74);g' \
+          src/xxid/Makefile
       %{l_make} %{l_mflags} install \
           DESTDIR=$RPM_BUILD_ROOT \
           pgconfigdir=%{l_prefix}/bin \
