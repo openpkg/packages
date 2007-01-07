@@ -32,17 +32,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      LGPL
-Version:      0.2.8
-Release:      20070106
+Version:      0.2.9
+Release:      20070107
 
 #   list of sources
 Source0:      ftp://ftp.ac-grenoble.fr/ge/compression/grzip-%{version}.tar.bz2
-Patch0:       grzip.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
@@ -66,12 +65,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
-        CC="%{l_cc}" WARNING="%{l_cflags -O}" \
-        libgrzip.a grzip
+        CC="%{l_cc}" WARNINGS="" OPTFLAGS="%{l_cflags -O}" \
+        libgrzip.a grzip_static
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -80,7 +78,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -s -m 755 \
-        grzip $RPM_BUILD_ROOT%{l_prefix}/bin/grzip
+        grzip_static $RPM_BUILD_ROOT%{l_prefix}/bin/grzip
     %{l_shtool} install -c -m 644 \
         grzip.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
