@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_server   2.2.4
-%define       V_services 1.0.3
+%define       V_services 1.1.0
 %define       V_respond  1.0
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20070107
+Release:      20070108
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
@@ -55,8 +55,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  openssl, zlib, sqlite, sqlite::with_v2 = yes
-PreReq:       openssl, zlib, sqlite, sqlite::with_v2 = yes
+BuildPreReq:  openssl, zlib, sqlite
+PreReq:       openssl, zlib, sqlite
 AutoReq:      no
 AutoReqProv:  no
 
@@ -124,6 +124,9 @@ AutoReqProv:  no
           -e 's;ratbox-services\.log;services.log;' \
           -e 's;ratbox-services\.db;services.db;' \
           include/config.h
+      %{l_shtool} subst \
+          -e 's;==;=;g' \
+          configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
@@ -135,7 +138,7 @@ AutoReqProv:  no
           --with-logdir=%{l_prefix}/var/ratbox \
           --with-rundir=%{l_prefix}/var/ratbox \
           --with-helpdir=%{l_prefix}/share/ratbox/services \
-          --with-sqlite=%{l_prefix}
+          --enable-sqlite3=%{l_prefix}
       %{l_make} %{l_mflags}
     ) || exit $?
 
