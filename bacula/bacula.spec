@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20070104
+Release:      20070108
 
 #   package options
 %option       with_server       yes
@@ -74,8 +74,8 @@ BuildPreReq:  tcpwrappers
 PreReq:       tcpwrappers
 %endif
 %if "%{with_db_sqlite}" == "yes"
-BuildPreReq:  sqlite, sqlite::with_v2 = yes
-PreReq:       sqlite, sqlite::with_v2 = yes
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 %if "%{with_db_mysql}" == "yes"
 BuildPreReq:  mysql
@@ -172,7 +172,7 @@ AutoReqProv:  no
         --with-tcp-wrappers=yes \
 %endif
 %if "%{with_db_sqlite}" == "yes"
-        --with-sqlite=%{l_prefix} \
+        --with-sqlite3=%{l_prefix} \
 %endif
 %if "%{with_db_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
