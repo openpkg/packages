@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Artistic
-Version:      1.6.1
-Release:      20061213
+Version:      1.6.2
+Release:      20070108
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
-Patch0:       pgadmin.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pgadmin3-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
