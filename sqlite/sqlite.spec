@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20070105
+Release:      20070108
 
 #   package options
-%option       with_v2              yes
+%option       with_v2              no
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
