@@ -198,9 +198,8 @@ AutoReqProv:  no
       find $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services -type d -print | xargs chmod 755
       mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/services.conf.sample
-      mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/schema.txt \
-          $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
-      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/schema.txt
+      %{l_shtool} install -c -m 644 \
+          tools/base/schema-sqlite.txt $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/
     ) || exit $?
 
     #   install IRC challenge/response client
@@ -255,9 +254,9 @@ AutoReqProv:  no
 %post
     #   on initial installation, create database
     if [ ! -f $RPM_INSTALL_PREFIX/var/ratbox/services.db ]; then
-        $RPM_INSTALL_PREFIX/bin/sqlite \
+        $RPM_INSTALL_PREFIX/bin/sqlite3 \
             $RPM_INSTALL_PREFIX/var/ratbox/services.db \
-            <$RPM_INSTALL_PREFIX/share/ratbox/services/schema.txt
+            <$RPM_INSTALL_PREFIX/share/ratbox/services/schema-sqlite.txt
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/ratbox/services.db
     fi
 
