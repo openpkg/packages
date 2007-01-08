@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20061217
+Release:      20070108
 
 #   package options
 %option       with_fsl    yes
@@ -83,8 +83,8 @@ BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
 %if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite, sqlite::with_v2 = yes
-PreReq:       sqlite, sqlite::with_v2 = yes
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 %if "%{with_otp}" == "yes"
 BuildPreReq:  opie
@@ -178,10 +178,15 @@ AutoReqProv:  no
         --sysconfdir="%{l_prefix}/etc/sasl" \
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
+%if "%{with_sasldb}" == "yes"
+        --enable-auth-sasldb \
         --with-dbpath=%{l_prefix}/var/sasl/sasldb \
         --with-dblib=berkeley \
         --with-bdb-incdir=%{l_prefix}/include \
         --with-bdb-libdir=%{l_prefix}/lib \
+%else
+        --with-dblib=none \
+%endif
         --with-openssl=%{l_prefix} \
 %if "%{with_pam}" == "yes"
         --with-pam \
@@ -234,9 +239,6 @@ AutoReqProv:  no
         --enable-ntlm \
 %else
         --disable-ntlm \
-%endif
-%if "%{with_sasldb}" == "yes"
-        --enable-auth-sasldb \
 %endif
         --enable-shared \
         --enable-static \
