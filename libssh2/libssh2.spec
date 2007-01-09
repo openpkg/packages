@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20061013
+Release:      20070109
 
 #   package options
 %option       with_perl  no
@@ -62,7 +62,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    libssh2 is the most badly packaged program in the OpenPKG world.
+    libssh2 is a C library implementing the SSH2 protocol.
 
 %track
     prog libssh2 = {
