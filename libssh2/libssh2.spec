@@ -24,6 +24,7 @@
 
 #   package version
 %define       V_libssh2    0.14
+%define       V_libssh     0.2
 %define       V_net_ssh2   0.09
 
 #   package information
@@ -44,7 +45,8 @@ Release:      20070109
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
-Source1:      http://www.cpan.org/authors/id/D/DB/DBROBINS/Net-SSH2-%{V_net_ssh2}.tar.gz
+Source1:      http://0xbadc0de.be/libssh/libssh-%{V_libssh}.tgz
+Source2:      http://www.cpan.org/authors/id/D/DB/DBROBINS/Net-SSH2-%{V_net_ssh2}.tar.gz
 Patch0:       libssh2.patch
 
 #   build information
@@ -62,13 +64,21 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    libssh2 is a C library implementing the SSH2 protocol.
+    This package contains both libssh2, a C library implementing the
+    SSH2 protocol, and libssh, an independent C library implementing the
+    SSH1 and SSH2 protocols. Additionally, Net::SSH2, the Perl bindings
+    to libssh2, is optionally provided, too.
 
 %track
     prog libssh2 = {
         version   = %{V_libssh2}
         url       = http://prdownloads.sourceforge.net/libssh2/
         regex     = libssh2-(__VER__)\.tar\.gz
+    }
+    prog libssh2:libssh = {
+        version   = %{V_libssh}
+        url       = http://0xbadc0de.be/wiki/libssh:libssh
+        regex     = libssh-(__VER__)\.tgz
     }
     prog libssh2:perl = {
         version   = %{V_net_ssh2}
@@ -77,24 +87,37 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-openssl=%{l_prefix} \
-        --with-libz=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    ( cd libssh2-%{V_libssh2}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-openssl=%{l_prefix} \
+          --with-libz=%{l_prefix}
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+    ( cd libssh-%{V_libssh}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags}
+    ) || exit $?
 %if "%{with_perl}" == "yes"
     %{l_shtool} subst \
-        -e 's:inc = \(.\)\(.;\):inc = \1../include\2:' \
-        -e 's:lib = \(.\)\(.;\):lib = \1../src\2:' \
+        -e 's:inc = \(.\).*\(.;\):inc = \1../libssh2-%{V_libssh2}/include\2:' \
+        -e 's:lib = \(.\).*\(.;\):lib = \1../libssh2-%{V_libssh2}/src\2:' \
         Net-SSH2-%{V_net_ssh2}/Makefile.PL
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d Net-SSH2-%{V_net_ssh2} configure build
@@ -102,7 +125,12 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ( cd libssh2-%{V_libssh2}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+    ( cd libssh-%{V_libssh}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Net-SSH2-%{V_net_ssh2} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
