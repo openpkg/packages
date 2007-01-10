@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.8.2
-Release:      20061225
+Version:      1.8.3
+Release:      20070110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wikipedia/mediawiki-%{version}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog mediawiki = {
         version   = %{version}
         url       = http://www.mediawiki.org/wiki/Download
-        regex     = mediawiki-(__VER__)\.tar\.gz
+        regex     = mediawiki-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
