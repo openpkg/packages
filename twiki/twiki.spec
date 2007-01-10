@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      4.0.5
-Release:      20061111
+Release:      20070110
 
 #   list of sources
 Source0:      http://twiki.org/p/pub/Codev/Release/TWiki-%{version}.tgz
@@ -45,7 +45,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
 PreReq:       OpenPKG, openpkg >= 20060823
-PreReq:       perl, perl-www, perl-net, perl-mail, perl-crypto
+PreReq:       perl, perl-www, perl-net, perl-mail, perl-crypto, perl-vcs
 PreReq:       rcs, patch, diffutils, grep
 PreReq:       apache, MTA
 AutoReq:      no
