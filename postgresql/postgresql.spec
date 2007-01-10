@@ -31,8 +31,8 @@
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.2.6
 %define       V_slony1_dir      1215
-%define       V_pgcluster       1.7.0rc2
-%define       V_pgcluster_dir   1209
+%define       V_pgcluster       1.7.0rc3
+%define       V_pgcluster_dir   1221
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070109
+Release:      20070110
 
 #   package options
 %option       with_server       yes
