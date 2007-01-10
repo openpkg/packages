@@ -25,8 +25,8 @@
 #   FIXME: rse: missing run-command support for kprop/kpropd based master/slave replication
 
 #   package version
-%define       V_major  1.5
-%define       V_minor  1
+%define       V_major  1.6
+%define       V_minor  %nil
 
 #   package information
 Name:         kerberos
@@ -38,8 +38,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
-Version:      %{V_major}.%{V_minor}
-Release:      20061016
+Version:      %{V_major}
+Release:      20070110
 
 #   package options
 %option       with_fsl  yes
