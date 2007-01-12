@@ -32,7 +32,7 @@
 %define       V_net_ext               1.011
 %define       V_libnet                1.19
 %define       V_net_netmask           1.9015
-%define       V_net_ftp_common        5.32
+%define       V_net_ftp_common        6.0
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.16
 %define       V_net_telnet            3.03
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061228
+Release:      20070112
 
 #   package options
 %option       with_curl   no
