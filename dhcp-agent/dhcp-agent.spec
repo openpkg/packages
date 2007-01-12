@@ -31,11 +31,11 @@ URL:          http://dhcp-agent.sourceforge.net/
 Vendor:       Thamer Alharbash
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        DHCP
 License:      MIT-style
 Version:      0.41
-Release:      20061114
+Release:      20070112
 
 #   package options
 %option       with_fsl  yes
