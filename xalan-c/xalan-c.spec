@@ -39,7 +39,7 @@ Class:        JUNK
 Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070112
 
 #   package options
 %option       with_threads  no
@@ -72,6 +72,7 @@ AutoReqProv:  no
 %track
     prog xalan-c = {
         disabled
+        comment   = "rse: JUNK class package"
         version   = %{V_dist}
         url       = http://www.apache.org/dist/xml/xalan-c/
         regex     = \bXalan-C_(__VER__)-src\.tar\.gz
