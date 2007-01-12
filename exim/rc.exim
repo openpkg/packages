@@ -8,7 +8,9 @@
     MTA_aliases_file="@l_prefix@/etc/exim/aliases"
     MTA_aliases_update="true"
     exim_enable="$openpkg_rc_def"
+    exim_spool="@l_prefix@/var/exim/spool"
     exim_flags="-bd -q30m"
+    exim_tidydb_flags="-t 7d"
     exim_log_prolog="true"
     exim_log_epilog="true"
     exim_log_numfiles="10"
@@ -66,4 +68,14 @@
         -P "${exim_log_prolog}" \
         -E "${exim_log_epilog}" \
         @l_prefix@/var/exim/log/{main,panic,reject}.log
+
+%weekly -u @l_rusr@
+    rcService exim enable yes || exit 0
+    if [ -d ${exim_spool}/db ]; then
+        for db in `find ${exim_spool}/db/ -name \*.lockfile -o -type f -print |\
+            sed -n -e 's;^.*/\([^/]*\)$;\1;p'`; do
+            @l_prefix@/sbin/exim_tidydb ${exim_tidydb_flags} \
+                ${exim_spool} ${db} >/dev/null
+        done
+    fi
 
