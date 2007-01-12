@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: is this packaging complete?
+
 #   package information
 Name:         mailman
 Summary:      Mailing List Management System
@@ -29,11 +31,11 @@ URL:          http://www.list.org/
 Vendor:       John Viega et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.1.9
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
