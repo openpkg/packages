@@ -22,23 +22,25 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: JUNK because unported to some newer platform versions (`PT_READ_U' undeclared, etc)
+#   package version
+%define       V_opkg 3.38b2
+%define       V_dist 3.38-beta2
 
 #   package information
 Name:         ups
 Summary:      Debugger for C/C++
-URL:          http://www.concerto.demon.co.uk/UPS/
+URL:          http://ups.sourceforge.net/
 Vendor:       Ian Edwards
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Debugging
 License:      GPL
-Version:      3.37
-Release:      20061013
+Version:      3.38
+Release:      20070112
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/ups/ups-%{version}.tar.gz
+Source0:      http://prdownloads.sourceforge.net/ups/ups-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,6 +58,7 @@ AutoReqProv:  no
 
 %track
     prog ups = {
+        disabled
         comment   = "rse: broken on FreeBSD >= 4.5-STABLE because ptrace' PT_READ_U missing"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/ups/
@@ -63,7 +66,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n ups-%{V_dist}
 
 %build
     CC="%{l_cc}" \
