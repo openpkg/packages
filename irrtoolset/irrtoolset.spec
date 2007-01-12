@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        WHOIS
 License:      Open Source
 Version:      4.8.2
-Release:      20061013
+Release:      20070112
 
 #   package options
 %option       with_x11 no
@@ -64,6 +64,8 @@ AutoReqProv:  no
 
 %track
     prog irrtoolset = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = ftp://ftp.ripe.net/tools/IRRToolSet/
         regex     = IRRToolSet-(__VER__)
