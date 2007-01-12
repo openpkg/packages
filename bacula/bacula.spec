@@ -162,8 +162,8 @@ AutoReqProv:  no
         --disable-conio \
         --enable-readline \
         --with-readline=%{l_prefix} \
-%if "%{with_server}" == "no"
-        --enable-client-only
+%if "%{with_server}" != "yes"
+        --enable-client-only \
 %endif
 %if "%{with_ssl}" == "yes"
         --with-openssl=%{l_prefix} \
@@ -256,15 +256,19 @@ AutoReqProv:  no
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bacula/run/subsys' \
         '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/dvd-handler' \
         '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/mtx-changer' \
+%if "%{with_server}" == "yes"
         '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/make_catalog_backup' \
         '%attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/libexec/bacula/delete_catalog_backup'\
-        '%config(noreplace) %{l_prefix}/etc/bacula/bacula-sd.conf' \
-        '%config(noreplace) %{l_prefix}/etc/bacula/bacula-fd.conf' \
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-dir.conf' \
+        '%config(noreplace) %{l_prefix}/etc/bacula/bacula-sd.conf' \
+%endif
+        '%config(noreplace) %{l_prefix}/etc/bacula/bacula-fd.conf' \
         '%config(noreplace) %{l_prefix}/etc/bacula/bconsole.conf' \
-        '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-sd.conf' \
-        '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bacula-fd.conf' \
+%if "%{with_server}" == "yes"
         '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-dir.conf' \
+        '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-sd.conf' \
+%endif
+        '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bacula-fd.conf' \
         '%attr(640,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/bacula/bconsole.conf'
 
 %files -f files
