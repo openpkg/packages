@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.1.4
-Release:      20070102
+Release:      20070113
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bogofilter/bogofilter-%{version}.tar.bz2
@@ -66,6 +66,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+       -e 's;patch ;%{l_patch} ;g' \
+       src/Makefile.in
     case "%{l_platform -t}" in
         *-sunos* )
             %{l_shtool} subst \
