@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20061213
+Release:      20070112
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -64,11 +64,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Bash (Bourne-Again Shell) is an sh-compatible command language interpreter
-    that executes commands read from the standard input or from a file. Bash
-    also incorporates useful features from the Korn and C shells (ksh and csh).
-    Bash is intended to be a conformant implementation of the IEEE POSIX Shell
-    and Tools specification (IEEE Working Group 1003.2).
+    Bash (Bourne-Again Shell) is an sh-compatible command language
+    interpreter that executes commands read from the standard input or
+    from a file. Bash also incorporates useful features from the Korn
+    and C shells (ksh and csh). Bash is intended to be a conformant
+    implementation of the IEEE POSIX Shell and Tools specification (IEEE
+    Working Group 1003.2).
 
 %track
     prog bash = {
