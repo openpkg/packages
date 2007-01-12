@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.3.6
-Release:      20070106
+Release:      20070112
 
 #   package options
 %option       with_conf  no
@@ -49,7 +49,7 @@ Patch0:       fetchmail.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, config
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, sed
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_conf}" == "yes"
