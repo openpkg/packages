@@ -29,11 +29,11 @@ URL:          http://bigsister.graeff.com/
 Vendor:       Thomas Aeby
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        Monitoring
 License:      GNU
 Version:      1.02
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
