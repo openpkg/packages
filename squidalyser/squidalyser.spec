@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Logfile
 License:      GPL
 Version:      1.0b
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://squidalyser.sourceforge.net/dist/squidalyser-%{version}.tar.gz
@@ -61,6 +61,8 @@ AutoReqProv:  no
 
 %track
     prog squidalyser = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = http://squidalyser.sourceforge.net/dist
         regex     = squidalyser-(__VER__)\.tar\.gz

@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Mail
 License:      GPL
 Version:      3.0rc1
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -58,6 +58,8 @@ AutoReqProv:  no
 
 %track
     prog mixmaster = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mixmaster/
         regex     = mixmaster-(__VER__)\.tar\.gz

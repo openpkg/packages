@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Debugging
 License:      Development
 Version:      3.2.1
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://www.valgrind.org/downloads/valgrind-%{version}.tar.bz2
@@ -63,6 +63,8 @@ AutoReqProv:  no
 
 %track
     prog valgrind = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = http://www.valgrind.org/downloads/current.html
         regex     = valgrind-(__VER__)\.tar\.bz2
