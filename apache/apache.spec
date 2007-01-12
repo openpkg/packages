@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20061227
+Release:      20070112
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -1063,7 +1063,8 @@ AutoReqProv:  no
           --disable-checkuid \
           --disable-checkgid \
 %endif
-          --with-setid-mode=%{with_suphp_ugid_mode}
+          --with-setid-mode=%{with_suphp_ugid_mode} \
+          --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
 %endif
@@ -1137,6 +1138,12 @@ AutoReqProv:  no
 %endif
 %if "%{with_suphp}" == "yes"
       cflags="$cflags -DSUPHP_PATH_TO_SUPHP='\"%{l_prefix}/sbin/suphp\"'"
+
+      #   ugly hack to extract flags required for certain modes of
+      #   operation of suPHP
+      cflags="$cflags \
+          `sed -n -e 's;^OPT_APACHEMOD_USERGROUP_DEF[ 	]=\(.*\)$;\1;p' \
+          ../suphp-%{V_suphp}/src/apache/Makefile`"
 %endif
       CC="%{l_cc}" \
       CFLAGS="$cflags" \
