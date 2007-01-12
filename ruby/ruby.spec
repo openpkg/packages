@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061225
+Release:      20070112
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dst}.tar.gz
@@ -46,8 +46,10 @@ Patch0:       ruby.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, readline, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses, openssl, readline, zlib
+PreReq:       ncurses, openssl, readline, zlib
 AutoReq:      no
 AutoReqProv:  no
 
