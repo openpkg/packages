@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Logfile
 License:      GPL
 Version:      6.6
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
@@ -66,6 +66,8 @@ AutoReqProv:  no
 
 %track
     prog awstats = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   =  %{version}
         url       =  http://awstats.sourceforge.net/files/
         regex     =  awstats-(__VER__)\.tar.gz

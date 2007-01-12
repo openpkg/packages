@@ -33,7 +33,7 @@ Class:        JUNK
 Group:        Web
 License:      GPL
 Version:      0.1.8
-Release:      20061013
+Release:      20070112
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/ase/ase-%{version}.tar.gz
@@ -54,6 +54,8 @@ AutoReqProv:  no
 
 %track
     prog ase = {
+        disabled
+        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = ftp://ftp.ossp.org/pkg/tool/ase/
         regex     = ase-(__VER__)\.tar\.gz
