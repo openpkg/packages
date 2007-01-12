@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      2.20
-Release:      20061120
+Release:      20070113
 
 #   list of sources
 Source0:      http://www.sethwklein.net/projects/iana-etc/downloads/iana-etc-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      http://www.sethwklein.net/projects/iana-etc/downloads/iana-etc-%{v
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gawk, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
