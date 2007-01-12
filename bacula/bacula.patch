@@ -1,3 +1,36 @@
+Index: manpages/Makefile.in
+--- manpages/Makefile.in.orig	2006-08-27 20:30:56 +0200
++++ manpages/Makefile.in	2007-01-12 15:35:55 +0100
+@@ -20,23 +20,21 @@
+ install:
+ 	$(MKDIR) $(DESTDIR)/$(mandir)/man8
+ 	for I in ${MAN8}; \
+-	  do ($(RMF) $$I.gz; gzip -c $$I >$$I.gz; \
+-	     $(INSTALL_DATA) $$I.gz $(DESTDIR)$(mandir)/man8/$$I.gz; \
+-	     rm -f $$I.gz); \
++	  do \
++	     $(INSTALL_DATA) $$I $(DESTDIR)$(mandir)/man8/$$I; \
+ 	done
+ 	$(MKDIR) $(DESTDIR)/$(mandir)/man1
+ 	for I in ${MAN1}; \
+-	  do ($(RMF) $$I.gz; gzip -c $$I >$$I.gz; \
+-	     $(INSTALL_DATA) $$I.gz $(DESTDIR)$(mandir)/man1/$$I.gz; \
+-	     rm -f $$I.gz); \
++	  do  \
++	     $(INSTALL_DATA) $$I $(DESTDIR)$(mandir)/man1/$$I; \
+ 	done
+ 
+ uninstall:
+ 	for I in ${MAN8}; \
+-	  do (rm -f $(DESTDIR)$(mandir)/man8/$$I.gz); \
++	  do (rm -f $(DESTDIR)$(mandir)/man8/$$I); \
+ 	done
+ 	for I in ${MAN1}; \
+-	  do (rm -f $(DESTDIR)$(mandir)/man1/$$I.gz); \
++	  do (rm -f $(DESTDIR)$(mandir)/man1/$$I); \
+ 	done
+ 
+ clean:	dummy
 Index: scripts/bacula.in
 --- scripts/bacula.in.orig	2006-04-05 15:18:45 +0200
 +++ scripts/bacula.in	2006-05-14 20:38:13 +0200

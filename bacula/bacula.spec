@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.0.0
-Release:      20070108
+Release:      20070112
 
 #   package options
 %option       with_server       yes
@@ -61,7 +61,7 @@ Patch0:       bacula.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
@@ -247,10 +247,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e 's,@with_server@,%{with_server},g' \
         %{SOURCE rc.bacula} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
-    #   unpack manual pages
-    %{l_gzip} -d $RPM_BUILD_ROOT%{l_prefix}/man/man1/*.gz
-    %{l_gzip} -d $RPM_BUILD_ROOT%{l_prefix}/man/man8/*.gz
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
