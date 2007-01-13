@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      6.14.00
-Release:      20061013
+Release:      20070113
 
 #   list of sources
-Source0:      ftp://ftp.astron.com/pub/tcsh/tcsh-%{version}.tar.gz
+Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{version}.tar.gz
 Patch0:       tcsh.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog tcsh = {
         version   = %{version}
-        url       = ftp://ftp.astron.com/pub/tcsh/
+        url       = ftp://ftp.gw.com/pub/unix/tcsh/
         regex     = tcsh-(__VER__)\.tar\.gz
     }
 
