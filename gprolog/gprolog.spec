@@ -25,18 +25,18 @@
 #   package information
 Name:         gprolog
 Summary:      GNU Prolog Language
-URL:          http://pauillac.inria.fr/~diaz/gnu-prolog/
+URL:          http://www.gprolog.org/
 Vendor:       Daniel Diaz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.2.16
-Release:      20061013
+Version:      1.3.0
+Release:      20070113
 
 #   list of sources
-Source0:      ftp://ftp.inria.fr/INRIA/Projects/contraintes/gprolog/gprolog-%{version}.tar.gz
+Source0:      ftp://gprolog.univ-paris1.fr/pub/gprolog/gprolog-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog gprolog = {
         version   = %{version}
-        url       = ftp://ftp.inria.fr/INRIA/Projects/contraintes/gprolog/
+        url       = ftp://gprolog.univ-paris1.fr/pub/gprolog/
         regex     = gprolog-(__VER__)\.tar\.gz
     }
 
