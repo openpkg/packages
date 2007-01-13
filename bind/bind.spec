@@ -37,7 +37,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20061210
+Release:      20070113
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
@@ -53,7 +53,7 @@ Source9:      rc.bind
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -87,6 +87,7 @@ Conflicts:    powerdns
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`pkg-config openssl --libs`" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/bind \
