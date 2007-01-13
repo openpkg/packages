@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070112
+Release:      20070113
 
 #   package options
 %option       with_gmp    no
