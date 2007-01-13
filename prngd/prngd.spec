@@ -25,7 +25,7 @@
 #   package information
 Name:         prngd
 Summary:      Pseudo Random Number Generator Daemon
-URL:          http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
+URL:          http://prngd.sourceforge.net/
 Vendor:       Lutz Jänicke
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,13 +33,13 @@ Class:        BASE
 Group:        Security
 License:      PD
 Version:      0.9.29
-Release:      20061013
+Release:      20070113
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.aet.tu-cottbus.de/pub/postfix_tls/related/prngd/prngd-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/prngd/prngd-%{version}.tar.gz
 Source1:      prngd.conf
 Source2:      rc.prngd
 Source3:      fsl.prngd
@@ -73,7 +73,7 @@ AutoReqProv:  no
 %track
     prog prngd = {
         version   = %{version}
-        url       = http://www.aet.tu-cottbus.de/personen/jaenicke/postfix_tls/prngd.html
+        url       = http://prdownloads.sourceforge.net/prngd/
         regex     = prngd-(__VER__)\.tar\.gz
     }
 
