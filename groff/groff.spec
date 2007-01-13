@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      1.19.2
-Release:      20061115
+Release:      20070113
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -72,7 +72,8 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     PERLPATH="%{l_prefix}/bin/perl" \
     %{l_bash} ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --without-x
     PATH="`pwd`/src/roff/troff:$PATH"
     PATH="`pwd`/src/roff/groff:$PATH"
     PATH="`pwd`/src/devices/grops:$PATH"
