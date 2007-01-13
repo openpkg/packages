@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20070105
+Release:      20070113
 
 #   package options
 %option       with_threads  yes
@@ -107,6 +107,7 @@ AutoReqProv:  no
     LIBS="$libs" \
     PERL="%{l_prefix}/bin/perl" \
     PERL_PATH="%{l_prefix}/bin/perl" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-libiconv=gnu \
