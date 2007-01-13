@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20070110
+Release:      20070113
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
@@ -101,7 +101,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Twisted-%{V_twisted_major}.%{V_twisted_minor}
-      ( cd ZopeInterface*
+      ( cd zope.interface-*
         PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
         %{l_prefix}/bin/python \
             setup.py install \
