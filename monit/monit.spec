@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      4.8.2
-Release:      20061114
+Release:      20070113
 
 #   package options
 %option       with_fsl   yes
@@ -88,10 +88,14 @@ AutoReqProv:  no
     #   configure program
     cppflags=""
     libs=""
+    options=""
     case "%{l_platform -t}" in
         *-sunos5.6 )
             cppflags="-Dsocklen_t=int"
             libs="-lkstat"
+            ;;
+        *-sunos* )
+            options="--without-largefiles"
             ;;
     esac
     CC="%{l_cc}" \
@@ -106,10 +110,11 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
 %if "%{with_ssl}" == "yes"
         --with-ssl \
-        --with-ssl-dir=%{l_prefix}
+        --with-ssl-dir=%{l_prefix} \
 %else
-        --without-ssl
+        --without-ssl \
 %endif
+        $options
 
     #   build program
     %{l_make} %{l_mflags -O}
