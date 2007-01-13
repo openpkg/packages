@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20061129
+Release:      20070113
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -69,6 +69,8 @@ AutoReqProv:  no
         regex     = mpfr-(__VER__)\.tar\.gz
     }
     prog mpfr:patches = {
+        disabled
+        comment   = "rse: currently no patches available at all"
         version   = %{V_patch}
         url       = http://www.mpfr.org/mpfr-current/
         regex     = patch(\d\d+)
