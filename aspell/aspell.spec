@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Writing
 License:      GPL
 Version:      %{V_aspell}
-Release:      20061221
+Release:      20070113
 
 #   package options
 %option       with_perl  no
@@ -94,7 +94,7 @@ AutoReqProv:  no
     }
     prog aspell:aspell-de-old = {
         version   = %{V_aspell_de_old}
-        url       = ftp://ftp.gnu.org/gnu/aspell/dict/de/
+        url       = ftp://ftp.gnu.org/gnu/aspell/dict/de-alt/
         regex     = aspell\d*-de-alt-(__VER__)\.tar\.bz2
     }
     prog aspell:aspell-perl = {
