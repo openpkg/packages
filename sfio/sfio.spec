@@ -37,11 +37,10 @@ Class:        EVAL
 Group:        Libraries
 License:      BSD
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070113
 
 #   list of sources
-#   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
-Source0:      http://www.research.att.com/~gsf/download/tgz/sfio.%{V_dist}.tgz
+Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/sfio.%{V_dist}.tgz
 Patch0:       sfio.patch
 
 #   build information
