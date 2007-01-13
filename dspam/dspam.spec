@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.6.8
-Release:      20070108
+Release:      20070113
 
 #   list of sources
 Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  sqlite
 PreReq:       sqlite
@@ -70,13 +70,15 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+        -e 's;LIBS="-lm";LIBS="$LIBS -lm";' \
         configure
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CFLAGS="%{l_cflags -O} `pkg-config sqlite3 --cflags-only-other`" \
+    CPPFLAGS="%{l_cppflags} `pkg-config sqlite3 --cflags-only-I`" \
+    LDFLAGS="%{l_ldflags} `pkg-config sqlite3 --libs-only-other`" \
+    LIBS="`pkg-config sqlite3 --libs-only-l`" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/dspam \
