@@ -23,6 +23,7 @@
 ##
 
 #   FIXME: rse: missing run-command support for kprop/kpropd based master/slave replication
+#   FIXME: rse: database backend broken because of DSO stuff
 
 #   package version
 %define       V_major  1.6
@@ -39,7 +40,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}
-Release:      20070110
+Release:      20070113
 
 #   package options
 %option       with_fsl  yes
