@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_pkg   20060214
-%define       V_ksh   2006-02-14
-%define       V_init  2006-02-14
+%define       V_pkg   20070111
+%define       V_ksh   2007-01-11
+%define       V_init  2007-01-11
 
 #   package information
 Name:         ksh
@@ -38,12 +38,11 @@ Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20061013
+Release:      20070113
 
 #   list of sources
-#   (downloadable via username "I accept www.opensource.org/licenses/cpl" and password "." only)
-Source0:      http://www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
-Source1:      http://www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
+Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
+Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
 Patch0:       ksh.patch
 
 #   build information
