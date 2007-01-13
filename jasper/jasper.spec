@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.900.0
-Release:      20061208
+Release:      20070113
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
@@ -75,6 +75,7 @@ AutoReqProv:  no
         -e 's;[ \t]*/usr/local/lib;;g' \
         -e 's;[ \t]*/usr/local/X11[^/]*/include;;g' \
         -e 's;[ \t]*/usr/local/x11r5/include;;g' \
+        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build
