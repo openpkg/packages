@@ -105,7 +105,7 @@ AutoReqProv:  no
         src/kadmin/cli/kadmin.c
     cd src
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} -D_GNU_SOURCE" \
+    CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
@@ -142,7 +142,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
-    #   install database plugin
+    #   install database plugin DSO
     ( cd src/plugins/kdb/db2
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -224,18 +224,15 @@ AutoReqProv:  no
           echo "<realm> by convention is the upper-case version of <domain>."
           echo "After this you should start the Kerberos server with:"
           echo "  \$ $RPM_INSTALL_PREFIX/etc/rc kerberos start"
-          echo ""
           echo "Then you should add and attach all remote hosts to Kerberos"
           echo "by running the following command on each remote host:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"add_principal host/<hostname>.<domain>\""
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"ktadd host/<hostname>.<domain>\""
-          echo ""
           echo "Then you should add all your users to Kerberos via:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"add_principal <user>/<user>@<realm>\""
-          echo ""
           echo "After this, your users can authenticate against"
           echo "Kerberos on all attached hosts via:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/kinit <user>/<user>"
@@ -255,5 +252,6 @@ AutoReqProv:  no
     rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log* >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid  >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*       >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/.k5.*   >/dev/null 2>&1 || true
     exit 0
 

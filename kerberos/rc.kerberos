@@ -5,46 +5,36 @@
 
 %config
     kerberos_enable="$openpkg_rc_def"
-    kerberos_kdc_log="@l_prefix@/var/kerberos/log/krb5kdc.log"
-    kerberos_kdc_prolog="true"
-    kerberos_kdc_epilog="true"
-    kerberos_kdc_numfiles="10"
-    kerberos_kdc_minsize="1M"
-    kerberos_kdc_complevel="9"
-    kerberos_adm_log="@l_prefix@/var/kerberos/log/kadmin.log"
-    kerberos_adm_prolog="true"
-    kerberos_adm_epilog="true"
-    kerberos_adm_numfiles="10"
-    kerberos_adm_minsize="1M"
-    kerberos_adm_complevel="9"
-    kerberos_lib_log="@l_prefix@/var/kerberos/log/krb5lib.log"
-    kerberos_lib_prolog="true"
-    kerberos_lib_epilog="true"
-    kerberos_lib_numfiles="10"
-    kerberos_lib_minsize="1M"
-    kerberos_lib_complevel="9"
-    kerberos_app_log="@l_prefix@/var/kerberos/log/kerberos.log"
-    kerberos_app_prolog="true"
-    kerberos_app_epilog="true"
-    kerberos_app_numfiles="10"
-    kerberos_app_minsize="1M"
-    kerberos_app_complevel="9"
+    kerberos_daemons="krb5kdc kadmind"
+    kerberos_flags_krb5kdc=""
+    kerberos_flags_kadmind=""
+    kerberos_log_prolog="true"
+    kerberos_log_epilog="true"
+    kerberos_log_numfiles="10"
+    kerberos_log_minsize="1M"
+    kerberos_log_complevel="9"
 
 %common
-    krb5kdc_pidfile="@l_prefix@/var/kerberos/run/krb5kdc.pid"
-    kadmind_pidfile="@l_prefix@/var/kerberos/run/kadmind.pid"
-    krb5kdc_signal () {
-        [ -f $krb5kdc_pidfile ] && kill -$1 `cat $krb5kdc_pidfile`
-    }
-    kadmind_signal () {
-        [ -f $kadmind_pidfile ] && kill -$1 `cat $kadmind_pidfile`
+    kerberos_log_dir="@l_prefix@/var/kerberos/log"
+    kerberos_log_names="krb5kdc kadmind krb5lib kerberos"
+    kerberos_pidfile_krb5kdc="@l_prefix@/var/kerberos/run/krb5kdc.pid"
+    kerberos_pidfile_kadmind="@l_prefix@/var/kerberos/run/kadmind.pid"
+    kerberos_signal () {
+        [ -f $kerberos_pidfile_krb5kdc ] \
+            && kill -$1 `cat $kerberos_pidfile_krb5kdc`
+        local rc_kerberos_krb5kdc=$?
+        [ -f $kerberos_pidfile_kadmind ] \
+            && kill -$1 `cat $kerberos_pidfile_kadmind`
+        local rc_kerberos_kadmind=$?
+        [ $rc_kerberos_krb5kdc  -eq 0 -o \
+          $rc_kerberos_kadmind  -eq 0     ]
     }
 
 %status -u @l_susr@ -o
     kerberos_usable="no"
     kerberos_active="no"
     rcService kerberos enable yes && \
-        krb5kdc_signal 0 && kadmind_signal 0 && kerberos_active="yes"
+        kerberos_signal 0 && kerberos_active="yes"
     echo "kerberos_enable=\"$kerberos_enable\""
     echo "kerberos_usable=\"$kerberos_usable\""
     echo "kerberos_active=\"$kerberos_active\""
@@ -52,18 +42,25 @@
 %start -u @l_susr@
     rcService kerberos enable yes || exit 0
     rcService kerberos active yes && exit 0
-    @l_prefix@/sbin/krb5kdc -n &
-    echo $! >$krb5kdc_pidfile
-    @l_prefix@/sbin/kadmind -nofork &
-    echo $! >$kadmind_pidfile
+    for daemon in $kerberos_daemons; do
+        case "$daemon" in
+            krb5kdc )
+                nohup @l_prefix@/sbin/krb5kdc -n $kerberos_flags_krb5kdc &
+                echo $! >$kerberos_pidfile_krb5kdc
+                ;;
+            kadmind )
+                nohup @l_prefix@/sbin/kadmind -nofork $kerberos_flags_kadmind &
+                echo $! >$kerberos_pidfile_kadmind
+                ;;
+        esac
+    done
 
 %stop -u @l_susr@
     rcService kerberos enable yes || exit 0
     rcService kerberos active no && exit 0
-    krb5kdc_signal TERM
-    kadmind_signal TERM
-    rm -f $krb5kdc_pidfile 2>/dev/null || true
-    rm -f $kadmind_pidfile 2>/dev/null || true
+    kerberos_signal TERM
+    rm -f $kerberos_pidfile_krb5kdc 2>/dev/null || true
+    rm -f $kerberos_pidfile_kadmind 2>/dev/null || true
 
 %restart -u @l_susr@
     rcService kerberos enable yes || exit 0
@@ -76,30 +73,16 @@
     rcService kerberos enable yes || exit 0
     rcTmp -i
     hintfile=`rcTmp -f -n hint`
-    shtool rotate -f \
-        -n ${kerberos_kdc_numfiles} -s ${kerberos_kdc_minsize} -d \
-        -z ${kerberos_kdc_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
-        -P "${kerberos_kdc_prolog}" \
-        -E "${kerberos_kdc_epilog}; echo 1 >$hintfile" \
-        ${kerberos_kdc_log}
-    shtool rotate -f \
-        -n ${kerberos_adm_numfiles} -s ${kerberos_adm_minsize} -d \
-        -z ${kerberos_adm_complevel} -o @s_susr@ -g @m_mgrp@ -m 644 \
-        -P "${kerberos_adm_prolog}" \
-        -E "${kerberos_adm_epilog}; echo 1 >$hintfile" \
-        ${kerberos_adm_log}
-    shtool rotate -f \
-        -n ${kerberos_lib_numfiles} -s ${kerberos_lib_minsize} -d \
-        -z ${kerberos_lib_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
-        -P "${kerberos_lib_prolog}" \
-        -E "${kerberos_lib_epilog}; echo 1 >$hintfile" \
-        ${kerberos_lib_log}
-    shtool rotate -f \
-        -n ${kerberos_app_numfiles} -s ${kerberos_app_minsize} -d \
-        -z ${kerberos_app_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
-        -P "${kerberos_app_prolog}" \
-        -E "${kerberos_app_epilog}; echo 1 >$hintfile" \
-        ${kerberos_app_log}
+    for name in $kerberos_log_names; do
+        if [ -f $kerberos_log_dir/$name.log ]; then
+            shtool rotate -f \
+                -n $kerberos_log_numfiles -s $kerberos_log_minsize -d \
+                -z $kerberos_log_complevel -m 664 -o @l_rusr@ -g @l_rgrp@ \
+                -P "$kerberos_log_prolog" \
+                -E "$kerberos_log_epilog; echo 1 >$hintfile" \
+                $kerberos_log_dir/$name.log
+        fi
+    done
     if [ -s $hintfile ]; then
         rc kerberos restart
     fi

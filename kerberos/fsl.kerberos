@@ -2,7 +2,7 @@
 ##  fsl.kerberos -- OSSP fsl configuration
 ##
 
-ident (krlogind|krshd|login|ftpd|sserver|telnetd|kpropd)/.+ q{
+ident (ksu|kpropd)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
