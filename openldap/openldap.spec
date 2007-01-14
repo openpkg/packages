@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.32
-Release:      20070105
+Release:      20070114
 
 #   package options
 %option       with_fsl      yes
@@ -66,8 +66,8 @@ BuildPreReq:  sasl
 PreReq:       sasl
 %endif
 %if "%{with_odbc}" == "yes"
-BuildPreReq:  unixodbc
-PreReq:       unixodbc
+BuildPreReq:  ODBC
+PreReq:       ODBC
 %endif
 AutoReq:      no
 AutoReqProv:  no
