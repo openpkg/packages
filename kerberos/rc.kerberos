@@ -5,13 +5,13 @@
 
 %config
     kerberos_enable="$openpkg_rc_def"
-    kerberos_daemons="krb5kdc kadmind"
+    kerberos_daemons="krb5kdc kadmind kpropd"
     kerberos_flags_krb5kdc=""
     kerberos_flags_kadmind=""
     kerberos_flags_kpropd=""
     kerberos_flags_kprop=""
     kerberos_flags_kdb5_util_dump=""
-    kerberos_propagate_host=""
+    kerberos_propagate_hosts=""
     kerberos_propagate_update="hourly"
     kerberos_log_prolog="true"
     kerberos_log_epilog="true"
@@ -20,7 +20,7 @@
     kerberos_log_complevel="9"
 
 %common
-    kerberos_dump_file="@l_prefix@/var/kerberos/db/principal.dump"
+    kerberos_db_dir="@l_prefix@/var/kerberos/db"
     kerberos_log_dir="@l_prefix@/var/kerberos/log"
     kerberos_log_names="krb5kdc kadmind kerberos"
     kerberos_pidfile_krb5kdc="@l_prefix@/var/kerberos/run/krb5kdc.pid"
@@ -43,12 +43,14 @@
     kerberos_propagate () {
         @l_prefix@/sbin/kdb5_util dump \
             $kerberos_flags_kdb5_util_dump \
-            $kerberos_dump_file
-        @l_prefix@/sbin/kprop \
-            $kerberos_flags_kprop \
-            -f $kerberos_dump_file \
-            $kerberos_propagate_host
-        rm -f $kerberos_dump_file || true
+            $kerberos_db_dir/kpropd.dump
+        for host in kerberos_propagate_hosts; do
+            @l_prefix@/sbin/kprop \
+                $kerberos_flags_kprop \
+                -f $kerberos_db_dir/kpropd.dump \
+                $host
+        done
+        rm -f $kerberos_db_dir/kpropd.dump || true
     }
 
 %status -u @l_susr@ -o
@@ -77,6 +79,7 @@
                 nohup @l_prefix@/sbin/kpropd \
                     -S -f $kerberos_dump_file \
                     -p @l_prefix@/sbin/kdb5_util \
+                    -a $kerberos_db_dir/kpropd.acl \
                     $kerberos_flags_kpropd &
                 echo $! >$kerberos_pidfile_kpropd
                 ;;
@@ -97,8 +100,6 @@
     rc kerberos stop
     sleep 2
     rc kerberos start
-
-    kerberos_slave_host=""
 
 %quarterly -u @l_susr@
     rcService kerberos enable yes || exit 0

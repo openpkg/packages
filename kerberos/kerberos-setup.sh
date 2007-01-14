@@ -38,6 +38,9 @@ chmod 600 @l_prefix@/var/kerberos/db/$realm.acl
 chown @l_susr@:@l_mgrp@ @l_prefix@/var/kerberos/db/$realm.acl
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
     "add_principal -pw admin admin/admin@$realm"
+echo "host/$host@$realm" >@l_prefix@/var/kerberos/db/kpropd.acl
+chmod 600 @l_prefix@/var/kerberos/db/kpropd.acl
+chown @l_susr@:@l_mgrp@ @l_prefix@/var/kerberos/db/kpropd.acl
 
 echo "++ exporting keytab for \"kadmin/admin\" and \"kadmin/changepw\" from Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
