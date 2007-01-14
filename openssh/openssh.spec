@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20061222
+Release:      20070114
 
 #   package options
 %option       with_fsl          yes
@@ -51,6 +51,7 @@ Release:      20061222
 %option       with_chroot       no
 %option       with_ldap         no
 %option       with_pam          no
+%option       with_kerberos     no
 %option       with_sftplogging  no
 %option       with_skey         no
 %option       with_watchdog     no
@@ -90,6 +91,10 @@ PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
+%endif
+%if "%{with_kerberos}" == "yes"
+BuildPreReq:  kerberos
+PreReq:       kerberos
 %endif
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
@@ -247,11 +252,11 @@ AutoReqProv:  no
 %endif
         --with-md5-passwords \
         --with-zlib=%{l_prefix} \
-        --with-ipv4-default \
-        --without-smartcard \
-        --without-kerberos4 \
-        --disable-suid-ssh \
-        --without-rsh \
+%if "%{with_kerberos}" == "yes"
+        --with-kerberos5=%{l_prefix} \
+%else
+        --without-kerberos5 \
+%endif
         --with-mantype=man \
 %if "%{with_trysetpath}" == "yes"
         --enable-etc-default-login \
