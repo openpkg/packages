@@ -23,7 +23,6 @@
 ##
 
 #   FIXME: rse: missing run-command support for kprop/kpropd based master/slave replication
-#   FIXME: rse: database backend broken because of DSO stuff
 
 #   package version
 %define       V_major  1.6
@@ -40,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}
-Release:      20070113
+Release:      20070114
 
 #   package options
 %option       with_fsl  yes
@@ -86,11 +85,14 @@ AutoReqProv:  no
     %{l_tar} xf %{SOURCE krb5-%{version}-signed.tar}
     %{l_gzip} -d -c krb5-%{version}.tar.gz | (cd .. && %{l_tar} xf -) || exit $?
     %patch -p0
+
+%build
+    #   configure toolkit
     %{l_shtool} subst \
         -e 's/if test "$enable_static" = yes; then/if false; then/' \
         -e 's/if test "$enable_shared" != yes; then/if false; then/' \
         -e 's/if test "$enable_static" = no && test "$krb5_force_static" != yes; then/if false; then/' \
-        `find . -name configure -type f -print`
+        `find . -name configure -type f -print | grep -v plugins/kdb/db2`
     %{l_shtool} subst \
         -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
@@ -101,9 +103,6 @@ AutoReqProv:  no
         -e 's;/etc/krb5\.keytab;%{l_prefix}/etc/kerberos/krb5.keytab;' \
         src/kadmin/cli/k5srvutil.sh \
         src/kadmin/cli/kadmin.c
-
-%build
-    #   build toolkit
     cd src
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -D_GNU_SOURCE" \
@@ -118,11 +117,21 @@ AutoReqProv:  no
         --without-krb4 \
         --enable-static \
         --disable-shared
-    %{l_shtool} subst \
-        -e 's;^\(OBJLISTS *= *OBJS.SH\);\1 OBJS.ST;' \
-        -e 's;^\(LIBINSTLIST\) *=.*$;\1=install-static;' \
-        `find plugins/kdb/db2/ -name Makefile`
+
+    #   build toolkit
     %{l_make} %{l_mflags}
+
+    #   configure and rebuild database plugin DSO
+    ( cd plugins/kdb/db2
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --libdir=%{l_prefix}/lib/kerberos \
+          --disable-static \
+          --enable-shared
+      %{l_make} %{l_mflags} db2.so
+    ) || exit $?
 
 %install
     #   install toolkit
@@ -130,6 +139,11 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos
     ( cd src
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+
+    #   install database plugin
+    ( cd src/plugins/kdb/db2
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 
@@ -144,6 +158,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
 
     #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/compile_et
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/compile_et.1
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/et
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnats
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/examples
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
