@@ -82,6 +82,18 @@ Index: src/configure
  
  if false; then
  
+Index: src/krb5-config.in
+--- src/krb5-config.in.orig	2006-06-16 02:26:49 +0200
++++ src/krb5-config.in	2007-01-14 12:55:32 +0100
+@@ -217,7 +217,7 @@
+     fi
+ 
+     if test $library = 'krb5'; then
+-	lib_flags="$lib_flags -lkrb5 -lk5crypto -lcom_err $GEN_LIB $LIBS $DL_LIB"
++	lib_flags="$lib_flags -lkrb5 -lk5crypto -lkrb5support -lcom_err $GEN_LIB $LIBS $DL_LIB"
+     fi
+ 
+     echo $lib_flags
 Index: src/lib/krb5/os/hst_realm.c
 --- src/lib/krb5/os/hst_realm.c.orig	2006-10-15 15:23:48 +0200
 +++ src/lib/krb5/os/hst_realm.c	2007-01-14 11:12:48 +0100
