@@ -101,6 +101,8 @@ AutoReqProv:  no
 %endif
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/radius \
         --localstatedir=%{l_prefix}/var/radius \
         --enable-add-includes="%{l_cppflags}" \
@@ -160,7 +162,9 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/radius/raddb/*'
 
 %files -f files
 
