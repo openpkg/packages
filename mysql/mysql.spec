@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070110
+Release:      20070114
 
 #   package options
 %option       with_server      yes
@@ -191,6 +191,11 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
+
+    #   cleanup mysql_config script
+    %{l_shtool} subst \
+        -e 's;^\(ldflags=.\).*\(.\)$;\1%{l_ldflags}\2;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_config
 
     #   move utility 'replace', msql2mysql is patched for new path
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
