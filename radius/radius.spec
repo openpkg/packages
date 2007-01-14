@@ -33,7 +33,12 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      1.4
-Release:      20061211
+Release:      20070114
+
+#   package options
+%option       with_mysql  no
+%option       with_pgsql  no
+%option       with_odbc   no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/radius/radius-%{version}.tar.gz
@@ -47,6 +52,18 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, m4, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline
 PreReq:       readline
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  ODBC
+PreReq:       ODBC
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,9 +86,19 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags}" \
-    CFLAGS="%{l_cflags}" \
+    #   configure program
+    export CC="%{l_cc}"
+    export CPPFLAGS="%{l_cppflags}"
+    export CFLAGS="%{l_cflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+%if "%{with_mysql}" == "yes"
+    CFLAGS="$CFLAGS `mysql_config --cflags`"
+    LIBS="$LIBS `mysql_config --libs`"
+%endif
+%if "%{with_mysql}" == "yes"
+    CPPFLAGS="$CPPFLAGS %{l_cppflags postgresql}"
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/radius \
@@ -84,6 +111,15 @@ AutoReqProv:  no
         --without-guile \
         --without-server-guile \
         --enable-snmp \
+%if "%{with_mysql}" == "yes"
+        --with-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-postgres \
+%endif
+%if "%{with_odbc}" == "yes"
+        --with-odbc \
+%endif
         --disable-pam \
         --disable-nls \
         --disable-shared
@@ -92,26 +128,38 @@ AutoReqProv:  no
         -e "s;/var/run;%{l_prefix}/var/radius/run;g" \
         config.status
     ./config.status
+
+    #   build program
     %{l_make} %{l_mflags -O}
 
 %install
+    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/radius/raddb \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/radius/run
+
+    #   install program
     %{l_shtool} subst \
         -e "s;%{l_prefix}/etc;$RPM_BUILD_ROOT%{l_prefix}/etc;g" \
         -e "s;%{l_prefix}/var;$RPM_BUILD_ROOT%{l_prefix}/var;g" \
         `find . -name Makefile -print`
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT raddbdir=%{l_prefix}/etc/radius/raddb/"
+    %{l_make} %{l_mflags} install \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT raddbdir=%{l_prefix}/etc/radius/raddb/"
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.radius} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/security
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/xemacs
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

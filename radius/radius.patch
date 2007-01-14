@@ -63,3 +63,24 @@ Index: lib/error.c
  # if HAVE_STRERROR_R || defined strerror_r
  #  define __strerror_r strerror_r
  # endif	/* HAVE_STRERROR_R || defined strerror_r */
+Index: configure
+--- configure.orig	2006-11-24 13:43:29 +0100
++++ configure	2007-01-14 21:11:53 +0100
+@@ -46112,7 +46112,7 @@
+ 
+    for path in /usr/local/pgsql/lib /usr/pgsql/lib
+    do
+-      LIBS="$save_LIBS  -L$path -lpq"
++      LIBS="$save_LIBS  -L$path -lpq -lssl -lcrypto"
+       cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
+@@ -46169,7 +46169,7 @@
+   ac_status=$?
+   echo "$as_me:$LINENO: \$? = $ac_status" >&5
+   (exit $ac_status); }; }; then
+-  ra_cv_lib_pq=" -L$path -lpq"
++  ra_cv_lib_pq=" -L$path -lpq -lssl -lcrypto"
+                         break
+ else
+   echo "$as_me: failed program was:" >&5
