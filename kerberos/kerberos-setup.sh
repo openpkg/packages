@@ -1,6 +1,6 @@
 #!/bin/sh
 ##
-##  kerberos-setup -- Kerberos database setup procedure
+##  kerberos-setup -- Kerberos setup procedure
 ##
 
 if [ $# -ne 2 ]; then
@@ -18,7 +18,7 @@ sed <@l_prefix@/etc/kerberos/kdc.conf \
     >@l_prefix@/etc/kerberos/kdc.conf.new \
     -e "s;EXAMPLE\.COM;$realm;g" \
     -e "s;example\.com;$domain;g"
-cp -p @l_prefix@/etc/kerberos/kdc.conf.new @l_prefix@/etc/kerberos/kdc.conf
+cp @l_prefix@/etc/kerberos/kdc.conf.new @l_prefix@/etc/kerberos/kdc.conf
 rm -f @l_prefix@/etc/kerberos/kdc.conf.new
 sed <@l_prefix@/etc/kerberos/krb5.conf \
     >@l_prefix@/etc/kerberos/krb5.conf.new \
@@ -26,29 +26,27 @@ sed <@l_prefix@/etc/kerberos/krb5.conf \
     -e "s;kerberos2\.example\.com;$host;" \
     -e "s;EXAMPLE\.COM;$realm;g" \
     -e "s;example\.com;$domain;g"
-cp -p @l_prefix@/etc/kerberos/krb5.conf.new @l_prefix@/etc/kerberos/krb5.conf
+cp @l_prefix@/etc/kerberos/krb5.conf.new @l_prefix@/etc/kerberos/krb5.conf
 rm -f @l_prefix@/etc/kerberos/krb5.conf.new
 
-echo "++ initialize Kerberos database"
-@l_prefix@/sbin/kdb5_util create -r "$realm" -s
+echo "++ create Kerberos database"
+@l_prefix@/sbin/kdb5_util create -s -r "$realm"
 
-echo "++ adding administrator \"admin@$realm\" to the ACL"
-echo "*/admin@$realm *" >@l_prefix@/var/kerberos/db/kadm5.acl
-chmod 600 @l_prefix@/var/kerberos/db/kadm5.acl
-
-echo "++ adding administrator \"admin@$realm\" to the Kerberos database"
+echo "++ adding administrator \"admin@$realm\" to Kerberos database"
+echo "*/admin@$realm *" >@l_prefix@/var/kerberos/db/$realm.acl
+chmod 600 @l_prefix@/var/kerberos/db/$realm.acl
+chown @l_susr@:@l_mgrp@ @l_prefix@/var/kerberos/db/$realm.acl
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
-    "addprinc admin/admin@$realm"
+    "add_principal -pw admin admin/admin@$realm"
 
-echo "++ adding kadmind keytab file to the Kerberos database"
+echo "++ exporting keytab for \"kadmin/admin\" and \"kadmin/changepw\" from Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
-    "ktadd -k @l_prefix@/var/kerberos/db/kadm5.keytab kadmin/admin kadmin/changepw"
+    "ktadd -q -k @l_prefix@/var/kerberos/db/$realm.keytab kadmin/admin kadmin/changepw"
 
-echo "++ adding local host \"host/$host\" to the Kerberos database"
+echo "++ adding \"host/$host\" to Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
-    "addprinc host/$host"
-
-echo "++ creating keytab file for local host \"host/$host\""
+    "add_principal -randkey host/$host"
+echo "++ exporting keytab for \"host/$host\" from Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
-    "ktadd host/$host"
+    "ktadd -q -k @l_prefix@/etc/kerberos/krb5.keytab host/$host"
 

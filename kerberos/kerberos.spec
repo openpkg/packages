@@ -96,8 +96,8 @@ Conflicts:    heimdal
     %{l_shtool} subst \
         -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
-        -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos;g' \
-        -e 's;DEFAULT_KDC_PROFILE."@LOCALSTATEDIR;DEFAULT_KDC_PROFILE "@SYSCONFDIR;g' \
+        -e 's;DEFAULT_KDC_PROFILE."@LOCALSTATEDIR/krb5kdc;DEFAULT_KDC_PROFILE "@SYSCONFDIR/kerberos;g' \
+        -e 's;@LOCALSTATEDIR/krb5kdc;@LOCALSTATEDIR/kerberos/db;g' \
         src/include/stock/osconf.h
     %{l_shtool} subst \
         -e 's;/etc/krb5\.keytab;%{l_prefix}/etc/kerberos/krb5.keytab;' \
@@ -223,6 +223,8 @@ Conflicts:    heimdal
         %{SOURCE kdc.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos/
 %endif
+    %{l_shtool} install -c -m 644 \
+        /dev/null $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos/krb5.dict
 
     #   install OSSP fsl configuration
 %if "%{with_server}" == "yes"
@@ -246,7 +248,7 @@ Conflicts:    heimdal
         '%config %{l_prefix}/etc/fsl/fsl.kerberos' \
         '%doc %{l_prefix}/share/kerberos/*.ps' \
 %endif
-        '%config %{l_prefix}/etc/kerberos/*.conf' \
+        '%config %{l_prefix}/etc/kerberos/*' \
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/ksu'
 
 %files -f files
@@ -274,21 +276,30 @@ Conflicts:    heimdal
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kerberos-setup <realm> <domain>"
           echo "where <domain> is the primary DNS zone of this setup and"
           echo "<realm> by convention is the upper-case version of <domain>."
+          echo ""
           echo "After this you should start the Kerberos server with:"
           echo "  \$ $RPM_INSTALL_PREFIX/etc/rc kerberos start"
+          echo ""
+          echo "Then you should change the password of the admin/admin user"
+          echo "from the default \"admin\" to something secure:"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
+          echo "    \"change_password -pw <new-password> admin/admin\""
+          echo ""
           echo "Then you should add and attach all remote hosts to Kerberos"
-          echo "by running the following command on each remote host:"
+          echo "by running the following command on each *remote* host:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"add_principal host/<hostname>.<domain>\""
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"ktadd host/<hostname>.<domain>\""
+          echo ""
           echo "Then you should add all your users to Kerberos via:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin -q \\ "
           echo "    \"add_principal <user>/<user>@<realm>\""
-          echo "After this, your users can authenticate against"
-          echo "Kerberos on all attached hosts via:"
+          echo ""
+          echo "After this, users can use Kerberos on all attached hosts:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/kinit <user>/<user>"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/klist"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/kdestroy"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     #   after upgrade, restore status
@@ -303,10 +314,10 @@ Conflicts:    heimdal
 %if "%{with_server}" == "yes"
     [ $1 -eq 0 ] || exit 0
     %{l_rc} kerberos stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid  >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*       >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/.k5.*   >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/log/*.log*  >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/run/*.pid   >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/kerberos/db/*        >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/etc/kerberos/krb5.keytab >/dev/null 2>&1 || true
     exit 0
 %endif
 
