@@ -8,6 +8,11 @@
     kerberos_daemons="krb5kdc kadmind"
     kerberos_flags_krb5kdc=""
     kerberos_flags_kadmind=""
+    kerberos_flags_kpropd=""
+    kerberos_flags_kprop=""
+    kerberos_flags_kdb5_util_dump=""
+    kerberos_propagate_host=""
+    kerberos_propagate_update="hourly"
     kerberos_log_prolog="true"
     kerberos_log_epilog="true"
     kerberos_log_numfiles="10"
@@ -15,10 +20,12 @@
     kerberos_log_complevel="9"
 
 %common
+    kerberos_dump_file="@l_prefix@/var/kerberos/db/principal.dump"
     kerberos_log_dir="@l_prefix@/var/kerberos/log"
-    kerberos_log_names="krb5kdc kadmind krb5lib kerberos"
+    kerberos_log_names="krb5kdc kadmind kpropd krb5lib kerberos"
     kerberos_pidfile_krb5kdc="@l_prefix@/var/kerberos/run/krb5kdc.pid"
     kerberos_pidfile_kadmind="@l_prefix@/var/kerberos/run/kadmind.pid"
+    kerberos_pidfile_kpropd="@l_prefix@/var/kerberos/run/kpropd.pid"
     kerberos_signal () {
         [ -f $kerberos_pidfile_krb5kdc ] \
             && kill -$1 `cat $kerberos_pidfile_krb5kdc`
@@ -26,8 +33,22 @@
         [ -f $kerberos_pidfile_kadmind ] \
             && kill -$1 `cat $kerberos_pidfile_kadmind`
         local rc_kerberos_kadmind=$?
+        [ -f $kerberos_pidfile_kpropd ] \
+            && kill -$1 `cat $kerberos_pidfile_kpropd`
+        local rc_kerberos_kpropd=$?
         [ $rc_kerberos_krb5kdc  -eq 0 -o \
-          $rc_kerberos_kadmind  -eq 0     ]
+          $rc_kerberos_kadmind  -eq 0 -o \
+          $rc_kerberos_kpropd   -eq 0     ]
+    }
+    kerberos_propagate () {
+        @l_prefix@/sbin/kdb5_util dump \
+            $kerberos_flags_kdb5_util_dump \
+            $kerberos_dump_file
+        @l_prefix@/sbin/kprop \
+            $kerberos_flags_kprop \
+            -f $kerberos_dump_file \
+            $kerberos_propagate_host
+        rm -f $kerberos_dump_file || true
     }
 
 %status -u @l_susr@ -o
@@ -52,6 +73,13 @@
                 nohup @l_prefix@/sbin/kadmind -nofork $kerberos_flags_kadmind &
                 echo $! >$kerberos_pidfile_kadmind
                 ;;
+            kpropd )
+                nohup @l_prefix@/sbin/kpropd \
+                    -S -f $kerberos_dump_file \
+                    -p @l_prefix@/sbin/kdb5_util \
+                    $kerberos_flags_kpropd &
+                echo $! >$kerberos_pidfile_kpropd
+                ;;
         esac
     done
 
@@ -61,6 +89,7 @@
     kerberos_signal TERM
     rm -f $kerberos_pidfile_krb5kdc 2>/dev/null || true
     rm -f $kerberos_pidfile_kadmind 2>/dev/null || true
+    rm -f $kerberos_pidfile_kpropd  2>/dev/null || true
 
 %restart -u @l_susr@
     rcService kerberos enable yes || exit 0
@@ -69,8 +98,25 @@
     sleep 2
     rc kerberos start
 
+    kerberos_slave_host=""
+
+%quarterly -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    if [ ".$kerberos_propagate_update" = .quarterly ]; then
+        kerberos_propagate || exit $?
+    fi
+
+%hourly -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    if [ ".$kerberos_propagate_update" = .hourly ]; then
+        kerberos_propagate || exit $?
+    fi
+
 %daily -u @l_susr@
     rcService kerberos enable yes || exit 0
+    if [ ".$kerberos_propagate_update" = .daily ]; then
+        kerberos_propagate || exit $?
+    fi
     rcTmp -i
     hintfile=`rcTmp -f -n hint`
     for name in $kerberos_log_names; do
@@ -87,4 +133,10 @@
         rc kerberos restart
     fi
     rcTmp -k
+
+%weekly -u @l_susr@
+    rcService kerberos enable yes || exit 0
+    if [ ".$kerberos_propagate_update" = .weekly ]; then
+        kerberos_propagate || exit $?
+    fi
 
