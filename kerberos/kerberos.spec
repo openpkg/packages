@@ -62,6 +62,7 @@ PreReq:       fsl >= 1.2.0
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    heimdal
 
 %description
     Kerberos is a network authentication protocol. It is designed to
