@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 0.62
-%define       V_dist 0.62
-
 #   package information
 Name:         mpg123
 Summary:      MP3 Decoder/Player
@@ -36,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      %{V_opkg}
-Release:      20061224
+Version:      0.63
+Release:      20070115
 
 #   list of sources
-Source0:      http://www.mpg123.de/download/mpg123-%{V_dist}.tar.bz2
-Patch0:       mpg123.patch
+Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,14 +51,13 @@ AutoReqProv:  no
 
 %track
     prog mpg123 = {
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://www.mpg123.de/download.shtml
         regex     = mpg123-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n mpg123-%{V_dist}
-    %patch -p0
+    %setup -q
 
 %build
     CC="%{l_cc}" \
