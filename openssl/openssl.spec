@@ -33,7 +33,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8d
-Release:      20061013
+Release:      20070115
 
 #   package options
 %option       with_zlib     no
@@ -97,12 +97,14 @@ AutoReqProv:  no
 %if "%{with_pic}" == "yes"
     options="$options -fPIC"
     case "%{l_platform -t}" in
-        amd64-* ) options="$options no-asm" ;;
+        amd64-*          ) options="$options no-asm" ;;
+        sparc64-freebsd* ) options="$options no-asm" ;;
     esac
 %else
     case "%{l_platform -t}" in
-        amd64-* ) options="$options -fPIC no-asm" ;;
-        ia64-* ) options="$options -fPIC" ;;
+        amd64-*          ) options="$options -fPIC no-asm" ;;
+        ia64-*           ) options="$options -fPIC"        ;;
+        sparc64-freebsd* ) options="$options -fPIC no-asm" ;;
     esac
 %endif
 %if "%{with_zlib}" == "yes"
