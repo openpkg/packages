@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}
-Release:      20070114
+Release:      20070115
 
 #   package options
 %option       with_fsl     yes
@@ -160,6 +160,7 @@ Conflicts:    heimdal
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
 %endif
+        $RPM_BUILD_ROOT%{l_prefix}/info \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos
 
     #   strip down installation
@@ -234,11 +235,28 @@ Conflicts:    heimdal
 %endif
 
     #   install documentation
+    mv doc/install-guide.ps doc/krb5-install.ps
+    mv doc/admin-guide.ps doc/krb5-admin.ps
+    mv doc/user-guide.ps doc/krb5-user.ps
 %if "%{with_server}" == "yes"
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        doc/install-guide.ps doc/admin-guide.ps doc/user-guide.ps \
+    %{l_shtool} install -c -m 644 \
+        doc/krb5-install.html \
+        doc/krb5-install.ps \
+        doc/krb5-admin.html \
+        doc/krb5-admin.ps \
         $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/
+    %{l_shtool} install -c -m 644 \
+        doc/krb5-install.info* \
+        doc/krb5-admin.info* \
+        $RPM_BUILD_ROOT%{l_prefix}/info/
 %endif
+    %{l_shtool} install -c -m 644 \
+        doc/krb5-user.html \
+        doc/krb5-user.ps \
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos/
+    %{l_shtool} install -c -m 644 \
+        doc/krb5-user.info* \
+        $RPM_BUILD_ROOT%{l_prefix}/info/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -247,6 +265,7 @@ Conflicts:    heimdal
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.kerberos' \
         '%doc %{l_prefix}/share/kerberos/*.ps' \
+        '%doc %{l_prefix}/share/kerberos/*.html' \
 %endif
         '%config %{l_prefix}/etc/kerberos/*' \
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/ksu'
