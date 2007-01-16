@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_openpkg     2.2.4
-%define       V_aqbanking   2.2.4
-%define       V_gwenhywfar  2.5.0
+%define       V_openpkg     2.2.5
+%define       V_aqbanking   2.2.5
+%define       V_gwenhywfar  2.5.1
 %define       V_openhbci2   1.9.4
 %define       V_openhbci1   0.9.18
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20061228
+Release:      20070116
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
