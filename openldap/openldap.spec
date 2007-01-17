@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      GPL
-Version:      2.3.32
-Release:      20070114
+Version:      2.3.33
+Release:      20070117
 
 #   package options
 %option       with_fsl      yes
