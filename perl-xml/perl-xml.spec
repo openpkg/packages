@@ -31,7 +31,7 @@
 %define       V_html_tagset             3.10
 %define       V_html_tree               3.1901
 %define       V_html_template           2.8
-%define       V_html_template_extension 0.25
+%define       V_html_template_extension 0.26
 %define       V_html_email_obfuscate    1.00
 %define       V_html_prototype          1.48
 %define       V_html_prototype_useful   0.05
@@ -93,7 +93,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070112
+Release:      20070117
 
 #   package options
 %option       with_libxml            no
