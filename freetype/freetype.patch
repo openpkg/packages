@@ -11,12 +11,12 @@ Index: builds/unix/freetype-config.in
      echo $cflags -I$includedir
    else
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2005-08-26 07:49:21 +0200
-+++ builds/unix/freetype2.in	2006-05-14 10:21:15 +0200
+--- builds/unix/freetype2.in	2006-10-12 06:51:08 +0200
++++ builds/unix/freetype2.in	2007-01-17 18:25:06 +0100
 @@ -8,4 +8,4 @@
  Version: @ft_version@
  Requires:
- Libs: -L${libdir} -lfreetype @LIBZ@
+ Libs: -L${libdir} -lfreetype @LIBZ@ @FT2_EXTRA_LIBS@
 -Cflags: -I${includedir}/freetype2 -I${includedir}
 +Cflags: -I${includedir}
 Index: builds/unix/install.mk
