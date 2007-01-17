@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      4.0.5
-Release:      20070110
+Version:      4.1.0
+Release:      20070117
 
 #   list of sources
 Source0:      http://twiki.org/p/pub/Codev/Release/TWiki-%{version}.tgz
@@ -100,7 +100,7 @@ AutoReqProv:  no
         -e "s;'/bin:/usr/bin';'%{l_prefix}/bin:/bin:/usr/bin';g" \
         -e 's;/bin/egrep;%{l_prefix}/bin/egrep;g' \
         -e 's;/bin/fgrep;%{l_prefix}/bin/fgrep;g' \
-        lib/TWiki.cfg
+        lib/TWiki.spec
     ( cd lib && %{l_tar} cf - . ) | \
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/twiki && %{l_tar} xf - ) || exit $?
     %{l_shtool} install -c -m 644 \
