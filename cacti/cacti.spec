@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      0.8.6i
-Release:      20070101
+Version:      0.8.6j
+Release:      20070118
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -41,7 +41,6 @@ Source1:      cacti-setup.sh
 Source2:      cacti-cron.sh
 Source3:      cacti-apache.conf
 Source4:      rc.cacti
-Patch0:       cacti.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,7 +72,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
 
