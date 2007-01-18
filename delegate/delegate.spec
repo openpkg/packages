@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist   9.4.1
-%define       V_opkg   9.4.1
+%define       V_dist   9.4.2
+%define       V_opkg   9.4.2
 
 #   package information
 Name:         delegate
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      %{V_opkg}
-Release:      20061213
+Release:      20070118
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{V_dist}.tar.gz
