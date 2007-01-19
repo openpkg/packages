@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 2.0.0beta5
-%define       V_opkg 2.0.0b5
+%define       V_dist 2.0.0beta6
+%define       V_opkg 2.0.0b6
 
 #   package information
 Name:         gaim
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061110
+Release:      20070119
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
