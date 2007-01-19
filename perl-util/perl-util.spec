@@ -61,7 +61,7 @@
 %define       V_object_realize_later     0.15
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          0.86
+%define       V_params_validate          0.87
 %define       V_startup                  0.103
 %define       V_string_divert            0.96
 %define       V_test                     1.25
@@ -89,7 +89,7 @@
 %define       V_data_page                2.00
 %define       V_data_page_pageset        1.02
 %define       V_want                     0.12
-%define       V_class_insideout          1.0301
+%define       V_class_insideout          1.04
 %define       V_class_trait              0.22
 %define       V_hash_merge               0.08
 
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061225
+Release:      20070119
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
