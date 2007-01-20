@@ -54,6 +54,7 @@
 %define       V_mod_relocate       1.0
 %define       V_mod_security       1.9.4
 %define       V_mod_evasive        1.10.1
+%define       V_mod_auth_kerb      5.3
 %define       V_suphp              0.6.2
 
 #   package information
@@ -67,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070112
+Release:      20070120
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -95,6 +96,7 @@ Release:      20070112
 %option       with_mod_auth_radius      no
 %option       with_mod_auth_mysql       no
 %option       with_mod_auth_pam         no
+%option       with_mod_auth_kerb        no
 %option       with_mod_gzip             no
 %option       with_mod_fastcgi          no
 %option       with_mod_throttle         no
@@ -214,18 +216,20 @@ Source18:     http://www.modsecurity.org/download/modsecurity-apache_%{V_mod_sec
 Source19:     http://www.zdziarski.com/projects/mod_evasive/mod_evasive_%{V_mod_evasive}.tar.gz
 Source20:     http://www.sharemation.com/~dmcmahon/unix_all.tgz
 Source21:     http://www.hardened-php.net/suhosin/_media/suhosin-%{V_mod_php_suhosin_e}.tgz
-Source22:     apache.conf
-Source23:     apache.base
-Source24:     apache.pl
-Source25:     rc.apache
-Source26:     apache.sh
-Source27:     php.ini
+Source22:     http://switch.dl.sourceforge.net/modauthkerb/mod_auth_kerb-%{V_mod_auth_kerb}.tar.gz
+Source23:     apache.conf
+Source24:     apache.base
+Source25:     apache.pl
+Source26:     rc.apache
+Source27:     apache.sh
+Source28:     php.ini
 Patch0:       apache.patch
 Patch1:       apache.patch.modowa
 Patch2:       http://www.hardened-php.net/hardening-patch-%{V_mod_php_hardened}.patch.gz
 Patch3:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_mod_php_suhosin_p}.patch.gz
 Patch4:       apache.patch.suphp
 Patch5:       apache.patch.php
+Patch6:       apache.patch.modauthkerb
 
 #   build information
 Prefix:       %{l_prefix}
@@ -388,6 +392,10 @@ PreReq:       mysql
 BuildPreReq:  PAM
 PreReq:       PAM
 %endif
+%if "%{with_mod_auth_kerb}" == "yes"
+BuildPreReq:  kerberos
+PreReq:       kerberos
+%endif
 %if "%{with_gdbm_ndbm}" == "yes"
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
@@ -430,6 +438,11 @@ AutoReqProv:  no
         version   = %{V_mod_auth_radius}
         url       = ftp://ftp.freeradius.org/pub/radius/
         regex     = mod_auth_radius-(__VER__)\.tar
+    }
+    prog apache:mod_auth_kerb = {
+        version   = %{V_mod_auth_kerb}
+        url       = http://prdownloads.sourceforge.net/modauthkerb/
+        regex     = mod_auth_kerb-(__VER__)\.tar
     }
     prog apache:mod_dav = {
         version   = %{V_mod_dav}
@@ -623,6 +636,10 @@ AutoReqProv:  no
     sed <%{PATCH apache.patch.modowa} \
         -e "s;@l_oracle_cflags@;`%{l_rc} --query oracle_cflags`;g" |\
         %{l_patch} -p0
+%endif
+%if "%{with_mod_auth_kerb}" == "yes"
+    %setup -q -T -D -a 22
+    %patch -p0 -d mod_auth_kerb-%{V_mod_auth_kerb} -P 6
 %endif
 
 %build
@@ -1083,6 +1100,19 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   optionally prepare mod_auth_kerb
+%if "%{with_mod_auth_kerb}" == "yes"
+    ( cd mod_auth_kerb-*
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags}" \
+      ./configure \
+          --with-krb5=%{l_prefix} \
+          --with-krb4=no \
+          --with-apache=../apache_%{V_apache}
+    ) || exit $?
+    mv mod_auth_kerb-* apache_%{V_apache}/src/modules/mod_auth_kerb
+%endif
+
     #   configure Apache
     ( cd apache_%{V_apache}
 %if "%{with_debug}" == "yes"
@@ -1246,6 +1276,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_evasive}" == "yes"
           --activate-module=src/modules/extra/mod_evasive.o \
+%endif
+%if "%{with_mod_auth_kerb}" == "yes"
+          --activate-module=src/modules/mod_auth_kerb/libmod_auth_kerb.a \
 %endif
           --enable-module=so
       %{l_make} %{l_mflags -O} build-quiet
