@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.900.0
-Release:      20070113
+Version:      1.900.1
+Release:      20070120
 
 #   list of sources
 Source0:      http://www.ece.uvic.ca/~mdadams/jasper/software/jasper-%{version}.zip
