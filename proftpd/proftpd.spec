@@ -31,6 +31,7 @@
 %define       V_mod_sql_odbc    0.3.1
 %define       V_mod_time        2.2.1
 %define       V_mod_vroot       0.7.2
+%define       V_mod_gss         1.3.0a
 
 #   package information
 Name:         proftpd
@@ -43,7 +44,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20070119
+Release:      20070120
 
 #   package options
 %option       with_ifsession  no
@@ -57,6 +58,7 @@ Release:      20070119
 %option       with_ldap       no
 %option       with_skey       no
 %option       with_opie       no
+%option       with_kerberos   no
 
 #   checking option conflicts
 %if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
@@ -72,10 +74,11 @@ Source4:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-sqlite-%{
 Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-odbc-%{V_mod_sql_odbc}.tar.gz
 Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
 Source7:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
-Source8:      proftpd.conf
-Source9:      proftpd.msg.goaway
-Source10:     proftpd.msg.login
-Source11:     rc.proftpd
+Source8:      http://switch.dl.sourceforge.net/gssmod/mod_gss-%{V_mod_gss}.tar.gz
+Source9:      proftpd.conf
+Source10:     proftpd.msg.goaway
+Source11:     proftpd.msg.login
+Source12:     rc.proftpd
 Patch0:       proftpd.patch
 
 #   build information
@@ -116,6 +119,10 @@ PreReq:       skey
 %if "%{with_opie}" == "yes"
 BuildPreReq:  opie
 PreReq:       opie
+%endif
+%if "%{with_kerberos}" == "yes"
+BuildPreReq:  kerberos
+PreReq:       kerberos
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -173,6 +180,11 @@ AutoReqProv:  no
         url       = http://www.castaglia.net/proftpd/
         regex     = proftpd-mod-vroot-(__VER__)\.tar\.gz
     }
+    prog proftpd:mod_gss = {
+        version   = %{V_mod_gss}
+        url       = http://prdownloads.sourceforge.net/gssmod/
+        regex     = mod_gss-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -183,6 +195,7 @@ AutoReqProv:  no
     %setup -q -D -T -a 5
     %setup -q -D -T -a 6
     %setup -q -D -T -a 7
+    %setup -q -D -T -a 8
     %patch -p0
 
     %{l_shtool} subst \
@@ -255,6 +268,21 @@ AutoReqProv:  no
     cp mod_shaper/mod_shaper.c contrib/
 %endif
 
+    #   prepare mod_gss module
+%if "%{with_kerberos}" == "yes"
+    ( cd mod_gss-*
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --enable-mit
+      cp mod_gss.h ../include/
+      cp mod_gss.c ../contrib/
+    ) || exit $?
+%endif
+
 %build
     #   make non-standard "rundir" the same as standard "sysconfdir"
     %{l_shtool} subst \
@@ -306,16 +334,22 @@ AutoReqProv:  no
 %if "%{with_skey}" == "yes" || "%{with_opie}" == "yes"
     MOD="$MOD:mod_otp"
 %endif
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-%if "%{with_pam}" == "yes"
-    CPPFLAGS="%{l_cppflags ncurses} -I`%{l_rc} --query pam_incdir`" \
-    LDFLAGS="%{l_ldflags} -L`%{l_rc} --query pam_libdir`" \
-%else
-    CPPFLAGS="%{l_cppflags ncurses}" \
-    LDFLAGS="%{l_ldflags}" \
+%if "%{with_kerberos}" == "yes"
+    MOD="$MOD:mod_gss"
 %endif
-    LIBS="-lgetopt" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags ncurses}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS="-lgetopt"
+%if "%{with_pam}" == "yes"
+    CPPFLAGS="$CPPFLAGS -I`%{l_rc} --query pam_incdir`"
+    LDFLAGS="$LDFLAGS -L`%{l_rc} --query pam_libdir`"
+%endif
+%if "%{with_kerberos}" == "yes"
+    CPPFLAGS="$CPPFLAGS `krb5-config --cflags gssapi`"
+    LIBS="$LIBS `krb5-config --libs gssapi`"
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/proftpd \
@@ -323,6 +357,7 @@ AutoReqProv:  no
         --with-modules="$MOD" \
         --with-includes="$MOD_INC" \
         --with-libraries="$MOD_LIB" \
+        --enable-buffer-size=1024 \
 %if "%{with_ctrls}" == "yes"
         --enable-ctrls \
 %endif
