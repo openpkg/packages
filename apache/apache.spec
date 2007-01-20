@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070120
+Release:      20070121
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -230,6 +230,7 @@ Patch3:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_mod_p
 Patch4:       apache.patch.suphp
 Patch5:       apache.patch.php
 Patch6:       apache.patch.modauthkerb
+Patch7:       apache.patch.modauthradius
 
 #   build information
 Prefix:       %{l_prefix}
@@ -617,6 +618,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_radius}" == "yes"
     %setup -q -T -D -a 15
+    %patch -p0 -d mod_auth_radius-%{V_mod_auth_radius} -P 7
 %endif
 %if "%{with_mod_auth_mysql}" == "yes"
     %setup -q -T -D -a 16
