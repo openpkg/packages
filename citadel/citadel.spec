@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GNU
 Version:      7.03
-Release:      20070104
+Release:      20070121
 
 #   package options
 %option       with_ical   no
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog citadel = {
         version   = %{version}
-        url       = http://www.citadel.org/index.php?option=com_content&task=view&id=20&Itemid=27
+        url       = http://www.citadel.org/doku.php?id=installation:start
         regex     = citadel-(__VER__)\.tar\.gz
     }
 
