@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      BSD-style
-Version:      0.5.2
+Version:      0.5.3
 Release:      20070121
 
 #   list of sources
@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog radiusclient = {
         version   = %{version}
         url       = ftp://ftp.iptel.org/pub/radiusclient-ng/
-        regex     = radiusclient-(__VER__)\.tar\.gz
+        regex     = radiusclient-ng-(__VER__)\.tar\.gz
     }
 
 %prep
