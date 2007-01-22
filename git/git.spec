@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20070108
+Release:      20070122
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog git:git = {
         version   = %{V_git}
         url       = http://www.kernel.org/pub/software/scm/git/
-        regex     = git-(__VER__)\.tar\.gz
+        regex     = git-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog git:cogito = {
         version   = %{V_cogito}
