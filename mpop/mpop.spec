@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      1.0.6
-Release:      20070121
+Release:      20070122
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mpop/mpop-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
     optional IPv6 support.
 
 %track
-    prog msmtp = {
+    prog mpop = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mpop/
         regex     = mpop-(__VER__)\.tar\.bz2
