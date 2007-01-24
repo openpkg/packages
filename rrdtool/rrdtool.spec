@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_rrdtool        1.2.15
+%define       V_rrdtool        1.2.18
 %define       V_rrdtool_oo     0.17
 %define       V_rrd_simple     1.40
 
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20061013
+Release:      20070124
 
 #   list of sources
-Source0:      http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz
+Source0:      http://oss.oetiker.ch/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz
 Source1:      http://www.cpan.org/authors/id/M/MS/MSCHILLI/RRDTool-OO-%{V_rrdtool_oo}.tar.gz
 Source2:      http://www.cpan.org/authors/id/N/NI/NICOLAW/RRD-Simple-%{V_rrd_simple}.tar.gz
 Patch0:       rrdtool.patch
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog rrdtool = {
         version   = %{V_rrdtool}
-        url       = http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/
+        url       = http://oss.oetiker.ch/rrdtool/pub/
         regex     = rrdtool-(__VER__)\.tar\.gz
     }
     prog rrdtool:RRDTool-OO = {
