@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_mplayer          1.0pre8
-%define       V_codecs_essential 20060611
+%define       V_codecs_essential 20061022
 %define       V_codecs_quicktime 20040704
 %define       V_skin_blue        1.7
 %define       V_skin_dvdplayer   1.1
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL and others
 Version:      %{V_mplayer}
-Release:      20070112
+Release:      20070125
 
 #   build options
 %option       with_gui    yes
