@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      2.90
-Release:      20061013
+Release:      20070125
 
 #   list of sources
 Source0:      http://upx.sourceforge.net/download/unstable/upx-%{version}-src.tar.gz
@@ -69,6 +69,7 @@ AutoReqProv:  no
     ( cd src
       %{l_make} %{l_mflags -O} \
           CC="%{l_cc}" \
+          LDFLAGS="%{l_ldflags}" \
           UPX_UCLDIR="%{l_prefix}"
     ) || exit $?
     ( cd doc
