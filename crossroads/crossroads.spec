@@ -33,13 +33,13 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      1.23
-Release:      20070104
+Release:      20070125
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/crossroads/crossroads-%{version}.tar.gz
+Source0:      http://crossroads.e-tunity.com/downloads/versions/crossroads-%{version}.tar.gz
 Source1:      crossroads.conf
 Source2:      fsl.crossroads
 Source3:      rc.crossroads
@@ -68,8 +68,8 @@ AutoReqProv:  no
 %track
     prog crossroads = {
         version   = %{version}
-        url       = http://crossroads.e-tunity.com/downloads.xr
-        regex     = version.*?<b>(\d+\.\d+)
+        url       = http://crossroads.e-tunity.com/downloads/versions/
+        regex     = crossroads-(__VER__)\.tar\.gz
     }
 
 %prep
