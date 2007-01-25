@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dhtml                    20070120
+%define       V_dhtml                    20070125
 %define       V_prototype                1.4.0
 %define       V_prototype_snap           1.4.20051216
 %define       V_scriptaculous            1.7.0
@@ -50,7 +50,7 @@
 %define       V_jsan_jsmodule            0.11
 %define       V_jsan_httprequest         0.03
 %define       V_jsan_httppush            0.04
-%define       V_jsan_httpcookies         1.01
+%define       V_jsan_httpcookies         1.02
 %define       V_jsan_httpquery           0.03
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20070120
+Release:      20070125
 
 #   list of sources
 Source0:      http://prototype.conio.net/dist/prototype-%{V_prototype}.tar.gz
