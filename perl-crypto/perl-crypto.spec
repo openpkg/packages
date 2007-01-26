@@ -32,7 +32,7 @@
 %define       V_digest_md5            2.36
 %define       V_digest_hmac           1.01
 %define       V_digest_emac           1.2
-%define       V_digest_whirlpool      1.0.3
+%define       V_digest_whirlpool      1.0.4
 %define       V_crypt_ripemd160       0.04
 %define       V_crypt_enigma          1.3
 %define       V_crypt_unixcrypt       1.0
