@@ -50,7 +50,7 @@
 %define       V_jsan_jsmodule            0.11
 %define       V_jsan_httprequest         0.03
 %define       V_jsan_httppush            0.04
-%define       V_jsan_httpcookies         1.10
+%define       V_jsan_httpcookies         1.11
 %define       V_jsan_httpquery           0.03
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
