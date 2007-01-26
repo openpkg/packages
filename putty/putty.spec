@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      MIT-style
-Version:      0.58
-Release:      20061013
+Version:      0.59
+Release:      20070126
 
 #   list of sources
 Source0:      http://the.earth.li/~sgtatham/putty/%{version}/putty-%{version}.tar.gz
