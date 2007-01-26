@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.23
-Release:      20070125
+Version:      1.25
+Release:      20070126
 
 #   package options
 %option       with_fsl  yes
@@ -73,7 +73,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n crossroads
+    %setup -q
     %patch -p0
 
 %build
