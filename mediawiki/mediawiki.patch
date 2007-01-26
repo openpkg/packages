@@ -1,6 +1,6 @@
 Index: config/index.php
---- config/index.php.orig	2006-10-14 02:06:36 +0200
-+++ config/index.php	2006-12-21 14:18:20 +0100
+--- config/index.php.orig	2007-01-24 09:32:59 +0100
++++ config/index.php	2007-01-26 19:37:13 +0100
 @@ -62,7 +62,7 @@
  $ourdb['postgres']['havedriver'] = 0;
  $ourdb['postgres']['compile']    = 'pgsql';
@@ -10,16 +10,15 @@ Index: config/index.php
  
  ?>
  <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
-@@ -431,7 +431,7 @@
- }
- 
+@@ -422,6 +422,7 @@
  $conf->diff3 = false;
--$diff3locations = array( "/usr/bin", "/usr/local/bin", "/opt/csw/bin", "/usr/gnu/bin", "/usr/sfw/bin" ) + explode( $sep, getenv( "PATH" ) );
-+$diff3locations = array( "@l_prefix@/bin", "/usr/bin", "/usr/local/bin", "/opt/csw/bin", "/usr/gnu/bin", "/usr/sfw/bin" ) + explode( $sep, getenv( "PATH" ) );
- $diff3names = array( "gdiff3", "diff3", "diff3.exe" );
- 
- $diff3versioninfo = array( '$1 --version 2>&1', 'diff3 (GNU diffutils)' );
-@@ -449,7 +449,7 @@
+ $diff3locations = array_merge(
+ 	array(
++		"@l_prefix@/bin",
+ 		"/usr/bin",
+ 		"/usr/local/bin",
+ 		"/opt/csw/bin",
+@@ -445,7 +446,7 @@
  	print "<li>GNU diff3 not found.</li>";
  
  $conf->ImageMagick = false;
@@ -28,7 +27,7 @@ Index: config/index.php
  foreach( $imcheck as $dir ) {
  	$im = "$dir/convert";
  	if( file_exists( $im ) ) {
-@@ -493,15 +493,15 @@
+@@ -496,15 +497,15 @@
  
  <?php
  	$conf->DBserver = importPost( "DBserver", "localhost" );
@@ -44,13 +43,13 @@ Index: config/index.php
  	$conf->SysopPass = importPost( "SysopPass" );
  	$conf->SysopPass2 = importPost( "SysopPass2" );
 -	$conf->RootUser = importPost( "RootUser", "root" );
--	$conf->RootPW = importPost( "RootPW", "-" );
+-	$conf->RootPW = importPost( "RootPW", "" );
 +	$conf->RootUser = importPost( "RootUser", "@l_db_suser@" );
 +	$conf->RootPW = importPost( "RootPW", "@l_db_spass@" );
+ 	$useRoot = importCheck( 'useroot', false );
  
  	## MySQL specific:
- 	$conf->DBprefix     =  importPost( "DBprefix" );
-@@ -554,8 +554,8 @@
+@@ -561,8 +562,8 @@
  	$conf->RightsIcon = importRequest( "RightsIcon", "" );
  }
  
