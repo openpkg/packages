@@ -26,7 +26,7 @@
 %define       V_libsyck             0.55
 %define       V_libyaml             0.0.1
 %define       V_perl_yaml           0.62
-%define       V_perl_yaml_syck      0.72
+%define       V_perl_yaml_syck      0.82
 %define       V_perl_yaml_tiny      1.03
 %define       V_perl_yaml_appconfig 0.16
 %define       V_yaml_javascript     0.03
@@ -42,8 +42,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
-Version:      20070114
-Release:      20070114
+Version:      20070126
+Release:      20070126
 
 #   package options
 %option       with_perl   no
