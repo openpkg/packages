@@ -22,12 +22,12 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: unconditionally required gmp/mpfr, although it should be for fortran only, shouldn't it?
+#   FIXME: rse: unconditionally requires gmp/mpfr!?
 
 #   package version
 %define       V_full         4.3
 %define       V_comp         43
-%define       V_snap         20070119
+%define       V_snap         20070126
 
 #   package information
 Name:         gcc43
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20070120
+Release:      20070127
 
 #   package options
 %option       with_cxx       yes
