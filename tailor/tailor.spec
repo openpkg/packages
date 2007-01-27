@@ -37,6 +37,7 @@ Release:      20070127
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
+Patch0:       tailor.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
 
