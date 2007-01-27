@@ -39,13 +39,14 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20061013
+Release:      20070127
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2
-Source1:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd6-boot.tar.bz2
-Source2:      http://haskell.org/ghc/dist/%{V_boot_lnx}/ghc-%{V_boot_lnx}-i386-unknown-linux.tar.bz2
-Source3:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-2005-09-17-sparc-sun-solaris2.tar.bz2
+Source1:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src-extralibs.tar.bz2
+Source2:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd6-boot.tar.bz2
+Source3:      http://haskell.org/ghc/dist/%{V_boot_lnx}/ghc-%{V_boot_lnx}-i386-unknown-linux.tar.bz2
+Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-2005-09-17-sparc-sun-solaris2.tar.bz2
 Patch0:       ghc.patch
 
 #   build information
@@ -78,17 +79,38 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %setup -q -D -T -b 1
     %patch -p0
+
+    #   remove libraries which potentially can make trouble
+    for name in ALUT GLUT HGL OpenAL OpenGL X11; do
+        rm -rf libraries/$name
+    done
 
     #   optionally unpack bootstrapping distribution
     if [ ! -f %{l_prefix}/bin/ghc ]; then
         case "%{l_platform -t}" in
-            i?86-freebsd* ) boot="%{SOURCE1}" ;;
-            i?86-linux*   ) boot="%{SOURCE2}" ;;
-            sun*-sunos*   ) boot="%{SOURCE3}" ;;
+            i?86-freebsd*  ) boot="%{SOURCE2}" ;;
+            amd64-freebsd* ) boot="%{SOURCE2}" ;;
+            i?86-linux*    ) boot="%{SOURCE3}" ;;
+            amd64-linux*   ) boot="%{SOURCE3}" ;;
+            sun*-sunos*    ) boot="%{SOURCE4}" ;;
             * ) echo "platform \"%{l_platform -t}\" not supported"; exit 1 ;;
         esac
         %{l_bzip2} -d -c $boot | %{l_tar} xf -
+        ( cd ghc-*-boot
+          %{l_prefix}/bin/config install
+          case "%{l_platform -t}" in
+              amd64-freebsd* )
+                  mv bin/i386-unknown-freebsd bin/x86_64-unknown-freebsd
+                  mv lib/i386-unknown-freebsd lib/x86_64-unknown-freebsd
+                  ;;
+              amd64-linux* )
+                  mv bin/i386-unknown-linux bin/x86_64-unknown-linux
+                  mv lib/i386-unknown-linux lib/x86_64-unknown-linux
+                  ;;
+          esac
+        ) || exit $?
     fi
 
 %build
