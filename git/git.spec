@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20070122
+Release:      20070127
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -49,8 +49,8 @@ Patch0:       git.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, python, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, bash, python, diffutils, rcs, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, python, perl, gcc, make, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20040130, bash, python, perl, diffutils, rcs
 BuildPreReq:  zlib, openssl, curl, expat, libiconv
 PreReq:       zlib, openssl, curl, expat, libiconv
 AutoReq:      no
@@ -88,28 +88,37 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %patch -p0 -d git-%{V_git}
+    %patch -p0
 
 %build
+    #   build GIT core
     ( cd git-%{V_git}
       libs="-liconv"
       case "%{l_platform -t}" in
           *-linux* ) libs="$libs -ldl" ;;
       esac
-      ( echo "CC           := %{l_cc}"
-        echo "ALL_CFLAGS   := %{l_cflags -O} %{l_cppflags} \$(ALL_CFLAGS)"
-        echo "ALL_LDFLAGS  := %{l_ldflags} \$(ALL_LDFLAGS) $libs"
-        echo "INSTALL       = %{l_shtool} install -c"
-        echo "TAR           = %{l_tar}"
-        echo "CURLDIR       = %{l_prefix}"
-        echo "OPENSSLDIR    = %{l_prefix}"
-        echo "SHELL_PATH    = %{l_prefix}/bin/bash"
-        echo "PERL_PATH     = %{l_prefix}/bin/perl"
-        echo "PYTHON_PATH   = %{l_prefix}/bin/python"
-        echo "prefix        = %{l_prefix}"
+      ( echo "CC                := %{l_cc}"
+        echo "ALL_CFLAGS        := %{l_cflags -O} %{l_cppflags} \$(ALL_CFLAGS)"
+        echo "ALL_LDFLAGS       := %{l_ldflags} \$(ALL_LDFLAGS) $libs"
+        echo "INSTALL            = %{l_shtool} install -c"
+        echo "TAR                = %{l_tar}"
+        echo "CURLDIR            = %{l_prefix}"
+        echo "OPENSSLDIR         = %{l_prefix}"
+        echo "SHELL_PATH         = %{l_prefix}/bin/bash"
+        echo "PERL_PATH          = %{l_prefix}/bin/perl"
+        echo "PYTHON_PATH        = %{l_prefix}/bin/python"
+        echo "GITWEB_CONFIG      = %{l_prefix}/etc/git/gitweb.config.pl"
+        echo "GITWEB_BASE_URL    = /openpkg-cgi/gitweb.d"
+        echo "GITWEB_CSS         = /openpkg-cgi/gitweb.d/gitweb.css"
+        echo "GITWEB_LOGO        = /openpkg-cgi/gitweb.d/git-logo.png"
+        echo "GITWEB_FAVICON     = /openpkg-cgi/gitweb.d/git-favicon.png"
+        echo "GITWEB_PROJECTROOT = %{l_prefix}/var/git"
+        echo "prefix             = %{l_prefix}"
       ) >config.mak
       %{l_make} %{l_mflags}
     ) || exit $?
+
+    #   build Cogito frontend
     ( cd cogito-%{V_cogito}
       %{l_make} %{l_mflags} \
           prefix=%{l_prefix}
@@ -117,24 +126,63 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install GIT core
     ( cd git-%{V_git}
       %{l_make} %{l_mflags} install \
           DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
+
+    #   install GIT web interface
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/git
+    %{l_shtool} install -c -m 755 \
+        git-%{V_git}/gitweb/gitweb.cgi $RPM_BUILD_ROOT%{l_prefix}/cgi/
+    %{l_shtool} install -c -m 755 \
+        git-%{V_git}/gitweb/gitweb.css \
+        git-%{V_git}/gitweb/git-favicon.png \
+        git-%{V_git}/gitweb/git-logo.png \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/gitweb.d/
+    (   echo "##"
+        echo "##  gitweb.config.pl -- gitweb Perl configuration "
+        echo "##"
+        echo ""
+        echo "1;"
+    ) >gitweb.config.pl
+    %{l_shtool} install -c -m 755 \
+        gitweb.config.pl $RPM_BUILD_ROOT%{l_prefix}/etc/git/
+
+    #   install GIT bash programmable completion
+    %{l_shtool} install -c -m 644 \
+        git-%{V_git}/contrib/completion/git-completion.bash \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/git/git.bashrc
+
+    #   install Cogito frontend
     ( cd cogito-%{V_cogito}
       %{l_make} %{l_mflags} install \
           INSTALL="%{l_shtool} install" \
           DESTDIR=$RPM_BUILD_ROOT \
           prefix=%{l_prefix}
     ) || exit $?
+
+    #   install StGIT add-on
     ( cd stgit-%{V_stgit}
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --install-lib=%{l_prefix}/lib/git
     ) || exit $?
+
+    #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+    #   determine installation files
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%config %{l_prefix}/etc/git/*'
 
 %files -f files
 
