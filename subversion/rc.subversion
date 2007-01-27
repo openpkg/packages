@@ -31,21 +31,21 @@
     rcService subversion enable yes || exit 0
     rcService subversion active yes && exit 0
     if rcVarIsYes subversion_daemon; then
-        if [ ".$subversion_daemon_root" != . ]; then
-            @l_prefix@/bin/svnserve --daemon \
-                  --listen-host $subversion_daemon_host \
-                  --listen-port $subversion_daemon_port \
-                  --root $subversion_daemon_root \
-                  --pid-file $subversion_daemon_pidfile
-        fi
+        @l_prefix@/bin/svnserve --daemon \
+              --listen-host $subversion_daemon_host \
+              --listen-port $subversion_daemon_port \
+              --root $subversion_daemon_root \
+              --pid-file $subversion_daemon_pidfile
     fi
 
 %stop -u @l_susr@
     rcService subversion enable yes || exit 0
     rcService subversion active no  && exit 0
-    subversion_signal TERM
-    sleep 2
-    rm -f $subversion_daemon_pidfile 2>/dev/null || true
+    if rcVarIsYes subversion_daemon; then
+        subversion_signal TERM
+        sleep 2
+        rm -f $subversion_daemon_pidfile 2>/dev/null || true
+    fi
 
 %restart -u @l_susr@
     rcService subversion enable yes || exit 0
