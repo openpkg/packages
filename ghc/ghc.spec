@@ -24,9 +24,9 @@
 
 #   package version
 %define       V_source   6.6
-%define       V_boot_bsd 6.4.2
-%define       V_boot_lnx 6.4.2
-%define       V_boot_sol 6.4.1
+%define       V_boot_bsd 6.6
+%define       V_boot_lnx 6.6
+%define       V_boot_sol 6.6
 
 #   package information
 Name:         ghc
@@ -46,7 +46,7 @@ Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz
 Source1:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src-extralibs.tar.bz2
 Source2:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd6-boot.tar.bz2
 Source3:      http://haskell.org/ghc/dist/%{V_boot_lnx}/ghc-%{V_boot_lnx}-i386-unknown-linux.tar.bz2
-Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-2005-09-17-sparc-sun-solaris2.tar.bz2
+Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-sparc-sun-solaris2.tar.bz2
 Patch0:       ghc.patch
 
 #   build information
