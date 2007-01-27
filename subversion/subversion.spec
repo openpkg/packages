@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20070124
+Release:      20070127
 
 #   package options
 %option       with_cvs2svn  no
