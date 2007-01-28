@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 20061207
-%define       V_dist 2006-12-07
+%define       V_opkg 20070104
+%define       V_dist 2007-01-04
 
 #   package information
 Name:         io
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20061209
+Release:      20070128
 
 #   package options
 %option       with_threads no
@@ -113,7 +113,7 @@ AutoReqProv:  no
     #   build program and addons
     %{l_make} %{l_mflags -O} \
         INSTALL_PREFIX=%{l_prefix} \
-        CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}"
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags} -L_build/lib %{l_ldflags}"
 
 %install
     #   install program and addons
