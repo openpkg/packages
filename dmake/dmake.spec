@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      GPL
-Version:      4.6
-Release:      20061013
+Version:      4.7
+Release:      20070128
 
 #   list of sources
 Source0:      http://tools.openoffice.org/dmake/dmake_%{version}.zip
