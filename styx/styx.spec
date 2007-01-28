@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.7
-Release:      20061013
+Version:      1.7.5
+Release:      20070128
 
 #   list of sources
 Source0:      http://speculate.de/styx/styx-%{version}.tar.gz
