@@ -1,0 +1,21 @@
+Index: mtn.1
+--- mtn.1.orig	2006-12-27 11:04:23 +0100
++++ mtn.1	2007-01-29 23:27:09 +0100
+@@ -19,7 +19,7 @@
+ Make a "branch" cert approving of a revision's membership in a branch.
+ .TP
+ \fBdisapprove\fP \fI<id1>\fP
+-Disapprove of a revision, committing the inverse changes as as a
++Disapprove of a revision, committing the inverse changes as a
+ descendant of the disapproved revision.
+ .TP
+ \fBtag\fP \fI<id> <tagname>\fP
+@@ -45,7 +45,7 @@
+ \fBgenkey\fP \fI<keyid>\fP
+ Generate an RSA key-pair and store it in the database.
+ .TP
+-\chkeypass\fP \fI<keyid>\fP
++\fBchkeypass\fP \fI<keyid>\fP
+ Change passphrase of the private half of a key.
+ .TP
+ \fBlist certs\fP \fI<id>\fP
