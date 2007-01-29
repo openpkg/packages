@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      0.5.4
-Release:      20061013
+Version:      0.5.5
+Release:      20070129
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
