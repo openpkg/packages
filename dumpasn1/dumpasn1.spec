@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      OpenSource
-Version:      20070121
-Release:      20070121
+Version:      20070129
+Release:      20070129
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dumpasn1/dumpasn1-%{version}.tar.gz
