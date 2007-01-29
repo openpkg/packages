@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      1.1.4
-Release:      20061110
+Release:      20070129
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog sipcalc = {
         version   = %{version}
-        url       = http://www.routemeister.net/projects/sipcalc/files/
+        url       = http://www.routemeister.net/projects/sipcalc/download.html
         regex     = sipcalc-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
