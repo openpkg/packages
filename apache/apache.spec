@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070121
+Release:      20070130
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -572,14 +572,8 @@ AutoReqProv:  no
           ext/gd/config.m4
 %if "%{with_mod_php_mssql}" == "yes"
       %{l_shtool} subst \
-          -e 's;\($PHP_MSSQL/include/\)\(tds.h\);\1freetds/\2;g' \
-          -e 's;\($FREETDS_INSTALLATION_DIR/lib/\)\(libtds.a\);\1freetds/\2;g' \
-          -e 's;\(MSSQL_INCDIR=$FREETDS_INSTALLATION_DIR/include\);\1/freetds;' \
-          -e 's;\(MSSQL_LIBDIR=$FREETDS_INSTALLATION_DIR/lib\);\1/freetds;' \
+          -e 's;\($FREETDS_INSTALLATION_DIR/\)$PHP_LIBDIR/\(libtds.a\);\1/lib/freetds/\2;g' \
           configure
-      %{l_shtool} subst \
-          -e 's;^typedef short SHORT\;;;' \
-          ext/mssql/php_mssql.h
 %endif
     ) || exit $?
 %endif
@@ -792,7 +786,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_mssql}" == "yes"
           --with-mssql=%{l_prefix} \
-          --with-pdo-mysql=%{l_prefix} \
 %else
           --without-mssql \
 %endif
@@ -1159,7 +1152,10 @@ AutoReqProv:  no
       ldflags="$ldflags %{l_ldflags}"
       libs="$libs -lndbm -lgdbm"
 %endif
-%if "%{with_mod_php_oci8}" == "yes"
+%if "%{with_mod_php}" == "yes" && "%{with_mod_php_mssql}" == "yes"
+     ldflags="$ldflags %{l_ldflags freetds}"
+%endif
+%if "%{with_mod_php}" == "yes" && "%{with_mod_php_oci8}" == "yes"
       #   workaround Oracle inter-library depencency by explicitly
       #   linking in all libraries
       ldflags="$ldflags `%{l_rc} --query oracle_ldflags`"
