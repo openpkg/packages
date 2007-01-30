@@ -79,7 +79,7 @@ it outputs "-O2 -pipe" for GNU C/C++ compiler).
 
 Example:
 
- CC="$CC" CFLAGS=`rpmtool mflags -O $CC` ./configure ...
+ CC="$CC" CFLAGS=`rpmtool cflags -O $CC` ./configure ...
 
 =item B<cppflags> [B<-p> I<prefix>] [[C<+|->I<subdir> ...]
 
@@ -124,7 +124,7 @@ provided:
 
 RPM requires that all tags (like C<%attr(...)> or C<%dir>) preceed the
 path in a file list entry. This sometimes leads to ugly and unreadable
-file lists, because all paths cannot be left-aligned. With rpmtool(1)
+file lists, because all paths cannot be left-aligned. With rpmtool(8)
 tags in the input file list can be at leading and trailing positions.
 The output file list will nevertheless have all tags in leading
 positions for RPM.
@@ -133,7 +133,7 @@ positions for RPM.
 
 RPM supports simple wildcard patterns like C</path/*> or C</path/[a-z]>,
 etc. Sometimes it is convenient, to also have (in addition to character
-sets) string sets like C</path/{foo,bar,quux}>. rpmtool(1) provides this
+sets) string sets like C</path/{foo,bar,quux}>. rpmtool(8) provides this
 by syntactically (without checking the filesystem) expanding those
 string sets.
 
@@ -144,7 +144,7 @@ B<files> command was implemented. Although RPM allows one to specify a
 directory in a file list and then implicitly expands this recursively
 into its contents, it unfortunately does not allow one to later
 explcitly override particular entries (usually if an individual
-C<%attr(...)> tag is required). rpmtool(1) now supports overriding
+C<%attr(...)> tag is required). rpmtool(8) now supports overriding
 entries, i.e., if a path occurs multiple times, only the last occurance
 is kept.
 
