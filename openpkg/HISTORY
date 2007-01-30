@@ -2,6 +2,8 @@
 2007
 ====
 
+20070130 upgrade to cURL 7.16.1
+
 20070105 **** RELEASE AS PART OF OPENPKG 2.20070105 ****
 20070105 upgrade to GNU bzip2 1.0.4
 20070102 upgrade to openpkg-tools 1.3.1
