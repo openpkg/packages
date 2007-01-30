@@ -364,7 +364,7 @@ case $tool in
                     fi
                     ;;
                 *:FreeBSD:[4567].*:* )
-                    n=`/sbin/sysctl hw.ncpu | awk '{ print $2; }'`
+                    n=`/sbin/sysctl -n hw.ncpu`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
                             n=`expr $n \* 2`
@@ -375,8 +375,8 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:NetBSD:1.[56]*:* | *:NetBSD:[234].*:* )
-                    n=`/sbin/sysctl hw.ncpu | awk '{ print $3; }'`
+                *:NetBSD:1.[56]*:* | *:NetBSD:[2345].*:* )
+                    n=`/sbin/sysctl -n hw.ncpu`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
                             n=`expr $n \* 2`
@@ -388,7 +388,7 @@ case $tool in
                     fi
                     ;;
                 *:Linux:*:* )
-                    n=`cat /proc/cpuinfo | grep processor | wc -l | awk '{ print $1; }'`
+                    n=`grep ^processor /proc/cpuinfo | wc -l | awk '{ print $1; }'`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
                             n=`expr $n \* 2`
@@ -451,6 +451,10 @@ case $tool in
     cflags )
         tool="$1"
         isgcc=no
+        if [ ! -x "$tool" -o -d "$tool" ]; then
+            echo "$msgprefix:Error: specified tool \`$tool' not found or not executable" 1>&2
+            exit 1
+        fi
         if [ ".`($tool -v; $tool --version) </dev/null 2>&1 | grep -i 'gcc'`" != . ]; then
             isgcc=yes
         fi
@@ -935,7 +939,7 @@ EOT
                     ;;
             esac
             if [ ".$exists" != . ]; then
-                echo "$msgprefix:Error: user $user already exists" 1>&2
+                echo "$msgprefix:Error: user \`$user' already exists" 1>&2
                 exit 1
             fi
 
@@ -1019,7 +1023,7 @@ EOT
                     ;;
             esac
             if [ ".$exists" = . ]; then
-                echo "$msgprefix:Error: user $user does not exist" 1>&2
+                echo "$msgprefix:Error: user \`$user' does not exist" 1>&2
                 exit 1
             fi
 
@@ -1095,7 +1099,7 @@ EOT
                     ;;
             esac
             if [ ".$exists" != . ]; then
-                echo "$msgprefix:Error: group $group already exists" 1>&2
+                echo "$msgprefix:Error: group \`$group' already exists" 1>&2
                 exit 1
             fi
 
@@ -1141,7 +1145,7 @@ EOT
                     ;;
             esac
             if [ ".$exists" = . ]; then
-                echo "$msgprefix:Error: group $group does not exist" 1>&2
+                echo "$msgprefix:Error: group \`$group' does not exist" 1>&2
                 exit 1
             fi
 
