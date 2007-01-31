@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_full         4.0.3
+%define       V_full         4.0.4
 %define       V_comp         40
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20061013
+Release:      20070131
 
 #   package options
 %option       with_cxx       yes
