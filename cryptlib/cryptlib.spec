@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_full  3.3
-%define       V_comp  33
-%define       V_track 330
+%define       V_full  3.3.1
+%define       V_comp  331
+%define       V_track 331
 
 #   package information
 Name:         cryptlib
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      %{V_full}
-Release:      20061013
+Release:      20070201
 
 #   list of sources
 Source0:      ftp://ftp.franken.de/pub/crypt/cryptlib/cl%{V_comp}.zip
