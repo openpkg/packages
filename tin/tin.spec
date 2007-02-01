@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major   1.8
-%define       V_minor   2
+%define       V_minor   3
 
 #   package information
 Name:         tin
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        News
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20061022
+Release:      20070201
 
 #   list of sources
 Source0:      ftp://ftp.tin.org/pub/news/clients/tin/v%{V_major}/tin-%{version}.tar.bz2
