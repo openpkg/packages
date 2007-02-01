@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 0.52.4
-%define       V_minor 3
+%define       V_major 0.52.5
+%define       V_minor 1
 %define       V_tag   fc7
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070107
+Release:      20070201
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/newt-%{V_major}-%{V_minor}.%{V_tag}.src.rpm
