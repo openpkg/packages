@@ -33,14 +33,14 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      2.61
-Release:      20061020
+Release:      20070201
 
 #   package options
 %option       with_fsl  yes
 %option       with_ssl  no
 
 #   list of sources
-Source0:      ftp://ftp.debian.org/debian/pool/main/s/ssmtp/ssmtp_%{version}.orig.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/s/ssmtp/ssmtp_%{version}.orig.tar.gz
 Source1:      ssmtp.conf
 Source2:      rc.ssmtp
 Source3:      fsl.ssmtp
@@ -75,7 +75,7 @@ Conflicts:    exim, postfix, sendmail
 %track
     prog ssmtp = {
         version   = %{version}
-        url       = ftp://ftp.debian.org/debian/pool/main/s/ssmtp/
+        url       = http://ftp.debian.org/debian/pool/main/s/ssmtp/
         regex     = ssmtp_(__VER__)(\.orig)\.tar\.gz
     }
 
