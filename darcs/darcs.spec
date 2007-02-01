@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/LGPL
 Version:      1.0.9rc2
-Release:      20070127
+Release:      20070201
 
 #   package options
 %option       with_git  no
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, ghc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  curl
-PreReq:       curl
+BuildPreReq:  curl, openssl, zlib, ncurses
+PreReq:       curl, openssl, zlib, ncurses
 %if "%{with_git}" == "yes"
 BuildPreReq:  git
 PreReq:       git
@@ -87,7 +87,7 @@ AutoReqProv:  no
 %else
         --disable-git \
 %endif
-        --without-curses \
+        --with-curses \
         --without-wx \
         --without-docs \
         --with-static-libs
