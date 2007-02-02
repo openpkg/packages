@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      0.5.11
-Release:      20061027
+Version:      0.5.13
+Release:      20070202
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/opencdk/opencdk-%{version}.tar.gz
