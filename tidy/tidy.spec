@@ -23,9 +23,7 @@
 ##
 
 #   package version
-%define       V_opkg 20051026
-%define       V_src  051026
-%define       V_doc  051020
+%define       V_tidy 20070202
 %define       V_perl 1.06
 
 #   package information
@@ -38,16 +36,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
-Version:      %{V_opkg}
-Release:      20061013
+Version:      %{V_tidy}
+Release:      20070202
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://tidy.sourceforge.net/src/tidy_src_%{V_src}.tgz
-Source1:      http://tidy.sourceforge.net/docs/tidy_docs_%{V_doc}.tgz
-Source2:      http://www.cpan.org/modules/by-module/HTML/HTML-Tidy-%{V_perl}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tidy/tidy-%{V_tidy}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/HTML/HTML-Tidy-%{V_perl}.tar.gz
 Patch0:       tidy.patch
 
 #   build information
@@ -66,15 +63,10 @@ AutoReqProv:  no
     This is a HTML/XHTML markup code cleaning tool.
 
 %track
-    prog tidy:src = {
-        version   = %{V_src}
-        url       = http://tidy.sourceforge.net/src/
-        regex     = tidy_src_(__VER__)\.tgz
-    }
-    prog tidy:doc = {
-        version   = %{V_doc}
-        url       = http://tidy.sourceforge.net/docs/
-        regex     = tidy_docs_(__VER__)\.tgz
+    prog tidy:tidy = {
+        version   = %{V_tidy}
+        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tidy/
+        regex     = tidy-(__VER__)\.tar\.gz
     }
     prog tidy:perl = {
         version   = %{V_perl}
@@ -84,9 +76,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tidy
-    %setup -q -n tidy -T -D -a 1
 %if "%{with_perl}" == "yes"
-    %setup -q -n tidy -T -D -a 2
+    %setup -q -n tidy -T -D -a 1
 %endif
     %patch -p0
 
@@ -95,9 +86,9 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
           CC="%{l_cc} %{l_cflags -O}"
     ) || exit $?
-    ( cd tidy/htmldoc
-      ../../bin/tidy -xml-help   >tidy.xml
-      ../../bin/tidy -xml-config >tidy-config.xml
+    ( cd htmldoc
+      ../bin/tidy -xml-help   >tidy.xml
+      ../bin/tidy -xml-config >tidy-config.xml
       %{l_prefix}/bin/xsltproc tidy1.xsl tidy.xml >tidy.1
     ) || exit $?
 %if "%{with_perl}" == "yes"
@@ -123,7 +114,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         include/*.h $RPM_BUILD_ROOT%{l_prefix}/include/tidy/
     %{l_shtool} install -c -m 644 \
-        tidy/htmldoc/tidy.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        htmldoc/tidy.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d HTML-Tidy-%{V_perl} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
