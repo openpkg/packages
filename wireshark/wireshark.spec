@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
-Version:      0.99.4
-Release:      20061101
+Version:      0.99.5
+Release:      20070203
 
 #   package options
 %option       with_gui     yes
