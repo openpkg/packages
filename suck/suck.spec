@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        News
 License:      GPL
 Version:      4.3.2
-Release:      20070102
+Release:      20070203
 
 #   list of sources
 Source0:      http://home.comcast.net/~bobyetman/suck-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 
 %track
     prog suck = {
-        comment   = "rse: last known location disappeared"
+        comment   = "rse: seems to have been disappeared from the net at all"
         version   = %{version}
         url       = http://home.comcast.net/~bobyetman/index.html
         regex     = suck-(__VER__)\.tar\.gz
