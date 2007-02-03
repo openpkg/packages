@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        News
 License:      Public Domain
 Version:      0.5.11
-Release:      20061013
+Release:      20070203
 
 #   list of sources
-Source0:      ftp://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
 Patch0:       gup.patch
 
 #   build information
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog gup = {
         version   = %{version}
-        url       = ftp://ftp.debian.org/debian/pool/main/g/gup/
+        url       = http://ftp.debian.org/debian/pool/main/g/gup/
         regex     = gup_(__VER__)\.tar\.gz
     }
 
