@@ -36,7 +36,7 @@
 %define       V_tk_executecommand    1.6
 %define       V_tk_gbarr             2.07
 %define       V_tk_graph             0.06
-%define       V_tk_histentry         0.42
+%define       V_tk_histentry         0.43
 %define       V_tk_jcombobox         1.14
 %define       V_tk_ipentry           0.03
 %define       V_tk_lcd               1.3
@@ -66,7 +66,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061031
+Release:      20070203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
