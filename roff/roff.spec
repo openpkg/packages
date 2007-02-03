@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD/CDDL
-Version:      061212
-Release:      20061213
+Version:      070202
+Release:      20070203
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
@@ -98,8 +98,8 @@ Conflicts:    groff
         PUBDIR=%{l_prefix}/lib/roff/pub \
         INSTALL="%{l_shtool} install"
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man
-      mv man1b man1
-      mv man7b man7
+      mv man1b/* man1; rmdir man1b
+      mv man7b/* man7; rmdir man7b
       for file in man1/*.1b man7/*.7b; do
           mv $file `echo $file | sed -e 's;b$;;'`
       done
