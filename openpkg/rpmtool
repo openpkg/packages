@@ -450,11 +450,13 @@ case $tool in
 
     cflags )
         tool="$1"
-        isgcc=no
-        if [ ! -x "$tool" -o -d "$tool" ]; then
+        shtool=`echo $prog_path | sed -e 's;/[^/]*$;/shtool;'`
+        sh $shtool path --suppress $tool
+        if [ $? -ne 0 ]; then
             echo "$msgprefix:Error: specified tool \`$tool' not found or not executable" 1>&2
             exit 1
         fi
+        isgcc=no
         if [ ".`($tool -v; $tool --version) </dev/null 2>&1 | grep -i 'gcc'`" != . ]; then
             isgcc=yes
         fi
