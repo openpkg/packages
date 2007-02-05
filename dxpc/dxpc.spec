@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      BSD-style
-Version:      3.9.0
-Release:      20061016
+Version:      3.9.1
+Release:      20070205
 
 #   list of sources
 Source0:      http://www.vigor.nu/dxpc/%{version}/dxpc-%{version}.tgz
