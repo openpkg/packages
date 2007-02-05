@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.9.6
-Release:      20061013
+Version:      0.9.9
+Release:      20070205
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pipeviewer/pv-%{version}.tar.gz
@@ -80,12 +80,9 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/info \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         pv $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        doc/pv.info $RPM_BUILD_ROOT%{l_prefix}/info/
     %{l_shtool} install -c -m 644 \
         doc/quickref.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/pv.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
