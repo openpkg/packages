@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070130
+Release:      20070205
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -148,7 +148,7 @@ Release:      20070130
 %option       with_mod_php_versioning   no
 %option       with_mod_php_wddx         no
 %option       with_mod_php_xml          no
-%option       with_mod_php_xslt         no
+%option       with_mod_php_xsl          no
 %option       with_mod_php_zlib         no
 
 #   package options (braindead ones only)
@@ -182,6 +182,12 @@ Release:      20070130
 %if "%{with_mod_php_gdbm}" == "yes"
 %undefine     with_gdbm_ndbm
 %define       with_gdbm_ndbm            yes
+%endif
+%if "%{with_mod_php_xsl}" == "yes"
+%undefine     with_mod_php_dom
+%undefine     with_mod_php_xml
+%define       with_mod_php_dom          yes
+%define       with_mod_php_xml          yes
 %endif
 %endif
 %if "%{with_mod_ssl}" == "yes"
@@ -333,9 +339,9 @@ PreReq:       expat
 BuildPreReq:  libxml
 PreReq:       libxml
 %endif
-%if "%{with_mod_php_xslt}" == "yes"
-BuildPreReq:  libxslt
-PreReq:       libxslt
+%if "%{with_mod_php_xsl}" == "yes"
+BuildPreReq:  libxml, libxslt
+PreReq:       libxml, libxslt
 %endif
 %if "%{with_mod_php_dom}" == "yes"
 BuildPreReq:  libxml, libxslt
@@ -860,7 +866,7 @@ AutoReqProv:  no
 %else
           --disable-xml \
 %endif
-%if "%{with_mod_php_xslt}" == "yes"
+%if "%{with_mod_php_xsl}" == "yes"
           --with-xsl=%{l_prefix} \
 %else
           --without-xsl \
