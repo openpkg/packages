@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      4.1.0
-Release:      20070117
+Version:      4.1.1
+Release:      20070205
 
 #   list of sources
 Source0:      http://twiki.org/p/pub/Codev/Release/TWiki-%{version}.tgz
