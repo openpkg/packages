@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      BSD-style
-Version:      0.5.3
-Release:      20070121
+Version:      0.5.5
+Release:      20070205
 
 #   list of sources
 Source0:      ftp://ftp.iptel.org/pub/radiusclient-ng/radiusclient-ng-%{version}.tar.gz
