@@ -8,7 +8,7 @@ To use these JavaScript libraries...
 2. In your HTML code:
 
    - for Prototype:
-     <!-- Prototype (http://prototype.conio.net/) -->
+     <!-- Prototype (http://www.prototypejs.org/) -->
      <script type="text/javascript" src="/dhtml/prototype/prototype.js"></script>
 
    - for Rico/Prototype (notice that it uses a different prototype.js!):
@@ -122,4 +122,8 @@ To use these JavaScript libraries...
    - FFJS
      <!-- FF JavaScript Library (http://fforw.de/post/ff_javascript_library/) -->
      <script type="text/javascript" src="/dhtml/ffjs/ff.js"></script>
+
+   - DWT
+     <!-- Inline DHTML Window Toolkit (http://sourceforge.net/projects/dwt/) -->
+     <script type="text/javascript" src="/dhtml/dwt/dwt.js"></script>
 
