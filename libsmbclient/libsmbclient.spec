@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.0.23d
-Release:      20061116
+Version:      3.0.24
+Release:      20070206
 
 #   list of sources
-Source0:      ftp://ftp.samba.org/pub/samba/samba-%{version}.tar.gz
+Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
