@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}%{V_pl}
-Release:      20061114
+Release:      20070206
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -73,7 +73,8 @@ AutoReqProv:  no
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-included-gettext
