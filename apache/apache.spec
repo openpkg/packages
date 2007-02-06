@@ -243,6 +243,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_mod_dav}" == "yes"
+BuildPreReq:  expat
+PreReq:       expat
+%endif
 %if "%{with_mod_ssl}" == "yes"
 BuildPreReq:  openssl, mm
 PreReq:       openssl, mm
@@ -330,10 +334,6 @@ PreReq:       gettext, libiconv
 %if "%{with_mod_php_imap}" == "yes"
 BuildPreReq:  imap, openssl
 PreReq:       imap, openssl
-%endif
-%if "%{with_mod_dav}" == "yes"
-BuildPreReq:  expat
-PreReq:       expat
 %endif
 %if "%{with_mod_php_xml}" == "yes"
 BuildPreReq:  libxml
