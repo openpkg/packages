@@ -29,11 +29,11 @@ URL:          http://www.mktemp.org/
 Vendor:       Todd Miller
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.5
-Release:      20061013
+Release:      20070206
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
