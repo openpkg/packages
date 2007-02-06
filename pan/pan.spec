@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        News
 License:      GPL
-Version:      0.122
-Release:      20070204
+Version:      0.123
+Release:      20070206
 
 #   list of sources
 Source0:      http://pan.rebelbase.com/download/releases/%{version}/source/pan-%{version}.tar.bz2
