@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070204
+%define       V_openpkg  20070206
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -48,8 +48,8 @@
 %define       V_beecrypt 4.1.2
 %define       V_curl     7.16.1
 %define       V_make     3.81
-%define       V_gzip     1.3.10
-%define       V_gzip_r   1.11
+%define       V_gzip     1.3.11
+%define       V_gzip_r   1.12
 %define       V_patch    2.5.9
 %define       V_tar      1.16.1
 %define       V_bash     3.2

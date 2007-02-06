@@ -2,6 +2,7 @@
 2007
 ====
 
+20070206 upgrade to GNU gzip 1.3.11
 20070204 rpmtool cflags tool detection must handle relative pathes (no gcc) and absolute pathes (with gcc)
 20070204 unbreak rpmtool cflags tool detection
 20070130 minor fixes in rpmtool and the corresponding man page
