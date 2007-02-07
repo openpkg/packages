@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Searching
 License:      GPL
-Version:      1.7.10
-Release:      20061013
+Version:      1.8.0
+Release:      20070207
 
 #   list of sources
 Source0:      http://www.incava.org/pub/glark/glark-%{version}.tar.gz
