@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070206
+%define       V_openpkg  20070207
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -58,7 +58,7 @@
 %define       V_registry 1.0.1
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8d
-%define       V_tools    1.3.1
+%define       V_tools    1.3.2
 %define       V_exec     2.0.0-C
 
 #   package information
