@@ -1,6 +1,46 @@
---- gdkanji.c.dist	2003-07-25 10:05:16.000000000 +0200
-+++ gdkanji.c	2003-07-25 10:07:43.000000000 +0200
-@@ -27,29 +27,32 @@
+Index: config/gdlib-config.in
+--- config/gdlib-config.in.orig	2007-02-03 02:41:00 +0100
++++ config/gdlib-config.in	2007-02-07 11:51:43 +0100
+@@ -68,10 +68,10 @@
+ 	echo @GDLIB_REVISION@
+ 	;;
+     --ldflags)
+-	echo @LDFLAGS@
++	echo -L@libdir@ @LDFLAGS@
+ 	;;
+     --libs)
+-	echo @LIBS@ @LIBICONV@
++	echo -lgd @LIBS@ @LIBICONV@
+ 	;;
+     --cflags|--includes)
+ 	echo -I@includedir@
+@@ -83,8 +83,8 @@
+ 	echo "GD library  @VERSION@"
+ 	echo "includedir: $includedir"
+ 	echo "cflags:     -I@includedir@"
+-	echo "ldflags:    @LDFLAGS@"
+-	echo "libs:       @LIBS@ @LIBICONV@"
++	echo "ldflags:    -L@libdir@ @LDFLAGS@"
++	echo "libs:       -lgd @LIBS@ @LIBICONV@"
+ 	echo "libdir:     $libdir"
+ 	echo "features:   @FEATURES@"
+ 	;;
+Index: gdhelpers.h
+--- gdhelpers.h.orig	2007-02-03 02:41:00 +0100
++++ gdhelpers.h	2007-02-07 11:50:37 +0100
+@@ -38,7 +38,7 @@
+ #define gdMutexLock(x) EnterCriticalSection(&x)
+ #define gdMutexUnlock(x) LeaveCriticalSection(&x)
+ #else
+-#ifdef HAVE_PTHREAD
++#if 0
+ #include <pthread.h>
+ #define gdMutexDeclare(x) pthread_mutex_t x
+ #define gdMutexSetup(x) pthread_mutex_init(&x, 0)
+Index: gdkanji.c
+--- gdkanji.c.orig	2007-02-03 02:41:00 +0100
++++ gdkanji.c	2007-02-07 11:50:37 +0100
+@@ -26,29 +26,32 @@
  
  #ifndef HAVE_ICONV
  #define ICONV_CONST /**/
@@ -43,7 +83,7 @@
  #endif /* !HAVE_ICONV */
  
  #define LIBNAME "any2eucjp()"
-@@ -377,7 +380,7 @@
+@@ -378,7 +381,7 @@
    iconv_t cd;
    size_t from_len, to_len;
  
@@ -52,8 +92,8 @@
      {
        error ("iconv_open() error");
  #ifdef HAVE_ERRNO_H
-@@ -391,7 +394,7 @@
-   from_len = strlen ((const char *) from) + 1;
+@@ -392,7 +395,7 @@
+   from_len = strlen ((const char *)from) + 1;
    to_len = BUFSIZ;
  
 -  if ((int) (iconv (cd, (char **)from_p, &from_len, (char **)to_p, &to_len))
@@ -61,7 +101,7 @@
        == -1)
      {
  #ifdef HAVE_ERRNO_H
-@@ -408,7 +411,7 @@
+@@ -409,7 +412,7 @@
        return;
      }
  
@@ -70,42 +110,3 @@
      {
        error ("iconv_close() error");
      }
-Index: gdhelpers.h
---- gdhelpers.h.orig	2003-12-24 20:23:18.000000000 +0100
-+++ gdhelpers.h	2003-12-25 09:55:12.000000000 +0100
-@@ -25,7 +25,7 @@
- #define gdMutexLock(x) EnterCriticalSection(&x)
- #define gdMutexUnlock(x) LeaveCriticalSection(&x)
- #else
--#ifdef HAVE_PTHREAD
-+#if 0
- #include <pthread.h>
- #define gdMutexDeclare(x) pthread_mutex_t x
- #define gdMutexSetup(x) pthread_mutex_init(&x, 0)
-Index: config/gdlib-config.in
---- config/gdlib-config.in.orig	2004-10-27 16:22:07 +0200
-+++ config/gdlib-config.in	2005-01-03 17:47:17 +0100
-@@ -68,10 +68,10 @@
- 	echo @GDLIB_REVISION@
- 	;;
-     --ldflags)
--	echo @LDFLAGS@
-+	echo -L@libdir@ @LDFLAGS@
- 	;;
-     --libs)
--	echo @LIBS@
-+	echo -lgd @LIBS@
- 	;;
-     --cflags|--includes)
- 	echo -I@includedir@
-@@ -83,8 +83,8 @@
- 	echo "GD library  @VERSION@"
- 	echo "includedir: $includedir"
- 	echo "cflags:     -I@includedir@"
--	echo "ldflags:    @LDFLAGS@"
--	echo "libs:       @LIBS@"
-+	echo "ldflags:    -L@libdir@ @LDFLAGS@"
-+	echo "libs:       -lgd @LIBS@"
- 	echo "libdir:     $libdir"
- 	echo "features:   @FEATURES@"
- 	;;

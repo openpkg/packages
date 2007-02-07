@@ -25,22 +25,22 @@
 #   package information
 Name:         gd
 Summary:      Fast Graphics Generation Library
-URL:          http://www.boutell.com/gd/
+URL:          http://www.libgd.org/
 Vendor:       Thomas Boutell
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.0.33
-Release:      20061013
+Version:      2.0.34
+Release:      20070207
 
 #   package options
 %option       with_xpm         no
 %option       with_fontconfig  no
 
 #   list of sources
-Source0:      http://www.boutell.com/gd/http/gd-%{version}.tar.gz
+Source0:      http://www.libgd.org/releases/gd-%{version}.tar.gz
 Patch0:       gd.patch
 
 #   build information
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog gd = {
         version   = %{version}
-        url       = http://www.boutell.com/gd/http/
+        url       = http://www.libgd.org/releases/
         regex     = gd-(__VER__)\.tar\.gz
     }
 
