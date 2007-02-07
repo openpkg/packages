@@ -146,3 +146,8 @@ To use these JavaScript libraries...
      <!-- Google <CANVAS> Emulation for Internet Explorer (http://excanvas.sourceforge.net/) -->
      <script type="text/javascript" src="/dhtml/excanvas/excanvas.js"></script>
 
+   - OAT
+     <!-- OAT JavaScript Toolkit (http://oat.openlinksw.com/) -->
+     <script type="text/javascript">var featureList = ["grid","pivot",barchart"];<script>
+     <script type="text/javascript" src="/dhtml/oat/loader.js"><script>
+
