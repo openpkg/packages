@@ -129,16 +129,20 @@ To use these JavaScript libraries...
 
    - jQuery
      <!-- JavaScript Toolkit (http://www.jquery.com/) -->
-     <script type="text/javascript" src="/jquery/jquery.js"></script>
-     [<script type="text/javascript" src="/jquery/plugin/form.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/interface.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/dimensions.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/metadata.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/highlightfade.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/shortkeys.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/moreselectors.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/F.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/create.js"></script>]
-     [<script type="text/javascript" src="/jquery/plugin/easing.js"></script>]
+     <script type="text/javascript" src="/dhtml/jquery/jquery.js"></script>
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/form.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/interface.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/dimensions.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/metadata.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/highlightfade.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/shortkeys.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/moreselectors.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/F.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/create.js"></script>]
+     [<script type="text/javascript" src="/dhtml/jquery/plugin/easing.js"></script>]
      [<script type="text/javascript">jQuery.noConflict(); var j$ = jQuery;</script>]
+
+   - ExplorerCanvas
+     <!-- Google <CANVAS> Emulation for Internet Explorer (http://excanvas.sourceforge.net/) -->
+     <script type="text/javascript" src="/dhtml/excanvas/excanvas.js"></script>
 
