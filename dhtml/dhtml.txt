@@ -127,3 +127,18 @@ To use these JavaScript libraries...
      <!-- Inline DHTML Window Toolkit (http://sourceforge.net/projects/dwt/) -->
      <script type="text/javascript" src="/dhtml/dwt/dwt.js"></script>
 
+   - jQuery
+     <!-- JavaScript Toolkit (http://www.jquery.com/) -->
+     <script type="text/javascript" src="/jquery/jquery.js"></script>
+     [<script type="text/javascript" src="/jquery/plugin/form.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/interface.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/dimensions.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/metadata.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/highlightfade.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/shortkeys.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/moreselectors.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/F.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/create.js"></script>]
+     [<script type="text/javascript" src="/jquery/plugin/easing.js"></script>]
+     [<script type="text/javascript">jQuery.noConflict(); var j$ = jQuery;</script>]
+
