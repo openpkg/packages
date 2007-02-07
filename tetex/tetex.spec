@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20061110
+Release:      20070207
 
 #   package options
 %option       with_x11  no
@@ -105,7 +105,7 @@ AutoReqProv:  no
 
     #   add XMLTeX (XML parsing via TeX)
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf/tex
-      %{l_prefix}/bin/unzip -x %{SOURCE base-%{V_xmltex}.zip}
+      %{l_prefix}/bin/unzip -q -x %{SOURCE base-%{V_xmltex}.zip}
       mv base xmltex
     ) || exit $?
     ( echo ""
@@ -145,7 +145,7 @@ AutoReqProv:  no
     ( %{l_shtool} mkdir -f -p -m 755 \
          $RPM_BUILD_ROOT%{l_prefix}/share/texmf/tex/latex/passivetex
       cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf/tex/latex/passivetex
-      %{l_prefix}/bin/unzip -x %{SOURCE passivetex-%{V_passivetex}.zip}
+      %{l_prefix}/bin/unzip -q -x %{SOURCE passivetex-%{V_passivetex}.zip}
       rm -f ChangeLog Makefile README.passivetex send
       rm -rf test
     ) || exit $?
