@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20061114
+Release:      20070208
 
 #   list of sources
 Source0:      http://apt-rpm.org/releases/apt-%{V_base}lorg%{V_rev}.tar.bz2
@@ -53,8 +53,10 @@ Patch0:       apt.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, ncurses, readline, make, gcc, autoconf
-PreReq:       OpenPKG, openpkg >= 20040217, ncurses, readline
+BuildPreReq:  OpenPKG, openpkg >= 20040217, make, gcc, autoconf, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040217
+BuildPreReq:  ncurses, readline, libxml
+PreReq:       ncurses, readline, libxml
 AutoReq:      no
 AutoReqProv:  no
 
