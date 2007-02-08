@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20061016
+Release:      20070208
 
 #   package options
 %option       with_bc                   no
