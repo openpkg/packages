@@ -234,9 +234,8 @@ Patch1:       apache.patch.modowa
 Patch2:       http://www.hardened-php.net/hardening-patch-%{V_mod_php_hardened}.patch.gz
 Patch3:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_mod_php_suhosin_p}.patch.gz
 Patch4:       apache.patch.suphp
-Patch5:       apache.patch.php
-Patch6:       apache.patch.modauthkerb
-Patch7:       apache.patch.modauthradius
+Patch5:       apache.patch.modauthkerb
+Patch6:       apache.patch.modauthradius
 
 #   build information
 Prefix:       %{l_prefix}
@@ -572,7 +571,6 @@ AutoReqProv:  no
       ./buildconf --copy --force
       $PHP_AUTOCONF
 %endif
-      %patch -p0 -P 5
       %{l_shtool} subst \
           -e 's;\(/include\)/freetype2;\1;' \
           configure \
@@ -619,7 +617,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_radius}" == "yes"
     %setup -q -T -D -a 15
-    %patch -p0 -d mod_auth_radius-%{V_mod_auth_radius} -P 7
+    %patch -p0 -d mod_auth_radius-%{V_mod_auth_radius} -P 6
 %endif
 %if "%{with_mod_auth_mysql}" == "yes"
     %setup -q -T -D -a 16
@@ -642,7 +640,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_auth_kerb}" == "yes"
     %setup -q -T -D -a 22
-    %patch -p0 -d mod_auth_kerb-%{V_mod_auth_kerb} -P 6
+    %patch -p0 -d mod_auth_kerb-%{V_mod_auth_kerb} -P 5
 %endif
 
 %build
