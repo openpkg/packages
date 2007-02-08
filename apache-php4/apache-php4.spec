@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070207
+Release:      20070208
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -429,116 +429,116 @@ Provides:     apache = %{version}-%{release}
     project.
 
 %track
-    prog apache = {
+    prog apache-php4 = {
         version   = %{version}
         url       = http://www.apache.org/dist/httpd/
         regex     = apache_(__VER__)\.tar\.gz
     }
-    prog apache:mod_access_referer = {
+    prog apache-php4:mod_access_referer = {
         version   = %{V_mod_roaming}
         url       = http://prdownloads.sourceforge.net/accessreferer/
         regex     = mod_access_referer-(__VER__)\.tar\.gz
     }
-    prog apache:mod_auth_mysql = {
+    prog apache-php4:mod_auth_mysql = {
         version   = %{V_mod_auth_mysql}
         url       = http://prdownloads.sourceforge.net/modauthmysql/
         regex     = mod_auth_mysql-(__VER__)\.tar\.gz
     }
-    prog apache:mod_auth_radius = {
+    prog apache-php4:mod_auth_radius = {
         version   = %{V_mod_auth_radius}
         url       = ftp://ftp.freeradius.org/pub/radius/
         regex     = mod_auth_radius-(__VER__)\.tar
     }
-    prog apache:mod_auth_kerb = {
+    prog apache-php4:mod_auth_kerb = {
         version   = %{V_mod_auth_kerb}
         url       = http://prdownloads.sourceforge.net/modauthkerb/
         regex     = mod_auth_kerb-(__VER__)\.tar
     }
-    prog apache:mod_dav = {
+    prog apache-php4:mod_dav = {
         version   = %{V_mod_dav}
         url       = http://www.webdav.org/mod_dav/
         regex     = mod_dav-(__VER__)\.tar\.gz
     }
-    prog apache:mod_gzip = {
+    prog apache-php4:mod_gzip = {
         version   = %{V_mod_gzip}
         url       = http://prdownloads.sourceforge.net/mod-gzip/
         regex     = mod_gzip-(__VER__)\.tgz
     }
-    prog apache:mod_fastcgi = {
+    prog apache-php4:mod_fastcgi = {
         version   = %{V_mod_fastcgi}
         url       = http://www.fastcgi.com/dist/
         regex     = mod_fastcgi-(__VER__)\.tar\.gz
     }
-    prog apache:mod_layout = {
+    prog apache-php4:mod_layout = {
         version   = %{V_mod_layout}
         url       = http://download.tangent.org/
         regex     = mod_layout-(3\.[\d.]+)\.tar\.gz
     }
-    prog apache:mod_macro = {
+    prog apache-php4:mod_macro = {
         disabled
         comment   = "rse: Apache 1.3 support stopped with version 1.1.2"
         version   = %{V_mod_macro}
         url       = http://www.cri.ensmp.fr/~coelho/mod_macro/
         regex     = mod_macro-(__VER__)\.tar\.gz
     }
-    prog apache:mod_perl = {
+    prog apache-php4:mod_perl = {
         version   = %{V_mod_perl}
         url       = http://perl.apache.org/dist/
         regex     = mod_perl-(1\.\d+)\.tar\.gz
     }
-    prog apache:mod_php = {
+    prog apache-php4:mod_php = {
         version   = %{V_mod_php}
         url       = http://www.php.net/downloads.php
         regex     = php-(4\.\d+\.\d+)\.tar\.gz
     }
-    prog apache:mod_php_hardened = {
+    prog apache-php4:mod_php_hardened = {
         version   = %{V_mod_php_hardened}
         url       = http://www.hardened-php.net/downloads.13.html
         regex     = hardening-patch-(4\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
-    prog apache:mod_php_suhosin-patch = {
+    prog apache-php4:mod_php_suhosin-patch = {
         version   = %{V_mod_php_suhosin_p}
         url       = http://www.hardened-php.net/suhosin/download.html
         regex     = suhosin-patch-(4\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
-    prog apache:mod_php_suhosin-ext = {
+    prog apache-php4:mod_php_suhosin-ext = {
         version   = %{V_mod_php_suhosin_e}
         url       = http://www.hardened-php.net/suhosin/download.html
         regex     = suhosin-(\d+(\.\d+)+)\.tgz
     }
-    prog apache:mod_relocate = {
+    prog apache-php4:mod_relocate = {
         version   = %{V_mod_relocate}
         url       = http://software.tangent.org/download/
         regex     = mod_relocate-(__VER__)\.tar\.gz
     }
-    prog apache:mod_roaming = {
+    prog apache-php4:mod_roaming = {
         version   = %{V_mod_roaming}
         url       = http://www.klomp.org/mod_roaming/
         regex     = mod_roaming-(1\.\d+\.\d+)\.tar\.gz
     }
-    prog apache:mod_ssl = {
+    prog apache-php4:mod_ssl = {
         version   = %{V_mod_ssl}
         url       = http://www.modssl.org/source/
         regex     = mod_ssl-(__VER__)\.tar\.gz
     }
-    prog apache:mod_throttle = {
+    prog apache-php4:mod_throttle = {
         disabled
         comment   = "rse: currently no longer publically available"
         version   = %{V_mod_throttle}
         url       = http://www.snert.com/Software/mod_throttle/
         regex     = mod_throttle(__VER__)\.tgz
     }
-    prog apache:suphp = {
+    prog apache-php4:suphp = {
         version   = %{V_suphp}
         url       = http://www.suphp.org/Download.html
         regex     = suphp-(__VER__)\.tar\.gz
     }
-    prog apache:mod_security = {
+    prog apache-php4:mod_security = {
         version   = %{V_mod_security}
         url       = http://www.modsecurity.org/download/
         regex     = modsecurity-apache_(1\.\d+(\.\d+)*)\.tar\.gz
     }
-    prog apache:mod_evasive = {
+    prog apache-php4:mod_evasive = {
         version   = %{V_mod_evasive}
         url       = http://www.zdziarski.com/projects/mod_evasive/
         regex     = mod_evasive[._-](__VER__)\.tar\.gz
