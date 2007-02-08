@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.1.0
-Release:      20061016
+Version:      5.1.1
+Release:      20070208
 
 #   package options
 %option       with_x11  no
