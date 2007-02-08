@@ -1,6 +1,6 @@
 Index: lib/auth_unix.c
---- lib/auth_unix.c.orig	2005-02-16 22:06:50 +0100
-+++ lib/auth_unix.c	2005-12-12 09:56:53 +0100
+--- lib/auth_unix.c.orig	2006-11-30 18:11:22 +0100
++++ lib/auth_unix.c	2007-02-08 09:32:47 +0100
 @@ -48,6 +48,7 @@
  #include <stdlib.h>
  #include <pwd.h>

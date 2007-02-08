@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.7
-Release:      20061217
+Version:      2.3.8
+Release:      20070208
 
 #   package options
 %option       with_fsl           yes
@@ -74,11 +74,11 @@ AutoReqProv:  no
 
 %description
     The Cyrus IMAP server is an IMAP4 and POP3 daemon that differs from
-    other IMAP server implementations in that it is generally intended to
-    be run on sealed servers, where normal users are not permitted to log
-    in. The mailbox database is stored in parts of the filesystem that are
-    private to the Cyrus IMAP system. All user access to mail is through
-    the IMAP, POP3, or KPOP protocols.
+    other IMAP server implementations in that it is generally intended
+    to be run on sealed servers, where normal users are not permitted to
+    log in. The mailbox database is stored in parts of the filesystem
+    that are private to the Cyrus IMAP system. All user access to mail
+    is through the IMAP, POP3, or KPOP protocols.
 
 %track
     prog imapd = {
@@ -107,8 +107,7 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;@DRACLIBS@;-ldrac;g' contrib/drac_auth.patch
     %{l_patch} -p0 <contrib/drac_auth.patch
     sleep 1
-    touch configure
-    touch lib/imapoptions
+    touch configure lib/imapoptions
     rm -f lib/imapopts.[ch]
 %endif
 
@@ -131,15 +130,13 @@ AutoReqProv:  no
         *-sunos* )
             %{l_shtool} subst \
                 -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb -lrt\2;' \
-                perl/sieve/managesieve/Makefile.PL \
-                perl/imap/Makefile.PL
-        ;;
+                perl/sieve/managesieve/Makefile.PL perl/imap/Makefile.PL
+            ;;
         * )
             %{l_shtool} subst \
                 -e 's;^\( *.LIBS..*\)\(\"\],.*\)$;\1 -ldb\2;' \
-                perl/sieve/managesieve/Makefile.PL \
-                perl/imap/Makefile.PL
-        ;;
+                perl/sieve/managesieve/Makefile.PL perl/imap/Makefile.PL
+            ;;
     esac
 
     #   ensure invocation of correct Perl
@@ -148,18 +145,12 @@ AutoReqProv:  no
         perl/imap/cyradm.sh
     %{l_shtool} subst \
         -e 's;^\(exec\) \(perl .*\)$;\1 %{l_prefix}/bin/\2;' \
-        perl/sieve/scripts/*.pl \
-        snmp/[a-z]* \
-        tools/[a-z]*
+        perl/sieve/scripts/*.pl snmp/[a-z]* tools/[a-z]*
 
     #   adjust hard-coded location of sieve
     %{l_shtool} subst \
         -e 's;"/usr/sieve";"%{l_prefix}/var/imapd/sieve";g' \
-        lib/imapopts.c \
-        tools/masssievec \
-        tools/rehash \
-        tools/translatesieve \
-        tools/upgradesieve
+        lib/imapopts.c tools/masssievec tools/rehash tools/translatesieve tools/upgradesieve
 
     #   adjust default config to install environment for use in "mkimap" install helper script
     %{l_shtool} install -c -m 644 \
