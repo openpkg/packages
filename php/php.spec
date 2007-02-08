@@ -113,7 +113,6 @@ Source1:      http://www.hardened-php.net/suhosin/_media/suhosin-%{V_php_suhosin
 Source2:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
 Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
-Patch2:       php.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -285,7 +284,6 @@ AutoReqProv:  no
     ./buildconf --copy --force
     $PHP_AUTOCONF
 %endif
-    %patch -p0 -P 2
     %{l_shtool} subst \
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
