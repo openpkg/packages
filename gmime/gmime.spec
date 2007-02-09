@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  2.2
-%define       V_minor  3
+%define       V_minor  4
 %define       V_perl   1.6
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061203
+Release:      20070209
 
 #   package options
 %option       with_perl  no
@@ -93,6 +93,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=%{l_prefix}/share/gmime \
