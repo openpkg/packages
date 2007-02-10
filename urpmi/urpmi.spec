@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20070126
+Release:      20070210
 
 #   package options
 %option       with_wget      no

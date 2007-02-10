@@ -43,7 +43,7 @@ Index: URPM-1.56/Makefile.PL
  
  ChangeLog:
 -	LC_ALL=C svn2cl --accum --strip-prefix=soft/rpm/perl-URPM/trunk --authors ${commonusername}username.xml
-+ 	LC_ALL=C svn2cl --accum --strip-prefix=soft/rpm/perl-URPM/trunk --authors username.xml
++	LC_ALL=C svn2cl --accum --strip-prefix=soft/rpm/perl-URPM/trunk --authors username.xml
  	rm -f *.bak
  **MM**
  }
