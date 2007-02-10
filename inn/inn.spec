@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.3
-Release:      20061013
+Release:      20070210
 
 #   package options
 %option       with_fsl  yes
@@ -91,7 +91,7 @@ AutoReqProv:  no
     #   correctly specify missing realtime functions library
     LIBS="%{l_fsl_libs}"
     case "%{l_platform -t}" in
-        *-sunos* ) LIBS="$LIBS -lrt" ;;
+        *-sunos* ) LIBS="$LIBS -lrt -lresolv -lnsl" ;;
     esac
 
     #   configure the source tree
