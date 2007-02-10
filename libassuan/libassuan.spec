@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
 Version:      1.0.1
-Release:      20061123
+Release:      20070211
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libassuan/libassuan-%{version}.tar.bz2
@@ -70,6 +70,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --with-pth-prefix=%{l_prefix} \
         --disable-shared
     %{l_make} %{l_mflags -O}

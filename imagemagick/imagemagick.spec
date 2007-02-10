@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070209
+Release:      20070211
 
 #   package options
 %option       with_perl   no
@@ -114,6 +114,7 @@ AutoReqProv:  no
     LIBS="-liconv" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --without-magick-plus-plus \
         --without-modules \
         --disable-shared \

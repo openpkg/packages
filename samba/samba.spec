@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.24
-Release:      20070206
+Release:      20070211
 
 #   package options
 %option       with_pam   no
@@ -128,6 +128,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --libexecdir=%{l_prefix}/libexec/samba \
         --localstatedir=%{l_prefix}/var/samba/run \
         --sysconfdir=%{l_prefix}/etc/samba \
