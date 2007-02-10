@@ -40,6 +40,7 @@ Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{
 Source1:      wordpress-apache.conf
 Source2:      wordpress-setup.sh
 Source3:      rc.wordpress
+Patch0:       wordpress.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n wordpress
+    %patch -p0
 
 %build
     #   create configuration file
