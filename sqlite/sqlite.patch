@@ -113,9 +113,9 @@ Index: sqlite-3.3.12/sqlite3.pc.in
 -Libs: -L${libdir} -lsqlite3
 +Libs: -L${libdir} -lsqlite3 @TARGET_LIBS@
  Cflags: -I${includedir}
-Index: sqliteodbc-0.71/Makefile.in
---- sqliteodbc-0.71/Makefile.in.orig	2006-07-03 07:51:27 +0200
-+++ sqliteodbc-0.71/Makefile.in	2006-12-18 09:51:12 +0100
+Index: sqliteodbc-0.72/Makefile.in
+--- sqliteodbc-0.72/Makefile.in.orig	2007-02-04 12:23:36 +0100
++++ sqliteodbc-0.72/Makefile.in	2007-02-11 11:43:15 +0100
 @@ -6,7 +6,7 @@
  CC =		@CC@
  INSTALL =	@INSTALL@
@@ -125,3 +125,18 @@ Index: sqliteodbc-0.71/Makefile.in
  SQLITE_INC =	@SQLITE_INC@
  SQLITE_LIB =	@SQLITE_LIB@
  SQLITE_FLAGS =	-DHAVE_LIBVERSION=@SQLITE_LIBVERSION@ \
+@@ -74,10 +74,10 @@
+ 
+ install-3:	libsqlite3odbc.la @EXT_BLOBTOXY@ @EXT_IMPEXP@
+ 		$(LIBTOOL) $(INSTALL) libsqlite3odbc.la $(DESTDIR)$(libdir)
+-		test -n "@EXT_BLOBTOXY@" && \
+-		    $(LIBTOOL) $(INSTALL) @EXT_BLOBTOXY@ $(DESTDIR)$(libdir)
+-		test -n "@EXT_IMPEXP@" && \
+-		    $(LIBTOOL) $(INSTALL) @EXT_IMPEXP@ $(DESTDIR)$(libdir)
++		if [ ".@EXT_BLOBTOXY@" != . ]; then \
++		    $(LIBTOOL) $(INSTALL) @EXT_BLOBTOXY@ $(DESTDIR)$(libdir); fi
++		if [ ".@EXT_IMPEXP@" != . ]; then \
++		    $(LIBTOOL) $(INSTALL) @EXT_IMPEXP@ $(DESTDIR)$(libdir); fi
+ 
+ uninstall-3:
+ 		$(LIBTOOL) --mode=uninstall \
