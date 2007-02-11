@@ -31,9 +31,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
-License:      GPL
+License:      BSD
 Version:      0.7.1
-Release:      20070114
+Release:      20070211
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
@@ -47,10 +47,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Nils Weller C Compiler (NWCC) is a very small ISO C compiler.
-    NCWW is not intended for serious production use. Instead it is
-    mainly of interest for developers to check their sources against a
-    minimalistic C compiler.
+    Nils Weller's C Compiler (nwcc) is a small and portable ISO C90
+    compiler with some GNU and C99 extensions. nwcc is not yet intended
+    for serious production use. Instead it is mainly of interest for
+    developers to check their sources against a minimalistic C compiler.
 
 %track
     prog nwcc = {
