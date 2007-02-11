@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sccs  070119
+%define       V_sccs  070211
 %define       V_cssc  1.0.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD/CDDL & GPL
 Version:      %{V_sccs}
-Release:      20070128
+Release:      20070211
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
@@ -80,7 +80,7 @@ AutoReqProv:  no
     #   build Heirloom SCCS
     (   cd heirloom-devtools-%{V_sccs}
         %{l_make} %{l_mflags} \
-            SUBDIRS="sccs/cassi sccs/comobj sccs/mpwlib sccs/src sccs/help.d" \
+            SUBDIRS="sccs/cassi sccs/comobj sccs/mpwlib sccs/src sccs/help.d sccs/man" \
             CC="%{l_cc}" \
             CFLAGS="%{l_cflags -O}" \
             BINDIR=%{l_prefix}/libexec/sccs/sccs \
@@ -102,17 +102,6 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
 
-    #   install Heirloom SCCS
-    (   cd heirloom-devtools-%{V_sccs}
-        %{l_make} %{l_mflags} install \
-            SUBDIRS="sccs/cassi sccs/comobj sccs/mpwlib sccs/src sccs/help.d" \
-            ROOT=$RPM_BUILD_ROOT \
-            BINDIR=%{l_prefix}/libexec/sccs/sccs \
-            LIBDIR=%{l_prefix}/lib/sccs \
-            MANDIR=%{l_prefix}/man \
-            INSTALL="%{l_shtool} install"
-    ) || exit $?
-
     #   install GNU CSSC
     (   cd CSSC-%{V_cssc}
         %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -124,13 +113,24 @@ AutoReqProv:  no
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/sccs.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/cssc.1
 
+    #   install Heirloom SCCS
+    (   cd heirloom-devtools-%{V_sccs}
+        %{l_make} %{l_mflags} install \
+            SUBDIRS="sccs/cassi sccs/comobj sccs/mpwlib sccs/src sccs/help.d sccs/man" \
+            ROOT=$RPM_BUILD_ROOT \
+            BINDIR=%{l_prefix}/libexec/sccs/sccs \
+            LIBDIR=%{l_prefix}/lib/sccs \
+            MANDIR=%{l_prefix}/man \
+            INSTALL="%{l_shtool} install"
+    ) || exit $?
+
     #   move Heirloom SCCS frontend command into path
     mv  $RPM_BUILD_ROOT%{l_prefix}/libexec/sccs/sccs/sccs \
         $RPM_BUILD_ROOT%{l_prefix}/bin/sccs
 
     #   strip down installation
-    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/sccs/*/*
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/sccs/*/* 2>/dev/null || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
 
     #   determine installation files
