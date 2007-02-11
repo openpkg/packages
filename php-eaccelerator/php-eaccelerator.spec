@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070211
 
 #   package options
 %option       with_apache  yes
