@@ -1,7 +1,7 @@
 Index: libgda/gda-parameter-list.c
---- libgda/gda-parameter-list.c.orig	2007-01-17 11:55:51 +0100
-+++ libgda/gda-parameter-list.c	2007-01-24 09:54:51 +0100
-@@ -302,11 +302,11 @@
+--- libgda/gda-parameter-list.c	2007-02-12 12:02:40 +0100
++++ libgda/gda-parameter-list.c	2007-02-12 17:24:08 +0100
+@@ -363,11 +363,11 @@
  		else if (type == GDA_TYPE_SHORT)
  			gda_value_set_short (value, va_arg (ap, int));
  		else if (type == GDA_TYPE_USHORT)
@@ -15,20 +15,9 @@ Index: libgda/gda-parameter-list.c
  		else if (type == G_TYPE_FLOAT)
  			g_value_set_float (value, va_arg (ap, double));
  		else if (type == G_TYPE_DOUBLE)
-Index: providers/sqlite/gda-sqlite-provider.c
---- providers/sqlite/gda-sqlite-provider.c.orig	2007-01-17 11:55:40 +0100
-+++ providers/sqlite/gda-sqlite-provider.c	2007-01-24 09:54:51 +0100
-@@ -23,6 +23,7 @@
-  */
- 
- #include <stdlib.h>
-+#include <string.h>
- #include <errno.h>
- #include <glib/gi18n-lib.h>
- #include <glib/gstdio.h>
 Index: providers/sqlite/sqlite-src/fts1.c
---- providers/sqlite/sqlite-src/fts1.c.orig	2007-01-17 11:55:40 +0100
-+++ providers/sqlite/sqlite-src/fts1.c	2007-01-24 09:54:51 +0100
+--- providers/sqlite/sqlite-src/fts1.c	2007-02-12 12:02:16 +0100
++++ providers/sqlite/sqlite-src/fts1.c	2007-02-12 17:25:04 +0100
 @@ -19,11 +19,7 @@
  #endif
  
@@ -42,8 +31,8 @@ Index: providers/sqlite/sqlite-src/fts1.c
  #include <string.h>
  #include <ctype.h>
 Index: providers/sqlite/sqlite-src/fts1_porter.c
---- providers/sqlite/sqlite-src/fts1_porter.c.orig	2007-01-17 11:55:40 +0100
-+++ providers/sqlite/sqlite-src/fts1_porter.c	2007-01-24 09:54:51 +0100
+--- providers/sqlite/sqlite-src/fts1_porter.c	2007-02-12 12:02:16 +0100
++++ providers/sqlite/sqlite-src/fts1_porter.c	2007-02-12 17:25:18 +0100
 @@ -26,11 +26,7 @@
  
  
@@ -57,8 +46,8 @@ Index: providers/sqlite/sqlite-src/fts1_porter.c
  #include <string.h>
  #include <ctype.h>
 Index: providers/sqlite/sqlite-src/fts1_tokenizer1.c
---- providers/sqlite/sqlite-src/fts1_tokenizer1.c.orig	2007-01-17 11:55:40 +0100
-+++ providers/sqlite/sqlite-src/fts1_tokenizer1.c	2007-01-24 09:54:51 +0100
+--- providers/sqlite/sqlite-src/fts1_tokenizer1.c	2007-02-12 12:02:16 +0100
++++ providers/sqlite/sqlite-src/fts1_tokenizer1.c	2007-02-12 17:25:42 +0100
 @@ -18,11 +18,7 @@
  
  
@@ -71,95 +60,3 @@ Index: providers/sqlite/sqlite-src/fts1_tokenizer1.c
  #include <stdio.h>
  #include <string.h>
  #include <ctype.h>
-Index: report/testing/Makefile.in
---- report/testing/Makefile.in.orig	2007-01-23 18:14:11 +0100
-+++ report/testing/Makefile.in	2007-01-24 09:54:51 +0100
-@@ -349,7 +349,7 @@
- gda_report_test_SOURCES = \
-         gda-report-test.c
- 
--gda_report_test_LDADD = \
-+gda_report_test_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
- 	$(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-Index: testing/Makefile.in
---- testing/Makefile.in.orig	2007-01-23 18:14:11 +0100
-+++ testing/Makefile.in	2007-01-24 09:54:51 +0100
-@@ -396,7 +396,7 @@
- 	html.c \
-         gda-test-sql.c
- 
--gda_test_sql_LDADD = \
-+gda_test_sql_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
-@@ -408,7 +408,7 @@
-         html.c \
-         gda-test-models.c
- 
--gda_test_models_LDADD = \
-+gda_test_models_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
-@@ -418,7 +418,7 @@
- gda_test_connection_SOURCES = \
-         gda-test-connection.c
- 
--gda_test_connection_LDADD = \
-+gda_test_connection_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
-@@ -428,7 +428,7 @@
- gda_test_server_operation_SOURCES = \
-         gda-test-server-operation.c
- 
--gda_test_server_operation_LDADD = \
-+gda_test_server_operation_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
-@@ -440,7 +440,7 @@
- 	html.c \
-         gda-test-model-query.c
- 
--gda_test_model_query_LDADD = \
-+gda_test_model_query_LDADD = -static \
-         $(top_builddir)/libgda/libgda-3.0.la \
-         $(top_builddir)/libgda/handlers/libgda_handlers-3.0.la \
-         $(top_builddir)/libgda/graph/libgda_graph-3.0.la \
-Index: tools/Makefile.in
---- tools/Makefile.in.orig	2007-01-23 18:14:12 +0100
-+++ tools/Makefile.in	2007-01-24 09:54:51 +0100
-@@ -528,22 +528,22 @@
- 	done
- gda-author-dict-file$(EXEEXT): $(gda_author_dict_file_OBJECTS) $(gda_author_dict_file_DEPENDENCIES) 
- 	@rm -f gda-author-dict-file$(EXEEXT)
--	$(LINK) $(gda_author_dict_file_LDFLAGS) $(gda_author_dict_file_OBJECTS) $(gda_author_dict_file_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_author_dict_file_LDFLAGS) $(gda_author_dict_file_OBJECTS) $(gda_author_dict_file_LDADD) $(LIBS)
- gda-config-tool$(EXEEXT): $(gda_config_tool_OBJECTS) $(gda_config_tool_DEPENDENCIES) 
- 	@rm -f gda-config-tool$(EXEEXT)
--	$(LINK) $(gda_config_tool_LDFLAGS) $(gda_config_tool_OBJECTS) $(gda_config_tool_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_config_tool_LDFLAGS) $(gda_config_tool_OBJECTS) $(gda_config_tool_LDADD) $(LIBS)
- gda-diagnose$(EXEEXT): $(gda_diagnose_OBJECTS) $(gda_diagnose_DEPENDENCIES) 
- 	@rm -f gda-diagnose$(EXEEXT)
--	$(LINK) $(gda_diagnose_LDFLAGS) $(gda_diagnose_OBJECTS) $(gda_diagnose_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_diagnose_LDFLAGS) $(gda_diagnose_OBJECTS) $(gda_diagnose_LDADD) $(LIBS)
- gda-inspect-dict-file$(EXEEXT): $(gda_inspect_dict_file_OBJECTS) $(gda_inspect_dict_file_DEPENDENCIES) 
- 	@rm -f gda-inspect-dict-file$(EXEEXT)
--	$(LINK) $(gda_inspect_dict_file_LDFLAGS) $(gda_inspect_dict_file_OBJECTS) $(gda_inspect_dict_file_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_inspect_dict_file_LDFLAGS) $(gda_inspect_dict_file_OBJECTS) $(gda_inspect_dict_file_LDADD) $(LIBS)
- gda-list-config$(EXEEXT): $(gda_list_config_OBJECTS) $(gda_list_config_DEPENDENCIES) 
- 	@rm -f gda-list-config$(EXEEXT)
--	$(LINK) $(gda_list_config_LDFLAGS) $(gda_list_config_OBJECTS) $(gda_list_config_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_list_config_LDFLAGS) $(gda_list_config_OBJECTS) $(gda_list_config_LDADD) $(LIBS)
- gda-run$(EXEEXT): $(gda_run_OBJECTS) $(gda_run_DEPENDENCIES) 
- 	@rm -f gda-run$(EXEEXT)
--	$(LINK) $(gda_run_LDFLAGS) $(gda_run_OBJECTS) $(gda_run_LDADD) $(LIBS)
-+	$(LINK) -static $(gda_run_LDFLAGS) $(gda_run_OBJECTS) $(gda_run_LDADD) $(LIBS)
- 
- mostlyclean-compile:
- 	-rm -f *.$(OBJEXT)
