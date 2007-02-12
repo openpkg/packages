@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      3.12
-Release:      20070110
+Version:      3.13
+Release:      20070212
 
 #   list of sources
-Source0:      http://billposer.org/Software/Downloads/uni2ascii-%{version}.tgz
+Source0:      http://billposer.org/Software/Downloads/uni2ascii-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog uni2ascii = {
         version   = %{version}
         url       = http://billposer.org/Software/uni2ascii.html
-        regex     = uni2ascii-(__VER__)\.tgz
+        regex     = uni2ascii-(__VER__)\.tar.gz
     }
 
 %prep
