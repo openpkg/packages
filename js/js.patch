@@ -44,9 +44,9 @@ Index: JavaScript-SpiderMonkey-0.17/SpiderMonkey.pm
  }
  
  1;
-Index: JavaScript-1.00_02/Makefile.PL
---- JavaScript-1.00_02/Makefile.PL.orig	2006-08-13 17:37:46 +0200
-+++ JavaScript-1.00_02/Makefile.PL	2006-08-20 17:57:22 +0200
+Index: JavaScript-1.01/Makefile.PL
+--- JavaScript-1.01/Makefile.PL.orig	2006-08-13 17:37:46 +0200
++++ JavaScript-1.01/Makefile.PL	2006-08-20 17:57:22 +0200
 @@ -22,7 +22,7 @@
      push @defines, "JS_THREADSAFE";
  }
