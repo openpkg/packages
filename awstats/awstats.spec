@@ -27,7 +27,7 @@
 #   package information
 Name:         awstats
 Summary:      Powerful Server Logfile Analyzer
-URL:          http://awstats.sourceforge.org/
+URL:          http://awstats.sourceforge.net/
 Vendor:       Laurent Destailleur
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -35,7 +35,7 @@ Class:        JUNK
 Group:        Logfile
 License:      GPL
 Version:      6.6
-Release:      20070112
+Release:      20070213
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
