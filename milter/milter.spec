@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20070201
+Release:      20070213
 
 #   package options
 %option       with_perl  no
@@ -107,6 +107,9 @@ AutoReqProv:  no
           echo "APPENDDEF(\`conf_sendmail_ENVDEF', \`-DMILTER=1')dnl"
           echo "APPENDDEF(\`conf_libmilter_ENVDEF', \`-D_FFR_MILTER_ROOT_UNSAFE')dnl"
       ) >devtools/Site/site.config.m4
+      ( cd include
+        ln -s libmilter milter
+      ) || exit $?
       ( cd libmilter
         ./Build
       ) || exit $?
