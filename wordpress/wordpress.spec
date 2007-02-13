@@ -89,7 +89,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/etc/wordpress \
         $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/wordpress/tmp
 
     #   install program files
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/
