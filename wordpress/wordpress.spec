@@ -33,13 +33,14 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      2.1
-Release:      20070210
+Release:      20070213
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{version}.tar.gz
 Source1:      wordpress-apache.conf
 Source2:      wordpress-setup.sh
-Source3:      rc.wordpress
+Source3:      wordpress-cron.sh
+Source4:      rc.wordpress
 Patch0:       wordpress.patch
 
 #   build information
@@ -47,7 +48,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-PreReq:       apache
+PreReq:       apache, wget
 PreReq:       apache::with_mod_php = yes
 PreReq:       apache::with_mod_php_mysql = yes
 PreReq:       apache::with_mod_php_pcre = yes
@@ -104,6 +105,10 @@ AutoReqProv:  no
     #   install MySQL database setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE wordpress-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/wordpress-setup
+
+    #   install cron-job script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE wordpress-cron.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/wordpress-cron
 
     #   install custom Apache configuration
     l_hostname=`%{l_shtool} echo -e %h`

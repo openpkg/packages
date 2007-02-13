@@ -40,3 +40,10 @@
     rcService wordpress active no  && exit 0
     rc wordpress stop start
 
+%quarterly -u @l_rusr@
+    rcService wordpress enable yes || exit 0
+    rcService wordpress active no  && exit 0
+    if [ ".$wordpress_cron" = .yes ]; then
+        @l_prefix@/sbin/wordpress-cron
+    fi
+
