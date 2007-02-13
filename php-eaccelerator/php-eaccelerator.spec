@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070211
+Release:      20070213
 
 #   package options
 %option       with_apache  yes
@@ -185,7 +185,6 @@ AutoReqProv:  no
           echo "     http://localhost/php-eaccelerator/control.php"
           echo "The login is \"admin\" with password \"eAccelerator\"."
         ) | %{l_rpmtool} msg -b -t notice
-    fi
 %endif
     fi
 
