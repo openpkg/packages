@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
-Version:      5.17
-Release:      20070128
+Version:      5.18
+Release:      20070214
 
 #   list of sources
 Source0:      http://www.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz
@@ -80,7 +80,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
     ( cd doc
-      %{l_make} %{l_mflags} ragel.1 rlcodegen.1
+      %{l_make} %{l_mflags}
     ) || exit $?
 
 %install
@@ -88,11 +88,10 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        ragel/ragel rlcodegen/rlcodegen \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        doc/ragel.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ( cd doc
+      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
