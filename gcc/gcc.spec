@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_full         4.1.1
+%define       V_full         4.1.2
 %define       V_comp         %nil
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20061114
+Release:      20070214
 
 #   package options
 %option       with_cxx       yes
