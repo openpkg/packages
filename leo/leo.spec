@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      1.25
-Release:      20061204
+Version:      1.26
+Release:      20070214
 
 #   list of sources
-Source0:      ftp://ftp.daemon.de/scip/Scripts/leo-%{version}.tar.gz
+Source0:      http://www.daemon.de/files/mirror/ftp.daemon.de/scip/Scripts/leo-%{version}.tar.gz
 Patch0:       leo.patch
 
 #   build information
