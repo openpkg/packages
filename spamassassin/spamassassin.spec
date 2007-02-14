@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_real 3.1.7
-%define       V_here 3.1.7
-%define       V_sdir 3.1.7
+%define       V_real 3.1.8
+%define       V_here 3.1.8
+%define       V_sdir 3.1.8
 
 #   package information
 Name:         spamassassin
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20061108
+Release:      20070214
 
 #   package options
 %option       with_fsl  yes
@@ -48,7 +48,6 @@ Source0:      http://www.apache.org/dist/spamassassin/source/Mail-SpamAssassin-%
 Source1:      rc.spamassassin
 Source2:      local.cf
 Source3:      fsl.spamassassin
-Patch0:       spamassassin.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,7 +81,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n Mail-SpamAssassin-%{V_sdir}
-    %patch -p0
 
 %build
     #   configure package
