@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20070131
+Release:      20070214
 
 #   package options
 %option       with_fsl       yes
@@ -210,7 +210,7 @@ Conflicts:    exim, sendmail, ssmtp
     case "%{l_platform -t}" in
         *-sunos* ) AUXLIBS="$AUXLIBS -lrt" ;;
     esac
-    %{l_make} %{l_mflags} makefiles \
+    %{l_make} %{l_mflags} -f Makefile.init makefiles \
         CC="%{l_cc}" CCARGS="$CCARGS" AUXLIBS="$AUXLIBS"
 
     #   configure Postfix (hard-core part II)
