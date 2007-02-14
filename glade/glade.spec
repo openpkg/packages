@@ -25,7 +25,7 @@
 #   package version
 %define       V_major 3
 %define       V_minor 1
-%define       V_micro 4
+%define       V_micro 5
 
 #   package information
 Name:         glade
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20061219
+Release:      20070214
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glade%{V_major}/%{V_major}.%{V_minor}/glade%{V_major}-%{version}.tar.bz2
@@ -91,7 +91,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glade/locale
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     ln  $RPM_BUILD_ROOT%{l_prefix}/bin/glade-* \
         $RPM_BUILD_ROOT%{l_prefix}/bin/glade
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
