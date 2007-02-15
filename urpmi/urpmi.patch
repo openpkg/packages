@@ -1,6 +1,6 @@
-Index: URPM-1.57/Makefile.PL
---- URPM-1.57/Makefile.PL.orig	2007-01-15 08:40:29 +0100
-+++ URPM-1.57/Makefile.PL	2007-02-11 19:57:23 +0100
+Index: URPM-1.58/Makefile.PL
+--- URPM-1.58/Makefile.PL.orig	2007-01-15 08:40:29 +0100
++++ URPM-1.58/Makefile.PL	2007-02-11 19:57:23 +0100
 @@ -3,53 +3,20 @@
  
  # where to find the rpm utility
@@ -70,9 +70,9 @@ Index: URPM-1.57/Makefile.PL
      dist	=> { COMPRESS => "bzip2", SUFFIX => ".bz2" },
      realclean	=> { FILES => "t/RPMS/noarch/*" },
  );
-Index: URPM-1.57/URPM.xs
---- URPM-1.57/URPM.xs.orig	2007-01-19 09:39:36 +0100
-+++ URPM-1.57/URPM.xs	2007-02-11 19:57:31 +0100
+Index: URPM-1.58/URPM.xs
+--- URPM-1.58/URPM.xs.orig	2007-01-19 09:39:36 +0100
++++ URPM-1.58/URPM.xs	2007-02-11 19:57:31 +0100
 @@ -22,7 +22,7 @@
  #include <fcntl.h>
  #include <unistd.h>
