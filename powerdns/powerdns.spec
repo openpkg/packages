@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.20
-Release:      20061013
+Release:      20070215
 
 #   package options
 %option       with_fsl   yes
@@ -53,6 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, boost
 PreReq:       OpenPKG, openpkg >= 20060823, boost
+BuildPreReq:  zlib
+PreReq:       zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
