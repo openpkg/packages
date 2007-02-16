@@ -1,7 +1,19 @@
-diff -Naur pdns/backends/bind/bindbackend.cc.orig pdns/backends/bind/bindbackend.cc
---- pdns/backends/bind/bindbackend.cc.orig	2003-08-22 15:33:31.000000000 +0200
-+++ pdns/backends/bind/bindbackend.cc	2003-10-09 18:24:43.000000000 +0200
-@@ -40,9 +40,21 @@
+Index: configure
+--- configure.orig	2006-03-15 19:29:56 +0100
++++ configure	2007-02-16 09:06:21 +0100
+@@ -21663,7 +21663,7 @@
+ 
+ 
+ 
+-modules="gmysql geo"
++modules="geo"
+ 
+ # Check whether --with-modules or --without-modules was given.
+ if test "${with_modules+set}" = set; then
+Index: pdns/backends/bind/bindbackend.cc
+--- pdns/backends/bind/bindbackend.cc.orig	2006-03-15 19:29:38 +0100
++++ pdns/backends/bind/bindbackend.cc	2007-02-16 09:06:21 +0100
+@@ -39,9 +39,21 @@
  #include "misc.hh"
  #include "dynlistener.hh"
  #include "lock.hh"
@@ -23,10 +35,10 @@ diff -Naur pdns/backends/bind/bindbackend.cc.orig pdns/backends/bind/bindbackend
  cmap_t BindBackend::d_qnames;
  map<int,vector<vector<BBResourceRecord>* > > BindBackend::d_zone_id_map;  
  set<string> BindBackend::s_contents;
-diff -Naur pdns/backends/bind/bindbackend2.cc.orig pdns/backends/bind/bindbackend2.cc
---- pdns/backends/bind/bindbackend2.cc.orig	2003-08-22 15:33:31.000000000 +0200
-+++ pdns/backends/bind/bindbackend2.cc	2003-10-09 18:24:11.000000000 +0200
-@@ -42,8 +42,21 @@
+Index: pdns/backends/bind/bindbackend2.cc
+--- pdns/backends/bind/bindbackend2.cc.orig	2006-03-15 19:29:38 +0100
++++ pdns/backends/bind/bindbackend2.cc	2007-02-16 09:06:21 +0100
+@@ -41,8 +41,21 @@
  #include "misc.hh"
  #include "dynlistener.hh"
  #include "lock.hh"
@@ -47,10 +59,10 @@ diff -Naur pdns/backends/bind/bindbackend2.cc.orig pdns/backends/bind/bindbacken
 +
  /** new scheme of things:
      we have zone-id map
-     a zone-id has a vector of DNSResourceRecords */
-diff -Naur pdns/backends/gsql/gsqlbackend.cc.orig pdns/backends/gsql/gsqlbackend.cc
---- pdns/backends/gsql/gsqlbackend.cc.orig	2003-08-22 15:33:31.000000000 +0200
-+++ pdns/backends/gsql/gsqlbackend.cc	2003-10-09 18:25:07.000000000 +0200
+     a zone-id has a vector of DNSResourceRecords 
+Index: pdns/backends/gsql/gsqlbackend.cc
+--- pdns/backends/gsql/gsqlbackend.cc.orig	2006-03-15 19:29:38 +0100
++++ pdns/backends/gsql/gsqlbackend.cc	2007-02-16 09:06:21 +0100
 @@ -19,6 +19,18 @@
  
  #include <sstream>
@@ -70,9 +82,9 @@ diff -Naur pdns/backends/gsql/gsqlbackend.cc.orig pdns/backends/gsql/gsqlbackend
  void GSQLBackend::setNotified(uint32_t domain_id, uint32_t serial)
  {
    char output[1024];
-diff -Naur pdns/randombackend.cc.orig pdns/randombackend.cc
---- pdns/randombackend.cc.orig	2003-08-22 14:57:14.000000000 +0200
-+++ pdns/randombackend.cc	2003-10-09 18:25:23.000000000 +0200
+Index: pdns/randombackend.cc
+--- pdns/randombackend.cc.orig	2006-03-15 19:29:38 +0100
++++ pdns/randombackend.cc	2007-02-16 09:06:21 +0100
 @@ -24,6 +24,18 @@
  #include "ahuexception.hh"
  #include "logger.hh"

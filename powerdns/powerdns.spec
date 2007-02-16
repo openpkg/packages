@@ -33,13 +33,14 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.20
-Release:      20070215
+Release:      20070216
 
 #   package options
-%option       with_fsl   yes
-%option       with_pipe  no
-%option       with_mysql no
-%option       with_pgsql no
+%option       with_fsl    yes
+%option       with_pipe   no
+%option       with_mysql  no
+%option       with_pgsql  no
+%option       with_sqlite no
 
 #   list of sources
 Source0:      http://downloads.powerdns.com/releases/pdns-%{version}.tar.gz
@@ -66,6 +67,10 @@ PreReq:       mysql
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, postgresql::with_cxx = yes
 PreReq:       postgresql, postgresql::with_cxx = yes
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite, sqlite::with_v2 = yes
+PreReq:       sqlite, sqlite::with_v2 = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -115,6 +120,9 @@ Conflicts:    bind, bind8
 %if "%{with_pgsql}" == "yes"
     MODULES="$MODULES gpgsql"
 %endif
+%if "%{with_sqlite}" == "yes"
+    MODULES="$MODULES gsqlite"
+%endif
     MODULES=`echo "$MODULES" | sed 's;^ ;;'`
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
@@ -138,6 +146,14 @@ Conflicts:    bind, bind8
         --with-pgsql-lib=%{l_prefix}/lib \
 %else
         --disable-pgsql \
+%endif
+%if "%{with_sqlite}" == "yes"
+        --enable-sqlite \
+        --with-sqlite=%{l_prefix} \
+        --with-sqlite-includes=%{l_prefix}/include \
+        --with-sqlite-lib=%{l_prefix}/lib \
+%else
+        --disable-sqlite \
 %endif
         --with-modules="$MODULES" \
         --with-dynmodules="" \
