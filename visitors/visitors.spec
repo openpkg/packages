@@ -33,11 +33,12 @@ Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      0.7
-Release:      20070213
+Release:      20070216
 
 #   list of sources
 Source0:      http://www.hping.org/visitors/visitors-%{version}.tar.gz
 Source1:      rc.visitors
+Patch0:       visitors.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n visitors_%{version}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \

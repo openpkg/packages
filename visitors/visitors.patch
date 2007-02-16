@@ -1,0 +1,11 @@
+Index: visitors.c
+--- visitors.c.orig	2006-03-30 17:31:49 +0200
++++ visitors.c	2007-02-16 23:05:21 +0100
+@@ -1435,6 +1435,7 @@
+ 		"MSIE 4", "Explorer 4.x",
+ 		"MSIE 5", "Explorer 5.x",
+ 		"MSIE 6", "Explorer 6.x",
++		"MSIE 7", "Explorer 7.x",
+ 		"MSIE", "Explorer unknown version",
+ 		"Safari", NULL,
+ 		"Konqueror", NULL,
