@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.32
-Release:      20070204
+Release:      20070218
 
 #   list of sources
 Source0:      http://venge.net/monotone/downloads/monotone-%{version}.tar.gz
@@ -45,7 +45,7 @@ Patch0:       monotone.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils
+PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail
 BuildPreReq:  boost, zlib
 PreReq:       boost, zlib
 AutoReq:      no
@@ -102,6 +102,24 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
+    #   create additional directories for server operation
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone \
+        $RPM_BUILD_ROOT%{l_prefix}/var/monotone
+
+    #   install contrib tools
+    %{l_shtool} install -c -m 755 \
+        -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
+        contrib/monotone-import.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-import
+    %{l_shtool} install -c -m 755 \
+        -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
+        contrib/monotone-notify.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-notify
+    %{l_shtool} install -c -m 644 \
+        contrib/monotone.bash_completion \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/monotone.bashrc
+
     #   install setup script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
@@ -116,11 +134,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.monotone} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
-
-    #   create additional directories for server operation
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone \
-        $RPM_BUILD_ROOT%{l_prefix}/var/monotone
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
