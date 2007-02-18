@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_libsyck             0.55
+%define       V_libsyck             20070218
 %define       V_libyaml             0.0.1
 %define       V_perl_yaml           0.62
 %define       V_perl_yaml_syck      0.82
@@ -42,8 +42,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
-Version:      20070126
-Release:      20070126
+Version:      20070218
+Release:      20070218
 
 #   package options
 %option       with_perl   no
@@ -51,7 +51,7 @@ Release:      20070126
 %option       with_ruby   no
 
 #   list of sources
-Source0:      http://rubyforge-files.ruby-forum.com/syck/syck-%{V_libsyck}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/yaml/syck-%{V_libsyck}.tar.gz
 Source1:      http://pyyaml.org/download/libyaml/yaml-%{V_libyaml}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/YAML/YAML-%{V_perl_yaml}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/YAML/YAML-Syck-%{V_perl_yaml_syck}.tar.gz
@@ -92,7 +92,7 @@ AutoReqProv:  no
 %track
     prog yaml:libsyck = {
         version   = %{V_libsyck}
-        url       = http://whytheluckystiff.net/syck/
+        url       = ftp://ftp.openpkg.org/sources/CPY/yaml/
         regex     = syck-(__VER__)\.tar\.gz
     }
     prog yaml:libyaml = {
