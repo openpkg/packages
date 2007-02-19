@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.32
-Release:      20070218
+Release:      20070219
 
 #   list of sources
 Source0:      http://venge.net/monotone/downloads/monotone-%{version}.tar.gz
@@ -110,10 +110,12 @@ AutoReqProv:  no
     #   install contrib tools
     %{l_shtool} install -c -m 755 \
         -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
+        -e 's;\(monotone-import\)\.pl;\1;g' \
         contrib/monotone-import.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-import
     %{l_shtool} install -c -m 755 \
         -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
+        -e 's;\(monotone-notify\)\.pl;\1;g' \
         contrib/monotone-notify.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-notify
     %{l_shtool} install -c -m 644 \
