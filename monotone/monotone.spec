@@ -25,7 +25,7 @@
 #   package information
 Name:         monotone
 Summary:      Distributed Version Control System
-URL:          http://venge.net/monotone/
+URL:          http://monotone.ca/
 Vendor:       Graydon Hoare et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Version:      0.32
 Release:      20070219
 
 #   list of sources
-Source0:      http://venge.net/monotone/downloads/monotone-%{version}.tar.gz
+Source0:      http://monotone.ca/downloads/monotone-%{version}.tar.gz
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
 Patch0:       monotone.patch
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog monotone = {
         version   = %{version}
-        url       = http://venge.net/monotone/
+        url       = http://monotone.ca/
         regex     = monotone-(__VER__)\.tar\.gz
     }
 
