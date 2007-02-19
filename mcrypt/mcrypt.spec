@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      2.6.4
-Release:      20061013
+Version:      2.6.5
+Release:      20070219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libmcrypt, mhash, zlib
-PreReq:       libmcrypt, mhash, zlib
+BuildPreReq:  libmcrypt >= 2.5.8, mhash, zlib
+PreReq:       libmcrypt >= 2.5.8, mhash, zlib
 AutoReq:      no
 AutoReqProv:  no
 
