@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      2.5.7
-Release:      20061013
+Version:      2.5.8
+Release:      20070219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/libmcrypt-%{version}.tar.gz
