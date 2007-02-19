@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Finance
 License:      GPL
-Version:      2.0.3
-Release:      20061225
+Version:      2.0.4
+Release:      20070219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
