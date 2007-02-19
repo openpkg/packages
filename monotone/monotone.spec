@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog monotone = {
         version   = %{version}
-        url       = http://monotone.ca/
+        url       = http://monotone.ca/downloads/
         regex     = monotone-(__VER__)\.tar\.gz
     }
 
