@@ -8,6 +8,8 @@
     openpkg_rc_all="$openpkg_rc_def"
     openpkg_enable="$openpkg_rc_def"
     openpkg_envprio="high"
+    openpkg_reghour="3"
+    openpkg_regrand="1"
 
 %status -o
     openpkg_usable="unknown"
@@ -23,6 +25,16 @@
     rcService openpkg enable yes || exit 0
     #   update UUID information (in background to not slow down boot sequences)
     (nohup @l_prefix@/bin/openpkg uuid update </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
+
+%hourly -u @l_musr@
+    rcService openpkg enable yes || exit 0
+    #   update registry
+    [ $openpkg_reghour -lt 0 -o $openpkg_reghour -ge 24 ] && openpkg_reghour="3"
+    now=`date '+%H'`
+    [ $openpkg_reghour -eq $now ] || exit 0
+    [ $openpkg_regrand -lt 1 -o $openpkg_regrand -ge 04 ] && openpkg_regrand="1"
+    rnd=`expr $RANDOM \* 3600 \* $openpkg_regrand / 32768`
+    (nohup @l_prefix@/lib/openpkg/bash -c "sleep $rnd; @l_prefix@/bin/openpkg register" </dev/null >/dev/null 2>&1 &) >/dev/null 2>&1
 
 %daily -p0
     rcService openpkg enable yes || exit 0

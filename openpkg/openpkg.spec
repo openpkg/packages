@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070207
+%define       V_openpkg  20070221
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -55,10 +55,10 @@
 %define       V_bash     3.2
 %define       V_uuid     1.5.1
 %define       V_config   20060923
-%define       V_registry 1.0.1
+%define       V_registry 1.1.0
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8d
-%define       V_tools    1.3.2
+%define       V_tools    1.4.0
 %define       V_exec     2.0.0-C
 
 #   package information
@@ -1165,6 +1165,7 @@ Provides:     OpenPKG
 
     #   install OpenPKG Tool Chain command subset
     ( cd openpkg-tools-%{V_tools}
+      cp cmd/curl.sh $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/curl.sh
       cp cmd/build.pl $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.pl
       chmod 644 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.pl
       cp cmd/build.8 $RPM_BUILD_ROOT%{l_prefix}/libexec/openpkg/build.8
@@ -1291,6 +1292,7 @@ Provides:     OpenPKG
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.func
     mkdir $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     sed -e "s:@l_prefix@:%{l_prefix}:g" \
+        -e "s:@l_musr@:%{l_musr}:g" \
         <`SOURCE rc.openpkg` \
         >$RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/rc.openpkg
@@ -1318,11 +1320,16 @@ Provides:     OpenPKG
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/uuid
 
     #   install registry configuration files (ghost)
+    (
+        echo "REGISTRY_USER=\"$reg_user\""
+        echo "REGISTRY_LINK=\"$reg_link\""
+    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.conf
     touch \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.prep \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.tran \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.util
     chmod 644 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.prep \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.tran \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.util
@@ -1394,6 +1401,7 @@ Provides:     OpenPKG
     %config %{l_prefix}/etc/openpkg/platform
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
+    %config %{l_prefix}/etc/openpkg/register.conf
     %ghost %{l_prefix}/etc/openpkg/register.prep
     %ghost %{l_prefix}/etc/openpkg/register.tran
     %ghost %{l_prefix}/etc/openpkg/register.util
@@ -1490,6 +1498,7 @@ Provides:     OpenPKG
     %{l_prefix}/libexec/openpkg/uuid
     %{l_prefix}/libexec/openpkg/uuid.8
     %{l_prefix}/libexec/openpkg/man
+    %{l_prefix}/libexec/openpkg/curl.sh
     %{l_prefix}/libexec/openpkg/build.pl
     %{l_prefix}/libexec/openpkg/build.8
     %{l_prefix}/libexec/openpkg/install
@@ -2410,8 +2419,8 @@ Provides:     OpenPKG
     fi
     chown %{l_musr}:%{l_mgrp} %{l_prefix}/lib/openpkg/fallback >/dev/null 2>&1 || true
 
-    #   display license information of "openpkg" executable in case the
-    #   OpenPKG Community version (staying under an OSS license) is NOT used.
+    #   check for "openpkg" executable from the OpenPKG Community series
+    #   print license if not OSS, otherwise register with openpkg.org
     community_version=`%{l_prefix}/bin/openpkg --license 2>/dev/null | \
         sed -e 'q' | egrep '[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*-C'`
     if [ ".$community_version" = . ]; then
@@ -2422,6 +2431,8 @@ Provides:     OpenPKG
           echo ""
           %{l_prefix}/bin/openpkg --license | sed -e '1d'
         ) | %{l_prefix}/lib/openpkg/rpmtool msg -b -t notice
+    else
+        %{l_prefix}/bin/openpkg register </dev/null >/dev/null 2>&1 || true
     fi
 
 %preun

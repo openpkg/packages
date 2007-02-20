@@ -57,6 +57,7 @@ muid=''; mgid=''
 ruid=''; rgid=''
 nuid=''; ngid=''
 use_tar=''; use_make=''; use_cc=''; use_ar=''; use_ld=''; use_strip=''
+reg_user=''; reg_link=''
 bs=0
 
 #   parse command line options
@@ -95,6 +96,8 @@ do
         --use_ar=*           ) use_ar=$arg    ;;
         --use_ld=*           ) use_ld=$arg    ;;
         --use_strip=*        ) use_strip=$arg ;;
+        --reg_user=*         ) reg_user=$arg ;;
+        --reg_link=*         ) reg_link=$arg ;;
         -bs | -s             ) bs=1        ;;
         *                    ) help=1      ;;
     esac
@@ -110,6 +113,7 @@ if [ ".$help" = .1 ]; then
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
     echo "       [--use_tar=<tar>] [--use_make=<make>] [--use_cc=<cc>]" 2>&1
     echo "       [--use_ar=<ar>] [--use_ld=<ld>] [--use_strip=<strip>]" 2>&1
+    echo "       [--reg_user=<user>] [--reg_link=<token>]" 2>&1
     echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
@@ -286,6 +290,8 @@ cp /dev/null $prolog
   echo "use_ar=$use_ar"
   echo "use_ld=$use_ld"
   echo "use_strip=$use_strip"
+  echo "reg_user=$reg_user"
+  echo "reg_link=$reg_link"
   grep '%define' $spec | \
   sed \
     -e 's:^%define *\([^ ]*\) *\(.*\):\1="\2":'
