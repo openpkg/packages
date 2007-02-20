@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      3.3.7
-Release:      20061020
+Version:      3.3.8
+Release:      20070220
 
 #   package options
 %option       with_threads  yes
@@ -42,7 +42,7 @@ Release:      20061020
 %option       with_tools    no
 
 #   list of sources
-Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.bz2
+Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.gz
 Patch0:       qt.patch
 
 #   build information
@@ -78,7 +78,7 @@ AutoReqProv:  no
     prog qt = {
         version   = %{version}
         url       = ftp://ftp.trolltech.com/pub/qt/source/
-        regex     = qt-x11-free-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = qt-x11-free-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
 %prep
