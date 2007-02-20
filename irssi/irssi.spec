@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_dist   0.8.10a
-%define       V_subdir 0.8.10
+%define       V_opkg   0.8.11rc1
+%define       V_dist   0.8.11-rc1
+%define       V_subdir 0.8.11-rc1
 
 #   package information
 Name:         irssi
@@ -36,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
-Version:      %{V_dist}
-Release:      20061013
+Version:      %{V_opkg}
+Release:      20070220
 
 #   package options
 %option       with_perl  yes
@@ -80,6 +81,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/irssi \
         --with-ncurses=%{l_prefix} \
         --with-glib-prefix=%{l_prefix} \
