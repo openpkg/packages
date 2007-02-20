@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      %{V_here}
-Release:      20070105
+Release:      20070220
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -50,10 +50,10 @@ Patch0:       freeradius.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, libtool, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  make, gcc, perl, openssl, openldap, gdbm
-PreReq:       make, gcc, perl, openssl, openldap, gdbm
+BuildPreReq:  perl, openssl, openldap, gdbm
+PreReq:       perl, openssl, openldap, gdbm
 AutoReq:      no
 AutoReqProv:  no
 
