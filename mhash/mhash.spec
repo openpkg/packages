@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      0.9.8
-Release:      20070219
+Version:      0.9.8.1
+Release:      20070221
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
