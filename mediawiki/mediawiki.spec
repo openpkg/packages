@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.9.2
-Release:      20070206
+Version:      1.9.3
+Release:      20070221
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wikipedia/mediawiki-%{version}.tar.gz
