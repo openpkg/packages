@@ -2,6 +2,8 @@
 2007
 ====
 
+20070221 autoregister for community series; always reregister
+20070221 backout capability to seed registry user/link information to avoid register.conf file conflict
 20070221 upgrade to openpkg-tools 1.4.0 ("openpkg curl"), upgrade to openpkg-registry 1.1.0 (autoregister)
 20070207 upgrade to openpkg-tools 1.3.2
 20070206 upgrade to GNU gzip 1.3.11

@@ -1320,11 +1320,8 @@ Provides:     OpenPKG
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/uuid
 
     #   install registry configuration files (ghost)
-    (
-        echo "REGISTRY_USER=\"$reg_user\""
-        echo "REGISTRY_LINK=\"$reg_link\""
-    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.conf
     touch \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.conf \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.prep \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.tran \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openpkg/register.util
@@ -1401,7 +1398,7 @@ Provides:     OpenPKG
     %config %{l_prefix}/etc/openpkg/platform
     %config %{l_prefix}/etc/openpkg/rpmmacros
     %config %{l_prefix}/etc/openpkg/rpmrc
-    %config %{l_prefix}/etc/openpkg/register.conf
+    %ghost %{l_prefix}/etc/openpkg/register.conf
     %ghost %{l_prefix}/etc/openpkg/register.prep
     %ghost %{l_prefix}/etc/openpkg/register.tran
     %ghost %{l_prefix}/etc/openpkg/register.util
