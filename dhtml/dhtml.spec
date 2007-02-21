@@ -55,7 +55,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-07-12
-%define       V_yui                      0.12.2
+%define       V_yui                      2.2.0
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     P1_4_12-14
@@ -90,7 +90,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20070213
+Release:      20070221
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -457,10 +457,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/unzip -q -x %{SOURCE6}
     %{l_prefix}/bin/unzip -q -x %{SOURCE9}
     %{l_prefix}/bin/unzip -q -x %{SOURCE30}
-    ( mkdir yui
-      cd yui
-      %{l_prefix}/bin/unzip -q -x %{SOURCE31}
-    ) || exit $?
+    %{l_prefix}/bin/unzip -q -x %{SOURCE31}
     %{l_prefix}/bin/unzip -q -x %{SOURCE32}
     %setup -q -T -D -a 33
     %{l_prefix}/bin/unzip -q -x %{SOURCE34}
