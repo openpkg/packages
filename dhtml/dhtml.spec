@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dhtml                    20070207
+%define       V_dhtml                    20070221
 %define       V_prototype                1.5.0
 %define       V_rico                     1.1.2
 %define       V_rico_prototype           1.4
