@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dist   2.7.9c
+%define       V_dist   2.7.9d
 %define       V_subdir 2.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20070211
+Release:      20070222
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
