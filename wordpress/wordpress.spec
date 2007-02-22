@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_wordpress            2.1
+%define       V_wordpress            2.1.1
 %define       V_plugin_simpletagging 1-5
 %define       V_plugin_dbmanager     210
 %define       V_plugin_pagenavi      210
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      2.1
-Release:      20070217
+Release:      20070222
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/wordpress/wordpress-%{V_wordpress}.tar.gz
@@ -220,7 +220,7 @@ AutoReqProv:  no
     cp -rp ban/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ban/
     cp -rp af-extended-live-archive/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ban/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/wordpress/wp-content/plugins/ela/
 
     #   create additional uploads directory
     %{l_shtool} mkdir -f -p -m 755 \
