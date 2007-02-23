@@ -1,6 +1,6 @@
-Index: libdbi-0.8.1/configure
---- libdbi-0.8.1/configure.orig	2005-09-28 21:01:35 +0200
-+++ libdbi-0.8.1/configure	2005-10-11 08:43:10 +0200
+Index: libdbi-0.8.2/configure
+--- libdbi-0.8.2/configure.orig	2005-09-28 21:01:35 +0200
++++ libdbi-0.8.2/configure	2005-10-11 08:43:10 +0200
 @@ -19221,41 +19221,6 @@
  
  
@@ -43,9 +43,9 @@ Index: libdbi-0.8.1/configure
  
  
  
-Index: libdbi-drivers-0.8.1/configure
---- libdbi-drivers-0.8.1/configure.orig	2005-09-20 20:45:26 +0200
-+++ libdbi-drivers-0.8.1/configure	2005-10-11 08:42:04 +0200
+Index: libdbi-drivers-0.8.2-1/configure
+--- libdbi-drivers-0.8.2-1/configure.orig	2005-09-20 20:45:26 +0200
++++ libdbi-drivers-0.8.2-1/configure	2005-10-11 08:42:04 +0200
 @@ -19247,42 +19247,6 @@
  
  

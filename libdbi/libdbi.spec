@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dbi         0.8.1
-%define       V_dbi_drivers 0.8.1a
+%define       V_dbi         0.8.2
+%define       V_dbi_drivers 0.8.2-1
 
 #   package information
 Name:         libdbi
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20061014
+Release:      20070223
 
 #   package options
 %option       with_sqlite  yes
@@ -155,7 +155,7 @@ AutoReqProv:  no
     ) || exit $?
     ( cd libdbi-drivers-*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-drivers-*/*.pdf \
+      mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-drivers/*.pdf \
          $RPM_BUILD_ROOT%{l_prefix}/share/libdbi/
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
