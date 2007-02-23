@@ -77,7 +77,7 @@
 %define       V_jquery_array             20070207
 %define       V_jquery_easing            1.1
 %define       V_excanvas                 20070207
-%define       V_oat                      2.1
+%define       V_oat                      2.2
 
 #   package information
 Name:         dhtml
