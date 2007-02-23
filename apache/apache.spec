@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070208
+Release:      20070223
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -783,11 +783,11 @@ AutoReqProv:  no
 %if "%{with_mod_php_calendar}" == "yes"
           --enable-calendar \
 %endif
+          --without-sqlite \
 %if "%{with_mod_php_sqlite}" == "yes"
-          --with-sqlite=%{l_prefix} \
           --with-pdo-sqlite=%{l_prefix} \
 %else
-          --without-sqlite \
+          --without-pdo-sqlite \
 %endif
 %if "%{with_mod_php_mssql}" == "yes"
           --with-mssql=%{l_prefix} \

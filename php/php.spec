@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070208
+Release:      20070223
 
 #   package options
 %option       with_suhosin              no
@@ -340,11 +340,11 @@ AutoReqProv:  no
 %if "%{with_calendar}" == "yes"
         --enable-calendar \
 %endif
+        --without-sqlite \
 %if "%{with_sqlite}" == "yes"
-        --with-sqlite=%{l_prefix} \
         --with-pdo-sqlite=%{l_prefix} \
 %else
-        --without-sqlite \
+        --without-pdo-sqlite \
 %endif
 %if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
