@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dhtml                    20070221
+%define       V_dhtml                    20070223
 %define       V_prototype                1.5.0
 %define       V_rico                     1.1.2
 %define       V_rico_prototype           1.4
@@ -55,7 +55,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-07-12
-%define       V_yui                      2.2.0
+%define       V_yui                      2.2.0a
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     P1_4_12-14
@@ -90,7 +90,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20070221
+Release:      20070223
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
