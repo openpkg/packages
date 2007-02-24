@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
-Version:      1.8.0
-Release:      20061216
+Version:      1.8.2
+Release:      20070224
 
 #   list of sources
 Source0:      http://mediaproxy.ag-projects.com/mediaproxy-%{version}.tar.gz
