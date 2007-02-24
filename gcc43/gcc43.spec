@@ -23,11 +23,12 @@
 ##
 
 #   FIXME: rse: unconditionally requires gmp/mpfr!?
+#   FIXME: rse: with_cxx still broken
 
 #   package version
 %define       V_full         4.3
 %define       V_comp         43
-%define       V_snap         20070126
+%define       V_snap         20070223
 
 #   package information
 Name:         gcc43
@@ -40,14 +41,14 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20070127
+Release:      20070224
 
 #   package options
-%option       with_cxx       yes
+%option       with_cxx       no
 %option       with_objc      no
 %option       with_java      no
 %option       with_fortran   no
-%option       with_optimize  no
+%option       with_optimize  yes
 %option       with_profile   no
 %option       with_binutils  yes
 %option       with_threads   yes
