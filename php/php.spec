@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070223
+Release:      20070224
 
 #   package options
 %option       with_suhosin              no
@@ -291,7 +291,10 @@ AutoReqProv:  no
 
 %build
     #   configure package
-    cflags="%{l_cflags -O}"
+    case "%{l_platform -t}" in
+        *-sunos5.10 ) cflags="%{l_cflags}"    ;;
+        *           ) cflags="%{l_cflags -O}" ;;
+    esac
     cppflags="%{l_cppflags}"
     ldflags="%{l_ldflags}"
     libs=""
