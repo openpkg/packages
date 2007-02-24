@@ -38,9 +38,9 @@ Index: git-1.5.0.1/Makefile
  	endif
  	PROGRAMS += git-http-fetch$X
  	curl_check := $(shell (echo 070908; curl-config --vernum) | sort -r | sed -ne 2p)
-Index: stgit-0.12/setup.py
---- stgit-0.12/setup.py.orig	2007-01-25 23:49:37 +0100
-+++ stgit-0.12/setup.py	2007-02-18 19:43:17 +0100
+Index: stgit-0.12.1/setup.py
+--- stgit-0.12.1/setup.py.orig	2007-01-25 23:49:37 +0100
++++ stgit-0.12.1/setup.py	2007-02-18 19:43:17 +0100
 @@ -15,10 +15,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -56,9 +56,9 @@ Index: stgit-0.12/setup.py
                                               'contrib/stgbashprompt.sh',
                                               'contrib/stgit-completion.bash']),
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
-Index: stgit-0.12/stg
---- stgit-0.12/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.12/stg	2007-02-18 19:43:39 +0100
+Index: stgit-0.12.1/stg
+--- stgit-0.12.1/stg.orig	2006-04-07 23:38:54 +0200
++++ stgit-0.12.1/stg	2007-02-18 19:43:39 +0100
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
