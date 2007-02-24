@@ -733,12 +733,17 @@ AutoReqProv:  no
       LDFLAGS="%{l_cflags} -g %{l_ldflags}"; export LDFLAGS
 %else
       case "%{l_platform -t}" in
-          *-sunos5.10 ) CFLAGS="%{l_cflags} %{l_cppflags}"    ;;
-          *           ) CFLAGS="%{l_cflags -O} %{l_cppflags}" ;;
+          *-sunos5.10 )
+              CFLAGS="%{l_cflags} %{l_cppflags}"; export CFLAGS
+              CPPFLAGS="%{l_cflags} %{l_cppflags}"; export CPPFLAGS
+              LDFLAGS="%{l_cflags} %{l_ldflags}"; export LDFLAGS
+              ;;
+          * )
+              CFLAGS="%{l_cflags -O} %{l_cppflags}"; export CFLAGS
+              CPPFLAGS="%{l_cflags -O} %{l_cppflags}"; export CPPFLAGS
+              LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
+              ;;
       esac
-      export CFLAGS
-      CPPFLAGS="%{l_cflags -O} %{l_cppflags}"; export CPPFLAGS
-      LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
 %endif
       LIBS=""; export LIBS
 %if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
