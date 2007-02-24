@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.32
-Release:      20070219
+Release:      20070224
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/monotone-%{version}.tar.gz
@@ -64,6 +64,8 @@ AutoReqProv:  no
     prog monotone = {
         version   = %{version}
         url       = http://monotone.ca/downloads/
+        regex     = (\d+\.\d+)/
+        url       = http://monotone.ca/downloads/__NEWVER__/
         regex     = monotone-(__VER__)\.tar\.gz
     }
 

@@ -25,7 +25,7 @@
 #   package information
 Name:         smokeping
 Summary:      Latency Logging and Graphing System
-URL:          http://people.ee.ethz.ch/~oetiker/webtools/smokeping/
+URL:          http://oss.oetiker.ch/smokeping/
 Vendor:       Tobias Oetiker
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      2.0.9
-Release:      20061022
+Release:      20070224
 
 #   list of sources
-Source0:      http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/smokeping-%{version}.tar.gz
+Source0:      http://oss.oetiker.ch/smokeping/pub/smokeping-%{version}.tar.gz
 Source1:      smokeping.conf
 Source2:      smokeping.html
 Source3:      rc.smokeping
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog smokeping = {
         version   = %{version}
-        url       = http://people.ee.ethz.ch/~oetiker/webtools/smokeping/pub/
+        url       = http://oss.oetiker.ch/smokeping/pub/
         regex     = smokeping-(__VER__)\.tar\.gz
     }
 
