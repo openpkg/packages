@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070223
+Release:      20070224
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -732,7 +732,11 @@ AutoReqProv:  no
       CPPFLAGS="%{l_cflags} -g %{l_cppflags}"; export CPPFLAGS
       LDFLAGS="%{l_cflags} -g %{l_ldflags}"; export LDFLAGS
 %else
-      CFLAGS="%{l_cflags -O} %{l_cppflags}"; export CFLAGS
+      case "%{l_platform -t}" in
+          *-sunos5.10 ) CFLAGS="%{l_cflags} %{l_cppflags}"    ;;
+          *           ) CFLAGS="%{l_cflags -O} %{l_cppflags}" ;;
+      esac
+      export CFLAGS
       CPPFLAGS="%{l_cflags -O} %{l_cppflags}"; export CPPFLAGS
       LDFLAGS="%{l_cflags -O} %{l_ldflags}"; export LDFLAGS
 %endif
