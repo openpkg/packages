@@ -102,6 +102,20 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+    if [ $1 -eq 1 ]; then
+        #   display final hints on initial installation
+        ( echo "To complete this installation of Bitflu, please start Bitflu,"
+          echo "connect to its Telnet interface, login with the default"
+          echo "user \"openpkg\" and password \"openpkg\" and change the"
+          echo "password to custom password \"<password>\":"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc bitflu start"
+          echo "    \$ telnet 127.0.0.1 4001"
+          echo "    # Username: openpkg"
+          echo "    # Password: openpkg"
+          echo "    # user password openpkg openpkg <password>"
+          echo "    # config save"
+        ) | %{l_rpmtool} msg -b -t notice
+    fi
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} bitflu status 2>/dev/null`
