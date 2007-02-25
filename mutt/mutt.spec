@@ -118,7 +118,7 @@ AutoReqProv:  no
     }
     prog mutt:patch_sidebar = {
         version   = %{V_mutt_patches_sidebar}
-        url       = http://lunar-linux.org/~tchan/mutt/
+        url       = http://lunar-linux.org/index.php?page=mutt-sidebar
         regex     = patch-(__VER__\.sidebar\.__VER__)\.txt
     }
 
