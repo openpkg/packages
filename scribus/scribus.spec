@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      1.3.3.7
-Release:      20070110
+Version:      1.3.3.8
+Release:      20070225
 
 #   list of sources
 Source0:      http://www.scribus.net/downloads/%{version}/scribus-%{version}.tar.bz2
