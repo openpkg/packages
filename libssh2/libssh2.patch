@@ -10,9 +10,9 @@ Index: libssh2-0.14/Makefile.in
  INSTALL = @INSTALL@
  VERSION=@PACKAGE_VERSION@
  DISTLIB=libssh2-$(VERSION)
-Index: Net-SSH2-0.09/Makefile.PL
---- Net-SSH2-0.09/Makefile.PL.orig	2005-11-19 19:03:08 +0100
-+++ Net-SSH2-0.09/Makefile.PL	2006-06-24 21:50:09 +0200
+Index: Net-SSH2-0.10/Makefile.PL
+--- Net-SSH2-0.10/Makefile.PL.orig	2005-11-19 19:03:08 +0100
++++ Net-SSH2-0.10/Makefile.PL	2006-06-24 21:50:09 +0200
 @@ -10,8 +10,8 @@
  my @define = $win32 ? (DEFINE => '-DLIBSSH2_WIN32') : ();
  
