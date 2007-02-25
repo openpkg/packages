@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.7.3
-Release:      20061013
+Version:      1.8.0
+Release:      20070225
 
 #   list of sources
 Source0:      http://mozplugger.mozdev.org/files/mozplugger-%{version}.tar.gz
@@ -77,7 +77,6 @@ AutoReqProv:  no
         * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
     esac
     %{l_make} %{l_mflags} $platform
-    %{l_bzip2} -d mozplugger.7.bz2
 
 %install
     rm -rf $RPM_BUILD_ROOT
