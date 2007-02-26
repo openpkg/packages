@@ -2,6 +2,7 @@
 2007
 ====
 
+20070226 upgrade to openpkg-tools 1.4.2 (download from URLs (including "file://"), direct access absolut path names (identified by leading "/") 
 20070223 upgrade to OpenSSL 0.9.8e
 20070222 upgrade to openpkg-tools 1.4.1 (avoid "openpkg curl" to emit confusing "error trying read config" messages)
 
