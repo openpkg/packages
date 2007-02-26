@@ -24,7 +24,7 @@
 
 #   package information
 Name:         gpa
-Summary:      GNU Pricacy Assistant
+Summary:      GNU Privacy Assistant
 URL:          http://www.gnupg.org/gpa.html
 Vendor:       Miguel Coca et al.
 Packager:     OpenPKG Foundation e.V.
@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      0.7.3
-Release:      20061114
+Version:      0.7.5
+Release:      20070226
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gpa/gpa-%{version}.tar.bz2
@@ -63,10 +63,6 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_shtool} subst \
-        -e 's;gpgme_config_args="[^"]*";gpgme_config_args="";' \
-        -e 's;LIBS="$LIBS $GPGME_LIBS";LIBS="$GPGME_LIBS $LIBS";' \
-        configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
