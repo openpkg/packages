@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.34
-Release:      20070207
+Release:      20070227
 
 #   package options
 %option       with_xpm         no
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog gd = {
         version   = %{version}
         url       = http://www.libgd.org/releases/
-        regex     = gd-(__VER__)\.tar\.gz
+        regex     = gd-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
