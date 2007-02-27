@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      2.0b14
+Version:      2.0b15
 Release:      20070227
 
 #   list of sources
