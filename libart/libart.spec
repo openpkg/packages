@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_major  2.3
-%define       V_minor  17
+%define       V_minor  18
 
 #   package information
 Name:         libart
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20070227
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
@@ -70,12 +70,16 @@ AutoReqProv:  no
     %setup -q -n libart_lgpl-%{version}
     %{l_shtool} subst \
         -e 's;art_lgpl_2;art_lgpl;g' \
+        -e 's;libart-2\.0\.pc;XXX;g' \
         -e 's;libart-2\.0;libart;g' \
+        -e 's;XXX;libart-2.0.pc;g' \
         libart-2.0.pc.in \
         libart-config.in
     %{l_shtool} subst \
         -e 's;libart_lgpl_2;libart_lgpl;g' \
+        -e 's;libart-2\.0\.pc;XXX;g' \
         -e 's;/libart-2\.0;/libart;g' \
+        -e 's;XXX;libart-2.0.pc;g' \
         configure \
         Makefile.in
     %{l_shtool} subst \
