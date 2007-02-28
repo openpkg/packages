@@ -26,6 +26,7 @@
 %define       V_git       1.5.0.2
 %define       V_cogito    0.18.2
 %define       V_stgit     0.12.1
+%define       V_guilt     0.20
 
 #   package information
 Name:         git
@@ -38,12 +39,13 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20070227
+Release:      20070228
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
 Source1:      http://www.kernel.org/pub/software/scm/cogito/cogito-%{V_cogito}.tar.gz
 Source2:      http://homepage.ntlworld.com/cmarinas/stgit/stgit-%{V_stgit}.tar.gz
+Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%{V_guilt}.tar.gz
 Patch0:       git.patch
 
 #   build information
@@ -65,7 +67,7 @@ AutoReqProv:  no
     server.
 
     This package contains both the low-level GIT core components and the
-    high-level GIT frontends Cogito and StGIT.
+    high-level GIT frontends Cogito, StGIT and Guilt.
 
 %track
     prog git:git = {
@@ -83,11 +85,17 @@ AutoReqProv:  no
         url       = http://homepage.ntlworld.com/cmarinas/stgit/
         regex     = stgit-(__VER__)\.tar\.gz
     }
+    prog git:guilt = {
+        version   = %{V_guilt}
+        url       = http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/
+        regex     = guilt-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
+    %setup -q -T -D -a 3
     %patch -p0
 
 %build
@@ -122,6 +130,13 @@ AutoReqProv:  no
     ( cd cogito-%{V_cogito}
       %{l_make} %{l_mflags} \
           prefix=%{l_prefix}
+    ) || exit $?
+
+    #   install Guilt add-on
+    ( cd guilt-%{V_guilt}
+      %{l_shtool} subst \
+         -e 's;/bin/bash;%{l_prefix}/bin/bash;g' \
+         guilt*
     ) || exit $?
 
 %install
@@ -172,6 +187,12 @@ AutoReqProv:  no
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix} \
           --install-lib=%{l_prefix}/lib/git
+    ) || exit $?
+
+    #   install Guilt add-on
+    ( cd guilt-%{V_guilt}
+      %{l_make} %{l_mflags} install \
+          PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
 
     #   strip down installation
