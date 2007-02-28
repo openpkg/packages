@@ -63,7 +63,7 @@
 %define       V_mochikit                 1.3.1
 %define       V_ffjs                     1.1
 %define       V_dwt                      0.2
-%define       V_jquery                   1.1.1
+%define       V_jquery                   1.1.2
 %define       V_jquery_interface         1.2
 %define       V_jquery_form              1.0.3
 %define       V_jquery_dimensions        20070206
@@ -90,7 +90,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      %{V_dhtml}
-Release:      20070223
+Release:      20070228
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
