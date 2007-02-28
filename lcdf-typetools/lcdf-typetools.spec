@@ -26,7 +26,7 @@
 %define       V_typetools   2.60
 %define       V_t1utils     1.32
 %define       V_autofont    0.94
-%define       V_fontools    20060901
+%define       V_fontools    20070228
 
 #   package information
 Name:         lcdf-typetools
