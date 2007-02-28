@@ -24,8 +24,8 @@
 
 #   package version
 %define       V_glib_major   2.12
-%define       V_pango_major  1.14
-%define       V_pango_minor  10
+%define       V_pango_major  1.16
+%define       V_pango_minor  0
 
 #   package information
 Name:         pango
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20070130
+Release:      20070228
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/pango/%{V_pango_major}/pango-%{version}.tar.bz2
@@ -121,6 +121,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pango/doc
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/pango >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/pango/*' \
