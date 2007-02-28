@@ -66,7 +66,7 @@
 %define       V_jquery                   1.1.2
 %define       V_jquery_interface         1.2
 %define       V_jquery_form              1.0.3
-%define       V_jquery_dimensions        20070206
+%define       V_jquery_dimensions        20070228
 %define       V_jquery_metadata          20070206
 %define       V_jquery_highlightfade     0.7
 %define       V_jquery_shortkeys         20070207
