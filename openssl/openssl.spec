@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSL
 License:      BSD-style
-Version:      0.9.8d
-Release:      20070227
+Version:      0.9.8e
+Release:      20070228
 
 #   package options
 %option       with_zlib     no
@@ -68,7 +68,6 @@ AutoReqProv:  no
 
 %track
     prog openssl = {
-        comment   = "rse: 0.9.8e causes OpenSSH SSH1 connections to fail"
         version   = %{version}
         url       = ftp://ftp.openssl.org/source/
         regex     = openssl-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz

@@ -29,3 +29,16 @@ Index: doc/crypto/des_modes.pod
 +des_modes - the variants of DES and other crypto algorithms of OpenSSL
  
  =head1 DESCRIPTION
+
+Index: crypto/evp/evp_lib.c
+--- crypto/evp/evp_lib.c.orig	2006-11-29 21:47:13 +0100
++++ crypto/evp/evp_lib.c	2007-02-28 17:19:31 +0100
+@@ -225,7 +225,7 @@
+ 
+ int EVP_CIPHER_CTX_key_length(const EVP_CIPHER_CTX *ctx)
+ 	{
+-	return ctx->cipher->key_len;
++	return ctx->key_len;
+ 	}
+ 
+ int EVP_CIPHER_nid(const EVP_CIPHER *cipher)
