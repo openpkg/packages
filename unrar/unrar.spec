@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      3.7.3
-Release:      20070202
+Version:      3.7.4
+Release:      20070301
 
 #   list of sources
 Source0:      http://files.rarlab.com/rar/unrarsrc-%{version}.tar.gz
