@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.2.11
-Release:      20061013
+Version:      1.0.0
+Release:      20070301
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
