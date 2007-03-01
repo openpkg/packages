@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MPL
 Version:      4.6.5
-Release:      20070123
+Release:      20070301
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
@@ -70,9 +70,7 @@ AutoReqProv:  no
 %build
     cd mozilla/nsprpub
     CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-debug
