@@ -67,7 +67,8 @@ AutoReqProv:  no
 
 %build
     %{l_make} %{l_mflags} \
-        data_dir=%{l_prefix}/share/highlight/
+        data_dir=%{l_prefix}/share/highlight/ \
+        conf_dir=%{l_prefix}/etc/highlight/
 
 %install
     rm -rf $RPM_BUILD_ROOT
