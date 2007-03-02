@@ -95,9 +95,9 @@ Index: DBD-SQLite-1.13/dbdimp.h
  
  /* 30 second timeout by default */
  #define SQL_TIMEOUT 30000
-Index: DBD-mysql-4.001/dbdimp.h
---- DBD-mysql-4.001/dbdimp.h.orig	2007-01-06 20:00:08 +0100
-+++ DBD-mysql-4.001/dbdimp.h	2007-01-08 19:32:01 +0100
+Index: DBD-mysql-4.002/dbdimp.h
+--- DBD-mysql-4.002/dbdimp.h.orig	2007-01-06 20:00:08 +0100
++++ DBD-mysql-4.002/dbdimp.h	2007-01-08 19:32:01 +0100
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
