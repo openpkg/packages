@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070223
+Release:      20070302
 
 #   package options
 %option       with_server       yes
@@ -156,6 +156,7 @@ AutoReqProv:  no
         transform = "s/^(\\d+)\/slony1-(\d+\.\d+\.\d+)$/$2.$1/; $_"
     }
     prog postgresql:pgcluster = {
+        comment   = "cs: 1.7.0rc5.1297 does not cleanly apply on 8.2.3"
         version   = %{V_pgcluster}.%{V_pgcluster_dir}
         url       = http://pgfoundry.org/frs/?group_id=1000072
         regex     = /(\d+/pgcluster-__VER__)-patch\.tar\.gz
