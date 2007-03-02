@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      4.1
-Release:      20070227
+Version:      4.1.1
+Release:      20070302
 
 #   list of sources
 Source0:      http://billposer.org/Software/Downloads/uni2ascii-%{version}.tar.gz
-Patch0:       uni2ascii.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     ( echo "ac_cv_header_libintl_h=no"
