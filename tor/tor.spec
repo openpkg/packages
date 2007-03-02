@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist  0.1.2.8-beta
-%define       V_opkg  0.1.2.8b
+%define       V_dist  0.1.2.9-rc
+%define       V_opkg  0.1.2.9rc
 
 #   package information
 Name:         tor
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20070228
+Release:      20070302
 
 #   list of sources
 Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
