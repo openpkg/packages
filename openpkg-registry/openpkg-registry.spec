@@ -29,7 +29,7 @@ URL:          http://www.openpkg.org/
 Vendor:       OpenPKG
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Bootstrapping
 License:      BSD-style
 Version:      1.1.1
