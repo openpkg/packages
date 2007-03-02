@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Bootstrapping
 License:      MIT
-Version:      1.4.3
+Version:      1.4.4
 Release:      20070302
 
 #   package options
