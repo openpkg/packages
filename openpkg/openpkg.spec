@@ -58,7 +58,7 @@
 %define       V_registry 1.1.0
 %define       V_perl     5.8.8
 %define       V_openssl  0.9.8e
-%define       V_tools    1.4.3
+%define       V_tools    1.4.4
 %define       V_exec     2.0.0-C
 
 #   package information
