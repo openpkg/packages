@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_urpmi               4.9.15
-%define       V_urpmi_rpm           4.9.15-2mdv2007.1
+%define       V_urpmi               4.9.16
+%define       V_urpmi_rpm           4.9.16-1mdv2007.1
 %define       V_urpm                1.59
 %define       V_urpm_rpm            1.59-1mdv2007.1
 %define       V_mdv_distribconf     3.07
