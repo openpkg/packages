@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Libraries
 License:      MIT-style
-Version:      1.6.1
-Release:      20061013
+Version:      1.7.0
+Release:      20070302
 
 #   package options
 %option       with_fsl_debuglogcode   no
