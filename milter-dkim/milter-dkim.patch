@@ -1,7 +1,16 @@
 Index: dkim-filter/dkim-filter.c
---- dkim-filter/dkim-filter.c.orig	2006-09-12 23:46:30 +0200
-+++ dkim-filter/dkim-filter.c	2006-12-30 22:15:17 +0100
-@@ -2308,6 +2308,13 @@
+--- dkim-filter/dkim-filter.c.orig	2007-03-01 22:16:43 +0100
++++ dkim-filter/dkim-filter.c	2007-03-02 10:24:31 +0100
+@@ -62,7 +62,7 @@
+ 
+ /* libmilter includes */
+ #ifndef DEBUG
+-#include "libmilter/mfapi.h"
++#include "milter/mfapi.h"
+ #endif /* !DEBUG */
+ 
+ /* libdkim includes */
+@@ -2407,6 +2407,13 @@
  		}
  	}
  

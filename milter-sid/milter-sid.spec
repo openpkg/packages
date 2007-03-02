@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      0.2.14
-Release:      20061231
+Release:      20070302
 
 #   package options
 %option       with_fsl  yes
@@ -42,6 +42,7 @@ Release:      20061231
 Source0:      http://switch.dl.sourceforge.net/sid-milter/sid-milter-%{version}.tar.gz
 Source1:      rc.milter-sid
 Source2:      fsl.milter-sid
+Patch0:       milter-sid.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n sid-milter-%{version}
+    %patch -p0
 
 %build
     extlibs="%{l_fsl_libs}"

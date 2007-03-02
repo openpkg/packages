@@ -1,6 +1,28 @@
+Index: configure
+--- configure.orig	2006-04-05 18:00:01 +0200
++++ configure	2007-03-02 10:32:13 +0100
+@@ -7080,9 +7080,6 @@
+ 
+ 
+ # Check for libmilter and its header files in the usual locations
+-if test -d /usr/lib/libmilter ; then
+-	LDFLAGS="$LDFLAGS -L/usr/lib/libmilter"
+-fi
+ 
+ echo "$as_me:$LINENO: checking for mi_stop in -lmilter" >&5
+ echo $ECHO_N "checking for mi_stop in -lmilter... $ECHO_C" >&6
+@@ -7369,7 +7366,7 @@
+ fi
+ 
+ 
+-for ac_header in libmilter/mfapi.h
++for ac_header in milter/mfapi.h
+ do
+ as_ac_Header=`echo "ac_cv_header_$ac_header" | $as_tr_sh`
+ if eval "test \"\${$as_ac_Header+set}\" = set"; then
 Index: spamass-milter.1.in
 --- spamass-milter.1.in.orig	2004-03-18 19:37:08 +0100
-+++ spamass-milter.1.in	2006-12-30 18:09:16 +0100
++++ spamass-milter.1.in	2007-03-02 10:30:55 +0100
 @@ -199,6 +199,9 @@
  Requires the
  .Fl u
@@ -13,7 +35,16 @@ Index: spamass-milter.1.in
  This allows you to connect to a remote spamd with
 Index: spamass-milter.cpp
 --- spamass-milter.cpp.orig	2006-03-23 22:41:36 +0100
-+++ spamass-milter.cpp	2006-12-30 18:09:16 +0100
++++ spamass-milter.cpp	2007-03-02 10:31:50 +0100
+@@ -100,7 +100,7 @@
+ extern "C" {
+ #endif
+ 
+-#include "libmilter/mfapi.h"
++#include "milter/mfapi.h"
+ //#include "libmilter/mfdef.h"
+ 
+ #if !HAVE_DECL_STRSEP
 @@ -170,6 +170,7 @@
  bool flag_full_email = false;		/* pass full email address to spamc */
  bool flag_expand = false;	/* alias/virtusertable expansion */

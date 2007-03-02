@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      0.3.1
-Release:      20061230
+Release:      20070302
 
 #   package options
 %option       with_fsl  yes
@@ -75,9 +75,6 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    %{l_shtool} subst \
-        -e 's;libmilter/mfapi;milter/mfapi;g' \
-        configure
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
