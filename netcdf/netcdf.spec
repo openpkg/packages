@@ -32,8 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
-Version:      3.6.1
-Release:      20061013
+Version:      3.6.2
+Release:      20070302
+
+#   package options
+%option       with_cxx  yes
 
 #   list of sources
 Source0:      ftp://ftp.unidata.ucar.edu/pub/netcdf/netcdf-%{version}.tar.gz
@@ -43,6 +46,9 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc::with_cxx = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,7 +68,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n netcdf-%{version}/src
+    %setup -q
 
 %build
     CC="%{l_cc}" \
@@ -72,21 +78,21 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+%if "%{with_cxx}" == "yes"
+        --enable-cxx \
+%else
+        --disable-cxx \
+%endif
+        --disable-f77 \
+        --disable-f90 \
+        --disable-examples
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst \
-        -e 's;ln -s;ln;g' \
-        rules.make
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3f
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man3/*.3f
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
