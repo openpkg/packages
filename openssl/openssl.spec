@@ -33,7 +33,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8e
-Release:      20070228
+Release:      20070302
 
 #   package options
 %option       with_zlib     no
