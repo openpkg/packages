@@ -31,8 +31,8 @@
 %define       V_psqlodbc        08.02.0200
 %define       V_slony1          1.2.6
 %define       V_slony1_dir      1215
-%define       V_pgcluster       1.5.0rc15
-%define       V_pgcluster_dir   1274
+%define       V_pgcluster       1.5.0rc16
+%define       V_pgcluster_dir   1296
 %define       V_mysqlcompat     1.0b3
 %define       V_mysqlcompat_dir 548
 
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070219
+Release:      20070302
 
 #   package options
 %option       with_server       yes
