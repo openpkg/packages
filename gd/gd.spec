@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.34
-Release:      20070227
+Release:      20070303
 
 #   package options
 %option       with_xpm         no
@@ -104,6 +104,7 @@ AutoReqProv:  no
 %else
     LIBS="-lm" \
 %endif
+    GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
