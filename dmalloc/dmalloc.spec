@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      5.5.0
-Release:      20070208
+Release:      20070303
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
@@ -42,7 +42,7 @@ Patch0:       dmalloc.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, texinfo, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
