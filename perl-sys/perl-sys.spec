@@ -47,7 +47,7 @@
 %define       V_spiffy              0.30
 %define       V_io                  1.2301
 %define       V_io_all              0.36
-%define       V_io_multiplex        1.08
+%define       V_io_multiplex        1.09
 %define       V_io_interface        1.03
 %define       V_io_util             1.5
 %define       V_io_mux              0.08
@@ -66,7 +66,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070123
+Release:      20070304
 
 #   package options
 %option       with_pam   no
