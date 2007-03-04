@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20061103
-%define       V_opkg 20061103
-%define       V_name BlameDalkey
+%define       V_dist 20070301
+%define       V_opkg 20070301
+%define       V_name BlameBaltar
 
 #   package information
 Name:         crm114
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061104
+Release:      20070304
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -47,8 +47,10 @@ Patch0:       crm114.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tre, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, tre
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  tre, libutf8
+PreReq:       tre, libutf8
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,7 +77,7 @@ AutoReqProv:  no
 
 %build
     %{l_shtool} subst \
-        -e 's;-ltre;%{l_ldflags} -ltre;' \
+        -e 's;-ltre;%{l_ldflags} -ltre -lutf8;' \
         -e 's;-static;;' \
         Makefile
     %{l_make} %{l_mflags} \
