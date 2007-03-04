@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_gtkmm        2.10.7
+%define       V_gtkmm        2.10.8
 %define       V_gtkmm_major  2.10
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20070129
+Release:      20070304
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
