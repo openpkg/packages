@@ -28,7 +28,6 @@
 %define       V_dnspython     1.5.0
 %define       V_twisted_major 2.5
 %define       V_twisted_minor 0
-%define       V_webpy         0.2
 
 #   package information
 Name:         python-net
@@ -47,7 +46,6 @@ Release:      20070304
 Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
 Source1:      http://www.dnspython.org/kits/stable/dnspython-%{V_dnspython}.tar.gz
 Source2:      http://tmrc.mit.edu/mirror/twisted/Twisted/%{V_twisted_major}/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
-Source3:      http://webpy.org/web.py-%{V_webpy}.tar.gz
 Patch0:       python-net.patch
 
 #   build information
@@ -77,17 +75,11 @@ AutoReqProv:  no
         url       = http://twistedmatrix.com/trac/
         regex     = Twisted-(__VER__)\.tar\.bz2
     }
-    prog python-net:webpy = {
-        version   = %{V_webpy}
-        url       = http://webpy.org/
-        regex     = web\.py-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-    %setup -q -T -D -a 3
     %patch -p0
 
 %build
@@ -116,13 +108,6 @@ AutoReqProv:  no
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
       ) || exit $?
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd web.py-%{V_webpy}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
