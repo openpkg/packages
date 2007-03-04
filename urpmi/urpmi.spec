@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20070302
+Release:      20070304
 
 #   package options
 %option       with_wget      no
@@ -140,7 +140,7 @@ AutoReqProv:  no
            -e "s;/var/lib/urpmi;%{l_prefix}/var/urpmi/lib;" \
            -e "s;/var/cache/urpmi;%{l_prefix}/var/urpmi/cache;" \
            -e "s;/var/lib/rpm;%{l_prefix}/RPM/DB;" \
-           urpm.pm
+           urpm.pm urpmi
 
       #   fix superuser message (l_muid)
       %{l_shtool} subst \
@@ -151,6 +151,9 @@ AutoReqProv:  no
           -e "s;$<;($< != %{l_muid});" \
           -e 's;Only superuser is allowed;Only %{l_musr} is allowed;' \
           urpme urpmi.recover urpm.pm
+      %{l_shtool} subst \
+          -e "s;chown(0, 0,;chown(%{l_muid}, %{l_mgid},;" \
+          urpm/util.pm
 
       #   fix common tool paths (coreutils)
       %{l_shtool} subst \
