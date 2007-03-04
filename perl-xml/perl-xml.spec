@@ -54,6 +54,7 @@
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.03
 %define       V_xml_rss                 1.22
+%define       V_xml_sablotron           1.01
 %define       V_xml_sax                 0.15
 %define       V_xml_sax_base            1.02
 %define       V_xml_sax_expat           0.38
@@ -93,12 +94,13 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070208
+Release:      20070304
 
 #   package options
 %option       with_libxml            no
 %option       with_libxslt           no
 %option       with_libgdome          no
+%option       with_sablotron         no
 
 #   package option dependencies
 %if "%{with_libxslt}" == "yes"
@@ -168,6 +170,7 @@ Source53:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Filter-%{V_xml_
 Source54:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Syndication-%{V_xml_atom_syndication}.tar.gz
 Source55:     http://www.cpan.org/modules/by-module/XML/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
 Source56:     http://www.cpan.org/modules/by-module/XML/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
+Source57:     http://www.cpan.org/modules/by-module/XML/XML-Sablotron-%{V_xml_sablotron}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -190,6 +193,10 @@ PreReq:       libxslt
 %if "%{with_libgdome}" == "yes"
 BuildPreReq:  libgdome
 PreReq:       libgdome
+%endif
+%if "%{with_sablotron}" == "yes"
+BuildPreReq:  sablotron
+PreReq:       sablotron
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -219,6 +226,9 @@ AutoReqProv:  no
     - XML::DOM::Lite (%{V_xml_dom_lite})
     - XML::Simple (%{V_xml_simple})
     - XML::NamespaceSupport (%{V_xml_namespacesupport})
+%if "%{with_sablotron}" == "yes"
+    - XML::Sablotron (%{V_xml_sablotron})
+%endif
     - XML::SAX (%{V_xml_sax})
     - XML::SAX::Base (%{V_xml_sax_base})
     - XML::SAX::Expat (%{V_xml_sax_expat})
@@ -383,6 +393,11 @@ AutoReqProv:  no
         version   = %{V_xml_rss}
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-RSS-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:XML-Sablotron = {
+        version   = %{V_xml_sablotron}
+        url       = http://www.cpan.org/modules/by-module/XML/
+        regex     = XML-Sablotron-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-SAX = {
         version   = %{V_xml_sax}
@@ -563,6 +578,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 54
     %setup -q -T -D -a 55
     %setup -q -T -D -a 56
+    %setup -q -T -D -a 57
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
     chmod u+w HTML-Prototype-Useful-*/Makefile.PL*
@@ -641,6 +657,14 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE55} configure build install
 %if "%{with_libxml}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE56} configure build install
+%endif
+%if "%{with_sablotron}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} \
+          --args SABLOTLIBPATH=%{l_prefix}/lib \
+          --args SABLOTINCPATH=%{l_prefix}/include \
+          --args EXPATLIBPATH=%{l_prefix}/lib \
+          --args EXPATINCPATH=%{l_prefix}/include \
+          configure build install
 %endif
 
     #   pre-activate the XML::SAX parsers
