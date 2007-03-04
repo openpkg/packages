@@ -49,7 +49,7 @@
 %define       V_mod_php            4.4.6
 %define       V_mod_php_hardened   4.4.4-0.4.15
 %define       V_mod_php_suhosin_e  0.9.16
-%define       V_mod_php_suhosin_p  4.4.5-0.9.6
+%define       V_mod_php_suhosin_p  4.4.6-0.9.6
 %define       V_mod_relocate       1.0
 %define       V_mod_roaming        1.0.2
 %define       V_mod_security       1.9.4
@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070301
+Release:      20070304
 
 #   package options (suexec related)
 %option       with_suexec               yes
