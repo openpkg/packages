@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD
-Version:      6.14.00
-Release:      20070113
+Version:      6.15.00
+Release:      20070304
 
 #   list of sources
 Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{version}.tar.gz
