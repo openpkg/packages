@@ -3,7 +3,7 @@
 ====
 
 20070302 upgrade to openpkg-registry 1.1.1 upgrade safety
-20070302 upgrade to openpkg-tools 1.4.3 direct access relative path names (identified by leading "./") 
+20070302 upgrade to openpkg-tools 1.4.3 direct access relative path names (identified by leading "./"); minor re fix in 1.4.4
 20070226 upgrade to openpkg-tools 1.4.2 direct access absolut path names (identified by leading "/"), download from URLs (including "file://")
 20070223 upgrade to OpenSSL 0.9.8e
 20070222 upgrade to openpkg-tools 1.4.1 avoid "openpkg curl" to emit confusing "error trying read config" messages
