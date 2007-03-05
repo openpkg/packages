@@ -76,3 +76,31 @@ Index: crypto/rand/randfile.c
  	if (bytes == 0) return(ret);
  
  	in=fopen(file,"rb");
+Index: crypto/x509v3/v3_pci.c
+--- crypto/x509v3/v3_pci.c.orig	2007-01-21 14:16:49 +0100
++++ crypto/x509v3/v3_pci.c	2007-03-05 13:36:31 +0100
+@@ -286,12 +286,6 @@
+ 		X509V3err(X509V3_F_R2I_PCI,ERR_R_MALLOC_FAILURE);
+ 		goto err;
+ 		}
+-	pci->proxyPolicy = PROXY_POLICY_new();
+-	if (!pci->proxyPolicy)
+-		{
+-		X509V3err(X509V3_F_R2I_PCI,ERR_R_MALLOC_FAILURE);
+-		goto err;
+-		}
+ 
+ 	pci->proxyPolicy->policyLanguage = language; language = NULL;
+ 	pci->proxyPolicy->policy = policy; policy = NULL;
+@@ -301,11 +295,6 @@
+ 	if (language) { ASN1_OBJECT_free(language); language = NULL; }
+ 	if (pathlen) { ASN1_INTEGER_free(pathlen); pathlen = NULL; }
+ 	if (policy) { ASN1_OCTET_STRING_free(policy); policy = NULL; }
+-	if (pci && pci->proxyPolicy)
+-		{
+-		PROXY_POLICY_free(pci->proxyPolicy);
+-		pci->proxyPolicy = NULL;
+-		}
+ 	if (pci) { PROXY_CERT_INFO_EXTENSION_free(pci); pci = NULL; }
+ end:
+ 	sk_CONF_VALUE_pop_free(vals, X509V3_conf_free);
