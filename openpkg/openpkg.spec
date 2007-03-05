@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070302
+%define       V_openpkg  20070305
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1840,6 +1840,13 @@ Provides:     OpenPKG
         fi
     done
 
+    #   invalidate passwd and group tables from Name Service Cache Daemon to
+    #   ensure chown/chgrp works immediately after pwconv on Linux and Solaris
+    if [ -x /usr/sbin/nscd ]; then
+        /usr/sbin/nscd -i passwd >/dev/null 2>&1 || true
+        /usr/sbin/nscd -i group >/dev/null 2>&1 || true
+    fi
+
     #   create the startup/shutdown transfer script
     name=`echo "$prefix" | sed -e 's;/;;g'`
     if [ ".$cusr" != ".root" ]; then
@@ -2612,6 +2619,13 @@ Provides:     OpenPKG
             fi
         fi
     done
+
+    #   invalidate passwd and group tables from Name Service Cache Daemon to
+    #   ensure chown/chgrp works immediately after pwconv on Linux and Solaris
+    if [ -x /usr/sbin/nscd ]; then
+        /usr/sbin/nscd -i passwd >/dev/null 2>&1 || true
+        /usr/sbin/nscd -i group >/dev/null 2>&1 || true
+    fi
 
     #   remove the startup/shutdown transfer scripts
     name=`echo "$prefix" | sed -e 's;/;;g'`

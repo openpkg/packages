@@ -2,6 +2,7 @@
 2007
 ====
 
+20070305 invalidate passwd and group tables from Name Service Cache Daemon after pwconv
 20070305 upgrade to rpmtool 1.1.0 remove dormant code for system user/group addition/removal
 20070302 upgrade to openpkg-registry 1.1.1 upgrade safety
 20070302 upgrade to openpkg-tools 1.4.3 direct access relative path names (identified by leading "./"); minor re fix in 1.4.4
