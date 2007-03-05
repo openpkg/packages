@@ -168,14 +168,6 @@ Example:
 
  %files -f files
 
-=item B<user> [B<-a>] [B<-r>] [B<-p> I<passwd>] [B<-n> I<realname>] [B<-d> I<homedir>] [B<-s> I<shell>] [B<-u> I<min-uid>] I<username>
-
-This adds (B<-a>) or removes (B<-r>) the user I<username> in the system database.
-
-=item B<group> [B<-a>] [B<-r>] [B<-g> I<min-gid>] I<groupname> [I<username> ...]
-
-This adds (B<-a>) or removes (B<-r>) the group I<groupname> in the system database.
-
 =item B<msg> [B<-b>]
 
 This displays the contents of F<stdin> as a boxed message. If option
