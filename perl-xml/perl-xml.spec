@@ -94,7 +94,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070304
+Release:      20070305
 
 #   package options
 %option       with_libxml            no
@@ -664,6 +664,7 @@ AutoReqProv:  no
           --args SABLOTINCPATH=%{l_prefix}/include \
           --args EXPATLIBPATH=%{l_prefix}/lib \
           --args EXPATINCPATH=%{l_prefix}/include \
+          --args "LIBS='`%{l_prefix}/bin/sablot-config --libs` -lstdc++'" \
           configure build install
 %endif
 
