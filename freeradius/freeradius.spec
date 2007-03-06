@@ -26,8 +26,8 @@
 #   FIXME: rse: still not run-time tested
 
 #   package version
-%define       V_real 1.1.4
-%define       V_here 1.1.4
+%define       V_real 1.1.5
+%define       V_here 1.1.5
 
 #   package information
 Name:         freeradius
