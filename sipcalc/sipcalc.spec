@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      1.1.4
-Release:      20070129
+Release:      20070306
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
