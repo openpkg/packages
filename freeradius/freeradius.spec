@@ -40,7 +40,13 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      %{V_here}
-Release:      20070220
+Release:      20070306
+
+#   package options
+%option       with_mysql     no
+%option       with_openldap  yes
+%option       with_pgsql     no
+%option       with_snmp      no
 
 #   list of sources
 Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
@@ -52,8 +58,24 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  perl, openssl, openldap, gdbm
-PreReq:       perl, openssl, openldap, gdbm
+BuildPreReq:  perl, openssl, gdbm
+PreReq:       perl, openssl, gdbm
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql, zlib
+PreReq:       mysql, zlib
+%endif
+%if "%{with_openldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_snmp}" == "yes"
+BuildPreReq:  snmp
+PreReq:       snmp
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -99,16 +121,44 @@ AutoReqProv:  no
         --without-threads \
         --with-openssl-includes=%{l_prefix}/include/openssl \
         --with-openssl-libraries=%{l_prefix}/lib/ \
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes"
+        --with-rlm_sql \
+        --without-rlm_sql_db2 \
+        --without-rlm_sql_firebird \
+        --without-rlm_sql_freetds \
+        --without-rlm_sql_iodbc \
+        --without-rlm_sql_oracle \
+        --without-rlm_sql_sybase \
+        --without-rlm_sql_unixodbc \
+%else
+        --without-rlm_sql \
+%endif
+%if "%{with_mysql}" == "yes"
+        --with-rlm_sql_mysql \
+%else
+        --without-rlm_sql_mysql \
+%endif
+%if "%{with_openldap}" == "yes"
         --with-rlm-ldap-include-dir=%{l_prefix}/include/ \
         --with-rlm-ldap-lib-dir=%{l_prefix}/lib/ \
+%else
+        --without-rlm-ldap \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-rlm_sql_postgresql \
+%else
+        --without-rlm_sql_postgresql \
+%endif
+%if "%{with_snmp}" == "yes"
+        --with-snmp \
+%else
         --without-snmp \
+%endif
         --without-rlm_eap_sim \
         --without-rlm_eap_tls \
         --without-rlm_eap_peap \
         --without-rlm_eap_ttls \
         --without-rlm_krb5 \
-        --without-rlm_sql \
-        --without-rlm_sql_postgresql \
         --without-rlm_dbm \
         --without-rlm_otp \
         --without-rlm_pam \
