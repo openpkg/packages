@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_base  3.9.10
-%define       V_patch 20070305
+%define       V_patch 20070306
 
 #   package information
 Name:         mtools
