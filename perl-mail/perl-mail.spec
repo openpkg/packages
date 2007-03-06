@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070302
+Release:      20070306
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -99,15 +99,15 @@ AutoReqProv:  no
     - MIME::Base64 (%{V_mime_base64})
     - MIME::Explode (%{V_mime_explode})
     - MIME::Lite (%{V_mime_lite})
+    - MIME::Tools (%{V_mime_tools})
     - MIME::Types (%{V_mime_types})
-    - MIME::XXX (%{V_mime_tools})
     - Mail::Box (%{V_mail_box})
     - Mail::IMAPClient (%{V_mail_imapclient})
     - Mail::Mbox::MessageParser (%{V_mail_mbox_messageparser})
     - Mail::Mbox::MboxParser (%{V_mail_mboxparser})
     - Mail::Sender (%{V_mail_sender})
     - Mail::Sendmail (%{V_mail_sendmail})
-    - Mail::XXX (%{V_mailtools})
+    - Mail::Tools (%{V_mailtools})
     - User::Identity (%{V_user_identity})
     - Email::Address (%{V_email_address})
     - Email::Valid (%{V_email_valid})
