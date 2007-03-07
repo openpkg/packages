@@ -31,9 +31,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
-License:      LGPL
+License:      GPL
 Version:      1.8.3
-Release:      20061013
+Release:      20070307
 
 #   package options
 %option       with_ndbm    yes
