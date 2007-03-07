@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  1.5
+%define       V_major  1.6
 %define       V_minor  0.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061229
+Release:      20070307
 
 #   package options
 %option       with_readline yes
