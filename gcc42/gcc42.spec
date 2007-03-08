@@ -25,7 +25,7 @@
 #   package version
 %define       V_full         4.2
 %define       V_comp         42
-%define       V_snap         20070228
+%define       V_snap         20070307
 
 #   package information
 Name:         gcc42
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20070301
+Release:      20070308
 
 #   package options
 %option       with_cxx       yes
