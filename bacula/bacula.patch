@@ -131,3 +131,17 @@ Index: src/dird/bacula-dir.conf.in
  #
  # When to do the backups, full backup on first sunday of the month,
  #  differential (i.e. incremental since full) every other sunday,
+Index: src/console/console.c
+--- src/console/console.c.orig	2007-02-06 15:37:57 +0100
++++ src/console/console.c	2007-03-09 13:30:52 +0100
+@@ -55,10 +55,6 @@
+ #define isatty(fd) (fd==0)
+ #endif
+ 
+-/* Exported variables */
+-
+-extern int rl_catch_signals;
+-
+ /* Imported functions */
+ int authenticate_director(JCR *jcr, DIRRES *director, CONRES *cons);
+ 
