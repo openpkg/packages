@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      2.0.3
-Release:      20070308
+Release:      20070309
 
 #   package options
 %option       with_server       yes
@@ -263,7 +263,6 @@ AutoReqProv:  no
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-sd.conf' \
 %endif
         '%config(noreplace) %{l_prefix}/etc/bacula/bacula-fd.conf' \
-        '%config(noreplace) %{l_prefix}/etc/bacula/bconsole.conf' \
 %if "%{with_server}" == "yes"
         '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-dir.conf' \
         '%attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bacula/bacula-sd.conf' \
