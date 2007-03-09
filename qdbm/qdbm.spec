@@ -33,7 +33,10 @@ Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      1.8.75
-Release:      20070305
+Release:      20070309
+
+#   package options
+%option       with_ndbm  no
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
@@ -89,6 +92,12 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/qdbm/[A-Z]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/qdbm/spex-ja.html
+%if "%{with_ndbm}" == "yes"
+    ln  $RPM_BUILD_ROOT%{l_prefix}/include/qdbm/relic.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/ndbm.h
+    ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libqdbm.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libndbm.a
+%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
