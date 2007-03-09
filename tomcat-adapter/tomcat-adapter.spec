@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      5.5.20
-Release:      20061013
+Version:      5.5.23
+Release:      20070309
 
 #   package options
 %option       with_eapi  no
@@ -68,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n apache-tomcat-%{version}-src
+    chmod a+x connectors/jk/native/scripts/build/instdso.sh
 
 %build
     ( cd connectors/jk/native
@@ -100,7 +101,7 @@ AutoReqProv:  no
 
     #   install mod_jk DSO
     %{l_shtool} install -c -m 755 \
-        connectors/jk/native/apache-1.3/mod_jk.so.0 \
+        connectors/jk/native/apache-1.3/mod_jk.so \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat-adapter/mod_jk.so
 
     #   determine installation files
