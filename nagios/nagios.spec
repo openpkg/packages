@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_nagios                   2.7
-%define       V_nagios_plugins           1.4.5
+%define       V_nagios                   2.8
+%define       V_nagios_plugins           1.4.6
 %define       V_perl_nagios_plugin       0.14
 %define       V_perl_nagios_object       0.17
 %define       V_perl_nagios_cmd          0.05
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20070120
+Release:      20070309
 
 #   package options
 %option       with_perl   yes
@@ -192,7 +192,8 @@ AutoReqProv:  no
 
     #   install Nagios plugins
     ( cd nagios-plugins-%{V_nagios_plugins}/
-      %{l_make} install DESTDIR="$RPM_BUILD_ROOT"
+      %{l_make} install DESTDIR="$RPM_BUILD_ROOT" \
+          MKINSTALLDIRS="%{l_shtool} install -d"
     ) || exit $?
 
 %if "%{with_perl}" == "yes"

@@ -89,9 +89,9 @@ Index: base/utils.c
  			buffer[sizeof(buffer)-1]='\x0';
  			write_to_logs_and_console(buffer,NSLOG_RUNTIME_WARNING,TRUE);
  		        }
-Index: nagios-plugins-1.4.5/configure
---- nagios-plugins-1.4.5/configure.orig	2006-10-19 22:08:11 +0200
-+++ nagios-plugins-1.4.5/configure	2006-10-20 20:44:43 +0200
+Index: nagios-plugins-1.4.6/configure
+--- nagios-plugins-1.4.6/configure.orig	2006-10-19 22:08:11 +0200
++++ nagios-plugins-1.4.6/configure	2006-10-20 20:44:43 +0200
 @@ -25123,8 +25123,8 @@
  fi
  
@@ -121,21 +121,9 @@ Index: nagios-plugins-1.4.5/configure
  
  elif [ "z$ac_cv_uname_s" = "zUnixWare" ] && \
  	$PATH_TO_PING -n -s 127.0.0.1 56 1 2>/dev/null | \
-Index: nagios-plugins-1.4.5/lib/regex_internal.h
---- nagios-plugins-1.4.5/lib/regex_internal.h.orig	2006-05-25 14:33:24 +0200
-+++ nagios-plugins-1.4.5/lib/regex_internal.h	2006-10-20 20:47:51 +0200
-@@ -455,7 +455,7 @@
- #define re_string_skip_bytes(pstr,idx) ((pstr)->cur_idx += (idx))
- #define re_string_set_index(pstr,idx) ((pstr)->cur_idx = (idx))
- 
--#include <alloca.h>
-+#include <stdlib.h>
- 
- #ifndef _LIBC
- # if HAVE_ALLOCA
-Index: nagios-plugins-1.4.5/plugins/common.h
---- nagios-plugins-1.4.5/plugins/common.h.orig	2006-07-29 03:43:34 +0200
-+++ nagios-plugins-1.4.5/plugins/common.h	2006-10-20 20:44:43 +0200
+Index: nagios-plugins-1.4.6/plugins/common.h
+--- nagios-plugins-1.4.6/plugins/common.h.orig	2006-07-29 03:43:34 +0200
++++ nagios-plugins-1.4.6/plugins/common.h	2006-10-20 20:44:43 +0200
 @@ -213,7 +213,7 @@
  
  /* Solaris does not have floorf, but floor works. Should probably be in configure */
