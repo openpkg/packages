@@ -1,15 +1,13 @@
 Index: sysdep.c
---- sysdep.c.orig	2007-02-22 19:26:35 +0100
-+++ sysdep.c	2007-02-26 07:30:42 +0100
-@@ -289,7 +289,10 @@
- 	else {
- 		sin.sin_addr.s_addr = inet_addr(ip_addr);
- 	}
--										
-+
+--- sysdep.c.orig	2007-03-08 04:09:26 +0100
++++ sysdep.c	2007-03-09 07:39:23 +0100
+@@ -284,6 +284,9 @@
+ 	memset(&sin, 0, sizeof(sin));
+ 	sin.sin_family = AF_INET;
+ 	sin.sin_port = htons((u_short)port_number);
 +#ifndef INADDR_NONE
 +#define INADDR_NONE 0xffffffff
 +#endif
- 	if (sin.sin_addr.s_addr == INADDR_NONE) {
+ 	if (ip_addr == NULL) {
  		sin.sin_addr.s_addr = INADDR_ANY;
  	}
