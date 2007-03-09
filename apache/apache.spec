@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070306
+Release:      20070309
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -153,6 +153,7 @@ Release:      20070306
 
 #   package options (braindead ones only)
 %option       with_gdbm_ndbm            yes
+%option       with_qdbm_ndbm            no
 %option       with_shared_core          no
 %option       with_shared_chain         no
 
@@ -242,6 +243,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_qdbm_ndbm}" == "yes"
+BuildPreReq:  qdbm
+PreReq:       qdbm
+%endif
 %if "%{with_gdbm_ndbm}" == "yes"
 BuildPreReq:  gdbm, gdbm::with_ndbm = yes
 PreReq:       gdbm, gdbm::with_ndbm = yes
@@ -1166,8 +1171,17 @@ AutoReqProv:  no
       ldflags="$ldflags %{l_ldflags}"
       libs="$libs -lndbm -lgdbm"
 %endif
+%if "%{with_qdbm_ndbm}" == "yes"
+      cflags="$cflags %{l_cppflags qdbm .}"
+      ldflags="$ldflags %{l_ldflags}"
+      libs="$libs -lqdbm"
+      %{l_shtool} subst \
+          -e 's;ndbm\.h;qdbm/relic.h;g' \
+          src/modules/standard/mod_auth_dbm.c \
+          src/modules/standard/mod_rewrite.c
+%endif
 %if "%{with_mod_php}" == "yes" && "%{with_mod_php_mssql}" == "yes"
-     ldflags="$ldflags %{l_ldflags freetds}"
+      ldflags="$ldflags %{l_ldflags freetds}"
 %endif
 %if "%{with_mod_php}" == "yes" && "%{with_mod_php_oci8}" == "yes"
       #   workaround Oracle inter-library depencency by explicitly
