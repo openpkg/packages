@@ -36,6 +36,7 @@
 %define       V_datetime_locale    0.34
 %define       V_datetime           0.36
 %define       V_datetime_timezone  0.62
+%define       V_time_piece         1.11
 
 #   package information
 Name:         perl-time
@@ -48,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070306
+Release:      20070310
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
@@ -63,6 +64,7 @@ Source8:      http://www.cpan.org/modules/by-module/Time/Time-TAI64-%{V_time_tai
 Source9:      http://www.cpan.org/modules/by-module/DateTime/DateTime-Locale-%{V_datetime_locale}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/DateTime/DateTime-%{V_datetime}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/DateTime/DateTime-TimeZone-%{V_datetime_timezone}.tar.gz
+Source12:     http://www.cpan.org/modules/by-module/Time/Time-Piece-%{V_time_piece}.tar.gz
 Patch0:       perl-time.patch
 
 #   build information
@@ -89,6 +91,7 @@ AutoReqProv:  no
     - DateTime (%{V_datetime})
     - DateTime::Locale (%{V_datetime_locale})
     - DateTime::TimeZone (%{V_datetime_timezone})
+    - Time::Piece (%{V_time_piece})
 
 %track
     prog perl-time:Benchmark-Timer = {
@@ -151,6 +154,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/DateTime/
         regex     = DateTime-TimeZone-(\d+\.\d\d)\.tar\.gz
     }
+    prog perl-time:Time-Piece = {
+        version   = %{V_time_piece}
+        url       = http://www.cpan.org/modules/by-module/Time/
+        regex     = Time-Piece-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -165,6 +173,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -184,6 +193,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     #   FIXME: remove the Date::Calc conflict files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
