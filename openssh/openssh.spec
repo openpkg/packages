@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_base        4.5
+%define       V_base        4.6
 %define       V_portable    p1
 %define       V_watchdog    4.4p1
 %define       V_ldap_base   4.5p1
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070226
+Release:      20070310
 
 #   package options
 %option       with_fsl          yes

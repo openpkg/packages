@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2006-09-01 07:38:36 +0200
-+++ auth1.c	2006-11-08 09:00:38 +0100
++++ auth1.c	2007-03-10 09:30:55 +0100
 @@ -39,6 +39,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2006-08-05 04:39:39 +0200
-+++ auth2.c	2006-11-08 09:00:39 +0100
+--- auth2.c.orig	2007-03-01 11:31:29 +0100
++++ auth2.c	2007-03-10 09:30:55 +0100
 @@ -44,6 +44,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -61,7 +61,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -147,6 +150,10 @@
+@@ -143,6 +146,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -72,7 +72,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -160,6 +167,25 @@
+@@ -156,6 +163,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -99,8 +99,8 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2006-08-18 16:23:15 +0200
-+++ servconf.c	2006-11-08 09:00:39 +0100
+--- servconf.c.orig	2007-03-01 11:31:29 +0100
++++ servconf.c	2007-03-10 09:30:55 +0100
 @@ -122,6 +122,9 @@
  	options->permit_tun = -1;
  	options->num_permitted_opens = -1;
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1260,6 +1269,26 @@
+@@ -1261,6 +1270,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,8 +159,8 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2006-08-18 16:23:15 +0200
-+++ servconf.h	2006-11-08 09:00:39 +0100
+--- servconf.h.orig	2007-02-19 12:25:38 +0100
++++ servconf.h	2007-03-10 09:30:55 +0100
 @@ -141,6 +141,14 @@
  	int	permit_tun;
  
@@ -177,9 +177,9 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2006-08-30 03:06:34 +0200
-+++ sshd_config.5	2006-11-08 09:00:39 +0100
-@@ -97,6 +97,15 @@
+--- sshd_config.5.orig	2007-03-06 11:21:18 +0100
++++ sshd_config.5	2007-03-10 09:30:55 +0100
+@@ -95,6 +95,15 @@
  (use IPv6 only).
  The default is
  .Dq any .
