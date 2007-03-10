@@ -1,0 +1,10 @@
+<?xml-stylesheet href="NULL" type="application/x-xsp"?>
+<xsp:page
+    xmlns:xsp="http://www.apache.org/1999/XSP/Core"
+    xmlns:util="http://apache.org/xsp/util/v1">
+  <html>
+    <body>
+      <p>It's now <xsp:expr>scalar localtime</xsp:expr>.</p>
+    </body>
+  </html>
+</xsp:page>
