@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      GPL
-Version:      0.33
-Release:      20061013
+Version:      0.34
+Release:      20070311
 
 #   list of sources
 Source0:      ftp://ftp.it.su.se/pub/users/leifj/CSP-%{version}.tar.gz
