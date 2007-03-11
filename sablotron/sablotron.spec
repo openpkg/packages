@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XML
 License:      MPL 1.1
 Version:      1.0.3
-Release:      20061013
+Release:      20070311
 
 #   list of sources
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl, perl-xml
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  expat
 PreReq:       expat
