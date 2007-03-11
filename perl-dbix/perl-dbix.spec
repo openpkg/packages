@@ -26,7 +26,7 @@
 %define       V_perl                            5.8.8
 %define       V_dbix_dbschema                   0.31
 %define       V_dbix_datasource                 0.02
-%define       V_dbix_searchbuilder              1.47
+%define       V_dbix_searchbuilder              1.48
 %define       V_dbix_dwiw                       0.48
 %define       V_dbix_ha                         0.99-1
 %define       V_dbix_anydbd                     2.01
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070306
+Release:      20070311
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
