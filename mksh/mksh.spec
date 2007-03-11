@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R29
+Version:      R29b
 Release:      20070311
 
 #   list of sources
