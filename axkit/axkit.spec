@@ -104,8 +104,6 @@ BuildPreReq:  perl-xml::with_sablotron = yes
 PreReq:       perl-xml::with_sablotron = yes
 BuildPreReq:  perl-xml::with_libxml = yes
 PreReq:       perl-xml::with_libxml = yes
-BuildPreReq:  perl-xml::with_libxslt = yes
-PreReq:       perl-xml::with_libxslt = yes
 BuildPreReq:  libghttp
 PreReq:       libghttp
 AutoReq:      no
