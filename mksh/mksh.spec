@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      R29
-Release:      20070306
+Release:      20070311
 
 #   list of sources
 Source0:      http://www.mirbsd.org/dist/mir/mksh/mksh-%{version}.cpio.gz
@@ -41,7 +41,7 @@ Source0:      http://www.mirbsd.org/dist/mir/mksh/mksh-%{version}.cpio.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, cpio
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
