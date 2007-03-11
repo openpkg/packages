@@ -41,7 +41,7 @@ Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  expat
 PreReq:       expat
