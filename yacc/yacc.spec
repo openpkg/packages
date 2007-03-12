@@ -45,6 +45,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    bison
 
 %description
     This is the traditional Yet Another Compiler Compiler (YACC) from
