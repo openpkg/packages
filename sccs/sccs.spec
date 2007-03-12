@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sccs  070218
+%define       V_sccs  070311
 %define       V_cssc  1.0.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD/CDDL & GPL
 Version:      %{V_sccs}
-Release:      20070219
+Release:      20070312
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
