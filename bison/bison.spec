@@ -37,7 +37,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20061013
+Release:      20070312
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -51,6 +51,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040212, m4, make
 PreReq:       OpenPKG, openpkg >= 20040212, m4
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    yacc
 
 %description
     Bison is a general-purpose parser generator that converts a grammar
