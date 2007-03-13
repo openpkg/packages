@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 20070226
-%define       V_dist 2007-02-26
+%define       V_opkg 20070313
+%define       V_dist 2007-03-13
 
 #   package information
 Name:         io
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20070226
+Release:      20070313
 
 #   package options
 %option       with_threads no
