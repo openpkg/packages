@@ -234,6 +234,7 @@ Patch4:       apache-php4.patch.suphp
 Patch5:       apache-php4.patch.php
 Patch6:       apache-php4.patch.modauthkerb
 Patch7:       apache-php4.patch.modauthradius
+Patch8:       apache-php4.patch.modssl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -556,6 +557,7 @@ Provides:     apache = %{version}-%{release}
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
     %setup -q -T -D -a 1
+    %patch -p0 -d mod_ssl-%{V_mod_ssl} -P 8
 %endif
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 2

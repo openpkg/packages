@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070309
+Release:      20070313
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -237,6 +237,7 @@ Patch3:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_mod_p
 Patch4:       apache.patch.suphp
 Patch5:       apache.patch.modauthkerb
 Patch6:       apache.patch.modauthradius
+Patch7:       apache.patch.modssl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -557,6 +558,7 @@ AutoReqProv:  no
     #   unpack optional extension modules
 %if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
     %setup -q -T -D -a 1
+    %patch -p0 -d mod_ssl-%{V_mod_ssl} -P 7
 %endif
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 2
