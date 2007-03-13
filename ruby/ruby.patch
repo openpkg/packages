@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-12-16 00:27:37 +0100
-+++ configure	2006-12-25 19:40:08 +0100
-@@ -18285,7 +18285,7 @@
+--- configure.orig	2007-03-12 20:19:03 +0100
++++ configure	2007-03-13 08:08:33 +0100
+@@ -15935,7 +15935,7 @@
                          rb_cv_dlopen=yes ;;
  	esix*|uxpds*) 	: ${LDSHARED="ld -G"}
  			rb_cv_dlopen=yes ;;
@@ -11,14 +11,14 @@ Index: configure
  	bsdi3*) 	case "$CC" in
  			*shlicc*)	: ${LDSHARED="$CC -r"}
 Index: ext/dbm/extconf.rb
---- ext/dbm/extconf.rb.orig	2006-12-05 20:27:06 +0100
-+++ ext/dbm/extconf.rb	2006-12-25 19:41:45 +0100
-@@ -48,7 +48,7 @@
- if dblib
-   dbm_hdr = db_check(dblib)
+--- ext/dbm/extconf.rb.orig	2007-02-13 00:01:19 +0100
++++ ext/dbm/extconf.rb	2007-03-13 08:11:50 +0100
+@@ -5,7 +5,7 @@
+ if dblib = with_config("dbm-type", nil)
+   dblib = dblib.split(/[ ,]+/)
  else
--  dbm_hdr = %w(db db2 db1 dbm gdbm gdbm_compat qdbm).any? do |dblib|
-+  dbm_hdr = %w(dbm db2 db1 db gdbm gdbm_compat qdbm).any? do |dblib|
-     db_check(dblib)
-   end
+-  dblib = %w(db db2 db1 dbm gdbm gdbm_compat qdbm)
++  dblib = %w(dbm db2 db1 db gdbm gdbm_compat qdbm)
  end
+ 
+ headers = {
