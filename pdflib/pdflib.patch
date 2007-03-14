@@ -1,6 +1,6 @@
-Index: config/mkmainlib.inc
---- config/mkmainlib.inc.orig	2006-10-30 22:21:53 +0100
-+++ config/mkmainlib.inc	2006-11-01 12:09:24 +0100
+Index: config/mkmainlib.inc.in
+--- config/mkmainlib.inc.in.orig	2006-10-30 22:21:53 +0100
++++ config/mkmainlib.inc.in	2006-11-01 12:09:24 +0100
 @@ -29,7 +29,7 @@
  	@-if test "$(WITH_SHARED)" = "no"; then	\
  	    cp .libs/$(MAINLIBNAME) .libs/$(MAINLIBNAME)i;\
