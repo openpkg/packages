@@ -1,7 +1,16 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-08-10 03:01:20 +0200
-+++ Makefile.in	2006-08-10 20:17:51 +0200
-@@ -321,7 +321,7 @@
+--- Makefile.in.orig	2007-01-31 17:45:01 +0100
++++ Makefile.in	2007-03-15 08:38:11 +0100
+@@ -297,7 +297,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-SUBDIRS = pangoxsl libfo area fo datatype property expr util . examples docs
++SUBDIRS = libfo area fo datatype property expr util . examples docs
+ @PLATFORM_WIN32_TRUE@no_undefined = -no-undefined
+ INCLUDES = \
+ 	-DG_LOG_DOMAIN=\"libfo\"	\
+@@ -330,7 +330,7 @@
  	-version-info $(LT_VERSION_INFO)	\
  	$(no_undefined)
  
@@ -11,9 +20,9 @@ Index: Makefile.in
  	fo-object.h		\
  	fo-node.h		\
 Index: area/Makefile.in
---- area/Makefile.in.orig	2006-08-10 03:01:21 +0200
-+++ area/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -274,7 +274,7 @@
+--- area/Makefile.in.orig	2007-01-31 17:44:49 +0100
++++ area/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -264,7 +264,7 @@
  @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-area.la
@@ -23,9 +32,9 @@ Index: area/Makefile.in
  	fo-area.h
  
 Index: datatype/Makefile.in
---- datatype/Makefile.in.orig	2006-08-10 03:01:22 +0200
-+++ datatype/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -266,7 +266,7 @@
+--- datatype/Makefile.in.orig	2007-01-31 17:44:49 +0100
++++ datatype/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -259,7 +259,7 @@
  @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-datatype.la
@@ -35,9 +44,9 @@ Index: datatype/Makefile.in
  	fo-datatype.h		\
  	fo-enum.h
 Index: fo/Makefile.in
---- fo/Makefile.in.orig	2006-08-10 03:01:26 +0200
-+++ fo/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -407,7 +407,7 @@
+--- fo/Makefile.in.orig	2007-01-31 17:44:55 +0100
++++ fo/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -331,7 +331,7 @@
  	fo-wrapper-block-area.c \
  	fo-wrapper-block-area.h
  
@@ -47,8 +56,8 @@ Index: fo/Makefile.in
  	fo-fo.h
  
 Index: libfo-0.4.pc.in
---- libfo-0.4.pc.in.orig	2006-07-13 12:11:08 +0200
-+++ libfo-0.4.pc.in	2006-08-10 20:19:56 +0200
+--- libfo-0.4.pc.in.orig	2006-07-13 21:55:40 +0200
++++ libfo-0.4.pc.in	2007-03-15 08:37:25 +0100
 @@ -1,18 +1,16 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
@@ -71,9 +80,9 @@ Index: libfo-0.4.pc.in
  Cflags: -I${pkgincludedir} @GNOMEPRINT_CFLAGS@
  
 Index: libfo/Makefile.in
---- libfo/Makefile.in.orig	2006-08-10 03:01:28 +0200
-+++ libfo/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -327,7 +327,7 @@
+--- libfo/Makefile.in.orig	2007-01-31 17:44:56 +0100
++++ libfo/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -324,7 +324,7 @@
  	fo-doc.h		\
  	fo-doc-private.h
  
@@ -83,9 +92,9 @@ Index: libfo/Makefile.in
  	$(fodoc_headers)	\
  	$(libfo_headers)
 Index: property/Makefile.in
---- property/Makefile.in.orig	2006-08-10 03:01:30 +0200
-+++ property/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -567,7 +567,7 @@
+--- property/Makefile.in.orig	2007-01-31 17:44:58 +0100
++++ property/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -400,7 +400,7 @@
  # libfo-text-property.la is a convenience library containing
  # properties that depend on Pango.
  noinst_LTLIBRARIES = libfo-property.la libfo-text-property.la
@@ -95,9 +104,9 @@ Index: property/Makefile.in
  	fo-property.h
  
 Index: util/Makefile.in
---- util/Makefile.in.orig	2006-08-10 03:01:31 +0200
-+++ util/Makefile.in	2006-08-10 20:17:51 +0200
-@@ -248,7 +248,7 @@
+--- util/Makefile.in.orig	2007-01-31 17:44:59 +0100
++++ util/Makefile.in	2007-03-15 08:37:25 +0100
+@@ -257,7 +257,7 @@
  @STRIP_END@
  
  noinst_LTLIBRARIES = libfo-util.la

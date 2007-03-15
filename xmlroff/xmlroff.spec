@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.3.99
-Release:      20061013
+Version:      0.4.0
+Release:      20070315
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
@@ -83,6 +83,7 @@ AutoReqProv:  no
         --with-html-dir=%{l_prefix}/share \
         --with-libxslt-prefix=%{l_prefix} \
         --enable-cairo \
+        --disable-pangoxsl \
         --disable-libfo-debug \
         --disable-rebuilds \
         --disable-shared
