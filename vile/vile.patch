@@ -15,3 +15,15 @@ Index: tcap.h
  
  #ifdef NEED_CURSES_H
  #  ifdef HAVE_NCURSESW_NCURSES_H
+Index: makefile.in
+--- makefile.in.orig	2007-03-15 09:30:19 +0100
++++ makefile.in	2007-03-15 09:31:17 +0100
+@@ -269,7 +269,7 @@
+ #	ucrypt.o
+ #	xterm.o
+ OBJ = $(SCREEN)$o \
+-	main$o basic$o bind$o buffer$o csrch$o \
++	main$o basic$o bind$o buffer$o csrch$o charsets$o \
+ 	display$o dumbterm$o eval$o exec$o externs$o fences$o file$o \
+ 	filec$o fileio$o finderr$o glob$o globals$o \
+ 	input$o insert$o itbuff$o lckfiles$o line$o map$o \
