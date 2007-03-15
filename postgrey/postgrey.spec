@@ -25,7 +25,7 @@
 #   package information
 Name:         postgrey
 Summary:      Postfix Greylisting Daemon
-URL:          http://isg.ee.ethz.ch/tools/postgrey/
+URL:          http://postgrey.schweikert.ch/
 Vendor:       David Schweikert
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      1.27
-Release:      20061013
+Release:      20070315
 
 #   list of sources
-Source0:      http://isg.ee.ethz.ch/tools/postgrey/pub/postgrey-%{version}.tar.gz
+Source0:      http://postgrey.schweikert.ch/pub/postgrey-%{version}.tar.gz
 Source1:      rc.postgrey
 Source2:      whitelist.clients
 Source3:      whitelist.recipients
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog postgrey = {
         version   = %{version}
-        url       = http://isg.ee.ethz.ch/tools/postgrey/pub/
+        url       = http://postgrey.schweikert.ch/pub/
         regex     = postgrey-(__VER__)\.tar\.gz
     }
 
