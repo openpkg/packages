@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_major    3.40
-%define       V_minor    3
+%define       V_major    3.41
+%define       V_minor    20
 %define       V_revision 2
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061016
+Release:      20070315
 
 #   list of sources
 Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/httrack \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -96,6 +96,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 644 \
         %{SOURCE httrack.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/httrack/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/httrack/*'
