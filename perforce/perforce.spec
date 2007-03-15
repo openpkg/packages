@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_full 2005.2
-%define       V_dist r06.1
+%define       V_full 2006.2
+%define       V_dist r06.2
 
 #   package information
 Name:         perforce
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_full}
-Release:      20061013
+Release:      20070315
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_full}.tar.bz2
@@ -96,8 +96,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/perforce \
         $RPM_BUILD_ROOT%{l_prefix}/var/perforce/p4d.depot
     case "%{l_platform -t}" in
-        *686*-freebsd* ) subdir="bin.freebsd4"       ;;
-        *686*-linux*   ) subdir="bin.linux24x86"     ;;
+        *686*-freebsd* ) subdir="bin.freebsd54x86"   ;;
+        *686*-linux*   ) subdir="bin.linux26x86"     ;;
         *sun*-sunos*   ) subdir="bin.solaris8sparc"  ;;
         * ) echo "platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
