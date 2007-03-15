@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      Open Source
-Version:      2.5.1
-Release:      20070302
+Version:      3.0
+Release:      20070315
 
 #   list of sources
-Source0:      http://www.berenddeboer.net/xplain2sql/xplain2sql-beta-%{version}-csrc.tar.gz
+Source0:      http://www.berenddeboer.net/xplain2sql/xplain2sql-%{version}-csrc.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,11 +61,11 @@ AutoReqProv:  no
     prog xplain2sql = {
         version   = %{version}
         url       = http://www.berenddeboer.net/xplain2sql/
-        regex     = xplain2sql-beta-(__VER__)-csrc\.tar\.gz
+        regex     = xplain2sql-(__VER__)-csrc\.tar\.gz
     }
 
 %prep
-    %setup -q -n xplain2sql-beta-%{version}
+    %setup -q
 
 %build
     %{l_make} %{l_mflags} \
