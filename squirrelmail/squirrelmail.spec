@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqmail              1.4.9
+%define       V_sqmail              1.4.9a
 %define       V_locale              1.4.9-20070106
 %define       V_plugin_compat       2.0.6
 %define       V_plugin_logger       1.4.0-1.0.6
@@ -51,7 +51,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20070119
+Release:      20070315
 
 #   package options
 %option       with_plugins  no
@@ -104,7 +104,7 @@ AutoReqProv:  no
     prog squirrelmail = {
         version   = %{V_sqmail}
         url       = http://prdownloads.sourceforge.net/squirrelmail/
-        regex     = squirrelmail-(\d+\.[02468]\.\d+)\.tar\.bz2
+        regex     = squirrelmail-(\d+\.[02468]\.\d+[a-z]?)\.tar\.bz2
     }
     prog squirrelmail:locales = {
         version   = %{V_locale}
