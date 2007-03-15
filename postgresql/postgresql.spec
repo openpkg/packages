@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070302
+Release:      20070315
 
 #   package options
 %option       with_server       yes
@@ -61,7 +61,6 @@ Release:      20070302
 %option       with_kerberos     no
 %option       with_mysqlcompat  no
 %option       with_int_datetime no
-%option       with_setproctitle no
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql}/postgresql-%{V_postgresql}.tar.bz2
@@ -234,13 +233,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
     #   configure package
-    ( echo "ac_cv_func_isinf=no"
-%if "%{with_setproctitle}" == "no"
-      echo "ac_cv_lib_util_setproctitle=no"
-      echo "ac_cv_func_setproctitle=no"
-      echo "ac_cv_func_setproctitle_func=no"
-%endif
-    ) >config.cache
+    echo "ac_cv_func_isinf=no" >config.cache
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags readline}"
