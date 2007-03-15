@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
-Version:      4.5.14
-Release:      20061013
+Version:      4.5.15
+Release:      20070315
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/strace/strace-%{version}.tar.bz2
