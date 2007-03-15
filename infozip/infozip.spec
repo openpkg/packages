@@ -31,7 +31,7 @@
 #   package information
 Name:         infozip
 Summary:      Un-/Packing Tools for [PK]ZIP Files
-URL:          http://www.info-zip.org/pub/infozip/
+URL:          http://www.info-zip.org/
 Vendor:       Samuel H. Smith, Greg Roelofs
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -39,11 +39,11 @@ Class:        BASE
 Group:        Archiver
 License:      BSD
 Version:      %{V_zip_here}.%{V_unzip_here}
-Release:      20061013
+Release:      20070315
 
 #   list of sources
-Source0:      ftp://ftp.info-zip.org/pub/infozip/src/zip%{V_zip_real}.tar.gz
-Source1:      ftp://ftp.info-zip.org/pub/infozip/src/unzip%{V_unzip_real}.tar.gz
+Source0:      ftp://sunsite.icm.edu.pl/pub/unix/archiving/info-zip/src/zip%{V_zip_real}.tar.gz
+Source1:      ftp://sunsite.icm.edu.pl/pub/unix/archiving/info-zip/src/unzip%{V_unzip_real}.tar.gz
 Patch0:       infozip.patch
 
 #   build information
@@ -62,12 +62,12 @@ AutoReqProv:  no
 %track
     prog infozip:unzip = {
         version   = %{V_unzip_real}
-        url       = ftp://ftp.info-zip.org/pub/infozip/src/
+        url       = ftp://sunsite.icm.edu.pl/pub/unix/archiving/info-zip/src/
         regex     = unzip(__VER__)\.tar\.gz
     }
     prog infozip:zip = {
         version   = %{V_zip_real}
-        url       = ftp://ftp.info-zip.org/pub/infozip/src/
+        url       = ftp://sunsite.icm.edu.pl/pub/unix/archiving/info-zip/src/
         regex     = [^n]zip(__VER__)\.tar\.gz
     }
 
