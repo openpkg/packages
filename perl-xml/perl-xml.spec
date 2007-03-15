@@ -29,7 +29,7 @@
 %define       V_html_table              2.04
 %define       V_html_tagreader          1.08
 %define       V_html_tagset             3.10
-%define       V_html_tree               3.1901
+%define       V_html_tree               3.23
 %define       V_html_template           2.9
 %define       V_html_template_extension 0.26
 %define       V_html_email_obfuscate    1.00
@@ -94,7 +94,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070305
+Release:      20070315
 
 #   package options
 %option       with_libxml            no
