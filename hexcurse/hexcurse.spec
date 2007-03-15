@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      1.55
-Release:      20061013
+Release:      20070315
 
 #   list of sources
 Source0:      http://jewfish.net/downloads/hexcurse-%{version}.tar.gz
@@ -55,6 +55,8 @@ AutoReqProv:  no
 
 %track
     prog hexcurse = {
+        disabled
+        comment   = "rse: hexcurse disappeared from the Internet"
         version   = %{version}
         url       = http://jewfish.net/downloads/
         regex     = hexcurse-(__VER__)\.tar\.gz
