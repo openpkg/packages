@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.6.2
-Release:      20070106
+Version:      1.7.0
+Release:      20070315
 
 #   list of sources
 Source0:      http://www.treshna.com/downloads/papyrus-%{version}.tar.gz
