@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Libraries
 License:      MIT-style
 Version:      1.7.0
-Release:      20070302
+Release:      20070316
 
 #   package options
 %option       with_fsl_debuglogcode   no
@@ -80,6 +80,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_fsl_debuglogcode}" == "yes"
         --with-fsl-debuglogcode=yes \
         --with-fsl-debuglogfile=%{l_prefix}/var/fsl/debuglogfile \
