@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.5.3
+Version:      1.5.4
 Release:      20070316
 
 #   list of sources
