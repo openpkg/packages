@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 1.1
-%define       V_minor 4
+%define       V_major 1.2
+%define       V_minor %nil
 
 #   package information
 Name:         openmpi
@@ -36,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD-style
-Version:      %{V_major}.%{V_minor}
-Release:      20070131
+Version:      %{V_major}
+Release:      20070316
 
 #   package options
 %option       with_cxx     yes
