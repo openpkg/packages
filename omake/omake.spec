@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_base 0.9.8
-%define       V_rev  2
+%define       V_base 0.9.8.1
+%define       V_rev  1
 
 #   package information
 Name:         omake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT/LGPL/GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20061214
+Release:      20070317
 
 #   list of sources
 Source0:      http://mojave.metaprl.org/download/omake/omake-%{V_base}-%{V_rev}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
     prog omake = {
         version   = %{V_base}-%{V_rev}
         url       = http://omake.metaprl.org/download.html
-        regex     = omake-(__VER__)\.tar\.gz
+        regex     = omake-(\d+\.\d+(\.\d+)+-\d+)\.tar\.gz
     }
 
 %prep
