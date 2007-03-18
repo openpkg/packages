@@ -29,18 +29,18 @@
 #   package information
 Name:         hdf
 Summary:      Hierarchical Data Format
-URL:          http://hdf.ncsa.uiuc.edu/HDF5/
-Vendor:       NCSA
+URL:          http://www.hdfgroup.org/
+Vendor:       NCSA, The HDF Group
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20070318
 
 #   list of sources
-Source0:      ftp://ftp.ncsa.uiuc.edu/HDF/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
+Source0:      ftp://ftp.hdfgroup.org/HDF5/current/src/hdf%{V_major}-%{V_minor}.tar.gz
 Patch0:       hdf.patch
 
 #   build information
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog hdf = {
         version   = %{V_minor}
-        url       = ftp://ftp.ncsa.uiuc.edu/HDF/HDF5/current/src/
+        url       = ftp://ftp.hdfgroup.org/HDF5/current/src/
         regex     = hdf%{V_major}-(__VER__)\.tar\.gz
     }
 
