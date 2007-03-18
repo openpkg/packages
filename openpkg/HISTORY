@@ -2,8 +2,13 @@
 2007
 ====
 
+20070319 fix eval "rc" in rc.func which relies on PATH and conflicts with Plan 9 shell
+
+20070319 **** RELEASE AS PART OF OPENPKG 2.20070319 ****
 20070305 invalidate passwd and group tables from Name Service Cache Daemon after pwconv
 20070305 upgrade to rpmtool 1.1.0 remove dormant code for system user/group addition/removal
+
+20070303 **** RELEASE AS PART OF OPENPKG 2.20070303 ****
 20070302 upgrade to openpkg-registry 1.1.1 upgrade safety
 20070302 upgrade to openpkg-tools 1.4.3 direct access relative path names (identified by leading "./"); minor re fix in 1.4.4
 20070226 upgrade to openpkg-tools 1.4.2 direct access absolut path names (identified by leading "/"), download from URLs (including "file://")

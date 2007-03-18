@@ -176,7 +176,7 @@ rcService () {
     local chk="${3}"
     eval "local val=\$${var}"
     if [ ".${val}" = . ]; then
-        eval `rc ${1} status`
+        eval `@l_prefix@/bin/openpkg rc 2>/dev/null --silent ${1} status || true`
         eval "local val=\$${var}"
     fi
     if [ ".${val}" = ".${chk}" ]; then
