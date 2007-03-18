@@ -341,7 +341,7 @@ for cmd in $cmds; do
             done
 
             #   sanity check: is operation supported by current environment?
-            if [ ".$s_user" != ".$user" -a ".$user" != ".root" ]; then
+            if [ ".$s_user" != ".$user" -a ".$user" != ".root" -a ".$print" = .0 ]; then
                 echo "openpkg:rc:ERROR: $s_name:%$cmd: require root privileges to run as user \"$s_user\"" 1>&2
                 exit 1
             fi

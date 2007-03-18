@@ -2,6 +2,7 @@
 2007
 ====
 
+20070319 change "rc" to not check permissions for --print operations
 20070319 fix eval "rc" in rc.func which relies on PATH and conflicts with Plan 9 shell
 
 20070319 **** RELEASE AS PART OF OPENPKG 2.20070319 ****
