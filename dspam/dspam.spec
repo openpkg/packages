@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      3.6.8
-Release:      20070113
+Version:      3.8.0
+Release:      20070319
 
 #   list of sources
-Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
+Source0:      http://www.zdziarski.com/projects/dspam/sources/dspam-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog dspam = {
         version   = %{version}
-        url       = http://dspam.nuclearelephant.com/download.shtml
+        url       = http://www.zdziarski.com/projects/dspam/sources/
         regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
