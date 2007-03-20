@@ -28,12 +28,18 @@
 
 %hourly -u @l_musr@
     rcService openpkg enable yes || exit 0
-    reregister=0; @l_prefix@/bin/openpkg register --printstatus >/dev/null 2>&1 && reregister=1
-    #   check for "openpkg" executable from the OpenPKG Community series
-    #   if OSS, register with openpkg.org
-    community_version=`@l_prefix@/bin/openpkg --license 2>/dev/null | \
-        sed -e 'q' | egrep '[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*-C'`
-    if [ ".$community_version" != . -o $reregister -eq 1 ]; then
+    #   automatic (re-)registration
+    reregister=0
+    #   re-register if previously registered
+    @l_prefix@/bin/openpkg register --printstatus >/dev/null 2>&1 && reregister=1
+    #   re-register if "openpkg" executable from community series
+    [ $reregister -eq 0 ] && @l_prefix@/bin/openpkg --license 2>/dev/null \
+    | sed -e 'q' | egrep '[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*-C' >/dev/null && reregister=1
+    #   re-register if "openpkg release" configured to pull packages directly from openpkg.(org|com|net)
+    [ $reregister -eq 0 ] && @l_prefix@/bin/openpkg release --fmt='%u' \
+    | egrep '^[^:]*://(([^:]*:)?([^@]*@)?)?([^/]*\.)?openpkg\.(com|org|net)/' >/dev/null && reregister=1
+    #   perform (re-)registration
+    if [ $reregister -eq 1 ]; then
         [ $openpkg_reghour -lt 00 -o $openpkg_reghour -gt 23 ] && openpkg_reghour="3"
         now=`date '+%H'`
         [ $openpkg_reghour -eq $now ] || exit 0
