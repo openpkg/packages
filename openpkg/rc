@@ -48,12 +48,6 @@ rcfunc="$prefix/etc/rc.func"
 NL="
 "
 
-#   provide hook for "openpkg-rc" package which contains the
-#   new OSSP rc implementation as a replacement for this script.
-if [ -f "$prefix/lib/openpkg/rcng" ]; then
-    exec "$prefix/lib/openpkg/rcng" ${1+"$@"}
-fi
-
 ##
 ##  command line option parsing
 ##

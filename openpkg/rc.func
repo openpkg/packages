@@ -208,39 +208,3 @@ rcVarIsYes () {
     esac
 }
 
-#
-#   BACKWARD COMPATIBILITY FOR OPENPKG 1.2 ONLY:
-#   Mapping between old opXXX and new rcXXX functions.
-#
-
-opWarn () {
-    rcMsg -w "$*"
-}
-opErr () {
-    rcMsg -e "$*"
-}
-opPathAdd () {
-    rcPath -a "$@"
-}
-opPathDel () {
-    rcPath -r "$@"
-}
-opServiceEnabled () {
-    rcService ${1} enable yes
-}
-opService () {
-    rcService "$@"
-}
-opTmpDirGen () {
-    rcTmp -i -p ${1}
-}
-opTmpDirFile () {
-    eval "${3}=\$(rcTmp -f -n ${2})"
-}
-opTmpDirDel () {
-    rcTmp -k
-}
-opVarIsYes () {
-    rcVarIsYes "$@"
-}
-

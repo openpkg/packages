@@ -2,6 +2,8 @@
 2007
 ====
 
+20070320 remove old support for never finished rcng
+20070320 remove old backward compatibility from rc.func for OpenPKG 1.2's opXXX functions
 20070319 change "rc" to not check permissions for --print operations
 20070319 fix eval "rc" in rc.func which relies on PATH and conflicts with Plan 9 shell
 
