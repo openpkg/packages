@@ -23,7 +23,6 @@
 ##
 
 #   package version
-%define       V_dhtml                    20070223
 %define       V_prototype                1.5.0
 %define       V_rico                     1.1.2
 %define       V_rico_prototype           1.4
@@ -77,7 +76,7 @@
 %define       V_jquery_array             20070207
 %define       V_jquery_easing            1.1
 %define       V_excanvas                 20070207
-%define       V_oat                      2.2
+%define       V_oat                      2.3
 
 #   package information
 Name:         dhtml
@@ -89,8 +88,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        HTML
 License:      Open Source
-Version:      %{V_dhtml}
-Release:      20070316
+Version:      0
+Release:      20070321
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
