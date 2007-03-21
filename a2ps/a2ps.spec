@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20061013
+Release:      20070321
 
 #   list of sources
 Source0:      ftp://ftp.enst.fr/pub/unix/a2ps/a2ps-%{V_major}%{V_minor}.tar.gz
@@ -71,9 +71,12 @@ AutoReqProv:  no
     %{l_prefix}/bin/config install auxdir
 
 %build
+    ( echo "ac_cv_c_inline=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/a2ps \
         --disable-shared \
