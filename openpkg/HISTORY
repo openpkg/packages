@@ -2,6 +2,7 @@
 2007
 ====
 
+20070321 upgrade to openpkg-registry 1.1.2 replace HOSTNAME with FQDN when creating OPENPKG_DESC default
 20070320 automatic (re-)registration if previous registration, community series or release set to openpkg URLs
 20070320 improve generation of UUID_PLATFORM by using a better (no longer IP based) "discriminator" value
 20070320 remove old support for never finished rcng
