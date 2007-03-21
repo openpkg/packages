@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL (with exceptions)
-Version:      1.2.9
-Release:      20070316
+Version:      1.2.10
+Release:      20070321
 
 #   package options
 %option       with_ssl   no
