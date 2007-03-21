@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Bootstrapping
 License:      BSD-style
-Version:      1.1.1
-Release:      20070302
+Version:      1.1.2
+Release:      20070321
 
 #   package options
 %option       with_client  yes
