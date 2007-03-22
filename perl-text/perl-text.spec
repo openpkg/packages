@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl                         5.8.8
 %define       V_text_template                1.44
-%define       V_text_wrapper                 1.000
+%define       V_text_wrapper                 1.01
 %define       V_text_reform                  1.11
 %define       V_text_autoformat              1.13
 %define       V_text_quoted                  2.02
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070304
+Release:      20070322
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
