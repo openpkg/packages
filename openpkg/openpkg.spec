@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070321
+%define       V_openpkg  20070322
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1627,12 +1627,12 @@ Provides:     OpenPKG
     [ ".$prefix" = . ] && prefix="%{l_prefix}"
     prefix=`echo "$prefix" | sed -e 's;//*;/;g' -e 's;/$;;'`
 
-    #   register the OpenPKG instance in /etc/openpkg
-    registry="/etc/openpkg"
-    exists=`cat $registry 2>/dev/null | egrep "^ *${prefix} *\$"`
+    #   register instance in presence file
+    presence="/etc/openpkg"
+    exists=`cat $presence 2>/dev/null | egrep "^ *${prefix} *\$"`
     if [ ".$exists" = . ]; then
         ( umask 022
-          echo "${prefix}" >>$registry
+          echo "${prefix}" >>$presence
         ) 2>/dev/null || true
     fi
 
@@ -2487,19 +2487,19 @@ Provides:     OpenPKG
     r=`(uname -r) 2>/dev/null` || r='0.0'
     plid="${s}/${r}"
 
-    #   unregister the OpenPKG instance in /etc/openpkg
-    registry="/etc/openpkg"
-    exists=`cat $registry 2>/dev/null | egrep "^ *${prefix} *\$"`
+    #   unregister instance in presence file
+    presence="/etc/openpkg"
+    exists=`cat $presence 2>/dev/null | egrep "^ *${prefix} *\$"`
     if [ ".$exists" != . ]; then
         if [ ".$cusr" != ".root" ]; then
-            echo "openpkg:WARNING: skipping unregistering of $prefix in $registry" 1>&2
+            echo "openpkg:WARNING: skipping unregistering of $prefix in $presence" 1>&2
             echo "openpkg:WARNING: (would require root-privileges)" 1>&2
         else
-            cp $registry $registry.bak && \
-            egrep -v "^ *${prefix} *\$" $registry.bak >$registry
-            rm -f $registry.bak >/dev/null 2>&1
-            if [ ".`cat $registry`" = . ]; then
-                rm -f $registry >/dev/null 2>&1
+            cp $presence $presence.bak && \
+            egrep -v "^ *${prefix} *\$" $presence.bak >$presence
+            rm -f $presence.bak >/dev/null 2>&1
+            if [ ".`cat $presence`" = . ]; then
+                rm -f $presence >/dev/null 2>&1
             fi
         fi
     fi
