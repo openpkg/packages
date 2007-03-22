@@ -15,8 +15,10 @@
     crossroads_logfile="@l_prefix@/var/crossroads/crossroads.log"
 
 %status -u @l_susr@ -o
-    crossroads_usable="unknown"
+    crossroads_usable="no"
     crossroads_active="no"
+    @l_prefix@/sbin/crossroads configtest >/dev/null 2>&1 && \
+        crossroads_usable="yes"
     rcService crossroads enable yes && \
         @l_prefix@/sbin/crossroads status >/dev/null 2>&1 && \
         crossroads_active="yes"
