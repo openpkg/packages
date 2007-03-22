@@ -25,8 +25,8 @@
 #   package version
 %define       V_base_real 5.2
 %define       V_base_comp 52
-%define       V_plvl_raw  1
-%define       V_plvl_pad  001
+%define       V_plvl_raw  2
+%define       V_plvl_pad  002
 
 #   package information
 Name:         readline
@@ -39,12 +39,13 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20061213
+Release:      20070322
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
 Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
+Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,7 +65,6 @@ AutoReqProv:  no
         regex     = readline-(__VER__)\.tar\.gz
     }
     prog readline:patches = {
-        comment   = "cs: no patches available at this time"
         version   = %{V_base_comp}-%{V_plvl_pad}
         url       = ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/
         regex     = readline(\S+-\d+)
@@ -72,7 +72,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n readline-%{V_base_real}
-    %patch -p0 -P 1
+    %patch -p0 -P 1 2
 
 %build
     #   configure package
