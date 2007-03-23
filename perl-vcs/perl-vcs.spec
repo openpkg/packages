@@ -25,7 +25,7 @@
 #   versions of individual parts
 %define       V_perl            5.8.8
 %define       V_algorithm_diff  1.1902
-%define       V_algorithm_merge 0.07
+%define       V_algorithm_merge 0.08
 %define       V_vcs             0.14
 %define       V_vcs_lite        0.08
 %define       V_vcs_rcs_parser  0.07
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070322
+Release:      20070323
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
