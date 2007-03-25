@@ -32,7 +32,7 @@
 %define       V_statistics_ttest             1.1.0
 %define       V_statistics_chisquare         0.5
 %define       V_statistics_regression        0.15
-%define       V_statistics_rankcorrelation   0.0901
+%define       V_statistics_rankcorrelation   0.10
 %define       V_statistics_serialcorrelation 1.1
 
 #   package information
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070304
+Release:      20070325
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Basic-%{V_statistics_basic}.tar.gz
