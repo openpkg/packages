@@ -60,7 +60,7 @@
 %define       V_spry                     P1_4_12-14
 %define       V_dojo                     0.4.2
 %define       V_mochikit                 1.3.1
-%define       V_ffjs                     1.1
+%define       V_ffjs                     1.11
 %define       V_dwt                      0.2
 %define       V_jquery                   1.1.2
 %define       V_jquery_interface         1.2
@@ -89,7 +89,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20070321
+Release:      20070325
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
