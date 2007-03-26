@@ -38,13 +38,14 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20070223
+Release:      20070326
 
 #   package options
 %option       with_v2              no
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
+%option       with_threads         no
 %option       with_fts1            no
 %option       with_odbc            no
 
@@ -148,6 +149,9 @@ AutoReqProv:  no
               --prefix=%{l_prefix} \
 %if "%{with_utf8}" == "yes"
               --enable-utf8 \
+%endif
+%if "%{with_threads}" == "yes"
+              --enable-threadsafe \
 %endif
               --disable-shared
 %if "%{with_assert}" == "yes"
