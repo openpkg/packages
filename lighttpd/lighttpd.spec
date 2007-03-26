@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.13
-Release:      20070204
+Release:      20070326
 
 #   package options
 %option       with_fsl    yes
@@ -41,6 +41,7 @@ Release:      20070204
 %option       with_bzip2  no
 %option       with_ipv6   no
 %option       with_mysql  no
+%option       with_ldap   no
 %option       with_ssl    no
 %option       with_lua    no
 
@@ -68,6 +69,10 @@ PreReq:       fsl >= 1.5.0
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib
 PreReq:       mysql, zlib
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
 %endif
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
@@ -109,11 +114,14 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="%{l_fsl_libs}" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CXXFLAGS="%{l_cxxflags -O}"
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs}"
+%if "%{with_ldap}" == "yes"
+    LIBS="$LIBS -lldap -llber -lssl -lcrypto"
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/lighttpd \
@@ -123,7 +131,11 @@ AutoReqProv:  no
 %else
         --disable-ipv6 \
 %endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap \
+%else
         --without-ldap \
+%endif
 %if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix}/bin/mysql_config \
 %else
