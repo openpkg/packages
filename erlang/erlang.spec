@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real R11B-1
-%define       V_opkg R11B.1
+%define       V_real R11B-3
+%define       V_opkg R11B.3
 
 #   package information
 Name:         erlang
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070326
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
@@ -74,10 +74,11 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    JAVAC="false" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-ssl=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
