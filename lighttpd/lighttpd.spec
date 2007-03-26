@@ -42,6 +42,7 @@ Release:      20070326
 %option       with_ipv6   no
 %option       with_mysql  no
 %option       with_ldap   no
+%option       with_dav    no
 %option       with_ssl    no
 %option       with_lua    no
 
@@ -77,6 +78,10 @@ PreReq:       openldap, openssl
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
 PreReq:       pcre
+%endif
+%if "%{with_dav}" == "yes"
+BuildPreReq:  libxml, sqlite
+PreReq:       libxml, sqlite
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
@@ -140,6 +145,10 @@ AutoReqProv:  no
         --with-mysql=%{l_prefix}/bin/mysql_config \
 %else
         --without-mysql \
+%endif
+%if "%{with_dav}" == "yes"
+        --with-webdav-props \
+        --without-webdav-locks \
 %endif
 %if "%{with_pcre}" == "yes"
         --with-pcre \
