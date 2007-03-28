@@ -29,7 +29,7 @@
 %define       V_ldap_base   4.5p1
 %define       V_ldap_vers   0.3.8
 %define       V_connect     1.96
-%define       V_hpn         4.6p1-hpn12v16
+%define       V_hpn         4.6p1-hpn12v17
 
 #   package information
 Name:         openssh
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070313
+Release:      20070328
 
 #   package options
 %option       with_fsl          yes
