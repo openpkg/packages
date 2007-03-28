@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      1.8.75
-Release:      20070309
+Release:      20070328
 
 #   package options
 %option       with_ndbm  no
+%option       with_perl  no
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
@@ -46,6 +47,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -98,7 +103,26 @@ AutoReqProv:  no
     ln  $RPM_BUILD_ROOT%{l_prefix}/lib/libqdbm.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libndbm.a
 %endif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    for dir in depot curia villa; do
+        ( cd perl/$dir
+          %{l_prefix}/bin/perl-openpkg \
+              --args CC="%{l_cc}" \
+              --args OPTIMIZE="%{l_cflags}" \
+              --args INC="-I../.. %{l_cppflags}" \
+              --args LD="%{l_cc}" \
+              --args LIBS="-L../.. %{l_ldflags} -lqdbm" \
+              --args PREFIX="%{l_prefix}" \
+              configure build install
+        ) || exit $?
+    done
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
