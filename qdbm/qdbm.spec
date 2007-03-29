@@ -33,14 +33,16 @@ Class:        PLUS
 Group:        Database
 License:      LGPL
 Version:      1.8.75
-Release:      20070328
+Release:      20070329
 
 #   package options
 %option       with_ndbm  no
 %option       with_perl  no
+%option       with_cxx   no
 
 #   list of sources
 Source0:      http://qdbm.sourceforge.net/qdbm-%{version}.tar.gz
+Patch0:       qdbm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_lib_iconv_main=no"
@@ -88,12 +91,48 @@ AutoReqProv:  no
         --enable-nowarn
     %{l_make} %{l_mflags -O} \
         MYLIBS="libqdbm.a"
+%if "%{with_cxx}" == "yes"
+    (   cd plus
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags -O}" \
+        CXX="%{l_cxx}" \
+        CXXFLAGS="%{l_cxxflags}" \
+        ./configure \
+            --cache-file=../config.cache \
+            --prefix=%{l_prefix}
+        %{l_make} %{l_mflags -O} \
+            MYLIBS="libxqdbm.a"
+    ) || exit $?
+%endif
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    for dir in depot curia villa; do
+        (   cd perl/$dir
+            %{l_prefix}/bin/perl-openpkg \
+                --args PREFIX=%{l_prefix} \
+                --args CC=%{l_cc} \
+                --args LD=%{l_cc} \
+                --args "OPTIMIZE='%{l_cflags -O}'" \
+                --args "INC='-I../.. %{l_cppflags}'" \
+                --args "LIBS='-L../.. %{l_ldflags} -lqdbm'" \
+                configure build
+        ) || exit $?
+    done
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
         MYLIBS="libqdbm.a"
+%if "%{with_cxx}" == "yes"
+    (   cd plus
+        %{l_make} %{l_mflags} install \
+            DESTDIR=$RPM_BUILD_ROOT \
+            MYLIBS="libxqdbm.a"
+    ) || exit $?
+    rm -fr $RPM_BUILD_ROOT%{l_prefix}/share/qdbm/plus*
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/qdbm/[A-Z]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/qdbm/spex-ja.html
@@ -106,15 +145,8 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg prepare
     for dir in depot curia villa; do
-        ( cd perl/$dir
-          %{l_prefix}/bin/perl-openpkg \
-              --args CC="%{l_cc}" \
-              --args OPTIMIZE="%{l_cflags}" \
-              --args INC="-I../.. %{l_cppflags}" \
-              --args LD="%{l_cc}" \
-              --args LIBS="-L../.. %{l_ldflags} -lqdbm" \
-              --args PREFIX="%{l_prefix}" \
-              configure build install
+        (   cd perl/$dir
+            %{l_prefix}/bin/perl-openpkg install
         ) || exit $?
     done
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
