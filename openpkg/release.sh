@@ -132,10 +132,16 @@ case ".$url" in
         ;;
 esac
 
+#   read uuid
+[ -f "$prefix/etc/openpkg/uuid" ] && . "$prefix/etc/openpkg/uuid"
+
 #   generate output
 echo "X$opt_F" |\
 sed -e 's/^X//' \
     -e "s;%t;${tag};g" \
     -e "s;%u;${url};g" \
+    -e "s;%r;${UUID_REGISTRY};g" \
+    -e "s;%i;${UUID_INSTANCE};g" \
+    -e "s;%p;${UUID_PLATFORM};g" \
     -e 's/\\n/^/g' | tr '^' '\012'
 

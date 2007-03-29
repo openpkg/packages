@@ -148,8 +148,10 @@ distribution packages and indices are stored.
 The output format specification. The argument \fIformat\fR is an arbitrary
 string which can contain the special expansion constructs "\f(CW%t\fR\*(L" for
 expanding the release tag, \*(R"\f(CW%u\fR\*(L" for expanding the distribution \s-1URL\s0
-and \*(R"\f(CW\*(C`\en\*(C'\fR" for expanding an embedded newline character. The default
-\&\fIformat\fR is "\f(CW\*(C`OpenPKG\-%t %u\*(C'\fR".
+and \*(R"\f(CW\*(C`\en\*(C'\fR" for expanding an embedded newline character. 
+The instance \s-1UUID\s0 information is also availble by expanding
+\&\f(CW%r\fR to \s-1UUID_REGISTRY\s0, \f(CW%i\fR to \s-1UUID_INSTANCE\s0, \f(CW%p\fR to \s-1UUID_PLATFORM\s0.
+The default \fIformat\fR is "\f(CW\*(C`OpenPKG\-%t %u\*(C'\fR".
 .IP "\fB\-r\fR, \fB\-\-release\fR \fIrelease\fR" 4
 .IX Item "-r, --release release"
 The package "\f(CW\*(C`Release\*(C'\fR" header value to use for deriving the release
@@ -214,6 +216,9 @@ The default \fIurl\fR is "\f(CW\*(C`ftp://ftp.openpkg.org/*\*(C'\fR".
 \& TAG=2-STABLE-20060622
 \& URL=ftp://ftp.example.com/mirror/openpkg.org/*
 .Ve
+.SH "SEE ALSO"
+.IX Header "SEE ALSO"
+\&\fIuuid\fR\|(8)
 .SH "HISTORY"
 .IX Header "HISTORY"
 The \fBopenpkg release\fR command first appeared in \fBOpenPKG 2\-STABLE\-20060622\fR.

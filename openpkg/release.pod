@@ -48,8 +48,10 @@ distribution packages and indices are stored.
 The output format specification. The argument I<format> is an arbitrary
 string which can contain the special expansion constructs "C<%t>" for
 expanding the release tag, "C<%u>" for expanding the distribution URL
-and "C<\n>" for expanding an embedded newline character. The default
-I<format> is "C<OpenPKG-%t %u>".
+and "C<\n>" for expanding an embedded newline character. 
+The instance UUID information is also availble by expanding
+C<%r> to UUID_REGISTRY, C<%i> to UUID_INSTANCE, C<%p> to UUID_PLATFORM.
+The default I<format> is "C<OpenPKG-%t %u>".
 
 =item B<-r>, B<--release> I<release>
 
@@ -113,6 +115,10 @@ The default I<url> is "C<ftp://ftp.openpkg.org/*>".
  $ cat /openpkg/etc/openpkg/release
  TAG=2-STABLE-20060622
  URL=ftp://ftp.example.com/mirror/openpkg.org/*
+
+=head1 SEE ALSO
+
+uuid(8)
 
 =head1 HISTORY
 
