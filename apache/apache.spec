@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070324
+Release:      20070329
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -238,6 +238,7 @@ Patch4:       apache.patch.suphp
 Patch5:       apache.patch.modauthkerb
 Patch6:       apache.patch.modauthradius
 Patch7:       apache.patch.modssl
+Patch8:       apache.patch.modperl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -562,6 +563,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 2
+    %patch -p0 -d mod_perl-%{V_mod_perl} -P 8
 %endif
 %if "%{with_mod_php}" == "yes"
     %setup -q -T -D -a 3
