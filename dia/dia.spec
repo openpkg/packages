@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 0.94
-%define       V_minor %nil
+%define       V_major 0.96
+%define       V_minor 1
 
 #   package information
 Name:         dia
@@ -36,12 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      %{V_major}
-Release:      20061013
+Version:      %{V_major}.%{V_minor}
+Release:      20070329
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2
-Patch0:       dia.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog dia = {
-        version   = %{V_major}
+        version   = %{V_major}.%{V_minor}
         url       = http://www.gnome.org/projects/dia/downld.html
         regex     = ftp://ftp.gnome.org/pub/gnome/sources/dia/(\d+(\.\d+)+)/
         url       = ftp://ftp.gnome.org/pub/gnome/sources/dia/__NEWVER__/
@@ -78,7 +77,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dia-%{V_major}
-    %patch -p0
 
 %build
     %{l_shtool} subst \
