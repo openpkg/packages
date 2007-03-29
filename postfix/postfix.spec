@@ -25,7 +25,7 @@
 #   package versions
 %define       V_postfix      2.4.0
 %define       V_pflogsumm    1.1.0
-%define       V_whoson       2.3.7
+%define       V_whoson       2.4.0
 
 #   package information
 Name:         postfix
