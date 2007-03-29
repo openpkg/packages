@@ -53,6 +53,9 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc::with_cxx = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
