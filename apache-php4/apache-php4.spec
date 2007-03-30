@@ -45,7 +45,7 @@
 %define       V_mod_gzip           1.3.26.1a
 %define       V_mod_layout         3.3
 %define       V_mod_macro          1.1.2
-%define       V_mod_perl           1.29
+%define       V_mod_perl           1.30
 %define       V_mod_php            4.4.6
 %define       V_mod_php_hardened   4.4.4-0.4.15
 %define       V_mod_php_suhosin_e  0.9.18
@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070329
+Release:      20070330
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -235,7 +235,6 @@ Patch5:       apache-php4.patch.php
 Patch6:       apache-php4.patch.modauthkerb
 Patch7:       apache-php4.patch.modauthradius
 Patch8:       apache-php4.patch.modssl
-Patch9:       apache-php4.patch.modperl
 
 #   build information
 Prefix:       %{l_prefix}
@@ -562,7 +561,6 @@ Provides:     apache = %{version}-%{release}
 %endif
 %if "%{with_mod_perl}" == "yes"
     %setup -q -T -D -a 2
-    %patch -p0 -d mod_perl-%{V_mod_perl} -P 9
 %endif
 %if "%{with_mod_php}" == "yes"
     %setup -q -T -D -a 3
