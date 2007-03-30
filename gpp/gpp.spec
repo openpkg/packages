@@ -25,7 +25,7 @@
 #   package information
 Name:         gpp
 Summary:      Generic Preprocessor
-URL:          http://www.nothingisreal.com/gpp/
+URL:          http://en.nothingisreal.com/wiki/GPP
 Vendor:       Denis Auroux
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        MacroProcessor
 License:      LGPL
 Version:      2.24
-Release:      20061013
+Release:      20070330
 
 #   list of sources
-Source0:      http://www.nothingisreal.com/gpp/gpp-%{version}.tar.bz2
+Source0:      http://files.nothingisreal.com/software/gpp/gpp-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog gpp = {
         version   = %{version}
-        url       = http://www.nothingisreal.com/gpp/
+        url       = http://files.nothingisreal.com/software/gpp/
         regex     = gpp-(__VER__)\.tar\.bz2
     }
 
