@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.87
-Release:      20061114
+Version:      1.89
+Release:      20070401
 
 #   list of sources
 Source0:      http://www.han.de/~werner/ytree-%{version}.tar.gz
@@ -78,19 +78,18 @@ AutoReqProv:  no
     #   determine standard set of build-time flags
     export CC="%{l_cc}"
     export ADD_CFLAGS="%{l_cflags -O} %{l_cppflags} -DNCURSES"
-    export LFLAGS="%{l_ldflags}"
-    export LIBS="-lncurses -lreadline $termlib"
+    export LDFLAGS="%{l_ldflags} -lreadline -lncurses $termlib"
 
     #   determine platform specific build-time flags extensions
     case "%{l_platform -t}" in
-        *-freebsd* ) LIBS="$LIBS -lcompat" ;;
+        *-freebsd* ) LDFLAGS="$LDFLAGS -lcompat" ;;
         *-sunos*   ) ADD_CFLAGS="$ADD_CFLAGS -DSVR4" ;;
     esac
 
     #   build program
     %{l_make} %{l_mflags} \
         CC="$CC" ADD_CFLAGS="$ADD_CFLAGS" \
-        LFLAGS="$LFLAGS" LIBS="$LIBS"
+        LDFLAGS="$LDFLAGS"
 
 %install
     rm -rf $RPM_BUILD_ROOT
