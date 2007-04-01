@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      Public Domain
-Version:      2.8
-Release:      20061013
+Version:      3.0
+Release:      20070401
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
