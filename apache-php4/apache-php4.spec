@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070330
+Release:      20070402
 
 #   package options (suexec related)
 %option       with_suexec               yes

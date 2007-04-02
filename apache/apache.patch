@@ -114,3 +114,15 @@ Index: apache_1.3.37/src/main/util_script.c
      if (!(env_path = ap_pstrdup(r->pool, getenv("PATH")))) {
  	env_path = DEFAULT_PATH;
      }
+Index: apache_1.3.37/src/include/ap_sha1.h
+--- apache_1.3.37/src/include/ap_sha1.h.orig	2007-04-02 16:48:10 +0200
++++ apache_1.3.37/src/include/ap_sha1.h	2007-04-02 16:56:23 +0200
+@@ -38,7 +38,7 @@
+ #define AP_SHA1PW_ID "{SHA}"
+ #define AP_SHA1PW_IDLEN 5
+ 
+-typedef unsigned long AP_LONG;     /* a 32-bit quantity */
++typedef unsigned int AP_LONG;     /* a 32-bit quantity */
+ 
+ typedef struct {
+     AP_LONG digest[5];             /* message digest */
