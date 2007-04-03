@@ -59,9 +59,9 @@ Index: milter-greylist.c
  #include "dump.h"
  #include "acl.h"
 @@ -107,9 +107,7 @@
- static void add_recipient(struct mlfi_priv *, char *);
  static void set_sr_defaults(struct mlfi_priv *, char *, char *, char *);
  static sfsistat stat_from_code(char *);
+ static int mg_setreply(SMFICTX *, struct mlfi_priv *, char *);
 -#ifndef USE_POSTFIX
  static char *local_ipstr(struct mlfi_priv *);
 -#endif
