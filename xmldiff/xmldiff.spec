@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      0.2.5
-Release:      20061013
+Release:      20070405
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz
@@ -50,8 +50,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    XMLDiff is a command-line tool and corresponding C++ library for
-    difference determination of XML format files.
+    libxmldiff is a C++ library for determining the difference between
+    XML files. Its companion tool xmldiff(1) is similar to diff(1) but
+    instead of Unified or Context Diff output the output is again a XML
+    document.
 
 %track
     prog xmldiff = {
