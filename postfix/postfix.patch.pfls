@@ -3,20 +3,20 @@ of the OSSP fsl based Postfix logfile and additionally allows
 one to specify a more flexible data format.
 
 Index: pflogsumm.1
---- pflogsumm.1.orig	2003-12-12 15:41:55 +0100
-+++ pflogsumm.1	2006-08-26 09:36:50 +0200
-@@ -225,6 +225,8 @@
+--- pflogsumm.1.orig	2007-04-06 16:11:28 +0200
++++ pflogsumm.1	2007-04-06 17:35:12 +0200
+@@ -172,6 +172,8 @@
  .Vb 2
  \&    -d today       generate report for just today
  \&    -d yesterday   generate report for just "yesterday"
 +\&    -d YYYY-MM-DD  generate report for just "YYYY-MM-DD"
 +\&                   (Really takes string Date::Parse will handle)
  .Ve
+ .PP
  .Vb 1
- \&    -e             extended (extreme? excessive?) detail
 Index: pflogsumm.pl
---- pflogsumm.pl.orig	2003-12-12 15:40:19 +0100
-+++ pflogsumm.pl	2006-08-26 09:37:43 +0200
+--- pflogsumm.pl.orig	2007-04-06 16:06:37 +0200
++++ pflogsumm.pl	2007-04-06 17:37:09 +0200
 @@ -10,7 +10,7 @@
  
  =head1 SYNOPSIS
@@ -36,26 +36,26 @@ Index: pflogsumm.pl
  
      -e             extended (extreme? excessive?) detail
  
-@@ -361,6 +364,7 @@
- # ---Begin: SMTPD_STATS_SUPPORT---
- use Date::Calc qw(Delta_DHMS);
- # ---End: SMTPD_STATS_SUPPORT---
+@@ -359,6 +362,7 @@
+ use strict;
+ use locale;
+ use Getopt::Long;
 +use Date::Parse;
+ eval { require Date::Calc };
+ my $hasDateCalc = $@ ? 0 : 1;
  
- my $mailqCmd = "mailq";
- my $release = "1.1.0";
-@@ -516,8 +520,8 @@
+@@ -542,8 +546,8 @@
      my $logRmdr;
      next unless((($msgMonStr, $msgDay, $msgHr, $msgMin, $msgSec, $logRmdr) =
  	/^(...) +(\d+) (..):(..):(..) \S+ (.+)$/o) == 6);
--    unless((($cmd, $qid) = $logRmdr =~ m#^(?:vmailer|postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
--           (($cmd, $qid) = $logRmdr =~ m#^((?:vmailer|postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
-+    unless((($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+(?:vmailer|postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
-+           (($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+((?:vmailer|postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
+-    unless((($cmd, $qid) = $logRmdr =~ m#^(?:postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
+-           (($cmd, $qid) = $logRmdr =~ m#^((?:postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
++    unless((($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+(?:postfix|$syslogName)/([^\[:]*).*?: ([^:\s]+)#o) == 2 ||
++           (($cmd, $qid) = $logRmdr =~ m#^<[a-z]+>\s+((?:postfix)(?:-script)?)(?:\[\d+\])?: ([^:\s]+)#o) == 2)
      {
  	#print UNPROCD "$_";
  	next;
-@@ -1374,11 +1378,11 @@
+@@ -1394,11 +1398,11 @@
      if($dateOpt eq "yesterday") {
  	$time -= $aDay;
      } elsif($dateOpt ne "today") {
