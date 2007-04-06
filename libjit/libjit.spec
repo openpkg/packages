@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      0.0.6
-Release:      20061013
+Version:      0.1.0
+Release:      20070406
 
 #   list of sources
-Source0:      http://www.southern-storm.com.au/download/libjit-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/dotgnu/pnet/libjit-%{version}.tar.gz
 Patch0:       libjit.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog libjit = {
         version   = %{version}
-        url       = http://www.southern-storm.com.au/libjit.html
+        url       = ftp://ftp.gnu.org/gnu/dotgnu/pnet/
         regex     = libjit-(__VER__)\.tar\.gz
     }
 
