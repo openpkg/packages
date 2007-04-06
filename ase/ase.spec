@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.2.0
+Version:      0.2.1
 Release:      20070406
 
 #   package options
@@ -46,8 +46,8 @@ Source1:      rc.ase
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20060513, make
+PreReq:       OpenPKG, openpkg >= 20060513
 PreReq:       perl
 %if "%{with_server}" == "yes"
 PreReq:       perl-dbi, perl-dbi::with_dbd_sqlite = yes, perl-dbix

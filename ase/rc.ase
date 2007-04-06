@@ -16,13 +16,13 @@
 
 %hourly -u @l_nusr@
     rcService ase enable yes || exit 0
-    @l_prefix@/lib/openpkg/curl -s \
+    @l_prefix@/lib/openpkg/curl -k -s \
         "$ase_url?mode=cron;period=hourly" \
         >/dev/null 2>&1|| true
 
 %daily -u @l_nusr@
     rcService ase enable yes || exit 0
-    @l_prefix@/lib/openpkg/curl -s \
+    @l_prefix@/lib/openpkg/curl -k -s \
         "$ase_url?mode=cron;period=daily" \
         >/dev/null 2>&1 || true
 
