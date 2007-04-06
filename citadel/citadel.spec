@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      7.06
-Release:      20070309
+Version:      7.07
+Release:      20070406
 
 #   package options
 %option       with_ical   no
@@ -74,8 +74,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n citadel
-    [ -d files ] && rmdir files
+    %setup -q
     %patch -p0
 
 %build
