@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        XML
 License:      GPL
 Version:      0.2.5
-Release:      20070405
+Release:      20070406
 
 #   list of sources
 Source0:      http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog xmldiff = {
         version   = %{version}
         url       = http://people.via.ecp.fr/~remi/soft/xml/libxmldiff/libxmldiff_en.php3
-        regex     = libxmldiff-(__VER__)\.tar\.gz
+        regex     = libxmldiff-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
