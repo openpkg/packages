@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      0.6.3
-Release:      20070406
+Release:      20070407
 
 #   package options
 %option       with_fsl  yes
@@ -136,9 +136,9 @@ AutoReqProv:  no
 %post
     #   after upgrade, restart service
     if [ $1 -eq 1 ]; then
-        if [ ! -f $RPM_INSTALL_PREFIX/etc/milter-dkim/main.example.com.pem ]; then
+        if [ ! -f $RPM_INSTALL_PREFIX/etc/milter-dkim/mail.example.com.pem ]; then
             $RPM_INSTALL_PREFIX/sbin/milter-dkim-genkey \
-                main example.com $RPM_INSTALL_PREFIX/etc/milter-dkim/main.example.com.pem 1024
+                mail example.com $RPM_INSTALL_PREFIX/etc/milter-dkim/mail.example.com.pem 1024
         fi
     elif [ $1 -eq 2 ]; then
         eval `%{l_rc} milter-dkim status 2>/dev/null`
@@ -150,7 +150,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} milter-dkim stop 2>/dev/null
-        rm -f $RPM_INSTALL_PREFIX/etc/milter-dkim/main.example.com.pem >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/etc/milter-dkim/mail.example.com.pem >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/* >/dev/null 2>&1 || true
     fi
     exit 0
