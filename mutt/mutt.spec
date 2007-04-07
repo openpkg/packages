@@ -22,8 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: patches still not updated
+
 #   package version
-%define       V_mutt                  1.5.14
+%define       V_mutt                  1.5.15
 %define       V_mutt_patches          1.5.14
 %define       V_mutt_patches_sidebar  1.5.14.sidebar.20070223
 
@@ -38,7 +40,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20070228
+Release:      20070407
 
 #   build options
 %option       with_comp      no
