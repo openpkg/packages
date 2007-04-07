@@ -101,7 +101,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/milter-dkim \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/milter-dkim/tmp
+        $RPM_BUILD_ROOT%{l_prefix}/var/milter-dkim/milter-dkim.tmp
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
@@ -151,7 +151,10 @@ AutoReqProv:  no
     if [ $1 -eq 0 ]; then
         %{l_rc} milter-dkim stop 2>/dev/null
         rm -f $RPM_INSTALL_PREFIX/etc/milter-dkim/mail.example.com.pem >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.log      >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.pid      >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.socket   >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.tmp/*    >/dev/null 2>&1 || true
     fi
     exit 0
 
