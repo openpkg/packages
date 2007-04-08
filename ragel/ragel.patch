@@ -1,6 +1,6 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2007-03-11 00:19:40 +0100
-+++ doc/Makefile.in	2007-03-15 08:15:18 +0100
+--- doc/Makefile.in.orig	2007-04-04 03:12:44 +0200
++++ doc/Makefile.in	2007-04-08 09:55:53 +0200
 @@ -36,7 +36,7 @@
  MANPAGES = ragel.1 rlgen-cd.1 rlgen-java.1 rlgen-ruby.1 rlgen-dot.1
  
@@ -19,33 +19,9 @@ Index: doc/Makefile.in
 -	gzip -c ../ChangeLog > ChangeLog.gz
 -	install -m 644 ChangeLog.gz $(docdir)/ChangeLog.gz
 -	rm ChangeLog.gz
-Index: ragel/rlparse.cpp
---- ragel/rlparse.cpp.orig	2007-03-14 22:09:39 +0100
-+++ ragel/rlparse.cpp	2007-03-15 08:17:17 +0100
-@@ -32,7 +32,7 @@
- #include "ragel.h"
- #include <iostream>
- #include <errno.h>
--#include <malloc.h>
-+#include <stdlib.h>
- 
- using std::cout;
- using std::cerr;
-Index: ragel/rlparse.kl
---- ragel/rlparse.kl.orig	2007-03-13 00:57:56 +0100
-+++ ragel/rlparse.kl	2007-03-15 08:16:50 +0100
-@@ -23,7 +23,7 @@
- #include "ragel.h"
- #include <iostream>
- #include <errno.h>
--#include <malloc.h>
-+#include <stdlib.h>
- 
- using std::cout;
- using std::cerr;
 Index: redfsm/gendata.cpp
---- redfsm/gendata.cpp.orig	2007-03-12 21:58:18 +0100
-+++ redfsm/gendata.cpp	2007-03-15 08:15:18 +0100
+--- redfsm/gendata.cpp.orig	2007-03-27 05:45:11 +0200
++++ redfsm/gendata.cpp	2007-04-08 09:55:53 +0200
 @@ -20,6 +20,7 @@
   */
  
@@ -54,33 +30,9 @@ Index: redfsm/gendata.cpp
  #include <iostream>
  
  using std::cerr;
-Index: redfsm/xmlparse.cpp
---- redfsm/xmlparse.cpp.orig	2007-03-14 22:09:39 +0100
-+++ redfsm/xmlparse.cpp	2007-03-15 08:17:48 +0100
-@@ -32,7 +32,7 @@
- #include "common.h"
- #include "gendata.h"
- #include <iostream>
--#include <malloc.h>
-+#include <stdlib.h>
- 
- using std::cout;
- using std::ostream;
-Index: redfsm/xmlparse.kl
---- redfsm/xmlparse.kl.orig	2007-03-11 00:21:36 +0100
-+++ redfsm/xmlparse.kl	2007-03-15 08:17:55 +0100
-@@ -23,7 +23,7 @@
- #include "common.h"
- #include "gendata.h"
- #include <iostream>
--#include <malloc.h>
-+#include <stdlib.h>
- 
- using std::cout;
- using std::ostream;
 Index: rlgen-cd/fsmcodegen.cpp
---- rlgen-cd/fsmcodegen.cpp.orig	2007-03-14 20:58:14 +0100
-+++ rlgen-cd/fsmcodegen.cpp	2007-03-15 08:15:18 +0100
+--- rlgen-cd/fsmcodegen.cpp.orig	2007-03-27 05:45:11 +0200
++++ rlgen-cd/fsmcodegen.cpp	2007-04-08 09:55:53 +0200
 @@ -25,6 +25,7 @@
  #include "fsmcodegen.h"
  #include "redfsm.h"
@@ -91,7 +43,7 @@ Index: rlgen-cd/fsmcodegen.cpp
  #include <assert.h>
 Index: rlgen-cd/fsmcodegen.h
 --- rlgen-cd/fsmcodegen.h.orig	2007-03-14 20:58:14 +0100
-+++ rlgen-cd/fsmcodegen.h	2007-03-15 08:15:18 +0100
++++ rlgen-cd/fsmcodegen.h	2007-04-08 09:55:53 +0200
 @@ -30,6 +30,10 @@
  #include "common.h"
  #include "gendata.h"
