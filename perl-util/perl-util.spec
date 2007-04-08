@@ -91,7 +91,7 @@
 %define       V_want                     0.12
 %define       V_class_insideout          1.06
 %define       V_class_trait              0.22
-%define       V_hash_merge               0.08
+%define       V_hash_merge               0.09
 
 #   package information
 Name:         perl-util
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070331
+Release:      20070408
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
