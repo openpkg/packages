@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD-style
 Version:      1.1.2.1
-Release:      20061013
+Release:      20070409
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %track
     prog libnet = {
         version   = %{version}
-        url       = http://www.packetfactory.net/libnet/dist/
-        regex     = libnet-(\d+\.\d+\.\d+(\.\d+)?)\.tar\.gz
+        url       = http://www.packetfactory.net/libnet/
+        regex     = Stable\s+Version:\s+<a\s+href=".*?">(\d+\.\d+\.\d+(\.\d+)?)</a>
     }
 
 %prep
