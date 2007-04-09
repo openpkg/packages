@@ -29,7 +29,7 @@
 #   package information
 Name:         fping
 Summary:      ICMP Host Pinging Tool
-URL:          http://www.fping.com/
+URL:          http://fping.sourceforge.net/
 Vendor:       Thomas Dzubin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20061013
+Release:      20070409
 
 #   list of sources
-Source0:      http://www.fping.com/download/fping-%{V_real}.tar.gz
+Source0:      http://fping.sourceforge.net/download/fping-%{V_real}.tar.gz
 Patch0:       fping.patch
 
 #   build information
@@ -66,8 +66,9 @@ AutoReqProv:  no
 
 %track
     prog fping = {
+        comment   = "rse: unversioned tarball"
         version   = %{V_real}
-        url       = http://www.fping.com/download/
+        url       = http://fping.sourceforge.net/download/
         regex     = fping-(\d+\.\w+)\.tar\.gz
     }
 
