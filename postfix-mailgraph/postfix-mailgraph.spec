@@ -25,18 +25,18 @@
 #   package information
 Name:         postfix-mailgraph
 Summary:      Postfix Mail Graphing
-URL:          http://people.ee.ethz.ch/~dws/software/mailgraph/
+URL:          http://mailgraph.schweikert.ch/
 Vendor:       David Schweikert
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.12
-Release:      20061114
+Version:      1.13
+Release:      20070409
 
 #   list of sources
-Source0:      http://people.ee.ethz.ch/~dws/software/mailgraph/pub/mailgraph-%{version}.tar.gz
+Source0:      http://mailgraph.schweikert.ch/pub/mailgraph-%{version}.tar.gz
 Source1:      rc.postfix-mailgraph
 Patch0:       postfix-mailgraph.patch
 
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog postfix-mailgraph = {
         version   = %{version}
-        url       = http://people.ee.ethz.ch/~dws/software/mailgraph/pub/
+        url       = http://mailgraph.schweikert.ch/pub/
         regex     = mailgraph-(__VER__)\.tar\.gz
     }
 
