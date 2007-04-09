@@ -33,7 +33,10 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.8.4
-Release:      20070201
+Release:      20070409
+
+#   package options
+%option       with_ssl  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/x11vnc-%{version}.tar.gz
@@ -45,6 +48,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  X11, zlib, jpeg
 PreReq:       X11, zlib, jpeg
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,6 +78,13 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_ssl}" == "yes"
+        --with-crypto \
+        --with-ssl \
+%else
+        --without-crypto \
+        --without-ssl \
+%endif
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir`
