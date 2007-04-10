@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
-Version:      6.0.1
-Release:      20070405
+Version:      6.0.2
+Release:      20070410
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/echoping/echoping-%{version}.tar.gz
