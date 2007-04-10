@@ -28,7 +28,7 @@
 %define       V_authen_krb5_admin        0.09
 %define       V_authen_krb5_simple       0.32
 %define       V_authen_krb5_easy         0.90
-%define       V_authen_krb5password      1.02
+%define       V_authen_krb5password      1.03
 
 #   package information
 Name:         perl-kerberos
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070120
+Release:      20070410
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JH/JHORWITZ/Krb5-%{V_authen_krb5}.tar.gz
