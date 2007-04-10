@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
-Version:      1.1.1
-Release:      20061211
+Version:      1.1.2
+Release:      20070410
 
 #   list of sources
 Source0:      ftp://ftp.xelerance.com/sshfp/sshfp-%{version}.tar.gz
