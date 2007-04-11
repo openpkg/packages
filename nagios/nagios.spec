@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_nagios                   2.9
-%define       V_nagios_plugins           1.4.7
+%define       V_nagios_plugins           1.4.8
 %define       V_perl_nagios_plugin       0.14
 %define       V_perl_nagios_object       0.17
 %define       V_perl_nagios_cmd          0.05
