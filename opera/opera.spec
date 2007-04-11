@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_openpkg   9.10
-%define       V_bsd_comp  910
-%define       V_bsd_real  9.10-20061214.1
-%define       V_lnx_comp  910
-%define       V_lnx_real  9.10-20061214.1
-%define       V_sol_comp  910
-%define       V_sol_real  9.10-20061214.1
+%define       V_openpkg   9.20
+%define       V_bsd_comp  920
+%define       V_bsd_real  9.20-20070409.1
+%define       V_lnx_comp  920
+%define       V_lnx_real  9.20-20070409.1
+%define       V_sol_comp  920
+%define       V_sol_real  9.20-20070409.1
 
 #   package information
 Name:         opera
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20061216
+Release:      20070411
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/static/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2
