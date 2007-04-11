@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2006-11-06 16:01:08 +0100
-+++ configure	2006-12-30 14:32:43 +0100
+--- configure.orig	2007-03-28 21:12:16 +0200
++++ configure	2007-04-11 08:41:47 +0200
 @@ -5086,7 +5086,7 @@
  
  SMMILTER=`echo ../sendmail-*/include`
@@ -12,7 +12,7 @@ Index: configure
  if test "${ac_cv_path_MINCLUDE+set}" = set; then
 Index: embperl.c
 --- embperl.c.orig	2006-08-30 20:11:14 +0200
-+++ embperl.c	2006-12-30 14:32:11 +0100
++++ embperl.c	2007-04-11 08:41:47 +0200
 @@ -28,6 +28,9 @@
      char *argv[6];
      int argc;
@@ -32,14 +32,14 @@ Index: embperl.c
      if (subFilter) {
  	argv[0] = "";
 Index: mimedefang.c
---- mimedefang.c.orig	2006-11-02 15:38:56 +0100
-+++ mimedefang.c	2006-12-30 14:32:51 +0100
-@@ -64,7 +64,7 @@
+--- mimedefang.c.orig	2007-04-02 19:33:57 +0200
++++ mimedefang.c	2007-04-11 08:42:14 +0200
+@@ -65,7 +65,7 @@
  #include <arpa/inet.h>
  #include <netdb.h>
  
 -#include "libmilter/mfapi.h"
 +#include "milter/mfapi.h"
+ #include "milter_cap.h"
  
  #include <sys/socket.h>
- #include <sys/un.h>
