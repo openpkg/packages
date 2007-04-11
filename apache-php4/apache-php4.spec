@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070402
+Release:      20070411
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -93,6 +93,7 @@ Release:      20070402
 
 #   package options (additionally used Apache modules; you have to know what you do)
 %option       with_mod_access_referer   no
+%option       with_mod_auth_digest      no
 %option       with_mod_auth_kerb        no
 %option       with_mod_auth_ldap        no
 %option       with_mod_auth_mysql       no
@@ -1313,6 +1314,10 @@ Provides:     apache = %{version}-%{release}
 %endif
 %if "%{with_mod_auth_kerb}" == "yes"
           --activate-module=src/modules/mod_auth_kerb/libmod_auth_kerb.a \
+%endif
+%if "%{with_mod_auth_digest}" == "yes"
+          --disable-module=digest \
+          --enable-module=auth_digest \
 %endif
           --enable-module=so
       %{l_make} %{l_mflags -O} build-quiet
