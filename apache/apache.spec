@@ -43,7 +43,7 @@
 %define       V_mod_evasive        1.10.1
 %define       V_mod_fastcgi        2.4.2
 %define       V_mod_gzip           1.3.26.1a
-%define       V_mod_layout         3.3
+%define       V_mod_layout         3.4
 %define       V_mod_macro          1.1.2
 %define       V_mod_perl           1.30
 %define       V_mod_php            5.2.1
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070410
+Release:      20070411
 
 #   package options (suexec related)
 %option       with_suexec               yes
