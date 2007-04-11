@@ -51,7 +51,7 @@
 %define       V_tk_splashscreen      1.0
 %define       V_tk_task              1.1
 %define       V_tk_textansicolor     0.15
-%define       V_tk_treegraph         1.029
+%define       V_tk_treegraph         1.030
 %define       V_tk_workspace         1.75
 %define       V_tk_worldcanvas       1.2.7
 
@@ -66,7 +66,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070203
+Release:      20070411
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
