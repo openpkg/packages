@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
-Version:      0.13.0
-Release:      20070125
+Version:      0.13.1
+Release:      20070412
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources/ortp-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://download.savannah.nongnu.org/releases/linphone/ortp/sources
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -62,6 +62,7 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    %{l_prefix}/bin/autoreconf -i --force
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     GREP="grep" \
