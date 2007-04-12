@@ -70,6 +70,9 @@ License:      ASF
 Version:      %{V_apache}
 Release:      20070412
 
+#   package options (Apache core related)
+%option       with_hard_server_limit    256
+
 #   package options (suexec related)
 %option       with_suexec               yes
 %option       with_suexec_caller        %{l_nusr}
@@ -676,12 +679,14 @@ AutoReqProv:  no
     #   optionally pre-configure Apache for mod_php and mod_dav
 %if "%{with_mod_php}" == "yes" || "%{with_mod_dav}" == "yes"
     ( cd apache_%{V_apache}
-      CC="%{l_cc}" \
 %if "%{with_debug}" == "yes"
-      CFLAGS="%{l_cflags} -g" \
+      cflags="%{l_cflags} -g" \
 %else
-      CFLAGS="%{l_cflags -O}" \
+      cflags="%{l_cflags -O}" \
 %endif
+      cflags="$cflags -DHARD_SERVER_LIMIT=%{with_hard_server_limit}"
+      CC="%{l_cc}" \
+      CFLAGS="$cflags" \
       ./configure \
 %if "%{with_mod_ssl}" == "yes" || "%{with_mod_define}" == "yes"
           --enable-rule=EAPI \
@@ -1149,6 +1154,7 @@ AutoReqProv:  no
 %else
       cflags="%{l_cflags -O}"
 %endif
+      cflags="$cflags -DHARD_SERVER_LIMIT=%{with_hard_server_limit}"
       ldflags=""
       libs=""
 %if "%{with_mod_auth_pam}" == "yes"
