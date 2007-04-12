@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20070108
+Release:      20070412
 
 #   package options
 %option       with_fsl    yes
