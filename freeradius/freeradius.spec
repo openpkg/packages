@@ -26,8 +26,8 @@
 #   FIXME: rse: still not run-time tested
 
 #   package version
-%define       V_real 1.1.5
-%define       V_here 1.1.5
+%define       V_real 1.1.6
+%define       V_here 1.1.6
 
 #   package information
 Name:         freeradius
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      %{V_here}
-Release:      20070306
+Release:      20070412
 
 #   package options
 %option       with_mysql     no
