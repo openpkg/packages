@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070306
+Release:      20070412
 
 #   package options
 %option       with_suhosin              no
@@ -74,6 +74,7 @@ Release:      20070306
 %option       with_pear                 no
 %option       with_pgsql                no
 %option       with_sendmail             no
+%option       with_simplexml            no
 %option       with_snmp                 no
 %option       with_sqlite               no
 %option       with_ssl                  no
@@ -232,6 +233,10 @@ PreReq:       unixodbc
 %if "%{with_sendmail}" == "yes"
 BuildPreReq:  MTA
 PreReq:       MTA
+%endif
+%if "%{with_simplexml}" == "yes"
+BuildPreReq:  libxml
+PreReq:       libxml
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -459,6 +464,13 @@ AutoReqProv:  no
         --with-pear=%{l_prefix}/lib/php \
 %else
         --without-pear \
+%endif
+%if "%{with_simplexml}" == "yes"
+        --enable-simplexml \
+        --enable-libxml \
+        --with-libxml-dir=%{l_prefix} \
+%else
+        --disable-simplexml \
 %endif
 %if "%{with_snmp}" == "yes"
         --with-snmp=%{l_prefix} \

@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070411
+Release:      20070412
 
 #   package options (suexec related)
 %option       with_suexec               yes
@@ -141,6 +141,7 @@ Release:      20070411
 %option       with_mod_php_pcre         no
 %option       with_mod_php_pgsql        no
 %option       with_mod_php_sendmail     no
+%option       with_mod_php_simplexml    no
 %option       with_mod_php_snmp         no
 %option       with_mod_php_sqlite       no
 %option       with_mod_php_ssl          no
@@ -377,6 +378,10 @@ PreReq:       postgresql, openssl
 %if "%{with_mod_php_sendmail}" == "yes"
 BuildPreReq:  MTA
 PreReq:       MTA
+%endif
+%if "%{with_mod_php_simplexml}" == "yes"
+BuildPreReq:  libxml
+PreReq:       libxml
 %endif
 %if "%{with_mod_php_snmp}" == "yes"
 BuildPreReq:  snmp
@@ -874,6 +879,13 @@ AutoReqProv:  no
 %if "%{with_mod_php_imap}" == "yes"
           --with-imap=%{l_prefix} \
           --with-imap-ssl=%{l_prefix} \
+%endif
+%if "%{with_mod_php_simplexml}" == "yes"
+          --enable-simplexml \
+          --enable-libxml \
+          --with-libxml-dir=%{l_prefix} \
+%else
+          --disable-simplexml \
 %endif
 %if "%{with_mod_php_xml}" == "yes"
           --enable-xml \
