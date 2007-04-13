@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.2.1
-Release:      20070406
+Version:      0.3.0
+Release:      20070413
 
 #   package options
 %option       with_client  yes
