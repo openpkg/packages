@@ -214,6 +214,7 @@ Index: modules/mod_auth_unix.c
 -----------------------------------------------------------------------------
 
 Security Fix (CVE-2006-5815, according to CVE, but vendor thinks differently)
+Security Fix (CVE-2006-6171, according to OpenPKG GmbH information)
 
 Index: src/main.c
 --- src/main.c.orig	2006-03-15 20:41:01 +0100
@@ -1279,3 +1280,54 @@ Index: modules/mod_auth_file.c
 +  MOD_AUTH_FILE_VERSION
  };
  
+ 
+-----------------------------------------------------------------------------
+
+Security Fix (CVE-2006-6563)
+
+Index: src/ctrls.c
+--- src/ctrls.c.orig	2005-11-11 22:05:32 +0100
++++ src/ctrls.c	2006-12-15 23:30:05 +0100
+@@ -526,11 +526,20 @@
+     return -1;
+   }
+ 
++  if (reqarglen >= sizeof(reqaction)) {
++    pr_signals_unblock();
++    errno = ENOMEM;
++    return -1;
++  }
++
++  memset(reqaction, '\0', sizeof(reqaction));
++
+   if (read(cl->cl_fd, reqaction, reqarglen) < 0) {
+     pr_signals_unblock();
+     return -1;
+   }
+ 
++  reqaction[sizeof(reqaction)-1] = '\0';
+   nreqargs--;
+ 
+   /* Find a matching action object, and use it to populate a ctrl object,
+@@ -649,17 +658,16 @@
+       return -1;
+     }
+ 
+-    memset(response, '\0', sizeof(response));
+-
+     /* Make sure resparglen is not too big */
+-    if (resparglen > sizeof(response)) {
++    if (resparglen >= sizeof(response)) {
+       pr_signals_unblock();
+       errno = ENOMEM;
+       return -1;
+     }
+ 
+-    bread = read(ctrls_sockfd, response, resparglen);
++    memset(response, '\0', sizeof(response));
+ 
++    bread = read(ctrls_sockfd, response, resparglen);
+     while (bread != resparglen) {
+       if (bread < 0) {
+         pr_signals_unblock(); 
+
