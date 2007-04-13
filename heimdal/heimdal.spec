@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      0.7.2
-Release:      20070113
+Version:      0.8
+Release:      20070413
 
 #   package options
 %option       with_fsl  yes
@@ -46,7 +46,6 @@ Source3:      krb5.conf
 Source4:      kdc.conf
 Source5:      heimdal-setup.sh
 Patch0:       heimdal.patch
-Patch1:       ftp://ftp.pdc.kth.se/pub/heimdal/src/heimdal-%{version}-setuid-patch.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,8 +78,7 @@ Conflicts:    kerberos
 
 %prep
     %setup -q
-    %patch -p0 -P 0
-    %patch -p1 -P 1
+    %patch -p0
 
 %build
     #   configure toolkit
