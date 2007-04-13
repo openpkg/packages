@@ -38,6 +38,7 @@ Release:      20070413
 #   package options
 %option       with_auth_cram_md5  no
 %option       with_auth_plaintext no
+%option       with_content_scan   no
 %option       with_dlfunc         no
 %option       with_ipv6           no
 %option       with_maildir        no
@@ -49,7 +50,6 @@ Release:      20070413
 %option       with_sqlite         no
 %option       with_ssl            no
 %option       with_wrap           no
-%option       with_content_scan   no
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
