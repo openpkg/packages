@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.3.0
+Version:      0.3.1
 Release:      20070413
 
 #   package options
