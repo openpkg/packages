@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.66
-Release:      20070112
+Release:      20070413
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -45,6 +45,7 @@ Release:      20070112
 %option       with_mbx            no
 %option       with_mysql          no
 %option       with_pgsql          no
+%option       with_spf            no
 %option       with_sqlite         no
 %option       with_ssl            no
 %option       with_wrap           no
@@ -73,6 +74,10 @@ PreReq:       mysql, zlib
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
+%endif
+%if "%{with_spf}" == "yes"
+BuildPreReq:  libspf2
+PreReq:       libspf2
 %endif
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
@@ -237,6 +242,12 @@ Conflicts:    postfix, sendmail, ssmtp
 %endif
 %if "%{with_mbx}" == "yes"
       echo 'SUPPORT_MBX=yes'
+%endif
+
+      #   experimental extensions
+%if "%{with_spf}" == "yes"
+      echo 'EXPERIMENTAL_SPF=yes'
+      echo 'LDFLAGS+=-lspf2'
 %endif
     ) >Local/Makefile
 
