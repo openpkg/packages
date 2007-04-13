@@ -22,3 +22,21 @@ Index: file.c
  }
  
  static FILE *
+
+-----------------------------------------------------------------------------
+
+Security Fix (OpenPKG-SA-2006.044, OpenPKG-TT-E1#31)
+
+Index: file.c
+--- file.c	10 Dec 2006 11:06:12 -0000	1.249
++++ file.c	27 Dec 2006 02:15:24 -0000	1.250
+@@ -8021,7 +8021,7 @@
+ 	ans = inputChar(prompt);
+     }
+     else {
+-	printf(prompt);
++	printf("%s", prompt);
+ 	fflush(stdout);
+ 	ans = Strfgets(stdin)->ptr;
+     }
+

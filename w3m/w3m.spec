@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.1
-Release:      20061013
+Release:      20070413
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
