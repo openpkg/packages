@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070412
+Release:      20070413
 
 #   package options (Apache core related)
 %option       with_hard_server_limit    256
@@ -110,6 +110,8 @@ Release:      20070412
 %option       with_mod_roaming          no
 %option       with_mod_security         no
 %option       with_mod_throttle         no
+%option       with_mod_zeus             no
+%option       with_mod_zeus_header      X-Cluster-Client-Ip
 
 #   package options (optional PHP5 specific settings; requires "with_mod_php")
 #   please note the lack of an PEAR option since PEAR is provided by the 'php' package
@@ -235,6 +237,7 @@ Source25:     apache.pl
 Source26:     rc.apache
 Source27:     apache.sh
 Source28:     php.ini
+Source29:     http://knowledgehub.zeus.com/media/apache/mod_zeus.c
 Patch0:       apache.patch
 Patch1:       apache.patch.modowa
 Patch2:       http://www.hardened-php.net/hardening-patch-%{V_mod_php_hardened}.patch.gz
@@ -1147,6 +1150,15 @@ AutoReqProv:  no
     mv mod_auth_kerb-* apache_%{V_apache}/src/modules/mod_auth_kerb
 %endif
 
+    #   optionally prepare mod_zeus
+%if "%{with_mod_zeus}" == "yes"
+    ( %{l_shtool} install -c -m 644 \
+          -e 's;X-Cluster-Client-Ip;%{with_mod_zeus_header};g' \
+          %{SOURCE mod_zeus.c} \
+          apache_%{V_apache}/src/modules/extra/
+    ) || exit $?
+%endif
+
     #   configure Apache
     ( cd apache_%{V_apache}
 %if "%{with_debug}" == "yes"
@@ -1330,6 +1342,9 @@ AutoReqProv:  no
 %if "%{with_mod_auth_digest}" == "yes"
           --disable-module=digest \
           --enable-module=auth_digest \
+%endif
+%if "%{with_mod_zeus}" == "yes"
+          --activate-module=src/modules/extra/mod_zeus.o \
 %endif
           --enable-module=so
       %{l_make} %{l_mflags -O} build-quiet
