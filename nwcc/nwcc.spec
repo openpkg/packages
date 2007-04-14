@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      BSD
-Version:      0.7.1
-Release:      20070211
+Version:      0.7.2
+Release:      20070414
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, nasm, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, nasm
 AutoReq:      no
 AutoReqProv:  no
