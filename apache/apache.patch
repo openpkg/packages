@@ -126,3 +126,28 @@ Index: apache_1.3.37/src/include/ap_sha1.h
  
  typedef struct {
      AP_LONG digest[5];             /* message digest */
+Index: apache_1.3.37/src/modules/standard/mod_auth.c
+--- apache_1.3.37/src/modules/standard/mod_auth.c.orig	2006-07-12 10:16:05 +0200
++++ apache_1.3.37/src/modules/standard/mod_auth.c	2007-04-15 18:08:53 +0200
+@@ -107,7 +107,7 @@
+     configfile_t *f;
+     table *grps = ap_make_table(p, 15);
+     pool *sp;
+-    char l[MAX_STRING_LEN];
++    char *l;
+     const char *group_name, *ll, *w;
+ 
+     if (!(f = ap_pcfg_openfile(p, grpfile))) {
+@@ -116,9 +116,11 @@
+ 	return NULL;
+     }
+ 
++    if ((l = (char *)ap_palloc(p, 128*1024)) == NULL)
++        return NULL;
+     sp = ap_make_sub_pool(p);
+ 
+-    while (!(ap_cfg_getline(l, MAX_STRING_LEN, f))) {
++    while (!(ap_cfg_getline(l, 128*1024, f))) {
+ 	if ((l[0] == '#') || (!l[0]))
+ 	    continue;
+ 	ll = l;

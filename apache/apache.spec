@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070413
+Release:      20070415
 
 #   package options (Apache core related)
 %option       with_hard_server_limit    256
