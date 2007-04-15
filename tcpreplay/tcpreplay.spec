@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0b13
-%define       V_dist 3.0.beta13
+%define       V_opkg 3.0rc1
+%define       V_dist 3.0.RC1
 
 #   package information
 Name:         tcpreplay
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Capturing
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20070322
+Release:      20070415
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{V_dist}.tar.gz
