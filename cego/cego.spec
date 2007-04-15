@@ -136,10 +136,18 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include
+        $RPM_BUILD_ROOT%{l_prefix}/include/cego
+    ( cd base
+      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
+    ( cd xml
+      %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
     ( cd cego
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
+    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
+       $RPM_BUILD_ROOT%{l_prefix}/include/cego/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
