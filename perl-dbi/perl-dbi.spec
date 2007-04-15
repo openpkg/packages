@@ -41,6 +41,7 @@
 %define       V_dbd_sybase      1.07_09
 %define       V_dbd_odbc        1.13
 %define       V_dbd_pglite      0.09
+%define       V_dbd_cego        1.0.2
 
 #   package information
 Name:         perl-dbi
@@ -53,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070414
+Release:      20070415
 
 #   package options
 %option       with_dbd_sqlite  yes
@@ -62,6 +63,7 @@ Release:      20070414
 %option       with_dbd_oracle  no
 %option       with_dbd_sybase  no
 %option       with_dbd_odbc    no
+%option       with_dbd_cego    no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
@@ -81,6 +83,7 @@ Source13:     http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracl
 Source14:     http://www.cpan.org/modules/by-module/DBD/DBD-ODBC-%{V_dbd_odbc}.tar.gz
 Source15:     http://www.peppler.org/downloads/DBD-Sybase-%{V_dbd_sybase}.tar.gz
 Source16:     http://www.cpan.org/modules/by-module/DBD/DBD-PgLite-%{V_dbd_pglite}.tar.gz
+Source17:     http://www.lemke-it.com/DBD-cego-%{V_dbd_cego}.tar.gz
 Patch0:       perl-dbi.patch
 
 #   build information
@@ -114,6 +117,10 @@ PreReq:       freetds, libiconv
 BuildPreReq:  ODBC
 PreReq:       ODBC
 %endif
+%if "%{with_dbd_cego}" == "yes"
+BuildPreReq:  cego
+PreReq:       cego
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -136,6 +143,7 @@ AutoReqProv:  no
     - DBD::Oracle (%{V_dbd_oracle}) [%{with_dbd_oracle}]
     - DBD::Sybase (%{V_dbd_sybase}) [%{with_dbd_sybase}]
     - DBD::ODBC (%{V_dbd_odbc}) [%{with_dbd_odbc}]
+    - DBD::Cego (%{V_dbd_cego}) [%{with_dbd_cego}]
 
 %track
     prog perl-dbi:DBI = {
@@ -225,6 +233,11 @@ AutoReqProv:  no
         url       = http://www.peppler.org/downloads/
         regex     = DBD-Sybase-(__VER__)\.tar\.gz
     }
+    prog perl-dbi:DBD-cego = {
+        version   = %{V_dbd_cego}
+        url       = http://www.lemke-it.com/opensource.html
+        regex     = DBD-cego-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -244,6 +257,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 14
     %setup -q -T -D -a 15
     %setup -q -T -D -a 16
+    %setup -q -T -D -a 17
     %patch -p0
 
 %build
@@ -347,6 +361,14 @@ AutoReqProv:  no
       DBROOT=
       export ODBCHOME DBROOT
       %{l_prefix}/bin/perl-openpkg configure build install
+    ) || exit $?
+%endif
+
+%if "%{with_dbd_cego}" == "yes"
+    #   build DBD::Cego
+    ( cd DBD-cego
+      rm -f ._* >/dev/null 2>&1 || true
+      %{l_prefix}/bin/perl-openpkg --args=--prefix=%{l_prefix} configure build install
     ) || exit $?
 %endif
 
