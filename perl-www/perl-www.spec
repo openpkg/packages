@@ -71,7 +71,7 @@
 %define       V_www_mechanize_timed                   0.42
 %define       V_www_search                            2.491
 %define       V_www_search_google                     0.22
-%define       V_www_search_yahoo                      2.405
+%define       V_www_search_yahoo                      2.407
 %define       V_www_search_lycos                      2.221
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_opensearch                        0.09
@@ -96,7 +96,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070414
+Release:      20070416
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
