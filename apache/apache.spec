@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070415
+Release:      20070416
 
 #   package options (Apache core related)
 %option       with_hard_server_limit    256
@@ -784,6 +784,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_php_bdb}" == "yes"
       LIBS="$LIBS -ldb"
+%endif
+%if "%{with_mod_php_pgsql}" == "yes"
+      LIBS="$LIBS `pg_config --libs`"
 %endif
 %if "%{with_mod_php_oci8}" == "yes"
       ORACLE_HOME="`%{l_rc} --query oracle_home`"

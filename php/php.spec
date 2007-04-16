@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070412
+Release:      20070416
 
 #   package options
 %option       with_suhosin              no
@@ -320,6 +320,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_bdb}" == "yes"
     libs="$libs -ldb"
+%endif
+%if "%{with_pgsql}" == "yes"
+    libs="$libs `pg_config --libs`"
 %endif
 %if "%{with_oci8}" == "yes"
     ORACLE_HOME="`%{l_rc} --query oracle_home`"
