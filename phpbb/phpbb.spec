@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      3.0.B5
-Release:      20070129
+Release:      20070416
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.gz
@@ -141,8 +141,7 @@ AutoReqProv:  no
     mv files files.orig
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/phpbb/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/phpbb/*' \
+        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/phpbb/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/phpbb' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/phpbb/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/phpbb/*/*' \
@@ -161,7 +160,7 @@ AutoReqProv:  no
         ln -s ../install $RPM_INSTALL_PREFIX/lib/phpbb/runtime/install
         ( echo "To complete the phpBB installation:"
           echo "1. start the phpBB Apache:"
-          echo "   \$ $RPM_INSTALL_PREFIX/etc/rc phpbb start"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc phpbb start"
           echo "2. install the phpBB database by accessing the"
           echo "   following URL and proceeding through its menus:"
           echo "   http://localhost:8080/phpbb/install/"
