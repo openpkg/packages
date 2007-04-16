@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.3.1
-Release:      20070413
+Version:      0.4.0
+Release:      20070416
 
 #   package options
 %option       with_client  yes
@@ -76,6 +76,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    #   build program
+    %{l_make} %{l_mflags} \
+        PREFIX=%{l_prefix}
 
 %install
     #   install program
