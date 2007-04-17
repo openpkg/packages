@@ -27,7 +27,7 @@
 %define       V_libwww_perl                           5.805
 %define       V_uri                                   1.35
 %define       V_uri_fetch                             0.08
-%define       V_cgi                                   3.28
+%define       V_cgi                                   3.29
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            0.077
@@ -66,12 +66,12 @@
 %define       V_www_mechanize                         1.22
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.06
-%define       V_www_mechanize_shell                   0.41
+%define       V_www_mechanize_shell                   0.42
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.42
 %define       V_www_search                            2.491
 %define       V_www_search_google                     0.22
-%define       V_www_search_yahoo                      2.407
+%define       V_www_search_yahoo                      2.408
 %define       V_www_search_lycos                      2.221
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_opensearch                        0.09
@@ -82,8 +82,8 @@
 %define       V_http_recorder                         0.05
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.2.0
-%define       V_net_openid_consumer                   0.12
-%define       V_net_openid_server                     0.10
+%define       V_net_openid_consumer                   0.13
+%define       V_net_openid_server                     0.11
 
 #   package information
 Name:         perl-www
@@ -96,7 +96,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070416
+Release:      20070417
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -482,12 +482,12 @@ AutoReqProv:  no
         url       = ftp://ftp.dev.ecos.de/pub/perl/embperl/
         regex     = Embperl-(__VER__)\.tar\.gz
     }
-    prog perl-net:Net-OpenID-Consumer = {
+    prog perl-www:Net-OpenID-Consumer = {
         version   = %{V_net_openid_consumer}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-OpenID-Consumer-(__VER__)\.tar\.gz
     }
-    prog perl-net:Net-OpenID-Server = {
+    prog perl-www:Net-OpenID-Server = {
         version   = %{V_net_openid_server}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-OpenID-Server-(__VER__)\.tar\.gz
