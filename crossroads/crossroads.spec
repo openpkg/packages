@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.35
-Release:      20070416
+Version:      1.36
+Release:      20070417
 
 #   package options
 %option       with_fsl  yes
