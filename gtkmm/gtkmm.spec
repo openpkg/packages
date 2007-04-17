@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_gtkmm        2.10.8
+%define       V_gtkmm        2.10.9
 %define       V_gtkmm_major  2.10
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtkmm}
-Release:      20070304
+Release:      20070417
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gtk2, glibmm >= 2.10, cairomm >= 1.2
-PreReq:       gtk2, glibmm >= 2.10, cairomm >= 1.2
+BuildPreReq:  gtk2, glibmm >= 2.12.8, cairomm >= 1.2
+PreReq:       gtk2, glibmm >= 2.12.8, cairomm >= 1.2
 AutoReq:      no
 AutoReqProv:  no
 
