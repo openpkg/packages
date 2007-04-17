@@ -1,6 +1,6 @@
-Index: IO-Socket-SSL-1.04/SSL.pm
---- IO-Socket-SSL-1.04/SSL.pm.orig	2006-12-01 10:51:44 +0100
-+++ IO-Socket-SSL-1.04/SSL.pm	2006-12-27 09:15:30 +0100
+Index: IO-Socket-SSL-1.05/SSL.pm
+--- IO-Socket-SSL-1.05/SSL.pm.orig	2006-12-01 10:51:44 +0100
++++ IO-Socket-SSL-1.05/SSL.pm	2006-12-27 09:15:30 +0100
 @@ -360,10 +360,7 @@
  
  sub read {
