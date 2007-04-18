@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      1.3snap20070416
-Release:      20070416
+Release:      20070418
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/punbb/punbb-%{version}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog punbb = {
         version   = %{version}
         url       = ftp://ftp.openpkg.org/sources/CPY/punbb/
-        regex     = punbb-(__VER__)\.tar\.gz
+        regex     = punbb-(\d+\.\d+snap\d+)\.tar\.gz
     }
 
 %prep
