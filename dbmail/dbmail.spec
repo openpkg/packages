@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070312
+Release:      20070418
 
 #   package options
 %option       with_fsl    yes
@@ -274,11 +274,11 @@ AutoReqProv:  no
 %if "%{with_sqlite}" != "yes"
 %if "%{with_mysql}" == "yes"
           echo "after starting your MySQL RDBMS with"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
 %endif
 %if "%{with_pgsql}" == "yes"
           echo "after starting your PostgreSQL RDBMS with"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc postgresql start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
 %endif
           echo "please establish the initial DBMail database with:"
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/dbmail-setup install"

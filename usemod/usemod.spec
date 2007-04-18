@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_real}
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.usemod.com/wikicode/usemod%{V_comp}.tar.gz
@@ -141,7 +141,7 @@ AutoReqProv:  no
 
         #   display information about steps the admin should perform next
         ( echo "UseMod was successfully installed. You should now start Apache with"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
         ) | %{l_rpmtool} msg -b -t notice
     fi
 

@@ -36,7 +36,7 @@
 %daily -u @l_rusr@
     rcService teapop enable yes || exit 0
     prolog="$teapop_log_prolog"
-    epilog="$teapop_log_epilog && @l_prefix@/etc/rc teapop restart || true"
+    epilog="$teapop_log_epilog && @l_prefix@/etc/openpkg rc teapop restart || true"
     shtool rotate -f \
         -n ${teapop_log_numfiles} -s ${teapop_log_minsize} -d \
         -z ${teapop_log_complevel} -o @l_rusr@ -g @l_rgrp@ -m 644 \

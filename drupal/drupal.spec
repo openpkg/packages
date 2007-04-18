@@ -105,7 +105,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070130
+Release:      20070418
 
 #   list of sources
 Source0:      http://ftp.osuosl.org/pub/drupal/files/projects/drupal-%{V_drupal}.tar.gz
@@ -801,10 +801,11 @@ AutoReqProv:  no
         #   display final hints on initial installation
         ( echo "1. To complete this installation of Drupal please start MySQL and"
           echo "   initialize the Drupal database like this:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup"
           echo "   But remember to configure your MySQL installation first."
           echo "   At least set a MySQL administrator password in:"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/mysqladmin -u root password FOO"
           echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
           echo "2. By default, Drupal is run by the OpenPKG cron jobs only every"
@@ -824,7 +825,7 @@ AutoReqProv:  no
           echo "   $RPM_INSTALL_PREFIX/etc/drupal/default/settings.php"
           echo ""
           echo "4. After this postinstallation, start Drupal by running"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc drupal start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc drupal start"
           echo "   and connect with a browser to:"
           echo "     http://127.0.0.1:80/"
           echo "   Create an account and login. The first account will"

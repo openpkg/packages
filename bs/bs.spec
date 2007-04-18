@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Monitoring
 License:      GNU
 Version:      1.02
-Release:      20070112
+Release:      20070418
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/bigsister/big-sister-%{version}.tar.gz
@@ -150,7 +150,7 @@ AutoReqProv:  no
 
 %preun
     if [ $1 -eq 0 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc bs stop
+        $RPM_INSTALL_PREFIX/bin/openpkg rc bs stop
         rm -f $RPM_INSTALL_PREFIX/var/bs/log/*
         rm -f $RPM_INSTALL_PREFIX/var/bs/run/*
     fi

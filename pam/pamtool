@@ -97,9 +97,9 @@ if [ ! -f "$l_prefix/etc/rc" ]; then
     echo "$progname:$ERROR: OpenPKG run-command facility not found under $l_prefix" 1>&2
     exit 1
 fi
-pam_enable=`$l_prefix/etc/rc --query pam_enable`
-pam_cfgloc=`$l_prefix/etc/rc --query pam_cfgloc`
-pam_modpfx=`$l_prefix/etc/rc --query pam_modpfx`
+pam_enable=`$l_prefix/bin/openpkg rc --query pam_enable`
+pam_cfgloc=`$l_prefix/bin/openpkg rc --query pam_cfgloc`
+pam_modpfx=`$l_prefix/bin/openpkg rc --query pam_modpfx`
 
 #   perform operation
 if [ ! -f "$l_prefix/lib/openpkg/rpmtool" ]; then

@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      %{V_djbdns}
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://cr.yp.to/djbdns/djbdns-%{V_djbdns}.tar.gz
@@ -150,7 +150,7 @@ AutoReqProv:  no
     exit 0
 
 %preun
-    [ $1 -eq 0 ] && $RPM_INSTALL_PREFIX/etc/rc djbdns stop
+    [ $1 -eq 0 ] && $RPM_INSTALL_PREFIX/bin/openpkg rc djbdns stop
 
     #   before erase, stop service
     [ $1 -eq 0 ] || exit 0

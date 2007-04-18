@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      3.2.0b6
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.htdig.org/files/htdig-%{version}.tar.gz
@@ -149,8 +149,8 @@ AutoReqProv:  no
           echo "the configuration file and run ht://Dig once to initially"
           echo "create the database:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/htdig/htdig.conf"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc htdig daily"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache stop start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc htdig daily"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache stop start"
           echo "Now you should be able to access the search form and"
           echo "perform your first search:"
           echo "    http://localhost/openpkg-htdig/"

@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070315
+Release:      20070418
 
 #   package options
 %option       with_server       yes
@@ -668,7 +668,7 @@ AutoReqProv:  no
           echo "databases 'template0' and 'template1'. The owner of both"
           echo "is the DB user '$l_pguser'. Its initial password is '$l_pgpass'."
           echo "After starting PostgreSQL with"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc postgresql start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "you should immediately change this with the following command:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1 \\"
           echo "      -c \"ALTER ROLE $l_pguser WITH PASSWORD '<new-password>'\""

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      Zope Public License
 Version:      2.0.0
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz
@@ -99,7 +99,7 @@ AutoReqProv:  no
     if [ $1 -eq 1 ]; then
         ( echo "You have successfully installed Zope-CMF."
           echo "In order to use it, first restart Zope:"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc zope restart"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc zope restart"
           echo "Then, login to its management interface under"
           echo "    http://localhost:8080/manage"
           echo "to add and configure a CMF site."

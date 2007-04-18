@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      20041215
-Release:      20061016
+Release:      20070418
 
 #   package options
 %option       with_genuine   no
@@ -131,7 +131,7 @@ AutoReqProv:  no
         -e 's;libexec/slapd;libexec/openldap/slapd;' \
         -e 's;etc/rc.d/rc.kolab start;etc/rc all start;' \
         -e 's:print " running:my $cfg; open(FH, "<@l_prefix@/etc/rc.conf") || die; $cfg .= $_ while (<FH>); close(FH); $cfg =~ s/\\n((openldap_url|sasl_authmech)\\S*=[^\\n]*)/#\\1\\n/sg; $cfg .= "openldap_url=\\"\\"\\nsasl_authmech=\\"ldap\\"\\n"; open(FH, ">@l_prefix@/etc/rc.conf") || die; print FH $cfg; close(FH); undef $cfg; print " running:' \
-        -e 's;killall -INT slapd >/dev/null 2>&1;$kolab_prefix/etc/rc openldap stop;' \
+        -e 's;killall -INT slapd >/dev/null 2>&1;$kolab_prefix/etc/openpkg rc openldap stop;' \
         -e 's;\(system("killall -9 slapd >/dev/null 2>&1")\);#\1;' \
         kolab_bootstrap
 %endif

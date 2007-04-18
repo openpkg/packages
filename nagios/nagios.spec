@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20070411
+Release:      20070418
 
 #   package options
 %option       with_perl   yes
@@ -263,8 +263,8 @@ AutoReqProv:  no
         #   display final hints on initial installation
         ( echo "To complete this installation of Nagios please start the"
           echo "Nagios daemon (backend) Apache webserver (frontend) with:"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc nagios start"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc nagios start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
           echo "After this you can connect to the Nagios frontend via URL"
           echo "    http://127.0.0.1/nagios/"
           echo "and login with username \"nagios\" and password \"nagios\"."

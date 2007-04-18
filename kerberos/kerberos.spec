@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}
-Release:      20070115
+Release:      20070418
 
 #   package options
 %option       with_fsl     yes
@@ -297,7 +297,7 @@ Conflicts:    heimdal
           echo "<realm> by convention is the upper-case version of <domain>."
           echo ""
           echo "After this you should start the Kerberos server with:"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc kerberos start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc kerberos start"
           echo ""
           echo "Then you should change the password of the admin/admin user"
           echo "from the default \"admin\" to something secure:"

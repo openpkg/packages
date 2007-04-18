@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      Commercial
 Version:      %{V_full}
-Release:      20070315
+Release:      20070418
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_full}.tar.bz2
@@ -147,15 +147,15 @@ AutoReqProv:  no
 
 %post
     if [ ".$1" = .1 ]; then
-        $RPM_INSTALL_PREFIX/etc/rc perforce start
+        $RPM_INSTALL_PREFIX/bin/openpkg rc perforce start
         sleep 1
-        P4PORT=`$RPM_INSTALL_PREFIX/etc/rc -q perforce_port`
+        P4PORT=`$RPM_INSTALL_PREFIX/bin/openpkg rc -q perforce_port`
         export P4PORT
         ( echo "Protections:"
           echo "    read  user *         *  //..."
           echo "    write user *         *  //..."
           echo "    super user %{l_rusr} *  //..."
         ) | su %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/p4 protect -i" >/dev/null 2>&1
-        $RPM_INSTALL_PREFIX/etc/rc perforce stop
+        $RPM_INSTALL_PREFIX/bin/openpkg rc perforce stop
     fi
 

@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20070403
+Release:      20070418
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -267,8 +267,11 @@ AutoReqProv:  no
         #   display final hints on initial installation
         ( echo "1. To complete this installation of Wordpress please start MySQL and"
           echo "   initialize the Wordpress database like this:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/wordpress-setup"
+          echo "   But remember to configure your MySQL installation first."
+          echo "   At least set a MySQL administrator password in:"
+          echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
           echo "3. By default, Wordpress runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 8081. Please change this by editing the"
@@ -276,7 +279,7 @@ AutoReqProv:  no
           echo "   $RPM_INSTALL_PREFIX/etc/wordpress/wordpress-apache.conf"
           echo ""
           echo "4. After this postinstallation, start Wordpress by running"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc wordpress start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc wordpress start"
           echo "   and initialize the Wordpress database by connecting to:"
           echo "     http://127.0.0.1:8081/wp-admin/wp-install.php"
         ) | %{l_rpmtool} msg -b -t notice

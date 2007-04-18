@@ -56,14 +56,14 @@ case $cmd in
           echo "host all 127.0.0.1 255.255.255.255 trust"
         ) >$l_prefix/var/postgresql/db/pg_hba.conf
 
-        if [ ".`$l_prefix/etc/rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
+        if [ ".`$l_prefix/bin/openpkg rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
             echo "++ reloading already running database engine"
-            $l_prefix/etc/rc postgresql reload
+            $l_prefix/bin/openpkg rc postgresql reload
             sleep 2
             epilog=reload
         else
             echo "++ temporarily starting database engine"
-            $l_prefix/etc/rc postgresql start 
+            $l_prefix/bin/openpkg rc postgresql start 
             sleep 4
             epilog=stop
         fi
@@ -102,19 +102,19 @@ case $cmd in
 
         if [ ".$epilog" = .reload ]; then
             echo "++ reloading already running database engine (again)"
-            $l_prefix/etc/rc postgresql reload
+            $l_prefix/bin/openpkg rc postgresql reload
             sleep 2
         else
             echo "++ stopping temporarily started database engine"
-            $l_prefix/etc/rc postgresql stop 
+            $l_prefix/bin/openpkg rc postgresql stop 
             sleep 4
         fi
         ;;
 
     restore )
-        if [ ".`$l_prefix/etc/rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
+        if [ ".`$l_prefix/bin/openpkg rc postgresql status 2>&1 | grep 'is running'`" != . ]; then
             echo "++ stopping already running database engine"
-            $l_prefix/etc/rc postgresql stop
+            $l_prefix/bin/openpkg rc postgresql stop
             sleep 2
             epilog=start
         else
@@ -172,7 +172,7 @@ case $cmd in
         else
             echo "++ temporarily starting database engine"
         fi
-        $l_prefix/etc/rc postgresql start
+        $l_prefix/bin/openpkg rc postgresql start
         sleep 4
 
         echo "++ restoring all databases from $l_prefix/var/postgresql/db.dump.sql.bz2"
@@ -190,11 +190,11 @@ case $cmd in
 
         if [ ".$epilog" = .start ]; then
             echo "++ reloading already running database engine"
-            $l_prefix/etc/rc postgresql reload
+            $l_prefix/bin/openpkg rc postgresql reload
             sleep 2
         else
             echo "++ stopping temporarily started database engine"
-            $l_prefix/etc/rc postgresql stop 
+            $l_prefix/bin/openpkg rc postgresql stop 
             sleep 4
         fi
         ;;

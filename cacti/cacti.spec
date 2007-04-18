@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.6j
-Release:      20070411
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -175,7 +175,7 @@ AutoReqProv:  no
         #   display final hints on initial installation
         ( echo "1. To complete this installation of Cacti please start MySQL and"
           echo "   initialize the Cacti database like this:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/cacti-setup"
           echo ""
           echo "2. By default, Cacti is run by the OpenPKG cron jobs only every"
@@ -193,7 +193,7 @@ AutoReqProv:  no
           echo "   $RPM_INSTALL_PREFIX/etc/cacti/cacti-apache.conf"
           echo ""
           echo "4. After this postinstallation, start Cacti by running"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc cacti start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc cacti start"
           echo "   and connect with a browser to:"
           echo "     http://127.0.0.1:8080/"
           echo "   Follow Cacti's initial configuration dialogs, and then login"

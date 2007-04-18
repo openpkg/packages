@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.8
-Release:      20061013
+Release:      20070418
 
 #   package options
 %option       with_compat no
@@ -146,7 +146,7 @@ AutoReqProv:  no
           echo "'default' configuration in"
           echo "    $RPM_INSTALL_PREFIX/var/jboss/server/"
           echo "After starting JBoss with"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc jboss start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc jboss start"
           echo "you may connect to its Web management interface under"
           echo "    http://127.0.0.1:8080/web-console"
           echo "in order to further configure the JBoss application server."

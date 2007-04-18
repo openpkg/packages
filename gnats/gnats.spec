@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_gnats}
-Release:      20061013
+Release:      20070418
 
 #   package options
 %option       with_fsl  yes
@@ -205,8 +205,8 @@ AutoReqProv:  no
             "$RPM_INSTALL_PREFIX/libexec/gnats/mkdb default"
 
         #   initially, activate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "gnats-admin: postmaster"
               echo "gnats-queue: \"|$RPM_INSTALL_PREFIX/libexec/gnats/queue-pr -q\""
@@ -234,8 +234,8 @@ AutoReqProv:  no
         %{l_rc} gnats stop 2>/dev/null
 
         #   deactivate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:gnats" $aliases_file
         fi

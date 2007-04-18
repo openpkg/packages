@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      0.8
-Release:      20070413
+Release:      20070418
 
 #   package options
 %option       with_fsl  yes
@@ -199,7 +199,7 @@ Conflicts:    kerberos
           echo "where <domain> is the primary DNS zone of this setup and"
           echo "<realm> by convention is the upper-case version of <domain>."
           echo "After this you should start the Kerberos server with:"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc heimdal start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc heimdal start"
           echo ""
           echo "Then you should add and attach all remote hosts to Heimdal"
           echo "by running the following command on each remote host:"

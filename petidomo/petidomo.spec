@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20061022
+Release:      20070418
 
 #   package options
 %option       with_fsl  yes
@@ -146,8 +146,8 @@ AutoReqProv:  no
 %post
     #   add hook into MTA configuration
     if [ ".$1" = .1 ]; then
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "petidomo:              \"|$RPM_INSTALL_PREFIX/bin/petidomo --mode=listserv\""
               echo "petidomo-approve:      \"|$RPM_INSTALL_PREFIX/bin/petidomo --mode=approve\""
@@ -169,8 +169,8 @@ AutoReqProv:  no
 %postun
     #   remove hook from MTA configuration
     if [ ".$1" = .0 ]; then
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:petidomo" $aliases_file

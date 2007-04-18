@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      5.2.4
-Release:      20070206
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz
@@ -237,9 +237,9 @@ AutoReqProv:  no
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/sympa/mta/*
 
         #   hook into MTA
-        mta_name=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_name`
-        mta_aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        mta_update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        mta_name=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_name`
+        mta_aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        mta_update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
             ( echo "# Sympa Static Aliases"
               echo "listmaster:    \"|$RPM_INSTALL_PREFIX/bin/queue listmaster\""
@@ -279,11 +279,11 @@ AutoReqProv:  no
           echo "   and \"domain\" entries in the configuration file:"
           echo "    \$ vi $RPM_INSTALL_PREFIX/etc/sympa/sympa.conf"
           echo "2. start MySQL and initialize the Sympa database with:"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo "    \$ $RPM_INSTALL_PREFIX/sbin/sympa-setup install"
           echo "3. start Apache and the Sympa daemons with:"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc sympa start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc sympa start"
           echo "4. connect with a browser to Sympa for further configuration:"
           echo "    http://127.0.0.1/sympa/"
           echo "5. login with \"listmaster\" for Sympa administrative access."
@@ -306,9 +306,9 @@ AutoReqProv:  no
         fi
 
         #   unhook from MTA
-        mta_name=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_name`
-        mta_aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        mta_update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        mta_name=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_name`
+        mta_aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        mta_update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$mta_aliases_file" != . ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:sympa" $mta_aliases_file

@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.1.9
-Release:      20070112
+Release:      20070418
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
@@ -181,8 +181,8 @@ AutoReqProv:  no
 %post
     #   add hook to MTA configuration
     if [ $1 -eq  1 ]; then
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "mailman:       postmaster"
               echo "mailman-owner: postmaster"
@@ -214,8 +214,8 @@ AutoReqProv:  no
 %postun
     #   remove hook from MTA configuration
     [ $1 -eq 0 ] || exit 0
-    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-    update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+    update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
     if [ ".$aliases_file" != . ]; then
         $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
             -r -i "$RPM_INSTALL_PREFIX:mailman" $aliases_file

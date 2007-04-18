@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        WHOIS
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20061114
+Release:      20070418
 
 #   package options
 %option       with_extobjs  no
@@ -195,7 +195,7 @@ AutoReqProv:  no
           echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
           echo "2. Now start the MySQL server:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo ""
           echo "Choose to either use the WHOIS server with (3a) no initial data,"
           echo "or (3b) the full contents of the current RIPE database snapshot."
@@ -220,10 +220,10 @@ AutoReqProv:  no
           echo "      \$ $RPM_INSTALL_PREFIX/sbin/ripe-dbase-modify"
           echo ""
           echo "5. Finally start the WHOIS server by running:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc ripe-dbase start"
 %else
           echo "4. Finally start the WHOIS server by running:"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/rc ripe-dbase start"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc ripe-dbase start"
 %endif
         ) | %{l_rpmtool} msg -b -t notice
     fi

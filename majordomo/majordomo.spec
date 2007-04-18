@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      Majordomo License Agreement
 Version:      1.94.5
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.greatcircle.com/majordomo/%{version}/majordomo-%{version}.tar.gz
@@ -161,8 +161,8 @@ AutoReqProv:  no
 %post
     #   add hook into MTA configuration
     if [ ".$1" = .1 ]; then
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "#    Majordomo Common Interface"
               echo "majordomo:             \"|$RPM_INSTALL_PREFIX/bin/majordomo-wrapper majordomo\""
@@ -190,8 +190,8 @@ AutoReqProv:  no
 %postun
     #   remove hook from MTA configuration
     if [ ".$1" = .0 ]; then
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                 -r -i "$RPM_INSTALL_PREFIX:majordomo" $aliases_file

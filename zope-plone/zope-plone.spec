@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      2.5.1
-Release:      20061124
+Release:      20070418
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/plone/Plone-%{version}-final.tar.gz
@@ -150,7 +150,7 @@ Conflicts:    zope-cmf
     if [ $1 -eq 1 ]; then
         ( echo "You have successfully installed Zope-Plone."
           echo "In order to use it, first restart Zope:"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc zope restart"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc zope restart"
           echo "Then, login to its management interface under"
           echo "    http://localhost:8080/manage"
           echo "to add and configure a Plone site."

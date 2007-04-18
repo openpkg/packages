@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20070313
+Release:      20070418
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glade%{V_major}/%{V_major}.%{V_minor}/glade%{V_major}-%{version}.tar.bz2
@@ -82,8 +82,8 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/glade \
         --datadir=%{l_prefix}/share/glade \
         --with-x \
-        --x-includes=`%{l_prefix}/etc/rc --query x11_incdir` \
-        --x-libraries=`%{l_prefix}/etc/rc --query x11_libdir` \
+        --x-includes=`%{l_prefix}/etc/openpkg rc --query x11_incdir` \
+        --x-libraries=`%{l_prefix}/etc/openpkg rc --query x11_libdir` \
         --disable-gnome \
         --disable-shared
     %{l_make} %{l_mflags -O}

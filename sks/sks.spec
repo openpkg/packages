@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        PGP
 License:      GPL
 Version:      1.0.10
-Release:      20061113
+Release:      20070418
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/sks/sks-%{version}.tgz
@@ -148,8 +148,8 @@ AutoReqProv:  no
         su %{l_rusr} -c "$RPM_INSTALL_PREFIX/sbin/sks-setup"
 
         #   activate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "sks:             pks-request"
               echo "sks-request:     \"|$RPM_INSTALL_PREFIX/sbin/sks-mail $RPM_INSTALL_PREFIX/var/sks\""
@@ -190,8 +190,8 @@ AutoReqProv:  no
     %{l_rc} sks stop 2>/dev/null
 
     #   deactivate in MTA configuration
-    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-    aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+    aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
     if [ ".$aliases_file" != . ]; then
         %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:sks" $aliases_file
     fi

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.4
-Release:      20061013
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.modsurvey.org/download/tarballs/modsurvey-%{version}.tgz
@@ -125,7 +125,7 @@ AutoReqProv:  no
 
         #   display final hints
         ( echo "Your next step should be to run Apache with..."
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
           echo "...and then access the mod_survey examples under"
           echo "    http://127.0.0.1/mod_survey/"
         ) | %{l_rpmtool} msg -b -t notice

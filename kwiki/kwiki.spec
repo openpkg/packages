@@ -119,7 +119,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20070307
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
@@ -909,13 +909,13 @@ AutoReqProv:  no
 
         #   display information about steps the admin should perform next
         ( echo "Kwiki was successfully installed. You should now start Apache with:"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
           echo "Further Kwiki configuration can be done in the files:"
           echo "  $RPM_INSTALL_PREFIX/var/kwiki/plugins"
           echo "  $RPM_INSTALL_PREFIX/var/kwiki/config.yaml"
           echo "To activate your changes run:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/kwiki-update"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc apache stop start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache stop start"
           echo "The Kwiki Homepage URLs are:"
           echo "  http://localhost/kwiki/       (user view)"
           echo "  http://localhost/kwiki/admin/ (administrator view)"

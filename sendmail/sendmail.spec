@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.14.1
-Release:      20070404
+Release:      20070418
 
 #   package options
 %option       with_fsl       yes
@@ -354,7 +354,7 @@ Conflicts:    exim, postfix, ssmtp
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} all >/dev/null 2>&1 || true ) || true
     elif [ $1 -gt 1 ]; then
         ( cd $RPM_INSTALL_PREFIX/etc/sendmail; %{l_make} clean all >/dev/null 2>&1 || true ) || true
-        $RPM_INSTALL_PREFIX/etc/rc sendmail reload >/dev/null 2>&1 || true
+        $RPM_INSTALL_PREFIX/bin/openpkg rc sendmail reload >/dev/null 2>&1 || true
     fi
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status

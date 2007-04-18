@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20070401
+Release:      20070418
 
 #   package options
 %option       with_db_sqlite       no
@@ -382,8 +382,8 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   activate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "rt:         \"|$RPM_INSTALL_PREFIX/bin/rt-mailgate --action correspond --queue general --url http://127.0.0.1:8380/\""
               echo "rt-comment: \"|$RPM_INSTALL_PREFIX/bin/rt-mailgate --action comment    --queue general --url http://127.0.0.1:8380/\""
@@ -420,11 +420,11 @@ AutoReqProv:  no
 %preun
     if [ $1 -eq 0 ]; then
         #   stop perhaps still running server
-        $RPM_INSTALL_PREFIX/etc/rc rt stop
+        $RPM_INSTALL_PREFIX/bin/openpkg rc rt stop
 
         #   deactivate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:rt" $aliases_file
         fi

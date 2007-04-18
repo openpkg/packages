@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      1.9.3
-Release:      20070221
+Release:      20070418
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wikipedia/mediawiki-%{version}.tar.gz
@@ -136,8 +136,8 @@ AutoReqProv:  no
         #   display final hints on initial installation
         ( echo "To complete the WikiMedia installation:"
           echo "1. start the MySQL RDBMS and the MediaWiki Apache:"
-          echo "   \$ $RPM_INSTALL_PREFIX/etc/rc mysql start"
-          echo "   \$ $RPM_INSTALL_PREFIX/etc/rc mediawiki start"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mediawiki start"
           echo "2. create the MediaWiki database in the MySQL RDBMS:"
           echo "   \$ $RPM_INSTALL_PREFIX/sbin/mediawiki-setup install"
           echo "3. run the MediaWiki setup:"

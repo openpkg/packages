@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      0.9.6
-Release:      20061113
+Release:      20070418
 
 #   package options
 %option       with_fsl  yes
@@ -178,8 +178,8 @@ AutoReqProv:  no
         done
 
         #   activate in MTA configuration
-        aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-        aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+        aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+        aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
         if [ ".$aliases_file" != . ]; then
             ( echo "pks:             pks-request"
               echo "pks-request:     \"|$RPM_INSTALL_PREFIX/bin/pks-mail $RPM_INSTALL_PREFIX/etc/pks/pksd.conf\""
@@ -205,8 +205,8 @@ AutoReqProv:  no
     %{l_rc} pks stop 2>/dev/null
 
     #   deactivate in MTA configuration
-    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-    aliases_update=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+    aliases_update=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
     if [ ".$aliases_file" != . ]; then
         %{l_rpmtool} config -r -i "$RPM_INSTALL_PREFIX:pks" $aliases_file
     fi

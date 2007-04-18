@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      4.1.1
-Release:      20070205
+Release:      20070418
 
 #   list of sources
 Source0:      http://twiki.org/p/pub/Codev/Release/TWiki-%{version}.tgz
@@ -184,7 +184,7 @@ AutoReqProv:  no
 
         #   display information about steps the admin should perform next
         ( echo "TWiki was successfully installed. You should now start Apache with"
-          echo "  \$ $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
           echo "and then edit the TWiki site-level preferences:"
           echo "    http://localhost/twiki/bin/view/TWiki/TWikiPreferences"
           echo "The top-level TWiki page is:"

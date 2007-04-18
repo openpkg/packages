@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Bootstrapping
 License:      BSD-style
 Version:      1.1.2
-Release:      20070321
+Release:      20070418
 
 #   package options
 %option       with_client  yes
@@ -154,12 +154,12 @@ AutoReqProv:  no
         ( echo "1. To complete this installation of OpenPKG Registry please configure it,"
           echo "   start PostgreSQL and initialize the OpenPKG Registry database like this:"
           echo "     \$ vi $RPM_INSTALL_PREFIX/etc/openpkg-registry/registry.cfg"
-          echo "     # $RPM_INSTALL_PREFIX/etc/rc postgresql start"
+          echo "     # $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/registry-db setup"
           echo ""
           echo "2. After this postinstallation, adjust config and start Apache like this:"
           echo "     # vi $RPM_INSTALL_PREFIX/etc/apache/apache.conf"
-          echo "     # $RPM_INSTALL_PREFIX/etc/rc apache start"
+          echo "     # $RPM_INSTALL_PREFIX/bin/openpkg rc apache start"
           echo "   and connect with a browser to:"
           echo "     http://127.0.0.1:80/openpkg-cgi/openpkg-registry/registry-ui.pl"
         ) | %{l_rpmtool} msg -b -t notice

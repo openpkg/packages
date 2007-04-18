@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        News
 License:      Public Domain
 Version:      0.5.11
-Release:      20070203
+Release:      20070418
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -103,8 +103,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
-    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-    update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+    update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
     if [ ".$aliases_file" != . ]; then
         gup="$RPM_INSTALL_PREFIX/sbin/gup"
         gup="$gup -d $RPM_INSTALL_PREFIX/etc/gup"
@@ -122,8 +122,8 @@ AutoReqProv:  no
     fi
 
 %preun
-    aliases_file=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_file`
-    update_command=`$RPM_INSTALL_PREFIX/etc/rc --query MTA_aliases_update`
+    aliases_file=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_file`
+    update_command=`$RPM_INSTALL_PREFIX/bin/openpkg rc --query MTA_aliases_update`
     if [ ".$aliases_file" != . ]; then
         $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
             -r -i "$RPM_INSTALL_PREFIX:gup" $aliases_file

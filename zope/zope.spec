@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20070325
+Release:      20070418
 
 #   list of sources
 Source0:      http://www.zope.org/Products/Zope/%{V_major}/Zope-%{V_major}-final.tgz
@@ -158,7 +158,7 @@ AutoReqProv:  no
           echo "(before starting up Zope):"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/zopectl adduser <user> <password>"
           echo "After this you can startup Zope with"
-          echo "    \$ $RPM_INSTALL_PREFIX/etc/rc zope start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc zope start"
           echo "and connect to it through the URL:"
           echo "    http://localhost:8080/"
           echo "Use the created <user> and <password> to login to its management"
