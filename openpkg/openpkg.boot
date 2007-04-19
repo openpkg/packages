@@ -401,7 +401,7 @@ sed <`SOURCE rpmmacros` >$tmpdir/rpm.3 \
     -e "s;^\\(%_sourcedir *\\).*;\\1 $distdir;" \
     -e "s;^\\(%_builddir *\\).*;\\1 $tmpdir;" \
     -e "s;^\\(%_tmppath *\\).*;\\1 $tmpdir;" \
-    -e "s;^\\(%_buildshell *\\).*;\\1 /bin/sh;" \
+    -e "s;^\\(%_buildshell *\\).*;\\1 env -i OPENPKG_BOOT=1 %{l_build_shell_cmd} %{l_build_shell_opt};" \
     -e "s;@l_build_path@;/bin:/sbin:/usr/bin:/usr/sbin;g" \
     -e "s;@l_build_ldlp@;/usr/lib;g" \
     -e "s;@l_build_ulim@;:;g"
@@ -435,8 +435,6 @@ $RPM_BUILD_ROOT$prefix/lib/openpkg/rpmdb \
 ##
 
 echo "++ re-iterating over RPM specification procedures"
-OPENPKG_BOOT=1
-export OPENPKG_BOOT
 $tmpdir/rpm -bb $spec
 
 ##
