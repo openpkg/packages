@@ -173,13 +173,22 @@ AutoReqProv:  no
       echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl .} %{l_ldflags} -lssl -lcrypto"
     ) >>Modules/Setup.local
 %endif
-    CC="%{l_cc}" \
+
+    #   getaddrinfo bug
+    disableipv6=""
+    case "%{l_platform -t}" in
+        *-aix* ) disableipv6="--disable-ipv6" ;;
+    esac
+
+    CC="%{l_prefix}/bin/gcc" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
+        --with-gcc \
+        $disableipv6 \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
