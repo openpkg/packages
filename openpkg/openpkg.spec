@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070418
+%define       V_openpkg  20070419
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1721,6 +1721,9 @@ Provides:     OpenPKG
         fi
     fi
 
+    #   clear pending deferred actions
+    rm -f %{l_prefix}.pre-group-process.sh %{l_prefix}.pre-post-process.sh >/dev/null 2>&1
+
     #   create the hierarchy user/group
     for req in "superuser:${susr}:${suid}:${sgrp}:${sgid}" \
                "management:${musr}:${muid}:${mgrp}:${mgid}" \
@@ -1805,8 +1808,8 @@ Provides:     OpenPKG
                         rm -f /etc/security/login.cfg.bak >/dev/null 2>&1
                         #   defer both the setting of the primary group and the shell,
                         #   as they do not exist at this stage of processing.
-                        ( echo "chuser pgrp=\"${grp}\" shell=\"${shell}\" \"${usr}\""
-                        ) >%{l_prefix}.pre-post-process.sh
+                        echo "chuser pgrp=\"${grp}\" \"${usr}\"" >>%{l_prefix}.pre-group-process.sh
+                        echo "chuser shell=\"${shell}\" \"${usr}\"" >>%{l_prefix}.pre-post-process.sh
                         ;;
                     * )
                         cp $file $file.bak && \
@@ -1852,6 +1855,12 @@ Provides:     OpenPKG
             fi
         fi
     done
+
+    #   optional group processing (deferred adjustment of primary group)
+    if [ -f %{l_prefix}.pre-group-process.sh ]; then
+        sh %{l_prefix}.pre-group-process.sh
+        rm -f %{l_prefix}.pre-group-process.sh
+    fi
 
     #   invalidate passwd and group tables from Name Service Cache Daemon to
     #   ensure chown/chgrp works immediately after pwconv on Linux and Solaris
