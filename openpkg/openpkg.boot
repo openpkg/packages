@@ -56,7 +56,7 @@ suid=''; sgid=''
 muid=''; mgid=''
 ruid=''; rgid=''
 nuid=''; ngid=''
-use_tar=''; use_make=''; use_cc=''; use_ar=''; use_ld=''; use_strip=''
+use_tar=''; use_make=''; use_cc=''; use_ar=''; use_ld=''; use_as=''; use_strip=''
 bs=0
 
 #   parse command line options
@@ -94,6 +94,7 @@ do
         --use_cc=*           ) use_cc=$arg    ;;
         --use_ar=*           ) use_ar=$arg    ;;
         --use_ld=*           ) use_ld=$arg    ;;
+        --use_as=*           ) use_as=$arg    ;;
         --use_strip=*        ) use_strip=$arg ;;
         -bs | -s             ) bs=1        ;;
         *                    ) help=1      ;;
@@ -109,7 +110,7 @@ if [ ".$help" = .1 ]; then
     echo "       [--{s,m,r,n}usr=<usr>] [--{s,m,r,n}grp=<grp>]" 2>&1
     echo "       [--{s,m,r,n}uid=<uid>] [--{s,m,r,n}gid=<gid>]" 2>&1
     echo "       [--use_tar=<tar>] [--use_make=<make>] [--use_cc=<cc>]" 2>&1
-    echo "       [--use_ar=<ar>] [--use_ld=<ld>] [--use_strip=<strip>]" 2>&1
+    echo "       [--use_ar=<ar>] [--use_ld=<ld>] [--use_as=<as>] [--use_strip=<strip>]" 2>&1
     echo "       [-t|--tar] [-h|--help] [-v|--version]" 2>&1
     exit 1
 fi
@@ -285,6 +286,7 @@ cp /dev/null $prolog
   echo "use_cc=$use_cc"
   echo "use_ar=$use_ar"
   echo "use_ld=$use_ld"
+  echo "use_as=$use_as"
   echo "use_strip=$use_strip"
   grep '%define' $spec | \
   sed \

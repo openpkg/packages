@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070411
+%define       V_openpkg  20070417
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -380,6 +380,19 @@ Provides:     OpenPKG
         fi
     fi
     echo "l_ld=\"$l_ld\"; export l_ld" >>.buildenv
+
+    #   manually make sure as(1) is available
+    l_as=""; export l_as
+    [ ".%{?l_as:set}"   = .set ] && l_as="%{l_as}"
+    [ ".%{?use_as:set}" = .set ] && l_as="%{use_as}"
+    if [ ".$l_as" = . ]; then
+        l_as=`sh $shtool path as`
+        if [ ".$l_as" = . ]; then
+            echo "openpkg: prerequisite tool \`as' not found"
+            exit 1
+        fi
+    fi
+    echo "l_as=\"$l_as\"; export l_as" >>.buildenv
 
     #   manually make sure strip(1) is available or use a null replacement
     l_strip=""; export l_strip

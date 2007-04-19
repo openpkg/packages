@@ -251,6 +251,7 @@
 %l_cc                    %{l_tool_locate cc       cc}
 %l_ar                    %{l_tool_locate ar       ar}
 %l_ld                    %{l_tool_locate ld       ld}
+%l_as                    %{l_tool_locate as       as}
 %l_strip                 %{l_tool_locate strip    strip}
 %l_cxx                   %{l_tool_locate cxx      c++}
 %l_patch                 %{l_tool_locate patch    patch}

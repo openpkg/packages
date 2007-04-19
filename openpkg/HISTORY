@@ -2,6 +2,7 @@
 2007
 ====
 
+20070417 support %l_as macro and --use_as bootstrap option to complement ar, ld, strip handling
 20070411 upgrade to cURL 7.16.2
 20070329 add variables to expand uuid(8) information in the "openpkg release" format
 20070322 cosmetic: align code variable name with documentation
