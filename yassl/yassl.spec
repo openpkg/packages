@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
-Version:      1.6.0
-Release:      20070310
+Version:      1.6.8
+Release:      20070419
 
 #   list of sources
 Source0:      http://yassl.com/yassl-%{version}.zip
