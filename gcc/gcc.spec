@@ -113,7 +113,7 @@ AutoReqProv:  no
 
 %build
     #   create build sub-directory
-    mkdir obj
+    %{l_shtool} mkdir -p obj
     cd obj
 
     #   determine ld(1) and as(1) usage
