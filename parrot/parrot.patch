@@ -1,8 +1,8 @@
 Index: compilers/imcc/imcc.l
---- compilers/imcc/imcc.l.orig	2006-02-22 11:37:25 +0100
-+++ compilers/imcc/imcc.l	2006-03-10 21:38:17 +0100
-@@ -84,6 +84,7 @@
- 
+--- compilers/imcc/imcc.l.orig	2007-01-16 20:55:34 +0100
++++ compilers/imcc/imcc.l	2007-01-19 20:28:35 +0100
+@@ -78,6 +78,7 @@
+ %option reentrant
  %option never-interactive
  %option stack
 +%option array
@@ -10,10 +10,10 @@ Index: compilers/imcc/imcc.l
  LETTER          [a-zA-Z_@]
  DIGIT           [0-9]
 Index: config/gen/icu.pm
---- config/gen/icu.pm.orig	2006-02-19 12:53:24 +0100
-+++ config/gen/icu.pm	2006-03-10 21:38:17 +0100
-@@ -73,7 +73,7 @@
-             if (defined $icuheaders) {
+--- config/gen/icu.pm.orig	2007-01-16 20:55:44 +0100
++++ config/gen/icu.pm	2007-01-19 20:28:35 +0100
+@@ -75,7 +75,7 @@
+             if ( defined $icuheaders ) {
                  chomp $icuheaders;
                  $without = 1 unless -d $icuheaders;
 -                $icuheaders .= "${slash}include";
@@ -22,26 +22,26 @@ Index: config/gen/icu.pm
              }
  
 Index: config/init/hints/freebsd.pm
---- config/init/hints/freebsd.pm.orig	2006-01-15 21:52:43 +0100
-+++ config/init/hints/freebsd.pm	2006-03-10 21:55:25 +0100
-@@ -33,7 +33,7 @@
-         rpath                   => '-Wl,-R',
+--- config/init/hints/freebsd.pm.orig	2007-01-16 20:55:40 +0100
++++ config/init/hints/freebsd.pm	2007-01-19 20:29:01 +0100
+@@ -34,7 +34,7 @@
+         rpath => '-Wl,-R',
  
-         has_dynamic_linking     => 1,
--        parrot_is_shared        => 1,
-+        parrot_is_shared        => 0,
-         libparrot_shared        => 'libparrot$(SHARE_EXT).$(SOVERSION)',
-         libparrot_shared_alias  => 'libparrot$(SHARE_EXT)',
-         libparrot_soname        => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
+         has_dynamic_linking    => 1,
+-        parrot_is_shared       => 1,
++        parrot_is_shared       => 0,
+         libparrot_shared       => 'libparrot$(SHARE_EXT).$(SOVERSION)',
+         libparrot_shared_alias => 'libparrot$(SHARE_EXT)',
+         libparrot_soname       => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
 Index: config/init/hints/linux.pm
---- config/init/hints/linux.pm.orig	2006-02-16 23:58:49 +0100
-+++ config/init/hints/linux.pm	2006-03-10 21:55:20 +0100
-@@ -62,7 +62,7 @@
+--- config/init/hints/linux.pm.orig	2007-01-16 20:55:40 +0100
++++ config/init/hints/linux.pm	2007-01-19 20:29:13 +0100
+@@ -80,7 +80,7 @@
          rpath          => '-Wl,-rpath=',
  
-         has_dynamic_linking     => 1,
--        parrot_is_shared        => 1,
-+        parrot_is_shared        => 0,
-         libparrot_shared        => 'libparrot$(SHARE_EXT).$(SOVERSION)',
-         libparrot_shared_alias  => 'libparrot$(SHARE_EXT)',
-         libparrot_soname        => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
+         has_dynamic_linking    => 1,
+-        parrot_is_shared       => 1,
++        parrot_is_shared       => 0,
+         libparrot_shared       => 'libparrot$(SHARE_EXT).$(SOVERSION)',
+         libparrot_shared_alias => 'libparrot$(SHARE_EXT)',
+         libparrot_soname       => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',

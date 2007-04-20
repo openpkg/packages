@@ -32,14 +32,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.4.7
-Release:      20061115
+Version:      0.4.11
+Release:      20070420
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/C/CH/CHIPS/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.cpan.org/pub/CPAN/authors/id/M/MD/MDIEP/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.cpan.org/pub/CPAN/authors/id/C/CH/CHIPS/
+        url       = ftp://ftp.cpan.org/pub/CPAN/authors/id/M/MD/MDIEP/
         regex     = parrot-(__VER__)\.tar\.gz
     }
 
@@ -100,7 +100,7 @@ AutoReqProv:  no
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
+    %{l_make} %{l_mflags} reallyinstall \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}/share/parrot \
         EXEC_PREFIX=%{l_prefix}/share/parrot \
