@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      4.2.6
-Release:      20061013
+Version:      4.3.4
+Release:      20070420
 
 #   package options
 %option       with_dynamic  no
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog zsh = {
         version   = %{version}
         url       = ftp://ftp.zsh.org/pub/
-        regex     = zsh-(\d+\.[02468]\.\d+)\.tar\.bz2
+        regex     = zsh-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep

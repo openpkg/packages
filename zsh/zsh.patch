@@ -1,6 +1,6 @@
 Index: Config/defs.mk.in
---- Config/defs.mk.in.orig	2001-12-21 00:48:39 +0100
-+++ Config/defs.mk.in	2006-08-16 20:02:20 +0200
+--- Config/defs.mk.in.orig	2007-01-15 17:36:41 +0100
++++ Config/defs.mk.in	2007-04-20 13:38:47 +0200
 @@ -37,7 +37,7 @@
  exec_prefix     = @exec_prefix@
  bindir          = @bindir@
@@ -9,10 +9,10 @@ Index: Config/defs.mk.in
 +MODDIR          = $(libdir)
  infodir         = @infodir@
  mandir          = @mandir@
- datadir         = @datadir@
+ datarootdir     = @datarootdir@
 Index: Src/Makefile.in
---- Src/Makefile.in.orig	2001-12-21 00:48:39 +0100
-+++ Src/Makefile.in	2006-08-16 20:05:28 +0200
+--- Src/Makefile.in.orig	2005-07-24 06:47:57 +0200
++++ Src/Makefile.in	2007-04-20 13:38:47 +0200
 @@ -65,7 +65,7 @@
  NSTMP = stamp-modobjs
  NLIST = `cat stamp-modobjs`
@@ -22,3 +22,22 @@ Index: Src/Makefile.in
  NIBZSH =
  INSTLIB = @INSTLIB@
  UNINSTLIB = @UNINSTLIB@
+Index: Src/utils.c
+--- Src/utils.c.orig	2007-04-17 15:57:15 +0200
++++ Src/utils.c	2007-04-20 13:39:02 +0200
+@@ -4569,11 +4569,13 @@
+     int count;
+ #else
+     unsigned int wval;
+-# if defined(HAVE_NL_LANGINFO) && defined(CODESET) && defined(HAVE_ICONV)
++# if defined(HAVE_NL_LANGINFO) && defined(CODESET)
++    size_t count;
++# if defined(HAVE_ICONV)
+     iconv_t cd;
+     char inbuf[4];
+     size_t inbytes, outbytes;
+-    size_t count;
++# endif
+ # endif
+ #endif
+ 
