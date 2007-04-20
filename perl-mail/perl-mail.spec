@@ -45,7 +45,7 @@
 %define       V_email_mime_encodings    1.311
 %define       V_email_mime              1.859
 %define       V_email_mime_modifier     1.441
-%define       V_email_mime_creator      1.452
+%define       V_email_mime_creator      1.453
 
 #   package information
 Name:         perl-mail
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070410
+Release:      20070420
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
