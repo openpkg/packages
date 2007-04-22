@@ -33,7 +33,7 @@ Index: ncurses/Makefile.in
 -		../@DFT_OBJ_SUBDIR@/dump_entry$o
 +		../@DFT_OBJ_SUBDIR@/dump_entry$o \
 +		../@DFT_OBJ_SUBDIR@/comp_parse$o
- 	@ECHO_LINK@ $(CC) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
+	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
  
  link_test$x : link_test.c $(TEST_DEPS) \
 Index: progs/Makefile.in
