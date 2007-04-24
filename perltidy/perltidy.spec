@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Perl
 License:      GPL
-Version:      20060719
-Release:      20061013
+Version:      20070424
+Release:      20070424
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/perltidy/Perl-Tidy-%{version}.tar.gz
