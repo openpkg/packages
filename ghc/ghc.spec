@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_source   6.6
+%define       V_source   6.6.1
 %define       V_boot_bsd 6.6
 %define       V_boot_lnx 6.6
 %define       V_boot_sol 6.6
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20070127
+Release:      20070424
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2
