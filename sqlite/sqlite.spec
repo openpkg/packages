@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_v3   3.3.16
+%define       V_v3   3.3.17
 %define       V_v2   2.8.17
 %define       V_odbc 0.74
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_v3}
-Release:      20070419
+Release:      20070425
 
 #   package options
 %option       with_v2              no
