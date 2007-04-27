@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_bzr      0.16rc1
-%define       V_bzrtools 0.15.4
+%define       V_bzrtools 0.16.0
 
 #   package information
 Name:         bazaar
