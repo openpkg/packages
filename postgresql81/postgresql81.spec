@@ -28,7 +28,7 @@
 %define       V_libpqxx         2.5.5
 %define       V_perl            5.8.8
 %define       V_pgperl          2.0.2
-%define       V_psqlodbc        08.02.0300
+%define       V_psqlodbc        08.02.0400
 %define       V_slony1          1.2.6
 %define       V_slony1_dir      1215
 %define       V_pgcluster       1.5.0rc16
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070421
+Release:      20070427
 
 #   package options
 %option       with_server       yes
@@ -368,7 +368,7 @@ Conflicts:    postgresql
       export LDFLAGS="-L`pwd`/../src/interfaces/libpq %{l_ldflags}"
       ./configure \
           --prefix=%{l_prefix} \
-          --with-unixodbc \
+          --with-unixodbc=%{l_prefix} \
           --with-odbcinst=%{l_prefix}/etc/unixodbc
       %{l_make} %{l_mflags -O}
     ) || exit $?
