@@ -114,8 +114,8 @@ AutoReqProv:  no
           --enable-shared-modules \
           --enable-services
       %{l_make} %{l_mflags -O}
-      (   cd contrib
-          %{l_make} %{l_mflags -O}
+      ( cd contrib
+        %{l_make} %{l_mflags -O}
       ) || exit $?
     ) || exit $?
 
