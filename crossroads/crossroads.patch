@@ -1,14 +1,13 @@
 Index: src/crossroads.h
---- src/crossroads.h.orig	2006-11-29 04:00:04 +0100
-+++ src/crossroads.h	2006-11-29 09:03:01 +0100
-@@ -4,9 +4,7 @@
+--- src/crossroads.h	2007-04-27 11:07:03 +0200
++++ src/crossroads.h	2007-04-27 16:49:02 +0200
+@@ -10,9 +10,6 @@
  #include <errno.h>
  #include <fcntl.h>
  #include <netdb.h>
--#ifdef HAVE_MALLOC_H
+-#if HAVE_MALLOC_H == 1
 -#include <malloc.h>
 -#endif
-+#include <stdlib.h>
  #include <math.h>
  #include <pwd.h>
  #include <setjmp.h>
