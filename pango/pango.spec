@@ -25,7 +25,7 @@
 #   package version
 %define       V_glib_major   2.12
 %define       V_pango_major  1.16
-%define       V_pango_minor  2
+%define       V_pango_minor  4
 
 #   package information
 Name:         pango
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20070413
+Release:      20070427
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/pango/%{V_pango_major}/pango-%{version}.tar.bz2
