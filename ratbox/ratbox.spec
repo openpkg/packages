@@ -114,6 +114,9 @@ AutoReqProv:  no
           --enable-shared-modules \
           --enable-services
       %{l_make} %{l_mflags -O}
+      (   cd contrib
+          %{l_make} %{l_mflags -O}
+      ) || exit $?
     ) || exit $?
 
     #   build IRC services
@@ -175,6 +178,9 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/var/ratbox
       chmod a+x install-sh
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      (   cd contrib
+          %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      ) || exit $?
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/convert*
       for bin in ircd mkpasswd servlink viconf viklines vimotd; do
           mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
