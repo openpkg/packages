@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog pound = {
         version   = %{version}
         url       = http://www.apsis.ch/pound/
-        regex     = Pound-(__VER__)\.tgz
+        regex     = Pound-(\d+(\.\d+)+)\.tgz
     }
 
 %prep
