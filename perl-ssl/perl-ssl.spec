@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070430
+Release:      20070501
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
@@ -98,7 +98,7 @@ AutoReqProv:  no
 
     ( cd Crypt-SSLeay-%{V_crypt_ssleay}
       %{l_shtool} subst \
-          -e 's;^\(my @POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \
+          -e 's;\(@POSSIBLE_SSL_DIRS = qw(\)[^)]*\().*\)$;\1%{l_prefix}\2;' \
           Makefile.PL
     ) || exit $?
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install

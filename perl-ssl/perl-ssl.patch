@@ -1,7 +1,35 @@
+Index: Crypt-SSLeay-0.54/Makefile.PL
+--- Crypt-SSLeay-0.54/Makefile.PL.orig	2007-05-01 09:37:58 +0200
++++ Crypt-SSLeay-0.54/Makefile.PL	2007-05-01 09:40:08 +0200
+@@ -39,15 +39,7 @@
+ }
+ else {
+     # Unix and the rest
+-    @POSSIBLE_SSL_DIRS = qw(
+-        /usr/local/openssl
+-        /usr/local/ssl
+-        /local/ssl
+-        /opt/ssl
+-        /usr/local
+-        /local
+-        /usr
+-    );
++    @POSSIBLE_SSL_DIRS = qw(/usr);
+ }
+ 
+ my @CANDIDATE = map {Candidate($_)} @POSSIBLE_SSL_DIRS;
+Index: IO-Socket-SSL-1.06/Makefile.PL
+--- IO-Socket-SSL-1.06/Makefile.PL.orig	2007-05-01 09:38:01 +0200
++++ IO-Socket-SSL-1.06/Makefile.PL	2007-05-01 09:38:01 +0200
+@@ -62,3 +62,4 @@
+   'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
+   'NO_META' => 1,
+ );
++
 Index: IO-Socket-SSL-1.06/SSL.pm
---- IO-Socket-SSL-1.06/SSL.pm.orig	2006-12-01 10:51:44 +0100
-+++ IO-Socket-SSL-1.06/SSL.pm	2006-12-27 09:15:30 +0100
-@@ -360,10 +360,7 @@
+--- IO-Socket-SSL-1.06/SSL.pm.orig	2007-04-30 09:40:47 +0200
++++ IO-Socket-SSL-1.06/SSL.pm	2007-05-01 09:37:49 +0200
+@@ -377,10 +377,7 @@
  
  sub read {
      my $self = shift;
