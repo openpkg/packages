@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.8
-Release:      20070208
+Release:      20070502
 
 #   package options
 %option       with_fsl           yes
@@ -162,10 +162,25 @@ AutoReqProv:  no
         -e 's;^\($sievedir = \).*$;\1 shift || "%{l_prefix}/var/imapd/sieve"\;;' \
         tools/mkimap
 
-    #   ajdust syslog identifier of "deliver" program
+    #   adjust syslog identifier of "deliver" program
     %{l_shtool} subst \
         -e '/alt_config/s;"deliver";"cyrdeliver";' \
         imap/deliver.c
+
+    #   fix up man pages
+    %{l_shtool} subst \
+        -e 's;\(\\fB\|\.B \)/etc/\(cyrus.conf\|imapd.conf\);\1%{l_prefix}/etc/imapd/\2;g' \
+        -e 's;\(\\fB\|\.B \)/var/run/\(cyrus-master.pid\);\1%{l_prefix}/var/imapd/\2;g' \
+        man/*.[1-8]
+    %{l_shtool} subst \
+        -e 's;"/var/imap/;"%{l_prefix}/var/imapd/;g' \
+        man/cyrus.conf.5
+    %{l_shtool} subst \
+        -e 's;/usr/cyrus/bin/;%{l_prefix}/bin/;g' \
+        -e 's;/usr/local/bin/gdb;%{l_prefix}/bin/gdb;g' \
+        -e 's;/usr/sieve;%{l_prefix}/var/imapd/sieve;g' \
+        -e 's;/var/imap/md5;%{l_prefix}/var/imapd/md5;g' \
+        man/imapd.conf.5
 
 %build
     #   configure program
@@ -283,8 +298,9 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.imapd} $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
-    #   strip binaries
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    #   strip binaries and remove obsolete man pages
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/*                >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man5/krb.equiv.5 >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate
