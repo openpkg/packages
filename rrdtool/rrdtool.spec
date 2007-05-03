@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_rrdtool        1.2.19
+%define       V_rrdtool        1.2.23
 %define       V_rrdtool_oo     0.17
 %define       V_rrd_simple     1.43
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20070306
+Release:      20070503
 
 #   list of sources
 Source0:      http://oss.oetiker.ch/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz
@@ -106,6 +106,7 @@ AutoReqProv:  no
         --disable-shared \
         --disable-tcl \
         --disable-python \
+        --disable-ruby \
         --enable-local-libpng \
         --enable-local-zlib \
         --enable-rrdcgi
