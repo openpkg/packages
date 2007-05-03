@@ -28,7 +28,7 @@
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
-%define       V_poe_component_server_soap       1.10
+%define       V_poe_component_server_soap       1.11
 %define       V_poe_session_multidispatch       1.3
 
 #   package information
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070323
+Release:      20070503
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/POE/POE-%{V_poe}.tar.gz
