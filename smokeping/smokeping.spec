@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      2.1.0
-Release:      20070430
+Version:      2.1.1
+Release:      20070503
 
 #   list of sources
 Source0:      http://oss.oetiker.ch/smokeping/pub/smokeping-%{version}.tar.gz
