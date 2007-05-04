@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      Open Source
-Version:      0.6.6
-Release:      20070426
+Version:      0.7.0
+Release:      20070504
 
 #   package options
 %option       with_fsl  yes
@@ -79,7 +79,7 @@ AutoReqProv:  no
 
 %build
     #   configure program
-    extlibs="%{l_fsl_libs}"
+    extlibs="-lcrypto %{l_fsl_libs}"
     case "%{l_platform -t}" in
         *-sunos* ) extlibs="$extlibs -lrt" ;;
     esac
