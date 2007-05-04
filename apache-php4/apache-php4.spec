@@ -46,7 +46,7 @@
 %define       V_mod_layout         3.4
 %define       V_mod_macro          1.1.2
 %define       V_mod_perl           1.30
-%define       V_mod_php            4.4.6
+%define       V_mod_php            4.4.7
 %define       V_mod_php_hardened   4.4.4-0.4.15
 %define       V_mod_php_suhosin_e  0.9.19
 %define       V_mod_php_suhosin_p  4.4.6-0.9.6
@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070501
+Release:      20070504
 
 #   package options (Apache core related)
 %option       with_hard_server_limit    256
