@@ -23,7 +23,7 @@
 ##
 
 #   package component versions
-%define       V_php                     4.4.6
+%define       V_php                     4.4.7
 %define       V_php_hardened            4.4.4-0.4.15
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070301
+Release:      20070504
 
 #   package options
 %option       with_bc                   no
