@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.4.5p1
-Release:      20061013
+Version:      2.5.2
+Release:      20070504
 
 #   package options
 %option       with_server      no
@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog amanda = {
         version   = %{version}
         url       = http://www.amanda.org/download.php
-        regex     = amanda-(\d+\.[02468]\.\d+(p\d+)?)\.tar\.gz
+        regex     = amanda-(\d+\.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
 %prep
