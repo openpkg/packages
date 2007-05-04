@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      1.16
-Release:      20061221
+Release:      20070504
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog lcms = {
         version   = %{version}
         url       = http://www.littlecms.com/downloads.htm
-        regex     = lcms-(__VER__)\.tar\.gz
+        regex     = lcms-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
