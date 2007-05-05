@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      6b
-Release:      20061013
+Release:      20070505
 
 #   list of sources
 Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
@@ -64,7 +64,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    cppflags=""
+    case "%{l_platform -t}" in
+        sparc64-freebsd* ) cppflags="-fPIC" ;;
+    esac
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags} $cppflags" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \

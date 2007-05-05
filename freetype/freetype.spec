@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.3.4
-Release:      20070410
+Release:      20070505
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
@@ -74,7 +74,12 @@ AutoReqProv:  no
         builds/unix/configure
 
 %build
+    cppflags=""
+    case "%{l_platform -t}" in
+        sparc64-freebsd* ) cppflags="-fPIC" ;;
+    esac
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags} $cppflags" \
     CFLAGS="%{l_cflags -O}" \
     %{l_make} %{l_mflags} setup \
         CFG="--prefix=%{l_prefix} --disable-shared --without-zlib"

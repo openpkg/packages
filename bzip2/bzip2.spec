@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.0.4
-Release:      20070105
+Release:      20070505
 
 #   list of sources
 Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
@@ -74,9 +74,13 @@ AutoReqProv:  no
 
 %build
     #   build package
+    cflags=""
+    case "%{l_platform -t}" in
+        sparc64-freebsd* ) cflags="-fPIC" ;;
+    esac
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -D_FILE_OFFSET_BITS=64"
+        CFLAGS="%{l_cflags -O} -D_FILE_OFFSET_BITS=64 $cflags"
 
 %install
     rm -rf $RPM_BUILD_ROOT

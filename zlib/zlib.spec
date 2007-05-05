@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compression
 License:      BSD
 Version:      1.2.3
-Release:      20061013
+Release:      20070505
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
@@ -69,8 +69,12 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    cflags=""
+    case "%{l_platform -t}" in
+        sparc64-freebsd* ) cflags="-fPIC" ;;
+    esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} $cflags" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}

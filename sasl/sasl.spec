@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20070412
+Release:      20070505
 
 #   package options
 %option       with_fsl    yes
@@ -150,6 +150,10 @@ AutoReqProv:  no
         lib/server.c
 
     #   determine build flags
+    cppflags="%{l_cppflags}"
+    case "%{l_platform -t}" in
+        sparc64-freebsd* ) cppflags="$cppflags -fPIC" ;;
+    esac
     cflags="%{l_cflags -O} %{l_cppflags}"
     ldflags="%{l_ldflags} %{l_fsl_ldflags}"
     libs="-ldb %{l_fsl_libs}"
@@ -169,7 +173,7 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="$cflags" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="$cppflags" \
     LDFLAGS="$ldflags" \
     LIBS="$libs" \
     ./configure \
