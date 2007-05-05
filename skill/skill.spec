@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      4.1.3
-Release:      20061013
+Version:      4.1.4
+Release:      20070505
 
 #   list of sources
 Source0:      ftp://ftp.flux.utah.edu/pub/skill/skill-%{version}.tgz
