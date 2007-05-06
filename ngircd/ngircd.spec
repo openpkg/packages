@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GNU
 Version:      %{V_opkg}
-Release:      20061217
+Release:      20070506
 
 #   package options
 %option       with_fsl  yes
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog ngircd = {
         version   = %{V_dist}
         url       = ftp://ftp.berlios.de/pub/ngircd/
-        regex     = ngircd-(__VER__)\.tar\.gz
+        regex     = ngircd-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
