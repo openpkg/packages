@@ -26,9 +26,9 @@
 %define       V_perl                         5.8.8
 %define       V_math_gmp                     2.04
 %define       V_math_mpfr                    1.11
-%define       V_math_bigint                  1.83
+%define       V_math_bigint                  1.85
 %define       V_math_bigint_gmp              1.21
-%define       V_math_bigint_constant         1.07
+%define       V_math_bigint_constant         1.08
 %define       V_math_bigint_fastcalc         0.14
 %define       V_math_symbolic                0.507
 %define       V_math_algebra_symbols         1.21
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070419
+Release:      20070506
 
 #   package options
 %option       with_gmp    no
