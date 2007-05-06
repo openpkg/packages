@@ -2,6 +2,7 @@
 2007
 ====
 
+20070507 workaround PIC/DSO related problems under FreeBSD on sparc64 by enforcing -fPIC
 20070419 meticulously obey order when creating user, group, login shell relationships
 20070418 use bootstrapped bash to prevent problems when /bin/sh is not a bourne shell
 20070417 support %l_as macro and --use_as bootstrap option to complement ar, ld, strip handling

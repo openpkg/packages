@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20070506
+Release:      20070507
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -130,12 +130,8 @@ AutoReqProv:  no
     %patch -p0 -P 100
 
 %build
-    cppflags=""
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) cppflags="-fPIC" ;;
-    esac
     CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags} $cppflags" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags}" \
     ./configure \
         --prefix=%{l_prefix} \

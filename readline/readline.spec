@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20070505
+Release:      20070507
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -78,12 +78,8 @@ AutoReqProv:  no
 
 %build
     #   configure package
-    cppflags=""
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) cppflags="-fPIC" ;;
-    esac
     CC="%{l_cc}" \
-    CPPFLAGS="%{l_cppflags} $cppflags" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \

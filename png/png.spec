@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.2.16
-Release:      20070505
+Release:      20070507
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.gz
@@ -70,13 +70,9 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    cppflags=""
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) cppflags="-fPIC" ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags} $cppflags" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
     ./configure \

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.34
-Release:      20070505
+Release:      20070507
 
 #   package options
 %option       with_xpm         no
@@ -95,13 +95,9 @@ AutoReqProv:  no
     ( echo "ac_cv_header_iconv_h=no"
       echo "am_cv_func_iconv=no"
     ) >config.cache
-    cppflags=""
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) cppflags="-fPIC" ;;
-    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags . libpng} $cppflags" \
+    CPPFLAGS="%{l_cppflags . libpng}" \
     LDFLAGS="%{l_ldflags}" \
 %if "%{with_fontconfig}" == "yes"
     LIBS="`pkg-config --libs fontconfig` -lm" \

@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070505
+Release:      20070507
 
 #   package options
 %option       with_cxx       yes
@@ -231,16 +231,10 @@ AutoReqProv:  no
     fi
 %endif
 
-    #   enforce PIC on certain platforms
-    boot_cflags=""
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) boot_cflags="-fPIC" ;;
-    esac
-
     #   build the package
     %{l_make} %{l_mflags} \
         MAKE="%{l_make} %{l_mflags}" \
-        BOOT_CFLAGS="${l_boot_cflags} $boot_cflags" \
+        BOOT_CFLAGS="${l_boot_cflags}" \
         CFLAGS="${l_cflags}" \
         LIBCFLAGS="${l_libcflags}" \
         LIBCXXFLAGS="${l_libcxxflags}" \

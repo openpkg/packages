@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.8
-Release:      20070505
+Release:      20070507
 
 #   package options
 %option       with_fsl           yes
@@ -189,9 +189,6 @@ AutoReqProv:  no
     export CFLAGS="%{l_cflags -O}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
     export LIBS="%{l_fsl_libs}"
-    case "%{l_platform -t}" in
-        sparc64-freebsd* ) CPPFLAGS="$CPPFLAGS -fPIC" ;;
-    esac
 %if "%{with_atvdom}" == "yes"
     CPPFLAGS="$CPPFLAGS -DATVDOM"
 %endif
