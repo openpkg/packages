@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        DTP
 License:      GPL
 Version:      1.3.3.8
-Release:      20070225
+Release:      20070507
 
 #   list of sources
-Source0:      http://www.scribus.net/downloads/%{version}/scribus-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/scribus/scribus-%{version}.tar.bz2
 Patch0:       scribus.patch
 
 #   build information
@@ -62,9 +62,10 @@ AutoReqProv:  no
 
 %track
     prog scribus = {
+        comment   = "cs: build system in somewhat messed up in 1.3.3.9; waiting for next release"
         version   = %{version}
-        url       = http://www.scribus.net/modules.php?op=modload&name=Downloads&file=index
-        regex     = (1\.\d+(\.\d+)*).Release
+        url       = http://prdownloads.sourceforge.net/scribus/
+        regex     = scribus-(__VER__)\.tar\.bz2
     }
 
 %prep
