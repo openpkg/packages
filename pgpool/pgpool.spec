@@ -64,7 +64,7 @@ AutoReqProv:  no
     secondary server. Moreover, PGPool supports scheduled switch over.
 
 %track
-    prog pgpool   = {
+    prog pgpool = {
         version   = %{V_pgpool}.%{V_pgpool_dir}
         url       = http://pgfoundry.org/frs/?group_id=1000055
         regex     = /(\d+/pgpool-__VER__)\.tar\.gz
