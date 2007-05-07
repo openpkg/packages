@@ -38,11 +38,11 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20061013
+Release:      20070507
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
-Source1:      ftp://ftp.gnu.org/gnu/non-gnu/flex/flex-%{V_old}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_old}.tar.gz
 Patch0:       flex.patch
 
 #   build information
@@ -70,8 +70,10 @@ AutoReqProv:  no
         regex     = flex-(__VER__)\.tar\.gz
     }
     prog flex:old = {
+        disabled
+        comment   = "cs: 'old' actually refers to the completely discontinued version of flex"
         version   = %{V_old}
-        url       = ftp://ftp.gnu.org/gnu/non-gnu/flex/
+        url       = http://flex.sourceforge.net/
         regex     = flex-(__VER__)\.tar\.gz
     }
 
