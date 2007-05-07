@@ -23,9 +23,8 @@
 ##
 
 #   package versions
-%define       V_pgpool       3.1.2
-%define       V_subdir       3.1.2
-%define       V_download     1192
+%define       V_pgpool       3.2
+%define       V_pgpool_dir   1254
 
 #   package information
 Name:         pgpool
@@ -38,10 +37,10 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20061215
+Release:      20070507
 
 #   list of sources
-Source0:      http://pgfoundry.org/frs/download.php/%{V_download}/pgpool-%{version}.tar.gz
+Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-%{V_pgpool}.tar.gz
 Source1:      rc.pgpool
 
 #   build information
@@ -65,19 +64,15 @@ AutoReqProv:  no
     secondary server. Moreover, PGPool supports scheduled switch over.
 
 %track
-    prog pgpool = {
-        version   = %{V_pgpool}
-        url       = http://pgpool.projects.postgresql.org/
-        regex     = /\d+/pgpool-(__VER__)\.tar\.gz
-    }
-    prog pgpool:download = {
-        version   = %{V_download}
-        url       = http://pgpool.projects.postgresql.org/
-        regex     = /(__VER__)/pgpool-([\d\.]+)\.tar\.gz
+    prog pgpool   = {
+        version   = %{V_pgpool}.%{V_pgpool_dir}
+        url       = http://pgfoundry.org/frs/?group_id=1000055
+        regex     = /(\d+/pgpool-__VER__)\.tar\.gz
+        transform = "s/^(\\d+)\/pgpool-(\d+(\.\d+)+)/$2.$1/; $_"
     }
 
 %prep
-    %setup -q -n pgpool-%{V_subdir}
+    %setup -q -n pgpool-%{V_pgpool}
 
 %build
     #   configure program
