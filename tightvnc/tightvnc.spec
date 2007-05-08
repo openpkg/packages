@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.3.8
-Release:      20061016
+Version:      1.3.9
+Release:      20070508
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
