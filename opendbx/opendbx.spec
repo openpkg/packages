@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      1.3.1
-Release:      20070329
+Release:      20070508
 
 #   package options
 %option       with_sqlite  yes
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog opendbx = {
         version   = %{version}
-        url       = http://www.linuxnetworks.de/opendbx/download/
+        url       = http://www.linuxnetworks.de/doc/index.php/OpenDBX_Download
         regex     = opendbx-(__VER__)\.tar\.gz
     }
 
