@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tarball   1.14.1
+%define       V_subdir    1.14.0
+
 #   package information
 Name:         dpkg
 Summary:      Debian Package Management Toolchain
@@ -32,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      1.13.25
-Release:      20070103
+Version:      %{V_tarball}
+Release:      20070509
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.gz
@@ -62,7 +66,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n dpkg-%{V_subdir}
     %patch -p0
 
 %build
