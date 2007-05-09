@@ -12,9 +12,9 @@ Index: cogito-0.18.2/Makefile
  
  INSTALL?=install
  
-Index: git-1.5.1.3/Makefile
---- git-1.5.1.3/Makefile.orig	2007-05-01 04:46:26 +0200
-+++ git-1.5.1.3/Makefile	2007-05-01 20:12:26 +0200
+Index: git-1.5.1.4/Makefile
+--- git-1.5.1.4/Makefile.orig	2007-05-01 04:46:26 +0200
++++ git-1.5.1.4/Makefile	2007-05-01 20:12:26 +0200
 @@ -132,7 +132,7 @@
  prefix = $(HOME)
  bindir = $(prefix)/bin
