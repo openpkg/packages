@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      1.0.2
-Release:      20070508
+Release:      20070509
 
 #   list of sources
 Source0:      http://www.burghardt.pl/wiki/_media/software/arptools-%{version}.tar.gz
@@ -71,8 +71,9 @@ AutoReqProv:  no
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
     case "%{l_platform -t}" in
-        *-sunos5* ) LIBS="$LIBS -lnsl -lsocket" ;;
+        *-sunos5* ) LIBS="$LIBS -lnsl -lsocket -lresolv" ;;
     esac
+    export GREP="grep"
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
