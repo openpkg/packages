@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqmail              1.4.10
+%define       V_sqmail              1.4.10a
 %define       V_locale              1.4.9-20070106
 %define       V_plugin_compat       2.0.7-1.0
 %define       V_plugin_logger       1.4.0-1.0.6
