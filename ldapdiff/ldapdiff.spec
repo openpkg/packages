@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
-Version:      1.2.2
-Release:      20061109
+Version:      1.2.3
+Release:      20070510
 
 #   list of sources
 Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz
