@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.10
+%define       V_minor 0
+
 #   package information
 Name:         mediawiki
 Summary:      Wikipedia Wiki Engine
@@ -32,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.9.3
-Release:      20070418
+Version:      %{V_major}.%{V_minor}
+Release:      20070511
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/wikipedia/mediawiki-%{version}.tar.gz
+Source0:      http://download.wikimedia.org/mediawiki/%{V_major}/mediawiki-%{version}.tar.gz
 Source1:      mediawiki-setup.sh
 Source2:      mediawiki-apache.conf
 Source3:      rc.mediawiki
