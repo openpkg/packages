@@ -40,7 +40,7 @@
 %define       V_class_accessor_assert    1.40
 %define       V_class_accessor_chained   0.01
 %define       V_class_accessor_lvalue    0.11
-%define       V_class_accessor_ref       0.04
+%define       V_class_accessor_ref       0.05
 %define       V_class_arrayobjects       1.02
 %define       V_class_contract           1.14
 %define       V_class_declare            0.05
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070510
+Release:      20070511
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
