@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_server   2.2.5
+%define       V_server   2.2.6
 %define       V_services 1.1.1
 %define       V_respond  1.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20070427
+Release:      20070515
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
