@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      2.12.1.13
-Release:      20070219
+Release:      20070515
 
 #   list of sources
 Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
@@ -95,6 +95,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/calc/test*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/cscript
+    chmod u+w $RPM_BUILD_ROOT%{l_prefix}/bin/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
