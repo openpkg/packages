@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      BSD
-Version:      1.4
-Release:      20070121
+Version:      1.5
+Release:      20070515
 
 #   list of sources
 Source0:      http://xar.googlecode.com/files/xar-%{version}.tar.gz

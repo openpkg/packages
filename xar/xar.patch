@@ -1,6 +1,6 @@
 Index: lib/Makefile.inc.in
---- lib/Makefile.inc.in.orig	2006-02-20 23:44:09 +0100
-+++ lib/Makefile.inc.in	2006-03-05 09:55:05 +0100
+--- lib/Makefile.inc.in.orig	2007-05-11 04:51:24 +0200
++++ lib/Makefile.inc.in	2007-05-15 07:54:37 +0200
 @@ -24,30 +24,12 @@
  # Libraries.  librxar is created such that it's possible to run xar without
  # first installing libxar.
@@ -70,14 +70,3 @@ Index: lib/Makefile.inc.in
  ifneq ($(words "" $(LIBXAR_L)), 1)
  	rm -f $(LIBXAR_L)
  	ln -s $(LIBXAR_SNAME) $(LIBXAR_L)
-Index: lib/archive.c
---- lib/archive.c.orig	2006-02-20 23:44:09 +0100
-+++ lib/archive.c	2006-03-05 09:52:26 +0100
-@@ -39,6 +39,7 @@
- #include <fcntl.h>
- #include <libgen.h>
- #include <errno.h>
-+#include <limits.h>
- #include <sys/stat.h>
- #include <arpa/inet.h> /* for ntoh{l,s} */
- #include <inttypes.h>  /* for PRIu64 */
