@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20070412
+Release:      20070515
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
@@ -102,6 +102,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --with-kpathsea=%{l_prefix}
       %{l_make} %{l_mflags -O}
     ) || exit $?
@@ -113,7 +114,8 @@ AutoReqProv:  no
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
