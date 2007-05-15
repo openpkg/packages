@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20070502
+Release:      20070515
 
 #   package options
 %option       with_fsl  yes
@@ -118,6 +118,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/spamassassin
 
     #   strip installation
+    chmod u+w $RPM_BUILD_ROOT%{l_prefix}/bin/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
 
