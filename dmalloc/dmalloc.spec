@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      GPL
-Version:      5.5.1
-Release:      20070326
+Version:      5.5.2
+Release:      20070515
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
-Patch0:       dmalloc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,7 +64,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -78,15 +76,18 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install installinfo \
+    %{l_make} %{l_mflags} install installdocs \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        docdir=$RPM_BUILD_ROOT%{l_prefix}/share/dmalloc/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/dmalloc
     %{l_shtool} install -c -m 644 \
         dmallocrc $RPM_BUILD_ROOT%{l_prefix}/share/dmalloc/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/dmalloc/doc/*'
 
 %files -f files
 
