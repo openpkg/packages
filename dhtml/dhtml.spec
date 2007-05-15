@@ -58,7 +58,7 @@
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     P1_4_12-14
-%define       V_dojo                     0.4.2
+%define       V_dojo                     0.4.3
 %define       V_mochikit                 1.3.1
 %define       V_ffjs                     1.11
 %define       V_dwt                      0.2
