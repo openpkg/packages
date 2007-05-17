@@ -33,7 +33,7 @@
 #   package information
 Name:         syslog-ng
 Summary:      Syslog Daemon
-URL:          http://www.balabit.com/products/syslog_ng/
+URL:          http://www.balabit.com/products/syslog-ng/
 Vendor:       Balázs Scheidler
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -41,12 +41,12 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20070327
+Release:      20070517
 
 #   list of sources
-Source0:      http://www.balabit.com/downloads/syslog-ng/%{V_sl_major}/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
-Source1:      http://www.balabit.com/downloads/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
-Source2:      http://www.balabit.com/downloads/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
+Source0:      http://www.balabit.com/downloads/files/syslog-ng/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
+Source1:      http://www.balabit.com/downloads/files/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
+Source2:      http://www.balabit.com/downloads/files/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
 Source3:      rc.syslog-ng
 Source4:      syslog-ng.conf
 Patch0:       syslog-ng.patch
@@ -73,23 +73,21 @@ AutoReqProv:  no
 %track
     prog syslog-ng:libol = {
         version   = %{V_ol_major}.%{V_ol_minor}
-        url       = http://www.balabit.com/downloads/libol/
+        url       = http://www.balabit.com/downloads/files/libol/
         regex     = (0\.\d+)
-        url       = http://www.balabit.com/downloads/libol/__NEWVER__/
+        url       = http://www.balabit.com/downloads/files/libol/__NEWVER__/
         regex     = libol-(__VER__)\.tar\.gz
     }
     prog syslog-ng:eventlog = {
         version   = %{V_el_major}.%{V_el_minor}
-        url       = http://www.balabit.com/downloads/eventlog/
+        url       = http://www.balabit.com/downloads/files/eventlog/
         regex     = (0\.\d+)
-        url       = http://www.balabit.com/downloads/eventlog/__NEWVER__/
+        url       = http://www.balabit.com/downloads/files/eventlog/__NEWVER__/
         regex     = eventlog-(__VER__)\.tar\.gz
     }
     prog syslog-ng:syslog-ng = {
         version   = %{V_sl_major}.%{V_sl_minor}
-        url       = http://www.balabit.com/downloads/syslog-ng/
-        regex     = (2\.\d+)
-        url       = http://www.balabit.com/downloads/syslog-ng/__NEWVER__/src/
+        url       = http://www.balabit.com/downloads/files/syslog-ng/stable/src/
         regex     = syslog-ng-(__VER__)\.tar\.gz
     }
 
