@@ -67,3 +67,20 @@ Index: src/userspec.c
  #define alloca __builtin_alloca
  #else
  #ifdef HAVE_ALLOCA_H
+
+-----------------------------------------------------------------------------
+
+http://savannah.gnu.org/bugs/index.php?18094
+http://savannah.gnu.org/file/cvs-diff.log?file_id=11044
+
+Index: src/copyout.c
+--- src/copyout.c	27 Sep 2006 09:28:50 -0000	1.19
++++ src/copyout.c	24 Oct 2006 10:47:38 -0000
+@@ -806,6 +806,7 @@ process_copy_out ()
+ 		    free (link_name);
+ 		    continue;
+ 		  }
++		link_name[link_size] = 0;
+ 		cpio_safer_name_suffix (link_name, false,
+ 					!no_abs_paths_flag, true);
+ 		link_size = strlen (link_name);
