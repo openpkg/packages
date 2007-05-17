@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070507
+Release:      20070517
 
 #   package options
 %option       with_cxx       yes
@@ -195,9 +195,6 @@ AutoReqProv:  no
     l_boot_cflags=""
     l_libcflags="-g"
     l_libcxxflags="-g"
-    case "%{l_platform -t}" in
-        alpha*-tru64* ) if [ ".$l_ccisgcc" = .no ]; then l_libcflags="$l_libcflags -ieee"; fi ;;
-    esac
     #   at least GNU as from GNU binutils supports -pipe always
     AS="%{l_tool_locate as as}"
     "$AS" --version 2>/dev/null | grep "^GNU assembler " >/dev/null && {
