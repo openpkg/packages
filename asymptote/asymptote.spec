@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      1.25
-Release:      20070410
+Version:      1.28
+Release:      20070517
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.src.tgz
 Patch0:       asymptote.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog asymptote = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/asymptote/
-        regex     = asymptote-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = asymptote-(\d+\.\d+(\.\d+)*)\.src\.tgz
     }
 
 %prep
