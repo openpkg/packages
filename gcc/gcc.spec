@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_full         4.1.2
+%define       V_full         4.2.0
 %define       V_comp         %nil
 
 #   package information
@@ -79,7 +79,7 @@ AutoReqProv:  no
     prog gcc = {
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
-        regex     = (4\.1(\.\d+)?)
+        regex     = (4\.2(\.\d+)?)
         url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(__VER__)\.tar\.bz2
     }
