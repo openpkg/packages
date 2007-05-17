@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.8
-%define       V_minor 0
+%define       V_minor 2
 
 #   package information
 Name:         xchat
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070103
+Release:      20070517
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
@@ -78,6 +78,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    INSTALL="%{l_shtool} install -c " \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-openssl=%{l_prefix} \
