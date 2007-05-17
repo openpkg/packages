@@ -167,9 +167,9 @@ AutoReqProv:  no
 %build
     #   create configuration file
     %{l_shtool} install -m 644 \
-        -e 's;username;wordpress;' \
-        -e 's;password;wordpress;' \
-        wordpress/wp-config-sample.php \
+        -e 's;putyourdbnamehere;wordpress;g' \
+        -e 's;wordpresshere;wordpress;g' \
+        -e 's;yourwordpresshere;wordpress;g' \
         wordpress/wp-config.php
 
 %install
