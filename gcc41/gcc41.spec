@@ -80,7 +80,7 @@ Provides:     gcc = %{version}-%{release}
     highly portable ISO C and ISO C++ compiler.
 
 %track
-    prog gcc = {
+    prog gcc41 = {
         version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/releases/
         regex     = (4\.1(\.\d+)?)
