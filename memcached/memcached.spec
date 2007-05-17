@@ -25,7 +25,7 @@
 #   package versions
 %define       V_memcached       1.2.2
 %define       V_libmemcache     1.4.0.rc2
-%define       V_cache_memcached 1.14
+%define       V_cache_memcached 1.21
 
 #   package information
 Name:         memcached
@@ -38,11 +38,11 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20070504
+Release:      20070517
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
-Source1:      http://www.danga.com/memcached/dist/Cache-Memcached-%{V_cache_memcached}.tar.gz
+Source1:      http://www.cpan.org/authors/id/B/BR/BRADFITZ/Cache-Memcached-%{V_cache_memcached}.tar.gz
 Source2:      http://people.freebsd.org/~seanc/libmemcache/libmemcache-%{V_libmemcache}.tar.bz2
 Source3:      rc.memcached
 Patch0:       memcached.patch
@@ -71,7 +71,7 @@ AutoReqProv:  no
     }
     prog memcached:cache-memcached = {
         version   = %{V_cache_memcached}
-        url       = http://www.danga.com/memcached/apis.bml
+        url       = http://www.cpan.org/authors/id/B/BR/BRADFITZ/
         regex     = Cache-Memcached-(__VER__)\.tar\.gz
     }
     prog memcached:libmemcache = {
