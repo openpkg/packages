@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_openpkg}
-Release:      20070306
+Release:      20070517
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aqbanking/aqbanking-%{V_aqbanking}.tar.gz
@@ -67,15 +67,15 @@ AutoReqProv:  no
     transfers, debit notes and EU transfers.
 
 %track
-    prog aqbanking = {
+    prog aqbanking:aqbanking = {
         version   = %{V_aqbanking}
         url       = http://prdownloads.sourceforge.net/aqbanking/
-        regex     = aqbanking-(\d+(\.\d+)+(?:beta)?)\.tar\.gz
+        regex     = aqbanking-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog aqbanking:gwenhywfar = {
         version   = %{V_gwenhywfar}
         url       = http://prdownloads.sourceforge.net/gwenhywfar/
-        regex     = gwenhywfar-(__VER__)\.tar\.gz
+        regex     = gwenhywfar-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog aqbanking:openhbci2 = {
         version   = %{V_openhbci2}
