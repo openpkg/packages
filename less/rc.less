@@ -8,7 +8,7 @@
 
 %env
     rcService less enable yes || exit 0
-    PAGER="@l_prefix@/bin/less -E -r"
+    PAGER="@l_prefix@/bin/less"
     export PAGER
     LESSOPEN="|@l_prefix@/bin/lesspipe %s"
     export LESSOPEN
