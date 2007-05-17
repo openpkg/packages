@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major  2.5.3
+%define       V_minor  final
+
 #   package information
 Name:         zope-plone
 Summary:      Zope Content Management Framework
@@ -31,12 +35,12 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
-License:      GPL
-Version:      2.5.1
-Release:      20070418
+License:      Zope Public License
+Version:      %{V_major}
+Release:      20070517
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/plone/Plone-%{version}-final.tar.gz
+Source0:      http://plone.googlecode.com/files/Plone-%{V_major}-%{V_minor}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,13 +59,13 @@ Conflicts:    zope-cmf
 
 %track
     prog zope-plone = {
-        version   = %{version}
-        url       = http://prdownloads.sourceforge.net/plone/
-        regex     = Plone-(\d+\.\d+\.\d+)-final\.tar\.gz
+        version   = %{V_major}-%{V_minor}
+        url       = http://plone.googlecode.com/
+        regex     = Plone-(\d+\.\d+\.\d+-(?:rc\d+|final))\.tar\.gz
     }
 
 %prep
-    %setup -n Plone-%{version}
+    %setup -q -n Plone-%{V_major}-%{V_minor}
 
 %build
     #   fix bug in distribution ownership
@@ -70,7 +74,7 @@ Conflicts:    zope-cmf
 %install
     rm -rf $RPM_BUILD_ROOT
 
-    #   install product libraries
+    #   set of products to install
     CMF_PRODUCTS="\
         ATContentTypes \
         ATReferenceBrowserWidget \
@@ -91,7 +95,6 @@ Conflicts:    zope-cmf
         DCWorkflow \
         ExtendedPathIndex \
         ExternalEditor \
-        Five \
         GenericSetup \
         GroupUserFolder \
         Marshall \
@@ -111,6 +114,8 @@ Conflicts:    zope-cmf
         kupu \
         statusmessages \
         validation"
+
+    #   install product libraries
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/var/zope/Products \
@@ -124,6 +129,18 @@ Conflicts:    zope-cmf
         ln -s \
             %{l_prefix}/lib/zope-plone/$product \
             $RPM_BUILD_ROOT%{l_prefix}/var/zope/Products/$product
+    done
+
+    #   link products into Zope instance home (special cases)
+    for product in \
+        CacheFu/CacheSetup \
+        CacheFu/PageCacheManager \
+        CacheFu/CMFSquidTool \
+        CacheFu/PolicyHTTPCacheManager; \
+    do
+        ln -s \
+            %{l_prefix}/lib/zope-plone/$product \
+            $RPM_BUILD_ROOT%{l_prefix}/var/zope/Products/`basename $product`
     done
 
     #   install zope external editor
@@ -155,6 +172,9 @@ Conflicts:    zope-cmf
           echo "    http://localhost:8080/manage"
           echo "to add and configure a Plone site."
         ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 -o $1 -eq 0 ]; then
+        eval `%{l_rc} zope status 2>/dev/null`
+        [ ".$zope_active" = .yes ] && %{l_rc} zope restart
     fi
     exit 0
 
