@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_wordpress            2.1.3
+%define       V_wordpress            2.2
 %define       V_plugin_simpletagging 1-6
 %define       V_plugin_dbmanager     210
 %define       V_plugin_pagenavi      210
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20070418
+Release:      20070517
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -88,7 +88,7 @@ AutoReqProv:  no
     prog wordpress:wordpress = {
         version   = %{V_wordpress}
         url       = http://wordpress.org/download/release-archive/
-        regex     = wordpress-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = wordpress-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
     prog wordpress:plugin-simpletagging = {
         version   = %{V_plugin_simpletagging}
