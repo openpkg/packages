@@ -25,19 +25,19 @@
 #   package information
 Name:         unison
 Summary:      File Synchronizer
-URL:          http://www.cis.upenn.edu/~bcpierce/unison/
+URL:          http://www.seas.upenn.edu/~bcpierce/unison/
 Vendor:       Benjamin Pierce et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.12.0
-Release:      20061013
+Version:      2.13.16
+Release:      20070517
 
 #   list of sources
-Source0:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}.tar.gz
-Source1:      http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/unison-%{version}/unison-%{version}-manual.html
+Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}/unison-%{version}.tar.gz
+Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}/unison-%{version}-manual.html
 Patch0:       unison.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog unison = {
         version   = %{version}
-        url       = http://www.cis.upenn.edu/~bcpierce/unison/download/beta-test/
+        url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/
         regex     = unison-(\d+\.\d+\.\d+)
     }
 
