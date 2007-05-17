@@ -25,7 +25,7 @@
 #   package information
 Name:         fop
 Summary:      Formatting Objects (XML-FO) Processor
-URL:          http://xml.apache.org/fop/
+URL:          http://xmlgraphics.apache.org/fop/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.20.5
-Release:      20061013
+Release:      20070517
 
 #   list of sources
-Source0:      http://www.apache.org/dist/xml/fop/fop-%{version}-bin.tar.gz
+Source0:      http://www.apache.org/dist/xmlgraphics/fop/fop-%{version}-bin.tar.gz
 Source1:      fop.sh
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog fop = {
         version   = %{version}
-        url       = http://www.apache.org/dist/xml/fop/
+        url       = http://www.apache.org/dist/xmlgraphics/fop/
         regex     = fop-(\d+\.\d+\.\d+)-bin\.tar\.gz
     }
 
