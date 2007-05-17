@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-11-12 12:09:11 +0100
-+++ configure	2006-11-12 12:10:38 +0100
-@@ -26071,7 +26071,7 @@
+--- configure.orig	2007-05-01 22:25:17 +0200
++++ configure	2007-05-02 07:32:14 +0200
+@@ -27159,7 +27159,7 @@
  fi
  
      if test "x$freetype_pkgconfig" = "xyes"; then
@@ -10,15 +10,3 @@ Index: configure
      else
  
        if test -z "$FREETYPE_CONFIG"; then
-Index: src/cairoint.h
---- src/cairoint.h.orig	2006-11-02 23:53:40 +0100
-+++ src/cairoint.h	2006-11-12 12:09:11 +0100
-@@ -171,8 +171,6 @@
- #endif
- 
- #ifndef CAIRO_MUTEX_DECLARE
--# error "No mutex declarations. Cairo will not work with multiple threads." \
--	"(Remove this #error directive to acknowledge & accept this limitation)."
- # define CAIRO_MUTEX_DECLARE(name)
- # define CAIRO_MUTEX_DECLARE_GLOBAL(name)
- # define CAIRO_MUTEX_LOCK(name)
