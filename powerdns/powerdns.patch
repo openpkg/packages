@@ -10,31 +10,6 @@ Index: configure
  
  # Check whether --with-modules or --without-modules was given.
  if test "${with_modules+set}" = set; then
-Index: pdns/backends/bind/bindbackend.cc
---- pdns/backends/bind/bindbackend.cc.orig	2006-03-15 19:29:38 +0100
-+++ pdns/backends/bind/bindbackend.cc	2007-02-16 09:06:21 +0100
-@@ -39,9 +39,21 @@
- #include "misc.hh"
- #include "dynlistener.hh"
- #include "lock.hh"
-+
-+#undef L
-+#define L ::bindLog()
-+
- using namespace std;
- 
- 
-+// use own logger across corresponding classes
-+// to properly identify log text from BindBackend
-+Logger &bindLog(void)
-+{
-+  static Logger lbind("bindbe");
-+  return lbind;
-+}
-+
- cmap_t BindBackend::d_qnames;
- map<int,vector<vector<BBResourceRecord>* > > BindBackend::d_zone_id_map;  
- set<string> BindBackend::s_contents;
 Index: pdns/backends/bind/bindbackend2.cc
 --- pdns/backends/bind/bindbackend2.cc.orig	2006-03-15 19:29:38 +0100
 +++ pdns/backends/bind/bindbackend2.cc	2007-02-16 09:06:21 +0100
