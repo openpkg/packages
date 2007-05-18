@@ -238,11 +238,12 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
 %if "%{with_skey}" == "yes"
-          --with-skey
+          --with-skey \
 %endif
 %if "%{with_opie}" == "yes"
-          --with-opie
+          --with-opie \
 %endif
+          %{l_nil}
       cp mod_otp.[ch] ../contrib/
     ) || exit $?
 %endif
