@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_dsh       0.25.7
+%define       V_dsh       0.25.8
 %define       V_dshconfig 0.20.12
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      %{V_dsh}
-Release:      20070328
+Release:      20070518
 
 #   list of sources
 Source0:      http://www.netfort.gr.jp/~dancer/software/downloads/dsh-%{V_dsh}.tar.gz
