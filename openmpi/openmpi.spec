@@ -36,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD-style
-Version:      %{V_major}
-Release:      20070517
+Version:      %{V_major}.%{V_minor}
+Release:      20070518
 
 #   package options
 %option       with_cxx     yes
