@@ -1,6 +1,6 @@
 Index: manpages/Makefile.in
---- manpages/Makefile.in.orig	2006-08-27 20:30:56 +0200
-+++ manpages/Makefile.in	2007-01-12 15:35:55 +0100
+--- manpages/Makefile.in.orig	2007-04-24 17:47:01 +0200
++++ manpages/Makefile.in	2007-05-18 17:50:22 +0200
 @@ -20,23 +20,21 @@
  install:
  	$(MKDIR) $(DESTDIR)/$(mandir)/man8
@@ -32,8 +32,8 @@ Index: manpages/Makefile.in
  
  clean:	dummy
 Index: scripts/bacula.in
---- scripts/bacula.in.orig	2006-04-05 15:18:45 +0200
-+++ scripts/bacula.in	2006-05-14 20:38:13 +0200
+--- scripts/bacula.in.orig	2006-04-07 10:22:17 +0200
++++ scripts/bacula.in	2007-05-18 17:50:22 +0200
 @@ -17,31 +17,37 @@
  BACSDCFG=@sysconfdir@
  BACDIRCFG=@sysconfdir@
@@ -85,8 +85,8 @@ Index: scripts/bacula.in
  
     *)
 Index: scripts/btraceback.in
---- scripts/btraceback.in.orig	2005-05-08 11:18:21 +0200
-+++ scripts/btraceback.in	2006-05-14 20:32:36 +0200
+--- scripts/btraceback.in.orig	2005-05-08 11:18:24 +0200
++++ scripts/btraceback.in	2007-05-18 17:50:22 +0200
 @@ -11,6 +11,9 @@
  PNAME=`basename $1`
  if test `uname -s` = SunOS ; then
@@ -98,8 +98,8 @@ Index: scripts/btraceback.in
     | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
  else
 Index: src/dird/bacula-dir.conf.in
---- src/dird/bacula-dir.conf.in.orig	2005-10-26 16:02:04 +0200
-+++ src/dird/bacula-dir.conf.in	2006-05-14 20:32:36 +0200
+--- src/dird/bacula-dir.conf.in.orig	2007-03-30 23:46:04 +0200
++++ src/dird/bacula-dir.conf.in	2007-05-18 17:50:22 +0200
 @@ -29,7 +29,8 @@
    Level = Incremental
    Client = @hostname@-fd 
@@ -131,17 +131,3 @@ Index: src/dird/bacula-dir.conf.in
  #
  # When to do the backups, full backup on first sunday of the month,
  #  differential (i.e. incremental since full) every other sunday,
-Index: src/console/console.c
---- src/console/console.c.orig	2007-02-06 15:37:57 +0100
-+++ src/console/console.c	2007-03-09 13:30:52 +0100
-@@ -55,10 +55,6 @@
- #define isatty(fd) (fd==0)
- #endif
- 
--/* Exported variables */
--
--extern int rl_catch_signals;
--
- /* Imported functions */
- int authenticate_director(JCR *jcr, DIRRES *director, CONRES *cons);
- 

@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.0.3
-Release:      20070309
+Version:      2.1.8
+Release:      20070518
 
 #   package options
 %option       with_server       yes
@@ -122,15 +122,8 @@ AutoReqProv:  no
     rm -f src/lib/tcpd.h
 
 %build
-    #   delay generation of default passwords until installation, else
-    #   the config files change on every install leading _always_ to
-    #   the generation of .rpmnew files which prevent rc start/stop/restart
-    for pwd in dir_password fd_password sd_password \
-               mon_dir_password mon_fd_password mon_sd_password; do
-        %{l_shtool} subst \
-            -e "s;^s,@$pwd@,;s,@-$pwd-@,;" \
-            configure
-    done
+    #   generate a random director password
+    password="`openssl rand -base64 33`"
 
     #   for the same reason remove version informations from config files
     %{l_shtool} subst \
@@ -139,7 +132,7 @@ AutoReqProv:  no
 
     #   use localhost as default host
     %{l_shtool} subst \
-        -e 's/s,@hostname@,$hostname,/s,@hostname@,localhost,/' \
+        -e 's;hostname=.*;hostname=localhost;g' \
         configure
 
     #   configure
@@ -159,6 +152,12 @@ AutoReqProv:  no
         --with-sd-group=%{l_rgrp} \
         --with-fd-user=%{l_susr} \
         --with-fd-group=%{l_sgrp} \
+        --with-dir-password="$password" \
+        --with-fd-password="$password" \
+        --with-sd-password="$password" \
+        --with-mon-dir-password="$password" \
+        --with-mon-fd-password="$password" \
+        --with-mon-sd-password="$password" \
         --disable-conio \
         --enable-readline \
         --with-readline=%{l_prefix} \
@@ -282,15 +281,6 @@ AutoReqProv:  no
         chmod 600 $RPM_INSTALL_PREFIX/var/bacula/bacula.db
         chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/bacula/bacula.db
     fi
-
-    #   generate default passwords
-    for pwd in dir_password fd_password sd_password \
-               mon_dir_password mon_fd_password mon_sd_password; do
-        %{l_shtool} subst \
-            -e "s;@$pwd@;`openssl rand -base64 33`;" \
-            $RPM_INSTALL_PREFIX/etc/bacula/*.conf \
-            $RPM_INSTALL_PREFIX/etc/bacula/*.conf.rpmnew 2>/dev/null
-    done
 
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
