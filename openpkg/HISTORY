@@ -2,6 +2,7 @@
 2007
 ====
 
+20070519 upgrade to official GNU shtool 2.0.7
 20070514 upgrade to newer GNU shtool snapshot which fixes "shtool mkln" and "shtool install" commands
 20070511 upgrade to "openpkg" executable version 2.0.1-C, do not rise privileges for "openpkg rpm" when given -[bt]* options
 20070507 workaround PIC/DSO related problems under FreeBSD on sparc64 by enforcing -fPIC
