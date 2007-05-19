@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
-Version:      1.5.1
-Release:      20070101
+Version:      1.6.0
+Release:      20070519
 
 #   package options
 %option       with_dce   no
@@ -44,7 +44,6 @@ Release:      20070101
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
-Patch0:       uuid.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -97,7 +96,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
