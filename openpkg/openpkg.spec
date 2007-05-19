@@ -53,7 +53,7 @@
 %define       V_patch    2.5.9
 %define       V_tar      1.16.1
 %define       V_bash     3.2
-%define       V_uuid     1.5.1
+%define       V_uuid     1.6.0
 %define       V_config   20060923
 %define       V_registry 1.1.2
 %define       V_perl     5.8.8
