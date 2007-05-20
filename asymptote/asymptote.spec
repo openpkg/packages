@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      1.28
-Release:      20070517
+Version:      1.29
+Release:      20070520
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.src.tgz
@@ -75,6 +75,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-latex=%{l_prefix}/share/texmf \
         --enable-gc=system
     %{l_make} %{l_mflags -O}
@@ -87,6 +88,7 @@ AutoReqProv:  no
         SHELL=%{l_bash} \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         latexdir=$RPM_BUILD_ROOT%{l_prefix}/share/texmf \
         docdir=$RPM_BUILD_ROOT%{l_prefix}/share/doc/asymptote
     mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/xasy.1x \
