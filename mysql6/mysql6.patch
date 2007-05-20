@@ -1,0 +1,177 @@
+Index: include/Makefile.in
+--- include/Makefile.in.orig	2007-04-26 22:28:24 +0200
++++ include/Makefile.in	2007-05-20 20:03:20 +0200
+@@ -398,14 +398,14 @@
+ 			errmsg.h my_global.h my_net.h \
+ 			my_getopt.h sslopt-longopts.h my_dir.h \
+ 			sslopt-vars.h sslopt-case.h sql_common.h keycache.h \
+-			m_ctype.h mysql/plugin.h $(HEADERS_GEN)
++			m_ctype.h mysql/plugin.h rijndael.h sha1.h my_aes.h $(HEADERS_GEN)
+ 
+ noinst_HEADERS = config-win.h config-netware.h \
+ 			heap.h my_bitmap.h my_uctype.h \
+ 			myisam.h myisampack.h myisammrg.h ft_global.h\
+ 			mysys_err.h my_base.h help_start.h help_end.h \
+-			my_nosys.h my_alarm.h queues.h rijndael.h sha1.h \
+-			my_aes.h my_tree.h my_trie.h hash.h thr_alarm.h \
++			my_nosys.h my_alarm.h queues.h \
++			my_tree.h my_trie.h hash.h thr_alarm.h \
+ 			thr_lock.h t_ctype.h violite.h md5.h base64.h \
+ 			mysql_version.h.in my_handler.h my_time.h decimal.h \
+ 			my_vle.h my_user.h my_atomic.h atomic/nolock.h \
+Index: include/my_global.h
+--- include/my_global.h.orig	2007-04-26 22:26:39 +0200
++++ include/my_global.h	2007-05-20 20:03:20 +0200
+@@ -1515,4 +1515,11 @@
+ /* Length of decimal number represented by INT64. */
+ #define MY_INT64_NUM_DECIMAL_DIGITS 21
+ 
++#ifndef max
++#define max(a,b) ((a) >= (b) ? (a) : (b))
++#endif
++#ifndef min
++#define min(a,b) ((a) <= (b) ? (a) : (b))
++#endif
++
+ #endif /* my_global_h */
+Index: scripts/mysql_config.sh
+--- scripts/mysql_config.sh.orig	2007-04-26 22:26:26 +0200
++++ scripts/mysql_config.sh	2007-05-20 20:03:20 +0200
+@@ -97,9 +97,9 @@
+ 
+ # Create options 
+ # We intentionally add a space to the beginning and end of lib strings, simplifies replace later
+-libs=" $ldflags -L$pkglibdir -lmysqlclient @ZLIB_DEPS@ @NON_THREADED_LIBS@"
++libs=" $ldflags -L$pkglibdir -lmysqlclient -lmysys @ZLIB_DEPS@ @NON_THREADED_LIBS@"
+ libs="$libs @openssl_libs@ @STATIC_NSS_FLAGS@ "
+-libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
++libs_r=" $ldflags -L$pkglibdir -lmysqlclient_r -lmysys @ZLIB_DEPS@ @LIBS@ @openssl_libs@ "
+ embedded_libs=" $ldflags -L$pkglibdir -lmysqld @ZLIB_DEPS@ @LIBS@ @WRAPLIBS@ @innodb_system_libs@ @openssl_libs@ "
+ 
+ cflags="-I$pkgincludedir @CFLAGS@ " #note: end space!
+Index: scripts/mysql_system_tables_data.sql
+--- scripts/mysql_system_tables_data.sql.orig	2007-04-26 22:26:12 +0200
++++ scripts/mysql_system_tables_data.sql	2007-05-20 20:03:20 +0200
+@@ -2,10 +2,6 @@
+ -- The inital data for system tables of MySQL Server
+ --
+ 
+--- default grants for anyone to access database 'test' and 'test_%'
+-INSERT INTO db VALUES ('%','test','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y','Y','Y','Y','N','N','Y','Y');
+-INSERT INTO db VALUES ('%','test\_%','','Y','Y','Y','Y','Y','Y','N','Y','Y','Y','Y','Y','Y','Y','Y','N','N','Y','Y');
+-
+ -- default users allowing root access from local machine
+ INSERT INTO user VALUES ('localhost','root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0,0);
+ REPLACE INTO user VALUES (@@hostname,'root','','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','Y','','','','',0,0,0,0);
+Index: sql/Makefile.in
+--- sql/Makefile.in.orig	2007-04-26 22:28:43 +0200
++++ sql/Makefile.in	2007-05-20 20:03:20 +0200
+@@ -507,7 +507,7 @@
+ 			$(top_builddir)/strings/libmystrings.a
+ 
+ mysqld_DEPENDENCIES = @mysql_plugin_libs@ $(SUPPORTING_LIBS)
+-LDADD = $(SUPPORTING_LIBS) @ZLIB_LIBS@
++LDADD = $(SUPPORTING_LIBS)
+ mysqld_LDADD = @MYSQLD_EXTRA_LDFLAGS@ \
+ 			@pstack_libs@ \
+ 			@mysql_plugin_libs@ \
+Index: storage/falcon/DateTime.cpp
+--- storage/falcon/DateTime.cpp.orig	2007-04-26 22:26:07 +0200
++++ storage/falcon/DateTime.cpp	2007-05-20 20:57:04 +0200
+@@ -924,8 +924,10 @@
+ 
+ bool DateTime::isDayLightSavings(tm *time)
+ {
++#if 0
+ 	if (!daylight)
+ 		return false;
++#endif
+ 
+ 	// Jan to March and November and December are definitely no
+ 
+Index: storage/falcon/MACAddress.cpp
+--- storage/falcon/MACAddress.cpp.orig	2007-04-26 22:26:06 +0200
++++ storage/falcon/MACAddress.cpp	2007-05-20 21:36:05 +0200
+@@ -25,11 +25,16 @@
+ 
+ #else
+ #include <unistd.h>
+-#include <net/if.h>
++#include <sys/types.h>
++#include <sys/socket.h>
+ #include <netinet/in.h>
++#include <net/if.h>
+ #include <sys/ioctl.h>
+ #endif
+ 
++#include <my_global.h>
++#include <my_sys.h>
++
+ #include <stdio.h>
+ #include <string.h>
+ #include "Engine.h"
+@@ -83,7 +88,7 @@
+ 			if (length > 0 && length <= 8)
+ 				macAddresses [count++] = getAddress (length, ifTable->table[n].bPhysAddr);
+ 			}
+-#else
++#elif defined(__linux__)
+ 	int fd = socket (PF_INET, SOCK_DGRAM, IPPROTO_IP);
+ 
+ 	if (fd < 0)
+@@ -99,6 +104,10 @@
+ 		}
+ 	
+ 	close (fd);
++#else
++	UCHAR mac[6];
++	if (my_gethwaddr(mac) == 0)
++		macAddresses[count++] = getAddress(6, (UCHAR *)mac);
+ #endif
+ 
+ 	return count;
+Index: storage/falcon/MemMgr.cpp
+--- storage/falcon/MemMgr.cpp.orig	2007-04-26 22:26:29 +0200
++++ storage/falcon/MemMgr.cpp	2007-05-20 21:36:46 +0200
+@@ -19,7 +19,7 @@
+ #endif
+ 
+ #include <stdio.h>
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <memory.h>
+ #include "Engine.h"
+ #include "MemMgr.h"
+Index: storage/falcon/Stream.cpp
+--- storage/falcon/Stream.cpp.orig	2007-04-26 22:26:40 +0200
++++ storage/falcon/Stream.cpp	2007-05-20 22:03:41 +0200
+@@ -19,7 +19,7 @@
+ 
+ #include <memory.h>
+ #include <string.h>
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <stdio.h>
+ #include <stdarg.h>
+ #include "Engine.h"
+Index: storage/falcon/Thread.cpp
+--- storage/falcon/Thread.cpp.orig	2007-04-26 22:26:13 +0200
++++ storage/falcon/Thread.cpp	2007-05-20 22:08:44 +0200
+@@ -244,7 +244,7 @@
+ 
+ #ifdef _PTHREADS
+ 	if (!thread->threadId)
+-		thread->threadId = pthread_self();
++		thread->threadId = (long unsigned int)pthread_self();
+ #endif
+ 
+ 	return thread;
+@@ -335,7 +335,7 @@
+ 	pthread_attr_t attributes;
+ 	pthread_attr_init(&attributes);
+ 	pthread_attr_setdetachstate(&attributes, PTHREAD_CREATE_DETACHED);
+-	int ret = pthread_create (&threadId, &attributes, thread, this);
++	int ret = pthread_create ((pthread **)&threadId, &attributes, thread, this);
+ 	pthread_attr_destroy(&attributes);
+ 	
+ 	if (ret)
