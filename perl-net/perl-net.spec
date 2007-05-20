@@ -30,7 +30,7 @@
 %define       V_net_daemon            0.39
 %define       V_net_server            0.96
 %define       V_net_ext               1.011
-%define       V_libnet                1.20
+%define       V_libnet                1.21
 %define       V_net_netmask           1.9015
 %define       V_net_ftp_common        6.0
 %define       V_net_snmp              5.2.0
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070427
+Release:      20070520
 
 #   package options
 %option       with_curl   no
