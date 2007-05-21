@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      3.0.B5
-Release:      20070416
+Version:      3.0.RC1
+Release:      20070521
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.bz2
 Source2:      phpbb-apache.conf
 Source3:      rc.phpbb
 Patch0:       phpbb.patch
@@ -70,7 +70,7 @@ AutoReqProv:  no
     prog phpbb = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/phpbb/
-        regex     = phpBB-(__VER__)\.tar\.gz
+        regex     = phpBB-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
