@@ -1,6 +1,6 @@
 Index: src/crossroads.h
---- src/crossroads.h	2007-04-27 11:07:03 +0200
-+++ src/crossroads.h	2007-04-27 16:49:02 +0200
+--- src/crossroads.h.orig	2007-05-21 12:02:32 +0200
++++ src/crossroads.h	2007-05-21 19:39:33 +0200
 @@ -10,9 +10,6 @@
  #include <errno.h>
  #include <fcntl.h>
@@ -11,3 +11,15 @@ Index: src/crossroads.h
  #include <math.h>
  #include <pwd.h>
  #include <setjmp.h>
+Index: src/lib/thruputlog.c
+--- src/lib/thruputlog.c.orig	2007-05-21 12:02:32 +0200
++++ src/lib/thruputlog.c	2007-05-21 19:40:19 +0200
+@@ -47,7 +47,7 @@
+     
+     /* Report the activity. */
+     fprintf (f, "%7.7d %15f %c ",
+-	     getpid(),
++	     (int)getpid(),
+ 	     (d_now - d_start) / 1000000,
+ 	     dir == dir_client_to_server ? 'C' : 'B');
+     for (i = 0; i < 100 && i < len; i++)

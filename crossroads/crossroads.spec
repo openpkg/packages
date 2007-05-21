@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.39
-Release:      20070507
+Version:      1.42
+Release:      20070521
 
 #   package options
 %option       with_fsl  yes
@@ -79,13 +79,14 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
-        tools/*
+        etc/svnrev tools/*
     cd src
     %{l_make} %{l_mflags} \
         DEFAULT_CONF="%{l_prefix}/etc/crossroads/crossroads.conf" \
         CC="%{l_cc} %{l_cflags -O}" \
         LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-        LIBS="%{l_fsl_ldflags} %{l_fsl_libs}"
+        LIBS="%{l_fsl_ldflags} %{l_fsl_libs} -lm" \
+        BASE="`pwd`/.."
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -97,9 +98,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/crossroads \
         $RPM_BUILD_ROOT%{l_prefix}/var/crossroads
     %{l_shtool} install -c -s -m 755 \
-        src/crossroads $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/crossroads/crossroads \
+        src/crossroads-daemon/crossroads-daemon \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-        doc/crossroads.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+        doc/crossroads.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/crossroads.8
     l_shmkey=`%{l_uuid} -v3 ns:URL "file://%{l_prefix}" | sed -e 's;^.*\(........\)$;\1;'`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_shmkey@;$l_shmkey;" \
