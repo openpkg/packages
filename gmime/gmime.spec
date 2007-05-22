@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  2.2
-%define       V_minor  8
+%define       V_minor  9
 %define       V_perl   1.6
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070426
+Release:      20070522
 
 #   package options
 %option       with_perl  no
