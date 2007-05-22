@@ -84,6 +84,8 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
+        editdiff.in espdiff.in gendiff.in tests/combine[23]/run-test
+    %{l_shtool} subst \
         -e 's;diff;%{l_prefix}/bin/diff;g' \
         gendiff.in tests/combine[23]/run-test
     CC="%{l_cc}" \
