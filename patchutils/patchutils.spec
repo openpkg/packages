@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      0.2.31
-Release:      20070106
+Release:      20070522
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.bz2
@@ -85,7 +85,7 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         -e 's;diff;%{l_prefix}/bin/diff;g' \
-        editdiff.in espdiff.in gendiff.in tests/combine[23]/run-test
+        gendiff.in tests/combine[23]/run-test
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
