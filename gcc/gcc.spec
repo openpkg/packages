@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070517
+Release:      20070523
 
 #   package options
 %option       with_cxx       yes
@@ -250,17 +250,19 @@ AutoReqProv:  no
 
     #   cleanup installation tree
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/
+       $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/ \
+       >/dev/null 2>&1 || true
     dirs=""
     for multilib in `$RPM_BUILD_ROOT%{l_prefix}/bin/gcc --print-multi-lib`; do
         subdir=`echo "$multilib" | sed -e 's/;.*$//'`
         [ ".$subdir" = .. ] && continue
         mv $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir/lib*.a \
-           $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/$subdir/
+           $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/$subdir/ \
+           >/dev/null 2>&1 || true
         dirs="$dirs $subdir"
     done
     for subdir in $dirs; do
-        rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir
+        rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/$subdir >/dev/null 2>&1 || true
     done
     mv $RPM_BUILD_ROOT%{l_prefix}/${triple}/include/* \
        $RPM_BUILD_ROOT%{l_prefix}/lib/gcc%{V_comp}/${triple}/[0-9]*/include/ \
