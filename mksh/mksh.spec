@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R29d
-Release:      20070501
+Version:      R29e
+Release:      20070523
 
 #   list of sources
 Source0:      http://www.mirbsd.org/dist/mir/mksh/mksh-%{version}.cpio.gz
