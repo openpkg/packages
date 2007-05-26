@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Emulator
 License:      GPL
-Version:      0.2.5
-Release:      20061013
+Version:      0.2.7
+Release:      20070526
 
 #   list of sources
 Source0:      http://www.ipflow.utc.fr/dynamips/dynamips-%{version}.tar.gz
@@ -75,6 +75,8 @@ AutoReqProv:  no
         ix86-*  ) DYNAMIPS_ARCH=x86    ;;
         amd64-* ) DYNAMIPS_ARCH=x86_64 ;;
     esac
+    #   simple hack cause of broken Makefile in 0.2.7
+    %{l_make} %{l_mflags -O} {mips64,ppc32}_microcode_dump.inc
     %{l_make} %{l_mflags -O}
 
 %install
