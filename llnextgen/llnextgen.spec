@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      OSL
-Version:      0.4.1
-Release:      20070321
+Version:      0.5.0
+Release:      20070526
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/LLnextgen/releases/LLnextgen-%{version}.tgz
