@@ -34,7 +34,7 @@
 #   package versions
 %define       V_expect_tar  5.43.0
 %define       V_expect_dir  5.43
-%define       V_tcl         8.4.14
+%define       V_tcl         8.4.15
 
 #   package information
 Name:         expect
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_expect_tar}
-Release:      20061020
+Release:      20070526
 
 #   list of sources
 Source0:      http://expect.nist.gov/src/expect-%{V_expect_tar}.tar.gz
