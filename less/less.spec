@@ -32,15 +32,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      394
-Release:      20070517
+Version:      403
+Release:      20070527
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
 Source1:      lesspipe
 Source2:      rc.less
 Patch0:       less.patch
-Patch1:       http://download.gna.org/hpr/less/393/393-cl1/less-393-cl1.patch.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,11 +72,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_bzip2} -d -c %{PATCH1} | \
-    sed -e 's;"393";"394";' \
-        -e 's;"Version 393: 30 Oct 2005";"Version 394: 03 Dec 2005";' \
-        -e 's;"Version 393-cl1: 30 Oct 2005";"Version 394-cl1: 03 Dec 2005";' | \
-    %{l_patch} -p0 -b
 
 %build
     CC="%{l_cc}" \
@@ -85,12 +79,13 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/less*
     ln  $RPM_BUILD_ROOT%{l_prefix}/bin/less \
         $RPM_BUILD_ROOT%{l_prefix}/bin/more
