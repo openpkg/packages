@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base    3.10a
+%define       V_patches 20070520
+
 #   package information
 Name:         xv
 Summary:      X Window System Graphics Viewer
@@ -32,53 +36,49 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      XV
-Version:      3.10a
-Release:      20061016
+Version:      %{V_base}.%{V_patches}
+Release:      20070527
 
 #   list of sources
-Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.tar.gz
-Source1:      ftp://ftp.trilon.com/pub/xv/xv-%{version}-png-1.2d.tar.gz
-Patch0:       ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.JPEG-patch
-Patch1:       ftp://ftp.cis.upenn.edu/pub/xv/xv-%{version}.TIFF-patch
-Patch2:       ftp://ftp.trilon.com/pub/xv/patches/xvpng-1.2d-fix3.patch
-Patch3:       xv.patch
+Source0:      ftp://ftp.trilon.com/pub/xv/xv-%{V_base}.tar.gz
+Source1:      http://osdn.dl.sourceforge.net/png-mng/xv-%{V_base}-jumbo-patches-%{V_patches}.tar.gz
+Patch0:       xv.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, jpeg, png, zlib, tiff, sed
-PreReq:       OpenPKG, openpkg >= 20040130, X11, jpeg, png, zlib, tiff, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, sed
+PreReq:       OpenPKG, openpkg >= 20040130, gzip
+BuildPreReq:  X11, jpeg, jasper, png, zlib, tiff
+PreReq:       X11, jpeg, jasper, png, zlib, tiff
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     XV is an interactive image manipulation program for the X Window
     System. It can operate on images in the GIF, JPEG, TIFF, PBM, PGM,
-    PPM, XPM, X11 bitmap, Sun Rasterfile, Targa, RLE, RGB, BMP, PCX, FITS,
-    and PM formats on all known types of X displays. It can generate
-    PostScript files, and if you have ghostscript (version 2.6 or above)
-    installed on your machine, it can also display them.
-
-    This OpenPKG copy of xv is patched for use with version 6 of the
-    Independent JPEG Group's JPEG library. It is also patched for use
-    with version 3.5.7 of Sam Leffler's TIFF library. It is also patched
-    to additionally allow for PNG file viewing.
+    PPM, XPM, X11 bitmap, Sun Rasterfile, Targa, RLE, RGB, BMP, PCX,
+    FITS, and PM formats on all known types of X displays. It can
+    generate PostScript files, and if you have Ghostscript installed, it
+    can also display them.
 
 %track
     prog xv = {
         version   = %{version}
-        url       = ftp://ftp.cis.upenn.edu/pub/xv/
+        url       = ftp://ftp.trilon.com/pub/xv/
+        regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
+    }
+    prog xv:patchset = {
+        version   = %{version}
+        url       = ftp://ftp.trilon.com/pub/xv/
         regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
+    %setup -q -n xv-%{V_base}
+    %setup -q -n xv-%{V_base} -T -D -b 1
+    %{l_patch} -p1 -b <../xv-%{V_base}-jumbo-fix-enh-patch-%{V_patches}.txt
     %patch -p0
-    %patch -p0 -P 1
-    %patch -p0 -P 2
-    %patch -p1 -P 3
-    %{l_patch} -p1 <xvpng.diff
 
     #   use our own gunzip command
     %{l_shtool} subst \
@@ -90,13 +90,16 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;\(\tcd $(JPEGDIR)\).*;;' \
         -e 's;\(\t( cd $(TIFFDIR) \;\).*;;' \
-        -e 's;\(JPEGINC = -I\)$(JPEGDIR);\1%{l_prefix}/include;' \
+        -e 's;\(PREFIX = \).*;\1%{l_prefix};' \
+        -e 's;\(JPEGINC = -I\)$(JPEGDIR)/include;\1%{l_prefix}/include;' \
         -e 's;\(JPEGLIB = \)$(JPEGDIR)\(/libjpeg.a\);\1%{l_prefix}/lib\2;' \
-        -e 's;\(PNGINC = -I\)$(PNGDIR);\1%{l_prefix}/include;' \
+        -e 's;\(JP2KINC = -I\).*;\1%{l_prefix}/include;' \
+        -e 's;\(JP2KLIB = \).*;\1%{l_prefix}/lib/libjasper.a;' \
+        -e 's;\(PNGINC = -I\)$(PNGDIR)/include;\1%{l_prefix}/include;' \
         -e 's;\(PNGLIB = -L\)$(PNGDIR)\(.*\);\1%{l_prefix}/lib\2;' \
-        -e 's;\(ZLIBINC = -I\)$(ZLIBDIR);\1%{l_prefix}/include;' \
+        -e 's;\(ZLIBINC = -I\)$(ZLIBDIR)/include;\1%{l_prefix}/include;' \
         -e 's;\(ZLIBLIB = -L\)$(ZLIBDIR)\(.*\);\1%{l_prefix}/lib\2;' \
-        -e 's;\(TIFFINC = -I\)$(TIFFDIR);\1%{l_prefix}/include/tiff;' \
+        -e 's;\(TIFFINC = -I\)$(TIFFDIR)/include;\1%{l_prefix}/include/tiff;' \
         -e 's;\(TIFFLIB = \)$(TIFFDIR)\(/libtiff.a\);\1%{l_prefix}/lib\2;' \
         Makefile
 
@@ -125,6 +128,7 @@ AutoReqProv:  no
     JPEGLIB=%{l_prefix}/lib/libjpeg.a
     %{l_make} %{l_mflags} install \
         CCOPTS="$CCOPTS" \
+        PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/xv \
         MANSUF=1 MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
