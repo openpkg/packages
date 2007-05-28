@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.9
-Release:      20070408
+Version:      0.9.1
+Release:      20070528
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libvncserver/LibVNCServer-%{version}.tar.gz
-Source1:      http://www.karlrunge.com/x11vnc/tkx11vnc.h
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n LibVNCServer-%{version}
-    cp %{SOURCE tkx11vnc.h} x11vnc/
 
 %build
     CC="%{l_cc}" \
@@ -76,7 +74,8 @@ AutoReqProv:  no
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
         --with-zlib=%{l_prefix} \
-        --without-pthread
+        --without-pthread \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
