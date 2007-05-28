@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      1.3.3.8
-Release:      20070507
+Version:      1.3.4
+Release:      20070528
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/scribus/scribus-%{version}.tar.bz2
@@ -62,7 +62,6 @@ AutoReqProv:  no
 
 %track
     prog scribus = {
-        comment   = "cs: build system in somewhat messed up in 1.3.3.9; waiting for next release"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/scribus/
         regex     = scribus-(__VER__)\.tar\.bz2
