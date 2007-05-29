@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20070419
+Release:      20070529
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -114,6 +114,14 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         includedir=$RPM_BUILD_ROOT%{l_prefix}/include/binutils \
         libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/binutils
+
+    #   GNU binutils strip(1) is broken on AIX,
+    #   use of OS supplied /usr/bin/strip from bos.rte.bind_cmds is mandatory
+    case "%{l_platform -t}" in
+        *-aix*     ) rm $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
+                        $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
+                     ;;
+    esac
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
