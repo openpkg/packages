@@ -105,7 +105,7 @@ AutoReqProv:  no
     %patch -p0 -P 1
     chmod a+x install-sh
     %{l_shtool} subst \
-        -e 's;/var/log/tac_acc.log;%{l_prefix}/var/tacacs/tac_plus.log;' \
+        -e 's;/var/log/tac_acc.log;%{l_prefix}/var/tacacs/tac_plus.acc;' \
         sample-tac_plus.cfg
 
 %build
