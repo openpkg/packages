@@ -251,6 +251,9 @@ Conflicts:    apache
       rm -fr $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/{extra,original}
     ) || exit $?
 
+    #   adjust permissions
+    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/envvars
+
     #   adjust GNU libtool configuration
     %{l_shtool} subst \
         -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
