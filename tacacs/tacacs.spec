@@ -104,6 +104,9 @@ AutoReqProv:  no
     %patch -p0
     %patch -p0 -P 1
     chmod a+x install-sh
+    %{l_shtool} subst \
+        -e 's;/var/log/tac_acc.log;%{l_prefix}/var/tacacs/tac_plus.log;' \
+        sample-tac_plus.cfg
 
 %build
     #   configure package
@@ -158,7 +161,7 @@ AutoReqProv:  no
 %else
         --without-pgsql \
 %endif
-        --with-tacplus_pid=%{l_prefix}/var/tacacs/tac_plus.pid
+        --with-tacplus_pid=%{l_prefix}/var/tacacs
 
     #   build package
     %{l_make} %{l_mflags -O}
