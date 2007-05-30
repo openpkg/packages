@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20070515
+Release:      20070529
 
 #   package options
 %option       with_fsl  yes
@@ -86,7 +86,7 @@ AutoReqProv:  no
     #   configure package
     %{l_prefix}/bin/perl-openpkg prepare
     export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O}"
+    export CFLAGS="%{l_cflags -O} -Ispamc %{l_cppflags}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
     export LIBS="%{l_ldflags} %{l_fsl_ldflags} %{l_fsl_libs}"
     %{l_prefix}/bin/perl-openpkg configure \
