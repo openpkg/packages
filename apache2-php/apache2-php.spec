@@ -257,22 +257,22 @@ AutoReqProv:  no
     stand-alone webserver-independent CGI scripts.
 
 %track
-    prog php = {
+    prog apache2-php = {
         version   = %{V_php}
         url       = http://www.php.net/downloads.php
         regex     = php-(5.\d+\.\d+)\.tar\.gz
     }
-    prog php:hardened = {
+    prog apache2-php:hardened = {
         version   = %{V_php_hardened}
         url       = http://www.hardened-php.net/downloads.13.html
         regex     = hardening-patch-(5\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
-    prog php:suhosin-patch = {
+    prog apache2-php:suhosin-patch = {
         version   = %{V_php_suhosin_p}
         url       = http://www.hardened-php.net/suhosin/download.html
         regex     = suhosin-patch-(5\.\d+\.\d+-\d+(\.\d+)+)\.patch\.gz
     }
-    prog php:suhosin-ext = {
+    prog apache2-php:suhosin-ext = {
         version   = %{V_php_suhosin_e}
         url       = http://www.hardened-php.net/suhosin/download.html
         regex     = suhosin-(\d+(\.\d+)+)\.tgz
