@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD/CDDL
-Version:      070311
-Release:      20070312
+Version:      070527
+Release:      20070530
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{version}.tar.bz2
