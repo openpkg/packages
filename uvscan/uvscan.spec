@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_engine      4.32
-%define       V_engine_comp 432
-%define       V_datfiles    5040
+%define       V_engine      5.10
+%define       V_engine_comp 510
+%define       V_datfiles    5041
 
 #   package information
 Name:         uvscan
@@ -38,12 +38,12 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_datfiles}
-Release:      20070528
+Release:      20070530
 
 #   list of sources
 Source0:      ftp://ftp.mcafee.com/pub/antivirus/datfiles/4.x/dat-%{V_datfiles}.tar
 Source1:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/bsd/v%{V_engine}/vbsd%{V_engine_comp}e.tar.Z
-Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/v%{V_engine}/intel/vlnx%{V_engine_comp}e.tar.Z
+Source2:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/linux/v%{V_engine}/vlp4%{V_engine_comp}e.tar.Z
 Source3:      http://download.nai.com/products/evaluation/virusscan/english/cmdline/sun/v%{V_engine}/vsun%{V_engine_comp}e.tar.Z
 Source4:      uvscan.sh
 Source5:      rc.uvscan
