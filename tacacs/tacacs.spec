@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        RADIUS
 License:      BSD
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070530
 
 #   package options
 %option       with_fsl     yes
@@ -103,6 +103,7 @@ AutoReqProv:  no
     %setup -q -n tac_plus-%{V_dist}
     %patch -p0
     %patch -p0 -P 1
+    chmod a+x install-sh
 
 %build
     #   configure package
