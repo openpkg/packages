@@ -166,7 +166,8 @@ AutoReqProv:  no
 %install
     #   install package
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT INSTALL=\"%{l_shtool} install\""
 
     #   post-adjust installation
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/generate_passwd \
