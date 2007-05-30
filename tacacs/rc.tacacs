@@ -12,6 +12,7 @@
     tacacs_log_complevel="9"
 
 %common
+    tacacs_cfgfile="@l_prefix@/etc/tacacs/tac_plus.conf"
     tacacs_pidfile="@l_prefix@/var/tacacs/tac_plus.pid"
     tacacsr_signal () {
         [ -f $tacacs_pidfile ] && kill -$1 `cat $tacacs_pidfile`
@@ -29,7 +30,7 @@
 %start -p 300 -u @l_susr@
     rcService tacacs enable yes || exit 0
     rcService tacacs active yes && exit 0
-    @l_prefix@/sbin/tac_plus
+    @l_prefix@/sbin/tac_plus -C $tacacs_cfgfile
 
 %stop -p 700 -u @l_susr@
     rcService tacacs enable yes || exit 0
