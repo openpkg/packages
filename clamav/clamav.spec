@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      0.90.2
-Release:      20070413
+Release:      20070531
 
 #   package options
 %option       with_milter  no

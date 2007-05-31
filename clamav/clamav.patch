@@ -1,7 +1,7 @@
 Index: clamav-milter/clamav-milter.c
---- clamav-milter/clamav-milter.c.orig	2006-12-11 01:42:18 +0100
-+++ clamav-milter/clamav-milter.c	2006-12-30 10:42:08 +0100
-@@ -830,10 +830,12 @@
+--- clamav-milter/clamav-milter.c.orig	2007-04-12 18:35:17.000000000 +0200
++++ clamav-milter/clamav-milter.c	2007-05-30 06:15:50.985922900 +0200
+@@ -1018,10 +1018,12 @@
  	}
  	port = argv[optind];
  
@@ -14,3 +14,15 @@ Index: clamav-milter/clamav-milter.c
  	if(strncasecmp(port, "inet:", 5) == 0)
  		if(!lflag) {
  			/*
+Index: shared/output.c
+--- shared/output.c.orig	2007-03-02 01:43:18.000000000 +0100
++++ shared/output.c	2007-05-30 06:17:48.279834583 +0200
+@@ -61,7 +61,7 @@
+ pthread_mutex_t logg_mutex = PTHREAD_MUTEX_INITIALIZER;
+ #endif
+ 
+-#ifdef  C_LINUX
++#if 0
+ #include <libintl.h>
+ #include <locale.h>
+ 
