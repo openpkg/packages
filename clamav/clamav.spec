@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
-Version:      0.90.2
+Version:      0.90.3
 Release:      20070531
 
 #   package options
