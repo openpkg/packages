@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      0.6.12
-Release:      20070425
+Version:      0.6.14
+Release:      20070531
 
 #   list of sources
 Source0:      http://josefsson.org/libidn/releases/libidn-%{version}.tar.gz
@@ -87,6 +87,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(#if \)\(@HAVE_SYS_BITYPES_H@\)\( && ! defined __BIT_TYPES_DEFINED__.*\)$;\1(\2+0)\3;' \
         lib/gl/stdint_.h
+    %{l_shtool} subst \
+        -e 's;string.h $(WCHAR_H);string.h stdint.h $(WCHAR_H);' \
+        lib/gl/Makefile.in
 
 %build
     CC="%{l_cc}" \
@@ -101,7 +104,6 @@ AutoReqProv:  no
         --with-libiconv-prefix=%{l_prefix} \
         --disable-shared \
         --disable-nls
-    ./config.status --file=lib/gl/stdint.h:lib/gl/stdint_.h
     %{l_make} %{l_mflags -O}
 
 %install
