@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070530
+Release:      20070531
 
 #   package options
 %option       with_suhosin              no
@@ -60,6 +60,7 @@ Release:      20070530
 %option       with_gettext              no
 %option       with_iconv                no
 %option       with_imap                 no
+%option       with_imap_annotate        no
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
@@ -115,6 +116,7 @@ Source2:      php.ini
 Source3:      php.conf
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
 Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
+Patch2:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/dev-lang/php/files/php-5.2.2-kolab.patch?format=raw
 
 #   build information
 Prefix:       %{l_prefix}
@@ -192,6 +194,10 @@ PreReq:       libiconv
 %if "%{with_imap}" == "yes"
 BuildPreReq:  imap, openssl
 PreReq:       imap, openssl
+%endif
+%if "%{with_imap_annotate}" == "yes"
+BuildPreReq:  imap::with_annotate = yes
+PreReq:       imap::with_annotate = yes
 %endif
 %if "%{with_xml}" == "yes"
 BuildPreReq:  libxml
@@ -299,6 +305,9 @@ AutoReqProv:  no
         -e 's;\(/include\)/freetype2;\1;' \
         configure \
         ext/gd/config.m4
+%if "%{with_imap_annotate}" == "yes"
+    sed <%{PATCH2} -e '/php-5.2.1\/ext\/imap\/php_imap.c.orig/,/^[^\+]/d' | %{l_patch} -p1
+%endif
 
 %build
     #   configure package

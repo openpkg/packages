@@ -37,17 +37,19 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20070503
+Release:      20070531
 
 #   package options
 %option       with_ssl      yes
 %option       with_pam      no
 %option       with_daemons  no
 %option       with_mbxdef   no
+%option       with_annotate no
 
 #   list of sources
 Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 Patch0:       imap.patch
+Patch1:       imap.patch.annotate
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,6 +84,9 @@ Conflicts:    imaputils
 %prep
     %setup -q -n imap-%{V_real}
     %patch -p0
+%if "%{with_annotate}" == "yes"
+    %patch -p0 -P 1
+%endif
 
 %build
     mflags="%{l_mflags}"
