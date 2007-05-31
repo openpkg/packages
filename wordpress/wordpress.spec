@@ -25,14 +25,14 @@
 #   package versions
 %define       V_wordpress            2.2
 %define       V_plugin_simpletagging 1-6
-%define       V_plugin_dbmanager     210
-%define       V_plugin_pagenavi      210
-%define       V_plugin_polls         214
-%define       V_plugin_postviews     110
-%define       V_plugin_print         210
-%define       V_plugin_relativedate  110
-%define       V_plugin_stats         210
-%define       V_plugin_ban           110
+%define       V_plugin_dbmanager     211
+%define       V_plugin_pagenavi      211
+%define       V_plugin_polls         220
+%define       V_plugin_postviews     111
+%define       V_plugin_print         211
+%define       V_plugin_relativedate  111
+%define       V_plugin_stats         211
+%define       V_plugin_ban           111
 %define       V_plugin_ela           0.10
 
 #   package information
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20070517
+Release:      20070531
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -170,7 +170,7 @@ AutoReqProv:  no
         -e 's;putyourdbnamehere;wordpress;g' \
         -e 's;wordpresshere;wordpress;g' \
         -e 's;yourwordpresshere;wordpress;g' \
-        wordpress/wp-config.php
+        wordpress/wp-config-sample.php wordpress/wp-config.php
 
 %install
     #   create installation hierarchy
