@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.2.3
-Release:      20070308
+Version:      4.3.0
+Release:      20070531
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
@@ -106,12 +106,6 @@ AutoReqProv:  no
 
     #   install components
     %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
-
-    #   post-adjust installation
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/*.pc \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/demos
