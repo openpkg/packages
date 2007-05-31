@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_base  3.9.10
+%define       V_base  3.9.11
 %define       V_patch 20070411
 
 #   package information
@@ -37,12 +37,11 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20070411
+Release:      20070531
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz
-Patch0:       http://mtools.linux.lu/mtools-%{V_base}-%{V_patch}.diff.gz
-Patch1:       mtools.patch
+Patch0:       mtools.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,8 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p1 -P 0
-    %patch -p0 -P 1
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
