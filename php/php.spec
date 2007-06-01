@@ -518,21 +518,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
 
-    #   install CLI version
-    #   ("make install" incorrectly installs the CGI version into bin/php!)
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-        sapi/cli/php $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        sapi/cli/php.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-
-    #   (re)install CGI version
+    #   move CGI executale
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi
-    %{l_shtool} install -c -s -m 755 \
-        sapi/cgi/php-cgi $RPM_BUILD_ROOT%{l_prefix}/cgi/
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/php-cgi \
+        $RPM_BUILD_ROOT%{l_prefix}/cgi/php
 
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
