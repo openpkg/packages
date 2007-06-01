@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_php                     5.2.3
-%define       V_php_suhosin_p           5.2.2-0.9.6.2
+%define       V_php_suhosin_p           5.2.3-0.9.6.2
 %define       V_php_suhosin_e           0.9.20
 %define       V_php_hardened            5.1.6-0.4.15
 
