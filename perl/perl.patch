@@ -292,11 +292,21 @@ Index: sv.c
 
 -----------------------------------------------------------------------------
 
-Support GCC 4.2
+- Fix syntax error (unterminated quoted string)
+- Support GCC 4.2
 
 Index: makedepend.SH
 --- makedepend.SH.orig	2003-06-05 20:11:10 +0200
 +++ makedepend.SH	2007-05-20 09:32:10 +0200
+@@ -128,7 +128,7 @@
+     *.y) filebase=`basename $file .y` ;;
+     esac
+     case "$file" in
+-    */*) finc="-I`echo $file | sed 's#/[^/]*$##`" ;;
++    */*) finc="-I`echo $file | sed 's#/[^/]*$##'`" ;;
+     *)   finc= ;;
+     esac
+     $echo "Finding dependencies for $filebase$_o."
 @@ -167,6 +167,7 @@
              -e '/^#.*<builtin>/d' \
              -e '/^#.*<built-in>/d' \
