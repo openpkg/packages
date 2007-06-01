@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_php                     5.2.2
+%define       V_php                     5.2.3
 %define       V_php_suhosin_p           5.2.2-0.9.6.2
 %define       V_php_suhosin_e           0.9.20
 %define       V_php_hardened            5.1.6-0.4.15
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070531
+Release:      20070601
 
 #   package options
 %option       with_suhosin              no
@@ -532,7 +532,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi
     %{l_shtool} install -c -s -m 755 \
-        sapi/cgi/php $RPM_BUILD_ROOT%{l_prefix}/cgi/
+        sapi/cgi/php-cgi $RPM_BUILD_ROOT%{l_prefix}/cgi/
 
     #   install default configuration file
     %{l_shtool} mkdir -f -p -m 755 \
