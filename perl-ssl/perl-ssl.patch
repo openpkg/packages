@@ -1,6 +1,6 @@
-Index: Crypt-SSLeay-0.54/Makefile.PL
---- Crypt-SSLeay-0.54/Makefile.PL.orig	2007-05-01 09:37:58 +0200
-+++ Crypt-SSLeay-0.54/Makefile.PL	2007-05-01 09:40:08 +0200
+Index: Crypt-SSLeay-0.55/Makefile.PL
+--- Crypt-SSLeay-0.55/Makefile.PL.orig	2007-05-01 09:37:58 +0200
++++ Crypt-SSLeay-0.55/Makefile.PL	2007-05-01 09:40:08 +0200
 @@ -39,15 +39,7 @@
  }
  else {
