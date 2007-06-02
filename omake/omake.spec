@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_base 0.9.8.1
+%define       V_base 0.9.8.3
 %define       V_rev  1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT/LGPL/GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20070317
+Release:      20070602
 
 #   list of sources
 Source0:      http://mojave.metaprl.org/download/omake/omake-%{V_base}-%{V_rev}.tar.gz
