@@ -1,7 +1,7 @@
 Index: data/Makefile.in
---- data/Makefile.in.orig	2007-03-16 18:19:11 +0100
-+++ data/Makefile.in	2007-03-17 08:24:22 +0100
-@@ -188,7 +188,7 @@
+--- data/Makefile.in.orig	2007-05-30 19:44:34 +0200
++++ data/Makefile.in	2007-06-02 13:14:12 +0200
+@@ -200,7 +200,7 @@
  sharedstatedir = @sharedstatedir@
  sysconfdir = @sysconfdir@
  target_alias = @target_alias@
@@ -11,8 +11,8 @@ Index: data/Makefile.in
  EXTRA_DIST = $(dtd_DATA)
  all: all-am
 Index: src/vortex_tls.c
---- src/vortex_tls.c.orig	2007-03-15 15:43:52 +0100
-+++ src/vortex_tls.c	2007-03-17 08:24:22 +0100
+--- src/vortex_tls.c.orig	2007-05-18 22:03:57 +0200
++++ src/vortex_tls.c	2007-06-02 13:14:12 +0200
 @@ -48,6 +48,7 @@
  #define LOG_DOMAIN "vortex-tls"
  
@@ -22,31 +22,31 @@ Index: src/vortex_tls.c
  
  /* some keys to store creation handlers and its associate data */
 Index: test/Makefile.in
---- test/Makefile.in.orig	2007-03-16 18:19:12 +0100
-+++ test/Makefile.in	2007-03-17 08:24:22 +0100
-@@ -308,7 +308,7 @@
- sharedstatedir = @sharedstatedir@
- sysconfdir = @sysconfdir@
- target_alias = @target_alias@
+--- test/Makefile.in.orig	2007-05-30 19:44:34 +0200
++++ test/Makefile.in	2007-06-02 13:14:36 +0200
+@@ -324,7 +324,7 @@
+ @ENABLE_POLL_SUPPORT_TRUE@INCLUDE_VORTEX_POLL = -DVORTEX_HAVE_POLL=1
+ @ENABLE_EPOLL_SUPPORT_TRUE@INCLUDE_VORTEX_EPOLL = -DVORTEX_HAVE_EPOLL=1
+ @ENABLE_VORTEX_LOG_TRUE@INCLUDE_VORTEX_LOG = -DENABLE_VORTEX_LOG
 -certfilesdir = $(datadir)/libvortex
 +certfilesdir = $(datadir)/vortex
  certfiles_DATA = test-certificate.pem test-private-key.pem
  EXTRA_DIST = Makefile.win $(certfiles_DATA) vortex-regression-client.vcproj  vortex-regression-listener.vcproj
- INCLUDES = -I$(top_srcdir)/libvortex/src $(LIBRARIES_CFLAGS) $(AXL_CFLAGS) -I$(READLINE_PATH)/include -Wall -g -ansi -DVERSION=\""$(VORTEX_VERSION)"\" -I../src
+ INCLUDES = -I$(top_srcdir)/libvortex/src \
 Index: vortex.pc.in
---- vortex.pc.in.orig	2006-07-12 12:30:25 +0200
-+++ vortex.pc.in	2007-03-17 08:24:22 +0100
+--- vortex.pc.in.orig	2007-05-27 09:17:32 +0200
++++ vortex.pc.in	2007-06-02 13:15:00 +0200
 @@ -7,5 +7,5 @@
- Description: A BEEP implementation for af-arch (RFC 3080/RFC 3081 compliant)
- Requires: glib-2.0 gthread-2.0 axl
+ Description: Robust, full featured BEEP implementation (RFC 3080/RFC 3081)
+ Requires: axl
  Version: @VORTEX_VERSION@
--Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@
-+Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@ @LIBRARIES_LIBS@
- Cflags: -I${includedir}/vortex @SASL_CFLAGS@ 
+-Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@ @PTHREAD_LIBS@
++Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@ @LIBRARIES_LIBS@ @PTHREAD_LIBS@
+ Cflags: -I${includedir}/vortex @SASL_CFLAGS@ @PTHREAD_CFLAGS@
 Index: xml-rpc-gen/Makefile.in
---- xml-rpc-gen/Makefile.in.orig	2007-03-16 18:19:12 +0100
-+++ xml-rpc-gen/Makefile.in	2007-03-17 08:24:22 +0100
-@@ -212,7 +212,7 @@
+--- xml-rpc-gen/Makefile.in.orig	2007-05-30 19:44:35 +0200
++++ xml-rpc-gen/Makefile.in	2007-06-02 13:14:12 +0200
+@@ -224,7 +224,7 @@
  sharedstatedir = @sharedstatedir@
  sysconfdir = @sysconfdir@
  target_alias = @target_alias@
@@ -54,19 +54,4 @@ Index: xml-rpc-gen/Makefile.in
 +dtddir = $(datadir)/vortex
  dtd_DATA = xml-rpc.dtd
  EXTRA_DIST = $(dtd_DATA) $(wildcard *.idl) $(wildcard *.xdl) $(wildcard *.c) _support.c 
- INCLUDES = -g -Wall -ansi -I. -I$(top_srcdir)/libvortex/src $(LIBRARIES_CFLAGS) $(AXL_CFLAGS) $(EXARG_CFLAGS) -DVERSION=\""$(VORTEX_VERSION)"\" -DINSTALL_DIR=\"$(datadir)/libvortex\" -I../src
-Index: xml-rpc-gen/xml-rpc-support.c
---- xml-rpc-gen/xml-rpc-support.c.orig	2007-03-15 09:49:39 +0100
-+++ xml-rpc-gen/xml-rpc-support.c	2007-03-17 09:03:24 +0100
-@@ -298,8 +298,9 @@
- 		ask_msg ("\n");
- 		ask_msg ("file already exists, and differs: %s\n", path);
- 		ask_msg ("Do you want me to: Write (w), Skip (s): ");
--		size = getline (&reply, &size, stdin);
--		reply [size - 1] = 0;
-+		size = 1024;
-+		reply = (char *)malloc(size);
-+		fgets(reply, size, stdin);
- 		if (axl_cmp (reply, "w")) {
- 			goto write_file;
- 		} else if (axl_cmp (reply, "s")) {
+ INCLUDES = -g -Wall -ansi -I. -I$(top_srcdir)/libvortex/src $(LIBRARIES_CFLAGS) $(AXL_CFLAGS) $(EXARG_CFLAGS) $(PTHREAD_CFLAGS) -DVERSION=\""$(VORTEX_VERSION)"\" -DINSTALL_DIR=\"$(datadir)/libvortex\" -I../src
