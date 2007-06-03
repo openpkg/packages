@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      0.5.1
-Release:      20070413
+Version:      0.5.2
+Release:      20070603
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --libdir=%{l_prefix}/libexec/w3m \
         --sysconfdir=%{l_prefix}/etc \
         --with-termlib=ncurses \
