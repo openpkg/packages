@@ -23,9 +23,8 @@
 ##
 
 #   package version
-%define       V_v3   3.3.17
-%define       V_v2   2.8.17
-%define       V_odbc 0.74
+%define       V_sqlite   3.3.17
+%define       V_odbc     0.74
 
 #   package information
 Name:         sqlite
@@ -37,11 +36,10 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      PD
-Version:      %{V_v3}
-Release:      20070425
+Version:      %{V_sqlite}
+Release:      20070603
 
 #   package options
-%option       with_v2              no
 %option       with_utf8            no
 %option       with_assert          no
 %option       with_readline        no
@@ -50,9 +48,8 @@ Release:      20070425
 %option       with_odbc            no
 
 #   list of sources
-Source0:      http://www.sqlite.org/sqlite-%{V_v3}.tar.gz
-Source1:      http://www.sqlite.org/sqlite-%{V_v2}.tar.gz
-Source2:      http://www.ch-werner.de/sqliteodbc/sqliteodbc-%{V_odbc}.tar.gz
+Source0:      http://www.sqlite.org/sqlite-%{V_sqlite}.tar.gz
+Source1:      http://www.ch-werner.de/sqliteodbc/sqliteodbc-%{V_odbc}.tar.gz
 Patch0:       sqlite.patch
 
 #   build information
@@ -82,23 +79,11 @@ AutoReqProv:  no
     the server. The SQLite library reads and writes directly to and from
     the database files on disk.
 
-    This package contains both SQLite 3 (%{V_v3}) and optionally the old
-    SQLite 2 (%{V_v2}). Notice that the two are API and database format
-    incompatible but can be used in parallel (on different databases).
-    Additionally, this package optionally provides the SQLite ODBC driver.
-
 %track
     prog sqlite = {
-        version   = %{V_v3}
+        version   = %{V_sqlite}
         url       = http://www.sqlite.org/download.html
         regex     = sqlite-(\d+\.\d+\.\d+)\.tar\.gz
-    }
-    prog sqlite:v2 = {
-        disabled
-        comment   = "rse: SQLite 2.x no longer available for download"
-        version   = %{V_v2}
-        url       = http://www.sqlite.org/download.html
-        regex     = sqlite-(2\.\d+\.\d+)\.tar\.gz
     }
     prog sqlite:odbc = {
         version   = %{V_odbc}
@@ -107,67 +92,60 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
+    %setup -q
     %setup -q -D -T -a 1
-    %setup -q -D -T -a 2
     %patch -p0
 
     #   post-adjust sources
-    chmod a+x sqlite-%{V_v2}/install-sh
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        sqlite-%{V_v3}/configure sqlite-%{V_v2}/configure
+        configure
 
 %build
-    #   configure and build SQLite 3 and optionally SQLite 2
-    for v in %{V_v3} \
-%if "%{with_v2}" == "yes"
-        %{V_v2} \
-%endif
-    ; do
-        ( cd sqlite-$v
-          CC="%{l_cc}"
-          export CC
-          CPPFLAGS="%{l_cppflags}"
-          export CPPFLAGS
-          CFLAGS="%{l_cflags -O}"
-          export CFLAGS
-          LDFLAGS="%{l_ldflags}"
-          export LDFLAGS
-          LIBS=""
-          export LIBS
+    #   configure and build SQLite
+    CC="%{l_cc}"
+    CFLAGS="%{l_cflags -O}"
 %if "%{with_assert}" == "no"
-          CFLAGS="$CFLAGS -DNDEBUG=1"
+    CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
-%if "%{with_readline}" == "yes"
-          config_TARGET_READLINE_INC="%{l_cppflags readline} `%{l_prefix}/bin/pkg-config --cflags readline`"
-          export config_TARGET_READLINE_INC
-          config_TARGET_READLINE_LIBS="%{l_ldflags} `%{l_prefix}/bin/pkg-config --libs readline`"
-          export config_TARGET_READLINE_LIBS
-%endif
-          ./configure \
-              --prefix=%{l_prefix} \
+    CPPFLAGS="%{l_cppflags}"
+    LDFLAGS="%{l_ldflags}"
+    LIBS=""
+    export CC
+    export CPPFLAGS
+    export CFLAGS
+    export LDFLAGS
+    export LIBS
+    ./configure \
+        --prefix=%{l_prefix} \
 %if "%{with_utf8}" == "yes"
-              --enable-utf8 \
+        --enable-utf8 \
+%else
+        --disable-utf8 \
 %endif
 %if "%{with_threads}" == "yes"
-              --enable-threadsafe \
+        --enable-threadsafe \
+%else
+        --disable-threadsafe \
 %endif
-              --disable-shared
+%if "%{with_readline}" == "yes"
+        --enable-readline \
+        --with-readline-lib="`%{l_prefix}/bin/pkg-config --libs readline`" \
+        --with-readline-inc="`%{l_prefix}/bin/pkg-config --cflags readline`" \
+%else
+        --disable-readline \
+%endif
+        --disable-shared
 %if "%{with_assert}" == "yes"
-          %{l_shtool} subst \
-              -e 's;-DNDEBUG;;' \
-              Makefile
+    %{l_shtool} subst \
+        -e 's;-DNDEBUG;;' \
+        Makefile
 %endif
-          MFLAGS=""
+    MFLAGS=""
 %if "%{with_fts1}" == "yes"
-          case $v in
-              3.* ) MFLAGS="$MFLAGS FTS1=1" ;;
-          esac
+    MFLAGS="$MFLAGS FTS1=1"
 %endif
-          %{l_make} %{l_mflags -O} $MFLAGS
-        ) || exit $?
-    done
+    %{l_make} %{l_mflags -O} $MFLAGS
 
     #   optionally build ODBC driver
 %if "%{with_odbc}" == "yes"
@@ -176,18 +154,11 @@ AutoReqProv:  no
       export CFLAGS="%{l_cflags -O}"
       export CPPFLAGS=""
       export LDFLAGS=""
-      CPPFLAGS="$CPPFLAGS -I../sqlite-%{V_v3}"
-      LDFLAGS="$LDFLAGS -L../sqlite-%{V_v3}/.libs"
-%if "%{with_v2}" == "yes"
-      CPPFLAGS="$CPPFLAGS -I../sqlite-%{V_v2}"
-      LDFLAGS="$LDFLAGS -L../sqlite-%{V_v2}/.libs"
-%endif
+      CPPFLAGS="$CPPFLAGS -I.."
+      LDFLAGS="$LDFLAGS -L../.libs"
       ./configure \
           --prefix=%{l_prefix} \
-          --with-sqlite3=../sqlite-%{V_v3} \
-%if "%{with_v2}" == "yes"
-          --with-sqlite=../sqlite-%{V_v2} \
-%endif
+          --with-sqlite3=.. \
           --with-odbc=%{l_prefix} \
           --disable-static \
           --enable-shared
@@ -204,23 +175,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
-    #   install SQLite 3
-    ( cd sqlite-%{V_v3}
+    #   install SQLite
+    ( cd sqlite-%{V_sqlite}
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_shtool} install -c -m 644 \
           sqlite3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
     ) || exit $?
-
-    #   install SQLite 2 (optional)
-%if "%{with_v2}" == "yes"
-    ( cd sqlite-%{V_v2}
-      %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix}
-      %{l_shtool} install -c -m 644 \
-          sqlite.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite.1
-    ) || exit $?
-%endif
 
     #   install SQLite ODBC driver (optional)
 %if "%{with_odbc}" == "yes"
@@ -256,17 +217,6 @@ AutoReqProv:  no
         ( echo "[SQLite3 DataSource]"
           echo "Driver          = SQLite3"
         ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -s -l -n "SQLite3 DataSource" -r >/dev/null 2>&1 || true
-%if "%{with_v2}" == "yes"
-        ( echo "[SQLite]"
-          echo "Description     = SQLite 2 ODBC Driver"
-          echo "Driver          = $RPM_INSTALL_PREFIX/lib/libsqliteodbc.so"
-          echo "Setup           = $RPM_INSTALL_PREFIX/lib/libsqliteodbc.so"
-          echo "FileUsage       = 1"
-        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -n "SQLite" -r >/dev/null 2>&1 || true
-        ( echo "[SQLite DataSource]"
-          echo "Driver          = SQLite"
-        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -s -l -n "SQLite DataSource" -r >/dev/null 2>&1 || true
-%endif
 %endif
     fi
 
@@ -276,10 +226,6 @@ AutoReqProv:  no
 %if "%{with_odbc}" == "yes"
         $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "SQLite3 DataSource" >/dev/null 2>&1 || true
         $RPM_INSTALL_PREFIX/bin/odbcinst -u -d    -n "SQLite3"            >/dev/null 2>&1 || true
-%if "%{with_v2}" == "yes"
-        $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "SQLite DataSource"  >/dev/null 2>&1 || true
-        $RPM_INSTALL_PREFIX/bin/odbcinst -u -d    -n "SQLite"             >/dev/null 2>&1 || true
-%endif
 %endif
     fi
 
