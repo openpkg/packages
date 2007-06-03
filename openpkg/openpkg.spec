@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070520
+%define       V_openpkg  20070603
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -800,6 +800,7 @@ Provides:     OpenPKG
           -Dglibpth="$libdirs" \
           -Dscriptdir="%{l_prefix}/bin" \
           -Uinstallusrbinperl \
+          -Adefine:useshrplib='false' \
           -Ui_malloc -Ui_iconv -Ui_db
       ${l_make} miniperl || exit $?
       rm -f *.o >/dev/null 2>&1 || true

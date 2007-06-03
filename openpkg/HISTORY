@@ -2,6 +2,8 @@
 2007
 ====
 
+20070603 disable shared library building in Perl for better supporting Mac OS X
+20070603 synchronize openssl.patch with latest version from "openssl" package
 20070520 fix building Perl under GCC 4.2 world order
 20070519 upgrade to OSSP uuid 1.6.0
 20070519 upgrade to official GNU shtool 2.0.7
