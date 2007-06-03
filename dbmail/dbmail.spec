@@ -24,7 +24,7 @@
 
 #   package component versions
 %define       V_major     2.2
-%define       V_minor     4
+%define       V_minor     5
 
 #   package information
 Name:         dbmail
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070418
+Release:      20070603
 
 #   package options
 %option       with_fsl    yes
@@ -125,6 +125,7 @@ AutoReqProv:  no
 %endif
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/dbmail \
         --localstatedir=%{l_prefix}/var/dbmail/run \
         --with-logdir=%{l_prefix}/var/dbmail/log \
