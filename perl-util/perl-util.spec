@@ -43,8 +43,8 @@
 %define       V_class_accessor_ref       0.05
 %define       V_class_arrayobjects       1.02
 %define       V_class_contract           1.14
-%define       V_class_declare            0.05
-%define       V_class_declare_attributes 0.03
+%define       V_class_declare            0.08
+%define       V_class_declare_attributes 0.04
 %define       V_class_trigger            0.11
 %define       V_class_errorhandler       0.01
 %define       V_class_whitehole          0.04
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070519
+Release:      20070604
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
