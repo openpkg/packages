@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      GPL
-Version:      0.65
-Release:      20070207
+Version:      0.66
+Release:      20070604
 
 #   list of sources
 Source0:      http://www.mpg123.de/download/mpg123-%{version}.tar.bz2
@@ -74,7 +74,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -s -m 755 \
         src/mpg123 $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        mpg123.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        man1/mpg123.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
