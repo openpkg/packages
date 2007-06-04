@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.25a
-Release:      20070526
+Release:      20070604
 
 #   package options
 %option       with_pam   no
@@ -71,8 +71,8 @@ BuildPreReq:  openldap
 PreReq:       openldap
 %endif
 %if "%{with_ads}" == "yes"
-BuildPreReq:  kerberos
-PreReq:       kerberos
+BuildPreReq:  kerberos >= 1.6
+PreReq:       kerberos >= 1.6
 %endif
 AutoReq:      no
 AutoReqProv:  no
