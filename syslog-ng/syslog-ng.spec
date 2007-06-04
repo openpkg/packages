@@ -41,10 +41,10 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20070519
+Release:      20070604
 
 #   list of sources
-Source0:      http://www.balabit.com/downloads/files/syslog-ng/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
+Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
 Source1:      http://www.balabit.com/downloads/files/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
 Source2:      http://www.balabit.com/downloads/files/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
 Source3:      rc.syslog-ng
@@ -87,7 +87,7 @@ AutoReqProv:  no
     }
     prog syslog-ng:syslog-ng = {
         version   = %{V_sl_major}.%{V_sl_minor}
-        url       = http://www.balabit.com/downloads/files/syslog-ng/stable/src/
+        url       = http://www.balabit.com/downloads/files/syslog-ng/sources/stable/src/
         regex     = syslog-ng-(__VER__)\.tar\.gz
     }
 
