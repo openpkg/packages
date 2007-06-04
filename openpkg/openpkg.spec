@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070603
+%define       V_openpkg  20070604
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -2417,24 +2417,52 @@ Provides:     OpenPKG
         ) | %{l_prefix}/lib/openpkg/rpmtool msg -b -t warn
     fi
 
-    #   FIXME: Evil hack to workaround build problems under Debian
-    #   (at least 3.1) (and similar platforms) where a Debian
-    #   install-info(8) exists which is both API and functionally
-    #   incompatible to the de-facto standardized install-info(8)
-    #   command from GNU Texinfo. ATTENTION: THIS SHOULD BE REPLACED
-    #   ASAP WITH A MORE GENERIC BUILD COMMAND OVERRIDE SOLUTION!
+    #   system command overriding support
+    #   ATTENTION: THIS BETTER SHOULD BE REPLACED WITH A MORE GENERIC
+    #   BUILD COMMAND OVERRIDE SOLUTION!
     if [ ! -d %{l_prefix}/lib/openpkg/override ]; then
         mkdir %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
     fi
     chown %{l_musr}:%{l_mgrp} %{l_prefix}/lib/openpkg/override >/dev/null 2>&1 || true
     case "`cat %{l_prefix}/etc/openpkg/platform`" in
         *-*-debian* | *-*-ubuntu* )
+            #   FIXME: Evil hack to workaround build problems under Debian
+            #   (at least 3.1) (and similar platforms) where a Debian
+            #   install-info(8) exists which is both API and functionally
+            #   incompatible to the de-facto standardized install-info(8)
+            #   command from GNU Texinfo.
             if [ ! -f %{l_prefix}/lib/openpkg/override/install-info ]; then
                 ( echo "#!/bin/sh"
                   echo "echo 'OpenPKG: NOTICE: install-info(8) command execution overridden'"
                   echo "exit 0"
                 ) >%{l_prefix}/lib/openpkg/override/install-info
                 chmod 775 %{l_prefix}/lib/openpkg/override/install-info
+            fi
+            ;;
+        *-*-macosx* | *-*-darwin* )
+            #   FIXME: Evil hack to workaround the fact that Mac OS X'
+            #   linker by default prefers the /usr/lib libraries and does
+            #   not honor the -L options the way one would expect it.
+            gcc="`%{l_prefix}/lib/openpkg/shtool path gcc`"
+            cc="`%{l_prefix}/lib/openpkg/shtool path cc`"
+            ld="`%{l_prefix}/lib/openpkg/shtool path ld`"
+            if [ ".$gcc" != . -a ! -f %{l_prefix}/lib/openpkg/override/gcc ]; then
+                ( echo "#!/bin/sh"
+                  echo "exec $gcc -Wl,-search_paths_first \"\$@\""
+                ) >%{l_prefix}/lib/openpkg/override/gcc
+                chmod 775 %{l_prefix}/lib/openpkg/override/gcc
+            fi
+            if [ ".$cc" != . -a ! -f %{l_prefix}/lib/openpkg/override/cc ]; then
+                ( echo "#!/bin/sh"
+                  echo "exec $cc -Wl,-search_paths_first \"\$@\""
+                ) >%{l_prefix}/lib/openpkg/override/cc
+                chmod 775 %{l_prefix}/lib/openpkg/override/cc
+            fi
+            if [ ".$ld" != . -a ! -f %{l_prefix}/lib/openpkg/override/ld ]; then
+                ( echo "#!/bin/sh"
+                  echo "exec $ld -search_paths_first \"\$@\""
+                ) >%{l_prefix}/lib/openpkg/override/ld
+                chmod 775 %{l_prefix}/lib/openpkg/override/ld
             fi
             ;;
     esac
