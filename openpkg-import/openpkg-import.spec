@@ -33,9 +33,11 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0
-Release:      20061013
+Release:      20070605
 
 #   package options
+%option       with_binutils no
+%option       with_gcc      no
 %option       with_mta      no
 %option       with_mta_path sendmail
 
@@ -46,6 +48,12 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
+%if "%{with_binutils}" == "yes"
+Provides:     binutils = 2.14-%{release}
+%endif
+%if "%{with_gcc}" == "yes"
+Provides:     gcc = 4.0-%{release}
+%endif
 %if "%{with_mta}" == "yes"
 Provides:     MTA
 Conflicts:    exim, postfix, sendmail, ssmtp
@@ -63,6 +71,30 @@ Conflicts:    exim, postfix, sendmail, ssmtp
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+%if "%{with_binutils}" == "yes"
+    #   with_binutils uses the system tool chain commands
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    for tool_name in addr2line ar as gprof ld nm objcopy objdump ranlib readelf size strings; do
+        tool_path="`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/ccs/bin $tool_name`"
+        if [ ".$tool_path" != . ]; then
+            ln -s $tool_path $RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
+        fi
+    done
+%endif
+
+%if "%{with_gcc}" == "yes"
+    #   with_gcc uses the system compiler commands
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    for tool_name in gcc g++ c%{l_nil}c c++ cpp; do
+        tool_path="`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/ccs/bin $tool_name`"
+        if [ ".$tool_path" != . ]; then
+            ln -s $tool_path $RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
+        fi
+    done
+%endif
 
 %if "%{with_mta}" == "yes"
     #   with_mta tries with_mta_path when absolute or hunts for with_mta_path in well known places
