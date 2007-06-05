@@ -26,11 +26,11 @@
 %define       V_urpmi               4.9.24
 %define       V_urpmi_rpm           4.9.24-1mdv2008.0
 %define       V_urpm                1.63
-%define       V_urpm_rpm            1.63-2mdv2008.0
+%define       V_urpm_rpm            1.63-3mdv2008.0
 %define       V_mdv_distribconf     3.07
 %define       V_mdv_distribconf_rpm 3.07-1mdv2007.1
-%define       V_mdv_packdrakeng     1.10
-%define       V_mdv_packdrakeng_rpm 1.10-1mdv2008.0
+%define       V_mdv_packdrakeng     1.11
+%define       V_mdv_packdrakeng_rpm 1.11-1mdv2008.0
 %define       V_rpmtools            5.1.0
 %define       V_rpmtools_rpm        5.1.0-1mdv2007.0
 
