@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20070529
+Release:      20070605
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -81,6 +81,7 @@ AutoReqProv:  no
         *-linux*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_LINUX"   ;;
         *-sunos*   ) CFLAGS="$CFLAGS -DOPENPKG_OS_SOLARIS" ;;
         *-aix*     ) ARGS="$ARGS --without-gnu-as --without-gnu-ld" ;;
+        *-darwin*  ) ARGS="$ARGS --without-gnu-as --without-gnu-ld" ;;
     esac
     case "%{l_platform -t}" in
         amd64-sunos* ) ARGS="$ARGS --enable-64-bit-bdf" ;;
@@ -118,9 +119,10 @@ AutoReqProv:  no
     #   GNU binutils strip(1) is broken on AIX,
     #   use of OS supplied /usr/bin/strip from bos.rte.bind_cmds is mandatory
     case "%{l_platform -t}" in
-        *-aix*     ) rm $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
-                        $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
-                     ;;
+        *-aix* | *-darwin )
+            rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
+                  $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
+            ;;
     esac
 
     #   strip down installation
