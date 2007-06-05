@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      2.1pre28
-Release:      20070412
+Release:      20070605
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
@@ -44,8 +44,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, pcre, bzip2, zlib
+PreReq:       openssl, pcre, bzip2, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,7 +74,10 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/links \
-        --with-ssl=%{l_prefix}
+        --enable-javascript \
+        --with-ssl=%{l_prefix} \
+        --without-bzip2 \
+        --without-zlib
     %{l_make} %{l_mflags -O}
 
 %install
