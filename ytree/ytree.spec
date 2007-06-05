@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      1.89
-Release:      20070401
+Version:      1.90
+Release:      20070605
 
 #   list of sources
 Source0:      http://www.han.de/~werner/ytree-%{version}.tar.gz
