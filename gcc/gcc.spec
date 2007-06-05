@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070523
+Release:      20070605
 
 #   package options
 %option       with_cxx       yes
@@ -128,11 +128,6 @@ AutoReqProv:  no
 %else
     l_enable_threads="single"
 %endif
-
-    #   override threads setting for platforms with known limitations
-    case "%{l_platform -t}" in
-        *-netbsd1.6* ) l_enable_threads="single" ;;
-    esac
 
     #   determine language usage
     l_enable_languages="c"
