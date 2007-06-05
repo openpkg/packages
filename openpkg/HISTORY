@@ -2,6 +2,7 @@
 2007
 ====
 
+20070605 upgrade to GNU gzip 1.3.12
 20070605 upgrade to latest GNU shtool snapshot for final Mac OS X identification and some small improvements for CentOS
 20070604 improve Mac OS X support by providing gcc/cc/ld override scripts to pass option "-search_paths_first" to ld(1)
 20070604 improve Mac OS X support by upgrading to an improved GNU shtool snapshot
