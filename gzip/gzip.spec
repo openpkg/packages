@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
-Version:      1.3.11
-Release:      20070206
+Version:      1.3.12
+Release:      20070605
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
 Patch0:       gzip.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog gzip = {
         version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/gzip/
+        url       = ftp://ftp.gnu.org/gnu/gzip/
         regex     = gzip-(__VER__)\.tar(\.gz)?
     }
 
