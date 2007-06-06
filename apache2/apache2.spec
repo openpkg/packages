@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      2.2.4
-Release:      20070530
+Release:      20070606
 
 #   package options (generic)
 %option       with_mpm                  prefork
