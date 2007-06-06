@@ -2,6 +2,7 @@
 2007
 ====
 
+20070606 under MacOS X do not add -Wl,-search_paths_first if -c or -E is present on the cc command line
 20070605 upgrade to GNU gzip 1.3.12
 20070605 upgrade to latest GNU shtool snapshot for final Mac OS X identification and some small improvements for CentOS
 20070604 improve Mac OS X support by providing gcc/cc/ld override scripts to pass option "-search_paths_first" to ld(1)

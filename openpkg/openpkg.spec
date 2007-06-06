@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070605
+%define       V_openpkg  20070606
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -2448,13 +2448,19 @@ Provides:     OpenPKG
             ld="`%{l_prefix}/lib/openpkg/shtool path ld`"
             if [ ".$gcc" != . -a ! -f %{l_prefix}/lib/openpkg/override/gcc ]; then
                 ( echo "#!/bin/sh"
-                  echo "exec $gcc -Wl,-search_paths_first \"\$@\""
+                  echo "case \" \$* \" in"
+                  echo "    *\" -c \"* | *\" -E \"* ) exec $gcc \"\$@\" ;;"
+                  echo "    * ) exec $gcc -Wl,-search_paths_first \"\$@\" ;;"
+                  echo "esac"
                 ) >%{l_prefix}/lib/openpkg/override/gcc
                 chmod 775 %{l_prefix}/lib/openpkg/override/gcc
             fi
             if [ ".$cc" != . -a ! -f %{l_prefix}/lib/openpkg/override/cc ]; then
                 ( echo "#!/bin/sh"
-                  echo "exec $cc -Wl,-search_paths_first \"\$@\""
+                  echo "case \" \$* \" in"
+                  echo "    *\" -c \"* | *\" -E \"* ) exec $gcc \"\$@\" ;;"
+                  echo "    * ) exec $cc -Wl,-search_paths_first \"\$@\" ;;"
+                  echo "esac"
                 ) >%{l_prefix}/lib/openpkg/override/cc
                 chmod 775 %{l_prefix}/lib/openpkg/override/cc
             fi
