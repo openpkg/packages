@@ -41,11 +41,12 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20070127
+Release:      20070606
 
 #   package options
 %option       with_cvs2svn  no
 %option       with_svn2cvs  no
+%option       with_apache2  no
 %option       with_perl     no
 %option       with_python   no
 %option       with_ruby     no
@@ -58,8 +59,9 @@ Source3:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn2cvs.pl-%{V_svn2cv
 Source4:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_html}.html
 Source5:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_pdf}.pdf
 Source6:      subversion.config
-Source7:      subversion.servers
-Source8:      rc.subversion
+Source7:      subversion.config.apache
+Source8:      subversion.servers
+Source9:      rc.subversion
 Patch0:       subversion.patch
 
 #   build information
@@ -75,6 +77,9 @@ PreReq:       rcs, python, python::with_dbm = yes
 %if "%{with_svn2cvs}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl, perl-xml, cvs, rcs
+%endif
+%if "%{with_apache2}" == "yes"
+BuildPreReq:  apache2
 %endif
 %if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
 BuildPreReq:  swig
@@ -163,6 +168,12 @@ AutoReqProv:  no
         --without-gssapi \
         --with-libxml2 \
         --enable-static \
+%if "%{with_apache2}" == "yes"
+        --with-apxs \
+        --disable-mod-activation \
+%else
+        --without-apxs \
+%endif
 %if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
         --with-swig=%{l_prefix}/bin/swig \
 %endif
@@ -177,7 +188,7 @@ AutoReqProv:  no
 %endif
         --disable-nls \
         --disable-shared \
-        --without-apxs
+        --enable-static
 
     #   build package
     %{l_make} %{l_mflags}
@@ -328,6 +339,15 @@ AutoReqProv:  no
         svn2cvs.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/svn2cvs.1
 %endif
 
+%if "%{with_apache2}" == "yes"
+    #   install Apache configuration file
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/apache2.d
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE subversion.config.apache} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache2/apache2.d/subversion.conf
+%endif
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -361,6 +381,10 @@ AutoReqProv:  no
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} subversion status 2>/dev/null`
     [ ".$subversion_active" = .yes ] && %{l_rc} subversion restart
+%if "%{with_apache2}" == "yes"
+    eval `%{l_rc} apache2 status 2>/dev/null`
+    [ ".$apache2_active" = .yes ] && %{l_rc} apache2 restart
+%endif
     exit 0
 
 %preun
