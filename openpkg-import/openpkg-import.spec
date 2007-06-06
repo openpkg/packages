@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      0
-Release:      20070605
+Release:      20070606
 
 #   package options
 %option       with_binutils no
@@ -77,7 +77,7 @@ Conflicts:    exim, postfix, sendmail, ssmtp
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     for tool_name in addr2line ar as gprof ld nm objcopy objdump ranlib readelf size strings; do
-        tool_path="`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/ccs/bin $tool_name`"
+        tool_path="`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/ccs/bin $tool_name 2>/dev/null || true`"
         if [ ".$tool_path" != . ]; then
             ln -s $tool_path $RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
         fi
