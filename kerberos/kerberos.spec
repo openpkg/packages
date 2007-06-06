@@ -22,9 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: with_ldap still defunct
+
 #   package version
 %define       V_major  1.6
-%define       V_minor  %nil
+%define       V_minor  1
 
 #   package information
 Name:         kerberos
@@ -36,12 +38,13 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
-Version:      %{V_major}
-Release:      20070418
+Version:      %{V_major}.%{V_minor}
+Release:      20070606
 
 #   package options
 %option       with_fsl     yes
 %option       with_server  yes
+%option       with_ldap    no
 
 #   list of sources
 Source0:      http://web.mit.edu/kerberos/dist/krb5/%{V_major}/krb5-%{version}-signed.tar
@@ -60,6 +63,10 @@ PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -92,7 +99,7 @@ Conflicts:    heimdal
         -e 's/if test "$enable_static" = yes; then/if false; then/' \
         -e 's/if test "$enable_shared" != yes; then/if false; then/' \
         -e 's/if test "$enable_static" = no && test "$krb5_force_static" != yes; then/if false; then/' \
-        `find . -name configure -type f -print | grep -v plugins/kdb/db2`
+        `find . -name configure -type f -print | grep -v plugins/kdb/db2 | grep -v plugins/kdb/ldap`
     %{l_shtool} subst \
         -e 's;/etc/krb5\.conf:@SYSCONFDIR/krb5.conf;@SYSCONFDIR/kerberos/krb5.conf;g' \
         -e 's;FILE:/etc/krb5\.keytab;FILE:@SYSCONFDIR/kerberos/krb5.keytab;g' \
@@ -106,6 +113,7 @@ Conflicts:    heimdal
     cd src
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
     ./configure \
@@ -121,7 +129,7 @@ Conflicts:    heimdal
     #   build toolkit
     %{l_make} %{l_mflags}
 
-    #   configure and rebuild database plugin DSO
+    #   configure and build database plugin DSO
 %if "%{with_server}" == "yes"
     ( cd plugins/kdb/db2
       CC="%{l_cc}" \
@@ -132,6 +140,32 @@ Conflicts:    heimdal
           --disable-static \
           --enable-shared
       %{l_make} %{l_mflags} db2.so
+    ) || exit $?
+%endif
+
+    #   configure and build LDAP plugin DSO
+%if "%{with_server}" == "yes" && "%{with_ldap}" == "yes"
+    ( cd plugins/kdb/ldap/libkdb_ldap
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_fsl_ldflags}" \
+      LIBS="%{l_fsl_libs} -lldap -llber -lssl -lcrypto" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --includedir=%{l_prefix}/include/kerberos \
+          --libdir=%{l_prefix}/lib/kerberos \
+          --enable-dns-for-realm \
+          --without-tcl \
+          --without-krb4 \
+          --with-ldap \
+          --disable-static \
+          --enable-shared
+      ./config.status --file ../Makefile
+      ./config.status --file ../ldap_util/Makefile
+    ) || exit $?
+    ( cd plugins/kdb/ldap
+      %{l_make} %{l_mflags} kldap.so
     ) || exit $?
 %endif
 
