@@ -91,7 +91,10 @@ Conflicts:    exim, postfix, sendmail, ssmtp
     for tool_name in gcc g++ c%{l_nil}c c++ cpp; do
         tool_path="`%{l_shtool} path -p/bin:/usr/bin:/sbin:/usr/sbin:/usr/ccs/bin $tool_name`"
         if [ ".$tool_path" != . ]; then
-            ln -s $tool_path $RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
+            ( echo "#!/bin/sh"
+              echo "exec $tool_path \"\$@\""
+            ) >$RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
+            chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/$tool_name
         fi
     done
 %endif
