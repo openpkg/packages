@@ -24,7 +24,7 @@
 
 #   package information
 Name:         yasm
-Summary:      Yet-another Modular Assembler
+Summary:      Yet-Another Modular Assembler
 URL:          http://www.tortall.net/projects/yasm/
 Vendor:       Peter Johnson, Michael Urman
 Packager:     OpenPKG Foundation e.V.
@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      BSD
-Version:      0.6.0
-Release:      20070225
+Version:      0.6.1
+Release:      20070606
 
 #   list of sources
 Source0:      http://www.tortall.net/projects/yasm/releases/yasm-%{version}.tar.gz
