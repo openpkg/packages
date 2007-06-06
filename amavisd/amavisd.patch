@@ -153,3 +153,21 @@ Index: helper-progs/amavis-milter.c
  
      /* smfi_settimeout(1800); */     /* defaults to 7210 seconds */
  
+https://intevation.de/roundup/kolab/merge32 "amavisd inserts subject tag more than once"
+https://intevation.de/roundup/kolab/file543/amavisd-new-2.5.1-last_subject_tag_only.patch
+diff -urN amavisd.orig amavisd
+--- amavisd.orig	2007-05-31 14:10:01.000000000 +0200
++++ amavisd	2007-06-06 16:33:54.000000000 +0200
+@@ -9854,7 +9854,10 @@
+       if ($subject_tag ne '') {
+         if (defined $msginfo->orig_header_fields->{'subject'}) {
+           $hdr_edits->edit_header('Subject',
+-                    sub { $_[1]=~/^([ \t]?)(.*)\z/s; ' '.$subject_tag.$2 });
++                    sub { $_[1]=~/^([ \t]?)(.*)\z/s;
++                          my $subj = $2;
++                          $subj=~s/\Q$subject_tag\E//sg;
++                          ' '.$subject_tag.$subj });
+         } else {  # no Subject header field present, insert one
+           $subject_tag =~ s/[ \t]+\z//;  # trim
+           $hdr_edits->append_header('Subject', $subject_tag);
+
