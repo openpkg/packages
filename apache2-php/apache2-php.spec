@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070602
+Release:      20070606
 
 #   package options
 %option       with_suhosin              no
@@ -542,4 +542,11 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} apache2 status 2>/dev/null`
+    [ ".$apache2_active" = .yes ] && %{l_rc} apache2 restart
+    exit 0
 
