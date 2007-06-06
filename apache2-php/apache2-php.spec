@@ -30,13 +30,13 @@
 
 #   package information
 Name:         apache2-php
-Summary:      Personal HomePage (PHP)
+Summary:      Apache Extension: PHP Scripting Language
 URL:          http://www.php.net/
 Vendor:       The PHP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Language
+Group:        Web
 License:      PHP
 Version:      %{V_php}
 Release:      20070606
