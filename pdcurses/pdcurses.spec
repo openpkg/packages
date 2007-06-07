@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      Public Domain
-Version:      3.1
-Release:      20070504
+Version:      3.2
+Release:      20070607
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pdcurses/PDCurses-%{version}.tar.gz
@@ -81,7 +81,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} install -c -m 644 \
-        tools/PDCurses.man $RPM_BUILD_ROOT%{l_prefix}/man/cat1/xcurses.1
+        doc/PDCurses.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat1/xcurses.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

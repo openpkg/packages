@@ -1,24 +1,28 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-01-10 16:40:37 +0100
-+++ Makefile.in	2007-04-01 19:03:42 +0200
-@@ -52,8 +52,6 @@
+--- Makefile.in.orig	2007-06-01 10:18:45 +0200
++++ Makefile.in	2007-06-07 09:36:09 +0200
+@@ -52,11 +52,7 @@
  		$(includedir)/xcurses/curspriv.h
  	$(INSTALL) -c -m 644 $(pdcursesdir)/libXCurses.a $(libdir)/libXCurses.a
  	-$(RANLIB) $(libdir)/libXCurses.a
 -	-$(INSTALL) -c -m 755 $(pdcursesdir)/$(SHLPRE)$(SHLFILE)$(SHLPST) \
 -		$(libdir)/$(SHLPRE)$(SHLFILE)$(SHLPST)
- 	$(INSTALL) -c -m 644 $(paneldir)/libpanel.a $(libdir)/libXpanel.a
+-	ln -f -s $(libdir)/$(SHLPRE)$(SHLFILE)$(SHLPST) \
+-		$(libdir)/$(SHLPRE)Xpanel$(SHLPST)
+-	ln -f -s $(libdir)/libXCurses.a $(libdir)/libXpanel.a
++	ln -f $(libdir)/libXCurses.a $(libdir)/libXpanel.a
  	-$(RANLIB) $(libdir)/libXpanel.a
  	$(INSTALL) -c -m 755 x11/xcurses-config $(bindir)/xcurses-config
-Index: x11/Makefile.in
---- x11/Makefile.in.orig	2007-01-08 05:17:23 +0100
-+++ x11/Makefile.in	2007-04-01 19:04:37 +0200
-@@ -43,7 +43,7 @@
- LIB_DEPS        = -L$(PDCURSES_HOME)/x11 -lXCurses
- PANEL_LIB       = -L$(PDCURSES_HOME)/x11 -lpanel
  
--PDCLIBS		= $(LIBCURSES) $(LIBPANEL) @SHL_TARGETS@
-+PDCLIBS		= $(LIBCURSES) $(LIBPANEL)
+Index: x11/Makefile.in
+--- x11/Makefile.in.orig	2007-06-05 06:06:23 +0200
++++ x11/Makefile.in	2007-06-07 09:35:52 +0200
+@@ -40,7 +40,7 @@
+ 
+ LIB_DEPS        = -L$(PDCURSES_SRCDIR)/x11 -lXCurses
+ 
+-PDCLIBS		= $(LIBCURSES) @SHL_TARGETS@
++PDCLIBS		= $(LIBCURSES)
  
  DEMOS		= firework newdemo ptest rain testcurs tuidemo worm xmas
  DEMOOBJS	= firework.o newdemo.o ptest.o rain.o testcurs.o tui.o \
