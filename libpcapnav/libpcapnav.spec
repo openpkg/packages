@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      MIT-style
-Version:      0.7
-Release:      20061013
+Version:      0.8
+Release:      20070607
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libpcapnav-%{version}.tar.gz
