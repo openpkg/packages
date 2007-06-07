@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_emacs  21.4a
-%define       V_subdir 21.4
+%define       V_emacs  22.1
+%define       V_subdir 22.1
 %define       V_leim   21.4
 
 #   package information
 Name:         emacs
-Summary:      The GNU EMACS Text Editor
+Summary:      GNU Emacs Text Editor
 URL:          http://www.gnu.org/software/emacs/
 Vendor:       Richard Stallmann et al.
 Packager:     OpenPKG Foundation e.V.
@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20061016
+Release:      20070607
 
 #   package options
 %option       with_x11       no
+%option       with_gtk       no
 %option       with_xaw3d     no
 %option       with_jpeg      no
 %option       with_png       no
@@ -50,7 +51,7 @@ Release:      20061016
 %option       with_leim      no
 
 #   package option dependencies
-%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes" || "%{with_xaw3d}" == "yes"
+%if "%{with_jpeg}" == "yes" || "%{with_png}" == "yes" || "%{with_tiff}" == "yes" || "%{with_gif}" == "yes" || "%{with_xaw3d}" == "yes" || "%{with_gtk}" == "yes"
 %undefine     with_x11
 %define       with_x11       yes
 %endif
@@ -68,6 +69,10 @@ PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
+%if "%{with_gtk}" == "yes"
+BuildPreReq:  gtk2, pkgconfig
+PreReq:       gtk2
+%endif
 %if "%{with_xaw3d}" == "yes"
 BuildPreReq:  xaw3d
 PreReq:       xaw3d
@@ -93,7 +98,10 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    The popular GNU EMACS text editor.
+    The popular GNU Emacs text editor, an extensible, customizable,
+    self-documenting real-time display editor. GNU Emacs at its core
+    is powered by an interpreter for Emacs Lisp, a dialect of the Lisp
+    programming language with extensions to support text editing.
 
 %track
     prog emacs = {
@@ -114,10 +122,11 @@ AutoReqProv:  no
 %endif
     %patch -p0
     case "%{l_platform -p}" in
-        ix86-fedora4 ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
+        ix86-fedora[4-7] ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
     esac
 
 %build
+    #   configure program
 %if "%{with_xaw3d}" != "yes"
     ( echo "ac_cv_header_X11_Xaw3d_Scrollbar_h=no"
       echo "ac_cv_lib_Xaw3d_XawScrollbarSetThumb=no"
@@ -146,10 +155,17 @@ AutoReqProv:  no
         --cache-file=./config.cache \
 %endif
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
 %if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
+%if "%{with_gtk}" == "yes"
+        --with-x-toolkit=gtk \
+%else
+        --with-x-toolkit=athena \
+%endif
 %if "%{with_xaw3d}" == "yes"
         --with-toolkit-scroll-bars \
 %else
@@ -167,11 +183,12 @@ AutoReqProv:  no
 %if "%{with_gif}" == "yes"
         --with-gif \
 %endif
-        --with-x-toolkit=athena
 %else
         --with-x-toolkit=no \
         --without-x
 %endif
+
+    #   build program
     cmd="%{l_make} %{l_mflags -O}"
     if [ ".`uname -s`" = .Linux ] && %{l_shtool} path -s setarch; then
         #   work-around conflicting Exec-shield security feature
@@ -180,20 +197,25 @@ AutoReqProv:  no
     eval $cmd
 
 %install
+    #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    %{l_make} %{l_mflags} install DESTDIR="$RPM_BUILD_ROOT"
+
+    #   strip down installation files
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/emacs-%{version}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/rcs-checkin
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/[ce]tags
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/[ce]tags.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/b2m
+
+    #   rearrange and strip down info pages
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     mv $RPM_BUILD_ROOT%{l_prefix}/info $RPM_BUILD_ROOT%{l_prefix}/info.old
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/info
     mv $RPM_BUILD_ROOT%{l_prefix}/info.old/emacs* $RPM_BUILD_ROOT%{l_prefix}/info/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/info.old
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
