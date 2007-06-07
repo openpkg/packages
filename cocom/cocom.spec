@@ -32,17 +32,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL/LGPL
-Version:      0.995
-Release:      20061013
+Version:      0.996
+Release:      20070607
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cocom/cocom-%{version}.tar.gz
-Patch0:       cocom.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bison, flex, autoconf
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -60,8 +59,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     chmod a+x install-sh
+    (cd REGEX && autoconf) || exit $?
 
 %build
     CC="%{l_cc}" \
