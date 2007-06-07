@@ -25,7 +25,7 @@
 #   package information
 Name:         cftp
 Summary:      Interactive Full-Screen FTP Client
-URL:          ftp://ftp.giga.or.at/pub/nih/cftp/
+URL:          http://www.nih.at/cftp/
 Vendor:       D. Baron, T. Klausner
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        FTP
 License:      GPL
 Version:      0.12
-Release:      20070517
+Release:      20070607
 
 #   list of sources
-Source0:      ftp://ftp.giga.or.at/pub/nih/cftp/cftp-%{version}.tar.gz
+Source0:      http://www.nih.at/cftp/cftp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog cftp = {
         version   = %{version}
-        url       = ftp://ftp.giga.or.at/pub/nih/cftp/
+        url       = http://www.nih.at/cftp/
         regex     = cftp-(__VER__)\.tar\.gz
     }
 
