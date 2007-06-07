@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070307
+Release:      20070607
 
 #   package options
 %option       with_readline yes
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog socat = {
         version   = %{version}
         url       = http://www.dest-unreach.org/socat/download/
-        regex     = socat-(__VER__)\.tar\.bz2
+        regex     = socat-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.bz2
     }
 
 %prep
