@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20070606
+Release:      20070607
 
 #   package options
 %option       with_cvs2svn  no
@@ -52,8 +52,8 @@ Release:      20070606
 %option       with_ruby     no
 
 #   list of sources
-Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.gz
-Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.gz
+Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
+Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
 Source2:      ftp://ftp.openpkg.org/sources/CPY/subversion/cvs2svn-%{V_cvs2svn}.tar.gz
 Source3:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn2cvs.pl-%{V_svn2cvs}
 Source4:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_html}.html
@@ -110,7 +110,7 @@ AutoReqProv:  no
     prog subversion = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
-        regex     = subversion-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = subversion-(\d+\.\d+\.\d+)\.tar\.bz2
     }
     prog subversion:cvs2svn = {
         version   = %{V_cvs2svn}
