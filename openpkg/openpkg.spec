@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070606
+%define       V_openpkg  20070607
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -2129,7 +2129,7 @@ Provides:     OpenPKG
                 fi
                 ;;
             AIX/* )
-                if [ ! -f /etc/init.d/${name} ]; then
+                if [ ! -f /etc/rc.d/init.d/${name} ]; then
                     #   install transfer script
                     ( echo "#!/bin/sh"
                       echo "##"
@@ -2141,11 +2141,11 @@ Provides:     OpenPKG
                       echo "    start ) exec ${prefix}/etc/rc all start ;;"
                       echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
                       echo "esac"
-                    ) >/etc/init.d/${name}
-                    chmod 755 /etc/init.d/${name}
+                    ) >/etc/rc.d/init.d/${name}
+                    chmod 755 /etc/rc.d/init.d/${name}
                     #   create corresponding symbolic links
                     ( cd /etc/rc.d
-                      ln -s ../../init.d/${name} rc2.d/S99${name}
+                      ln -s ../init.d/${name} rc2.d/S99${name}
                     ) || exit $?
                 fi
                 ;;
@@ -2773,7 +2773,7 @@ Provides:     OpenPKG
                 rm -f /etc/rc1.d/K00${name} >/dev/null 2>&1
                 ;;
             AIX/* )
-                rm -f /etc/init.d/${name} >/dev/null 2>&1
+                rm -f /etc/rc.d/init.d/${name} >/dev/null 2>&1
                 rm -f /etc/rc.d/rc2.d/S99${name} >/dev/null 2>&1
                 ;;
             OSF1/V5.* )
