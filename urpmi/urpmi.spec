@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20070607
+Release:      20070608
 
 #   package options
 %option       with_wget      no
@@ -118,7 +118,7 @@ AutoReqProv:  no
     %{l_rpm2cpio} %{SOURCE rpmtools-%{V_rpmtools_rpm}.src.rpm}                    | cpio -idvmu
     %{l_bzip2} -d -c       urpmi-%{V_urpmi}.tar.bz2                               | %{l_tar} xf -
     %{l_bzip2} -d -c       URPM-%{V_urpm}.tar.bz2                                 | %{l_tar} xf -
-    %{l_bzip2} -d -c       MDV-Packdrakeng-%{V_mdv_packdrakeng}.tar.bz2           | %{l_tar} xf -
+    %{l_gzip}  -d -c       MDV-Packdrakeng-%{V_mdv_packdrakeng}.tar.gz            | %{l_tar} xf -
     %{l_gzip}  -d -c       MDV-Distribconf-%{V_mdv_distribconf}.tar.gz            | %{l_tar} xf -
     %{l_bzip2} -d -c       rpmtools-%{V_rpmtools}.tar.bz2                         | %{l_tar} xf -
     %patch -p0
@@ -136,11 +136,11 @@ AutoReqProv:  no
           urpmq urpm/cfg.pm urpm.pm
 
       #   adjust cache and hdlist paths
-       %{l_shtool} subst \
-           -e "s;/var/lib/urpmi;%{l_prefix}/var/urpmi/lib;" \
-           -e "s;/var/cache/urpmi;%{l_prefix}/var/urpmi/cache;" \
-           -e "s;/var/lib/rpm;%{l_prefix}/RPM/DB;" \
-           urpm.pm urpmi
+      %{l_shtool} subst \
+          -e "s;/var/lib/urpmi;%{l_prefix}/var/urpmi/lib;" \
+          -e "s;/var/cache/urpmi;%{l_prefix}/var/urpmi/cache;" \
+          -e "s;/var/lib/rpm;%{l_prefix}/RPM/DB;" \
+          urpm.pm urpmi
 
       #   fix superuser message (l_muid)
       %{l_shtool} subst \
