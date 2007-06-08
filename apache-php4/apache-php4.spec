@@ -52,7 +52,7 @@
 %define       V_mod_php_suhosin_p  4.4.7-0.9.6
 %define       V_mod_relocate       1.0
 %define       V_mod_roaming        1.0.2
-%define       V_mod_security       1.9.4
+%define       V_mod_security       1.9.5
 %define       V_mod_ssl            2.8.28-1.3.37
 %define       V_mod_throttle       312
 %define       V_suphp              0.6.2
@@ -68,7 +68,7 @@ Class:        PLUS
 Group:        Web
 License:      ASF
 Version:      %{V_apache}
-Release:      20070520
+Release:      20070608
 
 #   package options (Apache core related)
 %option       with_hard_server_limit    256
