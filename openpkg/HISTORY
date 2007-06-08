@@ -2,6 +2,7 @@
 2007
 ====
 
+20070608 upgrade to GNU tar 1.17
 20070608 fix tracking of gzip
 20070607 use path /etc/rc.d/init.d/ instead of non-standard /etc/init.d/ under AIX
 20070606 under MacOS X do not add -Wl,-search_paths_first if -c or -E is present on the cc command line
