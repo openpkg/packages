@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20070606
+Release:      20070608
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -119,9 +119,15 @@ AutoReqProv:  no
     #   GNU binutils strip(1) is broken on AIX,
     #   use of OS supplied /usr/bin/strip from bos.rte.bind_cmds is mandatory
     case "%{l_platform -t}" in
-        *-aix* | *-darwin )
+        *-aix* )
             rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
                   $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
+            ;;
+        *-darwin* )
+            rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
+                  $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
+            rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ar \
+                  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ar.1
             ;;
     esac
 
