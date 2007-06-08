@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070607
+%define       V_openpkg  20070608
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -196,7 +196,7 @@ Provides:     OpenPKG
     prog openpkg:gzip = {
         comment   = "rse: intentionally tracked at gnu.org, although fetched from openpkg.org because of uncompression"
         version   = %{V_gzip}
-        url       = ftp://alpha.gnu.org/gnu/gzip/
+        url       = ftp://ftp.gnu.org/gnu/gzip/
         regex     = gzip-(__VER__)\.tar(\.gz)?
     }
     prog openpkg:gzip_r = {
