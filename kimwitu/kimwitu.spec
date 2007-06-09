@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_here}
-Release:      20061013
+Release:      20070609
 
 #   list of sources
-Source0:      ftp://ftp.cs.utwente.nl/pub/src/kimwitu/kc-distr.V%{V_real}.tar.gz
+Source0:      http://fmt.cs.utwente.nl/kimwitu/ftp/kc-distr.V%{V_real}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog kimwitu = {
         version   = %{V_real}
-        url       = ftp://ftp.cs.utwente.nl/pub/src/kimwitu/
+        url       = http://fmt.cs.utwente.nl/kimwitu/ftp/
         regex     = kc-distr.V(__VER__)\.tar\.gz
     }
 
