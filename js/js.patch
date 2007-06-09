@@ -19,9 +19,9 @@ Index: JavaScript-1.03/Makefile.PL
      push @defines, "JS_C_STRINGS_ARE_UTF8" if $enable_utf8 eq 'y';
  }
  
-Index: JavaScript-SpiderMonkey-0.17/Makefile.PL
---- JavaScript-SpiderMonkey-0.17/Makefile.PL.orig	2006-07-28 11:30:08 +0200
-+++ JavaScript-SpiderMonkey-0.17/Makefile.PL	2007-02-24 17:09:41 +0100
+Index: JavaScript-SpiderMonkey-0.18/Makefile.PL
+--- JavaScript-SpiderMonkey-0.18/Makefile.PL.orig	2006-07-28 11:30:08 +0200
++++ JavaScript-SpiderMonkey-0.18/Makefile.PL	2007-02-24 17:09:41 +0100
 @@ -30,6 +30,7 @@
  );
  
@@ -38,9 +38,9 @@ Index: JavaScript-SpiderMonkey-0.17/Makefile.PL
          'Data::Dumper'  => 0,
                             }, # e.g., Module::Name => 1.1
      ($] >= 5.005 ?    ## Add these new keywords supported since 5.005
-Index: JavaScript-SpiderMonkey-0.17/SpiderMonkey.pm
---- JavaScript-SpiderMonkey-0.17/SpiderMonkey.pm.orig	2006-07-28 11:36:39 +0200
-+++ JavaScript-SpiderMonkey-0.17/SpiderMonkey.pm	2007-02-24 17:09:41 +0100
+Index: JavaScript-SpiderMonkey-0.18/SpiderMonkey.pm
+--- JavaScript-SpiderMonkey-0.18/SpiderMonkey.pm.orig	2006-07-28 11:36:39 +0200
++++ JavaScript-SpiderMonkey-0.18/SpiderMonkey.pm	2007-02-24 17:09:41 +0100
 @@ -75,7 +75,6 @@
  use strict;
  use warnings;
