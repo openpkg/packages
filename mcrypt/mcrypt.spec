@@ -32,19 +32,20 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      2.6.5
-Release:      20070219
+Version:      2.6.6
+Release:      20070609
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
+Patch0:       mcrypt.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libmcrypt >= 2.5.8, mhash, zlib
-PreReq:       libmcrypt >= 2.5.8, mhash, zlib
+BuildPreReq:  libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
+PreReq:       libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,6 +74,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc} %{l_cppflags}" \
@@ -81,6 +83,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libmcrypt-prefix=%{l_prefix} \
         --disable-nls \
         --disable-shared
@@ -88,9 +91,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
