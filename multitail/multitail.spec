@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      5.0.5
-Release:      20070608
+Release:      20070609
 
 #   list of sources
 Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog multitail = {
         version   = %{version}
         url       = http://www.vanheusden.com/multitail/download.html
-        regex     = multitail-(__VER__)\.tgz
+        regex     = multitail-(\d+\.[02468]\.\d+)\.tgz
     }
 
 %prep
