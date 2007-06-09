@@ -1,28 +1,20 @@
 Index: configs/default
---- configs/default.orig	2006-02-01 18:47:36 +0100
-+++ configs/default	2006-03-10 12:29:34 +0100
-@@ -24,8 +24,8 @@
+--- configs/default.orig	2007-04-09 16:17:58 +0200
++++ configs/default	2007-06-09 09:33:12 +0200
+@@ -23,8 +23,8 @@
  GLU_CFLAGS = 
  
  # Misc tools and flags
 -MKLIB_OPTIONS = 
-+MKLIB_OPTIONS = -static
 -MKDEP = makedepend
++MKLIB_OPTIONS = -static
 +MKDEP = @l_x11bindir@/makedepend
  MKDEP_OPTIONS = -fdepend
  MAKE = make
- 
-@@ -69,6 +69,6 @@
- GL_LIB_DEPS = $(EXTRA_LIB_PATH) -lX11 -lXext -lm -lpthread
- OSMESA_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB)
- GLU_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB) -lm
--GLUT_LIB_DEPS = -L$(LIB_DIR) -l$(GLU_LIB) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lX11 -lXmu -lXt -lXi -lm
-+GLUT_LIB_DEPS = -L$(LIB_DIR) -l$(GLU_LIB) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lX11 -lXmu -lXt -lXi -lm
- GLW_LIB_DEPS = -L$(LIB_DIR) -l$(GL_LIB) $(EXTRA_LIB_PATH) -lXt -lX11
- APP_LIB_DEPS = -L$(LIB_DIR) -l$(GLUT_LIB) -l$(GLU_LIB) -l$(GL_LIB) -lm
+ INSTALL = $(TOP)/bin/minstall
 Index: src/glut/glx/glut_event.c
---- src/glut/glx/glut_event.c.orig	Thu Jun 22 14:30:35 2006
-+++ src/glut/glx/glut_event.c	Thu Jun 22 14:33:24 2006
+--- src/glut/glx/glut_event.c.orig	2006-12-08 00:16:31 +0100
++++ src/glut/glx/glut_event.c	2007-06-09 09:33:12 +0200
 @@ -24,7 +24,7 @@
  # ifdef __sgi
  #  include <bstring.h>    /* prototype for bzero used by FD_ZERO */
