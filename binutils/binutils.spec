@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.17
-Release:      20070608
+Release:      20070609
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -116,8 +116,11 @@ AutoReqProv:  no
         includedir=$RPM_BUILD_ROOT%{l_prefix}/include/binutils \
         libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/binutils
 
-    #   GNU binutils strip(1) is broken on AIX,
-    #   use of OS supplied /usr/bin/strip from bos.rte.bind_cmds is mandatory
+    #   platform specific stripping down of installation:
+    #   o   GNU binutils strip(1) is broken on AIX, use of OS supplied
+    #       /usr/bin/strip from bos.rte.bind_cmds is mandatory.
+    #   o   GNU binutils strip(1), ar(1) and ranlib(1) do not work under
+    #       Mac OS X (aka Darwin), system versions have to be used.
     case "%{l_platform -t}" in
         *-aix* )
             rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/strip \
@@ -128,6 +131,8 @@ AutoReqProv:  no
                   $RPM_BUILD_ROOT%{l_prefix}/man/man1/strip.1
             rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ar \
                   $RPM_BUILD_ROOT%{l_prefix}/man/man1/ar.1
+            rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/ranlib \
+                  $RPM_BUILD_ROOT%{l_prefix}/man/man1/ranlib.1
             ;;
     esac
 
