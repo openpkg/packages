@@ -29,7 +29,7 @@
 
 #   package information
 Name:         microemacs
-Summary:      JASSPA MicroEmacs
+Summary:      MicroEMACS, JASSPA Distribution
 URL:          http://www.jasspa.org/
 Vendor:       Dave Conroy, Daniel M. Lawrence et al.
 Packager:     OpenPKG Foundation e.V.
