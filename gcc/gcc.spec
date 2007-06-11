@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070608
+Release:      20070611
 
 #   package options
 %option       with_cxx       yes
@@ -192,7 +192,7 @@ AutoReqProv:  no
     l_libcxxflags="-g"
     #   at least GNU as from GNU binutils supports -pipe always
     AS="%{l_tool_locate as as}"
-    "$AS" --version 2>/dev/null | grep "^GNU assembler " >/dev/null && {
+    "$AS" --version </dev/null 2>/dev/null | grep "^GNU assembler " >/dev/null && {
         l_boot_cflags="$l_boot_cflags -pipe";
         l_libcxxflags="$l_libcxxflags -pipe";
     }
