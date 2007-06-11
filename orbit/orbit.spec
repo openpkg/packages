@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        RPC
 License:      GPL
 Version:      0.5.17
-Release:      20061013
+Release:      20070611
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit/0.5/ORBit-%{version}.tar.gz

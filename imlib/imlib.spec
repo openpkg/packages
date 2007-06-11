@@ -39,11 +39,12 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20070506
+Release:      20070611
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/enlightenment/imlib2-%{V_imlib2_major}.%{V_imlib2_minor}.tar.gz
+Patch0:       imlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -91,6 +92,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         imlib2-%{V_imlib2_major}.%{V_imlib2_minor}/configure \

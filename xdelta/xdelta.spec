@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20061013
+Release:      20070611
 
 #   package options
 %option       with_v3  no

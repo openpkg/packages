@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      0.2.6
-Release:      20061013
+Release:      20070611
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
+Patch0:       audiofile.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     chmod a+x install-sh
 
 %build

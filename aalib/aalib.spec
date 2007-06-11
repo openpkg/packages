@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20061013
+Release:      20070611
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz

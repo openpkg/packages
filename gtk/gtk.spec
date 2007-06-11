@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20061016
+Release:      20070611
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
+Patch0:       gtk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gtk+-%{version}
+    %patch -p0
     %{l_prefix}/bin/config install .
 
 %build
