@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tree  1.5.1
+%define       V_pl    1
+
 #   package information
 Name:         tree
 Summary:      Filesystem Tree Listing
@@ -32,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      1.5.1
-Release:      20070110
+Version:      %{V_tree}.%{V_pl}
+Release:      20070611
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
@@ -59,7 +63,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n tree-%{V_tree}
     %patch -p0
 
 %build
