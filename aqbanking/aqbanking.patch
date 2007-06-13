@@ -1,6 +1,6 @@
-Index: aqbanking-2.2.9/src/libs/aqbanking/Makefile.in
---- aqbanking-2.2.9/src/libs/aqbanking/Makefile.in.orig	2006-01-28 00:56:18 +0100
-+++ aqbanking-2.2.9/src/libs/aqbanking/Makefile.in	2006-01-28 09:50:06 +0100
+Index: aqbanking-2.3.0/src/libs/aqbanking/Makefile.in
+--- aqbanking-2.3.0/src/libs/aqbanking/Makefile.in.orig	2006-01-28 00:56:18 +0100
++++ aqbanking-2.3.0/src/libs/aqbanking/Makefile.in	2006-01-28 09:50:06 +0100
 @@ -525,7 +525,7 @@
   wcb.c\
   msgengine.c
@@ -19,9 +19,9 @@ Index: aqbanking-2.2.9/src/libs/aqbanking/Makefile.in
  TESTS = testlib
  all: all-recursive
  
-Index: aqbanking-2.2.9/src/plugins/bankinfo/generic/Makefile.in
---- aqbanking-2.2.9/src/plugins/bankinfo/generic/Makefile.in.orig	2006-01-28 00:56:42 +0100
-+++ aqbanking-2.2.9/src/plugins/bankinfo/generic/Makefile.in	2006-01-28 09:49:40 +0100
+Index: aqbanking-2.3.0/src/plugins/bankinfo/generic/Makefile.in
+--- aqbanking-2.3.0/src/plugins/bankinfo/generic/Makefile.in.orig	2006-01-28 00:56:42 +0100
++++ aqbanking-2.3.0/src/plugins/bankinfo/generic/Makefile.in	2006-01-28 09:49:40 +0100
 @@ -476,7 +476,7 @@
  libbankinfo_la_SOURCES = \
   generic.c
