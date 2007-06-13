@@ -1,6 +1,6 @@
-Index: URPM-1.63/Makefile.PL
---- URPM-1.63/Makefile.PL.orig	2007-03-01 18:42:53 +0100
-+++ URPM-1.63/Makefile.PL	2007-03-02 07:56:34 +0100
+Index: URPM-1.64/Makefile.PL
+--- URPM-1.64/Makefile.PL.orig	2007-03-01 18:42:53 +0100
++++ URPM-1.64/Makefile.PL	2007-03-02 07:56:34 +0100
 @@ -1,55 +1,7 @@
  use strict;
  use ExtUtils::MakeMaker;
@@ -69,9 +69,9 @@ Index: URPM-1.63/Makefile.PL
      dist	=> { COMPRESS => "bzip2", SUFFIX => ".bz2" },
      realclean	=> { FILES => "t/RPMS/noarch/*" },
  );
-Index: URPM-1.63/URPM.xs
---- URPM-1.63/URPM.xs.orig	2007-03-01 17:17:05 +0100
-+++ URPM-1.63/URPM.xs	2007-03-02 07:51:55 +0100
+Index: URPM-1.64/URPM.xs
+--- URPM-1.64/URPM.xs.orig	2007-03-01 17:17:05 +0100
++++ URPM-1.64/URPM.xs	2007-03-02 07:51:55 +0100
 @@ -22,7 +22,7 @@
  #include <fcntl.h>
  #include <unistd.h>
