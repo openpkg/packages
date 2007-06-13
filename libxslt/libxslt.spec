@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      1.1.20
-Release:      20070117
+Version:      1.1.21
+Release:      20070613
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
