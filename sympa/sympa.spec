@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      5.3.1
-Release:      20070604
+Version:      5.3.2
+Release:      20070614
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz
