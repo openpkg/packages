@@ -22,11 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_rpm_class  4.4.x
-%define       V_rpm        4.4.9
-%define       V_popt       1.10.9
-
 #   package information
 Name:         popt
 Summary:      Option Parsing Library
@@ -37,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
-Version:      %{V_popt}
-Release:      20070603
+Version:      1.11
+Release:      20070614
 
 #   list of sources
-Source0:      http://rpm5.org/files/rpm/rpm-%{V_rpm_class}/rpm-%{V_rpm}.tar.gz
+Source0:      http://rpm5.org/files/popt/popt-%{version}.tar.gz
 Source1:      popt.pc
 Patch0:       popt.patch
 
@@ -61,19 +56,14 @@ AutoReqProv:  no
     functions for parsing strings into argv[] style arrays, etc.
 
 %track
-    prog popt:rpm = {
-        version   = %{V_rpm}
-        url       = ftp://jbj.org/pub/rpm-%{V_rpm_class}/
-        regex     = rpm-(__VER__)\.tar\.gz
-    }
-    prog popt:popt = {
-        version   = %{V_popt}
-        url       = http://rpm5.org/files/rpm/rpm-%{V_rpm_class}/
+    prog popt = {
+        version   = %{version}
+        url       = http://rpm5.org/files/popt/
         regex     = popt-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n rpm-%{V_rpm}/popt
+    %setup -q
     %patch -p0
 
 %build
