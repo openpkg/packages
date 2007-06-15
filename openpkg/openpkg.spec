@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070608
+%define       V_openpkg  20070615
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -827,9 +827,14 @@ Provides:     OpenPKG
       case $plid in
           SunOS/* ) opts="-lnsl -lsocket" ;;
       esac
+      case `sh $shtool platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"` in
+          amd64-*          ) opts="$opts -fPIC" ;;
+          ia64-*           ) opts="$opts -fPIC" ;;
+          sparc64-freebsd* ) opts="$opts -fPIC" ;;
+      esac
       CC="${l_cc}" \
       PERL="${l_perl}" \
-      $l_perl ./Configure cc \
+      ./config \
           --prefix=%{l_prefix} \
           no-asm no-shared no-dso \
           no-zlib no-idea no-threads no-krb5 no-hw \
