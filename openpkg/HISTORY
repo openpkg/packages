@@ -2,6 +2,7 @@
 2007
 ====
 
+20070616 teach OpenSSL config to identify cc being a disguised gcc (pass -gcc to Configure but run cc)
 20070614 synchronize 64bit -fPIC option and ./config usage from "openssl" package
 20070608 upgrade to GNU tar 1.17
 20070608 fix tracking of gzip
