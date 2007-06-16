@@ -51,11 +51,11 @@ URL:          http://www.gnu.org/software/ncurses/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20070613
+Release:      20070616
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -80,7 +80,7 @@ Patch100:     ncurses.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, sharutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no

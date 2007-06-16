@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20070517
+Release:      20070616
 
 #   package options
 %option       with_x11        no
@@ -60,8 +60,8 @@ Patch2:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.002
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, ncurses
+PreReq:       OpenPKG, openpkg >= 20060823, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
@@ -118,14 +118,6 @@ AutoReqProv:  no
         %{l_patch} -p0 -E -t -s >/dev/null 2>&1 || true
         i=`expr $i + 1`
     done
-
-    #   reorder the terminal library search to make sure our ncurses is
-    #   not picked up too easily (because we do not want an explicit
-    #   dependency to it because of vim:CORE vs. ncurses:BASE).
-    %{l_shtool} subst \
-        -e 's;ncurses termlib termcap curses;termlib termcap ncurses curses;' \
-        -e 's;\(.*TCL_DEFS=.*sed -e \)\(.\)\(.*\);\1\2/^[^-]/d\2 \2\3;' \
-        vim%{V_vs}/src/auto/configure
 
     #   adjust introduction text for OpenPKG branding
     %{l_shtool} subst \
