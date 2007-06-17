@@ -24,8 +24,8 @@
 
 #   package versions
 %define       V_major    3.41
-%define       V_minor    20
-%define       V_revision 2
+%define       V_minor    22
+%define       V_revision 3
 
 #   package information
 Name:         httrack
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070315
+Release:      20070617
 
 #   list of sources
 Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz
