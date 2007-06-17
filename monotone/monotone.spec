@@ -33,12 +33,13 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.35
-Release:      20070508
+Release:      20070617
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.gz
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
+Patch0:       monotone.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure program

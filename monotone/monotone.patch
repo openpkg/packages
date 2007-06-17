@@ -1,0 +1,12 @@
+https://savannah.nongnu.org/bugs/?19984
+Index: numeric_vocab.hh
+--- numeric_vocab.hh.orig	2007-05-07 16:13:44 +0200
++++ numeric_vocab.hh	2007-06-17 22:50:06 +0200
+@@ -12,6 +12,7 @@
+ 
+ #include <cstddef>
+ #include <limits>
++#include <climits>
+ 
+ #include "mt-stdint.h"
+ #include <boost/static_assert.hpp>
