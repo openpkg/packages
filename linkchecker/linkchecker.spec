@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
-Version:      4.6
-Release:      20061216
+Version:      4.7
+Release:      20070617
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{version}.tar.gz
