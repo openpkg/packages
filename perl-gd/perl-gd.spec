@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061013
+Release:      20070617
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/GD/GD-%{V_gd}.tar.gz
@@ -65,8 +65,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  gd >= 2.0.7
-PreReq:       gd >= 2.0.7
+BuildPreReq:  gd >= 2.0.33
+PreReq:       gd >= 2.0.33
 AutoReq:      no
 AutoReqProv:  no
 
@@ -160,7 +160,7 @@ AutoReqProv:  no
           -e 's/\(@LIBPATH = qw(\).*\();\)/\1\2/' \
           Makefile.PL
       %{l_prefix}/bin/perl-openpkg \
-          -A '-options       GIF,PNG,JPEG,FT' \
+          -A '-options       GIF,ANIMGIF,PNG,JPEG,FT' \
           -A '-lib_gd_path   %{l_prefix}' \
           -A '-lib_png_path  %{l_prefix}' \
           -A '-lib_zlib_path %{l_prefix}' \
