@@ -1,14 +1,19 @@
-Index: tools/build/v1/boost-base.jam
---- tools/build/v1/boost-base.jam.orig	2005-07-30 17:55:37 +0200
-+++ tools/build/v1/boost-base.jam	2005-08-13 10:22:58 +0200
-@@ -2692,10 +2692,8 @@
-         version-tag = $(version-tag:J="_") ;
-     }
+Index: Jamfile.v2
+--- Jamfile.v2.orig	2007-05-11 05:40:34 +0200
++++ Jamfile.v2	2007-06-17 12:43:12 +0200
+@@ -112,12 +112,12 @@
+     default-build =
+         debug release
+         <threading>single <threading>multi
+-        <link>shared <link>static
++        <link>static
+         ;
      
--    tags += $(toolset-tag:J=) ;
-     tags += $(thread-tag:J=) ;
-     tags += $(runtime-tag:J=) ;
--    tags += $(version-tag) ;
-     
-     if $(tags)
+     if [ os.name ] = NT
      {
+-        default-build += <runtime-link>shared <runtime-link>static ;
++        default-build += <runtime-link>static ;
+     }
+ }
+ else
+

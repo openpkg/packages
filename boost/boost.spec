@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.33.1
-%define       V_dist       1_33_1
+%define       V_openpkg    1.34.0
+%define       V_dist       1_34_0
 
 #   package information
 Name:         boost
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20061013
+Release:      20070617
 
 #   package options
 %option       with_debug     yes
@@ -82,25 +82,16 @@ AutoReqProv:  no
     rm -rf \
         libs/python \
         boost/python* \
-        tools/build/v1/python.jam
-
-    #   accommodate platforms missing wide character support
-    case "%{l_platform -t}" in
-        *-freebsd4* )
-            %{l_shtool} subst \
-                -e 's;.*<lib>boost_wserialization.*;;' \
-                libs/serialization/build/Jamfile
-            ;;
-    esac
+        tools/build/v2/tools/python.jam
 
 %build
     #   bootstrap bjam(1), the boost build system
-    ( cd tools/build/jam_src
+    ( cd tools/jam/src
       ./build.sh gcc
     ) || exit $?
 
     #   create build subdirectory, prepare to build
-    ln -s tools/build/jam_src/bin.*/bjam bjam
+    ln -s tools/jam/src/bin.*/bjam bjam
     mkdir obj
 
     #   configure build options for bjam(1) -sBUILD parameter
@@ -118,12 +109,11 @@ AutoReqProv:  no
 %endif
 
     #   build all libraries
-    ./bjam --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts" stage
+    ./bjam --toolset=gcc --layout=system --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts" stage
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ./bjam --prefix=$RPM_BUILD_ROOT%{l_prefix} install
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/boost-*/boost $RPM_BUILD_ROOT%{l_prefix}/include
+    ./bjam --toolset=gcc --layout=system --prefix=$RPM_BUILD_ROOT%{l_prefix} install
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
     find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
         -name "*.so" -print -o \
@@ -132,7 +122,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
-        tools/build/jam_src/bin.*/bjam \
+        tools/jam/src/bin.*/bjam \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
