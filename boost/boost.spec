@@ -37,12 +37,14 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20070617
+Release:      20070618
 
 #   package options
 %option       with_debug     yes
 %option       with_optimize  yes
 %option       with_threads   yes
+%option       with_zlib      yes
+%option       with_bzip2     yes
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
@@ -53,6 +55,14 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_zlib}" == "yes"
+BuildPreReq:  zlib
+PreReq:       zlib
+%endif
+%if "%{with_bzip2}" == "yes"
+BuildPreReq:  bzip2
+PreReq:       bzip2
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -91,8 +101,8 @@ AutoReqProv:  no
     ) || exit $?
 
     #   create build subdirectory, prepare to build
-    ln -s tools/jam/src/bin.*/bjam bjam
-    mkdir obj
+    ln -sf tools/jam/src/bin.*/bjam bjam
+    %{l_shtool} mkdir -p obj
 
     #   configure build options for bjam(1) -sBUILD parameter
     debugopts="release"
@@ -109,11 +119,33 @@ AutoReqProv:  no
 %endif
 
     #   build all libraries
-    ./bjam --toolset=gcc --layout=system --builddir=obj -sBUILD="$debugopts $optimizeopts $threadopts" stage
+    ./bjam --toolset=gcc --layout=system --builddir=obj "-sBUILD=$debugopts $optimizeopts $threadopts" \
+%if "%{with_zlib}" == "yes"
+        "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
+%else
+        "-sNOZLIB=1" \
+%endif
+%if "%{with_bzip2}" == "yes"
+        "-sNO_COMPRESSION=0" "-sBZIP2_INCLUDE=%{l_prefix}/include" "-sBZIP2_LIBPATH=%{l_prefix}/lib" \
+%else
+        "-sNOBZIP2=1" \
+%endif
+        stage
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ./bjam --toolset=gcc --layout=system --prefix=$RPM_BUILD_ROOT%{l_prefix} install
+    ./bjam --toolset=gcc --layout=system --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+%if "%{with_zlib}" == "yes"
+        "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
+%else
+        "-sNOZLIB=1" \
+%endif
+%if "%{with_bzip2}" == "yes"
+        "-sNO_COMPRESSION=0" "-sBZIP2_INCLUDE=%{l_prefix}/include" "-sBZIP2_LIBPATH=%{l_prefix}/lib" \
+%else
+        "-sNOBZIP2=1" \
+%endif
+        install
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
     find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
         -name "*.so" -print -o \
