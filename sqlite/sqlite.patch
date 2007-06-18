@@ -1,8 +1,8 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-04-06 14:44:37 +0200
-+++ Makefile.in	2007-06-03 11:35:12 +0200
+--- Makefile.in.orig	2007-06-14 22:54:38 +0200
++++ Makefile.in	2007-06-18 19:20:18 +0200
 @@ -130,6 +130,12 @@
-          vdbe.lo vdbeapi.lo vdbeaux.lo vdbefifo.lo vdbemem.lo \
+          vdbe.lo vdbeapi.lo vdbeaux.lo vdbeblob.lo vdbefifo.lo vdbemem.lo \
           where.lo utf.lo legacy.lo vtab.lo
  
 +# FTS1 support
@@ -14,7 +14,7 @@ Index: Makefile.in
  # All of the source code files.
  #
  SRC = \
-@@ -399,7 +405,7 @@
+@@ -409,7 +415,7 @@
  	cp $(TOP)/src/parse.y .
  	./lemon$(BEXE) $(OPTS) parse.y
  	mv parse.h parse.h.temp
@@ -23,7 +23,7 @@ Index: Makefile.in
  
  pragma.lo:	$(TOP)/src/pragma.c $(HDR)
  	$(LTCOMPILE) -c $(TOP)/src/pragma.c
-@@ -485,6 +491,14 @@
+@@ -498,6 +504,14 @@
  		-o testfixture $(TESTSRC) $(TOP)/src/tclsqlite.c \
  		libsqlite3.la $(LIBTCL)
  
@@ -39,8 +39,8 @@ Index: Makefile.in
  fulltest:	testfixture$(TEXE) sqlite3$(TEXE)
  	./testfixture $(TOP)/test/all.test
 Index: ext/fts1/fts1.c
---- ext/fts1/fts1.c.orig	2007-04-12 23:24:09 +0200
-+++ ext/fts1/fts1.c	2007-06-03 11:34:54 +0200
+--- ext/fts1/fts1.c.orig	2007-06-12 14:18:00 +0200
++++ ext/fts1/fts1.c	2007-06-18 19:20:18 +0200
 @@ -19,11 +19,7 @@
  #endif
  
@@ -54,8 +54,8 @@ Index: ext/fts1/fts1.c
  #include <string.h>
  #include <ctype.h>
 Index: ext/fts1/fts1_porter.c
---- ext/fts1/fts1_porter.c.orig	2007-03-16 19:30:54 +0100
-+++ ext/fts1/fts1_porter.c	2007-06-03 11:34:54 +0200
+--- ext/fts1/fts1_porter.c.orig	2007-06-12 14:18:00 +0200
++++ ext/fts1/fts1_porter.c	2007-06-18 19:20:18 +0200
 @@ -26,11 +26,7 @@
  
  
@@ -69,8 +69,8 @@ Index: ext/fts1/fts1_porter.c
  #include <string.h>
  #include <ctype.h>
 Index: ext/fts1/fts1_tokenizer1.c
---- ext/fts1/fts1_tokenizer1.c.orig	2007-03-16 19:30:54 +0100
-+++ ext/fts1/fts1_tokenizer1.c	2007-06-03 11:34:54 +0200
+--- ext/fts1/fts1_tokenizer1.c.orig	2007-06-12 14:18:00 +0200
++++ ext/fts1/fts1_tokenizer1.c	2007-06-18 19:20:18 +0200
 @@ -18,11 +18,7 @@
  
  
@@ -85,17 +85,17 @@ Index: ext/fts1/fts1_tokenizer1.c
  #include <ctype.h>
 Index: sqlite3.pc.in
 --- sqlite3.pc.in.orig	2004-07-19 06:25:47 +0200
-+++ sqlite3.pc.in	2007-06-03 11:34:54 +0200
++++ sqlite3.pc.in	2007-06-18 19:20:18 +0200
 @@ -8,5 +8,5 @@
  Name: SQLite
  Description: SQL database engine
  Version: @VERSION@
 -Libs: -L${libdir} -lsqlite3
-+Libs: -L${libdir} -lsqlite3 @TARGET_LIBS@
++Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
 Index: sqliteodbc-0.74/Makefile.in
 --- sqliteodbc-0.74/Makefile.in.orig	2007-02-04 12:23:36 +0100
-+++ sqliteodbc-0.74/Makefile.in	2007-06-03 11:34:54 +0200
++++ sqliteodbc-0.74/Makefile.in	2007-06-18 19:20:18 +0200
 @@ -6,7 +6,7 @@
  CC =		@CC@
  INSTALL =	@INSTALL@

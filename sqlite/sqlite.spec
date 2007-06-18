@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.3.17
+%define       V_sqlite   3.4.0
 %define       V_odbc     0.74
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070603
+Release:      20070618
 
 #   package options
 %option       with_utf8            no
@@ -110,7 +110,7 @@ AutoReqProv:  no
 %endif
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"
-    LIBS=""
+    LIBS="-lm"
     export CC
     export CPPFLAGS
     export CFLAGS
