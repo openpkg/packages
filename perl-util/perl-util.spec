@@ -79,7 +79,7 @@
 %define       V_regexp_parser            0.20
 %define       V_regexp_shellish          0.93
 %define       V_regexp_assemble          0.31
-%define       V_regexp_wildcards         0.02
+%define       V_regexp_wildcards         0.03
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
 %define       V_path_class               0.16
@@ -106,7 +106,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070617
+Release:      20070618
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
