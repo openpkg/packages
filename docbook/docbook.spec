@@ -26,7 +26,7 @@
 %define       V_dtd_sgml       4.2
 %define       V_dtd_sgml_old   4.1
 %define       V_dtd_sgml_old_n 41
-%define       V_dtd_xml_new    4.3
+%define       V_dtd_xml_new    4.5
 %define       V_dtd_xml        4.2
 %define       V_dtd_xml_old    4.1.2
 %define       V_dtd_xml_old_n  412
@@ -44,8 +44,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      BSD
-Version:      4.2
-Release:      20070124
+Version:      %{V_dtd_xml_new}
+Release:      20070619
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -84,8 +84,8 @@ AutoReqProv:  no
         regex     = docbook-dsssl-(__VER__)\.tar\.gz
     }
     prog docbook:docbook-sgml = {
-        version   = %{version}
-        url       = http://www.oasis-open.org/docbook/sgml/4.2/
+        version   = %{V_dtd_sgml}
+        url       = http://docbook.org/sgml/4.2/
         regex     = docbook-(__VER__)\.zip
     }
     prog docbook:docbook-simple = {
@@ -95,7 +95,7 @@ AutoReqProv:  no
     }
     prog docbook:docbook-xml = {
         version   = %{version}
-        url       = http://www.oasis-open.org/docbook/xml/4.2/
+        url       = http://docbook.org/xml/4.5/
         regex     = docbook-xml-(__VER__)\.zip
     }
     prog docbook:docbook-xsl = {
