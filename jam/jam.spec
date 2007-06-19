@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_perforce  2.5
+%define       V_boost     2.0-m11
+
 #   package information
 Name:         jam
 Summary:      Perforce Jam
@@ -32,16 +36,18 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      Freely distributable
-Version:      2.5
+Version:      %{V_perforce}
 Release:      20070619
 
 #   list of sources
-Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
+Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{V_perforce}.tar
+Source1:      http://switch.dl.sourceforge.net/boost/boost-build-%{V_boost}.tar.bz2
+Patch0:       jam.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -55,28 +61,52 @@ AutoReqProv:  no
     header file dependencies and object files both automatically and
     on-the-fly.
 
+    This OpenPKG package contains both the original Jam from Perforce
+    (jam) and the enhanced Jam from the Boost Build system (bjam).
+
 %track
-    prog jam = {
-        version   = %{version}
+    prog jam:jam = {
+        version   = %{V_perforce}
         url       = ftp://ftp.perforce.com/pub/jam/
         regex     = jam-(__VER__)\.tar
     }
+    prog jam:bjam = {
+        version   = %{V_boost}
+        url       = http://www.boost.org/tools/build/v2/index.html
+        regex     = boost-build-(__VER__)\.tar\.bz2
+    }
 
 %prep
-    %setup -q
-    %{l_shtool} subst \
-        -e 's;^\(CC[ 	]*=\).*$;\1 %{l_cc};' \
-        -e 's;^\(CFLAGS[ 	]*=\).*$;\1 %{l_cflags} -O0;' \
-        Makefile
+    %setup -q -c
+    %setup -q -T -D -a 1
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O}
+    ( cd jam-%{V_perforce}
+      %{l_shtool} subst \
+          -e 's;^\(CC[ 	]*=\).*$;\1 %{l_cc};' \
+          -e 's;^\(CFLAGS[ 	]*=\).*$;\1 %{l_cflags} -O0;' \
+          Makefile
+      %{l_make} %{l_mflags}
+    ) || exit $?
+    ( cd boost-build/jam_src
+      sh ./build.sh
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    BINDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" ./jam0 install
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_shtool} mkdir -f -p 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/share/jam/bjam
+    %{l_shtool} install -c -s -m 755 \
+        jam-%{V_perforce}/bin.*/jam $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -s -m 755 \
+        boost-build/jam_src/bin.*/bjam $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        boost-build/doc/html/jam/*.html $RPM_BUILD_ROOT%{l_prefix}/share/jam/bjam/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/jam/bjam/*'
 
 %files -f files
 
