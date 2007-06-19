@@ -35,13 +35,13 @@
 %define       V_cgi_lite                              2.02
 %define       V_cgi_panel                             0.97
 %define       V_cgi_application                       4.06
-%define       V_cgi_application_plugin_autorunmode    0.11
+%define       V_cgi_application_plugin_autorunmode    0.15
 %define       V_cgi_application_plugin_forward        1.06
-%define       V_cgi_application_plugin_anytemplate    0.15
-%define       V_cgi_application_plugin_config_context 0.16
-%define       V_cgi_application_plugin_dbh            3.00
-%define       V_cgi_application_plugin_session        0.09
-%define       V_cgi_application_plugin_stream         2.05
+%define       V_cgi_application_plugin_anytemplate    0.17
+%define       V_cgi_application_plugin_config_context 0.18
+%define       V_cgi_application_plugin_dbh            4.00
+%define       V_cgi_application_plugin_session        1.02
+%define       V_cgi_application_plugin_stream         2.06
 %define       V_cgi_formbuilder                       3.0302
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.27
@@ -96,7 +96,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070604
+Release:      20070619
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -231,6 +231,41 @@ AutoReqProv:  no
         version   = %{V_cgi_application}
         url       = http://www.cpan.org/modules/by-module/CGI/
         regex     = CGI-Application-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-AutoRunmode = {
+        version   = %{V_cgi_application_plugin_autorunmode}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-AutoRunmode-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-Forward = {
+        version   = %{V_cgi_application_plugin_forward}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-Forward-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-AnyTemplate = {
+        version   = %{V_cgi_application_plugin_anytemplate}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-AnyTemplate-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-Config-Context = {
+        version   = %{V_cgi_application_plugin_config_context}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-Config-Context-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-DBH = {
+        version   = %{V_cgi_application_plugin_dbh}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-DBH-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-Session = {
+        version   = %{V_cgi_application_plugin_session}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-Session-(__VER__)\.tar\.gz
+    }
+    prog perl-www:CGI-Application-Plugin-Stream = {
+        version   = %{V_cgi_application_plugin_stream}
+        url       = http://www.cpan.org/modules/by-module/CGI/
+        regex     = CGI-Application-Plugin-Stream-(__VER__)\.tar\.gz
     }
     prog perl-www:CGI-Auth = {
         version   = %{V_cgi_auth}
