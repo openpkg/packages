@@ -468,6 +468,8 @@ AutoReqProv:  no
         regex     = WWW-Search-Yahoo-(__VER__)\.tar\.gz
     }
     prog perl-www:WWW-Search-Lycos = {
+        disabled
+        comment   = "rse: removed from CPAN (successor is WWWW::Scraper::Lycos?)"
         version   = %{V_www_search_lycos}
         url       = http://www.cpan.org/modules/by-module/WWW/
         regex     = WWW-Search-Lycos-(__VER__)\.tar\.gz
