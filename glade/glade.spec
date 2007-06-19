@@ -25,7 +25,7 @@
 #   package version
 %define       V_major 3
 %define       V_minor 3
-%define       V_micro 0
+%define       V_micro 1
 
 #   package information
 Name:         glade
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20070605
+Release:      20070619
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glade%{V_major}/%{V_major}.%{V_minor}/glade%{V_major}-%{version}.tar.bz2
