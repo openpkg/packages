@@ -222,25 +222,25 @@ AutoReqProv:  no
             -p "ISO 8879:1986" \
             -s "ISO 8879:1986//ENTITIES" \
             -i iso8879-sgml \
-            -p "-//OASIS//DTD DocBook XML V4.1" \
-            -p "-//OASIS//ENTITIES DocBook XML V4.1" \
-            -S "http://www.oasis-open.org/docbook/xml/4.1" \
-            -U "http://www.oasis-open.org/docbook/xml/4.1" \
+            -p "-//OASIS//DTD DocBook XML V4.2" \
+            -p "-//OASIS//ENTITIES DocBook XML V4.2" \
+            -S "http://www.oasis-open.org/docbook/xml/4.2" \
+            -U "http://www.oasis-open.org/docbook/xml/4.2" \
             -x \
             -i docbook-dtd-xml-old \
-            -p "-//OASIS//ELEMENTS DocBook XML Information Pool V4.2" \
-            -p "-//OASIS//DTD DocBook XML V4.2" \
-            -p "-//OASIS//ENTITIES DocBook XML Character Entities V4.2" \
-            -p "-//OASIS//ENTITIES DocBook XML Notations V4.2" \
-            -p "-//OASIS//ENTITIES DocBook XML Additional General Entities V4.2" \
-            -p "-//OASIS//ENTITIES DocBook XML Document Hierarchy V4.2" \
+            -p "-//OASIS//ELEMENTS DocBook XML Information Pool V4.5" \
+            -p "-//OASIS//DTD DocBook XML V4.5" \
+            -p "-//OASIS//ENTITIES DocBook XML Character Entities V4.5" \
+            -p "-//OASIS//ENTITIES DocBook XML Notations V4.5" \
+            -p "-//OASIS//ENTITIES DocBook XML Additional General Entities V4.5" \
+            -p "-//OASIS//ENTITIES DocBook XML Document Hierarchy V4.5" \
             -p "-//OASIS//DTD XML Exchange Table Model 19990315" \
-            -p "-//OASIS//DTD DocBook XML CALS Table Model V4.2" \
+            -p "-//OASIS//DTD DocBook XML CALS Table Model V4.5" \
             -p "-//OASIS//ENTITIES DocBook XML" \
             -p "-//OASIS//DTD DocBook XML" \
-            -S "http://www.oasis-open.org/docbook/xml/4.2" \
+            -S "http://www.oasis-open.org/docbook/xml/4.5" \
             -S "http://www.oasis-open.org/docbook/" \
-            -U "http://www.oasis-open.org/docbook/xml/4.2" \
+            -U "http://www.oasis-open.org/docbook/xml/4.5" \
             -U "http://www.oasis-open.org/docbook/" \
             -i docbook-dtd-xml \
             -p "-//OASIS//DTD Simplified DocBook XML V1.0" \
