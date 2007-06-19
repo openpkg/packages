@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: hard-coded -pthread might be not portable enough
-
 #   package information
 Name:         dbus
 Summary:      Message Bus System
@@ -34,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
-Version:      1.1.0
-Release:      20070526
+Version:      1.1.1
+Release:      20070619
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
