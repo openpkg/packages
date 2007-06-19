@@ -34,7 +34,7 @@
 %define       V_dbix_simple                     1.30
 %define       V_dbix_wrapper                    0.24
 %define       V_dbix_contextualfetch            1.03
-%define       V_ima_dbi                         0.34
+%define       V_ima_dbi                         0.35
 %define       V_class_dbi                       3.0.3
 %define       V_class_dbi_plugin                0.03
 %define       V_class_dbi_plugin_type           0.02
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070502
+Release:      20070619
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -66,7 +66,7 @@ Source5:      http://www.cpan.org/modules/by-module/DBIx/DBIx-AnyDBD-%{V_dbix_an
 Source6:      http://www.cpan.org/modules/by-module/DBIx/DBIx-SQLEngine-%{V_dbix_sqlengine}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBIx/DBIx-Simple-%{V_dbix_simple}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/DBIx/DBIx-ContextualFetch-%{V_dbix_contextualfetch}.tar.gz
-Source9:      http://www.cpan.org/modules/by-authors/id/T/TM/TMTM/Ima-DBI-%{V_ima_dbi}.tar.gz
+Source9:      http://www.cpan.org/modules/by-authors/id/P/PE/PERRIN/Ima-DBI-%{V_ima_dbi}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Class/Class-DBI-%{V_class_dbi}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-%{V_class_dbi_plugin}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-Type-%{V_class_dbi_plugin_type}.tar.gz
@@ -160,7 +160,7 @@ AutoReqProv:  no
     }
     prog perl-dbix:Ima-DBI = {
         version   = %{V_ima_dbi}
-        url       = http://www.cpan.org/modules/by-authors/id/T/TM/TMTM/
+        url       = http://www.cpan.org/modules/by-authors/id/P/PE/PERRIN/
         regex     = Ima-DBI-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Class-DBI = {
