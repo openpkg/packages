@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Building
 License:      Freely distributable
 Version:      2.5
-Release:      20061013
+Release:      20070619
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{version}.tar
@@ -66,7 +66,7 @@ AutoReqProv:  no
     %setup -q
     %{l_shtool} subst \
         -e 's;^\(CC[ 	]*=\).*$;\1 %{l_cc};' \
-        -e 's;^\(CFLAGS[ 	]*=\).*$;\1 %{l_cflags -O};' \
+        -e 's;^\(CFLAGS[ 	]*=\).*$;\1 %{l_cflags} -O0;' \
         Makefile
 
 %build
