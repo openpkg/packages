@@ -31,7 +31,7 @@
 %define       V_sql_builder     0.033
 %define       V_sql_interpolate 0.33
 %define       V_dbd_mock        1.34
-%define       V_dbd_anydata     0.08
+%define       V_dbd_anydata     0.09
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
 %define       V_dbd_sqlite      1.13
