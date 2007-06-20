@@ -120,3 +120,30 @@ Index: sqliteodbc-0.74/Makefile.in
  
  uninstall-3:
  		$(LIBTOOL) --mode=uninstall \
+Index: src/shell.c
+--- src/shell.c	4 May 2007 13:15:56 -0000	1.162
++++ src/shell.c	20 Jun 2007 12:43:54 -0000
+@@ -1753,6 +1753,7 @@
+   char *home_dir = NULL;
+   const char *sqliterc = sqliterc_override;
+   char *zBuf = 0;
++  int n;
+   FILE *in = NULL;
+ 
+   if (sqliterc == NULL) {
+@@ -1761,12 +1762,13 @@
+       fprintf(stderr,"%s: cannot locate your home directory!\n", Argv0);
+       return;
+     }
+-    zBuf = malloc(strlen(home_dir) + 15);
++    n = strlen(home_dir) + 15;
++    zBuf = malloc(n);
+     if( zBuf==0 ){
+       fprintf(stderr,"%s: out of memory!\n", Argv0);
+       exit(1);
+     }
+-    sqlite3_snprintf(sizeof(zBuf), zBuf,"%s/.sqliterc",home_dir);
++    sqlite3_snprintf(n, zBuf,"%s/.sqliterc",home_dir);
+     free(home_dir);
+     sqliterc = (const char*)zBuf;
+   }
