@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20070609
+Release:      20070620
 
 #   package options
 %option       with_docs  no
@@ -69,7 +69,7 @@ AutoReqProv:  no
     prog ant:junit = {
         version   = %{V_junit}
         url       = http://prdownloads.sourceforge.net/junit/
-        regex     = junit(\d+\.\d+)\.zip
+        regex     = junit(\d+\.\d+(?:\.\d+)?)\.zip
     }
 
 %prep
