@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20070301
-%define       V_opkg 20070301
-%define       V_name BlameBaltar
+%define       V_dist 20070428
+%define       V_opkg 20070428
+%define       V_name BlameSpamConf
 
 #   package information
 Name:         crm114
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070422
+Release:      20070620
 
 #   list of sources
-Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.no-TRE.src.tar.gz
+Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
 Patch0:       crm114.patch
 
 #   build information
@@ -67,12 +67,12 @@ AutoReqProv:  no
 %track
     prog crm114 = {
         version   = %{V_dist}-%{V_name}
-        url       = http://crm114.sourceforge.net/wiki/doku.php?id=download
-        regex     = crm114-(__VER__([-\.][^.]+)?)\.no-TRE\.src\.tar\.gz
+        url       = http://crm114.sourceforge.net/tarballs/
+        regex     = crm114-(__VER__([-\.][^.]+)?)\.src\.tar\.gz
     }
 
 %prep
-    %setup -q -n crm114-%{V_dist}-%{V_name}.no-TRE.src
+    %setup -q -n crm114-%{V_dist}-%{V_name}.src
     %patch -p0
 
 %build
