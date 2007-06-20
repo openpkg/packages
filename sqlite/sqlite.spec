@@ -45,6 +45,7 @@ Release:      20070620
 %option       with_readline        no
 %option       with_threads         no
 %option       with_fts1            no
+%option       with_fts2            no
 %option       with_odbc            no
 
 #   list of sources
@@ -144,6 +145,9 @@ AutoReqProv:  no
     MFLAGS=""
 %if "%{with_fts1}" == "yes"
     MFLAGS="$MFLAGS FTS1=1"
+%endif
+%if "%{with_fts2}" == "yes"
+    MFLAGS="$MFLAGS FTS2=1"
 %endif
     %{l_make} %{l_mflags -O} $MFLAGS
 
