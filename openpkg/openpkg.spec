@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070616
+%define       V_openpkg  20070620
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -824,8 +824,8 @@ Provides:     OpenPKG
           -e "1s;^.*\$;#!$l_perl;" \
           Configure `find . -name "*.pl" -print`
       opts=""
-      case $plid in
-          SunOS/* ) opts="-lnsl -lsocket" ;;
+      case `sh $shtool platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"` in
+          *-solaris*       ) opts="-lnsl -lsocket" ;;
       esac
       case `sh $shtool platform -n -L -S "" -C "+" -F "%<ap>-%<sp>"` in
           amd64-*          ) opts="$opts -fPIC" ;;
