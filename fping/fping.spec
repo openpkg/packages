@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mapping
 License:      Open Source
 Version:      %{V_here}
-Release:      20070409
+Release:      20070620
 
 #   list of sources
 Source0:      http://fping.sourceforge.net/download/fping-%{V_real}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %track
     prog fping = {
+        disabled
         comment   = "rse: unversioned tarball"
         version   = %{V_real}
         url       = http://fping.sourceforge.net/download/
