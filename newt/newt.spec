@@ -23,14 +23,14 @@
 ##
 
 #   package version
-%define       V_major 0.52.6
-%define       V_minor 3
-%define       V_tag   fc7
+%define       V_major 0.52.7
+%define       V_minor 1
+%define       V_tag   fc8
 
 #   package information
 Name:         newt
 Summary:      S-Lang based Text Terminal Widget Toolkit
-URL:          ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/
+URL:          ftp://download.fedora.redhat.com/pub/fedora/linux/development/source/SRPMS/
 Vendor:       Eric Troan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -38,10 +38,10 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070414
+Release:      20070620
 
 #   list of sources
-Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/newt-%{V_major}-%{V_minor}.%{V_tag}.src.rpm
+Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/development/source/SRPMS/newt-%{V_major}-%{V_minor}.%{V_tag}.src.rpm
 Source1:      newt.pc
 Patch0:       newt.patch
 
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog newt = {
         version   = %{V_major}-%{V_minor}.%{V_tag}
-        url       = ftp://download.fedora.redhat.com/pub/fedora/linux/core/development/source/SRPMS/
+        url       = ftp://download.fedora.redhat.com/pub/fedora/linux/development/source/SRPMS/
         regex     = newt-(__VER__(\.fc\d+)?)\.src\.rpm
     }
 
