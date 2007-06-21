@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.0.34
-Release:      20070507
+Version:      2.0.35
+Release:      20070622
 
 #   package options
 %option       with_xpm         no
