@@ -48,11 +48,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  db, expat
-PreReq:       db, expat
+BuildPreReq:  db, expat, libiconv
+PreReq:       db, expat, libiconv
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    apache2
 
 %description
     Apache Portable Runtime (APR) is a library of C data structures
@@ -103,7 +102,10 @@ Conflicts:    apache2
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
+          --with-dbm=db45 \
+          --with-berkeley-db=%{l_prefix} \
           --with-expat=%{l_prefix} \
+          --with-iconv=%{l_prefix}
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
