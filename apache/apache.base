@@ -131,6 +131,23 @@ AccessFileName          .htaccess
     </Directory>
 </IfModule>
 
+#   global server status information
+<IfModule status_module>
+    ExtendedStatus      on
+    <Location /apache-server-status>
+        SetHandler      server-status
+        Order           deny,allow
+        Deny            from all
+        Allow           from 127.0.0.1
+    </Location>
+    <Location /apache-server-info>
+        SetHandler      server-info
+        Order           deny,allow
+        Deny            from all
+        Allow           from 127.0.0.1
+    </Location>
+</IfModule>
+
 #   automatic CGI recognition by extension
 <IfModule mime_module>
     <IfModule cgi_module>
