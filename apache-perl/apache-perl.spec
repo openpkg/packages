@@ -32,7 +32,7 @@ URL:          http://perl.apache.org/
 Vendor:       Doug MacEachern & Stas Bekman et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        BASE
 Group:        Web
 License:      Artistic/GPL
 Version:      %{V_mod_perl}
