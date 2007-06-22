@@ -6,7 +6,7 @@ Index: build/config_vars.sh.in
  fi
  
 -APR_LIBTOOL="`${APR_CONFIG} --apr-libtool`"
-+APR_LIBTOOL="@prefix@/bin/libtool"
++APR_LIBTOOL="@prefix@/share/apache/build/libtool"
  APR_INCLUDEDIR="`${APR_CONFIG} --includedir`"
  APU_INCLUDEDIR="`${APU_CONFIG} --includedir`"
  
@@ -122,7 +122,7 @@ Index: support/apxs.in
  
 -my $libtool = `$apr_config --apr-libtool`;
 -chomp($libtool);
-+my $libtool = "$prefix/bin/libtool";
++my $libtool = "$prefix/share/apache/build/libtool";
  
  my $apr_includedir = `$apr_config --includes`;
  chomp($apr_includedir);

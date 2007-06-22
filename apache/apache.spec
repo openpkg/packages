@@ -71,8 +71,8 @@ Patch0:       apache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, libtool, make
-PreReq:       OpenPKG, openpkg >= 20060823, perl, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  apr, apr::with_db = yes, apr::with_iconv = yes, pcre
 PreReq:       apr, apr::with_db = yes, apr::with_iconv = yes, pcre
 %if "%{with_mod_ldap}" == "yes"
@@ -242,8 +242,9 @@ Conflicts:    apache13
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/envvars
 
     #   adjust GNU libtool configuration
-    %{l_shtool} subst \
+    %{l_shtool} install -c -m 755 \
         -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
+        %{l_prefix}/share/apr/build-1/libtool \
         $RPM_BUILD_ROOT%{l_prefix}/share/apache/build/libtool
 
     #   install shell environment script
