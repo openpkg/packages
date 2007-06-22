@@ -72,8 +72,8 @@ Patch0:       apache.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, libtool, make
+PreReq:       OpenPKG, openpkg >= 20060823, perl, libtool
 BuildPreReq:  apr, apr::with_db = yes, apr::with_iconv = yes, pcre
 PreReq:       apr, apr::with_db = yes, apr::with_iconv = yes, pcre
 %if "%{with_mod_ldap}" == "yes"
