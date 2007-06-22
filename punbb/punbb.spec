@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      1.3snap20070416
-Release:      20070418
+Release:      20070622
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/punbb/punbb-%{version}.tar.gz
