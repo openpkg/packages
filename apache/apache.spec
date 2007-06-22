@@ -281,12 +281,6 @@ Conflicts:    apache13
       find . -name "*.xml"   -print | xargs rm -f
       find . -name "*.xml.*" -print | xargs rm -f
       find . -name "*.xsl"   -print | xargs rm -f
-      for html in `find . -name "*.html" -print`; do
-          if [ -f "$html.en" ]; then
-              mv $html.en $html
-              rm -f $html.*
-          fi
-      done
       rm -rf style/xsl
       rm -rf style/latex
     ) || exit $?

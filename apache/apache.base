@@ -104,12 +104,19 @@ AccessFileName          .htaccess
         Order           allow,deny
         Allow           from all
     </Directory>
-    Alias               /apache-manual @l_prefix@/share/apache/manual
+    AliasMatch          ^/apache-manual(?:/(?:de|en|es|fr|ja|ko|pt-br|ru))?(/.*)?$ @l_prefix@/share/apache/manual$1
     <Directory "@l_prefix@/share/apache/manual">
-        Options         Indexes MultiViews
+        Options         Indexes
         AllowOverride   None
         Order           allow,deny
         Allow           from all
+        <Files *.html>
+            SetHandler  type-map
+        </Files>
+        SetEnvIf        Request_URI ^/apache-manual/(de|en|es|fr|ja|ko|pt-br|ru)/ prefer-language=$1
+        RedirectMatch   301 ^/apache-manual(?:/(de|en|es|fr|ja|ko|pt-br|ru)){2,}(/.*)?$ /apache-manual/$1$2
+        LanguagePriority      en de es fr ja ko pt-br ru
+        ForceLanguagePriority Prefer Fallback
     </Directory>
     Alias               /apache-error @l_prefix@/share/apache/error
     <Directory "@l_prefix@/share/apache/error">
