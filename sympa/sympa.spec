@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      5.3.2
-Release:      20070614
+Release:      20070622
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz
@@ -58,7 +58,7 @@ BuildPreReq:  perl-db, perl-dbi, perl-dbi::with_dbd_mysql = yes
 PreReq:       perl-db, perl-dbi, perl-dbi::with_dbd_mysql = yes
 BuildPreReq:  perl-xml, perl-xml::with_libxml = yes
 PreReq:       perl-xml, perl-xml::with_libxml = yes
-PreReq:       apache, apache::with_mod_fastcgi = yes
+PreReq:       apache, apache-fastcgi = yes
 PreReq:       MTA
 AutoReq:      no
 AutoReqProv:  no

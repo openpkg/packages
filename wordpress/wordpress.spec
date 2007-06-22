@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20070621
+Release:      20070622
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -72,10 +72,10 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache, wget
-PreReq:       apache::with_mod_php = yes
-PreReq:       apache::with_mod_php_mysql = yes
-PreReq:       apache::with_mod_php_pcre = yes
-PreReq:       apache::with_mod_php_sendmail = yes
+PreReq:       apache-php
+PreReq:       apache-php::with_mysql = yes
+PreReq:       apache-php::with_pcre = yes
+PreReq:       apache-php::with_sendmail = yes
 AutoReq:      no
 AutoReqProv:  no
 

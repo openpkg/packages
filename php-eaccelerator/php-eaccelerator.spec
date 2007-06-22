@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070213
+Release:      20070622
 
 #   package options
 %option       with_apache  yes
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"
-PreReq:       apache, apache::with_mod_php = yes
+PreReq:       apache, apache-php
 %endif
 AutoReq:      no
 AutoReqProv:  no

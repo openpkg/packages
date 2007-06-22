@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.4
-Release:      20070418
+Release:      20070622
 
 #   list of sources
 Source0:      http://www.modsurvey.org/download/tarballs/modsurvey-%{version}.tgz
@@ -47,7 +47,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  perl, perl-www
 PreReq:       perl, perl-www
-PreReq:       apache, apache::with_mod_perl = yes
+PreReq:       apache, apache-perl
 AutoReq:      no
 AutoReqProv:  no
 

@@ -61,7 +61,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_axkit}
-Release:      20070311
+Release:      20070622
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/axkit/AxKit-%{V_axkit}.tar.gz
@@ -96,8 +96,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  apache::with_mod_perl = yes, perl-apache
-PreReq:       apache::with_mod_perl = yes, perl-apache
+BuildPreReq:  apache-perl, perl-apache
+PreReq:       apache-perl, perl-apache
 BuildPreReq:  perl-crypto, perl-comp, perl-ldap, perl-time
 PreReq:       perl-crypto, perl-comp, perl-ldap, perl-time
 BuildPreReq:  perl-xml::with_sablotron = yes

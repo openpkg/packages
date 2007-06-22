@@ -51,7 +51,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_sqmail}
-Release:      20070510
+Release:      20070622
 
 #   package options
 %option       with_plugins  no
@@ -86,7 +86,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823, imapd, MTA, apache
-PreReq:       apache::with_mod_php = yes, apache::with_mod_php_xml = yes
+PreReq:       apache-php, apache-php::with_xml = yes
 AutoReq:      no
 AutoReqProv:  no
 

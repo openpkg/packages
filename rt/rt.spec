@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20070611
+Release:      20070622
 
 #   package options
 %option       with_db_sqlite       no
@@ -85,8 +85,8 @@ BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
 PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
-BuildPreReq:  apache, apache::with_mod_perl = yes
-PreReq:       apache, apache::with_mod_perl = yes
+BuildPreReq:  apache, apache-perl
+PreReq:       apache, apache-perl
 %if "%{with_db_sqlite}" == "yes"
 PreReq:       sqlite, perl-dbi::with_dbd_sqlite = yes
 %endif

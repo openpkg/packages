@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      QPL
 Version:      1.2.7
-Release:      20061013
+Release:      20070622
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/poweradmin/poweradmin-%{version}.tar.bz2
@@ -45,7 +45,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-PreReq:       apache, apache::with_mod_php = yes, apache::with_mod_php_mysql = yes
+PreReq:       apache, apache-php, apache-php::with_mysql = yes
 PreReq:       php, php::with_pear = yes, php::with_mysql = yes
 AutoReq:      no
 AutoReqProv:  no

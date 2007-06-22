@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Bootstrapping
 License:      BSD-style
 Version:      1.1.2
-Release:      20070418
+Release:      20070622
 
 #   package options
 %option       with_client  yes
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_server}" == "yes"
 PreReq:       perl-dbi::with_dbd_sqlite, perl-dbi::with_dbd_pgsql
 PreReq:       postgresql
-PreReq:       apache::with_mod_perl
+PreReq:       apache-perl
 PreReq:       perl-www >= perl-www-5.8.7-20051031
 PreReq:       perl-xml
 PreReq:       cfg, cfg::with_perl = yes
