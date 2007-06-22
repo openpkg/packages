@@ -1,0 +1,12 @@
+Index: crypto/getuuid.c
+--- crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
++++ crypto/getuuid.c	2007-01-10 19:46:27 +0100
+@@ -131,7 +131,7 @@
+ 
+     /* crap. this isn't crypto quality, but it will be Good Enough */
+ 
+-    get_system_time(&time_now);
++    time_now = apr_time_now();
+     srand((unsigned int)(((time_now >> 32) ^ time_now) & 0xffffffff));
+ 
+     return rand() & 0x0FFFF;
