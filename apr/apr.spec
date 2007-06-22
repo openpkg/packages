@@ -37,6 +37,9 @@ Release:      20070622
 
 #   package options
 %option       with_threads  no
+%option       with_db       no
+%option       with_iconv    no
+%option       with_ldap     no
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
@@ -48,8 +51,20 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  db, expat, libiconv
-PreReq:       db, expat, libiconv
+BuildPreReq:  expat
+PreReq:       expat
+%if "%{with_db}" == "yes"
+BuildPreReq:  db
+PreReq:       db
+%endif
+%if "%{with_iconv}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl >= 0.9.8
+PreReq:       openldap, openssl >= 0.9.8
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -96,16 +111,30 @@ AutoReqProv:  no
     ( cd apr-util-%{version}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+%if "%{with_ldap}" == "yes"
+      LIBS="-lssl -lcrypto" \
+%endif
       ./configure \
           --with-apr=`pwd`/../apr-%{version} \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
+%if "%{with_db}" == "yes"
           --with-dbm=db45 \
           --with-berkeley-db=%{l_prefix} \
+%else
+          --with-dbm=sdbm \
+%endif
           --with-expat=%{l_prefix} \
-          --with-iconv=%{l_prefix}
+%if "%{with_iconv}" == "yes"
+          --with-iconv=%{l_prefix} \
+%endif
+%if "%{with_ldap}" == "yes"
+          --with-ldap \
+          --with-ldap-include=%{l_prefix}/include/ \
+          --with-ldap-lib=%{l_prefix}/lib \
+%endif
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
