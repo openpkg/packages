@@ -277,6 +277,7 @@ Conflicts:    apache13
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/cgi/test-cgi
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/apache/manual

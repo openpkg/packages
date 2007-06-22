@@ -104,6 +104,13 @@ AccessFileName          .htaccess
         Order           allow,deny
         Allow           from all
     </Directory>
+    Alias               /apache-manual @l_prefix@/share/apache/manual
+    <Directory "@l_prefix@/share/apache/manual">
+        Options         Indexes MultiViews
+        AllowOverride   None
+        Order           allow,deny
+        Allow           from all
+    </Directory>
     ScriptAlias         /openpkg-cgi "@l_prefix@/cgi"
     <Directory "@l_prefix@/cgi">
         AllowOverride   None
