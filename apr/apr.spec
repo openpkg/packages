@@ -135,7 +135,15 @@ AutoReqProv:  no
 %if "%{with_gdbm}" == "yes"
           --with-gdbm=%{l_prefix} \
 %endif
+%if "%{with_db}" == "yes"
+          --with-dbm=db45 \
+%else
+%if "%{with_gdbm}" == "yes"
+          --with-dbm=gdbm \
+%else
           --with-dbm=sdbm \
+%endif
+%endif
           --with-expat=%{l_prefix} \
 %if "%{with_iconv}" == "yes"
           --with-iconv=%{l_prefix} \
