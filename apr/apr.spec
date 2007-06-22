@@ -42,6 +42,7 @@ Release:      20070622
 #   package options
 %option       with_threads  no
 %option       with_db       no
+%option       with_gdbm     no
 %option       with_iconv    no
 %option       with_ldap     no
 
@@ -60,6 +61,10 @@ PreReq:       expat
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
 PreReq:       db
+%endif
+%if "%{with_gdbm}" == "yes"
+BuildPreReq:  gdbm
+PreReq:       gdbm
 %endif
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
@@ -124,11 +129,12 @@ AutoReqProv:  no
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
           --with-apr=`pwd`/../apr-%{V_apr} \
-%if "%{with_db}" == "yes"
-          --with-dbm=db45 \
-          --with-berkeley-db=%{l_prefix} \
-%else
           --with-dbm=sdbm \
+%if "%{with_db}" == "yes"
+          --with-berkeley-db=%{l_prefix} \
+%endif
+%if "%{with_gdbm}" == "yes"
+          --with-gdbm=%{l_prefix} \
 %endif
           --with-expat=%{l_prefix} \
 %if "%{with_iconv}" == "yes"
