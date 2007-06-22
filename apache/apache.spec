@@ -73,8 +73,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
 PreReq:       OpenPKG, openpkg >= 20060823, perl
-BuildPreReq:  apr, apr::with_db = yes, pcre
-PreReq:       apr, apr::with_db = yes, pcre
+BuildPreReq:  apr, pcre
+PreReq:       apr, pcre
 %if "%{with_mod_ldap}" == "yes"
 BuildPreReq:  apr::with_ldap = yes
 PreReq:       apr::with_ldap = yes
