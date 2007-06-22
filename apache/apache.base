@@ -275,6 +275,8 @@ DefaultType             text/plain
     <Directory "@l_prefix@/cgi">
         SSLOptions          +StdEnvVars
     </Directory>
+    AddType application/x-x509-ca-cert .crt
+    AddType application/x-pkcs7-crl    .crl
 </IfModule>
 
 #   Include Extension Configurations
