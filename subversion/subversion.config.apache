@@ -2,8 +2,8 @@
 ##  subversion.conf -- Apache configuration for Subversion modules
 ##
 
-LoadModule dav_svn_module   @l_prefix@/libexec/apache2/mod_dav_svn.so
-LoadModule authz_svn_module @l_prefix@/libexec/apache2/mod_authz_svn.so
+LoadModule dav_svn_module   @l_prefix@/libexec/apache/mod_dav_svn.so
+LoadModule authz_svn_module @l_prefix@/libexec/apache/mod_authz_svn.so
 
 #<Location /svn/default>
 #    DAV                 svn
