@@ -129,13 +129,13 @@ AutoReqProv:  no
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
           --with-apr=`pwd`/../apr-%{V_apr} \
-          --with-dbm=sdbm \
 %if "%{with_db}" == "yes"
           --with-berkeley-db=%{l_prefix} \
 %endif
 %if "%{with_gdbm}" == "yes"
           --with-gdbm=%{l_prefix} \
 %endif
+          --with-dbm=sdbm \
           --with-expat=%{l_prefix} \
 %if "%{with_iconv}" == "yes"
           --with-iconv=%{l_prefix} \
