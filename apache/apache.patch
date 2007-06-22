@@ -1,6 +1,33 @@
-Index: apache_1.3.37/conf/mime.types
---- apache_1.3.37/conf/mime.types.orig	2004-11-24 20:10:19 +0100
-+++ apache_1.3.37/conf/mime.types	2006-09-10 14:51:11 +0200
+Index: configure
+--- configure.orig	2007-01-06 07:40:00 +0100
++++ configure	2007-01-10 19:46:27 +0100
+@@ -2711,6 +2711,11 @@
+    { (exit 1); exit 1; }; }
+ fi
+ 
++if test "x${USE_BUNDLED_APR}" != "x" ; then
++    apr_found=reconfig
++    apr_config=srclib/apr/apr-1-config
++fi
++
+ if test "$apr_found" = "reconfig"; then
+ 
+   # save our work to this point; this allows the sub-package to use it
+@@ -3047,6 +3052,11 @@
+    { (exit 1); exit 1; }; }
+ fi
+ 
++if test "x${USE_BUNDLED_APR}" != "x" ; then
++    apu_found=reconfig
++    apu_config=srclib/apr-util/apu-1-config
++fi
++
+ # Catch some misconfigurations:
+ case ${apr_found}.${apu_found} in
+ reconfig.yes)
+Index: docs/conf/mime.types
+--- docs/conf/mime.types.orig	2006-01-29 23:34:37 +0100
++++ docs/conf/mime.types	2007-01-10 19:46:27 +0100
 @@ -265,6 +265,22 @@
  application/vnd.novadigm.edm
  application/vnd.novadigm.edx
@@ -24,130 +51,28 @@ Index: apache_1.3.37/conf/mime.types
  application/vnd.obn
  application/vnd.osa.netdeploy
  application/vnd.palm
-Index: apache_1.3.37/configure
---- apache_1.3.37/configure.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/configure	2006-09-10 14:49:50 +0200
-@@ -1175,10 +1175,10 @@
- ##   or we cannot support the case where the relative
- ##   path is just the emtpy one, i.e. ""]
- ##
--runtimedir_relative=`echo $runtimedir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
--logfiledir_relative=`echo $logfiledir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
--sysconfdir_relative=`echo $sysconfdir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
--libexecdir_relative=`echo $libexecdir | sed -e "s:^$prefix/*::" -e 's:\(.\)$:\1/:'`
-+runtimedir_relative="$runtimedir/"
-+logfiledir_relative="$logfiledir/"
-+sysconfdir_relative="$sysconfdir/"
-+libexecdir_relative="$libexecdir/"
+Index: server/Makefile.in
+--- server/Makefile.in.orig	2006-03-09 22:29:55 +0100
++++ server/Makefile.in	2007-01-10 19:46:27 +0100
+@@ -56,7 +56,8 @@
+ 	tmp=export_files_unsorted.txt; \
+ 	rm -f $$tmp && touch $$tmp; \
+ 	for dir in $(EXPORT_DIRS); do \
+-	    ls $$dir/*.h >> $$tmp; \
++		abs_dir=`cd $$dir && exec pwd`; \
++	    ls $$abs_dir/*.h >> $$tmp; \
+ 	done; \
+ 	for dir in $(EXPORT_DIRS_APR); do \
+ 	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
+Index: srclib/apr-util/crypto/getuuid.c
+--- srclib/apr-util/crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
++++ srclib/apr-util/crypto/getuuid.c	2007-01-10 19:46:27 +0100
+@@ -131,7 +131,7 @@
  
- ##
- ##  check and debug
-Index: apache_1.3.37/src/Configure
---- apache_1.3.37/src/Configure.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/src/Configure	2006-09-10 14:49:50 +0200
-@@ -1158,14 +1158,20 @@
- 	    SHLIB_SUFFIX_DEPTH=0
- 	    ;;
- 	*-solaris2*)
--	    if [ "x`$CC -v 2>&1 | grep gcc`" != "x" ]; then
--	        CFLAGS_SHLIB="-fPIC"
--	    else
--	        CFLAGS_SHLIB="-KPIC"
--	    fi
-+	    CFLAGS_SHLIB="-KPIC"
- 	    LDFLAGS_SHLIB="-G"
--	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
- 	    LDFLAGS_SHLIB_EXPORT=""
-+	    for word in `$CC -v 2>&1` ; do
-+            case $word in 
-+            --with-gnu-ld)
-+                LDFLAGS_SHLIB="-shared"
-+                ;;
-+            *gcc*)
-+                CFLAGS_SHLIB="-fPIC"
-+                ;;
-+            esac
-+        done
-+	    LDFLAGS_MOD_SHLIB=$LDFLAGS_SHLIB
- 	    SHLIB_SUFFIX_DEPTH=1
- 	    ;;
- 	*-sunos4*)
-@@ -1874,27 +1880,12 @@
- # set the default, based on whether expat-lite is bundled. if it is present,
- # then we can always include expat.
- if [ "x$RULE_EXPAT" = "xdefault" ]; then
--    if [ -d ./lib/expat-lite/ ]; then
--        RULE_EXPAT=yes
--    else
--        RULE_EXPAT=no
--    fi
-+    RULE_EXPAT=no
- fi
+     /* crap. this isn't crypto quality, but it will be Good Enough */
  
- if [ "x$RULE_EXPAT" = "xyes" ]; then
--    if ./helpers/TestCompile lib expat; then
--        echo " + using system Expat"
--        LIBS="$LIBS -lexpat"
--    else
--        if [ ! -d ./lib/expat-lite/ ]; then
--            echo "ERROR: RULE_EXPAT set to \"yes\" but is not available."
--	    exit 1
--        fi
--        echo " + using builtin Expat"
--        EXPATLIB="lib/expat-lite/libexpat.a"
--        APLIBDIRS="expat-lite $APLIBDIRS"
--        CFLAGS="$CFLAGS -DUSE_EXPAT -I\$(SRCDIR)/lib/expat-lite"
--    fi
-+    echo " + using system Expat"
-+    LIBS="$LIBS -lexpat"
- fi
+-    get_system_time(&time_now);
++    time_now = apr_time_now();
+     srand((unsigned int)(((time_now >> 32) ^ time_now) & 0xffffffff));
  
- ####################################################################
-Index: apache_1.3.37/src/main/util_script.c
---- apache_1.3.37/src/main/util_script.c.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/src/main/util_script.c	2006-09-10 14:49:50 +0200
-@@ -204,6 +204,7 @@
- 	}
-     }
- 
-+    if (!(env_path = ap_pstrdup(r->pool, ap_table_get(r->subprocess_env, "PATH"))))
-     if (!(env_path = ap_pstrdup(r->pool, getenv("PATH")))) {
- 	env_path = DEFAULT_PATH;
-     }
-Index: apache_1.3.37/src/include/ap_sha1.h
---- apache_1.3.37/src/include/ap_sha1.h.orig	2007-04-02 16:48:10 +0200
-+++ apache_1.3.37/src/include/ap_sha1.h	2007-04-02 16:56:23 +0200
-@@ -38,7 +38,7 @@
- #define AP_SHA1PW_ID "{SHA}"
- #define AP_SHA1PW_IDLEN 5
- 
--typedef unsigned long AP_LONG;     /* a 32-bit quantity */
-+typedef unsigned int AP_LONG;     /* a 32-bit quantity */
- 
- typedef struct {
-     AP_LONG digest[5];             /* message digest */
-Index: apache_1.3.37/src/modules/standard/mod_auth.c
---- apache_1.3.37/src/modules/standard/mod_auth.c.orig	2006-07-12 10:16:05 +0200
-+++ apache_1.3.37/src/modules/standard/mod_auth.c	2007-04-15 18:08:53 +0200
-@@ -107,7 +107,7 @@
-     configfile_t *f;
-     table *grps = ap_make_table(p, 15);
-     pool *sp;
--    char l[MAX_STRING_LEN];
-+    char *l;
-     const char *group_name, *ll, *w;
- 
-     if (!(f = ap_pcfg_openfile(p, grpfile))) {
-@@ -116,9 +116,11 @@
- 	return NULL;
-     }
- 
-+    if ((l = (char *)ap_palloc(p, 128*1024)) == NULL)
-+        return NULL;
-     sp = ap_make_sub_pool(p);
- 
--    while (!(ap_cfg_getline(l, MAX_STRING_LEN, f))) {
-+    while (!(ap_cfg_getline(l, 128*1024, f))) {
- 	if ((l[0] == '#') || (!l[0]))
- 	    continue;
- 	ll = l;
+     return rand() & 0x0FFFF;

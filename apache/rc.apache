@@ -6,23 +6,17 @@
 %config
     apache_enable="$openpkg_rc_def"
     apache_log_files="@l_prefix@/var/apache/log/access.log"
-    apache_log_prolog="true"
-    apache_log_epilog="true"
-    apache_log_numfiles="10"
-    apache_log_minsize="1M"
-    apache_log_complevel="9"
+    apache_log_rotsteps="10"
+    apache_log_rotminsize="10M"
+    apache_log_rotcomplevel="9"
+    apache_log_rotprolog="true"
+    apache_log_rotepilog="true"
     apache_err_files="@l_prefix@/var/apache/log/error.log"
-    apache_err_prolog="true"
-    apache_err_epilog="true"
-    apache_err_numfiles="10"
-    apache_err_minsize="1M"
-    apache_err_complevel="9"
-    apache_ssl_files="@l_prefix@/var/apache/log/ssl.log"
-    apache_ssl_prolog="true"
-    apache_ssl_epilog="true"
-    apache_ssl_numfiles="10"
-    apache_ssl_minsize="1M"
-    apache_ssl_complevel="9"
+    apache_err_rotsteps="10"
+    apache_err_rotminsize="1M"
+    apache_err_rotcomplevel="9"
+    apache_err_rotprolog="true"
+    apache_err_rotepilog="true"
 
 %common
     apache_pidfile="@l_prefix@/var/apache/run/apache.pid"
@@ -44,56 +38,45 @@
     rcService apache enable yes || exit 0
     rcService apache active yes && exit 0
     ( cd @l_prefix@/var/apache/run
-      [ -e @l_prefix@/etc/apache/apache.sh ] && \
+      [ -e @l_prefix@/etc/apache/apache.sh ] &&
           . @l_prefix@/etc/apache/apache.sh
-      @l_prefix@/sbin/apache
+      @l_prefix@/sbin/apache -k start
     ) || exit $?
 
 %stop -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no  && exit 0
-    apache_signal TERM
+    rcService apache active no && exit 0
+    @l_prefix@/sbin/apache -k stop
     sleep 2
-    rm -f $apache_pidfile >/dev/null 2>&1 || true
 
 %restart -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no  && exit 0
-    @l_prefix@/sbin/apache -t || exit $?
-    rc apache stop
-    sleep 4
-    rc apache start
+    rcService apache active no && exit 0
+    @l_prefix@/sbin/apache -k restart
 
 %reload -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no  && exit 0
-    @l_prefix@/sbin/apache -t || exit $?
-    apache_signal USR1
+    rcService apache active no && exit 0
+    @l_prefix@/sbin/apache -k graceful
 
 %daily -u @l_susr@
     rcService apache enable yes || exit 0
-    if [ ".$apache_log_files" != . ]; then
-        shtool rotate -f \
-            -n ${apache_log_numfiles} -s ${apache_log_minsize} -d \
-            -z ${apache_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
-            -P "${apache_log_prolog}" \
-            -E "${apache_log_epilog} && rc apache reload" \
-            $apache_log_files
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
+    shtool rotate -f \
+        -n ${apache_log_rotsteps} -s ${apache_log_rotminsize} -d \
+        -z ${apache_log_rotcomplevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -P "$apache_log_rotprolog" \
+        -E "$apache_log_rotepilog; echo 1 >$hintfile" \
+        ${apache_log_files}
+    shtool rotate -f \
+        -n ${apache_err_rotsteps} -s ${apache_err_rotminsize} -d \
+        -z ${apache_err_rotcomplevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -P "$apache_err_rotprolog" \
+        -E "$apache_err_rotepilog; echo 1 >$hintfile" \
+        ${apache_err_files}
+    if [ -s $hintfile ]; then
+        @l_prefix@/sbin/apache -k graceful
     fi
-    if [ ".$apache_err_files" != . ]; then
-        shtool rotate -f \
-            -n ${apache_err_numfiles} -s ${apache_err_minsize} -d \
-            -z ${apache_err_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
-            -P "${apache_err_prolog}" \
-            -E "${apache_err_epilog} && rc apache reload" \
-            $apache_err_files
-    fi
-    if [ ".$apache_ssl_files" != . ]; then
-        shtool rotate -f \
-            -n ${apache_ssl_numfiles} -s ${apache_ssl_minsize} -d \
-            -z ${apache_ssl_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
-            -P "${apache_ssl_prolog}" \
-            -E "${apache_ssl_epilog} && rc apache reload" \
-            $apache_ssl_files
-    fi
+    rcTmp -k
 

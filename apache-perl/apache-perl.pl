@@ -1,5 +1,5 @@
 ##
-##  apache.pl -- Apache Perl/mod_perl Startup Script
+##  apache-perl.pl -- Apache Perl/mod_perl Startup Script
 ##
 
 $ENV{MOD_PERL} or die "you are not running mod_perl";

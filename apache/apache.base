@@ -8,251 +8,221 @@
 ##
 
 #   global server
-ServerType             standalone
-ServerRoot             @l_prefix@
-ServerAdmin            root@@l_hostname@.@l_domainname@
-ServerName             @l_hostname@.@l_domainname@
-ServerTokens           os
-User                   @l_nusr@
-Group                  @l_ngrp@
-Port                   80
+ServerRoot              @l_prefix@
+ServerAdmin             root@@l_hostname@.@l_domainname@
+ServerName              @l_hostname@.@l_domainname@
+ServerTokens            os
+User                    @l_nusr@
+Group                   @l_ngrp@
 
 #   runtime files
-PidFile                @l_prefix@/var/apache/run/apache.pid
-ScoreBoardFile         @l_prefix@/var/apache/run/apache.sb
+<IfModule mpm_prefork_module>
+    PidFile             @l_prefix@/var/apache/run/apache.pid
+    ScoreBoardFile      @l_prefix@/var/apache/run/apache.sb
+</IfModule>
 
 #  server behaviour
-Timeout                300
-KeepAlive              on
-MaxKeepAliveRequests   100
-KeepAliveTimeout       15
-MinSpareServers        5
-MaxSpareServers        10
-StartServers           5
-MaxClients             150
-MaxRequestsPerChild    0
-HostnameLookups        off
-UseCanonicalName       on
+Timeout                 300
+KeepAlive               on
+MaxKeepAliveRequests    100
+KeepAliveTimeout        15
+<IfModule mpm_prefork_module>
+    MinSpareServers     5
+    MaxSpareServers     10
+    StartServers        5
+    MaxClients          150
+    MaxRequestsPerChild 0
+</IfModule>
+<IfModule mpm_worker_module>
+    MinSpareThreads     25
+    MaxSpareThreads     75
+    ThreadsPerChild     25
+    StartServers        2
+    ServerLimit         16
+    MaxClients          150
+    MaxRequestsPerChild 0
+</IfModule>
+HostnameLookups         off
+UseCanonicalName        on
 
 #   access logging
-LogFormat              "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
-LogFormat              "%h %l %u %t \"%r\" %>s %b" common
-LogFormat              "%{Referer}i -> %U" referer
-LogFormat              "%{User-agent}i" agent
-CustomLog              @l_prefix@/var/apache/log/access.log common env=!ignore_global_access
+<IfModule log_config_module>
+    LogFormat           "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+    LogFormat           "%h %l %u %t \"%r\" %>s %b" common
+    LogFormat           "%{Referer}i -> %U" referer
+    LogFormat           "%{User-agent}i" agent
+    CustomLog           @l_prefix@/var/apache/log/access.log common env=!ignore_global_access
+</IfModule>
 
 #   error logging
-LogLevel               warn
-ErrorLog               @l_prefix@/var/apache/log/error.log
-ServerSignature        on
+LogLevel                warn
+ErrorLog                @l_prefix@/var/apache/log/error.log
+ServerSignature         on
 
 #   secure root directory
 <Directory />
-    Options FollowSymLinks
-    AllowOverride None
+    Options             FollowSymLinks
+    AllowOverride       None
+    Order               deny,allow
+    Deny                from all
 </Directory>
 
 #   configure global document root
-DocumentRoot @l_prefix@/share/apache/htdocs
-<IfModule mod_alias.c>
-    Alias /apache-htdocs @l_prefix@/share/apache/htdocs
+DocumentRoot            @l_prefix@/share/apache/htdocs
+<IfModule alias_module>
+    Alias               /apache-htdocs @l_prefix@/share/apache/htdocs
 </IfModule>
 <Directory "@l_prefix@/share/apache/htdocs">
-    Options Indexes FollowSymLinks MultiViews
-    AllowOverride none
-    Order allow,deny
-    Allow from all
+    Options             Indexes FollowSymLinks MultiViews
+    AllowOverride       none
+    Order               allow,deny
+    Allow               from all
 </Directory>
 
 #   default directories and files
-<IfModule mod_userdir.c>
-    UserDir public_html
+<IfModule userdir_module>
+    UserDir             public_html
 </IfModule>
-<IfModule mod_dir.c>
-    DirectoryIndex index.html
+<IfModule dir_module>
+    DirectoryIndex      index.html
 </IfModule>
 
 #   local configuration files
-AccessFileName .htaccess
+AccessFileName          .htaccess
 <Files ~ "^\.ht">
-    Order allow,deny
-    Deny from all
-    Satisfy All
+    Order               allow,deny
+    Deny                from all
+    Satisfy             All
 </Files>
 
 #   global Icons and CGI directory
-<IfModule mod_alias.c>
-    Alias /apache-icons @l_prefix@/share/apache/icons
+<IfModule alias_module>
+    Alias               /apache-icons @l_prefix@/share/apache/icons
     <Directory "@l_prefix@/share/apache/icons">
-        Options Indexes MultiViews
-        AllowOverride None
-        Order allow,deny
-        Allow from all
+        Options         Indexes MultiViews
+        AllowOverride   None
+        Order           allow,deny
+        Allow           from all
     </Directory>
-    ScriptAlias /openpkg-cgi "@l_prefix@/cgi"
+    ScriptAlias         /openpkg-cgi "@l_prefix@/cgi"
     <Directory "@l_prefix@/cgi">
-        AllowOverride None
-        Options None
-        Order allow,deny
-        Allow from all
+        AllowOverride   None
+        Options         None
+        Order           allow,deny
+        Allow           from all
     </Directory>
 </IfModule>
 
 #   automatic CGI recognition by extension
-<IfModule mod_cgi.c>
-    AddHandler cgi-script .cgi
+<IfModule mime_module>
+    <IfModule cgi_module>
+        AddHandler      cgi-script .cgi
+    </IfModule>
 </IfModule>
 
 #   automatic directory indexing
-<IfModule mod_autoindex.c>
-    IndexOptions  FancyIndexing
-    ReadmeName    README
-    HeaderName    HEADER
-    IndexIgnore   .??* *~ *# HEADER* README* RCS CVS *,v *,t
-    DefaultIcon            /apache-icons/unknown.gif
-    AddIcon                /apache-icons/back.gif        ..
-    AddIcon                /apache-icons/dir.gif         ^^DIRECTORY^^
-    AddIcon                /apache-icons/blank.gif       ^^BLANKICON^^
-    AddIcon                /apache-icons/binary.gif      .bin .exe
-    AddIcon                /apache-icons/binhex.gif      .hqx
-    AddIcon                /apache-icons/tar.gif         .tar
-    AddIcon                /apache-icons/world2.gif      .wrl .wrl.gz .vrml .vrm .iv
-    AddIcon                /apache-icons/compressed.gif  .Z .z .tgz .gz .zip
-    AddIcon                /apache-icons/a.gif           .ps .ai .eps
-    AddIcon                /apache-icons/layout.gif      .html .shtml .htm .pdf
-    AddIcon                /apache-icons/text.gif        .txt
-    AddIcon                /apache-icons/c.gif           .c
-    AddIcon                /apache-icons/p.gif           .pl .py
-    AddIcon                /apache-icons/f.gif           .for
-    AddIcon                /apache-icons/dvi.gif         .dvi
-    AddIcon                /apache-icons/uuencoded.gif   .uu
-    AddIcon                /apache-icons/script.gif      .conf .sh .shar .csh .ksh .tcl
-    AddIcon                /apache-icons/tex.gif         .tex
-    AddIcon                /apache-icons/bomb.gif        core
-    AddIconByEncoding (CMP,/apache-icons/compressed.gif) x-compress x-gzip
-    AddIconByType     (TXT,/apache-icons/text.gif)       text/*
-    AddIconByType     (IMG,/apache-icons/image2.gif)     image/*
-    AddIconByType     (SND,/apache-icons/sound2.gif)     audio/*
-    AddIconByType     (VID,/apache-icons/movie.gif)      video/*
+<IfModule autoindex_module>
+    IndexOptions        FancyIndexing
+    ReadmeName          README
+    HeaderName          HEADER
+    IndexIgnore         .??* *~ *# HEADER* README* RCS CVS *,v *,t
+    DefaultIcon              /apache-icons/unknown.gif
+    AddIcon                  /apache-icons/back.gif        ..
+    AddIcon                  /apache-icons/dir.gif         ^^DIRECTORY^^
+    AddIcon                  /apache-icons/blank.gif       ^^BLANKICON^^
+    AddIcon                  /apache-icons/binary.gif      .bin .exe
+    AddIcon                  /apache-icons/binhex.gif      .hqx
+    AddIcon                  /apache-icons/tar.gif         .tar
+    AddIcon                  /apache-icons/world2.gif      .wrl .wrl.gz .vrml .vrm .iv
+    AddIcon                  /apache-icons/compressed.gif  .Z .z .tgz .gz .zip
+    AddIcon                  /apache-icons/a.gif           .ps .ai .eps
+    AddIcon                  /apache-icons/layout.gif      .html .shtml .htm .pdf
+    AddIcon                  /apache-icons/text.gif        .txt
+    AddIcon                  /apache-icons/c.gif           .c
+    AddIcon                  /apache-icons/p.gif           .pl .py
+    AddIcon                  /apache-icons/f.gif           .for
+    AddIcon                  /apache-icons/dvi.gif         .dvi
+    AddIcon                  /apache-icons/uuencoded.gif   .uu
+    AddIcon                  /apache-icons/script.gif      .conf .sh .shar .csh .ksh .tcl
+    AddIcon                  /apache-icons/tex.gif         .tex
+    AddIcon                  /apache-icons/bomb.gif        core
+    AddIconByEncoding   (CMP,/apache-icons/compressed.gif) x-compress x-gzip
+    AddIconByType       (TXT,/apache-icons/text.gif)       text/*
+    AddIconByType       (IMG,/apache-icons/image2.gif)     image/*
+    AddIconByType       (SND,/apache-icons/sound2.gif)     audio/*
+    AddIconByType       (VID,/apache-icons/movie.gif)      video/*
 </IfModule>
 
 #   MIME types and content negotiation
-DefaultType text/plain
-<IfModule mod_mime.c>
-    TypesConfig   @l_prefix@/etc/apache/mime.types
-    AddType       application/x-tar  .tgz
-    AddEncoding   x-compress   Z
-    AddEncoding   x-gzip       gz tgz
-    AddLanguage   da           .dk
-    AddLanguage   nl           .nl
-    AddLanguage   en           .en
-    AddLanguage   et           .ee
-    AddLanguage   fr           .fr
-    AddLanguage   de           .de
-    AddLanguage   el           .el
-    AddLanguage   he           .he
-    AddCharset    ISO-8859-8   .iso8859-8
-    AddLanguage   it           .it
-    AddLanguage   ja           .ja
-    AddCharset    ISO-2022-JP  .jis
-    AddLanguage   kr           .kr
-    AddCharset    ISO-2022-KR  .iso-kr
-    AddLanguage   no           .no
-    AddLanguage   pl           .po
-    AddCharset    ISO-8859-2   .iso-pl
-    AddLanguage   pt           .pt
-    AddLanguage   pt-br        .pt-br
-    AddLanguage   ltz          .lu
-    AddLanguage   ca           .ca
-    AddLanguage   es           .es
-    AddLanguage   sv           .se
-    AddLanguage   cz           .cz
-    AddLanguage   ru           .ru
-    AddLanguage   tw           .tw
-    AddCharset    Big5         .Big5 .big5
-    AddCharset    WINDOWS-1251 .cp-1251
-    AddCharset    CP866        .cp866
-    AddCharset    ISO-8859-5   .iso-ru
-    AddCharset    KOI8-R       .koi8-r
-    AddCharset    UCS-2        .ucs2
-    AddCharset    UCS-4        .ucs4
-    AddCharset    UTF-8        .utf8
+DefaultType             text/plain
+<IfModule mime_module>
+    TypesConfig         @l_prefix@/etc/apache/mime.types
+    AddType             application/x-tar  .tgz
+    AddEncoding         x-compress   Z
+    AddEncoding         x-gzip       gz tgz
+    AddLanguage         da           .dk
+    AddLanguage         nl           .nl
+    AddLanguage         en           .en
+    AddLanguage         et           .ee
+    AddLanguage         fr           .fr
+    AddLanguage         de           .de
+    AddLanguage         el           .el
+    AddLanguage         he           .he
+    AddCharset          ISO-8859-8   .iso8859-8
+    AddLanguage         it           .it
+    AddLanguage         ja           .ja
+    AddCharset          ISO-2022-JP  .jis
+    AddLanguage         kr           .kr
+    AddCharset          ISO-2022-KR  .iso-kr
+    AddLanguage         no           .no
+    AddLanguage         pl           .po
+    AddCharset          ISO-8859-2   .iso-pl
+    AddLanguage         pt           .pt
+    AddLanguage         pt-br        .pt-br
+    AddLanguage         ltz          .lu
+    AddLanguage         ca           .ca
+    AddLanguage         es           .es
+    AddLanguage         sv           .se
+    AddLanguage         cz           .cz
+    AddLanguage         ru           .ru
+    AddLanguage         tw           .tw
+    AddCharset          Big5         .Big5 .big5
+    AddCharset          WINDOWS-1251 .cp-1251
+    AddCharset          CP866        .cp866
+    AddCharset          ISO-8859-5   .iso-ru
+    AddCharset          KOI8-R       .koi8-r
+    AddCharset          UCS-2        .ucs2
+    AddCharset          UCS-4        .ucs4
+    AddCharset          UTF-8        .utf8
 </IfModule>
-<IfModule mod_negotiation.c>
-    LanguagePriority en da nl et fr de el it ja kr no pl pt pt-br ru ltz ca es sv tw
+<IfModule negotiation_module>
+    LanguagePriority    en da nl et fr de el it ja kr no pl pt pt-br ru ltz ca es sv tw
 </IfModule>
-<IfModule mod_mime_magic.c>
-    MIMEMagicFile @l_prefix@/etc/apache/mime.magic
-</IfModule>
-
-#   browser specifics
-<IfModule mod_setenvif.c>
-    BrowserMatch "Mozilla/2"       nokeepalive
-    BrowserMatch "MSIE 4\.0b2;"    nokeepalive downgrade-1.0 force-response-1.0
-    BrowserMatch "RealPlayer 4\.0" force-response-1.0
-    BrowserMatch "Java/1\.0"       force-response-1.0
-    BrowserMatch "JDK/1\.0"        force-response-1.0
+<IfModule mime_magic_module>
+    MIMEMagicFile       @l_prefix@/etc/apache/mime.magic
 </IfModule>
 
 #   SSL/TLS support
-<IfModule mod_ssl.c>
+<IfModule ssl_module>
     SSLRandomSeed           startup builtin
     SSLRandomSeed           connect builtin
     SSLMutex                sem
-    SSLSessionCache         shmcb:@l_prefix@/var/apache/run/ssl_scache(512000)
+    SSLSessionCache         shm:@l_prefix@/var/apache/run/ssl_scache(512000)
     SSLSessionCacheTimeout  300
-    SSLLog                  @l_prefix@/var/apache/log/ssl.log
-    SSLLogLevel             warn
     SSLCipherSuite          ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP:+eNULL
-    SetEnvIf User-Agent ".*MSIE.*" \
-             nokeepalive ssl-unclean-shutdown \
-             downgrade-1.0 force-response-1.0
+    <IfModule setenvif_module>
+        SetEnvIf            User-Agent ".*MSIE.*" \
+                            nokeepalive ssl-unclean-shutdown \
+                            downgrade-1.0 force-response-1.0
+    </IfModule>
     <Files ~ "\.(cgi|shtml|pl|phtml|php?)$">
-        SSLOptions +StdEnvVars
+        SSLOptions          +StdEnvVars
     </Files>
     <Directory "@l_prefix@/cgi">
-        SSLOptions +StdEnvVars
+        SSLOptions          +StdEnvVars
     </Directory>
 </IfModule>
 
-#   mod_fastcgi support
-<IfModule mod_fastcgi.c>
-    FastCgiIpcDir "@l_prefix@/var/apache/fastcgi"
-    <Files ~ "\.fcgi$">
-        SetHandler fastcgi-script
-        Options    +ExecCGI
-    </Files>
-</IfModule>
-
-#   mod_perl support
-<IfModule mod_perl.c>
-    #   default initializations
-    PerlRequire "@l_prefix@/etc/apache/apache.pl"
-
-    #   activate standard Perl CGI support
-    PerlModule Apache::Registry
-    PerlModule Apache::PerlRun
-    <Files ~ "\.pl$">
-        SetHandler  perl-script
-        PerlHandler Apache::PerlRun
-        Options     +ExecCGI
-    </Files>
-</IfModule>
-
-#   PHP5 support
-<IfModule mod_php5.c>
-    AddType application/x-httpd-php .php
-</IfModule>
-
-#   suPHP support
-<IfModule mod_suphp.c>
-    suPHP_Engine      on
-    suPHP_ConfigPath  @l_prefix@/etc/php
-    suPHP_AddHandler  x-httpd-php
-    AddHandler        x-httpd-php .suphp
-</IfModule>
-
-#   include Apache add-on configurations
-#   (mainly provided by other packages)
+#   Include Extension Configurations
 Include "@l_prefix@/etc/apache/apache.d/*.conf"
 
