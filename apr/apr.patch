@@ -1,6 +1,6 @@
-Index: apu-config.in
---- apu-config.in.orig	2005-02-04 21:45:35 +0100
-+++ apu-config.in	2007-06-22 11:27:19 +0200
+Index: apr-util-1.2.8/apu-config.in
+--- apr-util-1.2.8/apu-config.in.orig	2005-02-04 21:45:35 +0100
++++ apr-util-1.2.8/apu-config.in	2007-06-22 20:21:09 +0200
 @@ -27,7 +27,7 @@
  libdir="@libdir@"
  includedir="@includedir@"
@@ -10,9 +10,9 @@ Index: apu-config.in
  INCLUDES="@APRUTIL_INCLUDES@"
  LDFLAGS="@APRUTIL_LDFLAGS@"
  
-Index: crypto/getuuid.c
---- crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
-+++ crypto/getuuid.c	2007-06-22 11:27:08 +0200
+Index: apr-util-1.2.8/crypto/getuuid.c
+--- apr-util-1.2.8/crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
++++ apr-util-1.2.8/crypto/getuuid.c	2007-06-22 20:21:09 +0200
 @@ -131,7 +131,7 @@
  
      /* crap. this isn't crypto quality, but it will be Good Enough */

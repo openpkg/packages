@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_apr       1.2.9
+%define       V_apr_util  1.2.8
+
 #   package information
 Name:         apr
 Summary:      Apache Portable Runtime
@@ -32,7 +36,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      Apache
-Version:      1.2.8
+Version:      %{V_apr}
 Release:      20070622
 
 #   package options
@@ -42,8 +46,8 @@ Release:      20070622
 %option       with_ldap     no
 
 #   list of sources
-Source0:      http://www.apache.org/dist/apr/apr-%{version}.tar.gz
-Source1:      http://www.apache.org/dist/apr/apr-util-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.gz
+Source1:      http://www.apache.org/dist/apr/apr-util-%{V_apr_util}.tar.gz
 Patch0:       apr.patch
 
 #   build information
@@ -75,12 +79,12 @@ AutoReqProv:  no
 
 %track
     prog apr = {
-        version   = %{version}
+        version   = %{V_apr}
         url       = http://www.apache.org/dist/apr/
         regex     = apr-(__VER__)\.tar\.gz
     }
     prog apr:apr-util = {
-        version   = %{version}
+        version   = %{V_apr_util}
         url       = http://www.apache.org/dist/apr/
         regex     = apr-util-(__VER__)\.tar\.gz
     }
@@ -88,10 +92,10 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
-    %patch -p0 -d apr-util-%{version}
+    %patch -p0
 
 %build
-    ( cd apr-%{version}
+    ( cd apr-%{V_apr}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -108,18 +112,18 @@ AutoReqProv:  no
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
-    ( cd apr-util-%{version}
+    ( cd apr-util-%{V_apr_util}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
 %if "%{with_ldap}" == "yes"
       LIBS="-lssl -lcrypto" \
 %endif
       ./configure \
-          --with-apr=`pwd`/../apr-%{version} \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
+          --with-apr=`pwd`/../apr-%{V_apr} \
 %if "%{with_db}" == "yes"
           --with-dbm=db45 \
           --with-berkeley-db=%{l_prefix} \
@@ -141,13 +145,14 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd apr-%{version}
+    ( cd apr-%{V_apr}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
-    ( cd apr-util-%{version}
+    ( cd apr-util-%{V_apr_util}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/apr.exp
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/aprutil.exp
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
