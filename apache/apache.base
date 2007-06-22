@@ -111,6 +111,17 @@ AccessFileName          .htaccess
         Order           allow,deny
         Allow           from all
     </Directory>
+    Alias               /apache-error @l_prefix@/share/apache/error
+    <Directory "@l_prefix@/share/apache/error">
+        Options         IncludesNoExec
+        AllowOverride   None
+        Order           allow,deny
+        Allow           from all
+        AddOutputFilter Includes html
+        AddHandler      type-map var
+        LanguagePriority      en cs de es fr it ja ko nl pl pt-br ro sv tr
+        ForceLanguagePriority Prefer Fallback
+    </Directory>
     ScriptAlias         /openpkg-cgi "@l_prefix@/cgi"
     <Directory "@l_prefix@/cgi">
         AllowOverride   None
@@ -126,6 +137,25 @@ AccessFileName          .htaccess
         AddHandler      cgi-script .cgi
     </IfModule>
 </IfModule>
+
+#   multi-language error documents
+ErrorDocument           400 /apache-error/HTTP_BAD_REQUEST.html.var
+ErrorDocument           401 /apache-error/HTTP_UNAUTHORIZED.html.var
+ErrorDocument           403 /apache-error/HTTP_FORBIDDEN.html.var
+ErrorDocument           404 /apache-error/HTTP_NOT_FOUND.html.var
+ErrorDocument           405 /apache-error/HTTP_METHOD_NOT_ALLOWED.html.var
+ErrorDocument           408 /apache-error/HTTP_REQUEST_TIME_OUT.html.var
+ErrorDocument           410 /apache-error/HTTP_GONE.html.var
+ErrorDocument           411 /apache-error/HTTP_LENGTH_REQUIRED.html.var
+ErrorDocument           412 /apache-error/HTTP_PRECONDITION_FAILED.html.var
+ErrorDocument           413 /apache-error/HTTP_REQUEST_ENTITY_TOO_LARGE.html.var
+ErrorDocument           414 /apache-error/HTTP_REQUEST_URI_TOO_LARGE.html.var
+ErrorDocument           415 /apache-error/HTTP_UNSUPPORTED_MEDIA_TYPE.html.var
+ErrorDocument           500 /apache-error/HTTP_INTERNAL_SERVER_ERROR.html.var
+ErrorDocument           501 /apache-error/HTTP_NOT_IMPLEMENTED.html.var
+ErrorDocument           502 /apache-error/HTTP_BAD_GATEWAY.html.var
+ErrorDocument           503 /apache-error/HTTP_SERVICE_UNAVAILABLE.html.var
+ErrorDocument           506 /apache-error/HTTP_VARIANT_ALSO_VARIES.html.var
 
 #   automatic directory indexing
 <IfModule autoindex_module>
