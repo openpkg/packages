@@ -1,0 +1,11 @@
+Index: common/ts.h
+--- common/ts.h.orig	2007-06-22 12:23:38 +0200
++++ common/ts.h	2007-06-22 20:32:55 +0200
+@@ -24,6 +24,7 @@
+ #define COMMON_TS_H
+ 
+ #include <common/main.h>
++#include <time.h>
+ 
+ time_t ts_granularity(void);
+ 
