@@ -53,7 +53,6 @@ Release:      20070622
 %option       with_mod_diskcache        no
 %option       with_mod_memcache         no
 %option       with_mod_filecache        no
-%option       with_mod_expires          no
 
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mod_memcache}" == "yes" || "%{with_mod_diskcache}" == "yes"
@@ -205,9 +204,7 @@ Conflicts:    apache13
 %if "%{with_mod_filecache}" == "yes"
         --enable-file-cache \
 %endif
-%if "%{with_mod_expires}" == "yes"
         --enable-expires \
-%endif
         --enable-so \
         --enable-speling \
         --enable-rewrite \
