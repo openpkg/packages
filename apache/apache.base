@@ -16,9 +16,13 @@ User                    @l_nusr@
 Group                   @l_ngrp@
 
 #   runtime files
+LockFile                @l_prefix@/var/apache/run/accept.lock
 <IfModule mpm_prefork_module>
     PidFile             @l_prefix@/var/apache/run/apache.pid
     ScoreBoardFile      @l_prefix@/var/apache/run/apache.sb
+</IfModule>
+<IfModule cgid_module>
+    ScriptSock          @l_prefix@/var/apache/run/apache.cgisock
 </IfModule>
 
 #  server behaviour
@@ -48,6 +52,12 @@ UseCanonicalName        on
 #   access logging
 <IfModule log_config_module>
     LogFormat           "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+    <IfModule logio_module>
+        LogFormat       "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" %I %O" combined_io
+    </IfModule>
+    <IfModule ssl_module>
+        LogFormat       "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" %{SSL_PROTOCOL}x %{SSL_CIPHER}x" combined_ssl
+    </IfModule>
     LogFormat           "%h %l %u %t \"%r\" %>s %b" common
     LogFormat           "%{Referer}i -> %U" referer
     LogFormat           "%{User-agent}i" agent
@@ -58,6 +68,13 @@ UseCanonicalName        on
 LogLevel                warn
 ErrorLog                @l_prefix@/var/apache/log/error.log
 ServerSignature         on
+
+#   script logging
+<IfModule cgi_module>
+    ScriptLog           @l_prefix@/var/apache/log/script.log
+    ScriptLogBuffer     1024
+    ScriptLogLength     10485760
+</IfModule>
 
 #   secure root directory
 <Directory />
@@ -82,6 +99,7 @@ DocumentRoot            @l_prefix@/share/apache/htdocs
 #   default directories and files
 <IfModule userdir_module>
     UserDir             public_html
+    UserDir             disabled root
 </IfModule>
 <IfModule dir_module>
     DirectoryIndex      index.html
@@ -155,10 +173,14 @@ AccessFileName          .htaccess
     </Location>
 </IfModule>
 
-#   automatic CGI recognition by extension
+#   automatic CGI and SSI recognition
 <IfModule mime_module>
     <IfModule cgi_module>
         AddHandler      cgi-script .cgi
+    </IfModule>
+    <IfModule include_module>
+        AddType         text/html  .shtml
+        AddOutputFilter INCLUDES   .shtml
     </IfModule>
 </IfModule>
 
@@ -183,7 +205,7 @@ ErrorDocument           506 /apache-error/HTTP_VARIANT_ALSO_VARIES.html.var
 
 #   automatic directory indexing
 <IfModule autoindex_module>
-    IndexOptions        FancyIndexing
+    IndexOptions        FancyIndexing HTMLTable VersionSort
     ReadmeName          README
     HeaderName          HEADER
     IndexIgnore         .??* *~ *# HEADER* README* RCS CVS *,v *,t
@@ -218,7 +240,9 @@ ErrorDocument           506 /apache-error/HTTP_VARIANT_ALSO_VARIES.html.var
 DefaultType             text/plain
 <IfModule mime_module>
     TypesConfig         @l_prefix@/etc/apache/mime.types
-    AddType             application/x-tar  .tgz
+    AddType             application/x-compress .Z
+    AddType             application/x-gzip     .gz .tgz
+    AddType             application/x-tar      .tar
     AddEncoding         x-compress   Z
     AddEncoding         x-gzip       gz tgz
     AddLanguage         da           .dk
@@ -257,7 +281,9 @@ DefaultType             text/plain
     AddCharset          UTF-8        .utf8
 </IfModule>
 <IfModule negotiation_module>
-    LanguagePriority    en da nl et fr de el it ja kr no pl pt pt-br ru ltz ca es sv tw
+    AddHandler          type-map     .var
+    LanguagePriority    en ca cs da de el eo es et fr he hr it ja ko ltz nl nn no pl pt pt-BR ru sv zh-CN zh-TW
+    ForceLanguagePriority Prefer Fallback
 </IfModule>
 <IfModule mime_magic_module>
     MIMEMagicFile       @l_prefix@/etc/apache/mime.magic
@@ -268,7 +294,7 @@ DefaultType             text/plain
     SSLRandomSeed           startup builtin
     SSLRandomSeed           connect builtin
     SSLMutex                sem
-    SSLSessionCache         shm:@l_prefix@/var/apache/run/ssl_scache(512000)
+    SSLSessionCache         shm:@l_prefix@/var/apache/run/apache.ssl_scache(512000)
     SSLSessionCacheTimeout  300
     SSLCipherSuite          ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP:+eNULL
     <IfModule setenvif_module>
@@ -284,6 +310,18 @@ DefaultType             text/plain
     </Directory>
     AddType application/x-x509-ca-cert .crt
     AddType application/x-pkcs7-crl    .crl
+</IfModule>
+
+#   DAV support
+<IfModule dav_module>
+    DavLockDB           @l_prefix@/var/apache/run/apache.davlock
+    BrowserMatch        "Microsoft Data Access Internet Publishing Provider" redirect-carefully
+    BrowserMatch        "MS FrontPage"                                       redirect-carefully
+    BrowserMatch        "^WebDrive"                                          redirect-carefully
+    BrowserMatch        "^WebDAVFS/1.[0123]"                                 redirect-carefully
+    BrowserMatch        "^gnome-vfs/1.0"                                     redirect-carefully
+    BrowserMatch        "^XML Spy"                                           redirect-carefully
+    BrowserMatch        "^Dreamweaver-WebDAV-SCM1"                           redirect-carefully
 </IfModule>
 
 #   Include Extension Configurations
