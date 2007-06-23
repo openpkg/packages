@@ -167,3 +167,40 @@ Index: libiberty/fibheap.c
  static void fibheap_ins_root (fibheap_t, fibnode_t);
  static void fibheap_rem_root (fibheap_t, fibnode_t);
 
+-----------------------------------------------------------------------------
+
+Silently ignore ld(1) option --hash-style=ARG which
+RedHat/Fedora introduce in GNU binutils >= 2.17.50.
+This is required to be able to build GCC under Fedora 7
+as here the vendor cc(1) temporarily used our ld(1).
+
+Index: ld/emultempl/elf32.em
+--- ld/emultempl/elf32.em.orig	2006-06-12 15:05:04 +0200
++++ ld/emultempl/elf32.em	2007-06-23 14:46:32 +0200
+@@ -1734,6 +1734,7 @@
+ #define OPTION_GROUP			(OPTION_ENABLE_NEW_DTAGS + 1)
+ #define OPTION_EH_FRAME_HDR		(OPTION_GROUP + 1)
+ #define OPTION_EXCLUDE_LIBS		(OPTION_EH_FRAME_HDR + 1)
++#define OPTION_HASH_STYLE		(OPTION_EXCLUDE_LIBS + 1)
+ 
+ static void
+ gld${EMULATION_NAME}_add_options
+@@ -1750,6 +1751,7 @@
+     {"enable-new-dtags", no_argument, NULL, OPTION_ENABLE_NEW_DTAGS},
+     {"eh-frame-hdr", no_argument, NULL, OPTION_EH_FRAME_HDR},
+     {"exclude-libs", required_argument, NULL, OPTION_EXCLUDE_LIBS},
++    {"hash-style", required_argument, NULL, OPTION_HASH_STYLE},
+     {"Bgroup", no_argument, NULL, OPTION_GROUP},
+ EOF
+ fi
+@@ -1806,6 +1808,10 @@
+       add_excluded_libs (optarg);
+       break;
+ 
++    case OPTION_HASH_STYLE:
++      /* silently ignore --hash-style=ARG from GNU binutils >= 2.17.50 */
++      break;
++
+     case 'z':
+       if (strcmp (optarg, "initfirst") == 0)
+ 	link_info.flags_1 |= (bfd_vma) DF_1_INITFIRST;
