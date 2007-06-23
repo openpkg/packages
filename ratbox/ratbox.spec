@@ -38,7 +38,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20070518
+Release:      20070623
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
@@ -131,9 +131,10 @@ AutoReqProv:  no
           -e 's;==;=;g' \
           configure
       CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
+      CFLAGS="%{l_cflags -O `pkg-config sqlite3 --cflags-only-other`}" \
+      CPPFLAGS="%{l_cppflags} `pkg-config sqlite3 --cflags-only-I`" \
+      LDFLAGS="%{l_ldflags} `pkg-config sqlite3 --libs-only-other`" \
+      LIBS="%{l_ldflags} `pkg-config sqlite3 --libs-only-l`" \
       ./configure \
           --prefix=%{l_prefix} \
           --sbindir=%{l_prefix}/bin \
