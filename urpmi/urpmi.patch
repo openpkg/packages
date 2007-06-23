@@ -84,9 +84,9 @@ Index: URPM-1.65/URPM.xs
  
  #undef Fflush
  #undef Mkdir
-Index: rpmtools-5.2.1/Makefile.PL
---- rpmtools-5.2.1/Makefile.PL.orig	2007-06-15 22:53:22 +0200
-+++ rpmtools-5.2.1/Makefile.PL	2007-06-22 19:43:44 +0200
+Index: rpmtools-5.3.2/Makefile.PL
+--- rpmtools-5.3.2/Makefile.PL.orig	2007-06-15 22:53:22 +0200
++++ rpmtools-5.3.2/Makefile.PL	2007-06-22 19:43:44 +0200
 @@ -35,8 +35,8 @@
          RPMTOOLSVERSION => $rpmtools_version,
          FROMC => 'parsehdlist rpm2header #rpm-find-leaves',
@@ -107,9 +107,9 @@ Index: rpmtools-5.2.1/Makefile.PL
      INC		    => '',
      LIBS	    => [ '' ],
      INSTALLDIRS	    => 'vendor',
-Index: rpmtools-5.2.1/parsehdlist.c
---- rpmtools-5.2.1/parsehdlist.c.orig	2007-06-15 09:24:49 +0200
-+++ rpmtools-5.2.1/parsehdlist.c	2007-06-22 19:43:44 +0200
+Index: rpmtools-5.3.2/parsehdlist.c
+--- rpmtools-5.3.2/parsehdlist.c.orig	2007-06-15 09:24:49 +0200
++++ rpmtools-5.3.2/parsehdlist.c	2007-06-22 19:43:44 +0200
 @@ -7,6 +7,7 @@
  #include <unistd.h>
  #include <signal.h>
@@ -118,9 +118,9 @@ Index: rpmtools-5.2.1/parsehdlist.c
  #include <rpm/rpmlib.h>
  #include <rpm/header.h>
  #include <stdio.h>
-Index: rpmtools-5.2.1/rpm2header.c
---- rpmtools-5.2.1/rpm2header.c.orig	2007-06-15 09:24:49 +0200
-+++ rpmtools-5.2.1/rpm2header.c	2007-06-22 19:43:44 +0200
+Index: rpmtools-5.3.2/rpm2header.c
+--- rpmtools-5.3.2/rpm2header.c.orig	2007-06-15 09:24:49 +0200
++++ rpmtools-5.3.2/rpm2header.c	2007-06-22 19:43:44 +0200
 @@ -5,7 +5,8 @@
  #include <sys/stat.h>
  #include <fcntl.h>
