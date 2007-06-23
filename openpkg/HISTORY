@@ -2,6 +2,7 @@
 2007
 ====
 
+20070623 apply a workaround to GNU gzip for resolving potential futimens() conflict (fixes built under Fedora 7)
 20070620 more consistently use "shtool platform" for building OpenSSL
 20070616 teach OpenSSL config to identify cc being a disguised gcc (pass -gcc to Configure but run cc)
 20070614 synchronize 64bit -fPIC option and ./config usage from "openssl" package

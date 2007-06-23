@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20070620
+%define       V_openpkg  20070623
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -527,6 +527,7 @@ Provides:     OpenPKG
       case $plid in
           Darwin/* ) echo "gzip_cv_assembler=no" >>config.cache ;;
       esac
+      sh $shtool subst -e 's/futimens/gzip_&/' gzip.c lib/utimens.[ch]
       CC="${l_cc}" \
       GREP="grep" \
       ./configure \
