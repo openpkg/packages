@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070227
+Release:      20070623
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
@@ -82,6 +82,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
