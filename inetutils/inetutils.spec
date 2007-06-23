@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.5
-Release:      20061128
+Release:      20070623
 
 #   package options
 %option       with_legacy  no
@@ -76,6 +76,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --program-prefix=g \
         --disable-servers \
         --disable-tftp \
