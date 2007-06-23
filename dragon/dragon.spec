@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_base   1.0.13
-%define       V_dragon 1.2.9
+%define       V_base   1.0.14
+%define       V_dragon 1.2.10
 
 #   package information
 Name:         dragon
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_dragon}
-Release:      20070616
+Release:      20070623
 
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
