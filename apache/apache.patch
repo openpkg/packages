@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
 --- build/config_vars.sh.in.orig	2006-07-12 05:38:44 +0200
-+++ build/config_vars.sh.in	2007-06-22 17:28:50 +0200
++++ build/config_vars.sh.in	2007-06-23 11:42:21 +0200
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -12,7 +12,7 @@ Index: build/config_vars.sh.in
  
 Index: config.layout
 --- config.layout.orig	2004-11-21 19:50:36 +0100
-+++ config.layout	2007-06-22 17:28:50 +0200
++++ config.layout	2007-06-23 11:42:21 +0200
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -24,7 +24,7 @@ Index: config.layout
      runtimedir:    ${localstatedir}/run
 Index: configure
 --- configure.orig	2007-01-06 07:40:00 +0100
-+++ configure	2007-06-22 17:28:50 +0200
++++ configure	2007-06-23 11:42:21 +0200
 @@ -2711,6 +2711,11 @@
     { (exit 1); exit 1; }; }
  fi
@@ -51,7 +51,7 @@ Index: configure
  reconfig.yes)
 Index: docs/conf/mime.types
 --- docs/conf/mime.types.orig	2006-01-29 23:34:37 +0100
-+++ docs/conf/mime.types	2007-06-22 17:28:50 +0200
++++ docs/conf/mime.types	2007-06-23 11:42:21 +0200
 @@ -265,6 +265,22 @@
  application/vnd.novadigm.edm
  application/vnd.novadigm.edx
@@ -77,7 +77,7 @@ Index: docs/conf/mime.types
  application/vnd.palm
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24 +0100
-+++ docs/docroot/index.html	2007-06-22 17:29:05 +0200
++++ docs/docroot/index.html	2007-06-23 11:42:21 +0200
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -88,9 +88,33 @@ Index: docs/docroot/index.html
 +    You now have to read the <a href="/apache-manual/">documentation</a> and configure it according to your local demands. 
 +  </body>
 +</html>
+Index: modules/generators/mod_autoindex.c
+--- modules/generators/mod_autoindex.c.orig	2006-07-12 05:38:44 +0200
++++ modules/generators/mod_autoindex.c	2007-06-23 11:43:20 +0200
+@@ -1544,17 +1544,17 @@
+ 
+             ++cols;
+         }
+-        ap_rputs("<th>", r);
++        ap_rputs("<th align=\"left\">", r);
+         emit_link(r, "Name", K_NAME, keyid, direction,
+                   colargs, static_columns);
+         if (!(autoindex_opts & SUPPRESS_LAST_MOD)) {
+-            ap_rputs("</th><th>", r);
++            ap_rputs("</th><th align=\"right\">", r);
+             emit_link(r, "Last modified", K_LAST_MOD, keyid, direction,
+                       colargs, static_columns);
+             ++cols;
+         }
+         if (!(autoindex_opts & SUPPRESS_SIZE)) {
+-            ap_rputs("</th><th>", r);
++            ap_rputs("</th><th align=\"right\">", r);
+             emit_link(r, "Size", K_SIZE, keyid, direction,
+                       colargs, static_columns);
+             ++cols;
 Index: server/Makefile.in
 --- server/Makefile.in.orig	2006-03-09 22:29:55 +0100
-+++ server/Makefile.in	2007-06-22 17:28:50 +0200
++++ server/Makefile.in	2007-06-23 11:42:21 +0200
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -103,7 +127,7 @@ Index: server/Makefile.in
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: srclib/apr-util/crypto/getuuid.c
 --- srclib/apr-util/crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
-+++ srclib/apr-util/crypto/getuuid.c	2007-06-22 17:28:50 +0200
++++ srclib/apr-util/crypto/getuuid.c	2007-06-23 11:42:21 +0200
 @@ -131,7 +131,7 @@
  
      /* crap. this isn't crypto quality, but it will be Good Enough */
@@ -115,7 +139,7 @@ Index: srclib/apr-util/crypto/getuuid.c
      return rand() & 0x0FFFF;
 Index: support/apxs.in
 --- support/apxs.in.orig	2006-07-12 05:38:44 +0200
-+++ support/apxs.in	2007-06-22 17:28:50 +0200
++++ support/apxs.in	2007-06-23 11:42:21 +0200
 @@ -338,8 +338,7 @@
      exit(1);
  }
