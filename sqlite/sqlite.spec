@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070620
+Release:      20070623
 
 #   package options
 %option       with_utf8            no
@@ -180,12 +180,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install SQLite
-    ( cd sqlite-%{V_sqlite}
-      %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix}
-      %{l_shtool} install -c -m 644 \
-          sqlite3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
-    ) || exit $?
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_shtool} install -c -m 644 \
+        sqlite3.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1
 
     #   install SQLite ODBC driver (optional)
 %if "%{with_odbc}" == "yes"
