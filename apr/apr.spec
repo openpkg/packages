@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20070622
+Release:      20070623
 
 #   package options
 %option       with_threads  no
@@ -118,12 +118,18 @@ AutoReqProv:  no
       %{l_make} %{l_mflags -O}
     ) || exit $?
     ( cd apr-util-%{V_apr_util}
+      cp /dev/null config.cache
+%if "%{with_iconv}" == "no"
+      ( echo "ac_cv_header_iconv_h=no"
+      ) >config.cache
+%endif
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
 %if "%{with_ldap}" == "yes"
       LIBS="-lssl -lcrypto" \
 %endif
       ./configure \
+          --cache-file=./config.cache \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
