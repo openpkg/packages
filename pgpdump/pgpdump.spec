@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        PGP
 License:      GPL
 Version:      0.25
-Release:      20061113
+Release:      20070623
 
 #   list of sources
 Source0:      http://pgp.iijlab.net/pgpdump/pgpdump-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog pgpdump = {
         version   = %{version}
-        url       = http://www.pgpdump.net/version.html
+        url       = http://pgp.iijlab.net/pgpdump/
         regex     = pgpdump-(__VER__)\.tar\.gz
     }
 
