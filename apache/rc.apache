@@ -46,7 +46,7 @@
     ( cd @l_prefix@/var/apache/run
       [ -e @l_prefix@/etc/apache/apache.sh ] &&
           . @l_prefix@/etc/apache/apache.sh
-      @l_prefix@/sbin/apache -k start
+      @l_prefix@/sbin/apache
     ) || exit $?
 
 %stop -u @l_susr@
