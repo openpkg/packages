@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/LGPL
 Version:      1.0.9
-Release:      20070608
+Release:      20070624
 
 #   package options
 %option       with_git  no
@@ -64,8 +64,8 @@ AutoReqProv:  no
 %track
     prog darcs = {
         version   = %{version}
-        url       = http://abridgegame.org/darcs/
-        regex     = darcs-(__VER__)\.tar\.gz
+        url       = http://darcs.net/
+        regex     = darcs-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
