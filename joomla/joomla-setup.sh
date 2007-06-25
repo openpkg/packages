@@ -26,8 +26,8 @@ case "$cmd" in
 
         #   activate installer
         rm -f @l_prefix@/lib/joomla/runtime/configuration.php
-        rm -f @l_prefix@/lib/joomla/runtime/installation >/dev/null 2>&1 || true
-        ln -s ../installation @l_prefix@/lib/joomla/runtime/installation
+        rm -rf @l_prefix@/lib/joomla/runtime/installation >/dev/null 2>&1 || true
+        cp -rp @l_prefix@/lib/joomla/installation @l_prefix@/lib/joomla/runtime/
         ;;
     cleanup )
         #   deactivate installer
