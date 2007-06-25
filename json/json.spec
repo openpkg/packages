@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js}
-Release:      20070624
+Release:      20070625
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
@@ -92,7 +92,7 @@ AutoReqProv:  no
         regex     = JSON-DWIW-(__VER__)\.tar\.gz
     }
     prog json:json-pl4 = {
-        version   = 0%{V_api_pl4}
+        version   = %{V_api_pl4}0
         url       = http://www.cpan.org/authors/id/M/ML/MLEHMANN/
         regex     = JSON-XS-(__VER__)\.tar\.gz
         transform = "s/^(\d+\.\d)$/${1}0/; $_"
