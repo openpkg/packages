@@ -33,11 +33,11 @@ URL:          http://apr.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20070623
+Release:      20070625
 
 #   package options
 %option       with_threads  no
