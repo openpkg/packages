@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_libssh2    0.14
+%define       V_libssh2    0.15
 %define       V_libssh     0.2
 %define       V_net_ssh2   0.10
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20070225
+Release:      20070626
 
 #   package options
 %option       with_perl  no
@@ -100,8 +100,10 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --with-openssl=%{l_prefix} \
-          --with-libz=%{l_prefix}
+          --with-libz=%{l_prefix} \
+          --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
     ( cd libssh-%{V_libssh}
