@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.45
-Release:      20070615
+Version:      1.46
+Release:      20070626
 
 #   package options
 %option       with_fsl  yes
@@ -102,7 +102,7 @@ AutoReqProv:  no
         src/crossroads-daemon/crossroads-daemon \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
-        doc/crossroads.man $RPM_BUILD_ROOT%{l_prefix}/man/man8/crossroads.8
+        doc/crossroads.1 $RPM_BUILD_ROOT%{l_prefix}/man/man8/crossroads.8
     l_shmkey=`%{l_uuid} -v3 ns:URL "file://%{l_prefix}" | sed -e 's;^.*\(........\)$;\1;'`
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e "s;@l_shmkey@;$l_shmkey;" \
