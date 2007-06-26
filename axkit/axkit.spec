@@ -61,7 +61,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_axkit}
-Release:      20070622
+Release:      20070626
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/axkit/AxKit-%{V_axkit}.tar.gz

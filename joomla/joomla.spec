@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20070625
+Release:      20070626
 
 #   list of sources
 Source0:      http://downloads.joomlacode.org/frsrelease/1/0/1/10113/Joomla-%{V_dist}.tar.gz
