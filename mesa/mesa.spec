@@ -54,10 +54,11 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Mesa is a 3-D graphics library with an API which is very similar to
-    that of OpenGL. To the extent that Mesa utilizes the OpenGL command
-    syntax or state machine, it is being used with authorization from
-    Silicon Graphics, Inc. (SGI).
+    Mesa is a full-featured 3D graphics rendering library providing the
+    official OpenGL 2.0 and OpenGL 2.1 APIs. A variety of device drivers
+    allow Mesa to be used in many different environments ranging from
+    software emulation to complete hardware acceleration for modern
+    GPUs.
 
 %track
     prog mesa:MesaLib = {
