@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.5.0
-Release:      20070425
+Release:      20070627
 
 #   package options
 %option       with_x11  yes
@@ -87,6 +87,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-recommended-packages \
         --with-readline \
         --without-gnome \
@@ -112,7 +113,11 @@ AutoReqProv:  no
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_shtool} subst \
         -e 's;^\(R_HOME_DIR\)=.*;\1=%{l_prefix}/lib/r;' \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/R
+        -e 's;^\(R_SHARE_DIR\)=.*;\1=%{l_prefix}/lib/r/share;' \
+        -e 's;^\(R_INCLUDE_DIR\)=.*;\1=%{l_prefix}/lib/r/include;' \
+        -e 's;^\(R_DOC_DIR\)=.*;\1=%{l_prefix}/lib/r/doc;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/R \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/R/bin/R
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/R \
         $RPM_BUILD_ROOT%{l_prefix}/lib/r
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
