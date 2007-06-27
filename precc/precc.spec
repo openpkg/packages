@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Open Source
-Version:      2.57
-Release:      20070616
+Version:      2.58
+Release:      20070627
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -72,7 +72,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       ./configure \
             --prefix=$RPM_BUILD_ROOT%{l_prefix}
-      %{l_make} %{l_mflags -O} binary library
+      %{l_make} %{l_mflags} all
     ) || exit $?
 
 %install
@@ -82,20 +82,26 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/precc \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/precc \
-        $RPM_BUILD_ROOT%{l_prefix}/doc
+        $RPM_BUILD_ROOT%{l_prefix}/share/precc
     ( cd src
       %{l_make} %{l_mflags} \
-           install-bin install-lib \
-           install-inc install-doc
+           install install-doc
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
        $RPM_BUILD_ROOT%{l_prefix}/include/precc/
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/preccx \
+       $RPM_BUILD_ROOT%{l_prefix}/share/precc/doc
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc1.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc.a
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc1.a
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc2.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc2.a
+    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc4.a \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc4.a
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%doc %{l_prefix}/share/precc/doc/*'
 
 %files -f files
 
