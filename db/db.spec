@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20070507
+Release:      20070628
 
 #   package options
 %option       with_compat no
@@ -116,6 +116,7 @@ AutoReqProv:  no
 %else
         --disable-cxx \
 %endif
+        --disable-java \
         --with-mutex="$mutex" \
         --disable-shared
 
