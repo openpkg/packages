@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      6.5.3
-Release:      20070609
+Version:      7.0
+Release:      20070627
 
 #   package options
 %option       with_demos  no
@@ -63,17 +63,17 @@ AutoReqProv:  no
     prog mesa:MesaLib = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaLib-(6\.\d+(?:\.\d+)?)\.tar\.bz2
+        regex     = MesaLib-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
     prog mesa:MesaGLUT = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaGLUT-(6\.\d+(?:\.\d+)?)\.tar\.bz2
+        regex     = MesaGLUT-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
     prog mesa:MesaDemos = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaDemos-(6\.\d+(?:\.\d+)?)\.tar\.bz2
+        regex     = MesaDemos-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
 
 %prep
