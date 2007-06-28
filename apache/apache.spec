@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.4
-Release:      20070626
+Release:      20070628
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -222,8 +222,10 @@ Conflicts:    apache13
         --enable-info \
         --enable-mime-magic \
         --enable-vhost-alias \
+        --enable-auth-digest \
         --enable-auth-dbm \
         --enable-authz-dbm \
+        --enable-authz-owner \
         --enable-unique-id \
         --disable-shared
 
