@@ -289,6 +289,10 @@ Conflicts:    apache13
       rm -rf style/latex
     ) || exit $?
 
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.dav
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -296,7 +300,8 @@ Conflicts:    apache13
         '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/suexec' \
 %endif
         '%config %{l_prefix}/etc/apache/*' \
-        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base'
+        '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base' \
+        '%dir %attr(750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache.dav'
 
 %files -f files
 
