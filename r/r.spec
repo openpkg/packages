@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.5.0
-Release:      20070627
+Version:      2.5.1
+Release:      20070628
 
 #   package options
 %option       with_x11  yes
@@ -110,7 +110,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     %{l_shtool} subst \
         -e 's;^\(R_HOME_DIR\)=.*;\1=%{l_prefix}/lib/r;' \
         -e 's;^\(R_SHARE_DIR\)=.*;\1=%{l_prefix}/lib/r/share;' \
