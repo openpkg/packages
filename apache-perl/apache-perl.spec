@@ -36,12 +36,13 @@ Class:        BASE
 Group:        Web
 License:      Artistic/GPL
 Version:      %{V_mod_perl}
-Release:      20070622
+Release:      20070628
 
 #   list of sources
 Source0:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
+Patch0:       apache-perl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mod_perl-%{V_mod_perl}
+    %patch -p0
 
 %build
     #   configure toolkit
