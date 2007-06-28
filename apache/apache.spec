@@ -233,14 +233,17 @@ Conflicts:    apache13
     %{l_make} %{l_mflags}
 
 %install
-    #   install Apache
+    #   install package
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
-    #   adjust permissions
-    chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/envvars
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.dav
 
-    #   adjust GNU libtool configuration
+    #   adjust GNU libtool configuration for apxs(1) runtime
     %{l_shtool} install -c -m 755 \
         -e 's;^build_libtool_libs=no;build_libtool_libs=yes;' \
         %{l_prefix}/share/apr/build-1/libtool \
@@ -262,13 +265,10 @@ Conflicts:    apache13
         %{SOURCE apache.base} \
         %{SOURCE apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
-    mv $RPM_BUILD_ROOT%{l_prefix}/etc/apache/magic \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/apache/magic \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/mime.magic
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
 
     #   install run-command script
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.apache} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -288,10 +288,6 @@ Conflicts:    apache13
       rm -rf style/xsl
       rm -rf style/latex
     ) || exit $?
-
-    #   create additional directories
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.dav
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -319,6 +315,8 @@ Conflicts:    apache13
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} apache stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/apache/log/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/apache/log/*   >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/apache/run/*/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/apache/run/*   >/dev/null 2>&1 || true
     exit 0
 
