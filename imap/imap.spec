@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_real 2006j
-%define       V_here 2006j
+%define       V_here   2006j1
+%define       V_real   2006j1
+%define       V_subdir 2006j
 
 #   package information
 Name:         imap
@@ -37,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20070628
+Release:      20070629
 
 #   package options
 %option       with_ssl      yes
@@ -82,7 +83,7 @@ Conflicts:    imaputils
     }
 
 %prep
-    %setup -q -n imap-%{V_real}
+    %setup -q -n imap-%{V_subdir}
     %patch -p0
 %if "%{with_annotate}" == "yes"
     %patch -p0 -P 1
