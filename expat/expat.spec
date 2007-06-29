@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_base 2.0.1
-%define       V_date 2007-06-05
-
 #   package information
 Name:         expat
 Summary:      XML Parsing Library
@@ -36,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
-Version:      %{V_base}
-Release:      20070606
+Version:      2.0.1
+Release:      20070629
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/expat/expat-%{V_base}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/expat/expat-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,13 +54,13 @@ AutoReqProv:  no
 
 %track
     prog expat = {
-        version   = %{V_base}
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/expat/
         regex     = expat-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n expat-%{V_date}
+    %setup -q
 
 %build
     CC="%{l_cc}" \
