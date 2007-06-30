@@ -33,10 +33,11 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      2.4
-Release:      20061013
+Release:      20070630
 
 #   list of sources
 Source0:      http://samba.org/ftp/ccache/ccache-%{version}.tar.gz
+Patch0:       ccache.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
