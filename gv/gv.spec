@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.6.2
-Release:      20061121
+Version:      3.6.3
+Release:      20070630
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       gv.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, getopt
+BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript, gcc, make
+PreReq:       OpenPKG, openpkg >= 20040130, X11, xaw3d, ghostscript
 AutoReq:      no
 AutoReqProv:  no
 
@@ -89,7 +89,7 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir`
-    %{l_make} %{l_mflags -O} LDADD="-lgetopt"
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
