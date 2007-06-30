@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      1.4
-Release:      20070114
+Version:      1.5
+Release:      20070630
 
 #   package options
 %option       with_mysql  no
@@ -113,6 +113,7 @@ AutoReqProv:  no
         --without-guile \
         --without-server-guile \
         --enable-snmp \
+        --enable-client \
 %if "%{with_mysql}" == "yes"
         --with-mysql \
 %endif
