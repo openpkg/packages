@@ -22,6 +22,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 4
+%define       V_minor 2
+%define       V_micro 4p3
+
 #   package information
 Name:         ntp
 Summary:      Network Time Protocol (NTP) Daemon
@@ -32,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Network
 License:      BSD-style
-Version:      4.2.4p0
-Release:      20070307
+Version:      %{V_major}.%{V_minor}.%{V_micro}
+Release:      20070630
 
 #   package options
 %option       with_fsl     yes
@@ -42,7 +47,7 @@ Release:      20070307
 %option       with_local   yes
 
 #   list of sources
-Source0:      ftp://ftp.udel.edu/pub/ntp/ntp4/ntp-%{version}.tar.gz
+Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp%{V_major}/ntp-%{V_major}.%{V_minor}/ntp-%{version}.tar.gz
 Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
@@ -81,7 +86,7 @@ AutoReqProv:  no
 %track
     prog ntp = {
         version   = %{version}
-        url       = ftp://ftp.udel.edu/pub/ntp/ntp4/
+        url       = http://support.ntp.org/bin/view/Main/SoftwareDownloads
         regex     = ntp-(\d+\.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
