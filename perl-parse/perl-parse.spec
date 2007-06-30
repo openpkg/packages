@@ -31,7 +31,7 @@
 %define       V_config_scoped             0.11
 %define       V_string_tokenizer          0.05
 %define       V_parse_recdescent          1.94
-%define       V_parse_recdescent_faq      5.00
+%define       V_parse_recdescent_faq      5.02
 %define       V_parse_recdescent_deparse  1.00
 %define       V_parse_recdescent_consumer 1.03
 %define       V_parse_yapp                1.05
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070622
+Release:      20070630
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
