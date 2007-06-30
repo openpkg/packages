@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_here  20060214
-%define       V_init  2006-02-14
-%define       V_base  2006-02-14
+%define       V_here  20070628
+%define       V_init  2007-06-28
+%define       V_base  2007-06-28
 
 #   package information
 Name:         pax
@@ -38,11 +38,12 @@ Class:        EVAL
 Group:        Archiver
 License:      CPL
 Version:      %{V_here}
-Release:      20061013
+Release:      20070630
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
 Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/INIT.%{V_init}.tgz
+Patch0:       pax.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,11 +75,13 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
+    HOME=`pwd`; export HOME
     SHELL=/bin/sh; export SHELL
     $SHELL -c './bin/package "read" || true'
-    $SHELL -c './bin/package "make" CC="%{l_cc}" LDFLAGS="-static"'
+    $SHELL -c './bin/package "make" CC="%{l_cc}" MAKESKIP="3d|bzip|codexlib|coshell|cpp|cs|html|mam|msgcc|probe|proto|ss|tests|tw" || true'
 
 %install
     rm -rf $RPM_BUILD_ROOT
