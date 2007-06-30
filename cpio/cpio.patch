@@ -1,6 +1,6 @@
 Index: lib/argp-help.c
---- lib/argp-help.c.orig	2007-05-11 15:15:30 +0200
-+++ lib/argp-help.c	2007-06-08 18:56:21 +0200
+--- lib/argp-help.c.orig	2007-06-28 19:18:55 +0200
++++ lib/argp-help.c	2007-06-30 09:44:04 +0200
 @@ -570,7 +570,7 @@
    return val;
  }
@@ -10,18 +10,9 @@ Index: lib/argp-help.c
  __attribute__ ((always_inline))
  hol_entry_long_iterate (const struct hol_entry *entry,
  			int (*func)(const struct argp_option *opt,
-@@ -595,7 +595,7 @@
- }
- 
- /* Iterator that returns true for the first short option.  */
--static inline int
-+static int
- until_short (const struct argp_option *opt, const struct argp_option *real,
- 	     const char *domain, void *cookie)
- {
 Index: lib/rtapelib.c
---- lib/rtapelib.c.orig	2006-12-05 08:39:38 +0100
-+++ lib/rtapelib.c	2007-06-08 18:56:21 +0200
+--- lib/rtapelib.c.orig	2007-06-27 15:49:45 +0200
++++ lib/rtapelib.c	2007-06-30 09:44:04 +0200
 @@ -625,7 +625,7 @@
  {
    char command_buffer[COMMAND_BUFFER_SIZE];
@@ -45,8 +36,8 @@ Index: lib/rtapelib.c
  
          *--p = 0;
 Index: lib/system.h
---- lib/system.h.orig	2006-09-08 18:57:52 +0200
-+++ lib/system.h	2007-06-08 18:56:21 +0200
+--- lib/system.h.orig	2007-06-27 15:49:45 +0200
++++ lib/system.h	2007-06-30 09:44:04 +0200
 @@ -425,7 +425,7 @@
  
  #include <intprops.h>
@@ -57,8 +48,8 @@ Index: lib/system.h
  /* Prototypes for external functions.  */
  
 Index: src/userspec.c
---- src/userspec.c.orig	2007-05-18 12:02:31 +0200
-+++ src/userspec.c	2007-06-08 18:56:21 +0200
+--- src/userspec.c.orig	2007-06-27 16:00:13 +0200
++++ src/userspec.c	2007-06-30 09:44:04 +0200
 @@ -22,6 +22,7 @@
  #include <system.h>
  
