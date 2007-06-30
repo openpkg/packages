@@ -2,6 +2,7 @@
 2007
 ====
 
+20070630 upgrade to GNU tar 1.18
 20070625 upgrade to cURL 7.16.3
 20070624 upgrade to openpkg-tools 1.4.5
 20070623 apply a workaround to GNU gzip for resolving potential futimens() conflict (fixes built under Fedora 7)
