@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.8
-%define       V_minor 2
+%define       V_minor 4
 
 #   package information
 Name:         xchat
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070517
+Release:      20070701
 
 #   list of sources
 Source0:      http://www.xchat.org/files/source/%{V_major}/xchat-%{version}.tar.bz2
