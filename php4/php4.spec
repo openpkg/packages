@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070504
+Release:      20070702
 
 #   package options
 %option       with_bc                   no
@@ -76,7 +76,6 @@ Release:      20070504
 %option       with_sendmail             no
 %option       with_snmp                 no
 %option       with_ssl                  no
-%option       with_transsid             no
 %option       with_versioning           no
 %option       with_wddx                 no
 %option       with_xml                  no
@@ -411,9 +410,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_bc}" == "yes"
         --enable-bcmath \
-%endif
-%if "%{with_transsid}" == "yes"
-        --enable-trans-sid \
 %endif
 %if "%{with_mhash}" == "yes"
         --with-mhash=%{l_prefix} \
