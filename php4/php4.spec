@@ -157,10 +157,6 @@ PreReq:       openldap::with_sasl = no
 BuildPreReq:  mm
 PreReq:       mm
 %endif
-%if "%{with_pcre}" == "yes"
-BuildPreReq:  pcre
-PreReq:       pcre
-%endif
 %if "%{with_java}" == "yes"
 BuildPreReq:  j2se
 PreReq:       j2se
@@ -372,7 +368,7 @@ AutoReqProv:  no
         --enable-session \
 %endif
 %if "%{with_pcre}" == "yes"
-        --with-pcre=%{l_prefix} \
+        --with-pcre-regex \
 %endif
 %if "%{with_ftp}" == "yes"
         --enable-ftp \
