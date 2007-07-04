@@ -79,7 +79,7 @@ AutoReqProv:  no
 
     #   unpack vendor distribution and relocate to final location
     %{l_tar} -cf - \
-        bin/*.sh bin/*.jar common conf server shared webapps |\
+        bin/*.sh bin/*.jar conf lib webapps |\
     ( umask 022
       cd $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/
       %{l_tar} -xf -
@@ -105,7 +105,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tomcat/webapps
 
     #   patch paths for logs and temp
-    %{l_shtool} -d subst \
+    %{l_shtool} subst \
         -e 's;directory="logs";directory="%{l_prefix}/var/tomcat/log";' \
         $RPM_BUILD_ROOT%{l_prefix}/var/tomcat/conf/server.xml
     %{l_shtool} subst \
