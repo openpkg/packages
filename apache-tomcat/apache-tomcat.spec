@@ -38,6 +38,7 @@ Release:      20070704
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-connectors/jk/source/jk-%{version}/tomcat-connectors-%{version}-src.tar.gz
 Source1:      apache-tomcat.conf
+Source2:      apache-tomcat.workers
 
 #   build information
 Prefix:       %{l_prefix}
@@ -83,11 +84,15 @@ AutoReqProv:  no
 
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache-tomcat \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache \
         $RPM_BUILD_ROOT%{l_prefix}/var/apache-tomcat
 
     #   install config
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE apache-tomcat.workers} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache-tomcat/workers.properties
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE apache-tomcat.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
@@ -100,6 +105,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/apache-tomcat/workers.properties' \
         '%config %{l_prefix}/etc/apache/apache.d/apache-tomcat.conf'
 
 %files -f files
