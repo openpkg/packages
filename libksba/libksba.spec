@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.0.1
-Release:      20061130
+Version:      1.0.2
+Release:      20070704
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libksba/libksba-%{version}.tar.bz2
