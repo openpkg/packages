@@ -1,0 +1,9 @@
+Index: linc.m4
+--- linc.m4.orig	2001-03-14 06:12:41 +0100
++++ linc.m4	2007-07-04 14:45:42 +0200
+@@ -1,4 +1,4 @@
+-AC_DEFUN(AM_PATH_LINC,
++AC_DEFUN([AM_PATH_LINC],
+ [dnl
+ dnl Get the cflags and libs from the linc-config script
+ dnl

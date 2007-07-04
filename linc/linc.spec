@@ -37,10 +37,11 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20070704
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/linc/%{V_major}/linc-%{version}.tar.gz
+Patch0:       linc.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,6 +67,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/linc-1\.0;/linc;g' \
         Makefile.in linc-config.in linc.pc.in \
