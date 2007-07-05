@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2006-11-20 23:31:44 +0100
++++ configure	2007-07-05 14:56:39 +0200
+@@ -7405,7 +7405,7 @@
+ if test -n "$MZSCHEME"; then
+ echo "$as_me:$LINENO: checking for MzScheme dynext object" >&5
+ echo $ECHO_N "checking for MzScheme dynext object... $ECHO_C" >&6
+-MZDYNOBJ=`$MZSCHEME --mute-banner --version --eval '(begin (require (lib "link.ss" "dynext")) (with-handlers (((lambda args #t) (lambda args #f))) (for-each (lambda (x) (display x) (display " ")) ((current-make-standard-link-libraries)))) (with-handlers (((lambda args #t) (lambda args #f))) (for-each (lambda (x) (display x) (display " ")) (expand-for-link-variant (current-standard-link-libraries)))))'`
++MZDYNOBJ=""
+ echo "$as_me:$LINENO: result: $MZDYNOBJ" >&5
+ echo "${ECHO_T}$MZDYNOBJ" >&6
+ fi
