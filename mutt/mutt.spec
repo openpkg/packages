@@ -22,12 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: sidebar patch requires updating!
-
 #   package version
 %define       V_mutt                  1.5.16
 %define       V_mutt_patches          1.5.16
-%define       V_mutt_patches_sidebar  1.5.15.sidebar.20070408
+%define       V_mutt_patches_sidebar  1.5.16.sidebar.20070704
 
 #   package information
 Name:         mutt
@@ -40,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20070613
+Release:      20070705
 
 #   build options
 %option       with_comp      no
