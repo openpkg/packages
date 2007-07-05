@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070705
 
 #   package options
 %option       with_x11 no
@@ -50,8 +50,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gd, png, zlib, freetype
-PreReq:       gd, png, zlib, freetype
+BuildPreReq:  gd, png, zlib, freetype, fontconfig
+PreReq:       gd, png, zlib, freetype, fontconfig
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -84,16 +84,16 @@ AutoReqProv:  no
           -e 's;^\(CC =\).*;\1 %{l_cc} %{l_cflags -O};' \
 %if "%{with_x11}" == "yes"
           -e "s;^\\(XLIBS =\\).*;\\1 -L$x11_libdir -lX11;" \
-          -e "s;^\\(INCLUDEDIRS =\\).*;\\1 -I$x11_incdir;" \
+          -e "s;^\\(INCLUDEDIRS =\\).*;\\1 -I$x11_incdir %{l_cppflags};" \
 %else
           -e "s;^\\(XLIBS =\\).*;\\1;" \
-          -e "s;^\\(INCLUDEDIRS =\\).*;\\1;" \
+          -e "s;^\\(INCLUDEDIRS =\\).*;\\1 %{l_cppflags};" \
           -e 's;^# \(NOXFLAG = -DNOX11.*\)$;\1;' \
           -e 's;^# \(XOBJ =\).*;\1;' \
 %endif
           -e 's;^\(ploticus:.*\)$;# \1;' \
           -e 's;^# \(ploticus: plgd18.*\)$;\1;' \
-          -e 's;^# \(GD18LIBS =\)\( -lgd -lpng -lz -ljpeg -lfreetype.*\)$;\1 %{l_ldflags} \2;' \
+          -e 's;^# \(GD18LIBS =\)\( -lgd -lpng -lz -ljpeg -lfreetype.*\)$;\1 %{l_ldflags} \2 -lfontconfig -lfreetype -liconv -lexpat;' \
           -e 's;^# \(GD18H =\).*;\1 %{l_cppflags};' \
           -e 's;^# \(GDFREETYPE = -DGDFREETYPE.*\)$;\1;' \
           -e 's;^# \(PREFABS_DIR =\).*$;\1 %{l_prefix}/share/ploticus;' \
