@@ -1,6 +1,6 @@
 Index: src/carp.c
---- src/carp.c.orig	2006-02-19 00:06:17 +0100
-+++ src/carp.c	2006-02-19 08:25:51 +0100
+--- src/carp.c.orig	2007-07-04 17:17:12 +0200
++++ src/carp.c	2007-07-05 07:44:10 +0200
 @@ -133,7 +133,7 @@
      return (unsigned short) ~sum;
  }
@@ -11,8 +11,8 @@ Index: src/carp.c
  {
      SHA1_CTX ctx;
 Index: src/fillmac.c
---- src/fillmac.c.orig	2004-08-28 17:15:36 +0200
-+++ src/fillmac.c	2006-02-19 08:25:50 +0100
+--- src/fillmac.c.orig	2007-07-04 15:34:59 +0200
++++ src/fillmac.c	2007-07-05 07:44:10 +0200
 @@ -102,7 +102,7 @@
          }
          return -1;
@@ -22,25 +22,9 @@ Index: src/fillmac.c
      {
          struct lifconf lifc;
          struct lifnum lifn;
-@@ -130,13 +130,13 @@
-             return -1;
-         }        
-         lifr = lifc.lifc_req;
--        while (--lifn.lifn_count > 0) {
-+        while (lifn.lifn_count-- > 0) {
-             if (strcmp(lifr->lifr_name, interface) == 0) {
-                 break;
-             }	   
-             lifr++;
-         }
--        if (lifn.lifn_count <= 0) {
-+        if (lifn.lifn_count < 0) {
-             logfile(LOG_ERR, _("Interface [%s] not found"), interface);
-             ALLOCA_FREE(lifrspace);
-             return -1;            
 Index: src/ip_carp.h
---- src/ip_carp.h.orig	2006-02-19 00:03:58 +0100
-+++ src/ip_carp.h	2006-02-19 08:25:51 +0100
+--- src/ip_carp.h.orig	2007-07-04 15:35:07 +0200
++++ src/ip_carp.h	2007-07-05 07:44:10 +0200
 @@ -56,19 +56,19 @@
  
  struct carp_header {
@@ -113,8 +97,8 @@ Index: src/ip_carp.h
  
  /*
 Index: src/ucarp.h
---- src/ucarp.h.orig	2004-08-28 18:10:28 +0200
-+++ src/ucarp.h	2006-02-19 08:25:51 +0100
+--- src/ucarp.h.orig	2007-07-04 16:24:07 +0200
++++ src/ucarp.h	2007-07-05 07:46:30 +0200
 @@ -63,10 +63,10 @@
  #include <pcap.h>
  
@@ -130,21 +114,12 @@ Index: src/ucarp.h
  # define ether_shost ether_shost.ether_addr_octet
  # define ether_dhost ether_dhost.ether_addr_octet
  #endif
-@@ -122,7 +122,7 @@
- # define IPPROTO_CARP 112
- #endif
- #ifndef INADDR_CARP_GROUP
--# define __OBSD_IPADDR(x)     ((u_int32_t) htonl((u_int32_t)(x)))
-+# define __OBSD_IPADDR(x)     ((uint32_t) htonl((uint32_t)(x)))
- # define INADDR_CARP_GROUP    __OBSD_IPADDR(0xe0000012)    /* 224.0.0.18 */
- #endif
- #ifndef timercmp
-@@ -194,7 +194,7 @@
+@@ -192,7 +192,7 @@
      int sc_naddrs6;
      int sc_advbase;             /* seconds */
      int sc_init_counter;
 -    u_int64_t sc_counter;
 +    uint64_t sc_counter;
+     int sc_delayed_arp;
      
      /* authentication */
- #define CARP_HMAC_PAD   64

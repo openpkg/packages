@@ -24,7 +24,7 @@
 
 #   package information
 Name:         ucarp
-Summary:      Common Address Redundancy Protocol for Unix
+Summary:      Common Address Redundancy Protocol (CARP)
 URL:          http://www.ucarp.org/
 Vendor:       Frank Denis
 Packager:     OpenPKG Foundation e.V.
@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      Specific
-Version:      1.2
-Release:      20061013
+Version:      1.3
+Release:      20070705
 
 #   package options
 %option       with_fsl  yes
