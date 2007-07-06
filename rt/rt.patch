@@ -1,7 +1,7 @@
 Index: html/Ticket/Elements/ShowMessageStanza
---- html/Ticket/Elements/ShowMessageStanza.orig	2006-06-20 00:44:04 +0200
-+++ html/Ticket/Elements/ShowMessageStanza	2006-11-12 14:56:18 +0100
-@@ -46,12 +46,40 @@
+--- html/Ticket/Elements/ShowMessageStanza.orig	2007-04-24 19:21:42 +0200
++++ html/Ticket/Elements/ShowMessageStanza	2007-07-06 09:24:49 +0200
+@@ -48,12 +48,40 @@
  % if (ref($Message)) {
  <div class="message-stanza-depth-<% $Depth %>">
  <%perl>
@@ -49,9 +49,9 @@ Index: html/Ticket/Elements/ShowMessageStanza
      elsif ( ref $stanza eq "HASH" ) {
          my $content = $stanza->{raw};
 Index: lib/RT/Attachment_Overlay.pm
---- lib/RT/Attachment_Overlay.pm.orig	2006-07-18 23:51:35 +0200
-+++ lib/RT/Attachment_Overlay.pm	2006-11-12 14:58:59 +0100
-@@ -295,10 +295,12 @@
+--- lib/RT/Attachment_Overlay.pm.orig	2007-04-24 19:21:42 +0200
++++ lib/RT/Attachment_Overlay.pm	2007-07-06 09:24:49 +0200
+@@ -297,10 +297,12 @@
      eval {return( Encode::decode_utf8($content))} || return ($content);
    }
    
@@ -64,15 +64,3 @@ Index: lib/RT/Attachment_Overlay.pm
    return $content;
  }
  
-Index: lib/RT/User_Overlay.pm
---- lib/RT/User_Overlay.pm.orig	2006-06-20 00:44:04 +0200
-+++ lib/RT/User_Overlay.pm	2006-11-12 14:56:18 +0100
-@@ -264,7 +264,7 @@
-     #If the create failed.
-     unless ($id) {
-         $RT::Handle->Rollback();
--        $RT::Logger->error("Could not create a new user - " .join('-'. %args));
-+        $RT::Logger->error("Could not create a new user - " .join('-', %args));
- 
-         return ( 0, $self->loc('Could not create user') );
-     }
