@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      0.7.2
-Release:      20061115
+Version:      0.7.3
+Release:      20070706
 
 #   package options
 %option       with_x11  no
