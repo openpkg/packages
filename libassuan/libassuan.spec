@@ -29,7 +29,7 @@ URL:          http://www.gnupg.org/related_software/libassuan/
 Vendor:       Werner Koch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Libraries
 License:      GPL/LGPL
 Version:      1.0.2

@@ -29,11 +29,11 @@ URL:          http://www.gnupg.org/related_software/libksba/
 Vendor:       Werner Koch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Cryptography
 License:      GPL/LGPL
 Version:      1.0.2
-Release:      20070704
+Release:      20070706
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libksba/libksba-%{version}.tar.bz2
