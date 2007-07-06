@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      2.0.4
-Release:      20070509
+Version:      2.0.5
+Release:      20070706
 
 #   package options
 %option       with_curl  yes
@@ -50,8 +50,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130, pinentry
-BuildPreReq:  gcrypt, libksba, libassuan, gpg-error, zlib, bzip2, readline, pth, libiconv
-PreReq:       gcrypt, libksba, libassuan, gpg-error, zlib, bzip2, readline, pth, libiconv
+BuildPreReq:  gcrypt, libksba, libassuan >= 1.0.2, gpg-error, zlib, bzip2, readline, pth, libiconv
+PreReq:       gcrypt, libksba, libassuan >= 1.0.2, gpg-error, zlib, bzip2, readline, pth, libiconv
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl, openssl
 PreReq:       curl, openssl
