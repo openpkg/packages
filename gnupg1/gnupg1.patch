@@ -1,0 +1,28 @@
+Index: g10/Makefile.am
+--- g10/Makefile.am.orig	2006-12-14 10:16:00 +0100
++++ g10/Makefile.am	2007-07-06 12:00:28 +0200
+@@ -26,9 +26,9 @@
+ 
+ if ! HAVE_DOSISH_SYSTEM
+ AM_CPPFLAGS += -DLOCALEDIR="\"$(localedir)\""
+-AM_CPPFLAGS += -DGNUPG_LIBEXECDIR="\"$(libexecdir)/@PACKAGE@\""
+-AM_CPPFLAGS += -DGNUPG_DATADIR="\"$(pkgdatadir)\""
+-AM_CPPFLAGS += -DGNUPG_LIBDIR="\"$(libdir)/@PACKAGE@\""
++AM_CPPFLAGS += -DGNUPG_LIBEXECDIR="\"$(libexecdir)/@PACKAGE@1\""
++AM_CPPFLAGS += -DGNUPG_DATADIR="\"$(pkgdatadir)1\""
++AM_CPPFLAGS += -DGNUPG_LIBDIR="\"$(libdir)/@PACKAGE@1\""
+ endif
+ 
+ needed_libs = ../cipher/libcipher.a ../mpi/libmpi.a ../util/libutil.a
+Index: keyserver/Makefile.in
+--- keyserver/Makefile.in.orig	2007-03-05 10:44:42 +0100
++++ keyserver/Makefile.in	2007-07-06 12:00:09 +0200
+@@ -334,7 +334,7 @@
+ target_alias = @target_alias@
+ INCLUDES = -I$(top_srcdir)/include -I$(top_srcdir)/intl
+ EXTRA_SCRIPTS = gpgkeys_mailto
+-gpglibexecdir = $(libexecdir)/@PACKAGE@
++gpglibexecdir = $(libexecdir)/@PACKAGE@1
+ gpglibexec_SCRIPTS = @GPGKEYS_MAILTO@
+ noinst_SCRIPTS = gpgkeys_test
+ gpgkeys_ldap_SOURCES = gpgkeys_ldap.c ksutil.c ksutil.h
