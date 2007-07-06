@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      GPL
-Version:      0.99.5
-Release:      20070203
+Version:      0.99.6
+Release:      20070706
 
 #   package options
 %option       with_gui     yes
@@ -99,6 +99,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;-Werror;;g' \
+        configure Makefile.in */Makefile.in
     %{l_shtool} subst \
         -e 's;-Wl,-static *;;g' \
         -e 's;-all-static *;;g' \

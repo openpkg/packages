@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-08-24 00:27:51 +0200
-+++ configure	2006-08-24 08:18:06 +0200
-@@ -27650,6 +27650,9 @@
+--- configure.orig	2007-07-05 21:26:25 +0200
++++ configure	2007-07-06 09:13:40 +0200
+@@ -29700,6 +29700,9 @@
  else
    ac_check_lib_save_LIBS=$LIBS
  LIBS="-lcrypto  $LIBS"
@@ -12,45 +12,28 @@ Index: configure
  /* confdefs.h.  */
  _ACEOF
 Index: epan/dissectors/Makefile.in
---- epan/dissectors/Makefile.in.orig	2006-08-24 00:27:34 +0200
-+++ epan/dissectors/Makefile.in	2006-08-24 08:18:06 +0200
-@@ -2508,13 +2508,13 @@
+--- epan/dissectors/Makefile.in.orig	2007-07-05 21:26:07 +0200
++++ epan/dissectors/Makefile.in	2007-07-06 09:15:29 +0200
+@@ -7264,13 +7264,13 @@
  #
- register.c: $(plugin_src) $(DISSECTOR_SRC) $(top_srcdir)/tools/make-dissector-reg \
+ register.c: $(plugin_src) $(ALL_DISSECTORS_SRC) $(top_srcdir)/tools/make-dissector-reg \
      $(top_srcdir)/tools/make-dissector-reg.py
 -	@if test -n $(PYTHON); then \
 +	@if test -n "$(PYTHON)"; then \
  		echo Making register.c with python ; \
  		$(PYTHON) $(top_srcdir)/tools/make-dissector-reg.py $(srcdir) \
- 		    dissectors $(DISSECTOR_SRC) ; \
+ 		    dissectors $(ALL_DISSECTORS_SRC) ; \
  	else \
  		echo Making register.c with shell script ; \
 -		$(top_srcdir)/tools/make-dissector-reg $(srcdir) \
 +		$(SHELL) $(top_srcdir)/tools/make-dissector-reg $(srcdir) \
- 		   dissectors $(plugin_src) $(DISSECTOR_SRC) ; \
+ 		   dissectors $(plugin_src) $(ALL_DISSECTORS_SRC) ; \
  	fi
  # Tell versions [3.59,3.63) of GNU make to not export all variables.
-Index: epan/inet_pton.c
---- epan/inet_pton.c.orig	2006-08-24 00:26:28 +0200
-+++ epan/inet_pton.c	2006-08-24 08:18:06 +0200
-@@ -15,6 +15,8 @@
-  * SOFTWARE.
-  */
- 
-+#if !defined(__FreeBSD__)
-+
- #ifdef HAVE_CONFIG_H
- #include "config.h"
- #endif
-@@ -267,3 +269,4 @@
- 	return (1);
- }
- #endif
-+#endif /* #if !defined(__FreeBSD__) */
 Index: gtk/Makefile.in
---- gtk/Makefile.in.orig	2006-08-24 00:27:35 +0200
-+++ gtk/Makefile.in	2006-08-24 08:18:06 +0200
-@@ -1038,7 +1038,7 @@
+--- gtk/Makefile.in.orig	2007-07-05 21:26:08 +0200
++++ gtk/Makefile.in	2007-07-06 09:13:40 +0200
+@@ -1102,7 +1102,7 @@
  	done
  check-am: all-am
  check: check-am
@@ -60,9 +43,9 @@ Index: gtk/Makefile.in
  install: install-am
  install-exec: install-exec-am
 Index: gtk/main.c
---- gtk/main.c.orig	2006-08-24 00:24:09 +0200
-+++ gtk/main.c	2006-08-24 08:18:06 +0200
-@@ -34,10 +34,7 @@
+--- gtk/main.c.orig	2007-07-05 21:22:28 +0200
++++ gtk/main.c	2007-07-06 09:13:40 +0200
+@@ -35,10 +35,7 @@
  
  #include <string.h>
  #include <ctype.h>
