@@ -78,7 +78,7 @@ AutoReqProv:  no
         url       = http://www.boost.org/tools/build/v2/index.html
         regex     = boost-build-(__VER__)\.tar\.bz2
     }
-    prog jam:bjam = {
+    prog jam:ftjam = {
         version   = %{V_freetype}
         url       = http://david.freetype.org/jam/
         regex     = ftjam-(__VER__)\.tar\.bz2
