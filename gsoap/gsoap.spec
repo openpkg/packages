@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dist   2.7.9f
+%define       V_dist   2.7.9i
 %define       V_subdir 2.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20070427
+Release:      20070708
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
     CXXLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
+    rm -f soapcpp2/stdsoap2_cpp.cpp
     %{l_make} %{l_mflags}
 
 %install
