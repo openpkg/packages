@@ -25,7 +25,7 @@
 #   package versions
 %define       V_drupal                     5.1
 %define       V_module_adminblock          1.0
-%define       V_module_adsense             1.5
+%define       V_module_adsense             1.6
 %define       V_module_article             2.2
 %define       V_module_buddylist           1.0
 %define       V_module_codefilter          1.x
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070706
+Release:      20070708
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
