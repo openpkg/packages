@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      LGPL
-Version:      0.6
-Release:      20070402
+Version:      0.7
+Release:      20070708
 
 #   list of sources
 Source0:      http://xyssl.org/code/download/xyssl-%{version}.tgz
