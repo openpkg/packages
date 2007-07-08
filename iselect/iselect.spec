@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      1.3.1
-Release:      20061013
+Version:      1.4.0
+Release:      20070708
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
@@ -49,7 +49,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-   iSelect is an interactive line selection tool for ASCII files,
+   OSSP iSelect is an interactive line selection tool for ASCII files,
    operating via a full-screen Curses-based terminal session. It
    can be used either as an user interface frontend controlled by a
    Bourne-Shell/Perl/Tcl backend as its wrapper or in batch mode as
