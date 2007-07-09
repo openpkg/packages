@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.1.4
-Release:      20070305
+Version:      1.1.5
+Release:      20070709
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz
