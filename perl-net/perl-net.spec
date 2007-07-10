@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070618
+Release:      20070710
 
 #   package options
 %option       with_curl   no
