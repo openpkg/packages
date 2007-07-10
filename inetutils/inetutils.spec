@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      1.5
-Release:      20070623
+Release:      20070710
 
 #   package options
 %option       with_legacy  no
