@@ -17,10 +17,10 @@
 %status -u @l_susr@ -o
     crossroads_usable="no"
     crossroads_active="no"
-    @l_prefix@/sbin/crossroads configtest >/dev/null 2>&1 && \
+    @l_prefix@/bin/crossroads configtest >/dev/null 2>&1 && \
         crossroads_usable="yes"
     rcService crossroads enable yes && \
-        @l_prefix@/sbin/crossroads status >/dev/null 2>&1 && \
+        @l_prefix@/bin/crossroads status >/dev/null 2>&1 && \
         crossroads_active="yes"
     echo "crossroads_enable=\"$crossroads_enable\""
     echo "crossroads_usable=\"$crossroads_usable\""
@@ -29,12 +29,12 @@
 %start -u @l_susr@
     rcService crossroads enable yes || exit 0
     rcService crossroads active yes && exit 0
-    @l_prefix@/sbin/crossroads start
+    @l_prefix@/bin/crossroads start
 
 %stop -u @l_susr@
     rcService crossroads enable yes || exit 0
     rcService crossroads active no  && exit 0
-    @l_prefix@/sbin/crossroads stop
+    @l_prefix@/bin/crossroads stop
 
 %restart -u @l_susr@
     rcService crossroads enable yes || exit 0
