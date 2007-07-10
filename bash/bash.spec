@@ -39,7 +39,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20070426
+Release:      20070710
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -97,6 +97,7 @@ AutoReqProv:  no
     %patch -p0 -P 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
     sleep 1
     touch y.tab.[ch]
+    touch configure config.h.in
 
     #   brand with OpenPKG release and fix patchlevel
     %{l_shtool} subst \
