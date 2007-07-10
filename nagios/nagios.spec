@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20070604
+Release:      20070710
 
 #   package options
 %option       with_perl   yes
@@ -65,8 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, apache, MTA
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl-openpkg
 BuildPreReq:  perl, perl-net, perl-util
-%endif
 PreReq:       perl, perl-net, perl-util
+%endif
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
 BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
