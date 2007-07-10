@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.0.5
-Release:      20070707
+Release:      20070710
 
 #   package options
 %option       with_curl  yes
@@ -81,6 +81,7 @@ AutoReqProv:  no
 %prep
     %setup -q -n gnupg-%{version}
     %patch -p0
+    chmod a+rx scripts/install-sh
 
 %build
     #   configure program
