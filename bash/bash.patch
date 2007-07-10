@@ -72,3 +72,19 @@ Index: version.c
      printf (_("Copyright (C) 2004 Free Software Foundation, Inc.\n"));
  }
 
+-----------------------------------------------------------------------------
+
+Ensure that Autoconf and friends are not run.
+
+Index: Makefile.in
+--- Makefile.in.orig	2006-08-17 20:03:35 +0200
++++ Makefile.in	2007-07-10 18:50:38 +0200
+@@ -687,7 +687,6 @@
+ 
+ # comment out for distribution
+ $(srcdir)/configure:	$(srcdir)/configure.in $(srcdir)/aclocal.m4 $(srcdir)/config.h.in
+-	cd $(srcdir) && autoconf
+ 
+ # for chet
+ reconfig: force
+
