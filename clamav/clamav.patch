@@ -1,19 +1,19 @@
 Index: clamav-milter/clamav-milter.c
---- clamav-milter/clamav-milter.c.orig	2007-04-12 18:35:17.000000000 +0200
-+++ clamav-milter/clamav-milter.c	2007-05-30 06:15:50.985922900 +0200
-@@ -1018,10 +1018,12 @@
- 	}
- 	port = argv[optind];
- 
+--- clamav-milter/clamav-milter.c.orig	2007-07-11 00:14:08 +0200
++++ clamav-milter/clamav-milter.c	2007-07-11 18:07:24 +0200
+@@ -1054,10 +1054,12 @@
+ #ifdef	CL_EXPERIMENTAL
+ 	if(rootdir == NULL)	/* FIXME: Handle CHROOT */
+ #endif
 +#if 0
- 	if(verifyIncomingSocketName(port) < 0) {
- 		fprintf(stderr, _("%s: socket-addr (%s) doesn't agree with sendmail.cf\n"), argv[0], port);
- 		return EX_CONFIG;
- 	}
+ 		if(verifyIncomingSocketName(port) < 0) {
+ 			fprintf(stderr, _("%s: socket-addr (%s) doesn't agree with sendmail.cf\n"), argv[0], port);
+ 			return EX_CONFIG;
+ 		}
 +#endif
+ 
  	if(strncasecmp(port, "inet:", 5) == 0)
  		if(!lflag) {
- 			/*
 Index: shared/output.c
 --- shared/output.c.orig	2007-03-02 01:43:18.000000000 +0100
 +++ shared/output.c	2007-05-30 06:17:48.279834583 +0200
