@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      4.9
-Release:      20070630
+Release:      20070711
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
