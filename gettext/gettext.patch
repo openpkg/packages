@@ -1,8 +1,7 @@
 Index: gettext-tools/gnulib-lib/execute.c
-diff -Nau gettext-tools/gnulib-lib/execute.c.orig gettext-tools/lib/execute.c
---- gettext-tools/gnulib-lib/execute.c.orig	2004-05-26 16:36:08.000000000 +0200
-+++ gettext-tools/gnulib-lib/execute.c	2004-05-26 16:36:43.000000000 +0200
-@@ -194,6 +194,9 @@
+--- gettext-tools/gnulib-lib/execute.c.orig	2006-11-27 18:14:50 +0100
++++ gettext-tools/gnulib-lib/execute.c	2007-07-11 22:40:24 +0200
+@@ -193,6 +193,9 @@
       dependent which error is reported which way.  We treat both cases as
       equivalent.  */
  #if HAVE_POSIX_SPAWN
@@ -12,4 +11,117 @@ diff -Nau gettext-tools/gnulib-lib/execute.c.orig gettext-tools/lib/execute.c
    sigset_t blocked_signals;
    posix_spawn_file_actions_t actions;
    bool actions_allocated;
-
+Index: gettext-tools/gnulib-lib/vasprintf.c
+--- gettext-tools/gnulib-lib/vasprintf.c.orig	2006-11-27 18:14:53 +0100
++++ gettext-tools/gnulib-lib/vasprintf.c	2007-07-11 22:40:24 +0200
+@@ -32,13 +32,14 @@
+ #endif
+ 
+ static int
+-int_vasprintf (char **result, const char *format, va_list *args)
++int_vasprintf (char **result, const char *format, va_list args)
+ {
+   const char *p = format;
+   /* Add one to make sure that it is never zero, which might cause malloc
+      to return NULL.  */
+   size_t total_width = strlen (format) + 1;
+-  va_list ap = *args;
++  va_list ap;
++  __builtin_va_copy(ap, args); /* GCC-specific to avoid Autoconf glue */
+ 
+   while (*p != '\0')
+     {
+@@ -112,7 +113,7 @@
+ #endif
+   *result = malloc (total_width);
+   if (*result != NULL)
+-    return vsprintf (*result, format, *args);
++    return vsprintf (*result, format, args);
+   else
+     return -1;
+ }
+@@ -120,7 +121,7 @@
+ int
+ vasprintf (char **result, const char *format, va_list args)
+ {
+-  return int_vasprintf (result, format, &args);
++  return int_vasprintf (result, format, args);
+ }
+ 
+ int
+Index: gettext-tools/libgettextpo/vasprintf.c
+--- gettext-tools/libgettextpo/vasprintf.c.orig	2006-11-27 18:15:09 +0100
++++ gettext-tools/libgettextpo/vasprintf.c	2007-07-11 22:41:59 +0200
+@@ -32,13 +32,14 @@
+ #endif
+ 
+ static int
+-int_vasprintf (char **result, const char *format, va_list *args)
++int_vasprintf (char **result, const char *format, va_list args)
+ {
+   const char *p = format;
+   /* Add one to make sure that it is never zero, which might cause malloc
+      to return NULL.  */
+   size_t total_width = strlen (format) + 1;
+-  va_list ap = *args;
++  va_list ap;
++  __builtin_va_copy(ap, args); /* GCC-specific to avoid Autoconf glue */
+ 
+   while (*p != '\0')
+     {
+@@ -112,7 +113,7 @@
+ #endif
+   *result = malloc (total_width);
+   if (*result != NULL)
+-    return vsprintf (*result, format, *args);
++    return vsprintf (*result, format, args);
+   else
+     return -1;
+ }
+@@ -120,7 +121,7 @@
+ int
+ vasprintf (char **result, const char *format, va_list args)
+ {
+-  return int_vasprintf (result, format, &args);
++  return int_vasprintf (result, format, args);
+ }
+ 
+ int
+Index: gnulib-local/lib/vasprintf.c
+--- gnulib-local/lib/vasprintf.c.orig	2006-09-15 14:01:51 +0200
++++ gnulib-local/lib/vasprintf.c	2007-07-11 22:40:24 +0200
+@@ -32,13 +32,14 @@
+ #endif
+ 
+ static int
+-int_vasprintf (char **result, const char *format, va_list *args)
++int_vasprintf (char **result, const char *format, va_list args)
+ {
+   const char *p = format;
+   /* Add one to make sure that it is never zero, which might cause malloc
+      to return NULL.  */
+   size_t total_width = strlen (format) + 1;
+-  va_list ap = *args;
++  va_list ap;
++  __builtin_va_copy(ap, args); /* GCC-specific to avoid Autoconf glue */
+ 
+   while (*p != '\0')
+     {
+@@ -112,7 +113,7 @@
+ #endif
+   *result = malloc (total_width);
+   if (*result != NULL)
+-    return vsprintf (*result, format, *args);
++    return vsprintf (*result, format, args);
+   else
+     return -1;
+ }
+@@ -120,7 +121,7 @@
+ int
+ vasprintf (char **result, const char *format, va_list args)
+ {
+-  return int_vasprintf (result, format, &args);
++  return int_vasprintf (result, format, args);
+ }
+ 
+ int

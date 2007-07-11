@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      0.16.1
-Release:      20061128
+Release:      20070711
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       gettext.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, make, automake
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, gcc, make, automake
 PreReq:       OpenPKG, openpkg >= 20040130, libiconv
 AutoReq:      no
 AutoReqProv:  no
