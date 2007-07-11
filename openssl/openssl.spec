@@ -33,7 +33,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8e
-Release:      20070603
+Release:      20070711
 
 #   package options
 %option       with_zlib     no
@@ -77,6 +77,7 @@ AutoReqProv:  no
     %setup -q
     %patch -p0
     %{l_shtool} subst \
+        -e 's;-march=pentium;;g' \
         -e 's;-m486;-march=i486;g' \
         -e 's;-DZLIB;%{l_cppflags} -DZLIB;' \
         -e 's;-lz;%{l_ldflags} -lz;' \
