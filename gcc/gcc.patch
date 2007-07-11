@@ -24,8 +24,15 @@ Index: gcc/config/alpha/osf.h
  
 Index: gcc/config/i386/sol2-10.h
 --- gcc/config/i386/sol2-10.h.orig	2006-07-21 07:31:33 +0200
-+++ gcc/config/i386/sol2-10.h	2007-05-17 12:16:14 +0200
-@@ -88,7 +88,7 @@
++++ gcc/config/i386/sol2-10.h	2007-07-11 16:23:04 +0200
+@@ -82,13 +82,13 @@
+              -R /usr/ucblib/64} \
+    %{!compat-bsd: \
+      %{!YP,*:%{p|pg:-Y P,/usr/lib/libp/64:/lib/64:/usr/lib/64} \
+-             %{!p:%{!pg:-Y P,/lib/64:/usr/lib/64}}}}"
++             %{!p:%{!pg:-Y P,/lib/64:/usr/lib/64}}} -rpath-link /lib/64:/usr/lib/64}"
+ 
+ #undef LINK_ARCH64_SPEC
  #define LINK_ARCH64_SPEC LINK_ARCH64_SPEC_BASE
  
  #ifdef TARGET_GNU_LD

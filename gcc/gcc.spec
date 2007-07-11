@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20070710
+Release:      20070711
 
 #   package options
 %option       with_cxx       yes
