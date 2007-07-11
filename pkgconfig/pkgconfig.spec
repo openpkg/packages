@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.22
-Release:      20070619
+Release:      20070711
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
@@ -68,12 +68,14 @@ AutoReqProv:  no
         configure glib-*/configure
 
 %build
+    libs=""
     case "%{l_platform -t}" in
         *-freebsd* ) libs="-pthread" ;;
     esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LIBS="$libs" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --enable-indirect-deps=yes \
