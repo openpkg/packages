@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.0.16
-Release:      20061203
+Version:      5.99.0
+Release:      20070711
 
 #   list of sources
 Source0:      http://software.complete.org/offlineimap/static/download_area/%{version}/offlineimap_%{version}.tar.gz
@@ -74,12 +74,9 @@ AutoReqProv:  no
         setup.py install \
             --root=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/offlineimap \
-        $RPM_BUILD_ROOT%{l_prefix}/share/offlineimap
+        $RPM_BUILD_ROOT%{l_prefix}/etc/offlineimap
     %{l_shtool} install -c -m 644 \
         offlineimap.conf $RPM_BUILD_ROOT%{l_prefix}/etc/offlineimap/
-    %{l_shtool} install -c -m 644 \
-        manual.txt $RPM_BUILD_ROOT%{l_prefix}/share/offlineimap/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/offlineimap/offlineimap.conf'
