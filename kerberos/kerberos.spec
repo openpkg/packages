@@ -26,7 +26,7 @@
 
 #   package version
 %define       V_major  1.6
-%define       V_minor  1
+%define       V_minor  2
 
 #   package information
 Name:         kerberos
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20070606
+Release:      20070711
 
 #   package options
 %option       with_fsl     yes
