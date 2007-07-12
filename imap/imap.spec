@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_here   2006j1
-%define       V_real   2006j1
+%define       V_here   2006j2
+%define       V_real   2006j2
 %define       V_subdir 2006j
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20070629
+Release:      20070712
 
 #   package options
 %option       with_ssl      yes
