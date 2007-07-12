@@ -33,7 +33,7 @@ Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.31
-Release:      20070705
+Release:      20070712
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
