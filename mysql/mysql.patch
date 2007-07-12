@@ -1,17 +1,3 @@
-Index: include/my_global.h
---- include/my_global.h.orig	2007-05-02 16:40:53 +0200
-+++ include/my_global.h	2007-05-10 07:54:13 +0200
-@@ -812,9 +812,8 @@
- #define SSIZE_MAX ((~((size_t) 0)) / 2)
- #endif
- 
--#if !defined(HAVE_ISINF) && !defined(isinf)
-+#undef isinf
- #define isinf(X)    0
--#endif
- 
- /* Define missing math constants. */
- #ifndef M_PI
 Index: mysys/default.c
 --- mysys/default.c.orig	2007-05-02 16:40:31 +0200
 +++ mysys/default.c	2007-05-10 07:54:13 +0200
