@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Debugging
 License:      BSD
 Version:      4.78
-Release:      20070425
+Release:      20070712
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
