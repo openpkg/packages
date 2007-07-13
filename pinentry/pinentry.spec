@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.7.3
-Release:      20070706
+Release:      20070713
 
 #   package options
 %option       with_x11  no
@@ -82,6 +82,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --enable-pinentry-curses \
         --enable-fallback-curses \
         --with-ncurses-include-dir=%{l_prefix}/include/ncurses \

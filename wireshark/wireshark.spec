@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Capturing
 License:      GPL
 Version:      0.99.6
-Release:      20070706
+Release:      20070713
 
 #   package options
 %option       with_gui     yes
@@ -118,6 +118,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/wireshark \
         --with-plugins=%{l_prefix}/libexec/wireshark \
         --enable-tshark \

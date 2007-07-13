@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.22
-Release:      20070711
+Release:      20070713
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-indirect-deps=yes \
         --disable-shared
     %{l_make} %{l_mflags -O}
