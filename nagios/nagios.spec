@@ -168,6 +168,7 @@ AutoReqProv:  no
           --with-openssl=%{l_prefix} \
           --with-perl=%{l_prefix}/bin/perl \
           --with-df-command="%{l_prefix}/bin/gdf" \
+          --with-fping-command=%{l_prefix}/sbin/fping \
           --with-ping-command="%{l_prefix}/bin/gping -n -c %d %s" \
           --with-ssh-command="%{l_prefix}/bin/ssh" \
           --with-snmpget-command="%{l_prefix}/bin/snmpget" \
