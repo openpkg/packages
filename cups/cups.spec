@@ -26,14 +26,14 @@
 Name:         cups
 Summary:      Common Unix Printing System (CUPS)
 URL:          http://www.cups.org/
-Vendor:       Easy Software Products
+Vendor:       Apple Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL (with exceptions)
-Version:      1.2.11
-Release:      20070510
+Version:      1.2.12
+Release:      20070713
 
 #   package options
 %option       with_ssl   no
