@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20070710
+Release:      20070713
 
 #   package options
 %option       with_perl   yes
@@ -215,6 +215,7 @@ AutoReqProv:  no
     chmod 0755 $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/utils.sh
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/nagios/archives
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/share
+    strip  $RPM_BUILD_ROOT%{l_prefix}/libexec/nagios/* 2>/dev/null || true
 
     #   install default configuration
     for name in `grep "^<file" %{SOURCE nagios.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
