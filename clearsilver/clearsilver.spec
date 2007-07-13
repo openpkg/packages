@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      Neotonic ClearSilver License and others
-Version:      0.10.4
-Release:      20061115
+Version:      0.10.5
+Release:      20070713
 
 #   package options
 %option       with_perl           no
