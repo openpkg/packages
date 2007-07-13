@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  axl >= 0.4.4, glib2, readline
-PreReq:       axl >= 0.4.4, glib2, readline
+BuildPreReq:  axl >= 0.4.5, glib2, readline
+PreReq:       axl >= 0.4.5, glib2, readline
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
