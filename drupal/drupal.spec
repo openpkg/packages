@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070713
+Release:      20070714
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -418,7 +418,7 @@ AutoReqProv:  no
     prog drupal:smileys = {
         version   = %{V_module_smileys}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >smileys-5.x-(__VER__).tar.gz
+        regex     = >smileys-5.x-(\d+(\.\d+)+).tar.gz
     }
     prog drupal:subscriptions = {
         version   = %{V_module_subscriptions}
