@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      0.9.40
-Release:      20070630
+Version:      0.9.41
+Release:      20070714
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2
