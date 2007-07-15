@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 6.3.5
-%define       V_minor 0
+%define       V_minor 1
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070706
+Release:      20070715
 
 #   package options
 %option       with_perl   no
@@ -47,6 +47,7 @@ Release:      20070706
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.bz2
+Patch0:       imagemagick.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,6 +87,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n ImageMagick-%{V_major}
+    %patch -p0
     %{l_shtool} subst \
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         -e 's/\(-lxml2\)/\1 -liconv/' \
