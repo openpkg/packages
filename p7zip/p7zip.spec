@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      LGPL
-Version:      4.48
-Release:      20070702
+Version:      4.49
+Release:      20070715
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
