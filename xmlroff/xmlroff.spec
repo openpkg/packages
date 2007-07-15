@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.4.0
-Release:      20070315
+Version:      0.5.1
+Release:      20070715
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/xmlroff/xmlroff-%{version}.tar.gz
+Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
 Patch0:       xmlroff.patch
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog xmlroff = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/xmlroff/
+        url       = http://xmlroff.org/download/
         regex     = xmlroff-(__VER__)\.tar\.gz
     }
 
