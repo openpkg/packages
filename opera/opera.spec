@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20070517
+Release:      20070715
 
 #   list of sources
 Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/static/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2
@@ -85,7 +85,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c -T
     case "%{l_platform -t}" in
-        i?86-freebsd[456]* ) src="%{SOURCE0}" ;;
+        i?86-freebsd[567]* ) src="%{SOURCE0}" ;;
         i?86-linux2*       ) src="%{SOURCE1}" ;;
         sun4?-sunos5*      ) src="%{SOURCE2}" ;;
         * ) echo "Platform \"%{l_platform -t}\" not supported" 1>&2; exit 1 ;;
