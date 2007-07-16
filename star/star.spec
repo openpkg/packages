@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  1.5
-%define       V_minor  a82
+%define       V_minor  a83
 
 #   package information
 Name:         star
@@ -35,9 +35,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
-License:      GPL
+License:      CDDL
 Version:      %{V_major}%{V_minor}
-Release:      20070627
+Release:      20070716
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
