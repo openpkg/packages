@@ -1,11 +1,49 @@
+Index: popt.c
+--- popt.c	22 Jun 2007 00:02:01 -0000	1.103
++++ popt.c	17 Jul 2007 07:51:44 -0000
+@@ -417,6 +417,11 @@
+     }
+ 
+     if (con->leftovers != NULL && con->numLeftovers > 0) {
++#if defined(OPENPKG)
++	/* Revert back to the old behaviour of passing to "exec" programs an
++	   extra "--" argument to clearly separate options and arguments. */
++	argv[argc++] = "--";
++#endif
+ 	memcpy(argv + argc, con->leftovers, sizeof(*argv) * con->numLeftovers);
+ 	argc += con->numLeftovers;
+     }
+@@ -604,10 +609,19 @@
+ 	    /*@switchbreak@*/ break;
+ #endif
+ 	case '!':
++#if defined(OPENPKG)
++	    /* allow standard "!#:+" (first argument is expanded multiple times)
++               and non-standard "!#:*" (all arguments are expanded in sequence) */
++	    if (!(s[0] == '#' && s[1] == ':' && (s[2] == '+' || s[2] == '*')))
++#else
+ 	    if (!(s[0] == '#' && s[1] == ':' && s[2] == '+'))
++#endif
+ 		/*@switchbreak@*/ break;
+-	    /* XXX Make sure that findNextArg deletes only next arg. */
++#if defined(OPENPKG)
++	    if (a == NULL || s[2] == '*') {
++#else
+ 	    if (a == NULL) {
++#endif
+ 		if ((a = findNextArg(con, 1U, 1)) == NULL)
+ 		    /*@switchbreak@*/ break;
+ 	    }
 Index: popthelp.c
---- popthelp.c.orig	2007-04-21 02:18:21 +0200
-+++ popthelp.c	2007-06-03 10:22:56 +0200
-@@ -10,7 +10,6 @@
+--- popthelp.c	14 Jun 2007 13:31:10 -0000	1.57
++++ popthelp.c	17 Jul 2007 07:51:44 -0000
+@@ -10,7 +10,9 @@
  
  #include "system.h"
  
--#define	POPT_WCHAR_HACK
++#if !defined(OPENPKG)
+ #define	POPT_WCHAR_HACK
++#endif
  #ifdef 	POPT_WCHAR_HACK
  #include <wchar.h>			/* for mbsrtowcs */
  /*@access mbstate_t @*/

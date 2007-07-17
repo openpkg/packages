@@ -71,6 +71,7 @@ AutoReqProv:  no
         -e 's;test ! -f \.\./rpm\.c;false;' \
         configure
     CC="%{l_cc}" \
+    CPPFLAGS="-DOPENPKG" \
     CFLAGS="%{l_cflags -O}" \
     GREP="grep" \
     ./configure \
