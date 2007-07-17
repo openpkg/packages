@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070623
+Release:      20070717
 
 #   package options
 %option       with_utf8            no
@@ -52,6 +52,7 @@ Release:      20070623
 Source0:      http://www.sqlite.org/sqlite-%{V_sqlite}.tar.gz
 Source1:      http://www.ch-werner.de/sqliteodbc/sqliteodbc-%{V_odbc}.tar.gz
 Patch0:       sqlite.patch
+Patch1:       sqlite.patch.odbc
 
 #   build information
 Prefix:       %{l_prefix}
@@ -94,8 +95,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0 -P 0
+%if "%{with_odbc}" == "yes"
     %setup -q -D -T -a 1
-    %patch -p0
+    %patch -p0 -d sqliteodbc-%{V_odbc} -P 1
+%endif
 
     #   post-adjust sources
     %{l_shtool} subst \
