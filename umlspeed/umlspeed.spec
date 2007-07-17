@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.17
-Release:      20070609
+Version:      0.18
+Release:      20070717
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/umlspeed/umlspeed-%{version}.tar.gz
