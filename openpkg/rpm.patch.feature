@@ -1105,11 +1105,11 @@ Index: lib/rpmrc.c
 +    /* utsname fields on some platforms (like HP-UX) are very small
 +       (about 8 characters). This is too small for OpenPKG, so cheat! */
 +    static struct {
-+        char *sysname[32];
-+        char *nodename[32];
-+        char *release[32];
-+        char *version[32];
-+        char *machine[32];
++        char sysname[32];
++        char nodename[32];
++        char release[32];
++        char version[32];
++        char machine[32];
 +    } un;
 +#else
      static struct utsname un;
