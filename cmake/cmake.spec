@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  2.4
-%define       V_minor  6
+%define       V_minor  7
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20070112
+Release:      20070718
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}.tar.gz
@@ -45,7 +45,7 @@ Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
