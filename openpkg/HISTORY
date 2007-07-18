@@ -2,6 +2,7 @@
 2007
 ====
 
+20070718 "diff reduction" to RPM 5 development version (no functional change)
 20070717 fix a very long-standing cruel implementation bug in the platform detection
 20070711 upgrade to cURL 7.16.4
 20070630 upgrade to GNU tar 1.18
