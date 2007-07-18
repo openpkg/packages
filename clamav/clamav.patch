@@ -1,11 +1,12 @@
 Index: clamav-milter/clamav-milter.c
---- clamav-milter/clamav-milter.c.orig	2007-07-11 00:14:08 +0200
-+++ clamav-milter/clamav-milter.c	2007-07-11 18:07:24 +0200
-@@ -1054,10 +1054,12 @@
- #ifdef	CL_EXPERIMENTAL
- 	if(rootdir == NULL)	/* FIXME: Handle CHROOT */
- #endif
+--- clamav-milter/clamav-milter.c.orig	2007-07-16 22:11:19 +0200
++++ clamav-milter/clamav-milter.c	2007-07-18 22:03:22 +0200
+@@ -1045,11 +1045,13 @@
+ 	}
+ 	port = argv[optind];
+ 
 +#if 0
+ 	if(rootdir == NULL)	/* FIXME: Handle CHROOT */
  		if(verifyIncomingSocketName(port) < 0) {
  			fprintf(stderr, _("%s: socket-addr (%s) doesn't agree with sendmail.cf\n"), argv[0], port);
  			return EX_CONFIG;
@@ -15,9 +16,9 @@ Index: clamav-milter/clamav-milter.c
  	if(strncasecmp(port, "inet:", 5) == 0)
  		if(!lflag) {
 Index: shared/output.c
---- shared/output.c.orig	2007-03-02 01:43:18.000000000 +0100
-+++ shared/output.c	2007-05-30 06:17:48.279834583 +0200
-@@ -61,7 +61,7 @@
+--- shared/output.c.orig	2007-03-31 21:27:56 +0200
++++ shared/output.c	2007-07-18 21:47:45 +0200
+@@ -60,7 +60,7 @@
  pthread_mutex_t logg_mutex = PTHREAD_MUTEX_INITIALIZER;
  #endif
  
