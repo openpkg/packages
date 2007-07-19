@@ -50,9 +50,39 @@ Index: configure
  case ${apr_found}.${apu_found} in
  reconfig.yes)
 Index: docs/conf/mime.types
---- docs/conf/mime.types.orig	2006-01-29 23:34:37 +0100
-+++ docs/conf/mime.types	2007-06-28 22:12:16 +0200
-@@ -265,6 +265,22 @@
+--- docs/conf/mime.types.orig	2006-01-29 23:34:37.000000000 +0100
++++ docs/conf/mime.types	2007-07-19 19:05:56.000000000 +0200
+@@ -54,6 +54,7 @@
+ application/octet-stream	bin dms lha lzh exe class so dll dmg
+ application/oda			oda
+ application/ogg			ogg
++application/onenote		onetoc onetoc2 onetmp onepkg
+ application/parityfec
+ application/pdf			pdf
+ application/pgp-encrypted
+@@ -248,10 +249,21 @@
+ application/vnd.ms-artgalry
+ application/vnd.ms-asf
+ application/vnd.ms-excel	xls
++application/vnd.ms-excel.addin.macroEnabled.12			xlam
++application/vnd.ms-excel.sheet.binary.macroEnabled.12		xlsb
++application/vnd.ms-excel.sheet.macroEnabled.12			xlsm
++application/vnd.ms-excel.template.macroEnabled.12		xltm
+ application/vnd.ms-lrm
+ application/vnd.ms-powerpoint	ppt
++application/vnd.ms-powerpoint.addin.macroEnabled.12		ppam
++application/vnd.ms-powerpoint.presentation.macroEnabled.12	pptm
++application/vnd.ms-powerpoint.slide.macroEnabled.12i		sldm
++application/vnd.ms-powerpoint.slideshow.macroEnabled.12		ppsm
++application/vnd.ms-powerpoint.template.macroEnabled.12		potm
+ application/vnd.ms-project
+ application/vnd.ms-tnef
++application/vnd.ms-word.document.macroEnabled.12		docm
++application/vnd.ms-word.template.macroEnabled.12		dotm
+ application/vnd.ms-works
+ application/vnd.ms-wpl
+ application/vnd.mseq
+@@ -265,7 +277,31 @@
  application/vnd.novadigm.edm
  application/vnd.novadigm.edx
  application/vnd.novadigm.ext
@@ -73,8 +103,17 @@ Index: docs/conf/mime.types
 +application/vnd.oasis.opendocument.text-master odm
 +application/vnd.oasis.opendocument.text-web oth
  application/vnd.obn
++application/vnd.openxmlformats-officedocument.presentationml.presentation	pptx
++application/vnd.openxmlformats-officedocument.presentationml.slide		sldx
++application/vnd.openxmlformats-officedocument.presentationml.slideshow		ppsx
++application/vnd.openxmlformats-officedocument.presentationml.template		potx
++application/vnd.openxmlformats-officedocument.spreadsheetml.sheet		xlsx
++application/vnd.openxmlformats-officedocument.spreadsheetml.template		xltx
++application/vnd.openxmlformats-officedocument.wordprocessingml.document		docx
++application/vnd.openxmlformats-officedocument.wordprocessingml.template		dotx
  application/vnd.osa.netdeploy
  application/vnd.palm
+ application/vnd.pg.format
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24 +0100
 +++ docs/docroot/index.html	2007-06-28 22:12:16 +0200
