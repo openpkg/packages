@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
-Version:      5.9.4
-Release:      20061013
+Version:      5.9.5
+Release:      20070719
 
 #   package options
 %option       with_perl  no
