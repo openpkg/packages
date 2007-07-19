@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_ant   1.7.0
-%define       V_junit 4.3.1
+%define       V_junit 4.4
 
 #   package information
 Name:         ant
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20070620
+Release:      20070719
 
 #   package options
 %option       with_docs  no
