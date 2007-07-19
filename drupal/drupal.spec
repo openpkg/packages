@@ -30,7 +30,7 @@
 %define       V_module_buddylist           1.0
 %define       V_module_codefilter          1.x
 %define       V_module_commentcloser       1.1
-%define       V_module_contextlinks        1.1
+%define       V_module_contextlinks        1.2
 %define       V_module_customerror         1.1
 %define       V_module_event               1.0
 %define       V_module_excerpt             1.2
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070715
+Release:      20070719
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
