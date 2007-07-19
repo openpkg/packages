@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      1.2.0
-Release:      20070627
+Release:      20070719
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
     prog milter-dkim = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/dkim-milter/
-        regex     = dkim-milter-(__VER__)\.tar\.gz
+        regex     = dkim-milter-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
