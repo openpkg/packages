@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      0.16.1
-Release:      20070711
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -100,6 +100,7 @@ AutoReqProv:  no
         --infodir=%{l_prefix}/info \
         --with-libiconv-prefix=%{l_prefix} \
         --with-included-gettext \
+        --without-libexpat-prefix \
         --disable-libasprintf \
         --disable-csharp \
         --disable-java \
