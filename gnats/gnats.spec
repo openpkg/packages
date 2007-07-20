@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_gnats}
-Release:      20070418
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -169,7 +169,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.gnats} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration

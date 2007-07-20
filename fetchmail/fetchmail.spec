@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.3.8
-Release:      20070407
+Release:      20070720
 
 #   package options
 %option       with_conf  no
@@ -122,7 +122,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.fetchmail} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

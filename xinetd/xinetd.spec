@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      2.3.14
-Release:      20061013
+Release:      20070720
 
 #   list of sources
 Source0:      http://www.xinetd.org/xinetd-%{version}.tar.gz
@@ -106,7 +106,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE xinetd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/xinetd/
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.xinetd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
