@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070313
+Release:      20070720
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
@@ -97,8 +97,7 @@ AutoReqProv:  no
         -e 's;^\(library_names=.\).*\(.\)$;\1\2;' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libgnomeprint-*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

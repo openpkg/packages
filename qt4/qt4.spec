@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
 Version:      4.3.0
-Release:      20070531
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
@@ -116,7 +116,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig' \
         '%doc %{l_prefix}/share/qt/doc/html/*' \
         '%doc %{l_prefix}/share/qt/doc/html/*/*'
 

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      2.8.4
-Release:      20070518
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
@@ -118,8 +118,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20070717
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -167,7 +167,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.diogene87' \
         '%config %attr(640,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/diogene87/*' \
         '%attr(700,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/diogene87/run' \

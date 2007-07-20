@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_espgs}
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_cups no
@@ -149,10 +149,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   generate file list
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%not %dir %{l_prefix}/libexec/cups/filter' \
-        '%not %dir %{l_prefix}/libexec/cups' \
-        '%not %dir %{l_prefix}/libexec'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

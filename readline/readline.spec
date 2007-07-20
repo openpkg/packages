@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20070507
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -112,8 +112,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

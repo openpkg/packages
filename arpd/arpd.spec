@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GNU
 Version:      0.2
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -120,7 +120,6 @@ AutoReqProv:  no
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.arpd' \
         '%attr(750,%{l_susr},%{l_mgrp}) %{l_prefix}/var/arpd'
 

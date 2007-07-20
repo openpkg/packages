@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.1.5
-Release:      20070709
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz
@@ -89,8 +89,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

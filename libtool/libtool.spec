@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      1.5.24
-Release:      20070626
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
@@ -94,8 +94,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

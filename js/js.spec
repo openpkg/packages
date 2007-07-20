@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20070611
+Release:      20070720
 
 #   package options
 %option       with_file        yes
@@ -253,8 +253,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} `cat perl-openpkg-files` \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -147,7 +147,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.procmail' \
         '%attr(6755,%{l_susr},mail) %{l_prefix}/bin/procmail' \
         '%attr(2755,%{l_mgrp},mail) %{l_prefix}/bin/lockfile'

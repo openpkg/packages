@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk_major}.%{V_atk_minor}
-Release:      20061219
+Release:      20070720
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{version}.tar.bz2
@@ -106,8 +106,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      Commercial
 Version:      3.0.2
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -171,7 +171,6 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/nntpcache/*' \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nntpcache'
 
 %files -f files

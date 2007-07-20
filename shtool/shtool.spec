@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      2.0.7
-Release:      20070602
+Release:      20070720
 
 #   package options
 %option       with_shtoolize  yes
@@ -86,8 +86,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/shtool
 %endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

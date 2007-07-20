@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Monitoring
 License:      GPL
 Version:      2.2.9
-Release:      20061031
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -178,7 +178,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nessus' \
         '%config %{l_prefix}/etc/nessus/*' \
         '%config %attr(0600,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/nessus/nessusd.conf'

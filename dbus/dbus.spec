@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
 Version:      1.1.1
-Release:      20070619
+Release:      20070720
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
@@ -167,7 +167,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig' \
         '%config %{l_prefix}/etc/dbus/*.conf' \
         '%config %{l_prefix}/etc/dbus/system.d/*.conf'
 

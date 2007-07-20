@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        XML
 License:      BSD
 Version:      %{V_dtd_xml_new}
-Release:      20070619
+Release:      20070720
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
@@ -208,8 +208,7 @@ AutoReqProv:  no
     ) || exit $?
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/sgml'
+        %{l_files_std}
 
 %files -f files
 

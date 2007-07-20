@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20070517
+Release:      20070720
 
 #   list of sources
 Source0:      http://plone.googlecode.com/files/Plone-%{V_major}-%{V_minor}.tar.gz
@@ -154,9 +154,7 @@ Conflicts:    zope-cmf
         perl -n -e 'chomp; ($new = $_) =~ s/\s/_/g; rename($_, $new);'
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%not %dir %{l_prefix}/var/zope' \
-        '%not %dir %{l_prefix}/var/zope/Products'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

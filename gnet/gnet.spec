@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      2.0.7
-Release:      20070104
+Release:      20070720
 
 #   package options
 %option       with_threads yes
@@ -95,9 +95,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

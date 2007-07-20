@@ -160,8 +160,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

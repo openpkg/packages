@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.6.8p12
-Release:      20061110
+Release:      20070720
 
 #   package options
 %option       with_fsl    yes
@@ -183,7 +183,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.sudo' \
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudo' \
         '%attr(4111,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/sudoedit' \

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.2.18
-Release:      20070607
+Release:      20070720
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
@@ -84,8 +84,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

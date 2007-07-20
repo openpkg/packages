@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      %{V_major}a%{V_minor}
-Release:      20061016
+Release:      20070720
 
 #   list of sources
 Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/transfig.%{V_major}_alpha%{V_minor}.tar.gz
@@ -120,8 +120,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/X11'
+        %{l_files_std}
 
 %files -f files
 

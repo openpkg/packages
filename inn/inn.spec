@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.3
-Release:      20070210
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -211,7 +211,6 @@ AutoReqProv:  no
     #   determine file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %attr(-,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/fsl/fsl.inn' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/inn/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/inn/innreport_inn.pm' \

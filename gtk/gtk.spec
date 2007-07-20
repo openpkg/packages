@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.2.10
-Release:      20070611
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v1.2/gtk+-%{version}.tar.gz
@@ -91,8 +91,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/gtk
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/themes
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.8.0
-Release:      20070319
+Release:      20070720
 
 #   list of sources
 Source0:      http://www.zdziarski.com/projects/dspam/sources/dspam-%{version}.tar.gz
@@ -108,8 +108,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/dspam/dspam.conf' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        '%config %{l_prefix}/etc/dspam/dspam.conf'
 
 %files -f files
 

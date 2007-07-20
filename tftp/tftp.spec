@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      0.48
-Release:      20070131
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -128,7 +128,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.tftp' \
         '%config   %{l_prefix}/etc/tftp/*'
 

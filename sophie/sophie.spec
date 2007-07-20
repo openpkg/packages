@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      3.04rc2
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl yes
@@ -132,7 +132,6 @@ AutoReqProv:  no
         sophie.8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.sophie' \
         '%config %{l_prefix}/etc/sophie/*' \
         '%dir %attr(1777,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/sophie'

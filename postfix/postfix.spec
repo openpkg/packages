@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20070601
+Release:      20070720
 
 #   package options
 %option       with_fsl       yes
@@ -319,7 +319,6 @@ Conflicts:    exim, sendmail, ssmtp
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.postfix' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/postfix' \
         '%config %attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/postfix/*' \

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      3.3.8
-Release:      20070220
+Release:      20070720
 
 #   package options
 %option       with_threads  yes
@@ -302,8 +302,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%doc %{l_prefix}/share/qt/doc/html/*' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        '%doc %{l_prefix}/share/qt/doc/html/*'
 
 %files -f files
 

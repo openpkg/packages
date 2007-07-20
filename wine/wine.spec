@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      0.9.41
-Release:      20070714
+Release:      20070720
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2
@@ -137,8 +137,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles-wine -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files-wine
 

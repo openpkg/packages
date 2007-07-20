@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      1.0
-Release:      20061016
+Release:      20070720
 
 #   list of sources
 Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz
@@ -88,8 +88,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/oop-*.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/liboop-*.pc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

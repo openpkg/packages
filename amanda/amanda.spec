@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        System
 License:      BSD-style
 Version:      2.5.2p1
-Release:      20070607
+Release:      20070720
 
 #   package options
 %option       with_server      no
@@ -205,7 +205,6 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/amanda/*' \
-        '%not %dir %{l_prefix}/etc/xinetd/xinetd.d' \
         '%config(noreplace) %{l_prefix}/etc/xinetd/xinetd.d/*' \
         '%attr(660,%{l_musr},%{l_mgrp}) %config(noreplace) %{l_prefix}/etc/amanda/.amandahosts' \
 %if "%{with_server}" == "yes"

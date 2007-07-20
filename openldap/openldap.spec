@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.36
-Release:      20070618
+Release:      20070720
 
 #   package options
 %option       with_fsl      yes
@@ -237,8 +237,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
-        '%not %dir %{l_prefix}/lib/pkgconfig' \
         '%config %{l_prefix}/etc/fsl/fsl.openldap' \
         '%config %{l_prefix}/etc/openldap/*.conf' \
         '%config %{l_prefix}/etc/openldap/schema/*.schema' \

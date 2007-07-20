@@ -33,7 +33,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      BSD
 Version:      2.11.1p1
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -141,7 +141,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.ircd' \
         '%config %{l_prefix}/etc/ircd/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ircd'

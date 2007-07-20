@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SSL
 License:      GPL
 Version:      4.20
-Release:      20061201
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -136,7 +136,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/stunnel/stunnel.*' \
         '%config %{l_prefix}/etc/fsl/fsl.stunnel' \
         '%attr(755,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/stunnel'

@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Routing
 License:      GPL
 Version:      %{V_here}
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -129,7 +129,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.gated' \
         '%config %{l_prefix}/etc/gated/gated.conf'
 

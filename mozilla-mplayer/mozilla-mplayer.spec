@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.21
-Release:      20061013
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mplayerplug-in/mplayerplug-in-%{version}.tar.gz
@@ -117,9 +117,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/mozilla-mplayer/*' \
-        '%not %dir %{l_prefix}/lib/mozilla' \
-        '%not %dir %{l_prefix}/lib/mozilla/plugins'
+        '%config %{l_prefix}/etc/mozilla-mplayer/*'
 
 %files -f files
 

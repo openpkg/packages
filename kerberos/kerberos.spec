@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20070711
+Release:      20070720
 
 #   package options
 %option       with_fsl     yes
@@ -296,7 +296,6 @@ Conflicts:    heimdal
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
 %if "%{with_server}" == "yes"
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.kerberos' \
         '%doc %{l_prefix}/share/kerberos/*.ps' \
         '%doc %{l_prefix}/share/kerberos/*.html' \

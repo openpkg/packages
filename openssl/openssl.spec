@@ -33,7 +33,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8e
-Release:      20070711
+Release:      20070720
 
 #   package options
 %option       with_zlib     no
@@ -149,8 +149,7 @@ AutoReqProv:  no
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/openssl/openssl.cnf' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        '%config %{l_prefix}/etc/openssl/openssl.cnf'
 
 %files -f files
 

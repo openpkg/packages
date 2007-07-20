@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20061204
+Release:      20070720
 
 #   package options
 %option       with_fsl     yes
@@ -132,7 +132,6 @@ AutoReqProv:  no
 %if "%{with_chroot}" == "yes"
         '%attr(4555,%{l_susr},%{l_mgrp}) %{l_prefix}/sbin/scponlyc' \
 %endif
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.scponly' \
         '%config %{l_prefix}/etc/scponly/*' \
         '%attr(1777,%{l_musr},%{l_mgrp}) %{l_prefix}/var/scponly'

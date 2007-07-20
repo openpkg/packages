@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.4.10
-Release:      20070628
+Release:      20070720
 
 #   package options
 %option       with_pdf      yes
@@ -153,8 +153,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

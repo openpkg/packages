@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      3.0.5
-Release:      20070320
+Release:      20070720
 
 #   package option
 %option       with_fsl  yes
@@ -147,10 +147,8 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nsd' \
         '%config %{l_prefix}/etc/nsd/*' \
-        '%not %dir %{l_prefix}/etc/rc.d' \
         '%attr(755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nsd'
 
 %files -f files

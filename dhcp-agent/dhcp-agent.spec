@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        DHCP
 License:      MIT-style
 Version:      0.41
-Release:      20070112
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -145,7 +145,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.dhcp-agent'
 
 %files -f files

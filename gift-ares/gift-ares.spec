@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.3.0
-Release:      20061023
+Release:      20070720
 
 #   list of sources
 Source0:      http://download.berlios.de/gift-ares/gift-ares-%{version}.tar.gz
@@ -87,8 +87,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

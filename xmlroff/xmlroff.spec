@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.5.1
-Release:      20070715
+Release:      20070720
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
@@ -98,8 +98,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/pangoxsl
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pangoxsl
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      0.31.1
-Release:      20061013
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
@@ -83,8 +83,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.15
-Release:      20070414
+Release:      20070720
 
 #   package options
 %option       with_fsl    yes
@@ -210,7 +210,6 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config   %{l_prefix}/etc/fsl/fsl.lighttpd' \
         '%config %attr(0600,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/lighttpd/*' \
         '%dir    %attr(0775,%{l_mgrp},%{l_ngrp}) %{l_prefix}/var/lighttpd/log'

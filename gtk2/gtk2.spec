@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_gtk_major}.%{V_gtk_minor}
-Release:      20061017
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{version}.tar.gz
@@ -220,9 +220,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

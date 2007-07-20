@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      1.1.1
-Release:      20061013
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xine/xine-lib-%{version}.tar.gz
@@ -106,8 +106,7 @@ AutoReqProv:  no
         -e 's;\(\)libxine\.so[\ \.0-9]*\(\);\1\2;g' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/libxine.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

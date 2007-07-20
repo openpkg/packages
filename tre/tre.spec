@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      0.7.5
-Release:      20061221
+Release:      20070720
 
 #   package options
 %option       with_agrep  no
@@ -114,8 +114,7 @@ AutoReqProv:  no
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

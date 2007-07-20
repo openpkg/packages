@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070718
+Release:      20070720
 
 #   package options
 %option       with_perl   no
@@ -170,8 +170,7 @@ AutoReqProv:  no
     ) || exit $?
 
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} `cat perl-openpkg-files` \
-        "%not %dir %{l_prefix}/lib/pkgconfig"
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

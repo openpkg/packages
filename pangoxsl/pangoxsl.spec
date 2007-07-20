@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      1.6.0.3
-Release:      20061016
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.gz
@@ -84,8 +84,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

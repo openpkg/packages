@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GNU
 Version:      %{V_opkg}
-Release:      20070608
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -128,13 +128,11 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.ngircd' \
         '%config %{l_prefix}/etc/ngircd/*' \
         '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ngircd' \
         '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ngircd/run' \
         '%attr(0755,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/ngircd/log' \
-        '%not %dir %{l_prefix}/share/doc' \
         '%doc %{l_prefix}/share/doc/ngircd/*'
 
 %files -f files

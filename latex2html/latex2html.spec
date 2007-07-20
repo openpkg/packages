@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070720
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
@@ -101,10 +101,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/pub/latex2html
     ln -s ../share/latex2html/icons $RPM_BUILD_ROOT%{l_prefix}/pub/latex2html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/texmf/tex/latex' \
-        '%not %dir %{l_prefix}/share/texmf/tex' \
-        '%not %dir %{l_prefix}/share/texmf'
+        %{l_files_std}
 
 %files -f files
 

@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      0.2.6
-Release:      20070611
+Release:      20070720
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
@@ -81,8 +81,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

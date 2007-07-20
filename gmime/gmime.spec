@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070522
+Release:      20070720
 
 #   package options
 %option       with_perl  no
@@ -132,8 +132,7 @@ AutoReqProv:  no
         -e 's;includedir}/gmime-[0-9.]*;includedir};g' \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/gmime*.pc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} `cat perl-openpkg-files` \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 

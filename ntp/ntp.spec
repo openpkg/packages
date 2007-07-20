@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20070630
+Release:      20070720
 
 #   package options
 %option       with_fsl     yes
@@ -181,7 +181,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.ntp' \
         '%config %{l_prefix}/etc/ntp/ntp.conf'
 

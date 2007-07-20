@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        DTP
 License:      MIT-style
 Version:      %{V_major}a%{V_minor}
-Release:      20061016
+Release:      20070720
 
 #   list of sources
 Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/xfig.%{V_major}-alpha%{V_minor}.code_only.tar.gz
@@ -129,9 +129,6 @@ AutoReqProv:  no
 
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/X11' \
-        '%not %dir %{l_prefix}/etc/X11/app-defaults' \
-        '%not %dir %{l_prefix}/lib/X11' \
         '%config   %{l_prefix}/etc/X11/app-defaults/*'
 
 %files -f files

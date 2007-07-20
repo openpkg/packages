@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20070427
+Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/pango/%{V_pango_major}/pango-%{version}.tar.bz2
@@ -124,8 +124,7 @@ AutoReqProv:  no
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/pango >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/pango/*' \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        '%config %{l_prefix}/etc/pango/*'
 
 %files -f files
 

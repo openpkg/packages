@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      1.8.0
-Release:      20070225
+Release:      20070720
 
 #   list of sources
 Source0:      http://mozplugger.mozdev.org/files/mozplugger-%{version}.tar.gz
@@ -97,9 +97,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/mozilla-plugger/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/mozilla-plugger/mozpluggerrc' \
-        '%not %dir %{l_prefix}/lib/mozilla' \
-        '%not %dir %{l_prefix}/lib/mozilla/plugins'
+        '%config %{l_prefix}/etc/mozilla-plugger/mozpluggerrc'
 
 %files -f files
 

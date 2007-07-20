@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        P2P
 License:      GPL
 Version:      0.11.8.1
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_vorbis  yes
@@ -111,8 +111,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

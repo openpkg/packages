@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      BSD
 Version:      1.5.2
-Release:      20061023
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -110,7 +110,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.nfdump' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nfdump' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nfdump/db'

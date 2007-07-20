@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      1.0
-Release:      20070718
+Release:      20070720
 
 #   package options
 %option       with_fsl  yes
@@ -176,7 +176,6 @@ Conflicts:    kerberos
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.heimdal' \
         '%config %{l_prefix}/etc/heimdal/*.conf'
 

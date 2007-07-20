@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      BSD
 Version:      0.9
-Release:      20061013
+Release:      20070720
 
 #   package options
 %option       with_fsl   yes
@@ -147,7 +147,6 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.flowd' \
         '%config %{l_prefix}/etc/flowd/flowd.conf' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/flowd'

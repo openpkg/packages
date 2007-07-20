@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSL
 License:      GPL
 Version:      1.6.3
-Release:      20070527
+Release:      20070720
 
 #   package options
 %option       with_cxx   no
@@ -114,8 +114,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/share/aclocal'
+        %{l_files_std}
 
 %files -f files
 

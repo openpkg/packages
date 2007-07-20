@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      1.7.0
-Release:      20070315
+Release:      20070720
 
 #   list of sources
 Source0:      http://www.treshna.com/downloads/papyrus-%{version}.tar.gz
@@ -105,8 +105,7 @@ AutoReqProv:  no
         -e 's;$bindir/html_output.xsl;%{l_prefix}/share/papyrus/html_output.xsl;g' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/papyrus
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig'
+        %{l_files_std}
 
 %files -f files
 

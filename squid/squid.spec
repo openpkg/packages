@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20070715
+Release:      20070720
 
 #   package options
 %option       with_fsl   yes
@@ -194,7 +194,6 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/squid/squid.conf' \
-        '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.squid' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/squid/*'
 

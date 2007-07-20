@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.2
-Release:      20061203
+Release:      20070720
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -113,7 +113,6 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig/*.html
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%not %dir %{l_prefix}/lib/pkgconfig' \
         '%config %{l_prefix}/etc/fontconfig/*.conf' \
         '%config %{l_prefix}/etc/fontconfig/conf.d/*.conf' \
         '%doc %{l_prefix}/share/fontconfig/*.pdf' \
