@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.62
-Release:      20070411
+Release:      20070720
 
 #   package options
 %option       with_clamav    no
