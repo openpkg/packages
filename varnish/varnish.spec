@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.0.4
-Release:      20070521
+Version:      1.1
+Release:      20070720
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
@@ -90,8 +90,8 @@ AutoReqProv:  no
 
     #   ensure OpenPKG %{l_cc} is being used for VCL code generation
     %{l_shtool} subst \
-        -e 's;^\([ 	]*"\)cc\( -fpic.*\)$;\1%{l_cc}\2;' \
-        lib/libvcl/vcc_compile.c
+        -e 's;@l_cc@;%{l_cc};g' \
+        bin/varnishd/mgt_vcc.c
 
 %build
     #   configure package

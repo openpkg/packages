@@ -23,3 +23,60 @@ Index: bin/varnishd/mgt_child.c
  	AZ(close(child_fds[1]));
  	child_fds[1] = -1;
  
+Index: bin/varnishd/mgt_vcc.c	2007-07-20 16:43:35 +0200
+--- bin/varnishd/mgt_vcc.c.orig	2007-07-20 13:30:04 +0200
++++ bin/varnishd/mgt_vcc.c	2007-07-20 16:43:35 +0200
+@@ -184,7 +184,7 @@
+ #ifdef __APPLE__
+ 	    "exec cc -dynamiclib -Wl,-flat_namespace,-undefined,suppress -o %s -x c - < %s 2>&1",
+ #else
+-	    "exec cc -fpic -shared -Wl,-x -o %s -x c - < %s 2>&1",
++	    "exec @l_cc@ -fpic -shared -Wl,-x -o %s -x c - < %s 2>&1",
+ #endif
+ 	    sf, of, sf);
+ 	xxxassert(len < sizeof buf);
+Index: bin/varnishhist/varnishhist.c
+--- bin/varnishhist/varnishhist.c.orig	2007-07-20 13:30:04 +0200
++++ bin/varnishhist/varnishhist.c	2007-07-20 16:16:26 +0200
+@@ -41,6 +41,7 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdbool.h>
+ #include <string.h>
+ #include <unistd.h>
+ 
+Index: bin/varnishstat/varnishstat.c
+--- bin/varnishstat/varnishstat.c	2007-07-20 13:30:04 +0200
++++ bin/varnishstat/varnishstat.c	2007-07-20 16:18:58 +0200
+@@ -40,6 +40,7 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdbool.h>
+ #include <string.h>
+ #include <time.h>
+ #include <unistd.h>
+Index: bin/varnishtop/varnishtop.c
+--- bin/varnishtop/varnishtop.c.orig	2007-07-20 13:30:04 +0200
++++ bin/varnishtop/varnishtop.c	2007-07-20 16:22:58 +0200
+@@ -39,6 +39,7 @@
+ #include <signal.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdbool.h>
+ #include <string.h>
+ #include <unistd.h>
+ #include <limits.h>
+Index: Makefile
+--- Makefile.in.orig	2007-07-20 13:33:02 +0200
++++ Makefile.in	2007-07-20 16:37:05 +0200
+@@ -670,7 +670,7 @@
+ 
+ 
+ install-data-local:
+-	$(install_sh) -d -m 0755 $(localstatedir)/varnish
++	$(install_sh) -d -m 0755 $(DESTDIR)$(localstatedir)/varnish
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ # Otherwise a system limit (for SysV at least) may be exceeded.
+ .NOEXPORT:

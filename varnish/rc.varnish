@@ -14,7 +14,7 @@
         [ -f $varnish_pidfile ] && kill -$1 `cat $varnish_pidfile`
     }
     varnish_start () {
-        ( @l_prefix@/bin/varnishd ${varnish_conf_vcl:+-f $varnish_conf_vcl} \
+        ( @l_prefix@/sbin/varnishd ${varnish_conf_vcl:+-f $varnish_conf_vcl} \
               $varnish_conf_flags &
           echo $! >$varnish_pidfile
         ) >/dev/null 2>&1
