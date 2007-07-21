@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      Artistic/GPL
-Version:      1.8
-Release:      20061013
+Version:      1.8.1
+Release:      20070721
 
 #   list of sources
 Source0:      http://www.focusresearch.com/gregor/download/psh-%{version}.tar.gz
