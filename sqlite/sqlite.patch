@@ -20,15 +20,6 @@ Index: Makefile.in
  # All of the source code files.
  #
  SRC = \
-@@ -409,7 +421,7 @@
- 	cp $(TOP)/src/parse.y .
- 	./lemon$(BEXE) $(OPTS) parse.y
- 	mv parse.h parse.h.temp
--	awk -f $(TOP)/addopcodes.awk parse.h.temp >parse.h
-+	$(NAWK) -f $(TOP)/addopcodes.awk parse.h.temp >parse.h
- 
- pragma.lo:	$(TOP)/src/pragma.c $(HDR)
- 	$(LTCOMPILE) -c $(TOP)/src/pragma.c
 @@ -498,6 +510,23 @@
  		-o testfixture $(TESTSRC) $(TOP)/src/tclsqlite.c \
  		libsqlite3.la $(LIBTCL)
@@ -151,30 +142,3 @@ Index: sqlite3.pc.in
 -Libs: -L${libdir} -lsqlite3
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
-Index: src/shell.c
---- src/shell.c.orig	2007-06-12 14:18:01 +0200
-+++ src/shell.c	2007-06-20 18:09:00 +0200
-@@ -1753,6 +1753,7 @@
-   char *home_dir = NULL;
-   const char *sqliterc = sqliterc_override;
-   char *zBuf = 0;
-+  int n;
-   FILE *in = NULL;
- 
-   if (sqliterc == NULL) {
-@@ -1761,12 +1762,13 @@
-       fprintf(stderr,"%s: cannot locate your home directory!\n", Argv0);
-       return;
-     }
--    zBuf = malloc(strlen(home_dir) + 15);
-+    n = strlen(home_dir) + 15;
-+    zBuf = malloc(n);
-     if( zBuf==0 ){
-       fprintf(stderr,"%s: out of memory!\n", Argv0);
-       exit(1);
-     }
--    sqlite3_snprintf(sizeof(zBuf), zBuf,"%s/.sqliterc",home_dir);
-+    sqlite3_snprintf(n, zBuf,"%s/.sqliterc",home_dir);
-     free(home_dir);
-     sqliterc = (const char*)zBuf;
-   }
