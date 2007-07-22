@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2
-%define       V_minor 6
+%define       V_minor 7
 
 #   package information
 Name:         argtable
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20061114
+Release:      20070722
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/argtable/argtable%{V_major}-%{V_minor}.tar.gz
