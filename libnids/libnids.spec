@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.21
-Release:      20061013
+Version:      1.22
+Release:      20070722
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
