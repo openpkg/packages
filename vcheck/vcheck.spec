@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Network
 License:      Artistic
 Version:      1.2.1
-Release:      20061204
+Release:      20070723
 
 #   list of sources
 Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog vcheck = {
         disabled
-        comment   = "rse: vcheck disappeared its homepage all"
+        comment   = "rse: vcheck has disappeared from the net at all"
         version   = %{version}
         url       = http://www.tu-ilmenau.de/~gomar/stuff/vcheck/
         regex     = vcheck-(__VER__)\.tar\.gz
