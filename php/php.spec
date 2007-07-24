@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070601
+Release:      20070724
 
 #   package options
 %option       with_suhosin              no
@@ -95,6 +95,10 @@ Release:      20070601
 %if "%{with_freetype}" == "yes"
 %undefine     with_gd
 %define       with_gd            yes
+%endif
+%if "%{with_imap_annotate}" == "yes"
+%undefine     with_imap
+%define       with_imap          yes
 %endif
 %if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes"
 %undefine     with_zlib
@@ -191,10 +195,10 @@ PreReq:       libiconv
 %if "%{with_imap}" == "yes"
 BuildPreReq:  imap, openssl
 PreReq:       imap, openssl
-%endif
 %if "%{with_imap_annotate}" == "yes"
 BuildPreReq:  imap::with_annotate = yes
 PreReq:       imap::with_annotate = yes
+%endif
 %endif
 %if "%{with_xml}" == "yes"
 BuildPreReq:  libxml
