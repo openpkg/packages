@@ -29,11 +29,11 @@ URL:          http://www.gnupg.org/related_software/pinentry/
 Vendor:       R. Bihlmeyer, W. Koch, S. Hansen, M. Brinkmann
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.7.3
-Release:      20070713
+Release:      20070724
 
 #   package options
 %option       with_x11  no
