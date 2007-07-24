@@ -125,7 +125,7 @@ Patch2:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/dev-lang/php/f
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20050615, MTA
+PreReq:       OpenPKG, openpkg >= 20050615
 %if "%{with_suhosin}" == "yes"
 BuildPreReq:  autoconf
 %endif
