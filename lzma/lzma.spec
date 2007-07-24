@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 449
-%define       V_opkg 4.49
+%define       V_dist 450
+%define       V_opkg 4.50
 
 #   package information
 Name:         lzma
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20070711
+Release:      20070724
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sevenzip/7z%{V_dist}.tar.bz2
