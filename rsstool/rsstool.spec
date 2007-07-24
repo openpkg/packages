@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.0.0rc1
-Release:      20070522
+Version:      1.0.0rc2
+Release:      20070724
 
 #   list of sources
 Source0:      http://download.berlios.de/rsstool/rsstool-%{version}-src.tar.gz
