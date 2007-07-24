@@ -43,7 +43,7 @@
 %define       V_template                  2.19
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.05
-%define       V_text_csv_xs               0.30
+%define       V_text_csv_xs               0.31
 %define       V_text_csv_simple           1.00
 
 #   package information
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070707
+Release:      20070724
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
