@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.34.0
-%define       V_dist       1_34_0
+%define       V_openpkg    1.34.1
+%define       V_dist       1_34_1
 
 #   package information
 Name:         boost
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20070618
+Release:      20070725
 
 #   package options
 %option       with_debug     yes
@@ -53,7 +53,7 @@ Patch0:       boost.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
