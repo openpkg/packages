@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_proftpd         1.3.0a
+%define       V_proftpd         1.3.1rc3
 %define       V_mod_exec        0.9.2
 %define       V_mod_otp         0.9.1
 %define       V_mod_shaper      0.6.3
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20070522
+Release:      20070725
 
 #   package options
 %option       with_ifsession  no
@@ -148,7 +148,7 @@ AutoReqProv:  no
     prog proftpd = {
         version   = %{V_proftpd}
         url       = ftp://ftp.proftpd.org/distrib/source/
-        regex     = proftpd-(\d+\.\d+\.\d+[a-z]?)\.tar\.bz2
+        regex     = proftpd-(\d+\.\d+\.\d+(?:rc\d+|[a-z]?))\.tar\.bz2
     }
     prog proftpd:mod_exec = {
         version   = %{V_mod_exec}
