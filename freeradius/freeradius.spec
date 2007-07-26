@@ -25,10 +25,6 @@
 #   FIXME: rse: default configuration is a little bit fat
 #   FIXME: rse: still not run-time tested
 
-#   package version
-%define       V_real 1.1.6
-%define       V_here 1.1.6
-
 #   package information
 Name:         freeradius
 Summary:      FreeRADIUS Server
@@ -39,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      %{V_here}
-Release:      20070412
+Version:      1.1.7
+Release:      20070726
 
 #   package options
 %option       with_mysql     no
@@ -49,7 +45,7 @@ Release:      20070412
 %option       with_snmp      no
 
 #   list of sources
-Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{V_real}.tar.gz
+Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{version}.tar.gz
 Source1:      rc.freeradius
 Patch0:       freeradius.patch
 
@@ -88,13 +84,13 @@ AutoReqProv:  no
 
 %track
     prog freeradius = {
-        version   = %{V_real}
+        version   = %{version}
         url       = ftp://ftp.freeradius.org/pub/radius/
         regex     = freeradius-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
-    %setup -q -n freeradius-%{V_real}
+    %setup -q
     %patch -p0
     %{l_shtool} subst \
         -e 's;\(LIBS *=.*  *-lldap\);\1 -llber -lssl -lcrypto;' \
@@ -132,6 +128,7 @@ AutoReqProv:  no
         --without-rlm_sql_unixodbc \
 %else
         --without-rlm_sql \
+        --without-rlm_sqlippool \
 %endif
 %if "%{with_mysql}" == "yes"
         --with-rlm_sql_mysql \
@@ -185,7 +182,7 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/etc/freeradius/*.sample
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/freeradius/doc
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/sbin/rc.radiusd
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius/*%{V_real}*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius/*%{version}*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/freeradius/rlm_*
 
     #   adjust default configuration
