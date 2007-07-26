@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      BSD
-Version:      1.6.8p12
-Release:      20070720
+Version:      1.6.9p1
+Release:      20070726
 
 #   package options
 %option       with_fsl    yes
@@ -106,10 +106,14 @@ AutoReqProv:  no
     esac
 
 %build
+    libs=""
+    case "%{l_platform -t}" in
+        *-freebsd* ) libs="$libs -lutil" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
-    SUDO_LIBS="%{l_fsl_libs}" \
+    SUDO_LIBS="$libs %{l_fsl_libs}" \
 %if "%{with_pam}" == "yes"
     CPPFLAGS="-I`%{l_rc} --query pam_incdir`" \
     LDFLAGS="-L`%{l_rc} --query pam_libdir` ${LDFLAGS}" \
