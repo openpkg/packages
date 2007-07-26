@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major   2.16
-%define       V_minor   1
+%define       V_major   2.18
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070720
+Release:      20070726
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.bz2
@@ -77,6 +77,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-svgz \
         --with-croco \
         --disable-gtk-theme \
@@ -89,7 +90,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtk-2.0
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

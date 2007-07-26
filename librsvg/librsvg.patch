@@ -1,18 +1,19 @@
 Index: librsvg-2.0.pc.in
---- librsvg-2.0.pc.in.orig	2005-10-22 18:52:15 +0200
-+++ librsvg-2.0.pc.in	2005-10-26 10:21:10 +0200
-@@ -6,6 +6,6 @@
+--- librsvg-2.0.pc.in.orig	2007-04-24 00:45:56 +0200
++++ librsvg-2.0.pc.in	2007-07-26 20:32:33 +0200
+@@ -8,7 +8,7 @@
  Name: librsvg
  Description: library that renders svg files
  Version: @VERSION@
 -Requires: glib-2.0 gdk-pixbuf-2.0
 +Requires: glib-2.0 gdk-pixbuf-2.0 pangoft2 libxml-2.0 cairo libgsf-1 libcroco-0.6
+ Requires.private: @LIBGNOME_VFS_PKG@
  Libs: -L${libdir} -lrsvg-2
  Cflags: -I${includedir}/librsvg-2
 Index: moz-plugin/Makefile.in
---- moz-plugin/Makefile.in.orig	2006-05-10 23:12:24 +0200
-+++ moz-plugin/Makefile.in	2006-05-22 10:59:52 +0200
-@@ -289,7 +289,7 @@
+--- moz-plugin/Makefile.in.orig	2007-07-24 17:01:30 +0200
++++ moz-plugin/Makefile.in	2007-07-26 20:31:52 +0200
+@@ -288,7 +288,7 @@
  	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
  install-pluginLTLIBRARIES: $(plugin_LTLIBRARIES)
  	@$(NORMAL_INSTALL)
