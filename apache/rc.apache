@@ -51,18 +51,18 @@
 
 %stop -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no && exit 0
+    rcService apache active no  && exit 0
     @l_prefix@/sbin/apache -k stop
     sleep 2
 
 %restart -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no && exit 0
-    @l_prefix@/sbin/apache -k restart
+    rcService apache active no  && exit 0
+    rc apache stop start
 
 %reload -u @l_susr@
     rcService apache enable yes || exit 0
-    rcService apache active no && exit 0
+    rcService apache active no  && exit 0
     @l_prefix@/sbin/apache -k graceful
 
 %daily -u @l_susr@
