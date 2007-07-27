@@ -25,7 +25,7 @@
 #   package information
 Name:         tailor
 Summary:      Version Control System (VCS) Changeset Migration Tool
-URL:          http://www.darcs.net/DarcsWiki/Tailor
+URL:          http://wiki.darcs.net/DarcsWiki/Tailor
 Vendor:       Lele Gaifax
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.29
-Release:      20070711
+Release:      20070727
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
