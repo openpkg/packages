@@ -23,29 +23,30 @@
 ##
 
 #   package version
-%define       V_major 2.0
-%define       V_minor s11
+%define       V_major 2.1
+%define       V_minor 11
 
 #   package information
 Name:         jabberd
 Summary:      Jabber Instant Messaging Daemon
-URL:          http://jabberd.jabberstudio.org/
+URL:          http://jabberd2.xiaoka.com/
 Vendor:       Jabber Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
-Version:      %{V_major}%{V_minor}
-Release:      20061013
+Version:      %{V_major}.%{V_minor}
+Release:      20070727
 
 #   package options
+%option       with_sqlite no
 %option       with_mysql  no
 %option       with_pgsql  no
 %option       with_pam    no
 
 #   list of sources
-Source0:      http://files.jabberstudio.org/jabberd2/jabberd-%{version}.tar.gz
+Source0:      http://ftp.xiaoka.com/jabberd2/releases/jabberd-%{version}.tar.gz
 Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
@@ -58,6 +59,10 @@ BuildPreReq:  pth, openssl, libidn, libiconv
 PreReq:       pth, openssl, libidn, libiconv
 BuildPreReq:  db
 PreReq:       db
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
+%endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
@@ -83,8 +88,8 @@ AutoReqProv:  no
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://jabberstudio.org/projects/jabberd2/releases/
-        regex     = jabberd-(\d+\.\d+(\.\d+|s\d+))\.tar\.gz
+        url       = http://ftp.xiaoka.com/jabberd2/releases/
+        regex     = jabberd-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
@@ -115,11 +120,17 @@ AutoReqProv:  no
 %endif
     ./configure \
         --prefix=%{l_prefix} \
+        --sysconfdir=%{l_prefix}/etc/jabberd \
         --enable-ssl \
         --enable-idn \
         --enable-fs \
         --enable-db \
         --enable-pipe \
+%if "%{with_sqlite}" == "yes"
+        --enable-sqlite \
+%else
+        --disable-sqlite \
+%endif
 %if "%{with_mysql}" == "yes"
         --enable-mysql \
 %else
@@ -136,7 +147,7 @@ AutoReqProv:  no
         --disable-pam \
 %endif
         --enable-static \
-        --disable-shared
+        --enable-shared
 
     #   build program
     %{l_make} %{l_mflags}
@@ -157,8 +168,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   remove unnecessary files
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/*dist
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/templates/*dist
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/*.dist
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/jabberd/templates/*.dist
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/jabberd/*.a
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
