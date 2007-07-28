@@ -24,7 +24,7 @@
 
 #   package options
 %define       V_openser  1.2.1
-%define       V_rtpproxy 20070727-021701
+%define       V_rtpproxy 20070728-021701
 
 #   package information
 Name:         openser
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_openser}
-Release:      20070727
+Release:      20070728
 
 #   package options
 %option       with_fsl  yes
