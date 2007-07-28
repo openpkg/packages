@@ -24,7 +24,7 @@
 
 #   package options
 %define       V_openser  1.2.1
-%define       V_rtpproxy 20070728-021701
+%define       V_rtpproxy 20070728-101701
 
 #   package information
 Name:         openser
