@@ -25,7 +25,7 @@
 #   package versions
 %define       V_vl  7.1
 %define       V_vs  71
-%define       V_pl  42
+%define       V_pl  43
 
 #   package information
 Name:         vim
@@ -96,6 +96,7 @@ Patch39:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.039
 Patch40:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.040
 Patch41:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.041
 Patch42:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.042
+Patch43:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.043
 
 #   build information
 Prefix:       %{l_prefix}
