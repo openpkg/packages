@@ -22,21 +22,18 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: ms: version 5.1.1 mib modules tcpTable and udpTable are not yet complete
-#   FIXME: ms: (they only build on BSD when patched and fail completely on NetBSD)
-
 #   package information
 Name:         snmp
 Summary:      Simple Network Management Protocol (SNMP) Toolkit
 URL:          http://www.net-snmp.org/
-Vendor:       University of California Davis
+Vendor:       The NET-SNMP Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      5.3.1
-Release:      20070720
+Version:      5.4.1
+Release:      20070728
 
 #   package options
 %option       with_fsl          yes
@@ -173,6 +170,9 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
         --with-perl-modules \
         --enable-embedded-perl \
+%else
+        --without-perl-modules \
+        --disable-embedded-perl \
 %endif
         --with-defaults
 
