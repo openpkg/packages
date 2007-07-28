@@ -28,7 +28,7 @@
 %define       V_asterisk_sounds  1.2.1
 %define       V_asterisk_libiax  0.2.2
 %define       V_app_conference   20051216
-%define       V_asterisk_perl    0.09
+%define       V_asterisk_perl    0.10
 %define       V_chan_capi        1_6_1
 
 #   package information
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_asterisk}
-Release:      20061223
+Release:      20070728
 
 #   package options
 %option       with_zaptel  no
