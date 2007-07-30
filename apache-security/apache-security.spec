@@ -37,12 +37,13 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_module}
-Release:      20070721
+Release:      20070730
 
 #   list of sources
 Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_module}.tar.gz
 Source1:      http://www.modsecurity.org/download/modsecurity-core-rules_%{V_rules}.tar.gz
 Source2:      apache-security.conf
+Patch0:       apache-security.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +73,7 @@ AutoReqProv:  no
     ( cd rules
       %{l_gzip} -d -c %{SOURCE modsecurity-core-rules_%{V_rules}.tar.gz} | %{l_tar} xf -
     ) || exit $?
+    %patch -p0
 
 %build
     #   build module
