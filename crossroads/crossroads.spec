@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      1.53
+Version:      1.54
 Release:      20070730
 
 #   package options
