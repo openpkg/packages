@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      1.0
-Release:      20070720
+Release:      20070730
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ Conflicts:    kerberos
     prog heimdal = {
         version   = %{version}
         url       = ftp://ftp.pdc.kth.se/pub/heimdal/src/
-        regex     = heimdal-(__VER__)\.tar\.gz
+        regex     = heimdal-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
