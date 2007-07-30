@@ -45,12 +45,13 @@ Release:      20070730
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-%{V_svn_notify}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-Config-%{V_svn_notify_config}.tar.gz
+Patch0:       svnnotify.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, subversion
 BuildPreReq:  perl, perl-net, perl-xml, perl-module
 PreReq:       perl, perl-net, perl-xml, perl-module
 %if "%{with_config}" == "yes"
@@ -87,6 +88,7 @@ AutoReqProv:  no
 %if "%{with_config}" == "yes"
     %setup -q -D -T -a 1
 %endif
+    %{l_sed} <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
     %{l_prefix}/bin/perl-openpkg prepare
@@ -102,7 +104,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} install
 %endif
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
