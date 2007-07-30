@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.4
-Release:      20070727
+Release:      20070730
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -103,7 +103,6 @@ PreReq:       zlib
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    apache13
 
 %description
     The Apache Project is a collaborative software development effort
