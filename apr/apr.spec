@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20070625
+Release:      20070801
 
 #   package options
 %option       with_threads  no
@@ -56,8 +56,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  expat
-PreReq:       expat
+BuildPreReq:  expat, sed
+PreReq:       expat, sed
 %if "%{with_db}" == "yes"
 BuildPreReq:  db
 PreReq:       db
@@ -103,6 +103,7 @@ AutoReqProv:  no
     ( cd apr-%{V_apr}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      CONFIG_SHELL="/bin/sh" \
       ./configure \
           --enable-layout=GNU \
           --prefix=%{l_prefix} \
