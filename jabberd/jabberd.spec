@@ -53,7 +53,7 @@ Patch0:       jabberd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, config, sed
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, sed
 PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  pth, openssl, libidn, libiconv
 PreReq:       pth, openssl, libidn, libiconv
@@ -95,7 +95,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n jabberd-%{version}
     %{l_sed} <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
-    %{l_prefix}/bin/config install
     %{l_shtool} subst \
         -e 's;exec perl;exec %{l_prefix}/bin/perl;' \
         tools/jabberd.in
