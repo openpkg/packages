@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070725
+Release:      20070731
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -255,8 +255,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %{l_shtool} subst \
-        -e 's/\(has_readkey\) =[^;]*/\1 = 0/' \
-        Mail-Box-*/Makefile.PL
+        -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
+        MIME-Lite-*/lib/MIME/Lite.pm
 
 %build
 
