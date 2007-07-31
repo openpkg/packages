@@ -25,7 +25,7 @@
 #   package versions
 %define       V_graphviz                     2.12
 %define       V_graphviz_perl_base           2.02
-%define       V_graphviz_perl_data_structure 0.15
+%define       V_graphviz_perl_data_structure 0.16
 
 #   package information
 Name:         graphviz
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20061205
+Release:      20070731
 
 #   package options
-%option       with_x11   yes
+%option       with_x11   no
 %option       with_perl  no
 
 #   list of sources
@@ -114,10 +114,25 @@ AutoReqProv:  no
         --with-pnglibdir=%{l_prefix}/lib \
         --with-jpegincludedir=%{l_prefix}/include \
         --with-jpeglibdir=%{l_prefix}/lib \
+        --without-mylibgd \
+        --with-libgd \
         --with-gdincludedir=%{l_prefix}/include \
         --with-gdlibdir=%{l_prefix}/lib \
         --with-zincludedir=%{l_prefix}/include \
         --with-zlibdir=%{l_prefix}/lib \
+        --without-gtk \
+        --disable-swig \
+        --disable-sharp \
+        --disable-guile \
+        --disable-io \
+        --disable-java \
+        --disable-lua \
+        --disable-ocaml \
+        --disable-perl \
+        --disable-php \
+        --disable-python \
+        --disable-ruby \
+        --disable-tcl \
         --without-tclsh \
         --without-wish \
 %if "%{with_x11}" == "yes"
@@ -162,6 +177,11 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/lefty
 %endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    for lang in lua ocaml perl php python ruby sharp tcl guile io java; do
+        rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/$lang 2>/dev/null || true
+    done
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/dot_static \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/dot
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
