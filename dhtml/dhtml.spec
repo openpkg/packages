@@ -44,7 +44,7 @@
 %define       V_jsan_dominsert           0.02
 %define       V_jsan_functionbind        0.02
 %define       V_jsan_filebasename        0.03
-%define       V_jsan_widgetsortabletable 0.21
+%define       V_jsan_widgetsortabletable 0.22
 %define       V_jsan_widgetselect        0.01
 %define       V_jsan_jsmodule            0.11
 %define       V_jsan_httprequest         0.03
@@ -89,7 +89,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20070627
+Release:      20070731
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
