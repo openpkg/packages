@@ -1,21 +1,21 @@
 Index: ea_restore.c
---- ea_restore.c.orig	2006-10-11 14:45:52 +0200
-+++ ea_restore.c	2007-02-11 11:50:15 +0100
-@@ -715,6 +715,9 @@
-     to->doc_comment = NULL;
+--- ea_store.c.orig	2006-09-15 15:15:06 +0200
++++ ea_store.c	2007-07-30 22:09:46 +0200
+@@ -760,6 +760,9 @@
+ 	to->doc_comment = NULL;
  #endif
  #endif
 +#ifdef ZEND_ENGINE_2_2
-+    to->ce = EAG(class_entry);
++	to->ce = EAG(class_entry);
 +#endif
  	return to;
  }
- #endif
+ 
 Index: eaccelerator.ini
---- eaccelerator.ini.orig	2006-10-11 14:45:52 +0200
-+++ eaccelerator.ini	2007-02-11 11:49:49 +0100
-@@ -1,23 +1,6 @@
--[eaccelerator]
+--- eaccelerator.ini.orig	2006-03-06 10:08:40 +0100
++++ eaccelerator.ini	2007-07-30 22:10:40 +0200
+@@ -1,23 +1,7 @@
+ [eaccelerator]
  
 -;;;;;;;;;;;;;;;;;;;
 -; About this file ;
