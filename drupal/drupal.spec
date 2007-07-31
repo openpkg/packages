@@ -54,7 +54,7 @@
 %define       V_module_project             0.1
 %define       V_module_quotes              1.1
 %define       V_module_rsvp                1.1
-%define       V_module_scheduler           1.4
+%define       V_module_scheduler           1.6
 %define       V_module_securesite          1.0
 %define       V_module_shoutbox            1.0
 %define       V_module_simplenews          1.1
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070729
+Release:      20070731
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
