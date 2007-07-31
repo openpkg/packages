@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.6
-%define       V_minor 1
+%define       V_minor 2
 
 #   package information
 Name:         libglade
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070720
+Release:      20070731
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
