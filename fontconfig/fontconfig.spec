@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.4.2
-Release:      20070720
+Release:      20070731
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -122,4 +122,9 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   update fontconfig cache
+    $RPM_INSTALL_PREFIX/bin/fc-cache -f 2>/dev/null || true
+    exit 0
 
