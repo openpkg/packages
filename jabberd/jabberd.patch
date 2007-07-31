@@ -1,3 +1,24 @@
+Index: configure
+--- configure.orig	2007-07-30 21:12:45 +0200
++++ configure	2007-07-31 15:47:45 +0200
+@@ -29528,7 +29528,7 @@
+ fi
+ 
+ if test "x-$enable_mysql" = "x-yes" ; then
+-        for i in /usr /usr/local /usr/local/mysql ; do
++        for i in @l_prefix@ ; do
+                 for j in include include/mysql "" ; do
+                         if test -r "$i/$j/mysql.h" ; then
+                                 MYSQL_INCLUDE=$i/$j
+@@ -29546,7 +29546,7 @@
+   echo $ECHO_N "(cached) $ECHO_C" >&6
+ else
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-lmysqlclient  $LIBS"
++LIBS="-L$MYSQL_LIBDIR -lmysqlclient  $LIBS"
+ cat >conftest.$ac_ext <<_ACEOF
+ /* confdefs.h.  */
+ _ACEOF
 Index: etc/c2s.xml.dist.in
 --- etc/c2s.xml.dist.in.orig	2007-07-19 15:18:32 +0200
 +++ etc/c2s.xml.dist.in	2007-07-27 08:15:22 +0200
