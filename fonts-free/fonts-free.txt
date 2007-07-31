@@ -1,0 +1,64 @@
+
+  Freely Available High-Quality TTF/OTF Fonts
+  ===========================================
+
+  o Font:      Liberation
+    Homepage:  https://www.redhat.com/promo/fonts/
+    Publisher: Red Hat
+    Author:    Ascender
+
+  o Font:      Vera
+    Homepage:  http://www.gnome.org/fonts/
+    Publisher: GNOME
+    Author:    Bitstream
+
+  o Font:      DejaVu
+    Homepage:  http://dejavu.sf.net/
+    Publisher: DejaVu Project
+    Author:    Bitstream, DejaVu Project
+
+  o Font:      Cardo
+    Homepage:  http://scholarsfonts.net/cardofnt.html 
+    Publisher: David J. Perry
+    Author:    David J. Perry
+
+  o Font:      Gentium
+    Homepage:  http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=gentium
+    Publisher: Victor Gaultney
+    Author:    Victor Gaultney
+
+  o Font:      Lido STF
+    Homepage:  http://www.stormtype.com/free.html
+    Publisher: Storm Type Foundry
+    Author:    Frantisek Storm
+
+  o Font:      Union
+    Homepage:  http://web.archive.org/web/20040225205030/http://us.uvm.dk/erhverv/specialpaedagogisk_st/
+    Publisher: Undervisnings Ministeriet (DK)
+    Author:    Undervisnings Ministeriet (DK)
+
+  o Font:      Delicious
+    Homepage:  http://www.josbuivenga.demon.nl/delicious.html
+    Publisher: Jos Buivenga
+    Author:    Jos Buivenga
+  
+  o Font:      Fontin
+    Homepage:  http://www.josbuivenga.demon.nl/fontin.html
+    Publisher: Jos Buivenga
+    Author:    Jos Buivenga
+
+  o Font:      URW++ Postscript Fonts
+    Homepage:  ftp://ftp.gnome.ru/fonts/urw/release/
+    Publisher: URW++ Design and Development GmbH
+    Author:    URW++ Design and Development GmbH
+
+  o Font:      FreeFont
+    Homepage:  http://www.nongnu.org/freefont/
+    Publisher: Primoz Peterlin
+    Author:    Primoz Peterlin
+
+  o Font:      ArkPandora
+    Homepage:  http://www.users.bigpond.net.au/gavindi/
+    Publisher: Gavin Graham
+    Author:    Gavin Graham
+
