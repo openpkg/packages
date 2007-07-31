@@ -200,6 +200,12 @@ AutoReqProv:  no
     #   strip down installation files
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
+    #   provide convenient symlinks
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/sqlite3 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/sqlite
+    ln  $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite3.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/sqlite.1
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
