@@ -324,7 +324,3 @@ DefaultType             text/plain
     BrowserMatch        "^Dreamweaver-WebDAV-SCM1"                           redirect-carefully
 </IfModule>
 
-#   include Apache add-on configurations
-#   (mainly provided by other packages)
-Include "@l_prefix@/etc/apache/apache.d/*.conf"
-
