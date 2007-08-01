@@ -76,7 +76,7 @@
 %define       V_jquery_array             20070207
 %define       V_jquery_easing            1.1
 %define       V_excanvas                 20070207
-%define       V_oat                      2.5
+%define       V_oat                      2.6
 
 #   package information
 Name:         dhtml
@@ -89,7 +89,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20070731
+Release:      20070801
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
