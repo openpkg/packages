@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.7.0
-Release:      20070726
+Version:      0.7.5
+Release:      20070802
 
 #   list of sources
 Source0:      http://gotmor.googlepages.com/dzen2-%{version}.tar.gz
