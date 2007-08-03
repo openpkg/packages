@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 1.5.Beta2
-%define       V_opkg 1.5b2
+%define       V_dist 1.5RC
+%define       V_opkg 1.5rc
 
 #   package information
 Name:         joomla
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20070706
+Release:      20070803
 
 #   list of sources
-Source0:      http://downloads.joomlacode.org/frsrelease/1/0/1/10113/Joomla-%{V_dist}.tar.gz
+Source0:      http://downloads.joomlacode.org/frsrelease/1/3/2/13213/Joomla-%{V_dist}.tar.gz
 Source1:      joomla-setup.sh
 Source2:      joomla-apache.conf
 Source3:      rc.joomla
@@ -69,7 +69,7 @@ AutoReqProv:  no
     prog joomla = {
         version   = %{V_dist}
         url       = http://joomlacode.org/gf/project/joomla/frs/
-        regex     = joomla-(__VER__)\.tar\.gz
+        regex     = Joomla-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -88,10 +88,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/joomla/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/joomla/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/joomla/run
-
-    #   avoid trouble
-    mv  "libraries/simplepie/compatibility_test/COMPATIBILITY README.txt" \
-        "libraries/simplepie/compatibility_test/COMPATIBILITY-README.txt"
 
     #   adjust default configuration
     %{l_shtool} subst \
