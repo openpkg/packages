@@ -32,14 +32,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.35
-Release:      20070617
+Version:      0.36
+Release:      20070803
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.gz
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
-Patch0:       monotone.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,7 +70,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
@@ -110,11 +108,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/monotone
 
     #   install contrib tools
-    %{l_shtool} install -c -m 755 \
-        -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
-        -e 's;\(monotone-import\)\.pl;\1;g' \
-        contrib/monotone-import.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-import
     %{l_shtool} install -c -m 755 \
         -e 's;#! /usr/bin/perl;#!%{l_prefix}/bin/perl;g' \
         -e 's;\(monotone-notify\)\.pl;\1;g' \
