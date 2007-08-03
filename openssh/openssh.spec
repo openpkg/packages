@@ -26,8 +26,8 @@
 %define       V_base        4.6
 %define       V_portable    p1
 %define       V_watchdog    4.4p1
-%define       V_ldap_base   4.5p1
-%define       V_ldap_vers   0.3.8
+%define       V_ldap_base   4.6p1
+%define       V_ldap_vers   0.3.9
 %define       V_connect     1.96
 %define       V_hpn         4.6p1-hpn12v17
 
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070720
+Release:      20070803
 
 #   package options
 %option       with_fsl          yes
@@ -177,7 +177,7 @@ AutoReqProv:  no
     %{l_patch} -p0 -b <openssh-%{V_watchdog}-watchdog.patch
 %endif
 %if "%{with_ldap}" == "yes"
-    %{l_patch} -p1 -b <%{SOURCE openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch}
+    %{l_patch} -p2 -b <%{SOURCE openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch}
     %{l_prefix}/bin/perl -pi -e 's/(#include <stdio\.h>)/$1\n#include <stdarg.h>/' ldapauth.c
 %endif
 %if "%{with_sftplogging}" == "yes"
