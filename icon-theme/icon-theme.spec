@@ -26,7 +26,7 @@
 %define       V_hicolor_icon_theme     0.10
 %define       V_icon_naming_utils      0.8.2
 %define       V_gnome_icon_theme_major 2.19
-%define       V_gnome_icon_theme_minor 1
+%define       V_gnome_icon_theme_minor 6
 %define       V_tango_icon_theme       0.8.0
 %define       V_xfce_icon_theme        4.4.1
 
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        X11
 License:      GPL
 Version:      0
-Release:      20070731
+Release:      20070803
 
 #   list of sources
 Source0:      http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-%{V_hicolor_icon_theme}.tar.gz
