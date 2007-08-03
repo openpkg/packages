@@ -47,8 +47,9 @@
     Publisher: Jos Buivenga
     Author:    Jos Buivenga
 
-  o Font:      URW++ Postscript Fonts
-    Homepage:  ftp://ftp.gnome.ru/fonts/urw/release/
+  o Font:      URW++ Fonts
+    Homepage:  ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/GhostPCL/
+               ftp://ftp.gnome.ru/fonts/urw/release/
     Publisher: URW++ Design and Development GmbH
     Author:    URW++ Design and Development GmbH
 
