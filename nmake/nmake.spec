@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Building
 License:      CPL
 Version:      %{V_here}
-Release:      20070629
+Release:      20070803
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog nmake = {
         version   = %{V_base}
         url       = http://www.research.att.com/~gsf/cgi-bin/download.cgi?action=list&name=ast-base
-        regex     = ast-base.([\d-]+)\..+?\.tgz
+        regex     = ast-base.([\d-]+)\.tgz
     }
     prog nmake:init = {
         version   = %{V_base}
