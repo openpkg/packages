@@ -24,7 +24,8 @@
 
 #   package component versions
 %define       V_major     2.2
-%define       V_minor     5
+%define       V_minor     6
+%define       V_micro     rc1
 
 #   package information
 Name:         dbmail
@@ -36,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20070720
+Version:      %{V_major}.%{V_minor}%{V_micro}
+Release:      20070803
 
 #   package options
 %option       with_fsl    yes
@@ -53,7 +54,7 @@ Release:      20070720
 %endif
 
 #   list of sources
-Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}.tar.gz
+Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}-%{V_micro}.tar.gz
 Source1:      fsl.dbmail
 Source2:      rc.dbmail
 Source3:      dbmail-setup.sh
@@ -75,8 +76,8 @@ BuildPreReq:  libsieve >= 2.2
 PreReq:       libsieve >= 2.2
 %endif
 %if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite
-PreReq:       sqlite
+BuildPreReq:  sqlite >= 3.4.1
+PreReq:       sqlite >= 3.4.1
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, mysql::with_innobase = yes, zlib
@@ -108,7 +109,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n dbmail-%{V_major}.%{V_minor}-%{V_micro}
     %patch -p0
 
 %build
