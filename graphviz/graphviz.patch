@@ -22,30 +22,31 @@ Index: lib/sfio/sfhdr.h
  #if !defined(SF_MAXDOUBLE) && defined(MAXDOUBLE)
  #define SF_MAXDOUBLE	MAXDOUBLE
  #endif
-Index: contrib/diffimg/Makefile.in
---- contrib/diffimg/Makefile.in.orig	2006-12-04 23:03:15 +0100
-+++ contrib/diffimg/Makefile.in	2007-07-31 12:04:04 +0200
-@@ -54,8 +54,8 @@
- PROGRAMS = $(noinst_PROGRAMS)
- am_diffimg_OBJECTS = diffimg.$(OBJEXT)
- diffimg_OBJECTS = $(am_diffimg_OBJECTS)
--@WITH_LIBGD_TRUE@diffimg_DEPENDENCIES =  \
--@WITH_LIBGD_TRUE@	$(top_builddir)/lib/gd/libgvgd_C.la
-+@WITH_LIBGD_FALSE@diffimg_DEPENDENCIES =  \
-+@WITH_LIBGD_FALSE@	$(top_builddir)/lib/gd/libgvgd_C.la
- DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)
- depcomp = $(SHELL) $(top_srcdir)/config/depcomp
- am__depfiles_maybe = depfiles
-@@ -367,9 +367,9 @@
- target_alias = @target_alias@
- AM_CPPFLAGS = @GD_INCLUDES@
- diffimg_SOURCES = diffimg.c
--@WITH_LIBGD_FALSE@diffimg_LDADD = @GD_LIBS@
--@WITH_LIBGD_TRUE@diffimg_LDADD = $(top_builddir)/lib/gd/libgvgd_C.la \
--@WITH_LIBGD_TRUE@	@FC_LIBS@ @FT_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @Z_LIBS@ @MATH_LIBS@
-+@WITH_LIBGD_TRUE@diffimg_LDADD = @GD_LIBS@
-+@WITH_LIBGD_FALSE@diffimg_LDADD = $(top_builddir)/lib/gd/libgvgd_C.la \
-+@WITH_LIBGD_FALSE@	@FC_LIBS@ @FT_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @Z_LIBS@ @MATH_LIBS@
+Index: plugin/gd/gvrender_gd.c
+--- plugin/gd/gvrender_gd.c.orig	2007-08-02 19:42:57 +0200
++++ plugin/gd/gvrender_gd.c	2007-08-03 19:48:37 +0200
+@@ -33,6 +33,10 @@
+ #ifdef HAVE_LIBGD
+ #include "gd.h"
  
- GRAPH = "digraph G { hello -> world }"
- CLEANFILES = *.png
++#ifndef HAVE_GD_FONTCONFIG
++#define HAVE_GD_FONTCONFIG
++#endif
++
+ typedef enum { FORMAT_GD, FORMAT_GD2, FORMAT_GIF, FORMAT_JPEG, FORMAT_PNG,
+ 	FORMAT_WBMP, FORMAT_XBM, } format_type;
+ 
+Index: plugin/gd/gvtextlayout_gd.c
+--- plugin/gd/gvtextlayout_gd.c.orig	2007-07-20 20:38:03 +0200
++++ plugin/gd/gvtextlayout_gd.c	2007-08-03 19:49:31 +0200
+@@ -26,6 +26,10 @@
+ #ifdef HAVE_LIBGD
+ #include "gd.h"
+ 
++#ifndef HAVE_GD_FONTCONFIG
++#define HAVE_GD_FONTCONFIG
++#endif
++
+ #if defined(HAVE_LIBGD) && defined(HAVE_LIBFREETYPE) && defined(HAVE_GD_FREETYPE)
+ 
+ /* fontsize at which text is omitted entirely */
