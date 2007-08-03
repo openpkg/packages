@@ -1,6 +1,6 @@
 Index: PerlMagick/Makefile.PL
---- PerlMagick/Makefile.PL	2007-06-17 20:18:49 +0200
-+++ PerlMagick/Makefile.PL	2007-06-13 02:28:39 +0200
+--- PerlMagick/Makefile.PL.orig	2007-08-02 04:05:37 +0200
++++ PerlMagick/Makefile.PL	2007-08-02 16:56:24 +0200
 @@ -18,7 +18,7 @@
  # Compute test specification
  my $delegate_tests='t/*.t';
@@ -11,7 +11,7 @@ Index: PerlMagick/Makefile.PL
      $delegate_tests .= " t/$delegate/*.t";
    }
 @@ -41,7 +41,7 @@
-    'VERSION'   => '6.3.4',
+    'VERSION'   => '6.3.5',
  
     # Preprocessor defines
 -   'DEFINE'	=> ' -D_LARGE_FILES=1 -DHAVE_CONFIG_H',     # e.g., '-DHAVE_SOMETHING' 
@@ -19,12 +19,3 @@ Index: PerlMagick/Makefile.PL
  
     # Header search specfication and preprocessor flags
     'INC'	=> '-I../ -I.. -I/usr/include/freetype2 -I/usr/include/libxml2',
-@@ -62,7 +62,7 @@
-    'INSTALLBIN'	=> '/usr/bin',
- 
-    # Library specification
--   'LIBS'	=> [ '-L/usr/lib -L../magick/.libs -lMagick -L/usr/lib64 -lfreetype -llcms -ltiff -lfreetype -ljpeg -lfontconfig -lXext -lSM -lICE -lX11 -lXt -lbz2 -lz -lpthread -lm -lpthread' ],
-+   'LIBS'	=> [ '-L/usr/lib -L../magick/.libs -lMagick -lfreetype -llcms -ltiff -lfreetype -ljpeg -lfontconfig -lXext -lSM -lICE -lX11 -lXt -lbz2 -lz -lpthread -lm -lpthread' ],
- 
-    # Perl binary name (if a Perl binary is built)
-    'MAP_TARGET'	=> 'PerlMagick',
