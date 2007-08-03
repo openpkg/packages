@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_module}
-Release:      20070730
+Release:      20070803
 
 #   list of sources
 Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_module}.tar.gz
@@ -59,12 +59,12 @@ AutoReqProv:  no
 %track
     prog apache-security:module = {
         version   = %{V_module}
-        url       = http://www.modsecurity.org/download/index.html
+        url       = http://www.modsecurity.org/download/direct.html
         regex     = modsecurity-apache_(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog apache-security:rules = {
         version   = %{V_rules}
-        url       = http://www.modsecurity.org/download/index.html
+        url       = http://www.modsecurity.org/download/direct.html
         regex     = modsecurity-core-rules_(\d+\.\d+(\.\d+)?-\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
