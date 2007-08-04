@@ -146,7 +146,7 @@ AutoReqProv:  no
 
     #   configure path to sasl-server config files
     %{l_shtool} subst \
-        -e 's;@l_sysconfdir@;%{l_prefix}/etc/sasl/apps;g' \
+        -e 's;@l_sysconfdir@;%{l_prefix}/etc/sasl;g' \
         lib/server.c
 
     #   determine build flags
@@ -180,6 +180,7 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir="%{l_prefix}/etc/sasl" \
+        --configdir="%{l_prefix}/etc/sasl/sasl" \
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
         --enable-digest \
@@ -334,7 +335,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sasl/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/sasl/saslauthd \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/apps
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sasl
 
     #   install run-command script
 %if "%{with_pam}" == "yes"
