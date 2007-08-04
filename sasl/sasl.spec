@@ -224,7 +224,7 @@ AutoReqProv:  no
         --disable-gssapi \
         --without-gss_impl \
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes"
         --enable-sql \
 %if "%{with_mysql}" == "yes"
         --with-mysql=%{l_prefix} \
