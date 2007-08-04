@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20070720
+Release:      20070804
 
 #   package options
 %option       with_fsl    yes
@@ -158,6 +158,10 @@ AutoReqProv:  no
 %endif
 %if "%{with_mysql}" == "yes"
     libs="$libs -lz -lm"
+%endif
+%if "%{with_pgsql}" == "yes"
+    cflags="$cflags -I%{l_cppflags postgresql}"
+    libs="$libs -lssl -lcrypto -lcrypt"
 %endif
 %if "%{with_gss}" == "yes"
     ldflags="$ldflags %{l_ldflags kerberos}"
