@@ -39,11 +39,11 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070803
+Release:      20070804
 
 #   package options
 %option       with_perl   no
-%option       with_x11    yes
+%option       with_x11    no
 
 #   list of sources
 Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.bz2
