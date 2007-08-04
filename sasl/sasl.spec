@@ -185,6 +185,7 @@ AutoReqProv:  no
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
         --enable-digest \
         --enable-cram \
+        --enable-anon \
 %if "%{with_sasldb}" == "yes"
         --enable-auth-sasldb \
         --with-dbpath=%{l_prefix}/var/sasl/sasldb \
