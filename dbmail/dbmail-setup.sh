@@ -45,13 +45,13 @@ case "$cmd" in
             ( echo "GRANT ALL ON $db_name.* TO $db_user@localhost IDENTIFIED BY '$db_pass';"
               echo "FLUSH PRIVILEGES;"
             ) | @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" mysql
-            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_name" <$db_script
+            @l_prefix@/bin/mysql --user="$db_user" --password="$db_pass" "$db_name" <$db_script
         elif [ ".$db_type" = .pgsql ]; then
             ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
               echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
               echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
             ) | @l_prefix@/bin/psql -U "$db_suser" -d template1 -f-
-            @l_prefix@/bin/psql -U "$db_suser" -d "$db_name" -f- <$db_script
+            @l_prefix@/bin/psql -U "$db_user" -d "$db_name" -f- <$db_script
         fi
         ;;
     uninstall )

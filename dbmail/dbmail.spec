@@ -225,7 +225,7 @@ AutoReqProv:  no
 %else
         -e 's;^\(user[^=]*=\).*$;\1 dbmail;' \
         -e 's;^\(pass[^=]*=\).*$;\1 dbmail;' \
-        -e 's;^\(db[^=]*=\).*$;\1;' \
+        -e 's;^\(db[^=]*=\).*$;\1 dbmail;' \
 %endif
         -e 's;^\(sendmail[^=]*=\).*$;\1 %{l_prefix}/sbin/sendmail;' \
         -e 's;^\(EFFECTIVE_USER[^=]*=\).*$;\1 %{l_rusr};' \
