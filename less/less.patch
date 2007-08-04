@@ -1,6 +1,15 @@
 Index: main.c
---- main.c.orig	2007-03-31 00:51:50 +0200
-+++ main.c	2007-05-27 13:10:50 +0200
+--- main.c.orig	2007-06-17 18:56:04 +0200
++++ main.c	2007-08-04 19:40:48 +0200
+@@ -158,7 +158,7 @@
+ 		quit(QUIT_OK);
+ 	}
+ 
+-	if (less_is_more && get_quit_at_eof())
++	if (less_is_more || get_quit_at_eof())
+ 		quit_if_one_screen = TRUE;
+ 
+ #if EDITOR
 @@ -171,7 +171,7 @@
  	}
  	editproto = lgetenv("LESSEDIT");
