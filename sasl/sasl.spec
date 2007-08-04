@@ -182,6 +182,8 @@ AutoReqProv:  no
         --sysconfdir="%{l_prefix}/etc/sasl" \
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
+        --enable-digest \
+        --enable-cram \
 %if "%{with_sasldb}" == "yes"
         --enable-auth-sasldb \
         --with-dbpath=%{l_prefix}/var/sasl/sasldb \
