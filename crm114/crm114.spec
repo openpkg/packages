@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 20070622
-%define       V_opkg 20070622
+%define       V_dist 20070731
+%define       V_opkg 20070731
 %define       V_name BlameTheInterns
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070626
+Release:      20070804
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
