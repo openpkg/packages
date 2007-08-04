@@ -180,7 +180,7 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --sysconfdir="%{l_prefix}/etc/sasl" \
-        --configdir="%{l_prefix}/etc/sasl/sasl" \
+        --with-configdir="%{l_prefix}/etc/sasl/sasl" \
         --with-plugindir=%{l_prefix}/lib/sasl \
         --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
         --enable-digest \
