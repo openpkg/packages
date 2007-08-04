@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      7.0
-Release:      20070627
+Version:      7.0.1
+Release:      20070804
 
 #   package options
 %option       with_demos  no
@@ -107,7 +107,9 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     X11LIB_DIR="`%{l_rc} --query x11_libdir`" \
-    %{l_make} %{l_mflags} $plat
+    %{l_make} %{l_mflags} \
+        SHELL="%{l_bash}" \
+        $plat
 
 %install
     rm -rf $RPM_BUILD_ROOT

@@ -1,6 +1,6 @@
 Index: configs/default
---- configs/default.orig	2007-04-09 16:17:58 +0200
-+++ configs/default	2007-06-09 09:33:12 +0200
+--- configs/default.orig	2007-08-01 23:49:59 +0200
++++ configs/default	2007-08-04 20:14:00 +0200
 @@ -23,8 +23,8 @@
  GLU_CFLAGS = 
  
@@ -13,14 +13,14 @@ Index: configs/default
  MAKE = make
  INSTALL = $(TOP)/bin/minstall
 Index: src/glut/glx/glut_event.c
---- src/glut/glx/glut_event.c.orig	2006-12-08 00:16:31 +0100
-+++ src/glut/glx/glut_event.c	2007-06-09 09:33:12 +0200
+--- src/glut/glx/glut_event.c.orig	2007-08-01 23:50:00 +0200
++++ src/glut/glx/glut_event.c	2007-08-04 20:17:45 +0200
 @@ -24,7 +24,7 @@
  # ifdef __sgi
  #  include <bstring.h>    /* prototype for bzero used by FD_ZERO */
  # endif
--# if (defined(SVR4) || defined(CRAY) || defined(AIXV3)) && !defined(FD_SETSIZE)
-+# if (defined(SVR4) || defined(CRAY) || defined(AIXV3) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)) && !defined(FD_SETSIZE)
+-# if (defined(__FreeBSD__) || defined(SVR4) || defined(CRAY) || defined(AIXV3)) && !defined(FD_SETSIZE)
++# if (defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(SVR4) || defined(CRAY) || defined(AIXV3)) && !defined(FD_SETSIZE)
  #  include <sys/select.h> /* select system call interface */
  #  ifdef luna
  #   include <sysent.h>
