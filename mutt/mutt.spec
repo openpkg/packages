@@ -38,9 +38,10 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20070705
+Release:      20070805
 
 #   build options
+%option       with_hcache    no
 %option       with_comp      no
 %option       with_nntp      no
 %option       with_initials  no
@@ -65,6 +66,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20060622, make
 PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  openssl, libidn, libiconv
 PreReq:       openssl, libidn, libiconv
+%if "%{with_hcache}" == "yes"
+BuildPreReq:  qdbm
+PreReq:       qdbm
+%endif
 %if "%{with_ncurses}" == "yes"
 BuildPreReq:  ncurses
 PreReq:       ncurses
@@ -185,12 +190,19 @@ AutoReqProv:  no
         --with-ssl=%{l_prefix} \
         --enable-pop \
         --enable-imap \
+        --enable-smtp \
+%if "%{with_hcache}" == "yes"
+        --enable-hcache \
+        --with-qdbm=%{l_prefix} \
+%endif
 %if "%{with_comp}" == "yes"
         --enable-compressed \
 %endif
 %if "%{with_nntp}" == "yes"
         --enable-nntp \
 %endif
+        --enable-pgp \
+        --enable-smime \
         --enable-buffy-size \
         --disable-warnings \
         --with-iconv \
