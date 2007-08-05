@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      4.9
-Release:      20070711
+Release:      20070805
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.bz2
 Patch0:       texinfo.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog texinfo = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/texinfo/
-        regex     = texinfo-(__VER__)\.tar\.gz
+        regex     = texinfo-(__VER__)\.tar\.(bz2|gz)
     }
 
 %prep
