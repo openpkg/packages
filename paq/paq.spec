@@ -32,17 +32,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      8l
-Release:      20070410
+Version:      8m
+Release:      20070805
 
 #   list of sources
 Source0:      http://www.cs.fit.edu/~mmahoney/compression/paq%{version}.zip
-Patch0:       paq.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
@@ -63,7 +62,9 @@ AutoReqProv:  no
 %prep
     %setup -q -T -c
     %{l_prefix}/bin/unzip -x %{SOURCE0}
-    %patch -p0
+    %{l_shtool} subst \
+        -e 's;^\(#define PROGNAME "paq\)%{version}\(".*\)$;\1\2;' \
+        paq%{version}.cpp
 
 %build
     opt="-DUNIX -DNOASM"
