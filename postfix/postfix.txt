@@ -173,7 +173,7 @@ alias_maps                    = hash:@l_prefix@/etc/postfix/aliases
 alias_database                = hash:@l_prefix@/etc/postfix/aliases
 
 #   local delivery
-#local_recipient_maps         = unix:passwd.byname $alias_maps
+#local_recipient_maps         = proxy:unix:passwd.byname $alias_maps
 recipient_delimiter           = +
 mailbox_command               = @l_prefix@/bin/procmail -a "$EXTENSION"
 
