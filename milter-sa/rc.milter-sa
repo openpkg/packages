@@ -45,7 +45,7 @@
     rcService milter-sa enable yes || exit 0
     rcService milter-sa active no  && exit 0
     milter_sa_signal TERM
-    sleep 2
+    sleep 4
     rm -f $milter_sa_pidfile >/dev/null 2>&1 || true
     rm -f $milter_sa_socket  >/dev/null 2>&1 || true
 
