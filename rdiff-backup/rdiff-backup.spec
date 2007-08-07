@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      1.1.12
-Release:      20070712
+Release:      20070807
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
@@ -70,11 +70,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-
-%build
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;' \
         rdiff-backup
+    %{l_shtool} subst \
+        -e 's;share/man/man;man/man;g' \
+        setup.py
+
+%build
     %{l_prefix}/bin/python setup.py build \
         --librsync-dir=%{l_prefix}
 
