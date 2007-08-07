@@ -101,8 +101,8 @@ AutoReqProv:  no
     #   configure program
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags pth libidn}"
-    export LDFLAGS="%{l_ldflags pth}"
+    export CPPFLAGS="%{l_cppflags libidn}"
+    export LDFLAGS="%{l_ldflags}"
     export LIBS=""
     case "%{l_platform -t}" in
         *-linux* ) LIBS="$LIBS -ldl"                ;;
