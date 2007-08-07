@@ -74,7 +74,7 @@ AutoReqProv:  no
     INTLBISON="true" \
     %{l_bash} ./configure \
         --infodir=%{l_prefix}/info \
-        --mandir=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-included-gettext \

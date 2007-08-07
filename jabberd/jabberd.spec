@@ -120,7 +120,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/jabberd \
-        --mandir=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-db \
         --enable-fs \
         --enable-gsasl \
