@@ -74,7 +74,8 @@ AutoReqProv:  no
         --without-libidn \
         --enable-http \
         --enable-icp \
-        --enable-smtp
+        --enable-smtp \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
