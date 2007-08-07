@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      1.1.7
-Release:      20070726
+Release:      20070807
 
 #   package options
 %option       with_mysql     no
@@ -106,6 +106,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/freeradius \
+        --mandir=%{l_prefix}/man \
         --localstatedir=%{l_prefix}/var/freeradius \
         --datadir=%{l_prefix}/share/freeradius \
         --sysconfdir=%{l_prefix}/etc \

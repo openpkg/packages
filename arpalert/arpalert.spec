@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      2.0.7
-Release:      20070804
+Release:      20070807
 
 #   list of sources
 Source0:      http://www.arpalert.org/src/arpalert-%{version}.tar.gz
@@ -76,7 +76,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install

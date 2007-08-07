@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.1
-Release:      20070720
+Release:      20070807
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
@@ -100,6 +100,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags ncurses} -DOPKG_PIDFILE=\\\"%{l_prefix}/var/varnish/varnishd.pid\\\"" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
 
     #   build package

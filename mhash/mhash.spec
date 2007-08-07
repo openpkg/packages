@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      0.9.9
-Release:      20070405
+Release:      20070807
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
