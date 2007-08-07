@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.5.3
-Release:      20070803
+Release:      20070807
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -73,6 +73,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     INTLBISON="true" \
     %{l_bash} ./configure \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix} \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --with-included-gettext \
@@ -81,10 +83,8 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    %{l_make} %{l_mflags} AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" install
+    rm  -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
