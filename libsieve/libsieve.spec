@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Mail
 License:      LGPL/MIT
 Version:      2.2.5
-Release:      20070206
+Release:      20070808
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/libsieve/libsieve-%{version}.tar.gz
+Patch0:       libsieve.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure library
