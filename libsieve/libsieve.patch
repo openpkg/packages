@@ -1,4 +1,5 @@
 Fix matching of escaped characters in ":match" operator.  
+http://www.dbmail.org/mantis/view.php?id=638
 
 Index: src/sv_parser/comparator.c
 --- src/sv_parser/comparator.c.orig	2006-11-27 21:12:18 +0100
