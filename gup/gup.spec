@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        News
 License:      Public Domain
-Version:      0.5.11
-Release:      20070418
+Version:      0.5.12
+Release:      20070808
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
@@ -95,7 +95,8 @@ AutoReqProv:  no
     ) >header
     %{l_shtool} install -c -m 644 \
         header $RPM_BUILD_ROOT%{l_prefix}/etc/gup/header
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%config %{l_prefix}/etc/gup/*'
 
 %files -f files
 
