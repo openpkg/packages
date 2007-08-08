@@ -53,7 +53,7 @@
 %define       V_data_swap                0.05
 %define       V_data_flow                0.09
 %define       V_data_table               1.50
-%define       V_data_compare             0.16
+%define       V_data_compare             0.17
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.34
 %define       V_exception_class          1.23
@@ -106,7 +106,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070731
+Release:      20070808
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
