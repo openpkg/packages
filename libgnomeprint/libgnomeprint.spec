@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.18
-%define       V_minor 0
+%define       V_minor 1
 
 #   package information
 Name:         libgnomeprint
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070720
+Release:      20070808
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
