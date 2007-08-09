@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      Open Source
 Version:      2.1.8
-Release:      20061013
+Release:      20070809
 
 #   list of sources
 Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz
@@ -101,6 +101,7 @@ AutoReqProv:  no
         docs/hr.yellow.png docs/hypermail.png \
         docs/hypermail.html docs/customizing.html \
         docs/hmrc.html $RPM_BUILD_ROOT%{l_prefix}/var/hypermail/htdocs/
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

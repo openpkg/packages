@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20070723
+Release:      20070809
 
 #   package options
 %option       with_file        yes
@@ -217,6 +217,7 @@ AutoReqProv:  no
     #   install vendor components
     ( cd js-%{V_js}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ) || exit $?
 
     #   install add-on tool
