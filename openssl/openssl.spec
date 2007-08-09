@@ -33,13 +33,18 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8e
-Release:      20070720
+Release:      20070809
 
 #   package options
 %option       with_zlib     no
 %option       with_idea     no
 %option       with_threads  no
 %option       with_pic      no
+
+#   package options sanity check
+%if "%{with_zlib}" == "yes"
+    %{warn: WARNING: enabling ZLib compression causes packages depending on OpenSSL to fail building! }
+%endif
 
 #   list of sources
 Source0:      ftp://ftp.openssl.org/source/openssl-%{version}.tar.gz
