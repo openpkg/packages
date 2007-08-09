@@ -63,8 +63,8 @@ case "$cmd" in
             ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
               echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
               echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
-            ) | @l_prefix@/bin/psql -U "$db_suser" -d template1 -f-
-            @l_prefix@/bin/psql -U "$db_user" -d "$db_name" -f- <$db_script
+            ) | @l_prefix@/bin/psql -q -U "$db_suser" -d template1 -f-
+            @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -f- <$db_script
         fi
         ;;
     uninstall )
@@ -78,7 +78,7 @@ case "$cmd" in
             ( echo "DROP DATABASE $db_name;"
               echo "DROP TABLESPACE $db_name;"
               echo "DROP ROLE $db_user;"
-            ) | @l_prefix@/bin/psql -U "$db_suser" -d template1 -f-
+            ) | @l_prefix@/bin/psql -q -U "$db_suser" -d template1 -f-
         fi
         ;;
 esac
