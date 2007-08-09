@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_real 3.2.2
-%define       V_here 3.2.2
-%define       V_sdir 3.2.2
+%define       V_real 3.2.3
+%define       V_here 3.2.3
+%define       V_sdir 3.2.3
 
 #   package information
 Name:         spamassassin
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20070807
+Release:      20070810
 
 #   package options
 %option       with_fsl  yes
