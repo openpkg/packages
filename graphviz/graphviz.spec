@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20070803
+Release:      20070809
 
 #   package options
 %option       with_x11   no
@@ -106,6 +106,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-extraincludedir=%{l_prefix}/include \
         --with-extralibdir=%{l_prefix}/lib \
         --with-freetypeincludedir=%{l_prefix}/include \
