@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      0.97
-Release:      20070518
+Version:      0.97.0d20070809
+Release:      20070810
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/scons/scons-%{version}.tar.gz
