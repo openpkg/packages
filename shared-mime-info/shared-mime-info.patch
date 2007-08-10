@@ -1,12 +1,25 @@
 Index: Makefile.in
---- Makefile.in.orig	2004-08-30 20:17:02 +0200
-+++ Makefile.in	2005-04-05 20:46:53 +0200
-@@ -308,7 +308,7 @@
- 	-test -z "$(bin_PROGRAMS)" || rm -f $(bin_PROGRAMS)
+--- Makefile.in.orig	2007-07-30 12:39:03 +0200
++++ Makefile.in	2007-08-10 11:10:33 +0200
+@@ -275,7 +275,7 @@
+ 
+ CLEANFILES = freedesktop.org.xml po/stamp-it
+ DISTCLEANFILES = intltool-extract intltool-merge intltool-update
+-pkgconfigdir = $(datadir)/pkgconfig
++pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = shared-mime-info.pc
+ all: config.h
+ 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
+@@ -362,10 +362,10 @@
+ 	-test -z "$(noinst_PROGRAMS)" || rm -f $(noinst_PROGRAMS)
+ test-subclassing$(EXEEXT): $(test_subclassing_OBJECTS) $(test_subclassing_DEPENDENCIES) 
+ 	@rm -f test-subclassing$(EXEEXT)
+-	$(test_subclassing_LINK) $(test_subclassing_OBJECTS) $(test_subclassing_LDADD) $(LIBS)
++	$(test_subclassing_LINK) $(test_subclassing_OBJECTS) $(test_subclassing_LDADD) $(LIBS) $(ALL_LIBS)
  update-mime-database$(EXEEXT): $(update_mime_database_OBJECTS) $(update_mime_database_DEPENDENCIES) 
  	@rm -f update-mime-database$(EXEEXT)
--	$(LINK) $(update_mime_database_LDFLAGS) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS)
-+	$(LINK) $(update_mime_database_LDFLAGS) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS) $(ALL_LIBS)
+-	$(update_mime_database_LINK) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS)
++	$(update_mime_database_LINK) $(update_mime_database_OBJECTS) $(update_mime_database_LDADD) $(LIBS) $(ALL_LIBS)
  
  mostlyclean-compile:
  	-rm -f *.$(OBJEXT)

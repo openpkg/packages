@@ -25,18 +25,18 @@
 #   package information
 Name:         shared-mime-info
 Summary:      Shared MIME Type Information XML Database
-URL:          http://www.freedesktop.org/Standards/shared-mime-info-spec
+URL:          http://freedesktop.org/wiki/Software/shared-mime-info
 Vendor:       Freedesktop Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Data
 License:      GPL
-Version:      0.15
-Release:      20061114
+Version:      0.22
+Release:      20070810
 
 #   list of sources
-Source0:      http://www.freedesktop.org/software/shared-mime-info/shared-mime-info-%{version}.tar.gz
+Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.tar.bz2
 Patch0:       shared-mime-info.patch
 
 #   build information
@@ -56,8 +56,8 @@ AutoReqProv:  no
 %track
     prog shared-mime-info = {
         version   = %{version}
-        url       = http://www.freedesktop.org/software/shared-mime-info/
-        regex     = shared-mime-info-(__VER__)\.tar\.gz
+        url       = http://freedesktop.org/wiki/Software/shared-mime-info
+        regex     = shared-mime-info-(__VER__)\.tar\.bz2
     }
 
 %prep
@@ -70,7 +70,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
