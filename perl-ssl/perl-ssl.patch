@@ -18,17 +18,17 @@ Index: Crypt-SSLeay-0.56/Makefile.PL
  }
  
  my @CANDIDATE = map {Candidate($_)} @POSSIBLE_SSL_DIRS;
-Index: IO-Socket-SSL-1.07/Makefile.PL
---- IO-Socket-SSL-1.07/Makefile.PL.orig	2007-05-01 09:38:01 +0200
-+++ IO-Socket-SSL-1.07/Makefile.PL	2007-05-01 09:38:01 +0200
+Index: IO-Socket-SSL-1.08/Makefile.PL
+--- IO-Socket-SSL-1.08/Makefile.PL.orig	2007-05-01 09:38:01 +0200
++++ IO-Socket-SSL-1.08/Makefile.PL	2007-05-01 09:38:01 +0200
 @@ -62,3 +62,4 @@
    'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
    'NO_META' => 1,
  );
 +
-Index: IO-Socket-SSL-1.07/SSL.pm
---- IO-Socket-SSL-1.07/SSL.pm.orig	2007-04-30 09:40:47 +0200
-+++ IO-Socket-SSL-1.07/SSL.pm	2007-05-01 09:37:49 +0200
+Index: IO-Socket-SSL-1.08/SSL.pm
+--- IO-Socket-SSL-1.08/SSL.pm.orig	2007-04-30 09:40:47 +0200
++++ IO-Socket-SSL-1.08/SSL.pm	2007-05-01 09:37:49 +0200
 @@ -377,10 +377,7 @@
  
  sub read {
