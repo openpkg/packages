@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      3.2.1
-Release:      20061013
+Version:      3.2.2
+Release:      20070811
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/swatch/swatch-%{version}.tar.gz
