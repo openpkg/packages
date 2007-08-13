@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1b
-Release:      20061030
+Release:      20070813
 
 #   list of sources
-Source0:      ftp://ftp.belwue.de/pub/unix/sendfile/sendfile-%{version}.tar.gz
+Source0:      http://www.belwue.de/projekte/saft/download/sendfile-%{version}.tar.gz
 Source1:      sendfiledx.tar.gz
 Source2:      sendfile.cf
 Source3:      rc.sendfile
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog sendfile = {
         comment   = "rse: attention, vendor symlinks releases to snapshots and sometimes even moves releases"
         version   = %{version}
-        url       = ftp://ftp.belwue.de/pub/unix/sendfile/
+        url       = http://www.belwue.de/projekte/saft/download/
         regex     = sendfile-(\d+\.\d+[a-z]?)\.tar\.gz
     }
 
