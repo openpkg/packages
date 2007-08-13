@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.5
-Release:      20070206
+Release:      20070813
 
 #   list of sources
 Source0:      ftp://ftp.mktemp.org/pub/mktemp/mktemp-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog mktemp = {
         version   = %{version}
-        url       = ftp://ftp.mktemp.org/pub/mktemp/
+        url       = http://www.mktemp.org/
         regex     = mktemp-(__VER__)\.tar\.gz
     }
 
