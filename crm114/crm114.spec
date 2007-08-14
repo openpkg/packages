@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 20070731
-%define       V_opkg 20070731
-%define       V_name BlameTheInterns
+%define       V_dist 20070810
+%define       V_opkg 20070810
+%define       V_name BlameTheSegfault
 
 #   package information
 Name:         crm114
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070804
+Release:      20070814
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
