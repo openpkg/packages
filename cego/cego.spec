@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20070809
+Release:      20070815
 
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
@@ -79,6 +79,7 @@ AutoReqProv:  no
         regex     = xml-(__VER__)\.tar\.gz
     }
     prog cego:cego = {
+        comment   = "cs: tarball of 1.3.2 lacks 'SigHandler.h'"
         version   = %{V_cego}
         url       = http://www.lemke-it.com/opensource.html
         regex     = cego-(__VER__)\.tar\.gz
