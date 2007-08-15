@@ -1,6 +1,87 @@
+Index: libfo/Makefile.in
+--- libfo/Makefile.in.orig	2007-08-14 22:50:01 +0200
++++ libfo/Makefile.in	2007-08-15 11:04:42 +0200
+@@ -340,7 +340,7 @@
+ 	$(fodoc_headers)        \
+ 	$(libfo_headers)
+ 
+-libfoincludedir = $(includedir)/libfo-0.5/libfo
++libfoincludedir = $(includedir)/libfo
+ libfo_libfo_la_SOURCES = \
+ 	$(libfo_headers)	\
+ 	fo-font-desc.c		\
+@@ -379,7 +379,7 @@
+ 	-version-info $(LT_VERSION_INFO)	\
+ 	$(no_undefined)
+ 
+-libfo_0_5_includedir = $(includedir)/libfo-0.5/libfo
++libfo_0_5_includedir = $(includedir)/libfo
+ libfo_0_5_include_HEADERS = \
+ 	fo-object.h		\
+ 	fo-node.h		\
+Index: libfo/area/Makefile.in
+--- libfo/area/Makefile.in.orig	2007-08-14 22:50:01 +0200
++++ libfo/area/Makefile.in	2007-08-15 11:05:16 +0200
+@@ -255,7 +255,7 @@
+ @STRIP_END@
+ 
+ noinst_LTLIBRARIES = libfo-area.la
+-libfo_area_includedir = $(includedir)/libfo-0.5/libfo/area
++libfo_area_includedir = $(includedir)/libfo/area
+ libfo_area_include_HEADERS = \
+ 	fo-area.h
+ 
+Index: libfo/datatype/Makefile.in
+--- libfo/datatype/Makefile.in.orig	2007-08-14 22:50:01 +0200
++++ libfo/datatype/Makefile.in	2007-08-15 11:05:38 +0200
+@@ -253,7 +253,7 @@
+ @STRIP_END@
+ 
+ noinst_LTLIBRARIES = libfo-datatype.la
+-libfo_datatype_includedir = $(includedir)/libfo-0.5/libfo/datatype
++libfo_datatype_includedir = $(includedir)/libfo/datatype
+ libfo_datatype_include_HEADERS = \
+ 	fo-datatype.h		\
+ 	fo-enum.h
+Index: libfo/fo/Makefile.in
+--- libfo/fo/Makefile.in.orig	2007-08-14 22:50:01 +0200
++++ libfo/fo/Makefile.in	2007-08-15 11:06:05 +0200
+@@ -322,7 +322,7 @@
+ 	fo-wrapper-block-area.c \
+ 	fo-wrapper-block-area.h
+ 
+-libfo_fo_includedir = $(includedir)/libfo-0.5/libfo/fo
++libfo_fo_includedir = $(includedir)/libfo/fo
+ libfo_fo_include_HEADERS = \
+ 	fo-fo.h
+ 
+Index: libfo/property/Makefile.in
+--- libfo/property/Makefile.in.orig	2007-08-14 22:50:02 +0200
++++ libfo/property/Makefile.in	2007-08-15 11:06:25 +0200
+@@ -391,7 +391,7 @@
+ # libfo-text-property.la is a convenience library containing
+ # properties that depend on Pango.
+ noinst_LTLIBRARIES = libfo-property.la libfo-text-property.la
+-libfo_property_includedir = $(includedir)/libfo-0.5/libfo/property
++libfo_property_includedir = $(includedir)/libfo/property
+ libfo_property_include_HEADERS = \
+ 	fo-property.h
+ 
+Index: libfo/util/Makefile.in
+--- libfo/util/Makefile.in.orig	2007-08-14 22:50:02 +0200
++++ libfo/util/Makefile.in	2007-08-15 11:06:39 +0200
+@@ -252,7 +252,7 @@
+ @STRIP_END@
+ 
+ noinst_LTLIBRARIES = libfo-util.la
+-libfo_util_includedir = $(includedir)/libfo-0.5/libfo/util
++libfo_util_includedir = $(includedir)/libfo/util
+ libfo_util_include_HEADERS = \
+ 	fo-hash-table.h		\
+ 	fo-image.h		\
 Index: libfo-0.5.pc.in
---- libfo-0.5.pc.in.orig	2007-04-19 21:40:55 +0200
-+++ libfo-0.5.pc.in	2007-07-15 01:37:52 +0200
+--- libfo-0.5.pc.in.orig	2007-07-18 12:51:18 +0200
++++ libfo-0.5.pc.in	2007-08-15 11:03:17 +0200
 @@ -1,11 +1,11 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
@@ -15,84 +96,3 @@ Index: libfo-0.5.pc.in
  
  Name: libfo
  Description: XSL formatter library for xmlroff
-Index: libfo/Makefile.in
---- libfo/Makefile.in.orig	2007-07-10 21:59:10 +0200
-+++ libfo/Makefile.in	2007-07-15 01:38:17 +0200
-@@ -326,7 +326,7 @@
- 	fo-doc.h		\
- 	fo-doc-private.h
- 
--libfoincludedir = $(includedir)/libfo-0.5/libfo
-+libfoincludedir = $(includedir)/libfo/libfo
- libfo_libfo_la_SOURCES = \
- 	$(libfo_headers)	\
- 	fo-font-desc.c		\
-@@ -365,7 +365,7 @@
- 	-version-info $(LT_VERSION_INFO)	\
- 	$(no_undefined)
- 
--libfo_0_5_includedir = $(includedir)/libfo-0.5
-+libfo_0_5_includedir = $(includedir)/libfo
- libfo_0_5_include_HEADERS = \
- 	fo-object.h		\
- 	fo-node.h		\
-Index: libfo/area/Makefile.in
---- libfo/area/Makefile.in.orig	2007-07-10 21:59:11 +0200
-+++ libfo/area/Makefile.in	2007-07-15 10:31:09 +0200
-@@ -257,7 +257,7 @@
- @STRIP_END@
- 
- noinst_LTLIBRARIES = libfo-area.la
--libfo_area_includedir = $(includedir)/libfo-0.5/area
-+libfo_area_includedir = $(includedir)/libfo/area
- libfo_area_include_HEADERS = \
- 	fo-area.h
- 
-Index: libfo/datatype/Makefile.in
---- libfo/datatype/Makefile.in.orig	2007-07-10 21:59:11 +0200
-+++ libfo/datatype/Makefile.in	2007-07-15 10:31:27 +0200
-@@ -254,7 +254,7 @@
- @STRIP_END@
- 
- noinst_LTLIBRARIES = libfo-datatype.la
--libfo_datatype_includedir = $(includedir)/libfo-0.5/datatype
-+libfo_datatype_includedir = $(includedir)/libfo/datatype
- libfo_datatype_include_HEADERS = \
- 	fo-datatype.h		\
- 	fo-enum.h
-Index: libfo/fo/Makefile.in
---- libfo/fo/Makefile.in.orig	2007-07-10 21:59:11 +0200
-+++ libfo/fo/Makefile.in	2007-07-15 10:31:43 +0200
-@@ -324,7 +324,7 @@
- 	fo-wrapper-block-area.c \
- 	fo-wrapper-block-area.h
- 
--libfo_fo_includedir = $(includedir)/libfo-0.5/fo
-+libfo_fo_includedir = $(includedir)/libfo/fo
- libfo_fo_include_HEADERS = \
- 	fo-fo.h
- 
-Index: libfo/property/Makefile.in
---- libfo/property/Makefile.in.orig	2007-07-10 21:59:12 +0200
-+++ libfo/property/Makefile.in	2007-07-15 10:32:00 +0200
-@@ -392,7 +392,7 @@
- # libfo-text-property.la is a convenience library containing
- # properties that depend on Pango.
- noinst_LTLIBRARIES = libfo-property.la libfo-text-property.la
--libfo_property_includedir = $(includedir)/libfo-0.5/property
-+libfo_property_includedir = $(includedir)/libfo/property
- libfo_property_include_HEADERS = \
- 	fo-property.h
- 
-Index: libfo/util/Makefile.in
---- libfo/util/Makefile.in.orig	2007-07-10 21:59:12 +0200
-+++ libfo/util/Makefile.in	2007-07-15 10:32:16 +0200
-@@ -253,7 +253,7 @@
- @STRIP_END@
- 
- noinst_LTLIBRARIES = libfo-util.la
--libfo_util_includedir = $(includedir)/libfo-0.5/util
-+libfo_util_includedir = $(includedir)/libfo/util
- libfo_util_include_HEADERS = \
- 	fo-hash-table.h		\
- 	fo-image.h		\
