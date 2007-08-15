@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_base   1.0.18
+%define       V_base   1.1.0
 %define       V_dragon 1.2.11
 
 #   package information
