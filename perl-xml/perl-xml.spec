@@ -94,7 +94,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070816
+Release:      20070817
 
 #   package options
 %option       with_libxml            no
@@ -451,7 +451,7 @@ AutoReqProv:  no
     }
     prog perl-xml:XML-XSH2 = {
         version   = %{V_xml_xsh2}
-        url       = http://prdownloads.sourceforge.net/xsh/
+        url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-XSH2-(__VER__)\.tar\.gz
     }
     prog perl-xml:XML-XSLT = {
