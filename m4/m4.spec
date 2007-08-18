@@ -33,7 +33,7 @@ Class:        CORE
 Group:        MacroProcessor
 License:      GPL
 Version:      1.4.9
-Release:      20070714
+Release:      20070818
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
@@ -55,6 +55,7 @@ AutoReqProv:  no
 
 %track
     prog m4 = {
+        comment   = "see commit log of revision 1.50, problems with m4 1.4.10 and autoconf"
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/m4/
         regex     = m4-(__VER__)\.tar\.gz
