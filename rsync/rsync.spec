@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      2.6.9
-Release:      20061221
+Release:      20070818
 
 #   package options
 %option       with_timelimit  no
