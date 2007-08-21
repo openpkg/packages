@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.1
-Release:      20070807
+Version:      1.1.1
+Release:      20070821
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
