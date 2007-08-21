@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 20070731
-%define       V_dist 2007-07-31
+%define       V_opkg 20070821
+%define       V_dist 2007-08-21
 
 #   package information
 Name:         autoconf-archive
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070801
+Release:      20070821
 
 #   list of sources
 Source0:      http://autoconf-archive.cryp.to/autoconf-archive-%{V_dist}.tar.bz2
