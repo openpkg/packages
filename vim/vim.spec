@@ -137,6 +137,8 @@ Patch80:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.080
 Patch81:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.081
 Patch82:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.082
 Patch83:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.083
+Patch84:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.084
+Patch85:      ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.085
 
 #   build information
 Prefix:       %{l_prefix}
