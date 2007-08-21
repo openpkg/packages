@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2007f
-Release:      20070508
+Version:      2007g
+Release:      20070821
 
 #   list of sources
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-timezone
-    %{l_shtool} install -c \
+    %{l_shtool} install -c -m 644 \
         * $RPM_BUILD_ROOT%{l_prefix}/share/data-timezone/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
