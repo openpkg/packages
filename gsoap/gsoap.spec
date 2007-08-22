@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_dist   2.7.9j
+%define       V_dist   2.7.9k
 %define       V_subdir 2.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        RPC
 License:      gSOAP and GPL
 Version:      %{V_dist}
-Release:      20070728
+Release:      20070822
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gsoap2/gsoap_%{V_dist}.tar.gz
@@ -46,7 +46,7 @@ Patch0:       gsoap.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, flex, bison
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
