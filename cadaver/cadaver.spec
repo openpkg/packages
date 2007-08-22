@@ -22,6 +22,12 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: cs: build process of cadaver 0.23.0 needs to be reviewed
+#   Despite the fact '--with-included-neon' is defined, it seems to
+#   pick up parts of the neon package. If the version of neon is
+#   incompatible with cadaver, in this case neon <= 0.26.4, build
+#   of cadaver fails.
+
 #   package information
 Name:         cadaver
 Summary:      Command-Line WebDAV client
@@ -32,8 +38,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.22.5
-Release:      20070127
+Version:      0.23.0
+Release:      20070822
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
