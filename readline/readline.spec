@@ -25,8 +25,8 @@
 #   package version
 %define       V_base_real 5.2
 %define       V_base_comp 52
-%define       V_plvl_raw  4
-%define       V_plvl_pad  004
+%define       V_plvl_raw  7
+%define       V_plvl_pad  007
 
 #   package information
 Name:         readline
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20070720
+Release:      20070822
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
