@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      8n
-Release:      20070820
+Version:      8o
+Release:      20070823
 
 #   list of sources
 Source0:      http://www.cs.fit.edu/~mmahoney/compression/paq%{version}.zip
