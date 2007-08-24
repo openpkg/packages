@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      2.29
-Release:      20070622
+Version:      2.30
+Release:      20070824
 
 #   list of sources
 Source0:      http://miller.emu.id.au/pmiller/software/cook/cook-%{version}.tar.gz
-Patch0:       cook.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
