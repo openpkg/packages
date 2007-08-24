@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_webpy         0.21
+%define       V_webpy         0.22
 %define       V_cheetah       2.0rc8
 
 #   package information
@@ -38,10 +38,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20070607
+Release:      20070824
 
 #   list of sources
-Source0:      http://webpy.org/web.py-%{V_webpy}.tar.gz
+Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
 
 #   build information
