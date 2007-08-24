@@ -39,7 +39,12 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20070816
+Release:      20070824
+
+#   package options
+%option       with_cogito yes
+%option       with_stgit  yes
+%option       with_guilt  yes
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -66,8 +71,8 @@ AutoReqProv:  no
     tracking capabilities, not dependent on network access to a central
     server.
 
-    This package contains both the low-level GIT core components and the
-    high-level GIT frontends Cogito, StGIT and Guilt.
+    This package contains both the low-level GIT core components and
+    optionally the high-level GIT frontends Cogito, StGIT and Guilt.
 
 %track
     prog git:git = {
@@ -127,17 +132,21 @@ AutoReqProv:  no
     ) || exit $?
 
     #   build Cogito frontend
+%if "%{with_cogito}" == "yes"
     ( cd cogito-%{V_cogito}
       %{l_make} %{l_mflags} \
           prefix=%{l_prefix}
     ) || exit $?
+%endif
 
     #   install Guilt add-on
+%if "%{with_guilt}" == "yes"
     ( cd guilt-%{V_guilt}
       %{l_shtool} subst \
          -e 's;/bin/bash;%{l_prefix}/bin/bash;g' \
          guilt*
     ) || exit $?
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -174,26 +183,32 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/git/git.bashrc
 
     #   install Cogito frontend
+%if "%{with_cogito}" == "yes"
     ( cd cogito-%{V_cogito}
       %{l_make} %{l_mflags} install \
           INSTALL="%{l_shtool} install" \
           DESTDIR=$RPM_BUILD_ROOT \
           prefix=%{l_prefix}
     ) || exit $?
+%endif
 
     #   install StGIT add-on
+%if "%{with_stgit}" == "yes"
     ( cd stgit-%{V_stgit}
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix} \
           --install-lib=%{l_prefix}/lib/git
     ) || exit $?
+%endif
 
     #   install Guilt add-on
+%if "%{with_guilt}" == "yes"
     ( cd guilt-%{V_guilt}
       %{l_make} %{l_mflags} install \
           PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
+%endif
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
