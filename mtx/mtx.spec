@@ -25,18 +25,18 @@
 #   package information
 Name:         mtx
 Summary:      SCSI Media Changer and Backup Device Control
-URL:          http://mtx.badtux.net/
+URL:          http://mtx.sourceforge.net/
 Vendor:       Eric Lee Green
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.3.9
-Release:      20061013
+Version:      1.3.11
+Release:      20070824
 
 #   list of sources
-Source0:      ftp://ftp.badtux.net/pub/storage/mtx/unstable/mtx-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/mtx/mtx-%{version}.tar.gz
 Patch0:       mtx.patch
 
 #   build information
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog mtx = {
         version   = %{version}
-        url       = ftp://ftp.badtux.net/pub/storage/mtx/unstable/
+        url       = http://prdownloads.sourceforge.net/mtx/
         regex     = mtx-(__VER__)\.tar\.gz
     }
 
