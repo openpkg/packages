@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070724
+Release:      20070824
 
 #   package options
 %option       with_suhosin              no
@@ -48,6 +48,7 @@ Release:      20070724
 %option       with_bdb                  no
 %option       with_bzip2                no
 %option       with_calendar             no
+%option       with_ctype                no
 %option       with_curl                 no
 %option       with_debug                no
 %option       with_dom                  no
@@ -466,6 +467,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mcrypt}" == "yes"
         --with-mcrypt=%{l_prefix} \
+%endif
+%if "%{with_ctype}" == "yes"
+        --enable-ctype \
 %endif
 %if "%{with_curl}" == "yes"
         --with-curl=%{l_prefix} \
