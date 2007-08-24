@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      2.0.2
-Release:      20070809
+Release:      20070824
 
 #   list of sources
 Source0:      http://www.openinfo.co.uk/apache/extract_forwarded-%{version}.tar.gz
@@ -54,8 +54,8 @@ AutoReqProv:  no
 %track
     prog apache-extfwd = {
         version   = %{version}
-        url       = http://web.warhound.org/mod_extract_forwarded/
-        regex     = mod_extract_forwarded-(__VER__)\.tar\.gz
+        url       = http://www.openinfo.co.uk/apache/
+        regex     = extract_forwarded-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -74,7 +74,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 \
         .libs/mod_extract_forwarded.so \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/mod_extract_forwarded.so
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE apache-extfwd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
