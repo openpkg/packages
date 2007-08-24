@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
-Version:      1.5.2
-Release:      20070720
+Version:      1.5.5
+Release:      20070824
 
 #   package options
 %option       with_fsl  yes
@@ -81,7 +81,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix}
 
     #   build program
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   create installation hierarchy
@@ -96,8 +96,6 @@ AutoReqProv:  no
 
     #   strip down and adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/nfclean.pl \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/nfclean
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
