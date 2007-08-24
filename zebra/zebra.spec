@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Routing
 License:      GPL
 Version:      0.95a
-Release:      20061023
+Release:      20070824
 
 #   package options
 %option       with_ipv6  no
@@ -72,7 +72,7 @@ Conflicts:    quagga
 %track
     prog zebra = {
         version   = %{version}
-        url       = ftp://ftp.zebra.org/pub/zebra/
+        url       = http://www.zebra.org/
         regex     = zebra-(__VER__)\.tar\.gz
     }
 
