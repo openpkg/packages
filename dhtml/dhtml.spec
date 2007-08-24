@@ -75,7 +75,7 @@
 %define       V_jquery_create            20070207
 %define       V_jquery_array             20070207
 %define       V_jquery_easing            1.1
-%define       V_excanvas                 20070207
+%define       V_excanvas                 20070824
 %define       V_oat                      2.6
 
 #   package information
