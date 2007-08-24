@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 5
-%define       V_minor 5
-
 #   package information
 Name:         nedit
 Summary:      Nirvana Text Editor
@@ -36,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Version:      5.5
+Release:      20070824
 
 #   list of sources
-Source0:      ftp://ftp.nedit.org/pub/NEdit/v%{V_major}_%{V_minor}/nedit-%{version}-src.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/nedit/nedit-%{version}-src.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,9 +58,7 @@ AutoReqProv:  no
 %track
     prog nedit = {
         version   = %{version}
-        url       = ftp://ftp.nedit.org/pub/NEdit/
-        regex     = (v\d+_\d+(_\d+)*)
-        url       = ftp://ftp.nedit.org/pub/NEdit/__NEWVER__/
+        url       = http://prdownloads.sourceforge.net/nedit/
         regex     = nedit-(__VER__)\-src\.tar\.bz2
     }
 
