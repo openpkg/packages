@@ -22,6 +22,8 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: seems to have problems during building if old version is still installed
+
 #   package version
 %define       V_base  1.1.0
 %define       V_xml   1.0.9
@@ -79,7 +81,6 @@ AutoReqProv:  no
         regex     = xml-(__VER__)\.tar\.gz
     }
     prog cego:cego = {
-        comment   = "cs: tarball of 1.3.2 lacks 'SigHandler.h'"
         version   = %{V_cego}
         url       = http://www.lemke-it.com/opensource.html
         regex     = cego-(__VER__)\.tar\.gz
