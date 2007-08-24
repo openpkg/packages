@@ -7,7 +7,7 @@ Index: Makefile.in
  
 +# FTS1 support
 +ifdef FTS1
-+TCC    += -DSQLITE_ENABLE_FTS1·
++TCC    += -DSQLITE_ENABLE_FTS1
 +LIBOBJ += fts1.lo fts1_hash.lo fts1_porter.lo fts1_tokenizer1.lo
 +endif
 +

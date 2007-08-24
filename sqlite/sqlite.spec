@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070814
+Release:      20070824
 
 #   package options
 %option       with_utf8            no
