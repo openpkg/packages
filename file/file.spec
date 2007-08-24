@@ -29,7 +29,7 @@
 #   package information
 Name:         file
 Summary:      Automatic File Content Type Recognition Tool
-URL:          ftp://ftp.astron.com/pub/file/
+URL:          http://www.darwinsys.com/file/
 Vendor:       Christos Zoulas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20070619
+Release:      20070824
 
 #   package options
 %option       with_perl  no
