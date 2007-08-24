@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.21
-Release:      20070720
+Release:      20070824
 
 #   package options
 %option       with_fsl    yes
@@ -74,7 +74,7 @@ PreReq:       sqlite, sqlite::with_v2 = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    bind, bind8
+Conflicts:    bind
 
 %description
     The PowerDNS name server is a modern, advanced and high performance
