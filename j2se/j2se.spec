@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20070627
+Release:      20070824
 
 #   package options
 %option       with_demo     no
@@ -83,7 +83,6 @@ BuildPreReq:  infozip
 AutoReq:      no
 AutoReqProv:  no
 Provides:     JDK, JRE
-Conflicts:    j2se14
 
 %description
     The Sun Java 2 Platform Standard Edition (J2SE) 5.0 contains both
