@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20061013
+Release:      20070825
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar
@@ -81,7 +81,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE ditaa%{V_dist}.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
     ( echo "#!/bin/sh"
-      echo "CLASSPATH=\"%{l_prefix}/libexec/j2se14/jre/lib\"; export CLASSPATH"
+      echo "CLASSPATH=\"%{l_prefix}/libexec/j2se/jre/lib\"; export CLASSPATH"
       echo "exec %{l_prefix}/bin/java -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
     ) >ditaa
     cp -r ditaa%{V_dist}_manual/* $RPM_BUILD_ROOT%{l_prefix}/share/ditaa/
