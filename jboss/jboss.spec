@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.8
-Release:      20070418
+Release:      20070825
 
 #   package options
 %option       with_compat no
@@ -46,8 +46,8 @@ Source2:      jboss.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.0.0, JDK, j2se14 >= 1.4.2, ant >= 1.5
-PreReq:       OpenPKG, openpkg >= 2.0.0, JDK, j2se14 >= 1.4.2, netcat
+BuildPreReq:  OpenPKG, openpkg >= 2.0.0, JDK, j2se, ant
+PreReq:       OpenPKG, openpkg >= 2.0.0, JDK, j2se, netcat
 AutoReq:      no
 AutoReqProv:  no
 
