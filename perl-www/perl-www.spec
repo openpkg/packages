@@ -63,6 +63,7 @@
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
+%define       V_www_curl                              3.02
 %define       V_www_mechanize                         1.30
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.06
@@ -96,7 +97,10 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070822
+Release:      20070826
+
+#   package options
+%option       with_curl  no
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/URI/URI-%{V_uri}.tar.gz
@@ -159,6 +163,7 @@ Source56:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Consumer-%{V_
 Source57:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Server-%{V_net_openid_server}.tar.gz
 Source58:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-Submitted-%{V_cgi_session_submitted}.tar.gz
 Source59:     http://www.cpan.org/modules/by-module/CGI/CGI-PathRequest-%{V_cgi_pathrequest}.tar.gz
+Source60:     http://www.cpan.org/modules/by-module/WWW/WWW-Curl-%{V_www_curl}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -168,6 +173,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
 BuildPreReq:  perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp
 PreReq:       perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp
+%if "%{with_curl}" == "yes"
+BuildPreReq:  curl
+PreReq:       curl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -204,6 +213,9 @@ AutoReqProv:  no
     - SOAP::Lite::SmartProxy (%{V_soap_lite_smartproxy})
     - SOAP::payload (%{V_soap_payload})
     - Net::Google (%{V_net_google})
+%if "%{with_curl}" == "yes"
+    - WWW::Curl (%{V_www_curl})
+%endif
     - WWW::Mechanize (%{V_www_mechanize})
     - WWW::Mechanize-Cached (%{V_www_mechanize_cached})
     - WWW::Mechanize-FormFiller (%{V_www_mechanize_formfi})
@@ -422,6 +434,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Google-(__VER__)\.tar\.gz
     }
+    prog perl-www:Curl = {
+        version   = %{V_www_curl}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = WWW-Curl-(__VER__)\.tar\.gz
+    }
     prog perl-www:WWW-Mechanize = {
         version   = %{V_www_mechanize}
         url       = http://www.cpan.org/modules/by-module/WWW/
@@ -595,6 +612,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 57
     %setup -q -T -D -a 58
     %setup -q -T -D -a 59
+%if "%{with_curl}" == "yes"
+    %setup -q -T -D -a 60
+%endif
     %patch -p0
 
 %build
@@ -662,6 +682,9 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE57} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE59} configure build install
+%if "%{with_curl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
+%endif
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
