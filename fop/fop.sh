@@ -19,6 +19,6 @@ done
 @l_prefix@/bin/java \
     -classpath "$LOCALCLASSPATH" \
     $FOP_OPTS \
-    org.apache.fop.apps.Fop \
+    org.apache.fop.cli.Main \
     ${1+"$@"}
 

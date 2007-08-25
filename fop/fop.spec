@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.20.5
-Release:      20070517
+Version:      0.94
+Release:      20070825
 
 #   list of sources
-Source0:      http://www.apache.org/dist/xmlgraphics/fop/fop-%{version}-bin.tar.gz
+Source0:      http://www.apache.org/dist/xmlgraphics/fop/fop-%{version}-bin-jdk1.4.tar.gz
 Source1:      fop.sh
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog fop = {
         version   = %{version}
         url       = http://www.apache.org/dist/xmlgraphics/fop/
-        regex     = fop-(\d+\.\d+\.\d+)-bin\.tar\.gz
+        regex     = fop-(\d+\.\d+(?:\.\d+)?)-bin(?:-jdk1.[456])?\.tar\.gz
     }
 
 %prep
@@ -79,14 +79,17 @@ AutoReqProv:  no
         build/*.jar lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop/
     %{l_shtool} install -c -m 644 \
-        docs/xslfoRef.pdf \
+        docs/*.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fop/
     %{l_shtool} install -c -m 644 \
         conf/* $RPM_BUILD_ROOT%{l_prefix}/share/fop/conf/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fop.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/fop
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/fop/*' \
+        '%doc %{l_prefix}/share/fop/*.pdf'
 
 %files -f files
 
