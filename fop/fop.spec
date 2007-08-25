@@ -74,6 +74,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/fop \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fop/conf
     %{l_shtool} install -c -m 644 \
         build/*.jar lib/*.jar \
@@ -82,13 +83,13 @@ AutoReqProv:  no
         docs/*.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fop/
     %{l_shtool} install -c -m 644 \
-        conf/* $RPM_BUILD_ROOT%{l_prefix}/share/fop/conf/
+        conf/* $RPM_BUILD_ROOT%{l_prefix}/etc/fop/conf/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fop.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/fop
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/fop/*' \
+        '%config %{l_prefix}/etc/fop/conf/*' \
         '%doc %{l_prefix}/share/fop/*.pdf'
 
 %files -f files

@@ -4,7 +4,7 @@ if [ -f $HOME/.foprc ] ; then
     . $HOME/.foprc
 fi
 
-FOP_HOME=@l_prefix@/share/fop
+FOP_HOME=@l_prefix@/etc/fop
 export FOP_HOME
 
 LOCALCLASSPATH=""
@@ -18,6 +18,7 @@ done
 
 @l_prefix@/bin/java \
     -classpath "$LOCALCLASSPATH" \
+    -Djava.awt.headless=true \
     $FOP_OPTS \
     org.apache.fop.cli.Main \
     ${1+"$@"}
