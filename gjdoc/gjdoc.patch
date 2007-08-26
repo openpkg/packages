@@ -1,0 +1,21 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-04-21 23:58:41 +0200
++++ Makefile.in	2007-08-26 17:21:46 +0200
+@@ -605,7 +605,7 @@
+ 	com-sun-tools-doclets-Taglet-$(VERSION).jar \
+ 	gnu-classpath-tools-gjdoc-$(VERSION).jar
+ 
+-jardir = $(datadir)/java
++jardir = $(datadir)/gjdoc
+ BUILT_SOURCES = $(jar_DATA)
+ CLEANFILES = $(jar_DATA)
+ @ENABLE_NATIVE_FALSE@lib_LTLIBRARIES = 
+@@ -3750,7 +3750,7 @@
+ 
+ gnu-classpath-tools-gjdoc-$(VERSION).jar: $(srcdir)/gjdoc.manifest src/resources/version.properties $(gnu_classpath_tools_gjdoc_jar_CLASSES) $(gnu_classpath_tools_gjdoc_jar_GENCLASSES) $(gjdoc_resources_src)
+ 	for res in $(gjdoc_resources) ; \
+-	do  cp -u $(srcdir)/src/resources/$$res $$res ; done
++	do  cp $(srcdir)/src/resources/$$res $$res ; done
+ 	$(JAR) cfm $@ $(srcdir)/gjdoc.manifest \
+ 	$(gjdoc_resources) \
+ 	-C src/resources version.properties \
