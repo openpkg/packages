@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      2.7.6
-Release:      20061013
+Version:      2.7.7
+Release:      20070826
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source1:      antlr.mk
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_java = yes, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, gcc::with_java = yes, make
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
