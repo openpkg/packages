@@ -131,3 +131,15 @@ Index: tack/Makefile.in
  LDFLAGS		= @EXTRA_LDFLAGS@ \
  		@TINFO_ARGS@ @LDFLAGS@ @LD_MODEL@ @LIBS@
  
+Index: tack/edit.c
+--- tack/edit.c.orig	2006-06-24 23:22:42 +0200
++++ tack/edit.c	2007-08-26 09:45:19 +0200
+@@ -23,6 +23,8 @@
+ #include <time.h>
+ #include <tic.h>
+ 
++#define _nc_info_hash_table _nc_get_hash_table(0)
++
+ MODULE_ID("$Id: ncurses.patch,v 1.13 2007/08/26 07:49:19 rse Exp $")
+ 
+ /*
