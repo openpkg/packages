@@ -1,3 +1,36 @@
+Index: base/src/NanoTimer.cc
+--- base/src/NanoTimer.cc.orig	2007-08-22 21:52:01 +0200
++++ base/src/NanoTimer.cc	2007-08-26 20:57:22 +0200
+@@ -68,7 +68,7 @@
+ #ifdef HAVE_MINGW32
+     QueryPerformanceCounter((LARGE_INTEGER*)&_start);
+ #else
+-    _start = gethrtime();
++    _start = time(NULL);
+ #endif
+     
+ }
+@@ -79,7 +79,7 @@
+     QueryPerformanceCounter((LARGE_INTEGER*)&_end);
+     _sum = _sum + ( _end - _start / ( ( 1000000000 / _freq ) + 1 ));
+ #else
+-    _end = gethrtime();
++    _end = time(NULL);
+     
+     _sum = _sum + ( _end - _start );
+ 
+Index: base/src/NanoTimer.h
+--- base/src/NanoTimer.h.orig	2007-08-22 18:44:21 +0200
++++ base/src/NanoTimer.h	2007-08-26 20:56:42 +0200
+@@ -59,7 +59,7 @@
+ #ifdef HAVE_MINGW32
+     LONGLONG _start, _end, _sum, _freq; 
+ #else
+-    hrtime_t _start, _end, _sum;
++    time_t _start, _end, _sum;
+ #endif
+ 
+ };
 Index: cego/src/CegoOutput.cc
 --- cego/src/CegoOutput.cc.orig	2007-06-24 13:59:26 +0200
 +++ cego/src/CegoOutput.cc	2007-06-26 08:08:20 +0200
