@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_opkg}
-Release:      20070825
+Release:      20070826
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj.jar
@@ -46,14 +46,15 @@ Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj.
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, JRE
+PreReq:       OpenPKG, openpkg >= 20060823, gcc, gcc::with_java = yes
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Eclipse Compiler for Java (ECJ) is a free compiler for the Java
-    1.3/1.4/1.5/1.6 language which passes the Java Compatibility Kit
-    (JCK). It is part of the Java Development Tools (JDT) from Eclipse.
+    Eclipse Compiler for Java (ECJ) is a free stand-alone compiler
+    for the Java 1.3/1.4/1.5/1.6 language which passes the Java
+    Compatibility Kit (JCK). It is part of the Java Development Tools
+    (JDT) from Eclipse.
 
 %track
     prog ecj = {
@@ -73,7 +74,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecj
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/java \\%{l_nil}"
+      echo "exec %{l_prefix}/bin/gij \\%{l_nil}"
       echo "  -jar %{l_prefix}/libexec/ecj/ecj.jar \\%{l_nil}"
       echo "  \"\$@\""
     ) >ecj.sh
