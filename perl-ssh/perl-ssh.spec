@@ -38,7 +38,7 @@ URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
