@@ -33,7 +33,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8e
-Release:      20070809
+Release:      20070826
 
 #   package options
 %option       with_zlib     no
@@ -54,7 +54,7 @@ Patch0:       openssl.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, perl
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -96,6 +96,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(#define DEVRANDOM_EGD\);\1 "%{l_prefix}/var/prngd/prngd.socket",;' \
         e_os.h
+    %{l_shtool} subst \
+        -e 's;^\(my $openssl\)\;;\1 = "%{l_prefix}/bin/openssl"\;;' \
+        tools/c_rehash.in
 
 %build
     %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
@@ -138,7 +141,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
-      rm -f bin/c_rehash
       rmdir lib/engines
       rm -rf etc/openssl/private
       rm -rf etc/openssl/certs
