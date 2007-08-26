@@ -25,7 +25,6 @@
 #   package version
 %define       V_libssh2    0.17
 %define       V_libssh     0.2
-%define       V_net_ssh2   0.10
 
 #   package information
 Name:         libssh2
@@ -34,11 +33,11 @@ URL:          http://www.libssh2.org/
 Vendor:       Sara Golemon
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20070807
+Release:      20070826
 
 #   package options
 %option       with_perl  no
@@ -46,7 +45,6 @@ Release:      20070807
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
 Source1:      http://0xbadc0de.be/libssh/libssh-%{V_libssh}.tgz
-Source2:      http://www.cpan.org/authors/id/D/DB/DBROBINS/Net-SSH2-%{V_net_ssh2}.tar.gz
 Patch0:       libssh2.patch
 
 #   build information
@@ -56,18 +54,13 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
-%if "%{with_perl}" == "yes"
-BuildPreReq:  perl, perl-openpkg
-PreReq:       perl
-%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
     This package contains both libssh2, a C library implementing the
     SSH2 protocol, and libssh, an independent C library implementing the
-    SSH1 and SSH2 protocols. Additionally, Net::SSH2, the Perl bindings
-    to libssh2, is optionally provided, too.
+    SSH1 and SSH2 protocols.
 
 %track
     prog libssh2 = {
@@ -80,16 +73,10 @@ AutoReqProv:  no
         url       = http://0xbadc0de.be/wiki/libssh:libssh
         regex     = libssh-(__VER__)\.tgz
     }
-    prog libssh2:perl = {
-        version   = %{V_net_ssh2}
-        url       = http://www.cpan.org/authors/id/D/DB/DBROBINS/
-        regex     = Net-SSH2-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
     %patch -p0
 
 %build
@@ -116,14 +103,6 @@ AutoReqProv:  no
           --disable-shared
       %{l_make} %{l_mflags}
     ) || exit $?
-%if "%{with_perl}" == "yes"
-    %{l_shtool} subst \
-        -e 's:inc = \(.\).*\(.;\):inc = \1../libssh2-%{V_libssh2}/include\2:' \
-        -e 's:lib = \(.\).*\(.;\):lib = \1../libssh2-%{V_libssh2}/src\2:' \
-        Net-SSH2-%{V_net_ssh2}/Makefile.PL
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d Net-SSH2-%{V_net_ssh2} configure build
-%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -133,14 +112,7 @@ AutoReqProv:  no
     ( cd libssh-%{V_libssh}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
-%if "%{with_perl}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d Net-SSH2-%{V_net_ssh2} install
-    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
-%else
-    >perl-openpkg-files
-%endif
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} `cat perl-openpkg-files`
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
