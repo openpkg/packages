@@ -64,7 +64,7 @@ case "$cmd" in
               echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
               echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
             ) | @l_prefix@/bin/psql -q -W -U "$db_suser" -d template1 -f-
-            @l_prefix@/bin/psql -q -W -U "$db_user" -d "$db_name" -f- <$db_script
+            PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -f- <$db_script
         fi
         ;;
     uninstall )
