@@ -82,6 +82,7 @@ BuildPreReq:  infozip
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Provides:     java-jdk
 
 %description
     The Sun Java Standard Edition contains both the Java Development
@@ -153,7 +154,6 @@ AutoReqProv:  no
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -223,6 +223,7 @@ AutoReqProv:  no
     #   conditionally remove demo
 %if "%{with_demo}" == "no"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15/demo 2>/dev/null || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15/sample 2>/dev/null || true
 %endif
 
     #   conditionally install docs
@@ -240,11 +241,6 @@ AutoReqProv:  no
     cp -f jce/US_export_policy.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15/jre/lib/security/
     cp -f jce/local_policy.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15/jre/lib/security/
 %endif
-
-    #   provide RMI CGI
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/cgi
-      ln -s ../libexec/java-jdk15/jdk%{V_sunfsys}/bin/java-rmi.cgi java-rmi.cgi
-    ) || exit $?
 
     #   remember particular toolkit platform identification
     echo "sun-jdk-%{V_base}" >$RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15/PLATFORM
