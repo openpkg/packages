@@ -48,7 +48,7 @@ Source2:      css2xslfo.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, java, java-jdk15, xalan
+PreReq:       OpenPKG, openpkg >= 20040130, java, JAVA-JDK, xalan
 AutoReq:      no
 AutoReqProv:  no
 

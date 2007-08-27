@@ -43,7 +43,7 @@ Source1:      fop.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, java, java-jdk15
+PreReq:       OpenPKG, openpkg >= 20040130, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
 

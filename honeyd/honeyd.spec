@@ -76,7 +76,7 @@ BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_gui}" == "yes"
-PreReq:       java, java-jdk15
+PreReq:       java, JAVA-JDK
 %endif
 AutoReq:      no
 AutoReqProv:  no

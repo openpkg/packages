@@ -46,8 +46,8 @@ Source2:      jboss.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.0.0, java, java-jdk15, ant
-PreReq:       OpenPKG, openpkg >= 2.0.0, java, java-jdk15, netcat
+BuildPreReq:  OpenPKG, openpkg >= 2.0.0, java, JAVA-JDK, ant
+PreReq:       OpenPKG, openpkg >= 2.0.0, java, JAVA-JDK, netcat
 AutoReq:      no
 AutoReqProv:  no
 

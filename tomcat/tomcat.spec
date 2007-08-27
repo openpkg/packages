@@ -43,7 +43,7 @@ Source1:      rc.tomcat
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, java, java-jdk15
+PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
 
