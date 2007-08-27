@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.5.3
-Release:      20070827
+Release:      20070828
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog grep = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/grep/
-        regex     = grep-(__VER__)\.tar\.gz
+        regex     = grep-(__VER__)\.tar\.(bz2|gz)
     }
 
 %prep
