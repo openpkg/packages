@@ -16,7 +16,7 @@ for dir in @l_prefix@/lib/fop/*.jar; do
     fi
 done
 
-@l_prefix@/bin/java \
+@l_prefix@/bin/java -Vsun-jdk \
     -classpath "$LOCALCLASSPATH" \
     -Djava.awt.headless=true \
     $FOP_OPTS \

@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20070821
+Release:      20070827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
@@ -48,7 +48,7 @@ Source2:      css2xslfo.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, JDK, xalan
+PreReq:       OpenPKG, openpkg >= 20040130, java, java-jdk15, xalan
 AutoReq:      no
 AutoReqProv:  no
 

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      0.94
-Release:      20070825
+Release:      20070827
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xmlgraphics/fop/fop-%{version}-bin-jdk1.4.tar.gz
@@ -43,7 +43,7 @@ Source1:      fop.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, JRE
+PreReq:       OpenPKG, openpkg >= 20040130, java, java-jdk15
 AutoReq:      no
 AutoReqProv:  no
 
