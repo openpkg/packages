@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070702
+Release:      20070827
 
 #   package options
 %option       with_bc                   no
@@ -57,7 +57,6 @@ Release:      20070702
 %option       with_hardened             no
 %option       with_iconv                no
 %option       with_imap                 no
-%option       with_java                 no
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
@@ -156,10 +155,6 @@ PreReq:       openldap::with_sasl = no
 %if "%{with_mm}" == "yes"
 BuildPreReq:  mm
 PreReq:       mm
-%endif
-%if "%{with_java}" == "yes"
-BuildPreReq:  j2se
-PreReq:       j2se
 %endif
 %if "%{with_freetype}" == "yes"
 BuildPreReq:  freetype
@@ -372,9 +367,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_ftp}" == "yes"
         --enable-ftp \
-%endif
-%if "%{with_java}" == "yes"
-        --with-java=%{l_prefix}/libexec/j2se \
 %endif
 %if "%{with_oci7}" == "yes"
         --with-oracle \
