@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}%{V_micro}
-Release:      20070809
+Release:      20070827
 
 #   package options
 %option       with_fsl    yes
