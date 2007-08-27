@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070825
+Release:      20070827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar
@@ -46,8 +46,8 @@ Source1:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}_
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, j2se
-PreReq:       OpenPKG, openpkg >= 20040130, j2se
+BuildPreReq:  OpenPKG, openpkg >= 20040130, java, java-jdk15
+PreReq:       OpenPKG, openpkg >= 20040130, java, java-jdk15
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,8 +81,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE ditaa%{V_dist}.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
     ( echo "#!/bin/sh"
-      echo "CLASSPATH=\"%{l_prefix}/libexec/j2se/jre/lib\"; export CLASSPATH"
-      echo "exec %{l_prefix}/bin/java -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
+      echo "exec %{l_prefix}/bin/java -Vsun-jdk -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
     ) >ditaa
     cp -r ditaa%{V_dist}_manual/* $RPM_BUILD_ROOT%{l_prefix}/share/ditaa/
     %{l_shtool} install -c -m 755 \
