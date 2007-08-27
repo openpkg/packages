@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XML
 License:      Apache
 Version:      %{V_here}
-Release:      20061013
+Release:      20070827
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/xalan-j/binaries/xalan-j_%{V_real}-bin.tar.gz
@@ -47,7 +47,7 @@ Source1:      xalan.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, JDK
+PreReq:       OpenPKG, openpkg >= 20040130, java
 AutoReq:      no
 AutoReqProv:  no
 
