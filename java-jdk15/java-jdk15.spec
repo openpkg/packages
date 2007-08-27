@@ -171,7 +171,7 @@ AutoReqProv:  no
                 %{l_bzip2} -d -c $pkgfile1 | %{l_tar} xf -
                 touch COPYING
                 ;;
-            i?86-linux2.[2-6]* | i?86-freebsd[456]* )
+            i?86-linux2.[2-6]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
             amd64-linux2.[2-6]* )
