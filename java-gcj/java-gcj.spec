@@ -44,8 +44,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       java
-BuildPreReq:  gcc >= 4.2, gcc::with_java = yes, fastjar, gjdoc
-PreReq:       gcc >= 4.2, gcc::with_java = yes, fastjar, gjdoc
+BuildPreReq:  gcc >= 4.2, gcc::with_java = yes, ecj, fastjar, gjdoc
+PreReq:       gcc >= 4.2, gcc::with_java = yes, ecj, fastjar, gjdoc
 AutoReq:      no
 AutoReqProv:  no
 
