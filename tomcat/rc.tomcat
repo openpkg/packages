@@ -30,7 +30,7 @@
 %start -u @l_rusr@
     rcService tomcat enable yes || exit 0
     rcService tomcat active yes && exit 0
-    JAVA_HOME="$JDK_home"; export JAVA_HOME
+    eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
     CATALINA_HOME="$tomcat_home"; export CATALINA_HOME
     CATALINA_PID="$tomcat_pidfile"; export CATALINA_PID
     $CATALINA_HOME/bin/startup.sh
@@ -38,7 +38,7 @@
 %stop -u @l_rusr@
     rcService tomcat enable yes || exit 0
     rcService tomcat active no && exit 0
-    JAVA_HOME="$JDK_home"; export JAVA_HOME
+    eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
     CATALINA_HOME="$tomcat_home"; export CATALINA_HOME
     CATALINA_PID="$tomcat_pidfile"; export CATALINA_PID
     $CATALINA_HOME/bin/shutdown.sh

@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      1.0
-Release:      20070825
+Release:      20070827
 
 #   list of sources
 Source0:      http://dist.codehaus.org/groovy/distributions/groovy-%{version}.tar.gz
@@ -42,7 +42,7 @@ Source0:      http://dist.codehaus.org/groovy/distributions/groovy-%{version}.ta
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, java, java-jdk15
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,7 +73,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/groovy
     for program in grok groovy groovyConsole groovyc groovysh java2groovy; do
         ( echo "#!/bin/sh"
-          echo "JAVA_HOME=\"%{l_prefix}/libexec/j2se\"; export JAVA_HOME"
+          echo "eval \`JAVA_PLATFORM=\"sun-jdk\" %{l_prefix}/bin/java-toolkit -e\`"
           echo "GROOVY_HOME=\"%{l_prefix}/libexec/groovy\"; export GROOVY_HOME"
           echo "exec %{l_prefix}/libexec/groovy/bin/$program \"\$@\""
         ) >$program.sh

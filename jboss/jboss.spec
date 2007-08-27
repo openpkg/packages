@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      3.2.8
-Release:      20070825
+Release:      20070827
 
 #   package options
 %option       with_compat no
@@ -46,8 +46,8 @@ Source2:      jboss.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.0.0, JDK, j2se, ant
-PreReq:       OpenPKG, openpkg >= 2.0.0, JDK, j2se, netcat
+BuildPreReq:  OpenPKG, openpkg >= 2.0.0, java, java-jdk15, ant
+PreReq:       OpenPKG, openpkg >= 2.0.0, java, java-jdk15, netcat
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +68,7 @@ AutoReqProv:  no
     %setup -q -n jboss-%{version}-src
 
 %build
-    export JAVA_HOME=`%{l_rc} --query JDK_home`
+    eval `JAVA_PLATFORM="sun-jdk" %{l_prefix}/bin/java-toolkit -e`
     sh build/build.sh
 
 %install

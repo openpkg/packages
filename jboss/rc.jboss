@@ -19,7 +19,7 @@
         nc -z $jboss_check_host $jboss_check_port >/dev/null 2>&1
     }
     jboss_start () {
-        export JAVA_HOME=$JDK_home
+        eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
 
         #   load custom environment
         . @l_prefix@/etc/jboss/jboss.sh
@@ -57,7 +57,7 @@
         export JBOSS_CLASSPATH
 
         #   trigger JBoss shutdown process
-        export JAVA_HOME=$JDK_home
+        eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`
         $jboss_bindir/shutdown.sh -S
 
         #   wait until JBoss service disappears

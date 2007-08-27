@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20070719
+Release:      20070827
 
 #   package options
 %option       with_docs  no
@@ -52,7 +52,7 @@ Source3:      rc.ant
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823, JRE
+PreReq:       OpenPKG, openpkg >= 20060823, java, java-jdk15
 AutoReq:      no
 AutoReqProv:  no
 
