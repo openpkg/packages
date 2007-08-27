@@ -87,8 +87,8 @@ AutoReqProv:  no
 %preun
     if [ $1 -eq 0 ]; then
         if [ ".`$RPM_INSTALL_PREFIX/bin/java-toolkit --list`" != . ]; then
-            echo "ERROR: there are still backend toolkit(s) registered." 1>&2
-            echo "ERROR: please unregister them first with the commands:" 1>&2
+            echo "ERROR: There are still backend toolkit(s) registered." 1>&2
+            echo "ERROR: Please unregister them first with the commands:" 1>&2
             echo "ERROR: \"$RPM_INSTALL_PREFIX/bin/java-toolkit --list\"" 1>&2
             echo "ERROR: \"$RPM_INSTALL_PREFIX/bin/java-toolkit --unregister=<platform>\"" 1>&2
             exit 1

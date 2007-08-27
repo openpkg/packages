@@ -30,12 +30,13 @@ determine_variables () {
         else
             JAVA_PLATFORM="unknown-unknown"
         fi
-        version=`($JAVA_HOME/bin/java -version; echo "") 2>/dev/null | sed -e '1q' | \
+        version=`($JAVA_HOME/bin/java -version 2>&1; echo "") 2>/dev/null | \
+            grep "^java version" | sed -e '1q' | \
             sed -e 's;^;X;' -e 's;^X.*"\([0-9][0-9.]*\)".*$;\1;' -e 's;^X.*;0.0.0;'`
         JAVA_PLATFORM="$JAVA_PLATFORM-$version"
     elif [ ".$JAVA_PLATFORM" != . ] && [ ".$JAVA_HOME" = . ]; then
         #   use installed platform
-        entry=`grep "^[-+] $JAVA_PLATFORM" @l_prefix@/etc/java/toolkits`
+        entry=`grep "^[-+] $JAVA_PLATFORM" @l_prefix@/etc/java/toolkits | sed -e '1q'`
         if [ ".$entry" != . ]; then
             JAVA_PLATFORM=`echo ".$entry" | awk '{ print $2; }'`
             JAVA_HOME=`echo ".$entry" | awk '{ print $3; }'`
