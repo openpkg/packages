@@ -48,7 +48,6 @@ BuildPreReq:  gcc >= 4.2, gcc::with_java = yes, fastjar, gjdoc
 PreReq:       gcc >= 4.2, gcc::with_java = yes, fastjar, gjdoc
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    j2se
 
 %description
     This is a glue package to provide a minimum Sun Java JDK/JRE like
