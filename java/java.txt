@@ -1,0 +1,39 @@
+- ControlPanel  # jdk15 -    (looks strange)
+- HtmlConverter # jdk15 -    (looks strange)
++ appletviewer  # jdk15 gcj
+- apt           # jdk15 -    (file conflict with "apt")
++ extcheck      # jdk15 -
++ idlj          # jdk15 -
++ jar           # jdk15 gcj
++ jarsigner     # jdk15 gcj
++ java          # jdk15 gcj
+- java-rmi.cgi  # jdk15 -    (looks strange)
++ javac         # jdk15 gcj
++ javadoc       # jdk15 gcj
++ javah         # jdk15 gcj
++ javap         # jdk15 -
++ javaws        # jdk15 -
++ jconsole      # jdk15 -
++ jdb           # jdk15 -
++ jinfo         # jdk15 -
++ jmap          # jdk15 -
++ jps           # jdk15 -
++ jsadebugd     # jdk15 -
++ jstack        # jdk15 -
++ jstat         # jdk15 -
++ jstatd        # jdk15 -
++ keytool       # jdk15 gcj
+- kinit         # jdk15 -    (file conflict with "kerberos")
+- klist         # jdk15 -    (file conflict with "kerberos")
+- ktab          # jdk15 -    (file conflict with "kerberos")
++ native2ascii  # jdk15 -
++ orbd          # jdk15 -
+- pack200       # jdk15 -    (looks strange)
++ policytool    # jdk15 -
++ rmic          # jdk15 gcj
++ rmid          # jdk15 -
++ rmiregistry   # jdk15 gcj
++ serialver     # jdk15 -
++ servertool    # jdk15 -
++ tnameserv     # jdk15 -
+- unpack200     # jdk15 -    (looks strange)
