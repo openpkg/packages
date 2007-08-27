@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      2.0.4
-Release:      20070219
+Release:      20070827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
@@ -44,7 +44,7 @@ Patch0:       ganttproject.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, JRE
+PreReq:       OpenPKG, openpkg >= 20040130, java
 AutoReq:      no
 AutoReqProv:  no
 

@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20070720
+Release:      20070827
 
 #   package options
 %option       with_fsl  yes
@@ -76,7 +76,7 @@ BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
 %endif
 %if "%{with_gui}" == "yes"
-PreReq:       JRE
+PreReq:       java, java-jdk15
 %endif
 AutoReq:      no
 AutoReqProv:  no

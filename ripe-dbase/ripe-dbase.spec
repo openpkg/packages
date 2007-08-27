@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        WHOIS
 License:      RIPE NCC
 Version:      3.2.0
-Release:      20070418
+Release:      20070827
 
 #   package options
 %option       with_extobjs  no
@@ -60,7 +60,7 @@ PreReq:       gnupg, glib, glib::with_threads = yes, mysql
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl
 PreReq:       libxml, libxslt, imap, zlib, openssl
 %if "%{with_extobjs}" == "yes"
-BuildPreReq:  JDK
+BuildPreReq:  java
 PreReq:       ripe-asused, perl-net
 %endif
 AutoReq:      no

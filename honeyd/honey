@@ -3,5 +3,5 @@
 ##  honey -- Java GUI launcher
 ##
 
-@l_prefix@/bin/java -cp @l_prefix@/lib/honeyd/javagui HostFrame
+@l_prefix@/bin/java -Vsun-jdk -cp @l_prefix@/lib/honeyd/javagui HostFrame
 
