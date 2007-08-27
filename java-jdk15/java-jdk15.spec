@@ -82,7 +82,7 @@ BuildPreReq:  infozip
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Provides:     java-jdk
+Provides:     JAVA-JDK
 
 %description
     The Sun Java Standard Edition contains both the Java Development
