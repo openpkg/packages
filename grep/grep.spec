@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      2.5.3
-Release:      20070807
+Release:      20070827
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, texinfo
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  pcre
 PreReq:       pcre
@@ -72,6 +72,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     INTLBISON="true" \
+    MAKEINFO="%{l_prefix}/bin/makeinfo" \
     %{l_bash} ./configure \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
