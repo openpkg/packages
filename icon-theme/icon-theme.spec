@@ -26,7 +26,7 @@
 %define       V_hicolor_icon_theme     0.10
 %define       V_icon_naming_utils      0.8.6
 %define       V_gnome_icon_theme_major 2.19
-%define       V_gnome_icon_theme_minor 90
+%define       V_gnome_icon_theme_minor 91
 %define       V_tango_icon_theme       0.8.1
 %define       V_xfce_icon_theme        4.4.1
 
