@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
-Version:      2.0.7
-Release:      20070807
+Version:      2.0.8
+Release:      20070828
 
 #   list of sources
 Source0:      http://www.arpalert.org/src/arpalert-%{version}.tar.gz

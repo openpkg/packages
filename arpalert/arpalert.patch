@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-11-24 11:32:34 +0100
-+++ Makefile.in	2006-11-24 18:06:57 +0100
-@@ -17,16 +17,16 @@
+--- Makefile.in.orig	2007-08-27 15:57:28 +0200
++++ Makefile.in	2007-08-28 10:16:54 +0200
+@@ -17,17 +17,17 @@
  mandir = @mandir@
  includedir = @includedir@
  config_dir = @sysconfdir@/arpalert
@@ -11,6 +11,7 @@ Index: Makefile.in
 +leases_dir = @localstatedir@/arpalert/db
 +lock_dir = @localstatedir@/arpalert/run
 +log_dir = @localstatedir@/arpalert/log
+ includedir = @includedir@
  src_dir = .
  
  CC = @CC@
@@ -24,8 +25,8 @@ Index: Makefile.in
  	$(src_dir)/arpalert.o \
  	$(src_dir)/loadconfig.o \
 Index: doc/arpalert.8
---- doc/arpalert.8.orig	2006-11-24 11:32:34 +0100
-+++ doc/arpalert.8	2006-11-24 18:08:24 +0100
+--- doc/arpalert.8.orig	2007-08-27 15:57:27 +0200
++++ doc/arpalert.8	2007-08-28 10:10:13 +0200
 @@ -88,10 +88,10 @@
  \fBuse syslog\fR = true
  If this option is false, the syslog system is disabled
@@ -67,9 +68,9 @@ Index: doc/arpalert.8
  .br
  All the blank characters are ignored
 Index: install.sh.in
---- install.sh.in.orig	2006-11-24 11:28:21 +0100
-+++ install.sh.in	2006-11-24 18:06:57 +0100
-@@ -42,14 +42,14 @@
+--- install.sh.in.orig	2007-08-27 15:57:15 +0200
++++ install.sh.in	2007-08-28 10:10:13 +0200
+@@ -47,14 +47,14 @@
  # if doesn't exist conf
  if [ ! -f ${DESTDIR}${config_dir}/arpalert.conf ]; then
  	
