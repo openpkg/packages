@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20070818
+Release:      20070828
 
 #   package options
 %option       with_x11     yes
