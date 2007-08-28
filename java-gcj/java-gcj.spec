@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      1.4.2
-Release:      20070827
+Release:      20070828
 
 #   list of sources
 Source0:      java-gcj.txt
@@ -103,6 +103,20 @@ AutoReqProv:  no
         %{l_shtool} mkln -s \
             $RPM_BUILD_ROOT%{l_prefix}/bin/$src \
             $RPM_BUILD_ROOT%{l_prefix}/libexec/java-gcj/jre/bin/$dst
+    done
+
+    #   provide JDK C headers
+    gcj_includedir=`gcj -print-libgcc-file-name | sed -e 's;/[^/]*$;/include;'`
+    for header in \
+        jawt.h \
+        jawt_md.h \
+        jni.h \
+        jni_md.h \
+        jvmpi.h \
+    ; do
+        %{l_shtool} mkln -s \
+            $RPM_BUILD_ROOT$gcj_includedir/$header \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/java-gcj/include/$header
     done
 
     #   remember particular toolkit platform identification
