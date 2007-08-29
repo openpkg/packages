@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
-Version:      2.17
-Release:      20070623
+Version:      2.18
+Release:      20070829
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
