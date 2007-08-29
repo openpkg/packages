@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.13
-Release:      20070409
+Version:      1.14
+Release:      20070829
 
 #   list of sources
 Source0:      http://mailgraph.schweikert.ch/pub/mailgraph-%{version}.tar.gz

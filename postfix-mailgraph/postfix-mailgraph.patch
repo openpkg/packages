@@ -1,7 +1,7 @@
 Index: mailgraph.cgi
---- mailgraph.cgi.orig	2007-03-28 16:49:36 +0200
-+++ mailgraph.cgi	2007-04-09 10:20:10 +0200
-@@ -160,12 +160,12 @@
+--- mailgraph.cgi.orig	2007-08-29 11:06:01 +0200
++++ mailgraph.cgi	2007-08-29 19:05:41 +0200
+@@ -160,7 +160,7 @@
  <html>
  <head>
  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -9,14 +9,8 @@ Index: mailgraph.cgi
 +<title>Postfix Mail statistics for $host</title>
  <meta http-equiv="Refresh" content="300" />
  <meta http-equiv="Pragma" content="no-cache" />
- <style type="text/css">
- *     { margin: 0; padding: 0 }
--body  { width: 630px; background-color: white;
-+body  { width: 630px; background-color: #cccccc;
- 	font-family: sans-serif;
- 	font-size: 12pt;
- 	margin: 5px }
-@@ -190,7 +190,7 @@
+ <link rel="stylesheet" href="mailgraph.css" type="text/css" />
+@@ -168,7 +168,7 @@
  <body>
  HEADER
  
@@ -25,7 +19,7 @@ Index: mailgraph.cgi
  
  	print "<ul id=\"jump\">\n";
  	for my $n (0..$#graphs) {
-@@ -205,13 +205,6 @@
+@@ -183,13 +183,6 @@
  	}
  
  	print <<FOOTER;
@@ -40,8 +34,8 @@ Index: mailgraph.cgi
  FOOTER
  }
 Index: mailgraph.pl
---- mailgraph.pl.orig	2007-03-28 16:49:36 +0200
-+++ mailgraph.pl	2007-04-09 10:20:52 +0200
+--- mailgraph.pl.orig	2007-08-29 11:06:01 +0200
++++ mailgraph.pl	2007-08-29 19:03:59 +0200
 @@ -211,6 +211,8 @@
              \s
              ([-\w\.\@:]+)        # host  -- 6
