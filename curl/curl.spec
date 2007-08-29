@@ -33,11 +33,12 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.16.4
-Release:      20070720
+Release:      20070829
 
 #   package options
 %option       with_ssl       yes
 %option       with_zlib      yes
+%option       with_ssh       no
 %option       with_idn       no
 %option       with_ares      no
 %option       with_kerberos  no
@@ -70,6 +71,10 @@ PreReq:       ares
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  kerberos
 PreReq:       kerberos
+%endif
+%if "%{with_ssh}" == "yes"
+BuildPreReq:  libssh2
+PreReq:       libssh2
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -141,7 +146,11 @@ AutoReqProv:  no
 %else
         --without-gssapi \
 %endif
+%if "%{with_ssh}" == "yes"
+        --with-libssh2=%{l_prefix} \
+%else
         --without-libssh2 \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
