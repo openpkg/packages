@@ -38,7 +38,11 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20070514
+Release:      20070829
+
+#   package options
+%option       with_perl        no
+%option       with_python      no
 
 #   list of sources
 Source0:      http://oss.oetiker.ch/rrdtool/pub/rrdtool-%{V_rrdtool}.tar.gz
@@ -51,8 +55,16 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  perl, png, zlib, libart, freetype
-PreReq:       perl, png, zlib, libart, freetype
+BuildPreReq:  png, zlib, libart, freetype
+PreReq:       png, zlib, libart, freetype
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl
+PreReq:       perl
+%endif
+%if "%{with_python}" == "yes"
+BuildPreReq:  python
+PreReq:       python
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -103,10 +115,14 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --disable-shared \
-        --disable-tcl \
+%if "%{with_python}" == "yes"
+        --enable-python \
+%else
         --disable-python \
+%endif
+        --disable-tcl \
         --disable-ruby \
+        --disable-shared \
         --enable-local-libpng \
         --enable-local-zlib \
         --enable-rrdcgi
@@ -115,11 +131,13 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
     #   build Perl part
+%if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  configure build
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared configure build
     %{l_prefix}/bin/perl-openpkg -d RRDTool-OO-%{V_rrdtool_oo} configure build
     %{l_prefix}/bin/perl-openpkg -d RRD-Simple-%{V_rrd_simple} configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -132,20 +150,28 @@ AutoReqProv:  no
         DESTDIR=$RPM_BUILD_ROOT AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   install Perl part
+%if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-piped  install
     %{l_prefix}/bin/perl-openpkg -d bindings/perl-shared install
     %{l_prefix}/bin/perl-openpkg -d RRDTool-OO-%{V_rrdtool_oo} install
     %{l_prefix}/bin/perl-openpkg -d RRD-Simple-%{V_rrd_simple} install
+%endif
 
     #   strip down installation hierarchy
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+%if "%{with_python}" == "no"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python
+%endif
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/rrdtool-*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   post-process Perl part
+%if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
