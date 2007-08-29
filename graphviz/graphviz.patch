@@ -50,3 +50,60 @@ Index: plugin/gd/gvtextlayout_gd.c
  #if defined(HAVE_LIBGD) && defined(HAVE_LIBFREETYPE) && defined(HAVE_GD_FREETYPE)
  
  /* fontsize at which text is omitted entirely */
+Index: cmd/dot/Makefile.am
+--- cmd/dot/Makefile.am	2007/08/28 12:28:57	1.1
++++ cmd/dot/Makefile.am	2007/08/28 13:08:51
+@@ -96,6 +96,7 @@
+        	@ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @MATH_LIBS@
+ endif
+ else
++if WITH_PANGOCAIRO
+ dot_static_LDADD = \
+ 	$(top_builddir)/plugin/dot_layout/.libs/libgvplugin_dot_layout_C.a \
+ 	$(top_builddir)/plugin/neato_layout/.libs/libgvplugin_neato_layout_C.a \
+@@ -107,6 +108,18 @@
+ 	$(top_builddir)/lib/graph/libgraph_C.la \
+ 	$(top_builddir)/lib/cdt/libcdt_C.la \
+        	@GD_LIBS@ @ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @PANGOCAIRO_LIBS@ @MATH_LIBS@
++else
++dot_static_LDADD = \
++	$(top_builddir)/plugin/dot_layout/.libs/libgvplugin_dot_layout_C.a \
++	$(top_builddir)/plugin/neato_layout/.libs/libgvplugin_neato_layout_C.a \
++	$(top_builddir)/plugin/core/.libs/libgvplugin_core_C.a \
++	$(top_builddir)/plugin/gd/.libs/libgvplugin_gd_C.a \
++	$(top_builddir)/lib/gvc/libgvc_C.la \
++	$(top_builddir)/lib/pathplan/libpathplan_C.la \
++	$(top_builddir)/lib/graph/libgraph_C.la \
++	$(top_builddir)/lib/cdt/libcdt_C.la \
++       	@GD_LIBS@ @ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @PANGOCAIRO_LIBS@ @MATH_LIBS@
++endif
+ endif
+
+ dot_builtins_SOURCES =3D dot.c $(top_srcdir)/lib/gvc/dot_builtins.c $(top_srcdir)/lib/gvc/no_demand_loading.c
+@@ -138,6 +151,7 @@
+        	@ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @MATH_LIBS@
+ endif
+ else
++if WITH_PANGOCAIRO
+ dot_builtins_LDADD = \
+ 	$(top_builddir)/plugin/dot_layout/libgvplugin_dot_layout.la \
+ 	$(top_builddir)/plugin/neato_layout/libgvplugin_neato_layout.la \
+@@ -149,6 +163,18 @@
+ 	$(top_builddir)/lib/graph/libgraph.la \
+ 	$(top_builddir)/lib/cdt/libcdt.la \
+        	@GD_LIBS@ @ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @PANGOCAIRO_LIBS@ @MATH_LIBS@
++else
++dot_builtins_LDADD = \
++	$(top_builddir)/plugin/dot_layout/libgvplugin_dot_layout.la \
++	$(top_builddir)/plugin/neato_layout/libgvplugin_neato_layout.la \
++	$(top_builddir)/plugin/core/libgvplugin_core.la \
++	$(top_builddir)/plugin/gd/libgvplugin_gd.la \
++	$(top_builddir)/lib/gvc/libgvc_builtins.la \
++	$(top_builddir)/lib/pathplan/libpathplan.la \
++	$(top_builddir)/lib/graph/libgraph.la \
++	$(top_builddir)/lib/cdt/libcdt.la \
++       	@GD_LIBS@ @ICONV_LIBS@ @FONTCONFIG_LIBS@ @FREETYPE2_LIBS@ @JPEG_LIBS@ @PNG_LIBS@ @EXPAT_LIBS@ @Z_LIBS@ @LIBGEN_LIBS@ @LIBLTDL@ @SOCKET_LIBS@ @IPSEPCOLA_LIBS@ @PANGOCAIRO_LIBS@ @MATH_LIBS@
++endif
+ endif
+
+

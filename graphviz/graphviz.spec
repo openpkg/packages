@@ -38,11 +38,12 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20070816
+Release:      20070829
 
 #   package options
 %option       with_x11   no
 %option       with_perl  no
+%option       with_pango no
 
 #   list of sources
 Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{V_graphviz}.tar.gz
@@ -53,10 +54,10 @@ Patch0:       graphviz.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  freetype, png, jpeg, gd
-PreReq:       freetype, png, jpeg, gd
+BuildPreReq:  freetype, png, zlib, jpeg, gd
+PreReq:       freetype, png, zlib, jpeg, gd
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, fontconfig
 PreReq:       X11, fontconfig
@@ -64,6 +65,10 @@ PreReq:       X11, fontconfig
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-sys, perl-openpkg
 PreReq:       perl, perl-sys
+%endif
+%if "%{with_pango}" == "yes"
+BuildPreReq:  pango, cairo
+PreReq:       pango, cairo
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -144,6 +149,11 @@ AutoReqProv:  no
         --with-fontconfiglibdir=%{l_prefix}/lib \
 %else
         --without-x \
+%endif
+%if "%{with_pango}" == "yes"
+        --with-pangocairo \
+%else
+        --without-pangocairo \
 %endif
         --disable-shared \
         --enable-static
