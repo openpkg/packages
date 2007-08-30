@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_ispell    3.3.02
-%define       V_igerman98 20030222
+%define       V_igerman98 20070829
 
 #   package information
 Name:         ispell
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20061013
+Release:      20070830
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -137,8 +137,8 @@ AutoReqProv:  no
           -e 's;munchlist;../munchlist;g' \
           Makefile
       %{l_make} %{l_mflags} \
-          UNSQ=cat BUILDHASH=`pwd`/../buildhash \
-          german.hash 2>/dev/null
+          UNSQ=cat RM_OR_NOT=rm BUILDHASH=`pwd`/../buildhash \
+          ispell/de_DE.aff ispell/de_DE.hash 2>/dev/null
     ) || exit $?
 
 %install
@@ -176,9 +176,9 @@ AutoReqProv:  no
     ) || exit $?
     ( cd igerman98-%{V_igerman98}
       %{l_shtool} install -c -m 644 \
-          german.aff $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.aff
+          ispell/de_DE.aff $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.aff
       %{l_shtool} install -c -m 644 \
-          german.hash $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.hash
+          ispell/de_DE.hash $RPM_BUILD_ROOT%{l_prefix}/share/ispell/deutsch.hash
     ) || exit $?
 
     #   determine installation files
