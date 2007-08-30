@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070803
+Release:      20070830
 
 #   package options
 %option       with_fsl          yes
