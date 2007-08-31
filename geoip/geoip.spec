@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.4.2
+%define       V_api_c   1.4.3
 %define       V_api_pl  1.28
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20070705
+Release:      20070831
 
 #   package options
 %option       with_perl   no
