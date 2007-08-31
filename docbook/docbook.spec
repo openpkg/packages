@@ -32,7 +32,7 @@
 %define       V_dtd_xml_old_n  412
 %define       V_dtd_simple     1.0
 %define       V_ss_dsssl       1.79
-%define       V_ss_xsl         1.73.1
+%define       V_ss_xsl         1.73.2
 
 #   package information
 Name:         docbook
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        XML
 License:      BSD
 Version:      %{V_dtd_xml_new}
-Release:      20070820
+Release:      20070831
 
 #   list of sources
 Source0:      http://www.oasis-open.org/docbook/xml/%{V_dtd_xml}/docbook-xml-%{V_dtd_xml}.zip
