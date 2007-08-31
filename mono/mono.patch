@@ -1,6 +1,6 @@
 Index: mcs/jay/Makefile
---- mcs/jay/Makefile.orig	2006-04-14 19:47:49 +0200
-+++ mcs/jay/Makefile	2007-02-07 11:56:40 +0100
+--- mcs/jay/Makefile.orig	2007-04-25 20:48:54 +0200
++++ mcs/jay/Makefile	2007-08-31 15:47:11 +0200
 @@ -2,7 +2,7 @@
  SUBDIRS := 
  include ../build/rules.make
@@ -29,9 +29,9 @@ Index: mcs/jay/Makefile
  uninstall-local:
  	-rm -f $(DESTDIR)$(prefix)/bin/jay
 Index: mono/Makefile.in
---- mono/Makefile.in.orig	2007-02-07 02:53:37 +0100
-+++ mono/Makefile.in	2007-02-07 11:56:40 +0100
-@@ -268,7 +268,7 @@
+--- mono/Makefile.in.orig	2007-08-27 21:33:44 +0200
++++ mono/Makefile.in	2007-08-31 15:47:11 +0200
+@@ -274,7 +274,7 @@
  target_os = @target_os@
  target_vendor = @target_vendor@
  SUBDIRS = utils io-layer monoburg os cil metadata \
@@ -40,21 +40,10 @@ Index: mono/Makefile.in
  
  all: all-recursive
  
-Index: mono/mini/aot-runtime.c
---- mono/mini/aot-runtime.c.orig	2007-01-25 07:11:23 +0100
-+++ mono/mini/aot-runtime.c	2007-02-07 11:56:40 +0100
-@@ -10,6 +10,7 @@
- 
- #include "config.h"
- #include <sys/types.h>
-+#include <sys/wait.h>
- #include <unistd.h>
- #include <fcntl.h>
- #include <string.h>
 Index: mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2007-01-25 07:11:22 +0100
-+++ mono/mini/mini-x86.c	2007-02-07 11:56:40 +0100
-@@ -419,6 +419,34 @@
+--- mono/mini/mini-x86.c.orig	2007-07-24 23:47:30 +0200
++++ mono/mini/mini-x86.c	2007-08-31 15:47:11 +0200
+@@ -424,6 +424,34 @@
  	return cinfo;
  }
  
@@ -90,9 +79,9 @@ Index: mono/mini/mini-x86.c
   * mono_arch_get_argument_info:
   * @csig:  a method signature
 Index: mono/utils/mono-codeman.c
---- mono/utils/mono-codeman.c.orig	2007-01-25 07:11:23 +0100
-+++ mono/utils/mono-codeman.c	2007-02-07 11:57:12 +0100
-@@ -24,7 +24,7 @@
+--- mono/utils/mono-codeman.c.orig	2007-08-01 20:07:31 +0200
++++ mono/utils/mono-codeman.c	2007-08-31 15:47:11 +0200
+@@ -31,7 +31,7 @@
  #define MAX_WASTAGE 32
  #define MIN_BSIZE 32
  
@@ -102,9 +91,9 @@ Index: mono/utils/mono-codeman.c
  #else
  #define ARCH_MAP_FLAGS 0
 Index: support/stdio.c
---- support/stdio.c.orig	2006-11-02 19:09:53 +0100
-+++ support/stdio.c	2007-02-07 11:56:40 +0100
-@@ -142,14 +142,14 @@
+--- support/stdio.c.orig	2007-07-24 23:47:31 +0200
++++ support/stdio.c	2007-08-31 17:20:28 +0200
+@@ -142,13 +142,13 @@
  Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
  {
  	mph_return_if_size_t_overflow (size);
@@ -115,13 +104,12 @@ Index: support/stdio.c
  int 
  Mono_Posix_Stdlib_setbuf (void* stream, void* buf)
  {
- 	errno = 0;
 -	setbuf (stream, buf);
 +	setbuf ((FILE *)stream, buf);
- 	return errno == 0 ? 0 : -1;
+ 	return 0;
  }
  
-@@ -158,13 +158,13 @@
+@@ -157,13 +157,13 @@
  {
  	mph_return_if_long_overflow (offset);
  
@@ -137,7 +125,7 @@ Index: support/stdio.c
  }
  
  void*
-@@ -177,20 +177,20 @@
+@@ -176,20 +176,20 @@
  gint32
  Mono_Posix_Stdlib_fgetpos (void* stream, void *pos)
  {
@@ -155,9 +143,9 @@ Index: support/stdio.c
  int
  Mono_Posix_Stdlib_rewind (void* stream)
  {
- 	errno = 0;
--	rewind (stream);
-+	rewind ((FILE *)stream);
- 	return errno == 0 ? 0 : -1;
- }
- 
+ 	do {
+-		rewind (stream);
++		rewind ((FILE *)stream);
+ 	} while (errno == EINTR);
+ 	mph_return_if_val_in_list5(errno, EAGAIN, EBADF, EFBIG, EINVAL, EIO);
+ 	mph_return_if_val_in_list5(errno, ENOSPC, ENXIO, EOVERFLOW, EPIPE, ESPIPE);

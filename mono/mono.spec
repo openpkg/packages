@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 1.2
-%define       V_minor 3.1
+%define       V_minor 5
 
 #   package information
 Name:         mono
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070720
+Release:      20070831
 
 #   list of sources
-Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.gz
+Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
 Patch0:       mono.patch
 
 #   build information
@@ -66,7 +66,7 @@ Conflicts:    pnet
     prog mono = {
         version   = %{version}
         url       = http://go-mono.com/sources-stable/
-        regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = mono-(\d+\.\d+(\.\d+)*)\.tar\.bz2
     }
 
 %prep
@@ -86,6 +86,23 @@ Conflicts:    pnet
         -e 's/trunc;/notexisting;/' \
         configure
 
+    #   workaround Linux-specifics
+    %{l_shtool} subst \
+        -e 's;#!/bin/bash;#!%{l_bash};g' \
+        mono/arch/arm/dpiops.sh \
+        mono/arch/arm/fpaops.sh \
+        mono/arch/arm/vfpops.sh \
+        scripts/mono-find-provides \
+        scripts/mono-find-requires \
+        web/mono-build-w32.sh \
+        mcs/class/Managed.Windows.Forms/build-csproj \
+        mcs/class/Managed.Windows.Forms/build-csproj2k5 \
+        mcs/class/Mono.Cairo/Samples/gtk/compile.sh \
+        mcs/class/Mono.Cairo/Samples/png/compile.sh \
+        mcs/class/Mono.Cairo/Samples/win32/compile.sh \
+        mcs/class/Mono.Cairo/Samples/x11/compile.sh \
+        mcs/tools/tinderbox/tinderbox.sh
+
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -94,13 +111,14 @@ Conflicts:    pnet
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --bindir=%{l_prefix}/libexec/mono \
         --with-gc=included \
         --with-jit=yes \
         --disable-shared
 
     #   build program
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   use a working install to create subdirs
