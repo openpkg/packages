@@ -106,12 +106,12 @@ AutoReqProv:  no
     #   install client wrapper scripts
     ( echo "#!/bin/sh"
       echo "exec %{l_prefix}/bin/java -Vsun-jdk -Xverify:none \\%{l_nil}"
-      echo "    -cp %{l_prefix}/libexec/avis/avis-tools.jar \\%{l_nil}"
+      echo "    -cp %{l_prefix}/libexec/avis/avis-tools.jar:%{l_prefix}/libexec/avis/avis-client.jar \\%{l_nil}"
       echo "    org.avis.tools.Ec \${1+\"\$@\"}"
     ) >avis-ec
     ( echo "#!/bin/sh"
       echo "exec %{l_prefix}/bin/java -Vsun-jdk -Xverify:none \\%{l_nil}"
-      echo "    -cp %{l_prefix}/libexec/avis/avis-tools.jar \\%{l_nil}"
+      echo "    -cp %{l_prefix}/libexec/avis/avis-tools.jar:%{l_prefix}/libexec/avis/avis-client.jar \\%{l_nil}"
       echo "    org.avis.tools.Ep \${1+\"\$@\"}"
     ) >avis-ep
     %{l_shtool} install -c -m 755 \
