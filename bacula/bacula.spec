@@ -113,7 +113,7 @@ AutoReqProv:  no
     prog bacula = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/bacula/
-        regex     = bacula-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = bacula-(\d+\.\d*[02468]\.\d+)\.tar\.gz
     }
 
 %prep
