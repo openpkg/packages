@@ -37,16 +37,17 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_opkg}
-Release:      20070826
+Release:      20070901
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj.jar
+Source1:      ecj.sh
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, gcc, gcc::with_java = yes
+PreReq:       OpenPKG, openpkg >= 20060823, java, gcc, gcc::with_java = yes
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,13 +74,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ecj
-    ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/gij \\%{l_nil}"
-      echo "  -jar %{l_prefix}/libexec/ecj/ecj.jar \\%{l_nil}"
-      echo "  \"\$@\""
-    ) >ecj.sh
-    %{l_shtool} install -c -m 755 \
-        ecj.sh $RPM_BUILD_ROOT%{l_prefix}/bin/ecj
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ecj.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/ecj
     %{l_shtool} install -c -m 644 \
         %{SOURCE ecj.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ecj/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
