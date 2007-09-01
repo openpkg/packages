@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      2.0.8
-Release:      20070828
+Release:      20070901
 
 #   list of sources
 Source0:      http://www.arpalert.org/src/arpalert-%{version}.tar.gz
@@ -69,6 +69,10 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %{l_shtool} subst \
+        -e 's;\(@localstatedir@/\)lib/arpalert;\1db;' \
+        Makefile.in \
+        install.sh.in
 
 %build
     CC="%{l_cc}" \
@@ -77,7 +81,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --localstatedir=%{l_prefix}/var/arpalert
     %{l_make} %{l_mflags -O}
 
 %install
