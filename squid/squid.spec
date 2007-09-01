@@ -107,6 +107,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/squid \
         --libexecdir=%{l_prefix}/libexec/squid \
+        --mandir=%{l_prefix}/man \
         --localstatedir=%{l_prefix}/var/squid \
         --datadir=%{l_prefix}/share/squid \
 %if "%{with_ssl}" == "yes"
