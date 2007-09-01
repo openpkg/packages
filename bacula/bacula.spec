@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      2.2.0
-Release:      20070811
+Version:      2.2.1
+Release:      20070901
 
 #   package options
 %option       with_server       yes
