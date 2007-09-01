@@ -44,7 +44,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20070816
+Release:      20070901
 
 #   package options
 %option       with_perl   no

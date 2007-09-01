@@ -124,3 +124,15 @@ Index: syck-20070218/lib/yaml2byte.c
  #include <syck.h>
  #include <assert.h>
  #define YAMLBYTE_UTF8
+Index: YAML-AppConfig-0.16/Makefile.PL
+--- YAML-AppConfig-0.16/Makefile.PL.orig	2007-09-01 10:46:07 +0200
++++ YAML-AppConfig-0.16/Makefile.PL	2007-09-01 10:46:47 +0200
+@@ -21,6 +21,7 @@
+         eval "require $info->[0]; 0;";
+         push @yamls, @$info unless $@;
+     }
+-    die "YAML >= 0.38 or YAML::Syck >= 0 required.\n" unless @yamls;
++    # die "YAML >= 0.38 or YAML::Syck >= 0 required.\n" unless @yamls;
+     return @yamls;
+ }
++
