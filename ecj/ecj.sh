@@ -19,7 +19,8 @@ if [ $# -gt 0 ]; then
 fi
 
 #   determine java(1)
-if [ ".$ECJ_JAVA_PLATFORM" = .gnu-gcj ]; then
+if [ ".$ECJ_JAVA_PLATFORM" = .gnu-gcj ] ||\
+   [ ".`@l_prefix@/bin/java-toolkit -l`" = . ]; then
     #   special case for bootstrapping without a
     #   complete Java infrastructure installed, so
     #   short-circuit to GCC/GCJ's gij(1) directly
