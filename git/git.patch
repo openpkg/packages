@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24 +0100
-+++ cogito-0.18.2/Makefile	2007-05-20 20:04:34 +0200
++++ cogito-0.18.2/Makefile	2007-09-02 20:09:56 +0200
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -12,26 +12,26 @@ Index: cogito-0.18.2/Makefile
  
  INSTALL?=install
  
-Index: git-1.5.2.5/Makefile
---- git-1.5.2.5/Makefile.orig	2007-05-20 10:40:55 +0200
-+++ git-1.5.2.5/Makefile	2007-05-20 20:05:06 +0200
+Index: git-1.5.3/Makefile
+--- git-1.5.3/Makefile.orig	2007-09-02 07:57:44 +0200
++++ git-1.5.3/Makefile	2007-09-02 20:17:30 +0200
 @@ -145,7 +145,7 @@
  bindir = $(prefix)/bin
  gitexecdir = $(bindir)
- sharedir = $(prefix)/share/
--template_dir = $(sharedir)/git-core/templates/
-+template_dir = $(sharedir)/git/core/templates/
+ sharedir = $(prefix)/share
+-template_dir = $(sharedir)/git-core/templates
++template_dir = $(sharedir)/git/core/templates
  ifeq ($(prefix),/usr)
  sysconfdir = /etc
  else
-@@ -510,10 +510,10 @@
+@@ -507,10 +507,10 @@
  ifndef NO_CURL
  	ifdef CURLDIR
- 		# Try "-Wl,-rpath=$(CURLDIR)/lib" in such a case.
+ 		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
 -		BASIC_CFLAGS += -I$(CURLDIR)/include
--		CURL_LIBCURL = -L$(CURLDIR)/lib $(CC_LD_DYNPATH)$(CURLDIR)/lib -lcurl
-+		BASIC_CFLAGS += `$(CURLDIR)/bin/curl-config --cflags`
-+		CURL_LIBCURL = `$(CURLDIR)/bin/curl-config --libs`
+-		CURL_LIBCURL = -L$(CURLDIR)/$(lib) $(CC_LD_DYNPATH)$(CURLDIR)/$(lib) -lcurl
++ 		BASIC_CFLAGS += `$(CURLDIR)/bin/curl-config --cflags`
++ 		CURL_LIBCURL = `$(CURLDIR)/bin/curl-config --libs`
  	else
 -		CURL_LIBCURL = -lcurl
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
@@ -40,7 +40,7 @@ Index: git-1.5.2.5/Makefile
  	curl_check := $(shell (echo 070908; curl-config --vernum) | sort -r | sed -ne 2p)
 Index: stgit-0.13/setup.py
 --- stgit-0.13/setup.py.orig	2007-02-13 23:27:01 +0100
-+++ stgit-0.13/setup.py	2007-05-20 20:04:34 +0200
++++ stgit-0.13/setup.py	2007-09-02 20:09:56 +0200
 @@ -15,10 +15,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -58,7 +58,7 @@ Index: stgit-0.13/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.13/stg
 --- stgit-0.13/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.13/stg	2007-05-20 20:04:34 +0200
++++ stgit-0.13/stg	2007-09-02 20:09:56 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
