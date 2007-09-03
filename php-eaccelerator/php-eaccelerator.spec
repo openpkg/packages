@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.9.5.1
-Release:      20070731
+Version:      0.9.5.2
+Release:      20070903
 
 #   package options
 %option       with_apache  yes
