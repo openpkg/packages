@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_external 1.0.6
-%define       V_internal b2876.g2876
+%define       V_external 1.0.7
+%define       V_internal b2910.g2911
 
 #   package information
 Name:         vortex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20070810
+Release:      20070903
 
 #   package options
 %option       with_ssl     yes
@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  axl >= 0.4.5, glib2, readline
-PreReq:       axl >= 0.4.5, glib2, readline
+BuildPreReq:  axl >= 0.4.8, glib2, readline
+PreReq:       axl >= 0.4.8, glib2, readline
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
