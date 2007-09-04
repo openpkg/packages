@@ -84,7 +84,7 @@
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.2.0
 %define       V_net_openid_consumer                   0.14
-%define       V_net_openid_server                     0.11
+%define       V_net_openid_server                     0.12
 
 #   package information
 Name:         perl-www
@@ -97,7 +97,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070826
+Release:      20070904
 
 #   package options
 %option       with_curl  no
