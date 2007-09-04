@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major  1.6
-%define       V_minor  0.0
+%define       V_major  2.0.0
+%define       V_minor  b1
 
 #   package information
 Name:         socat
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070607
+Release:      20070904
 
 #   package options
 %option       with_readline yes
 %option       with_ssl      yes
 
 #   list of sources
-Source0:      http://www.dest-unreach.org/socat/download/socat-%{version}.tar.bz2
+Source0:      http://www.dest-unreach.org/socat/download/socat-%{V_major}-%{V_minor}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,12 +73,11 @@ AutoReqProv:  no
     prog socat = {
         version   = %{version}
         url       = http://www.dest-unreach.org/socat/download/
-        regex     = socat-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.bz2
+        regex     = socat-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
-    chmod a+x install-sh
+    %setup -q -n socat-%{V_major}-%{V_minor}
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
@@ -104,12 +103,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
