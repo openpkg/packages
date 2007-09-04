@@ -96,3 +96,24 @@ Index: src/xheader.c
  static bool xheader_protected_pattern_p (char const *pattern);
  static bool xheader_protected_keyword_p (char const *keyword);
  static void xheader_set_single_keyword (char *) __attribute__ ((noreturn));
+
+-----------------------------------------------------------------------------
+
+Security Fix (CVE-2007-4131)
+
+Index: src/names.c
+--- src/names.c.orig
++++ src/names.c
+@@ -1012,11 +1012,10 @@
+       if (p[0] == '.' && p[1] == '.' && (ISSLASH (p[2]) || !p[2]))
+ 	return 1;
+ 
+-      do
++      while (! ISSLASH (*p))
+ 	{
+ 	  if (! *p++)
+ 	    return 0;
+ 	}
+-      while (! ISSLASH (*p));
+     }
+ }

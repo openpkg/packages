@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Archiver
 License:      GPL
 Version:      1.18
-Release:      20070630
+Release:      20070904
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
