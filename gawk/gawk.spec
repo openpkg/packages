@@ -33,10 +33,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.1.5
-Release:      20061013
+Release:      20070904
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
+Patch0:       gawk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ Conflicts:    awk
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
