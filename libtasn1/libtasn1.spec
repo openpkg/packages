@@ -25,7 +25,7 @@
 #   package information
 Name:         libtasn1
 Summary:      ASN.1 Encoding/Decoding Library
-URL:          http://josefsson.org/gnutls/releases/libtasn1/
+URL:          http://josefsson.org/libtasn1/
 Vendor:       Fabio Fiorina, Simon Josefsson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      1.1
-Release:      20070901
+Release:      20070904
 
 #   list of sources
 Source0:      http://josefsson.org/gnutls/releases/libtasn1/libtasn1-%{version}.tar.gz
