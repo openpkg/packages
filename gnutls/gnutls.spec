@@ -32,14 +32,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      GPL
-Version:      1.6.3
-Release:      20070720
+Version:      2.0.0
+Release:      20070904
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.gnutls.org/pub/crypto/gnutls/gnutls-%{version}.tar.bz2
+Source0:      ftp://ftp.gnutls.org/pub/gnutls/gnutls-%{version}.tar.bz2
 Patch0:       gnutls.patch
 
 #   build information
@@ -51,8 +51,8 @@ BuildPreReq:  gcc
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-BuildPreReq:  gcrypt >= 1.2.2, opencdk >= 0.5.5, libtasn1 >= 0.3.4, lzo, zlib, getopt
-PreReq:       gcrypt >= 1.2.2, opencdk >= 0.5.5, libtasn1 >= 0.3.4, lzo, zlib, getopt
+BuildPreReq:  gcrypt >= 1.2.4, opencdk >= 0.6.4, libtasn1 >= 1.1, lzo, zlib, getopt
+PreReq:       gcrypt >= 1.2.4, opencdk >= 0.6.4, libtasn1 >= 1.1, lzo, zlib, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnutls.org/pub/crypto/gnutls/
+        url       = ftp://ftp.gnutls.org/pub/gnutls/
         regex     = gnutls-(__VER__)\.tar\.bz2
     }
 
@@ -104,6 +104,7 @@ AutoReqProv:  no
         --disable-cxx \
 %endif
         --without-included-lzo \
+        --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
