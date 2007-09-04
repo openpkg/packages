@@ -96,14 +96,16 @@ AutoReqProv:  no
         --infodir=%{l_prefix}/info \
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-libopencdk-prefix=%{l_prefix} \
+        --with-libtasn1-prefix=%{l_prefix} \
+        --with-libz-prefix=%{l_prefix} \
         --with-zlib \
         --with-lzo \
+        --without-included-lzo \
 %if "%{with_cxx}" == "yes"
         --enable-cxx \
 %else
         --disable-cxx \
 %endif
-        --without-included-lzo \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
