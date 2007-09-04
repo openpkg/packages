@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.4.2
+%define       V_sqlite   3.5.0
 %define       V_odbc     0.75
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070824
+Release:      20070904
 
 #   package options
 %option       with_utf8            no
