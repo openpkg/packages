@@ -25,19 +25,18 @@
 #   package information
 Name:         opencdk
 Summary:      OpenPGP Library
-URL:          ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/opencdk/
+URL:          ftp://ftp.gnutls.org/pub/gnutls/opencdk/
 Vendor:       Timo Schulz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      0.5.13
-Release:      20070505
+Version:      0.6.4
+Release:      20070904
 
 #   list of sources
-Source0:      ftp://ftp.gnupg.org/gcrypt/alpha/gnutls/opencdk/opencdk-%{version}.tar.gz
-Patch0:       opencdk.patch
+Source0:      ftp://ftp.gnutls.org/pub/gnutls/opencdk/opencdk-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,10 +58,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst \
-        -e 's;<malloc\.h>;<stdlib.h>;g' \
-        src/*.c
 
 %build
     defs=""
