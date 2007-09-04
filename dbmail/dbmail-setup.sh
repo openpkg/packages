@@ -1,4 +1,4 @@
-#!/bin/sh
+#!@l_bash@
 ##
 ##  dbmail-setup.sh -- DBMail RDBMS Setup Utility
 ##
@@ -33,7 +33,7 @@ elif [ ".$db_type" = .mysql ]; then
               sed -e 's;^password[^=]*= *;;' -e 's; *$;;'`
 elif [ ".$db_type" = .pgsql ]; then
     db_suser="postgresql"
-    db_spass="" # has to be interactive
+    read -s -p "Password for PostgreSQL user \"$db_suser\": " db_spass
 fi
 
 #   dispatch operation
@@ -63,7 +63,7 @@ case "$cmd" in
             ( echo "CREATE ROLE $db_user LOGIN ENCRYPTED PASSWORD '$db_pass' NOCREATEDB NOCREATEUSER;"
               echo "CREATE TABLESPACE $db_name OWNER $db_user LOCATION '$db_dir';"
               echo "CREATE DATABASE $db_name OWNER $db_user TABLESPACE $db_name;"
-            ) | @l_prefix@/bin/psql -q -W -U "$db_suser" -d template1 -f-
+            ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d template1 -f-
             PGPASSWORD="$db_pass" @l_prefix@/bin/psql -q -U "$db_user" -d "$db_name" -f- <$db_script
         fi
         ;;
@@ -78,7 +78,7 @@ case "$cmd" in
             ( echo "DROP DATABASE $db_name;"
               echo "DROP TABLESPACE $db_name;"
               echo "DROP ROLE $db_user;"
-            ) | @l_prefix@/bin/psql -q -W -U "$db_suser" -d template1 -f-
+            ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d template1 -f-
         fi
         ;;
 esac

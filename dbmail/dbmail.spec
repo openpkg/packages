@@ -206,6 +206,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         $db_script $RPM_BUILD_ROOT%{l_prefix}/share/dbmail/dbmail-setup.sql
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@l_bash@;%{l_bash};g" \
         -e "s;@db_type@;$db_type;g" \
         %{SOURCE dbmail-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/dbmail-setup
 
