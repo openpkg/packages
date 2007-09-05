@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      1.2.5
-Release:      20070720
+Version:      1.2.6
+Release:      20070905
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
@@ -71,7 +71,7 @@ AutoReqProv:  no
         doc/pdnsd.{conf.5,8}.in
 
 %build
-    export CC="%{l_cc}"
+    export CC="%{l_cc} -pthread"
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
