@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}%{V_pl}
-Release:      20070904
+Release:      20070905
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
@@ -68,7 +68,7 @@ AutoReqProv:  no
     prog elm:patches = {
         version   = %{V_base}ME+PL%{V_me}%{V_pl}
         url       = http://www.elmme-mailer.org/elm-2.4ME+.html
-        regex     = elm-(2.4ME\+PL1\d+[a-z])\.patch\.gz
+        regex     = elm-(2.4ME\+PL1\d+[a-z]?)\.patch\.gz
     }
 
 %prep
