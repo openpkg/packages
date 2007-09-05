@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      3.7.6
-Release:      20070530
+Version:      3.7.7
+Release:      20070905
 
 #   list of sources
 Source0:      http://files6.rarlab.com/rar/unrarsrc-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       unrar.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
