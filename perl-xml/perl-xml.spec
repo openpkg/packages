@@ -35,6 +35,7 @@
 %define       V_html_email_obfuscate    1.00
 %define       V_html_prototype          1.48
 %define       V_html_prototype_useful   0.05
+%define       V_html_selector_xpath     0.02
 %define       V_css                     1.07
 %define       V_css_tiny                1.14
 %define       V_xml_dom                 1.44
@@ -94,7 +95,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070817
+Release:      20070905
 
 #   package options
 %option       with_libxml            no
@@ -171,6 +172,7 @@ Source54:     http://www.cpan.org/modules/by-module/XML/XML-Atom-Syndication-%{V
 Source55:     http://www.cpan.org/modules/by-module/XML/XML-RSS-FromAtom-%{V_xml_rss_fromatom}.tar.gz
 Source56:     http://www.cpan.org/modules/by-module/XML/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
 Source57:     http://www.cpan.org/modules/by-module/XML/XML-Sablotron-%{V_xml_sablotron}.tar.gz
+Source58:     http://www.cpan.org/modules/by-module/HTML/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -259,6 +261,7 @@ AutoReqProv:  no
     - HTML::Email::Obfuscate (%{V_html_email_obfuscate})
     - HTML::Prototype (%{V_html_prototype})
     - HTML::Prototype::Useful (%{V_html_prototype_useful})
+    - HTML::Selector::XPath (%{V_html_selector_xpath})
     - CSS (%{V_css})
     - CSS::Tiny (%{V_css_tiny})
     - SVG (%{V_svg})
@@ -519,6 +522,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/XML/
         regex     = XML-SimpleObject-LibXML-(__VER__)\.tar\.gz
     }
+    prog perl-xml:HTML-Selector-XPath = {
+        version   = %{V_html_selector_xpath}
+        url       = http://www.cpan.org/modules/by-module/HTML/
+        regex     = HTML-Selector-XPath-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -579,6 +587,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 55
     %setup -q -T -D -a 56
     %setup -q -T -D -a 57
+    %setup -q -T -D -a 58
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
     chmod u+w HTML-Prototype-Useful-*/Makefile.PL*
@@ -667,6 +676,7 @@ AutoReqProv:  no
           --args "LIBS='`%{l_prefix}/bin/sablot-config --libs` -lstdc++'" \
           configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
