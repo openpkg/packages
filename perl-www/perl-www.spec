@@ -81,10 +81,13 @@
 %define       V_http_proxy                            0.20
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
+%define       V_http_response_encoding                0.05
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.2.0
 %define       V_net_openid_consumer                   0.14
 %define       V_net_openid_server                     0.12
+%define       V_www_scraper                           3.05
+%define       V_web_scraper                           0.13
 
 #   package information
 Name:         perl-www
@@ -97,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070904
+Release:      20070905
 
 #   package options
 %option       with_curl  no
@@ -164,6 +167,9 @@ Source57:     http://www.cpan.org/modules/by-module/Net/Net-OpenID-Server-%{V_ne
 Source58:     http://www.cpan.org/modules/by-module/CGI/CGI-Session-Submitted-%{V_cgi_session_submitted}.tar.gz
 Source59:     http://www.cpan.org/modules/by-module/CGI/CGI-PathRequest-%{V_cgi_pathrequest}.tar.gz
 Source60:     http://www.cpan.org/modules/by-module/WWW/WWW-Curl-%{V_www_curl}.tar.gz
+Source61:     http://www.cpan.org/modules/by-module/HTTP/HTTP-Response-Encoding-%{V_http_response_encoding}.tar.gz
+Source62:     http://www.cpan.org/modules/by-module/WWW/Scraper-%{V_www_scraper}.tar.gz
+Source63:     http://www.cpan.org/modules/by-module/Web/Web-Scraper-%{V_web_scraper}.tar.gz
 Patch0:       perl-www.patch
 
 #   build information
@@ -171,8 +177,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp
-PreReq:       perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp
+BuildPreReq:  perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp, perl-sys, perl-ds
+PreReq:       perl-crypto, perl-ssl, perl-mail, perl-xml, perl-net, perl-time, perl-util, perl-module, perl-comp, perl-sys, perl-ds
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl
 PreReq:       curl
@@ -233,10 +239,13 @@ AutoReqProv:  no
     - HTTP::Proxy (%{V_http_proxy})
     - HTTP::Recorder (%{V_http_recorder})
     - HTTP::Request::Params (%{V_http_request_params})
+    - HTTP::Response::Encoding (%{V_http_response_encoding})
     - WDDX (%{V_wddx})
     - Embperl (%{V_embperl})
     - Net::OpenID::Consumer (%{V_net_openid_consumer})
     - Net::OpenID::Server (%{V_net_openid_server})
+    - WWW::Scraper (%{V_www_scraper})
+    - Web::Scraper (%{V_web_scraper})
 
 %track
     prog perl-www:CGI-Application = {
@@ -516,6 +525,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/HTTP/
         regex     = HTTP-Request-Params-(__VER__)\.tar\.gz
     }
+    prog perl-www:HTTP-Response-Encoding = {
+        version   = %{V_http_response_encoding}
+        url       = http://www.cpan.org/modules/by-module/HTTP/
+        regex     = HTTP-Response-Encoding-(__VER__)\.tar\.gz
+    }
     prog perl-www:WDDX = {
         version   = %{V_wddx}
         url       = http://www.cpan.org/modules/by-module/WDDX/
@@ -545,6 +559,16 @@ AutoReqProv:  no
         version   = %{V_net_openid_server}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-OpenID-Server-(__VER__)\.tar\.gz
+    }
+    prog perl-www:WWW-Scraper = {
+        version   = %{V_www_scraper}
+        url       = http://www.cpan.org/modules/by-module/WWW/
+        regex     = Scraper-(__VER__)\.tar\.gz
+    }
+    prog perl-www:Web-Scraper = {
+        version   = %{V_web_scraper}
+        url       = http://www.cpan.org/modules/by-module/Web/
+        regex     = Web-Scraper-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -615,6 +639,9 @@ AutoReqProv:  no
 %if "%{with_curl}" == "yes"
     %setup -q -T -D -a 60
 %endif
+    %setup -q -T -D -a 61
+    %setup -q -T -D -a 62
+    %setup -q -T -D -a 63
     %patch -p0
 
 %build
@@ -685,6 +712,9 @@ AutoReqProv:  no
 %if "%{with_curl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE61} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE62} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
 
     #   cleanup installation
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin

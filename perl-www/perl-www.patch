@@ -1,6 +1,6 @@
 Index: Embperl-2.2.0/Makefile.PL
 --- Embperl-2.2.0/Makefile.PL.orig	2005-10-26 08:44:21 +0200
-+++ Embperl-2.2.0/Makefile.PL	2006-08-18 13:51:54 +0200
++++ Embperl-2.2.0/Makefile.PL	2007-09-05 11:30:49 +0200
 @@ -621,7 +621,7 @@
  $base = $ENV{'ProgramFiles'} if ($win32) ;
  
@@ -21,7 +21,7 @@ Index: Embperl-2.2.0/Makefile.PL
      'dist'         => { COMPRESS => 'gzip', SUFFIX => 'gz'},
 Index: Embperl-2.2.0/driver/epxalan.MAKEPL
 --- Embperl-2.2.0/driver/epxalan.MAKEPL.orig	2005-10-26 00:16:36 +0200
-+++ Embperl-2.2.0/driver/epxalan.MAKEPL	2006-08-18 13:51:33 +0200
++++ Embperl-2.2.0/driver/epxalan.MAKEPL	2007-09-05 11:30:49 +0200
 @@ -8,7 +8,7 @@
  
  if (!$win32)
@@ -31,3 +31,15 @@ Index: Embperl-2.2.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
+Index: Web-Scraper-0.13/Makefile.PL
+--- Web-Scraper-0.13/Makefile.PL.orig	2007-08-30 21:26:56 +0200
++++ Web-Scraper-0.13/Makefile.PL	2007-09-05 11:31:08 +0200
+@@ -9,7 +9,7 @@
+ requires 'LWP::UserAgent';
+ requires 'HTTP::Response::Encoding';
+ requires 'URI';
+-requires 'YAML';
++#requires 'YAML';
+ 
+ build_requires 'Test::More';
+ install_script 'bin/scraper';
