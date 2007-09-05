@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      3.1.2
-Release:      20070714
+Release:      20070905
 
 #   list of sources
 Source0:      http://www.splint.org/downloads/splint-%{version}.src.tgz
