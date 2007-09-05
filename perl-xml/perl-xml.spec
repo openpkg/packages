@@ -30,6 +30,8 @@
 %define       V_html_tagreader          1.08
 %define       V_html_tagset             3.10
 %define       V_html_tree               3.23
+%define       V_html_treebuilder_xpath  0.08
+%define       V_html_treebuilder_select 0.111
 %define       V_html_template           2.9
 %define       V_html_template_extension 0.26
 %define       V_html_email_obfuscate    1.00
@@ -173,6 +175,8 @@ Source55:     http://www.cpan.org/modules/by-module/XML/XML-RSS-FromAtom-%{V_xml
 Source56:     http://www.cpan.org/modules/by-module/XML/XML-SimpleObject-LibXML-%{V_xml_simpleobject_libxml}.tar.gz
 Source57:     http://www.cpan.org/modules/by-module/XML/XML-Sablotron-%{V_xml_sablotron}.tar.gz
 Source58:     http://www.cpan.org/modules/by-module/HTML/HTML-Selector-XPath-%{V_html_selector_xpath}.tar.gz
+Source59:     http://www.cpan.org/modules/by-module/HTML/HTML-TreeBuilder-XPath-%{V_html_treebuilder_xpath}.tar.gz
+Source60:     http://www.cpan.org/modules/by-module/HTML/HTML-TreeBuilder-Select-%{V_html_treebuilder_select}.tar.gz
 Patch0:       perl-xml.patch
 
 #   build information
@@ -262,6 +266,8 @@ AutoReqProv:  no
     - HTML::Prototype (%{V_html_prototype})
     - HTML::Prototype::Useful (%{V_html_prototype_useful})
     - HTML::Selector::XPath (%{V_html_selector_xpath})
+    - HTML::TreeBuilder::XPath (%{V_html_treebuilder_xpath})
+    - HTML::TreeBuilder::Select (%{V_html_treebuilder_select})
     - CSS (%{V_css})
     - CSS::Tiny (%{V_css_tiny})
     - SVG (%{V_svg})
@@ -527,6 +533,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/HTML/
         regex     = HTML-Selector-XPath-(__VER__)\.tar\.gz
     }
+    prog perl-xml:HTML-TreeBuilder-XPath = {
+        version   = %{V_html_treebuilder_xpath}
+        url       = http://www.cpan.org/modules/by-module/HTML/
+        regex     = HTML-TreeBuilder-XPath-(__VER__)\.tar\.gz
+    }
+    prog perl-xml:HTML-TreeBuilder-Select = {
+        version   = %{V_html_treebuilder_select}
+        url       = http://www.cpan.org/modules/by-module/HTML/
+        regex     = HTML-TreeBuilder-Select-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -588,6 +604,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 56
     %setup -q -T -D -a 57
     %setup -q -T -D -a 58
+    %setup -q -T -D -a 59
+    %setup -q -T -D -a 60
     %patch -p0
     rm -f HTML-Prototype*/Build.PL
     chmod u+w HTML-Prototype-Useful-*/Makefile.PL*
@@ -677,6 +695,8 @@ AutoReqProv:  no
           configure build install
 %endif
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE58} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE59} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE60} configure build install
 
     #   pre-activate the XML::SAX parsers
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
