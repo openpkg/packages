@@ -1,0 +1,54 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.sge -- Run-Commands
+##
+
+%config
+    sge_enable="$openpkg_rc_def"
+    sge_log_prolog="true"
+    sge_log_epilog="true"
+    sge_log_numfiles="10"
+    sge_log_minsize="1M"
+    sge_log_complevel="9"
+
+%common
+    sge_pidfile="@l_prefix@/var/sge/FIXME"
+    sge_signal () {
+        [ -f $sge_pidfile ] && kill -$1 `cat $sge_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    sge_usable="unknown"
+    sge_active="no"
+    rcService sge enable yes && \
+        sge_signal 0 && sge_active="yes"
+    echo "sge_enable=\"$sge_enable\""
+    echo "sge_usable=\"$sge_usable\""
+    echo "sge_active=\"$sge_active\""
+
+%start -u @l_rusr@
+    rcService sge enable yes || exit 0
+    rcService sge active yes && exit 0
+    #   FIXME: run sgemaster?
+
+%stop -u @l_rusr@
+    rcService sge enable yes || exit 0
+    rcService sge active no  && exit 0
+    sge_signal TERM
+    sleep 2
+    rm -f $sge_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService sge enable yes || exit 0
+    rcService sge active no  && exit 0
+    rc sge stop start
+
+%daily -u @l_rusr@
+    rcService sge enable yes || exit 0
+    shtool rotate -f \
+        -n $sge_log_numfiles -s $sge_log_minsize -d \
+        -z $sge_log_complevel -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$sge_log_prolog" \
+        -E "$sge_log_epilog; rc sge restart" \
+        $POP_logfile
+
