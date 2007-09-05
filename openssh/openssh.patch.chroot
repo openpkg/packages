@@ -1,7 +1,7 @@
 Index: scp.c
---- scp.c.orig	2007-02-19 12:14:11 +0100
-+++ scp.c	2007-03-10 09:31:17 +0100
-@@ -128,6 +128,11 @@
+--- scp.c.orig	2007-08-08 06:29:58 +0200
++++ scp.c	2007-09-05 08:41:00 +0200
+@@ -131,6 +131,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
  
@@ -13,7 +13,7 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -310,7 +315,11 @@
+@@ -313,7 +318,11 @@
  	addargs(&args, "-oClearAllForwardings yes");
  
  	fflag = tflag = 0;
@@ -25,7 +25,7 @@ Index: scp.c
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -371,6 +380,11 @@
+@@ -374,6 +383,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -386,6 +400,19 @@
+@@ -389,6 +403,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,8 +58,8 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2007-02-19 12:10:25 +0100
-+++ session.c	2007-03-10 09:31:17 +0100
+--- session.c.orig	2007-08-16 15:28:04 +0200
++++ session.c	2007-09-05 08:41:00 +0200
 @@ -1337,6 +1337,26 @@
  			exit(1);
  		}
@@ -88,9 +88,9 @@ Index: session.c
  		if (options.gss_authentication) {
  			temporarily_use_uid(pw);
 Index: sftp-server.c
---- sftp-server.c.orig	2007-01-05 06:31:03 +0100
-+++ sftp-server.c	2007-03-10 09:31:17 +0100
-@@ -1270,6 +1270,38 @@
+--- sftp-server.c.orig	2007-05-20 07:09:05 +0200
++++ sftp-server.c	2007-09-05 08:41:00 +0200
+@@ -1273,6 +1273,38 @@
  
  	handle_init();
  

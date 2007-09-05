@@ -22,8 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: with_hpn=yes still broken after upgrade
+
 #   package versions
-%define       V_base        4.6
+%define       V_base        4.7
 %define       V_portable    p1
 %define       V_watchdog    4.4p1
 %define       V_ldap_base   4.6p1
@@ -42,7 +44,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070830
+Release:      20070905
 
 #   package options
 %option       with_fsl          yes

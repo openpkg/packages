@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2006-09-01 07:38:36 +0200
-+++ auth1.c	2007-03-10 09:30:55 +0100
++++ auth1.c	2007-09-05 08:40:36 +0200
 @@ -39,6 +39,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2007-03-01 11:31:29 +0100
-+++ auth2.c	2007-03-10 09:30:55 +0100
+--- auth2.c.orig	2007-05-20 06:58:41 +0200
++++ auth2.c	2007-09-05 08:40:36 +0200
 @@ -44,6 +44,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,8 +99,8 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2007-03-01 11:31:29 +0100
-+++ servconf.c	2007-03-10 09:30:55 +0100
+--- servconf.c.orig	2007-05-20 07:03:16 +0200
++++ servconf.c	2007-09-05 08:40:36 +0200
 @@ -122,6 +122,9 @@
  	options->permit_tun = -1;
  	options->num_permitted_opens = -1;
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1261,6 +1270,26 @@
+@@ -1260,6 +1269,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -160,7 +160,7 @@ Index: servconf.c
  		    filename, linenum, arg);
 Index: servconf.h
 --- servconf.h.orig	2007-02-19 12:25:38 +0100
-+++ servconf.h	2007-03-10 09:30:55 +0100
++++ servconf.h	2007-09-05 08:40:36 +0200
 @@ -141,6 +141,14 @@
  	int	permit_tun;
  
@@ -177,8 +177,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2007-03-06 11:21:18 +0100
-+++ sshd_config.5	2007-03-10 09:30:55 +0100
+--- sshd_config.5.orig	2007-06-11 06:07:13 +0200
++++ sshd_config.5	2007-09-05 08:40:36 +0200
 @@ -95,6 +95,15 @@
  (use IPv6 only).
  The default is

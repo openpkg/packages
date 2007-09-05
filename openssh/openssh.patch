@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-10-23 23:44:47 +0200
-+++ Makefile.in	2007-03-10 09:30:35 +0100
-@@ -234,7 +234,7 @@
+--- Makefile.in.orig	2007-06-11 06:01:42 +0200
++++ Makefile.in	2007-09-05 08:39:34 +0200
+@@ -231,7 +231,7 @@
  	-rm -rf autom4te.cache
  	(cd scard && $(MAKE) -f Makefile.in distprep)
  
@@ -12,7 +12,7 @@ Index: Makefile.in
  
 Index: auth-pam.h
 --- auth-pam.h.orig	2004-09-11 14:17:26 +0200
-+++ auth-pam.h	2007-03-10 09:30:35 +0100
++++ auth-pam.h	2007-09-05 08:39:34 +0200
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -23,45 +23,11 @@ Index: auth-pam.h
  
  void start_pam(Authctxt *);
 Index: version.h
---- version.h.orig	2007-03-06 11:21:37 +0100
-+++ version.h	2007-03-10 09:30:35 +0100
+--- version.h.orig	2007-08-15 11:14:52 +0200
++++ version.h	2007-09-05 08:39:34 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_4.6"
+ #define SSH_VERSION	"OpenSSH_4.7"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"
-
------------------------------------------------------------------------------
-
-Bugfix (backported from OpenBSD):
-Move C/R -> kbdint special case to after the defaults have been loaded,
-which makes "ChallengeResponse" default to yes again. This was broken by
-the "Match" changes and not fixed properly subsequently.
-
-Index: servconf.c
---- servconf.c.orig	2007-08-30 11:50:17 -0300
-+++ servconf.c	2007-08-30 11:50:38 -0300
-@@ -1387,8 +1387,4 @@
- 	if (bad_options > 0)
- 		fatal("%s: terminating, %d bad configuration options",
- 		    filename, bad_options);
--
--	/* challenge-response is implemented via keyboard interactive */
--	if (options->challenge_response_authentication == 1)
--		options->kbd_interactive_authentication = 1;
- }
-Index: sshd.c
---- sshd.c.orig	2007-08-30 11:50:30 -0300
-+++ sshd.c	2007-08-30 11:51:42 -0300
-@@ -1421,6 +1421,10 @@
- 	/* Fill in default values for those options not explicitly set. */
- 	fill_default_server_options(&options);
- 
-+	/* challenge-response is implemented via keyboard interactive */
-+	if (options.challenge_response_authentication)
-+		options.kbd_interactive_authentication = 1;
-+
- 	/* set default channel AF */
- 	channel_set_af(options.address_family);
- 
