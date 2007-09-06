@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      1.3snap20070416
-Release:      20070626
+Release:      20070906
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/punbb/punbb-%{version}.tar.gz
@@ -54,6 +54,7 @@ PreReq:       apache::with_mod_php_zlib = yes
 PreReq:       apache::with_mod_php_pcre = yes
 PreReq:       apache::with_mod_php_xml = yes
 PreReq:       pcre, pcre::with_utf8 = yes
+PreReq:       postgresql >= 8.2.4-20070906
 AutoReq:      no
 AutoReqProv:  no
 
