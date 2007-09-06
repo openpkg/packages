@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.3snap20070416
+Version:      1.3snap20070906
 Release:      20070906
 
 #   list of sources
