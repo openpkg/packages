@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070905
+Release:      20070906
 
 #   package options
 %option       with_server       yes
@@ -73,6 +73,7 @@ Source6:      http://pgfoundry.org/frs/download.php/%{V_pgcluster_dir}/pgcluster
 Source7:      http://pgfoundry.org/frs/download.php/%{V_mysqlcompat_dir}/mysqlcompat-%{V_mysqlcompat}.tar.gz
 Source8:      rc.postgresql
 Source9:      pg_migrate
+Source10:     pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
@@ -445,19 +446,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/postgresql/run
 
-    #   install migration utility
-%if "%{with_compat}" == "yes"
-    l_pguser="postgres"
-    l_pgpass="postgres"
-%else
-    l_pguser="postgresql"
-    l_pgpass="postgresql"
-%endif
+    #   install addon utilities
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e "s;@l_pguser@;${l_pguser};g" \
-        -e "s;@l_pgpass@;${l_pgpass};g" \
-        %{SOURCE pg_migrate} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{SOURCE pg_migrate} $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@l_bash@;%{l_bash};g" \
+        %{SOURCE pg_passwd} $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install C++ bindings (both old and new one)
 %if "%{with_cxx}" == "yes"
@@ -543,13 +537,10 @@ AutoReqProv:  no
         -e 's;^# *\(autovacuum_naptime *=\) *[^#]*\(#.*\);\1 1h \2;' \
         $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/postgresql.conf.sample
 
-    #   adjust default configuration for local access policy
-    ( echo ""
-      echo "#   OpenPKG PostgreSQL default access policy"
-      echo "local all all                           md5"
-      echo "host  all all 127.0.0.1 255.255.255.255 md5"
-      echo ""
-    ) >>$RPM_BUILD_ROOT%{l_prefix}/share/postgresql/pg_hba.conf.sample
+    #   adjust default configuration for authentication also on local host
+    %{l_shtool} subst \
+        -e 's;trust$;md5;' \
+        $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/pg_hba.conf.sample
 
     #   post-adjust pgcluster configuration filenames
 %if "%{with_pgcluster}" == "yes"
@@ -656,25 +647,44 @@ AutoReqProv:  no
         l_pgpass="postgresql"
 %endif
         su - %{l_rusr} -c \
-            "LC_CTYPE=C; export LC_CTYPE; umask 022; \
+            "LC_CTYPE=C; export LC_CTYPE; umask 077; \
             rm -rf $RPM_INSTALL_PREFIX/var/postgresql/db/*; \
-            echo $l_pgpass >$RPM_INSTALL_PREFIX/var/postgresql/run/pw; \
+            echo $l_pgpass >$RPM_INSTALL_PREFIX/var/postgresql/run/pg_initdb.pw; \
             $RPM_INSTALL_PREFIX/bin/pg_initdb \
-                -U $l_pguser --pwfile=$RPM_INSTALL_PREFIX/var/postgresql/run/pw \
-                -D $RPM_INSTALL_PREFIX/var/postgresql/db; \
-            rm -f $RPM_INSTALL_PREFIX/var/postgresql/run/pw" 2>&1 |\
+                --encoding=SQL_ASCII --locale=C --auth=md5 --username=$l_pguser \
+                --pwfile=$RPM_INSTALL_PREFIX/var/postgresql/run/pg_initdb.pw \
+                --pgdata=$RPM_INSTALL_PREFIX/var/postgresql/db; \
+            rm -f $RPM_INSTALL_PREFIX/var/postgresql/run/pg_initdb.pw" 2>&1 | \
         $RPM_INSTALL_PREFIX/lib/openpkg/shtool prop \
             -p "Creating initial PostgreSQL DB in $RPM_INSTALL_PREFIX/var/postgresql/db"
+        if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db/postgresql.conf ]; then
+            echo "ERROR: failed to create initial PostgreSQL database" 1>&2
+            exit 1
+        fi
+        ( umask 077
+          ( echo "##"
+            echo "##  pg_superuser.conf -- PostgreSQL database superuser configuration"
+            echo "##"
+            echo ""
+            echo "superuser_database=\"template1\""
+            echo "superuser_username=\"$l_pguser\""
+            echo "superuser_password=\"$l_pgpass\""
+            echo ""
+          ) >$RPM_INSTALL_PREFIX/var/postgresql/db/pg_superuser.conf
+          chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/postgresql/db/pg_superuser.conf || exit $?
+          chmod 600 $RPM_INSTALL_PREFIX/var/postgresql/db/pg_superuser.conf || exit $?
+        ) || exit $?
 
         #   display information about next steps
         ( echo "An initial PostgreSQL DB was created with the two standard"
           echo "databases 'template0' and 'template1'. The owner of both"
           echo "is the DB user '$l_pguser'. Its initial password is '$l_pgpass'."
+          echo ""
           echo "After starting PostgreSQL with"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "you should immediately change this with the following command:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1 \\"
-          echo "      -c \"ALTER ROLE $l_pguser WITH PASSWORD '<new-password>'\""
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_passwd postgresql template1"
+          echo ""
           echo "Then you usually create a database for a user <user> (assuming that"
           echo "his home directory is /u/<user>) with password <password> under"
           echo "path /u/<user>/rdbms with the commands:"
@@ -682,17 +692,18 @@ AutoReqProv:  no
           echo "    \$ chmod 700 /u/<user>/rdbms"
           echo "    \$ chown %{l_rusr}:%{l_rgrp} /u/<user>/rdbms"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql -U $l_pguser -d template1"
-          echo "    template1=> CREATE ROLE <user> LOGIN"
-          echo "                ENCRYPTED PASSWORD '<password>'"
+          echo "    template1=> CREATE ROLE <user>"
+          echo "                LOGIN ENCRYPTED PASSWORD '<password>'"
           echo "                NOCREATEDB NOCREATEROLE;"
           echo "    template1=> CREATE TABLESPACE <user> OWNER <user>"
           echo "                LOCATION '/u/<user>/rdbms';"
           echo "    template1=> CREATE DATABASE <user> OWNER <user>"
           echo "                TABLESPACE <user>;"
           echo "    \$ echo 'localhost:*:<user>:<user>:<password>' >>/u/<user>/.pgpass"
-          echo "    \$ chmod 600 <user> /u/<user>/.pgpass; chown <user> /u/<user>/.pgpass"
+          echo "    \$ chmod 600 <user> /u/<user>/.pgpass"
+          echo "    \$ chown <user> /u/<user>/.pgpass"
           echo "After this the user <user> will be able to connect to his RDBMS with:"
-          echo "    \$ psql"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/psql"
         ) | %{l_rpmtool} msg -b -t notice
 
         #   optionally link into ODBC

@@ -27,8 +27,17 @@
 l_prefix="@l_prefix@"
 l_rusr="@l_rusr@"
 l_rgrp="@l_rgrp@"
-l_pguser="@l_pguser@"
-l_pgpass="@l_pgpass@"
+
+#   load superuser information
+l_pgdata=""
+l_pguser=""
+l_pgpass=""
+if [ -r @l_prefix@/var/db/postgresql/pg_superuser.conf ]; then
+    eval `. @l_prefix@/var/db/postgresql/pg_superuser.conf; \
+          echo l_pgdata=\"$superuser_database\"; \
+          echo l_pguser=\"$superuser_username\"; \
+          echo l_pgpass=\"$superuser_password\"`
+fi
 
 #   establish sane environment
 LC_CTYPE=C
@@ -178,7 +187,7 @@ case $cmd in
         echo "++ restoring all databases from $l_prefix/var/postgresql/db.dump.sql.bz2"
         $l_prefix/lib/openpkg/bzip2 -c -d \
             $l_prefix/var/postgresql/db.dump.sql.bz2 |\
-                $l_prefix/bin/psql -U $l_pguser -d template1 2>&1 |\
+                $l_prefix/bin/psql -U $l_pguser -d $l_pgdata 2>&1 |\
                     tee $l_prefix/var/postgresql/db.log |\
                         $l_prefix/lib/openpkg/shtool prop \
                             -p "++ restoring data (see $l_prefix/var/postgresql/db.log)"
