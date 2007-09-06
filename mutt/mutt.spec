@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20070905
+Release:      20070906
 
 #   build options
 %option       with_pop       no
@@ -63,6 +63,7 @@ Patch1:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mu
 Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.gz
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
 Patch4:       http://lunar-linux.org/~tchan/mutt/patch-%{V_mutt_patches_sidebar}.txt
+Patch5:       mutt.patch.sidebar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -170,6 +171,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_sidebar}" == "yes"
     %patch -p1 -P 4
+    %patch -p0 -P 5
 %endif
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
