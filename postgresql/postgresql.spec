@@ -657,7 +657,7 @@ AutoReqProv:  no
             rm -f $RPM_INSTALL_PREFIX/var/postgresql/run/pg_initdb.pw" 2>&1 | \
         $RPM_INSTALL_PREFIX/lib/openpkg/shtool prop \
             -p "Creating initial PostgreSQL DB in $RPM_INSTALL_PREFIX/var/postgresql/db"
-        if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db/postgresql.conf ]; then
+        if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db/PG_VERSION ]; then
             echo "ERROR: failed to create initial PostgreSQL database" 1>&2
             exit 1
         fi
