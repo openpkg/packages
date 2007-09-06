@@ -32,8 +32,10 @@ elif [ ".$db_type" = .mysql ]; then
     db_spass=`grep "^password" @l_prefix@/etc/mysql/my.pwd |\
               sed -e 's;^password[^=]*= *;;' -e 's; *$;;'`
 elif [ ".$db_type" = .pgsql ]; then
-    db_suser="postgresql"
-    read -s -p "Password for PostgreSQL user \"$db_suser\": " db_spass
+    db_suser=`grep "^superuser_username" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
+              sed -e 's;^ *superuser_username="\(.*\)".*;\1;'`
+    db_spass=`grep "^superuser_password" @l_prefix@/var/postgresql/db/pg_superuser.conf |\
+              sed -e 's;^ *superuser_password="\(.*\)".*;\1;'`
 fi
 
 #   dispatch operation

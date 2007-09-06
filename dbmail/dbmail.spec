@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}%{V_micro}
-Release:      20070905
+Release:      20070906
 
 #   package options
 %option       with_fsl    yes
@@ -84,8 +84,8 @@ BuildPreReq:  mysql, mysql::with_innobase = yes, zlib
 PreReq:       mysql, mysql::with_innobase = yes, zlib
 %endif
 %if "%{with_pgsql}" == "yes"
-BuildPreReq:  postgresql, openssl
-PreReq:       postgresql, openssl
+BuildPreReq:  postgresql >= 8.2.4-20070906, openssl
+PreReq:       postgresql >= 8.2.4-20070906, openssl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
