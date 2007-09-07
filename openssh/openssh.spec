@@ -22,8 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: with_hpn=yes still broken after upgrade
-
 #   package versions
 %define       V_base        4.7
 %define       V_portable    p1
@@ -31,7 +29,7 @@
 %define       V_ldap_base   4.6p1
 %define       V_ldap_vers   0.3.9
 %define       V_connect     1.96
-%define       V_hpn         4.6p1-hpn12v17
+%define       V_hpn         4.7p1-hpn12v18
 
 #   package information
 Name:         openssh
@@ -44,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070905
+Release:      20070907
 
 #   package options
 %option       with_fsl          yes
