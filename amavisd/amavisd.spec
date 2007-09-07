@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20070627
+Release:      20070907
 
 #   package options
 %option       with_milter no
