@@ -17,7 +17,7 @@
     milter_regex_cfgfile="@l_prefix@/etc/milter-regex/milter-regex.conf"
     milter_regex_pidfile="@l_prefix@/var/milter-regex/milter-regex.pid"
     milter_regex_logfile="@l_prefix@/var/milter-regex/milter-regex.log"
-    milter_regex_socket="@l_prefix@/var/milter-regex/milter-regex.socket"
+    milter_regex_socket="@l_prefix@/var/milter/socket/milter-regex"
     milter_regex_signal () {
         [ -f $milter_regex_pidfile ] && kill -$1 `cat $milter_regex_pidfile`
     }

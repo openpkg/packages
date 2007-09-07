@@ -16,7 +16,7 @@
 %common
     milter_greylist_pidfile="@l_prefix@/var/milter-greylist/milter-greylist.pid"
     milter_greylist_logfile="@l_prefix@/var/milter-greylist/milter-greylist.log"
-    milter_greylist_socket="@l_prefix@/var/milter-greylist/milter-greylist.socket"
+    milter_greylist_socket="@l_prefix@/var/milter/socket/milter-greylist"
     milter_greylist_signal () {
         [ -f $milter_greylist_pidfile ] && kill -$1 `cat $milter_greylist_pidfile`
     }

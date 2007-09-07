@@ -20,7 +20,7 @@
     milter_dkim_tmpdir="@l_prefix@/var/milter-dkim/milter-dkim.tmp"
     milter_dkim_pidfile="@l_prefix@/var/milter-dkim/milter-dkim.pid"
     milter_dkim_logfile="@l_prefix@/var/milter-dkim/milter-dkim.log"
-    milter_dkim_socket="@l_prefix@/var/milter-dkim/milter-dkim.socket"
+    milter_dkim_socket="@l_prefix@/var/milter/socket/milter-dkim"
     milter_dkim_signal () {
         [ -f $milter_dkim_pidfile ] && kill -$1 `cat $milter_dkim_pidfile`
     }

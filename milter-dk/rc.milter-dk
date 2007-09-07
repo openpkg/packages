@@ -17,7 +17,7 @@
     milter_dk_tmpdir="@l_prefix@/var/milter-dk/milter-dk.tmp"
     milter_dk_pidfile="@l_prefix@/var/milter-dk/milter-dk.pid"
     milter_dk_logfile="@l_prefix@/var/milter-dk/milter-dk.log"
-    milter_dk_socket="@l_prefix@/var/milter-dk/milter-dk.socket"
+    milter_dk_socket="@l_prefix@/var/milter/socket/milter-dk"
     milter_dk_signal () {
         [ -f $milter_dk_pidfile ] && kill -$1 `cat $milter_dk_pidfile`
     }
