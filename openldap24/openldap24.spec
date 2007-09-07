@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        LDAP
 License:      GPL
 Version:      2.4.5
-Release:      20070905
+Release:      20070907
 
 #   package options
 %option       with_fsl      yes
@@ -83,7 +83,7 @@ Conflicts:    openldap
     THIS IS AN EXPERIMENTAL VERSION! DO NOT USE FOR PRODUCTION!
 
 %track
-    prog openldap = {
+    prog openldap24 = {
         version   = %{version}
         url       = ftp://ftp.openldap.org/pub/openldap/openldap-test/
         regex     = openldap-(__VER__)beta\.tgz
