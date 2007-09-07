@@ -55,7 +55,7 @@
                   --pidfile=$clamav_pidfile_clamav_milter \
                   --sendmail-cf=/dev/null \
                   $clamav_clamav_milter_flags \
-                  local:@l_prefix@/var/clamav/clamav-milter.socket
+                  local:@l_prefix@/var/milter/socket/clamav-milter
              ) || exit $?
         fi
     done
