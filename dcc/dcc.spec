@@ -53,12 +53,12 @@ AutoReqProv:  no
 
 %description
     The Distributed Checksum Clearinghouse (DCC) is an anti-spam
-    content filter that runs on a variety of operating systems The
+    content filter that runs on a variety of operating systems. The
     DCC can be used by SMTP servers and mail user agents to detect
     and reject or filter spam or unsolicited bulk mail. DCC servers
     exchange or "flood" common checksums. The checksums include values
     that are constant across common variations in bulk messages,
-    including "personalizations." The idea of the DCC is that if mail
+    including "personalizations". The idea of the DCC is that if mail
     recipients could compare the mail they receive, they could recognize
     unsolicited bulk mail. A DCC server totals reports of checksums of
     messages from clients and answers queries about the total counts for
