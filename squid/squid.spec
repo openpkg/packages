@@ -25,7 +25,7 @@
 #   package version
 %define       V_maj  2
 %define       V_min  6
-%define       V_rev  15
+%define       V_rev  16
 
 #   package information
 Name:         squid
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20070901
+Release:      20070907
 
 #   package options
 %option       with_fsl   yes
