@@ -91,7 +91,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
+        CPPFLAGS="%{l_cppflags} -DNOMLOCK" \
         LDFLAGS="%{l_ldflags}" \
         ssss-split
     %{l_prefix}/bin/perl \
