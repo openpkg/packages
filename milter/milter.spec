@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20070404
+Release:      20070907
 
 #   package options
 %option       with_perl  no
@@ -158,6 +158,10 @@ AutoReqProv:  no
     >perl-openpkg-files
 %endif
 
+    #   create parent run-time directory of MILTER application sockets
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/milter
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files`
@@ -166,4 +170,16 @@ AutoReqProv:  no
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   create run-time directory of MILTER application sockets
+    #   (which are required to have particular user/group ownerships
+    #   in order to allow all MTAs to access it under run-time)
+    mkdir $RPM_INSTALL_PREFIX/var/milter/socket 2>/dev/null || true
+    chown %{l_rusr}:%{l_mgrp} $RPM_INSTALL_PREFIX/var/milter/socket
+    chmod 2775 $RPM_INSTALL_PREFIX/var/milter/socket
+
+%preun
+    #   try to remove run-time directory of MILTER application sockets
+    rmdir $RPM_INSTALL_PREFIX/var/milter/socket 2>/dev/null || true
 
