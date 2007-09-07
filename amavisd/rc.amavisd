@@ -17,7 +17,7 @@
     amavisd_cfgfile="@l_prefix@/etc/amavisd/amavisd.conf"
     amavisd_pidfile_amavisd="@l_prefix@/var/amavisd/amavisd.pid"
     amavisd_pidfile_amavis_milter="@l_prefix@/var/amavisd/amavis-milter.pid"
-    amavisd_socket_amavis_milter="@l_prefix@/var/amavisd/amavis-milter.socket"
+    amavisd_socket_amavis_milter="@l_prefix@/var/milter/socket/amavis-milter"
     amavisd_signal () {
         [ -f $amavisd_pidfile_amavisd ] \
             && kill -$1 `cat $amavisd_pidfile_amavisd`

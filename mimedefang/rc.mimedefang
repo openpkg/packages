@@ -8,7 +8,7 @@
     mimedefang_flags="-X"
     mimedefang_filter="@l_prefix@/etc/mimedefang/mimedefang-filter"
     mimedefang_mx_socket="@l_prefix@/var/mimedefang/mimedefang-multiplexor.sock"
-    mimedefang_socket="@l_prefix@/var/mimedefang/mimedefang.sock"
+    mimedefang_socket="@l_prefix@/var/milter/socket/mimedefang"
     mimedefang_mx_embed_perl="yes"
     mimedefang_max_requests="200"
     mimedefang_mx_min="2"

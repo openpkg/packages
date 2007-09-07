@@ -15,7 +15,7 @@
 %common
     milter_sa_pidfile="@l_prefix@/var/milter-sa/milter-sa.pid"
     milter_sa_logfile="@l_prefix@/var/milter-sa/milter-sa.log"
-    milter_sa_socket="@l_prefix@/var/milter-sa/milter-sa.socket"
+    milter_sa_socket="@l_prefix@/var/milter/socket/milter-sa"
     milter_sa_signal () {
         [ -f $milter_sa_pidfile ] && kill -$1 `cat $milter_sa_pidfile`
     }
