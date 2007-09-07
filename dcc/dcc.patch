@@ -1,0 +1,71 @@
+Index: cdcc/Makefile.in
+--- cdcc/Makefile.in.orig	2005-10-12 23:04:19 +0200
++++ cdcc/Makefile.in	2007-09-07 12:48:57 +0200
+@@ -43,7 +43,7 @@
+ 
+ @MAKE_DOT@ifndef NO_SYS_INSTALL
+ # cdcc needs to be SUID to read the server passwords
+-BINMODE	=4$(DCC_MODE)
++BINMODE	=$(DCC_MODE)
+ @MAKE_DOT@endif
+ BINOWN	=$(DCC_SUID)
+ @MAKE_INC2@
+Index: configure
+--- configure.orig	2007-08-25 15:03:47 +0200
++++ configure	2007-09-07 12:48:57 +0200
+@@ -1009,7 +1009,7 @@
+ 	;;
+     FreeBSD)
+ 	PTHREAD_LDFLAGS="$PTHREAD_LDFLAGS -pthread"
+-	PTHREAD_LIBS="$PTHREAD_LIBS -lc_r"
++	PTHREAD_LIBS="$PTHREAD_LIBS"
+ 	;;
+     DragonFly)
+ 	PTHREAD_LDFLAGS="$PTHREAD_LDFLAGS -pthread"
+@@ -2929,6 +2929,13 @@
+     SENDMAIL_EVAL="$SENDMAIL"
+     with_sendmail=yes
+ fi
++if test -n "$SENDMAIL" -a "$SENDMAIL" != "no"; then
++    if test -f $SENDMAIL/include/milter/mfapi.h -a -f $SENDMAIL/lib/libmilter.a; then
++        SENDMAIL_OBJ=$SENDMAIL/lib
++        SENDMAIL_OBJ_EVAL=$SENDMAIL_OBJ
++        SENDMAIL_LIB=$SENDMAIL_OBJ/libmilter.a
++    fi
++fi
+ if test -z "$SENDMAIL"; then
+     # prefer a parallel ../sendmail directory
+     DEPTH=.
+@@ -3468,7 +3475,7 @@
+ 	mancat=man
+ 	MAN8='dcc.8 $(SUBDIR_MAN8)'
+ 	MAN8INST=''
+-	USE_DCCMANINSTALL='# do not use dccmaninstall'
++	USE_DCCMANINSTALL='maninstall:dccmaninstall'
+ 	;;
+     DragonFly)
+ 	# default to /usr/local/man/man8 and use nroff files, possibly
+Index: dccm/dccm.c
+--- dccm/dccm.c.orig	2007-05-12 06:17:26 +0200
++++ dccm/dccm.c	2007-09-07 12:49:38 +0200
+@@ -37,7 +37,7 @@
+  * Rhyolite Software DCC 1.3.59-1.215 $Revision: 1.1 $
+  */
+ 
+-#include "libmilter/mfapi.h"
++#include "milter/mfapi.h"
+ #include "cmn_defs.h"
+ 
+ #undef NEW_MFAPI
+Index: thrlib/cmn.c
+--- thrlib/cmn.c.orig	2007-05-09 01:21:24 +0200
++++ thrlib/cmn.c	2007-09-07 12:48:57 +0200
+@@ -660,7 +660,7 @@
+ 	LOG_CMN_CAPTION(cwp, DCC_LOG_TRN_MSG_CR);
+ 	cwp->log_size = MAX_LOG_SIZE+1;
+ #else
+-	log_write(&wp->cw, buf, buflen);
++	log_write(cwp, buf, buflen);
+ #endif
+ }
+ 
