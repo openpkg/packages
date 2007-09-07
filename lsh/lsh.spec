@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSH
 License:      GPL
-Version:      2.0.3
-Release:      20061013
+Version:      2.0.4
+Release:      20070907
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
@@ -87,6 +87,7 @@ AutoReqProv:  no
     INSTALL="%{l_shtool} install" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lsh \
         --enable-tcp-forward \
         --enable-x11-forward \
