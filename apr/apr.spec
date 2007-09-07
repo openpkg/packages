@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_apr       1.2.9
-%define       V_apr_util  1.2.8
+%define       V_apr       1.2.11
+%define       V_apr_util  1.2.10
 
 #   package information
 Name:         apr
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20070801
+Release:      20070907
 
 #   package options
 %option       with_threads  no
