@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD/CDDL
-Version:      070524
-Release:      20070525
+Version:      070908
+Release:      20070908
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
