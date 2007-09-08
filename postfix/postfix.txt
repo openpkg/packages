@@ -224,7 +224,7 @@ mailbox_command               = @l_prefix@/bin/procmail -a "$EXTENSION"
 #   | @domain      address, address, ...
 #   
 #   Examples:
-#   | example.com                john@example.com
+#   | @example.com               john@example.com
 #   | postmaster@example.com     postmaster
 #   | john@example1.com          john1
 #   | john@example2.com          john2
