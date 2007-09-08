@@ -29,7 +29,7 @@
 #   package version
 %define       V_full         4.3
 %define       V_comp         43
-%define       V_snap         20070831
+%define       V_snap         20070907
 
 #   package information
 Name:         gcc43
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20070901
+Release:      20070908
 
 #   package options
 %option       with_cxx       no
