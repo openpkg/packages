@@ -2,6 +2,7 @@
 2007
 ====
 
+20070909 print entire list of all %NoSource files instead of bailing out on the first missing file encountered
 20070321 upgrade to openpkg-registry 1.1.3 remove legacy code which had the side effect of the REGISTRY_UUID file being touched hourly
 20070718 "diff reduction" to RPM 5 development version (no functional change)
 20070717 fix a very long-standing cruel implementation bug in the platform detection
