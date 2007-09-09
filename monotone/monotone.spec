@@ -33,13 +33,17 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.36
-Release:      20070808
+Release:      20070909
+
+#   package options
+%option       with_rse  no
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.gz
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
 Patch0:       monotone.patch
+Patch1:       monotone.patch.rse
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,6 +76,9 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+%if "%{with_rse}" == "yes"
+    %patch -p0 -P 1
+%endif
 
 %build
     #   configure program
@@ -79,7 +86,11 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+%if "%{with_rse}" == "yes"
+    CPPFLAGS="%{l_cppflags} -DRSE" \
+%else
     CPPFLAGS="%{l_cppflags}" \
+%endif
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
