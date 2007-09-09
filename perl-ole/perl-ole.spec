@@ -34,6 +34,7 @@
 %define       V_spreadsheet_parseexcel_simple  1.04
 %define       V_spreadsheet_basicread          1.10
 %define       V_spreadsheet_convertaa          0.05
+%define       V_spreadsheet_perl               0.08
 
 #   package information
 Name:         perl-ole
@@ -46,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070120
+Release:      20070909
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -59,14 +60,15 @@ Source6:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Pars
 Source7:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ParseExcel-Simple-%{V_spreadsheet_parseexcel_simple}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-BasicRead-%{V_spreadsheet_basicread}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ConvertAA-%{V_spreadsheet_convertaa}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Perl-%{V_spreadsheet_perl}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-parse, perl-util
-PreReq:       perl-parse, perl-util
+BuildPreReq:  perl-parse, perl-util, perl-term, perl-devel, perl-text
+PreReq:       perl-parse, perl-util, perl-term, perl-devel, perl-text
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,6 +84,7 @@ AutoReqProv:  no
     - Spreadsheet::ParseExcel::Simple (%{V_spreadsheet_parseexcel_simple})
     - Spreadsheet::BasicRead (%{V_spreadsheet_basicread})
     - Spreadsheet::ConvertAA (%{V_spreadsheet_convertaa})
+    - Spreadsheet::Perl (%{V_spreadsheet_perl})
 
 %track
     prog perl-ole:OLE-Storage = {
@@ -134,6 +137,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
         regex     = Spreadsheet-ConvertAA-(__VER__)\.tar\.gz
     }
+    prog perl-ole:Spreadsheet-Perl = {
+        version   = %{V_spreadsheet_perl}
+        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        regex     = Spreadsheet-Perl-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -146,6 +154,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
 
 %build
 
@@ -162,6 +171,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
