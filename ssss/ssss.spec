@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      %{V_ssss}
-Release:      20070907
+Release:      20070909
 
 #   list of sources
 Source0:      http://point-at-infinity.org/ssss/ssss-%{V_ssss}.tar.gz

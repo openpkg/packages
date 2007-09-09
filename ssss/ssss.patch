@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2006-01-15 12:10:01 +0100
-+++ Makefile	2007-09-07 19:17:34 +0200
++++ Makefile	2007-09-09 10:11:50 +0200
 @@ -1,8 +1,7 @@
  all: ssss-split ssss-combine ssss.1 ssss.1.html
  
@@ -11,3 +11,15 @@ Index: Makefile
  
  ssss-combine: ssss-split
  	ln -f ssss-split ssss-combine
+Index: ssss.c
+--- ssss.c.orig	2006-01-15 12:10:01 +0100
++++ ssss.c	2007-09-09 10:12:05 +0200
+@@ -348,7 +348,7 @@
+ #define MPZ_SWAP(A, B) \
+   do { mpz_set(h, A); mpz_set(A, B); mpz_set(B, h); } while(0)
+ 
+-int restore_secret(int n, mpz_t (*A)[n], mpz_t b[]) 
++int restore_secret(int n, void *A, mpz_t b[])
+ {
+   mpz_t (*AA)[n] = (mpz_t (*)[n])A;
+   int i, j, k, found;
