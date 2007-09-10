@@ -115,6 +115,10 @@ foo Ufoo foopw
 port     tcp-direct
 type     tcp
 
+port     ssl-direct
+type     pipe
+command  @l_prefix@/sbin/stunnel @l_prefix@/etc/uucp/config.ssl
+
 port     modem-direct
 type     modem
 device   /dev/cuaa0
@@ -152,16 +156,27 @@ protocol-parameter g retries 10
 system             modem
 port               modem-direct
 
-#  sample ISP connection
+#  sample peer connection
 system             foo
 alias              foobox
 myname             openpkg
 time               Any
 port               tcp-direct
-address            uucp.foo.dom
+address            uucp.example.com
 chat-timeout       120
 protocol           t
 protocol-parameter t timeout 60
 protocol-parameter t retries 10
+
+</file>
+<file name="config.ssl">
+##
+##  config.ssl -- UUCP stunnel(1) configuration for UUCP-over-SSL
+##
+
+client      = yes
+foreground  = yes
+output      = /dev/null
+connect     = uucp.example.com:4031
 
 </file>
