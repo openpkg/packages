@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
 --- build/config_vars.sh.in.orig	2006-07-12 05:38:44 +0200
-+++ build/config_vars.sh.in	2007-09-07 10:12:40 +0200
++++ build/config_vars.sh.in	2007-09-10 20:17:11 +0200
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -12,7 +12,7 @@ Index: build/config_vars.sh.in
  
 Index: config.layout
 --- config.layout.orig	2004-11-21 19:50:36 +0100
-+++ config.layout	2007-09-07 10:12:40 +0200
++++ config.layout	2007-09-10 20:17:11 +0200
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -24,7 +24,7 @@ Index: config.layout
      runtimedir:    ${localstatedir}/run
 Index: configure
 --- configure.orig	2007-09-04 22:09:24 +0200
-+++ configure	2007-09-07 10:12:40 +0200
++++ configure	2007-09-10 20:17:11 +0200
 @@ -3355,6 +3355,11 @@
     { (exit 1); exit 1; }; }
  fi
@@ -51,8 +51,16 @@ Index: configure
  reconfig.yes)
 Index: docs/conf/mime.types
 --- docs/conf/mime.types.orig	2007-09-01 00:00:42 +0200
-+++ docs/conf/mime.types	2007-09-07 10:14:33 +0200
-@@ -98,6 +98,7 @@
++++ docs/conf/mime.types	2007-09-10 20:18:04 +0200
+@@ -81,6 +81,7 @@
+ application/mbms-user-service-description+xml
+ application/mbox				mbox
+ application/mediaservercontrol+xml		mscml
++application/metalink+xml			metalink
+ application/mikey
+ application/mp4					mp4s
+ application/mpeg4-generic
+@@ -98,6 +99,7 @@
  application/oda					oda
  application/oebps-package+xml
  application/ogg					ogg
@@ -60,7 +68,7 @@ Index: docs/conf/mime.types
  application/parityfec
  application/pdf					pdf
  application/pgp-encrypted			pgp
-@@ -376,14 +377,25 @@
+@@ -376,14 +378,25 @@
  application/vnd.ms-asf				asf
  application/vnd.ms-cab-compressed		cab
  application/vnd.ms-excel			xls xlm xla xlc xlt xlw
@@ -86,7 +94,7 @@ Index: docs/conf/mime.types
  application/vnd.ms-wmdrm.lic-chlg-req
  application/vnd.ms-wmdrm.lic-resp
  application/vnd.ms-wmdrm.meter-chlg-req
-@@ -438,6 +450,14 @@
+@@ -438,6 +451,14 @@
  application/vnd.oasis.opendocument.text-template	ott
  application/vnd.oasis.opendocument.text-web		oth
  application/vnd.obn
@@ -103,7 +111,7 @@ Index: docs/conf/mime.types
  application/vnd.oma-scws-http-request
 Index: docs/docroot/index.html
 --- docs/docroot/index.html.orig	2004-11-20 21:16:24 +0100
-+++ docs/docroot/index.html	2007-09-07 10:12:40 +0200
++++ docs/docroot/index.html	2007-09-10 20:17:11 +0200
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -116,7 +124,7 @@ Index: docs/docroot/index.html
 +</html>
 Index: modules/generators/mod_autoindex.c
 --- modules/generators/mod_autoindex.c.orig	2007-08-30 00:37:26 +0200
-+++ modules/generators/mod_autoindex.c	2007-09-07 10:12:40 +0200
++++ modules/generators/mod_autoindex.c	2007-09-10 20:17:11 +0200
 @@ -1555,17 +1555,17 @@
  
              ++cols;
@@ -140,7 +148,7 @@ Index: modules/generators/mod_autoindex.c
              ++cols;
 Index: server/Makefile.in
 --- server/Makefile.in.orig	2006-03-09 22:29:55 +0100
-+++ server/Makefile.in	2007-09-07 10:12:40 +0200
++++ server/Makefile.in	2007-09-10 20:17:11 +0200
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -153,7 +161,7 @@ Index: server/Makefile.in
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: srclib/apr-util/crypto/getuuid.c
 --- srclib/apr-util/crypto/getuuid.c.orig	2006-04-14 20:01:58 +0200
-+++ srclib/apr-util/crypto/getuuid.c	2007-09-07 10:12:40 +0200
++++ srclib/apr-util/crypto/getuuid.c	2007-09-10 20:17:11 +0200
 @@ -131,7 +131,7 @@
  
      /* crap. this isn't crypto quality, but it will be Good Enough */
@@ -165,7 +173,7 @@ Index: srclib/apr-util/crypto/getuuid.c
      return rand() & 0x0FFFF;
 Index: support/Makefile.in
 --- support/Makefile.in.orig	2005-07-07 01:15:34 +0200
-+++ support/Makefile.in	2007-09-07 10:12:40 +0200
++++ support/Makefile.in	2007-09-10 20:17:11 +0200
 @@ -22,12 +22,6 @@
  	        chmod 755 $(DESTDIR)$(sbindir)/$$i; \
  	    fi ; \
@@ -181,7 +189,7 @@ Index: support/Makefile.in
  htpasswd: $(htpasswd_OBJECTS)
 Index: support/apachectl.in
 --- support/apachectl.in.orig	2006-07-12 05:38:44 +0200
-+++ support/apachectl.in	2007-09-07 10:12:40 +0200
++++ support/apachectl.in	2007-09-10 20:17:11 +0200
 @@ -43,11 +43,6 @@
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -196,7 +204,7 @@ Index: support/apachectl.in
  # programs may work.  
 Index: support/apxs.in
 --- support/apxs.in.orig	2006-07-12 05:38:44 +0200
-+++ support/apxs.in	2007-09-07 10:12:40 +0200
++++ support/apxs.in	2007-09-10 20:17:11 +0200
 @@ -190,9 +190,6 @@
  my $httpd = get_vars("sbindir") . "/" . get_vars("progname");
  $httpd = eval qq("$httpd");
