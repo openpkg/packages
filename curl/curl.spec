@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.16.4
-Release:      20070829
+Release:      20070910
 
 #   package options
 %option       with_ssl       yes
@@ -151,6 +151,7 @@ AutoReqProv:  no
 %else
         --without-libssh2 \
 %endif
+        --disable-ldap \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
