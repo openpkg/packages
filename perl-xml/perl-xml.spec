@@ -45,7 +45,7 @@
 %define       V_xml_dtdparser           2.01
 %define       V_xml_easyobj             1.12
 %define       V_xml_gdome               0.86
-%define       V_xml_libxml              1.62001
+%define       V_xml_libxml              1.64
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.03
 %define       V_xml_libxml_perl         0.08
@@ -351,7 +351,7 @@ AutoReqProv:  no
     prog perl-xml:XML-LibXML = {
         version   = %{V_xml_libxml}
         url       = http://www.cpan.org/modules/by-module/XML/
-        regex     = XML-LibXML-(__VER__)\.tar\.gz
+        regex     = XML-LibXML-(\d+\.\d\d)\.tar\.gz
     }
     prog perl-xml:XML-LibXML-Common = {
         version   = %{V_xml_libxml_common}
