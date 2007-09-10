@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SSL
 License:      GPL
 Version:      4.20
-Release:      20070720
+Release:      20070910
 
 #   package options
 %option       with_fsl  yes
