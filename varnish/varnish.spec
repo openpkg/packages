@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.1.1
-Release:      20070821
+Release:      20070910
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
@@ -73,8 +73,8 @@ AutoReqProv:  no
 %prep
     #   platform checks
     ( case "%{l_platform -t}" in
-          *-freebsd6* ) ;;
-          *-linux2.6* ) ;;
+          *-freebsd[6-7]* ) ;;
+          *-linux2.6*     ) ;;
           * )
               set +x
               ( echo "Platform \"%{l_platform -t}\" not supported."
