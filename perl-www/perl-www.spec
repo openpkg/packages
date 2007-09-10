@@ -85,7 +85,7 @@
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.2.0
 %define       V_net_openid_consumer                   0.14
-%define       V_net_openid_server                     0.12
+%define       V_net_openid_server                     0.13
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.13
 
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070905
+Release:      20070910
 
 #   package options
 %option       with_curl  no
