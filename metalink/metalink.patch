@@ -1,0 +1,15 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-05-10 22:18:18 +0200
++++ Makefile.in	2007-09-10 19:46:54 +0200
+@@ -262,9 +262,9 @@
+ 	src/Mirror/Mirror.ih src/Mirror/Mirror.cc \
+ 	src/Metalink/Metalink.hh src/Metalink/from.cc \
+ 	src/Metalink/Metalink.ih
+-metalink_LDFLAGS = @LIBGCRYPT_LIBS@ ${BOOST_LDFLAGS}
++metalink_LDFLAGS = ${BOOST_LDFLAGS}
+ metalink_CXXFLAGS = @LIBGCRYPT_CFLAGS@ -D_LARGEFILE_SOURCE ${BOOST_CPPFLAGS}
+-metalink_LDADD = ${BOOST_FILESYSTEM_LIB} ${BOOST_REGEX_LIB} ${BOOST_PROGRAM_OPTIONS_LIB}
++metalink_LDADD = ${BOOST_FILESYSTEM_LIB} ${BOOST_REGEX_LIB} ${BOOST_PROGRAM_OPTIONS_LIB} @LIBGCRYPT_LIBS@
+ all: all-am
+ 
+ .SUFFIXES:
