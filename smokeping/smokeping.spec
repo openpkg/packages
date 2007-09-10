@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      2.2.3
-Release:      20070907
+Release:      20070910
 
 #   list of sources
 Source0:      http://oss.oetiker.ch/smokeping/pub/smokeping-%{version}.tar.gz
@@ -45,7 +45,8 @@ Source3:      rc.smokeping
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, rrdtool, fping, MTA
+PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       perl, perl-www, rrdtool, rrdtool::with_perl = yes, fping, MTA
 AutoReq:      no
 AutoReqProv:  no
 
