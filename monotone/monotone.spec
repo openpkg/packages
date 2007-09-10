@@ -33,15 +33,18 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.36
-Release:      20070909
+Release:      20070910
 
 #   package options
-%option       with_rse  no
+%option       with_rse  yes
 
 #   list of sources
 Source0:      http://monotone.ca/downloads/%{version}/monotone-%{version}.tar.gz
 Source1:      rc.monotone
 Source3:      monotone-setup.sh
+Source4:      monotone-colorize.pl
+Source5:      monotone-colorize.bashrc
+Source6:      monotone.bashrc
 Patch0:       monotone.patch
 Patch1:       monotone.patch.rse
 
@@ -49,7 +52,7 @@ Patch1:       monotone.patch.rse
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail
+PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail, perl-term, less
 BuildPreReq:  boost, zlib
 PreReq:       boost, zlib
 AutoReq:      no
@@ -128,7 +131,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-notify
     %{l_shtool} install -c -m 644 \
         contrib/monotone.bash_completion \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/monotone.bashrc
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/monotone-complete.bashrc
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE monotone-colorize.bashrc} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE monotone-colorize.pl} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/monotone-colorize
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE monotone.bashrc} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/monotone/
 
     #   install setup script
     %{l_shtool} mkdir -f -p -m 755 \
