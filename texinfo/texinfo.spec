@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      4.9
-Release:      20070805
+Version:      4.11
+Release:      20070911
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.bz2
-Patch0:       texinfo.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,8 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    chmod u+x install-sh
 
 %build
     CC="%{l_cc}" \
