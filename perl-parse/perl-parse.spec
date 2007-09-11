@@ -51,7 +51,7 @@
 %define       V_getopt_attribute          1.42
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.05
-%define       V_getopt_ll                 0.0.6
+%define       V_getopt_ll                 0.0.7
 
 #   package information
 Name:         perl-parse
