@@ -1,6 +1,18 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-09-10 17:26:26 +0200
++++ Makefile.in	2007-09-11 07:50:32 +0200
+@@ -206,7 +206,7 @@
+ # other stuff here
+ EXTRA_DIST = autogen.sh sigc++config.h.in libsigc++-2.0.spec.in
+ # ACLOCAL_FLAGS = -I scripts
+-SUBDIRS = sigc++ tests docs examples scripts MSVC_Net2003
++SUBDIRS = sigc++
+ DIST_SUBDIRS = $(SUBDIRS)
+ sigc_configdir = $(libdir)/sigc++-2.0/include
+ sigc_config_DATA = sigc++config.h
 Index: sigc++-2.0.pc.in
---- sigc++-2.0.pc.in.orig	2004-04-12 23:53:37 +0200
-+++ sigc++-2.0.pc.in	2006-06-06 13:49:27 +0200
+--- sigc++-2.0.pc.in.orig	2007-08-13 13:17:42 +0200
++++ sigc++-2.0.pc.in	2007-09-11 07:50:32 +0200
 @@ -6,5 +6,5 @@
  Name: libsigc++ 2
  Description: Typesafe signal and callback system for C++
@@ -10,9 +22,9 @@ Index: sigc++-2.0.pc.in
 +Libs: -L${libdir} -lsigc
 +Cflags: -I${includedir}/sigc++
 Index: sigc++/Makefile.in
---- sigc++/Makefile.in.orig	2005-12-20 09:42:07 +0100
-+++ sigc++/Makefile.in	2006-06-06 13:52:33 +0200
-@@ -261,7 +261,7 @@
+--- sigc++/Makefile.in.orig	2007-09-10 17:26:25 +0200
++++ sigc++/Makefile.in	2007-09-11 07:57:46 +0200
+@@ -263,7 +263,7 @@
  @PLATFORM_WIN32_TRUE@win32_dlls_ldflags = -no-undefined -Wl,--export-all-symbols
  
  # build the library
@@ -21,24 +33,12 @@ Index: sigc++/Makefile.in
  libsigc_2_0_la_SOURCES = signal.cc signal_base.cc trackable.cc connection.cc \
                           functors/slot.cc functors/slot_base.cc \
  			 adaptors/lambda/lambda.cc
-@@ -339,7 +339,7 @@
+@@ -341,7 +341,7 @@
  	  echo "rm -f \"$${dir}/so_locations\""; \
  	  rm -f "$${dir}/so_locations"; \
  	done
 -libsigc-2.0.la: $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_DEPENDENCIES) 
 +libsigc.la: $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_DEPENDENCIES) 
- 	$(CXXLINK) -rpath $(libdir) $(libsigc_2_0_la_LDFLAGS) $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_LIBADD) $(LIBS)
+ 	$(libsigc_2_0_la_LINK) -rpath $(libdir) $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_LIBADD) $(LIBS)
  
  mostlyclean-compile:
-Index: Makefile.in
---- Makefile.in.orig	2005-12-20 09:42:07 +0100
-+++ Makefile.in	2006-06-06 13:54:30 +0200
-@@ -205,7 +205,7 @@
- # other stuff here
- EXTRA_DIST = autogen.sh sigc++config.h.in libsigc++-2.0.spec.in
- # ACLOCAL_FLAGS = -I scripts
--SUBDIRS = sigc++ tests docs examples scripts MSVC_Net2003
-+SUBDIRS = sigc++
- DIST_SUBDIRS = $(SUBDIRS)
- sigc_configdir = $(libdir)/sigc++-2.0/include
- sigc_config_DATA = sigc++config.h
