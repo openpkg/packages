@@ -92,6 +92,14 @@ while (<STDIN>) {
             s/^(\*\*\*\*\*\*\*\*\*\*\*\*\*\*\*)$/$color->{-standout}$1$color->{-none}/o;
             s/^(!.*)$/$color->{-positive}$1$color->{-none}/o;
         }
+        elsif ($cmd eq "list-tags") {
+            #   colorize tag names and revisions
+            s/^(\S+)(\s+)(\S+)(\s+)(.+)$/$color->{-positive}$1$color->{-none}$2$color->{-standout}$3$color->{-none}$4$5/o;
+        }
+        elsif ($cmd eq "list-branches") {
+            #   colorize branch names
+            s/^(\S+)$/$color->{-positive}$1$color->{-none}/o;
+        }
     }
     print STDOUT $_;
 }

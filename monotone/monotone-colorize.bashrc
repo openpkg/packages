@@ -38,6 +38,23 @@ mtn () {
             @l_prefix@/bin/mtn --quiet diff --no-show-header ${1+"$@"} |\
             @l_prefix@/bin/monotone-colorize diff
             ;;
+        ls|l|li|lis|list )
+            case "$2" in
+                t|ta|tag|tags )
+                    shift; shift
+                    @l_prefix@/bin/mtn list tags ${1+"$@"} |\
+                    @l_prefix@/bin/monotone-colorize list-tags
+                    ;;
+                b|br|bra|bran|branc|branch|branche|branches )
+                    shift; shift
+                    @l_prefix@/bin/mtn list branches ${1+"$@"} |\
+                    @l_prefix@/bin/monotone-colorize list-branches
+                    ;;
+                * ) 
+                    @l_prefix@/bin/mtn ${1+"$@"}
+                    ;;
+            esac
+            ;;
         * )
             @l_prefix@/bin/mtn ${1+"$@"}
             ;;
