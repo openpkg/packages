@@ -51,7 +51,7 @@
 %define       V_getopt_attribute          1.42
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.05
-%define       V_getopt_ll                 0.0.5
+%define       V_getopt_ll                 0.0.6
 
 #   package information
 Name:         perl-parse
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070910
+Release:      20070911
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
