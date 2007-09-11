@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 1.10
-%define       V_minor 1
+%define       V_major 1.11
+%define       V_minor 0
 
 #   package information
 Name:         mediawiki
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070714
+Release:      20070911
 
 #   list of sources
 Source0:      http://download.wikimedia.org/mediawiki/%{V_major}/mediawiki-%{version}.tar.gz
