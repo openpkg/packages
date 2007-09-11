@@ -63,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod a+x build-aux/install-sh
 
 %build
     CC="%{l_cc}" \
