@@ -62,7 +62,7 @@
 %define       V_mochikit                 1.3.1
 %define       V_ffjs                     1.11
 %define       V_dwt                      0.2
-%define       V_jquery                   1.1.4
+%define       V_jquery                   1.2
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20070824
 %define       V_oat                      2.6
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20070907
+Release:      20070911
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -337,8 +337,8 @@ AutoReqProv:  no
     }
     prog dhtml:jquery = {
         version   = %{V_jquery}
-        url       = http://jquery.com/dev/svn/tags/
-        regex     = tags/(\d+\.\d+\.\d+)
+        url       = http://jquery.com/
+        regex     = jquery-(\d+\.\d+(\.\d+)?)\.min\.js
     }
     prog dhtml:jquery-interface = {
         version   = %{V_jquery_interface}
