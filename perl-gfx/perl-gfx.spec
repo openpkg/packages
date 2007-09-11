@@ -29,7 +29,7 @@
 %define       V_postscript              0.06
 %define       V_postscript_simple       0.07
 %define       V_postscript_simple_table 1.02
-%define       V_graph_easy              0.58
+%define       V_graph_easy              0.59
 %define       V_graph_easy_as_svg       0.21
 %define       V_pdf_api2                0.63
 %define       V_pdf_api2_simple         1.1.2
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070910
+Release:      20070911
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
