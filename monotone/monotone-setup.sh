@@ -18,7 +18,7 @@ case "$cmd" in
         #   determine server address
         server_address="$1"
         if [ ".$server_address" = . ]; then
-           server_address=`@l_shtool@ echo -e "monotone-server@%h%d"`
+           server_address=`@l_shtool@ echo -e "mtn-serve@%h%d"`
         fi
         echo "++ server address: \"$server_address\""
 
@@ -51,14 +51,12 @@ case "$cmd" in
 
         #   setting up ACLs
         echo "++ setting up server ACLs \"@l_prefix@/etc/monotone/{read,write}-permissions\""
-        ( echo "comment \"provide read access to anonymous/nil and others\""
+        ( echo "comment \"provide read access to everyone except anonymous/nil\""
           echo "pattern \"*\""
-          echo "allow \"nil\""
-          echo "allow \"*\""
-        ) >@l_prefix@/etc/monotone/read-permissions
-        ( echo "comment \"provide write access everyone except anonymous/nil\""
           echo "deny \"nil\""
           echo "allow \"*\""
+        ) >@l_prefix@/etc/monotone/read-permissions
+        ( echo "*"
         ) >@l_prefix@/etc/monotone/write-permissions
         chown @l_rusr@:@l_rgrp@ @l_prefix@/etc/monotone/read-permissions
         chown @l_rusr@:@l_rgrp@ @l_prefix@/etc/monotone/write-permissions
