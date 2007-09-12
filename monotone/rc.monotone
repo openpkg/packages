@@ -17,8 +17,8 @@
 
 %common
     monotone_daemon_etcdir="@l_prefix@/etc/monotone"
-    monotone_daemon_pidfile="@l_prefix@/var/monotone/monotone.pid"
-    monotone_daemon_logfile="@l_prefix@/var/monotone/monotone.log"
+    monotone_daemon_pidfile="@l_prefix@/var/monotone/monotone-server.pid"
+    monotone_daemon_logfile="@l_prefix@/var/monotone/monotone-server.log"
     monotone_signal () {
         [ -f $monotone_daemon_pidfile ] && kill -$1 `cat $monotone_daemon_pidfile`
     }
@@ -37,8 +37,8 @@
     rcService monotone active yes && exit 0
     if rcVarIsYes monotone_daemon; then
         ( nohup @l_prefix@/bin/mtn \
-            --confdir="$monotone_daemon_etcdir" \
-            --keydir="$monotone_daemon_etcdir/keys" \
+            --confdir="$monotone_daemon_etcdir/monotone-server" \
+            --keydir="$monotone_daemon_etcdir//monotone-server/keys" \
             --log="$monotone_daemon_logfile" \
             --db="$monotone_daemon_dbfile" \
             serve \
