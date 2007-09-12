@@ -122,9 +122,9 @@ Index: ctalk-0.09a/src/Makefile.in
  DEFS = -DPKGNAME=\"$(PACKAGE)\" -DCLASSLIBDIR=\"$(pkgincludedir)\" -DVERSION=\"$(VERSION)\"
  mkinstalldirs = $(SHELL) $(top_srcdir)/mkinstalldirs
  CONFIG_CLEAN_FILES = 
-Index: ctpp-1.0.15/ctpp/Makefile.in
---- ctpp-1.0.15/ctpp/Makefile.in.orig	2007-09-08 11:30:35 +0200
-+++ ctpp-1.0.15/ctpp/Makefile.in	2007-09-09 11:04:03 +0200
+Index: ctpp-1.0.16/ctpp/Makefile.in
+--- ctpp-1.0.16/ctpp/Makefile.in.orig	2007-09-08 11:30:35 +0200
++++ ctpp-1.0.16/ctpp/Makefile.in	2007-09-09 11:04:03 +0200
 @@ -121,7 +121,7 @@
  INSTALL_STRIP_PROGRAM = @INSTALL_STRIP_PROGRAM@
  LDFLAGS = @LDFLAGS@
@@ -134,9 +134,9 @@ Index: ctpp-1.0.15/ctpp/Makefile.in
  LIBTOOL = @LIBTOOL@
  LIB_MAJOR_VERSION = @LIB_MAJOR_VERSION@
  LIB_MINOR_VERSION = @LIB_MINOR_VERSION@
-Index: ctpp-1.0.15/ctpp/builtins.c
---- ctpp-1.0.15/ctpp/builtins.c.orig	2007-09-04 06:14:05 +0200
-+++ ctpp-1.0.15/ctpp/builtins.c	2007-09-09 11:02:54 +0200
+Index: ctpp-1.0.16/ctpp/builtins.c
+--- ctpp-1.0.16/ctpp/builtins.c.orig	2007-09-04 06:14:05 +0200
++++ ctpp-1.0.16/ctpp/builtins.c	2007-09-09 11:02:54 +0200
 @@ -80,11 +80,12 @@
     *  config file included above.  See the comments in 
     *  config/linux-gnu-x86.c
@@ -163,9 +163,9 @@ Index: ctpp-1.0.15/ctpp/builtins.c
 +#endif
    return FALSE;
  }
-Index: ctpp-1.0.15/ctpp/ccompat.c
---- ctpp-1.0.15/ctpp/ccompat.c.orig	2007-09-04 06:14:05 +0200
-+++ ctpp-1.0.15/ctpp/ccompat.c	2007-09-09 11:02:54 +0200
+Index: ctpp-1.0.16/ctpp/ccompat.c
+--- ctpp-1.0.16/ctpp/ccompat.c.orig	2007-09-04 06:14:05 +0200
++++ ctpp-1.0.16/ctpp/ccompat.c	2007-09-09 11:02:54 +0200
 @@ -53,8 +53,10 @@
  
  char cpp_subdir[FILENAME_MAX];
@@ -186,9 +186,9 @@ Index: ctpp-1.0.15/ctpp/ccompat.c
  
    /* Try to find out what the compiler target is.  It may not 
       be the same as the autoconf $host.
-Index: ctpp-1.0.15/ctpp/i_opt.c
---- ctpp-1.0.15/ctpp/i_opt.c.orig	2007-08-27 03:18:27 +0200
-+++ ctpp-1.0.15/ctpp/i_opt.c	2007-09-09 11:02:54 +0200
+Index: ctpp-1.0.16/ctpp/i_opt.c
+--- ctpp-1.0.16/ctpp/i_opt.c.orig	2007-08-27 03:18:27 +0200
++++ ctpp-1.0.16/ctpp/i_opt.c	2007-09-09 11:02:54 +0200
 @@ -30,6 +30,8 @@
  #include <stdlib.h>
  #include <string.h>
@@ -198,9 +198,9 @@ Index: ctpp-1.0.15/ctpp/i_opt.c
  #include "ctpp.h"
  
  extern char source_file[FILENAME_MAX];  /* Declared in rtinfo.c. */
-Index: ctpp-1.0.15/libctpp/lex.c
---- ctpp-1.0.15/libctpp/lex.c.orig	2007-08-27 03:04:06 +0200
-+++ ctpp-1.0.15/libctpp/lex.c	2007-09-09 11:02:54 +0200
+Index: ctpp-1.0.16/libctpp/lex.c
+--- ctpp-1.0.16/libctpp/lex.c.orig	2007-08-27 03:04:06 +0200
++++ ctpp-1.0.16/libctpp/lex.c	2007-09-09 11:02:54 +0200
 @@ -26,6 +26,8 @@
  #include <string.h>
  #include <ctype.h>
