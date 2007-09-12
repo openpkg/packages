@@ -27,6 +27,7 @@
 %define       V_minor   45
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
+%define       V_jdbc    5.0.7
 
 #   package information
 Name:         mysql
@@ -39,7 +40,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070817
+Release:      20070912
 
 #   package options
 %option       with_server      yes
@@ -53,12 +54,14 @@ Release:      20070817
 %option       with_embedded    no
 %option       with_charset     utf8
 %option       with_collation   utf8_unicode_ci
+%option       with_jdbc        no
 
 #   list of sources
 Source0:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
-Source1:      my.cnf
-Source2:      my.pwd
-Source3:      rc.mysql
+Source1:      http://sunsite.informatik.rwth-aachen.de/mysql/Downloads/Connector-J/mysql-connector-java-%{V_jdbc}.tar.gz
+Source2:      my.cnf
+Source3:      my.pwd
+Source4:      rc.mysql
 Patch0:       mysql.patch
 
 #   build information
@@ -71,6 +74,10 @@ PreReq:       zlib, readline, ncurses
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
+%endif
+%if "%{with_jdbc}" == "yes"
+BuildPreReq:  java, JAVA-JDK, ant
+PreReq:       java, JAVA-JDK, ant
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -90,9 +97,17 @@ AutoReqProv:  no
         url       = http://dev.mysql.com/downloads/mysql/%{V_major}.html
         regex     = mysql-(__VER__)\.tar\.gz
     }
+    prog mysql:connector-jdbc = {
+        version   = %{V_jdbc}
+        url       = http://dev.mysql.com/downloads/connector/j/%{V_major}.html
+        regex     = mysql-connector-java-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
+%if "%{with_jdbc}" == "yes"
+    %setup -q -T -D -a 1
+%endif
     %patch -p0
 
 %build
@@ -180,6 +195,15 @@ AutoReqProv:  no
     #   build source tree
     %{l_make} %{l_mflags}
 
+    #   build JDBC driver
+%if "%{with_jdbc}" == "yes"
+    ( cd mysql-connector-java-%{V_jdbc}
+      export JAVA_PLATFORM="sun-jdk"
+      eval `%{l_prefix}/bin/java-toolkit -e`
+      %{l_prefix}/bin/ant
+    ) || exit $?
+%endif
+
 %install
     rm -rf $RPM_BUILD_ROOT
 
@@ -261,6 +285,15 @@ AutoReqProv:  no
               * ) rm -f $man ;;
           esac
       done
+    ) || exit $?
+%endif
+
+    #   install JDBC driver
+%if "%{with_jdbc}" == "yes"
+    ( cd mysql-connector-java-%{V_jdbc}
+      %{l_shtool} install -c -m 644 \
+          build/mysql-connector-java-%{V_jdbc}/mysql-connector-java-%{V_jdbc}-bin.jar \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/mysql/mysql.jar
     ) || exit $?
 %endif
 
