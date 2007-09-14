@@ -42,9 +42,17 @@ Release:      20070914
 %option       with_idn       no
 %option       with_ares      no
 %option       with_kerberos  no
+%option       with_ldap      no
+
+#   package option dependencies
+%if "%{with_ldap}" == "yes" && "%{with_ssl}" == "no"
+%undefine     with_ssl
+%define       with_ssl       yes
+%endif
 
 #   list of sources
 Source0:      http://curl.haxx.se/download/curl-%{version}.tar.bz2
+Patch0:       curl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,6 +83,10 @@ PreReq:       kerberos
 BuildPreReq:  libssh2
 PreReq:       libssh2
 %endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap, openssl
+PreReq:       openldap, openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,6 +106,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -112,6 +125,9 @@ AutoReqProv:  no
 %if "%{with_idn}" == "yes"
     CFLAGS="$CFLAGS `pkg-config --cflags libidn`"
     LIBS="$LIBS `pkg-config --libs libidn`"
+%endif
+%if "%{with_ldap}" == "yes"
+    LIBS="-lldap -llber -lssl -lcrypto"
 %endif
     export GREP="grep"
     ./configure \
@@ -149,7 +165,15 @@ AutoReqProv:  no
 %else
         --without-libssh2 \
 %endif
+%if "%{with_ldap}" == "yes"
+        --enable-ldap \
+        --enable-ldaps \
+        --with-ldap-lib=ldap \
+        --with-lber-lib=lber \
+%else
         --disable-ldap \
+        --disable-ldaps \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
