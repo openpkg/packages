@@ -581,9 +581,6 @@ Provides:     OpenPKG
         echo 'ac_cv_header_iconv_h=no'
         echo 'ac_cv_type_iconv_t=no'
       ) >config.cache
-      sh $shtool subst \
-          -e 's;^rm conftest\.sed;rm -f conftest.sed;' \
-          configure
       CC="${l_cc}" \
       MAKEINFO="true" \
       GREP="grep" \
@@ -856,6 +853,7 @@ Provides:     OpenPKG
           --disable-shared \
           --disable-thread \
           --disable-ipv6 \
+          --disable-ldap \
           --with-zlib=`pwd`/../zlib-%{V_zlib} \
           --with-ssl=`pwd`/../openssl-%{V_openssl} \
           --with-ca-bundle=%{l_prefix}/etc/openpkg/openpkg.x509
