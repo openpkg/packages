@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20070723
+Release:      20070915
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
@@ -56,8 +56,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  glib
-PreReq:       glib
+BuildPreReq:  glib2
+PreReq:       glib2
 AutoReq:      no
 AutoReqProv:  no
 
