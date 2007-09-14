@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.4.3
-Release:      20061013
+Version:      1.5.0
+Release:      20070914
 
 #   list of sources
 Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz
-Patch0:       orpie.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;CFLAGS *= *-Wall  *-fPIC  *-DPIC;CFLAGS = @CFLAGS@ @CPPFLAGS@;' \
         -e 's;\($(OCAMLC) $(BFLAGS)\) \($(BLFLAGS)\) \(.*\);\1 \3 \2;' \
