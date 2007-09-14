@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.5.0
+Version:      1.5.1
 Release:      20070914
 
 #   list of sources
