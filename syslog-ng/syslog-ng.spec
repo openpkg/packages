@@ -125,6 +125,7 @@ AutoReqProv:  no
     #   configure and build syslog-ng
     %{l_shtool} subst \
         -e 's;-Wl,-Bdynamic;;' \
+        -e 's;-Wl,-Bstatic;;' \
         configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -147,7 +148,6 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/syslog-ng \
-        $RPM_BUILD_ROOT%{l_prefix}/share/syslog-ng \
         $RPM_BUILD_ROOT%{l_prefix}/var/syslog-ng
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.syslog-ng} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
