@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070905
+Release:      20070915
 
 #   package options
 %option       with_pam   no
@@ -315,7 +315,7 @@ AutoReqProv:  no
     prog perl-sys:User = {
         version   = %{V_user}
         url       = http://www.cpan.org/authors/id/T/TB/TBONE/
-        regex     = Users-(__VER__)\.tar\.gz
+        regex     = User-(__VER__)\.tar\.gz
     }
 
 %prep
