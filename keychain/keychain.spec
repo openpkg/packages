@@ -25,18 +25,18 @@
 #   package information
 Name:         keychain
 Summary:      SSH Agent Key Management
-URL:          http://www.gentoo.org/proj/en/keychain.xml
-Vendor:       Daniel Robbins
+URL:          http://n01se.net/agriffis/keychain/
+Vendor:       Gentoo Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      GPL
 Version:      2.6.8
-Release:      20061025
+Release:      20070915
 
 #   list of sources
-Source0:      http://dev.gentoo.org/~agriffis/keychain/keychain-%{version}.tar.bz2
+Source0:      http://n01se.net/agriffis/keychain/keychain-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog keychain = {
         version   = %{version}
-        url       = http://dev.gentoo.org/~agriffis/keychain/
+        url       = http://n01se.net/agriffis/keychain/
         regex     = keychain-(__VER__)\.tar\.bz2
     }
 
