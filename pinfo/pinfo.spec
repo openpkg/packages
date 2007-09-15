@@ -24,8 +24,8 @@
 
 #   package information
 Name:         pinfo
-Summary:      Texinfo Info Page Viewer
-URL:          http://dione.ids.pl/~pborys/software/pinfo/
+Summary:      A Lynx-style Reader for Info and Man Pages
+URL:          http://pinfo.sourceforge.net/
 Vendor:       Przemek Borys
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      0.6.8
-Release:      20061013
+Release:      20070915
 
 #   list of sources
-Source0:      http://dione.ids.pl/~pborys/software/pinfo/pinfo-%{version}.tar.gz
+Source0:      http://pinfo.sourceforge.net/pinfo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -49,14 +49,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Pinfo is a hypertext info file viewer with a user interface similar to
-    lynx. Itis based on curses/ncurses, and can handle info pages as well as
-    man pages. It also features regexp searching and user-defined colors/keys.
+    Pinfo is a hypertext info file viewer with a user interface
+    similar to lynx. It is based on curses/ncurses, and can handle info
+    pages as well as man pages. It also features regexp searching and
+    user-defined colors/keys.
 
 %track
     prog pinfo = {
         version   = %{version}
-        url       = http://dione.ids.pl/~pborys/software/pinfo/
+        url       = http://pinfo.sourceforge.net/
         regex     = pinfo-(__VER__)\.tar\.gz
     }
 
