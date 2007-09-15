@@ -28,19 +28,19 @@
 
 #   package information
 Name:         icu
-Summary:      International Components for Unicode
-URL:          http://icu.sourceforge.net/
-Vendor:       IBM
+Summary:      International Components for Unicode (ICU)
+URL:          http://www.icu-project.org/
+Vendor:       IBM et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20061016
+Release:      20070915
 
 #   list of sources
-Source0:      ftp://ftp.software.ibm.com/software/globalization/icu/%{V_opkg}/icu4c-%{V_dist}-src.tgz
+Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
 Patch0:       icu.patch
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog icu = {
         version   = %{version}
-        url       = http://icu.sourceforge.net/download/
+        url       = http://www.icu-project.org/download/
         regex     = >ICU\s+(__VER__)<
     }
 
