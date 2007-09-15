@@ -25,7 +25,6 @@
 #   package component versions
 %define       V_major     2.2
 %define       V_minor     6
-%define       V_micro     rc2
 
 #   package information
 Name:         dbmail
@@ -37,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      %{V_major}.%{V_minor}%{V_micro}
-Release:      20070906
+Version:      %{V_major}.%{V_minor}
+Release:      20070915
 
 #   package options
 %option       with_fsl    yes
@@ -54,7 +53,7 @@ Release:      20070906
 %endif
 
 #   list of sources
-Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}-%{V_micro}.tar.gz
+Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}.tar.gz
 Source1:      fsl.dbmail
 Source2:      rc.dbmail
 Source3:      dbmail-setup.sh
@@ -109,7 +108,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n dbmail-%{V_major}.%{V_minor}-%{V_micro}
+    %setup -q
     %patch -p0
 
 %build
