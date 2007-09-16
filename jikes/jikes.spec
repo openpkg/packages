@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      IBMPL
 Version:      1.22
-Release:      20061013
+Release:      20070916
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jikes/jikes-%{version}.tar.bz2

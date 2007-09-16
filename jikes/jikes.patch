@@ -1,7 +1,8 @@
---- src/platform.h.dist	2003-07-02 15:59:23.000000000 +0200
-+++ src/platform.h	2003-07-02 15:59:50.000000000 +0200
-@@ -141,6 +141,18 @@
- # include <time.h>
+Index: src/platform.h
+--- src/platform.h.orig	2004-08-20 02:21:17 +0200
++++ src/platform.h	2007-09-16 09:36:26 +0200
+@@ -151,6 +151,18 @@
+ # include STD_LIB_NAME(time)
  #endif
  
 +//
@@ -19,7 +20,7 @@
  // C++ standard support
  
  #ifdef HAVE_STD
-@@ -183,18 +195,6 @@
+@@ -182,18 +194,6 @@
  #endif
  
  
@@ -38,3 +39,68 @@
  typedef uint8_t u1;
  typedef int8_t i1;
  typedef uint16_t u2;
+Index: src/set.cpp
+--- src/set.cpp.orig	2002-12-11 01:55:04 +0100
++++ src/set.cpp	2007-09-16 09:36:26 +0200
+@@ -43,6 +43,9 @@
+ 
+ bool SymbolSet::operator==(const SymbolSet& rhs) const
+ {
++    if (!&rhs)
++        return false;
++
+     if (this != &rhs)
+     {
+         if (symbol_pool.Length() != rhs.symbol_pool.Length())
+@@ -70,6 +73,9 @@
+ //
+ void SymbolSet::Union(const SymbolSet& set)
+ {
++    if (!&set)
++        return;
++
+     if (this != &set)
+     {
+         for (unsigned i = 0; i < set.symbol_pool.Length(); i++)
+@@ -90,6 +96,9 @@
+ //
+ void SymbolSet::Intersection(const SymbolSet& set)
+ {
++    if (!&set)
++        return;
++
+     if (this != &set)
+     {
+         Tuple<Symbol*> old_symbol_pool(symbol_pool.Length());
+@@ -120,6 +129,9 @@
+ //
+ bool SymbolSet::Intersects(const SymbolSet& set) const
+ {
++    if (!&set)
++        return false;
++
+     for (unsigned i = 0; i < set.symbol_pool.Length(); i++)
+     {
+         ShadowSymbol* shadow = set.symbol_pool[i];
+@@ -139,6 +151,9 @@
+ //
+ void SymbolSet::RemoveElement(const Symbol* element)
+ {
++    if (!element)
++        return;
++
+     const NameSymbol* name_symbol = element -> Identity();
+     unsigned i = name_symbol -> index % hash_size;
+     ShadowSymbol* previous = NULL;
+Index: src/symbol.h
+--- src/symbol.h.orig	2004-09-27 01:10:19 +0200
++++ src/symbol.h	2007-09-16 09:36:26 +0200
+@@ -1106,8 +1106,6 @@
+     //
+     bool IsInner() const
+     {
+-        assert((! IsLocal() && ! Anonymous()) ||
+-               (IsNested() && ! ACC_STATIC()));
+         return IsNested() && ! ACC_STATIC();
+     }
+ 
