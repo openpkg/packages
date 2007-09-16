@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.7.4
+Version:      0.8.0
 Release:      20070916
 
 #   package options
-%option       with_threads no
+%option       with_threads  yes
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnet-%{version}.tar.gz
@@ -52,9 +52,6 @@ PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    mono
-%if "%{with_threads}" == "yes"
-Conflicts:    pth::with_pthread = yes
-%endif
 
 %description
     The goal of this project is to build a suite of free software

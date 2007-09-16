@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.7.4
+Version:      0.8.0
 Release:      20070916
 
 #   list of sources
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, treecc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  pnet >= 0.6.6
-PreReq:       pnet >= 0.6.6
+BuildPreReq:  pnet >= 0.8.0
+PreReq:       pnet >= 0.8.0
 AutoReq:      no
 AutoReqProv:  no
 
