@@ -2,7 +2,8 @@
 if [ ! -d $HOME/.jxplorer ]; then
     mkdir $HOME/.jxplorer
 fi
-export JAVA_PLATFORM="sun-jdk"
+JAVA_PLATFORM="sun-jdk"
+export JAVA_PLATFORM
 cmd="@l_prefix@/bin/java -cp ."
 for jar in \
     jars/jxplorer.jar jars/help.jar jars/jhall.jar jars/junit.jar jars/ldapsec.jar \
