@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070119
+Release:      20070916
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gaim/gaim-%{V_dist}.tar.bz2
@@ -60,6 +60,8 @@ AutoReqProv:  no
 
 %track
     prog gaim = {
+        disabled
+        comment   = "cs: gaim has been renamed to pidgin, needs re-packaging"
         version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/gaim/
         regex     = gaim-(__VER__)\.tar\.bz2
