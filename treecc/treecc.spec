@@ -25,7 +25,7 @@
 #   package information
 Name:         treecc
 Summary:      Abtract Syntax Tree Compiler Compiler
-URL:          http://www.southern-storm.com.au/treecc.html
+URL:          http://www.dotgnu.org/
 Vendor:       Southern Storm Software
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        BASE
 Group:        CompilerCompiler
 License:      GPL
 Version:      0.3.10
-Release:      20070602
+Release:      20070916
 
 #   list of sources
-Source0:      http://www.southern-storm.com.au/download/treecc-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/treecc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog treecc = {
         version   = %{version}
-        url       = http://www.southern-storm.com.au/treecc.html
+        url       = http://www.dotgnu.org/pnet-packages.html
         regex     = treecc-(__VER__)\.tar\.gz
     }
 
