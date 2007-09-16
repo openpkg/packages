@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20070829
+Release:      20070916
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -87,7 +87,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
-        --with-gmp=%{l_prefix}
+        --with-gmp=%{l_prefix} \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
