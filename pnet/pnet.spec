@@ -33,13 +33,13 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20061024
+Release:      20070916
 
 #   package options
 %option       with_threads no
 
 #   list of sources
-Source0:      http://www.southern-storm.com.au/download/pnet-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnet-%{version}.tar.gz
 Patch0:       pnet.patch
 
 #   build information
@@ -51,6 +51,7 @@ BuildPreReq:  zlib
 PreReq:       zlib
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    mono
 %if "%{with_threads}" == "yes"
 Conflicts:    pth::with_pthread = yes
 %endif
@@ -68,7 +69,7 @@ Conflicts:    pth::with_pthread = yes
 %track
     prog pnet = {
         version   = %{version}
-        url       = http://www.southern-storm.com.au/portable_net.html
+        url       = http://www.dotgnu.org/pnet-packages.html
         regex     = pnet-(__VER__)\.tar\.gz
     }
 

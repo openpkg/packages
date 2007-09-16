@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.7.4
-Release:      20061013
+Release:      20070916
 
 #   list of sources
-Source0:      http://www.southern-storm.com.au/download/pnetlib-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnetlib-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog pnetlib = {
         version   = %{version}
-        url       = http://www.southern-storm.com.au/portable_net.html
+        url       = http://www.dotgnu.org/pnet-packages.html
         regex     = pnetlib-(__VER__)\.tar\.gz
     }
 
