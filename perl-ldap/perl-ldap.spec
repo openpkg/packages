@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070211
+Release:      20070916
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/perl-ldap-%{V_perl_ldap}.tar.gz
@@ -53,7 +53,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perl modules for general utility usage:
+    Perl modules for LDAP:
     - Net::LDAP (%{V_perl_ldap})
 
 %track
