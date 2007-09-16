@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      LGPL
-Version:      0.27.0
-Release:      20070822
+Version:      0.27.1
+Release:      20070916
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
