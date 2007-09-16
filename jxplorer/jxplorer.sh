@@ -10,7 +10,7 @@ for jar in \
     jars/log4j.jar jars/dsml/activation.jar jars/dsml/commons-logging.jar \
     jars/dsml/dom4j.jar jars/dsml/jxext.jar jars/dsml/mail.jar jars/dsml/providerutil.jar \
     jars/dsml/saaj-api.jar jars/dsml/saaj-ri.jar; do
-    cmd="${cmd}:${cmd}"
+    cmd="${cmd}:${jar}"
 done
 cmd="$cmd -Djxplorer.config=$HOME/.jxplorer"
 cmd="$cmd com.ca.directory.jxplorer.JXplorer"
