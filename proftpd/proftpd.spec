@@ -44,7 +44,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20070807
+Release:      20070916
 
 #   package options
 %option       with_ifsession  no
@@ -59,6 +59,7 @@ Release:      20070807
 %option       with_skey       no
 %option       with_opie       no
 %option       with_kerberos   no
+%option       with_ssl        no
 
 #   checking option conflicts
 %if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
@@ -123,6 +124,10 @@ PreReq:       opie
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  kerberos
 PreReq:       kerberos
+%endif
+%if "%{with_ssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -337,6 +342,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_kerberos}" == "yes"
     MOD="$MOD:mod_gss"
+%endif
+%if "%{with_ssl}" == "yes"
+    MOD="$MOD:mod_tls"
 %endif
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
