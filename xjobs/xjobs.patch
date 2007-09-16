@@ -1,20 +1,20 @@
 Index: Makefile
---- Makefile.orig	2006-10-09 01:04:16 +0200
-+++ Makefile	2006-10-09 08:18:39 +0200
-@@ -13,8 +13,8 @@
+--- Makefile.orig	2007-09-15 16:58:31 +0200
++++ Makefile	2007-09-16 09:27:40 +0200
+@@ -17,8 +17,8 @@
  LEX		= lex
  CC		= cc
  CFLAGS		= -O $(HAVESPAWN)
--LDFLAGS		= -lm #-lumem
+-LDFLAGS		= -lm
 -LIBS		= $($(OS)-LIBS)
-+LDFLAGS		= 
++LDFLAGS		=
 +LIBS		= $($(OS)-LIBS) -lm
  RM		= rm -f
  MKDIR		= mkdir -p
  CP		= cp
 Index: xjobs.c
---- xjobs.c.orig	2006-10-09 01:10:53 +0200
-+++ xjobs.c	2006-10-09 08:18:03 +0200
+--- xjobs.c.orig	2007-09-15 16:55:50 +0200
++++ xjobs.c	2007-09-16 09:26:56 +0200
 @@ -6,7 +6,6 @@
  /* To compile, we need SUS/XPG4v2 or later. */
  /*#define _XOPEN_SOURCE 500*/
