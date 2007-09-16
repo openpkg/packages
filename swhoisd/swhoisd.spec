@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        WHOIS
 License:      MIT-style
 Version:      3.0.5
-Release:      20061013
+Release:      20070916
 
 #   list of sources
 Source0:      ftp://dan.drydog.com/pub/swhoisd/swhoisd-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog swhoisd = {
         version   = %{version}
-        url       = ftp://dan.drydog.com/pub/swhoisd/
+        url       = http://dan.drydog.com/swhoisd/
         regex     = swhoisd-(__VER__)\.tar\.gz
     }
 
