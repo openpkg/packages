@@ -29,7 +29,7 @@
 #   package information
 Name:         lha
 Summary:      Archiver using LZW Compression
-URL:          http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
+URL:          http://www2m.biglobe.ne.jp/~dolphin/lha/lha-unix.htm
 Vendor:       Nobutaka Watazaki
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Archiver
 License:      PD
 Version:      %{V_major}.%{V_minor}
-Release:      20061013
+Release:      20070916
 
 #   list of sources
 Source0:      http://www2m.biglobe.ne.jp/~dolphin/lha/prog/lha-%{V_major}%{V_minor}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog lha = {
         version   = %{V_major}%{V_minor}
-        url       = http://www2m.biglobe.ne.jp/~dolphin/lha/prog/
+        url       = http://www2m.biglobe.ne.jp/~dolphin/lha/lha-download.htm
         regex     = lha-(__VER__)\.tar\.gz
     }
 
