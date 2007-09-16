@@ -42,7 +42,7 @@
 %define       V_module_hof                 1.1
 %define       V_module_image               1.5
 %define       V_module_interwiki           1.x
-%define       V_module_legal               1.0
+%define       V_module_legal               1.1
 %define       V_module_livediscussions     1.2
 %define       V_module_mailhandler         1.2
 %define       V_module_nodevote            1.x
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20070905
+Release:      20070916
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
