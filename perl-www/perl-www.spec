@@ -42,7 +42,7 @@
 %define       V_cgi_application_plugin_dbh            4.00
 %define       V_cgi_application_plugin_session        1.02
 %define       V_cgi_application_plugin_stream         2.06
-%define       V_cgi_formbuilder                       3.0302
+%define       V_cgi_formbuilder                       3.0501
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070916
+Release:      20070917
 
 #   package options
 %option       with_curl  no
@@ -116,7 +116,7 @@ Source6:      http://www.cpan.org/modules/by-module/CGI/CGI-Echo-%{V_cgi_echo}.t
 Source7:      http://www.cpan.org/modules/by-module/CGI/CGI-Lite-%{V_cgi_lite}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/CGI/CGI-Panel-%{V_cgi_panel}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/CGI/CGI-Application-%{V_cgi_application}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/CGI/CGI-FormBuilder-%{V_cgi_formbuilder}.tgz
 Source11:     http://www.cpan.org/modules/by-module/CGI/CGI-FormMagick-%{V_cgi_formmagick}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/CGI/CGI-Minimal-%{V_cgi_minimal}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/CGI/CGI-Safe-%{V_cgi_safe}.tar.gz
@@ -301,7 +301,7 @@ AutoReqProv:  no
     prog perl-www:CGI-FormBuilder = {
         version   = %{V_cgi_formbuilder}
         url       = http://www.cpan.org/modules/by-module/CGI/
-        regex     = CGI-FormBuilder-(__VER__)\.tar\.gz
+        regex     = CGI-FormBuilder-(__VER__)\.(?:tar\.gz|tgz)
     }
     prog perl-www:CGI-FormMagick = {
         version   = %{V_cgi_formmagick}
