@@ -23,6 +23,11 @@
 #   wrap mtn(1) command for colorization via monotone-colorize(1)
 mtn () {
     case "$1" in
+        u|up|upd|upda|updat|update )
+            shift
+            @l_prefix@/bin/mtn update ${1+"$@"} 2>&1 |\
+            @l_prefix@/bin/monotone-colorize update
+            ;;
         s|st|sta|stat|statu|status )
             shift
             @l_prefix@/bin/mtn status ${1+"$@"} |\
