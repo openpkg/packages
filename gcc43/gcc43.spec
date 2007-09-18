@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20070915
+Release:      20070918
 
 #   package options
 %option       with_cxx       no
@@ -102,10 +102,6 @@ Provides:     gcc = %{version}-%{release}
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
         gcc/configure
-    %{l_shtool} subst -v -s \
-        -e 's;\(VERSUFFIX "\)\("\);\1 (%{l_openpkg_release -F "OpenPKG-%%t"})\2;' \
-        -e 's;\(bug_report_url\[\] = "\)[^"]*;\1<URL:http://www.openpkg.org/>;' \
-        gcc/version.c
     if [ ".%{V_comp}" != . ]; then
         %{l_shtool} subst -v -s \
             -e 's;(libdir)/gcc/;(libdir)/gcc%{V_comp}/;' \
@@ -179,6 +175,8 @@ Provides:     gcc = %{version}-%{release}
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ../configure \
+        --with-bugurl="http://openpkg.org/" \
+        --with-pkgversion="%{l_openpkg_release -F "OpenPKG-%%t"}" \
         --cache-file=./config.cache \
         --srcdir=`pwd`/.. \
         --prefix=%{l_prefix} \
