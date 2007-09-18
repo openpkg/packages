@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_ctalk 0.09a
+%define       V_ctalk 0.0.11a
 %define       V_ctpp  1.0.16
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_ctalk}
-Release:      20070912
+Release:      20070918
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ctalk-lang/ctalk-%{V_ctalk}.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ( cd ctalk-%{V_ctalk}
+    ( cd ctalk-*
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -99,7 +99,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd ctalk-%{V_ctalk}
+    ( cd ctalk-*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     ( cd ctpp-%{V_ctpp}
