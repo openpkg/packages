@@ -24,9 +24,9 @@
 
 #   versions of individual parts
 %define       V_perl              5.8.8
-%define       V_net_ssleay        1.30
-%define       V_crypt_ssleay      0.56
-%define       V_io_socket_ssl     1.08
+%define       V_net_ssleay        1.32
+%define       V_crypt_ssleay      0.57
+%define       V_io_socket_ssl     1.09
 
 #   package information
 Name:         perl-ssl
@@ -39,10 +39,10 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070810
+Release:      20070918
 
 #   list of sources
-Source0:      http://www.cpan.org/modules/by-module/Net/Net_SSLeay.pm-%{V_net_ssleay}.tar.gz
+Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSLeay-%{V_net_ssleay}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Crypt/Crypt-SSLeay-%{V_crypt_ssleay}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_socket_ssl}.tar.gz
 Patch0:       perl-ssl.patch
@@ -52,8 +52,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, perl-ds, perl-mail
+PreReq:       openssl, perl-ds, perl-mail
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,7 +77,7 @@ AutoReqProv:  no
     prog perl-ssl:Net-SSLeay = {
         version   = %{V_net_ssleay}
         url       = http://www.cpan.org/modules/by-module/Net/
-        regex     = Net_SSLeay.pm-(__VER__)\.tar\.gz
+        regex     = Net-SSLeay-(__VER__)\.tar\.gz
     }
 
 %prep

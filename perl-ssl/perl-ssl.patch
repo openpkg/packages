@@ -1,35 +1,35 @@
-Index: Crypt-SSLeay-0.56/Makefile.PL
---- Crypt-SSLeay-0.56/Makefile.PL.orig	2007-05-01 09:37:58 +0200
-+++ Crypt-SSLeay-0.56/Makefile.PL	2007-05-01 09:40:08 +0200
-@@ -39,15 +39,7 @@
+Index: Crypt-SSLeay-0.57/Makefile.PL
+--- Crypt-SSLeay-0.57/Makefile.PL.orig	2007-09-17 22:36:59 +0200
++++ Crypt-SSLeay-0.57/Makefile.PL	2007-09-18 08:28:09 +0200
+@@ -35,15 +35,7 @@
  }
  else {
      # Unix and the rest
 -    @POSSIBLE_SSL_DIRS = qw(
--        /usr/local/openssl
--        /usr/local/ssl
+-        /local
 -        /local/ssl
 -        /opt/ssl
--        /usr/local
--        /local
 -        /usr
+-        /usr/local
+-        /usr/local/ssl
+-        /usr/local/openssl
 -    );
 +    @POSSIBLE_SSL_DIRS = qw(/usr);
  }
  
- my @CANDIDATE = map {Candidate($_)} @POSSIBLE_SSL_DIRS;
-Index: IO-Socket-SSL-1.08/Makefile.PL
---- IO-Socket-SSL-1.08/Makefile.PL.orig	2007-05-01 09:38:01 +0200
-+++ IO-Socket-SSL-1.08/Makefile.PL	2007-05-01 09:38:01 +0200
-@@ -62,3 +62,4 @@
+ my @CANDIDATE = do {
+Index: IO-Socket-SSL-1.09/Makefile.PL
+--- IO-Socket-SSL-1.09/Makefile.PL.orig	2007-08-10 10:54:23 +0200
++++ IO-Socket-SSL-1.09/Makefile.PL	2007-09-18 08:28:09 +0200
+@@ -71,3 +71,4 @@
    'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
    'NO_META' => 1,
  );
 +
-Index: IO-Socket-SSL-1.08/SSL.pm
---- IO-Socket-SSL-1.08/SSL.pm.orig	2007-04-30 09:40:47 +0200
-+++ IO-Socket-SSL-1.08/SSL.pm	2007-05-01 09:37:49 +0200
-@@ -377,10 +377,7 @@
+Index: IO-Socket-SSL-1.09/SSL.pm
+--- IO-Socket-SSL-1.09/SSL.pm.orig	2007-09-13 21:19:34 +0200
++++ IO-Socket-SSL-1.09/SSL.pm	2007-09-18 08:28:09 +0200
+@@ -388,10 +388,7 @@
  
  sub read {
      my $self = shift;
@@ -41,3 +41,22 @@ Index: IO-Socket-SSL-1.08/SSL.pm
  }
  
  # contrary to the behavior of read sysread can read partial data
+Index: Net-SSLeay-1.32/Makefile.PL
+--- Net-SSLeay-1.32/Makefile.PL.orig	2007-09-18 08:28:10 +0200
++++ Net-SSLeay-1.32/Makefile.PL	2007-09-18 08:28:40 +0200
+@@ -11,10 +11,8 @@
+ ssleay();
+ 
+ build_requires('Sub::Uplevel');
+-build_requires('Test::Exception');
+ build_requires('Array::Compare');
+ build_requires('Tree::DAG_Node');
+-build_requires('Test::Warn');
+ requires('MIME::Base64');
+ 
+ clean_files(map { fixpath($_) } qw(
+@@ -33,3 +31,4 @@
+ 
+ auto_install();
+ WriteAll();
++
