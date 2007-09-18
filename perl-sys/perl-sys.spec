@@ -36,7 +36,7 @@
 %define       V_ipc_run             0.80
 %define       V_ipc_run3            0.037
 %define       V_ipc_signal          1.00
-%define       V_ipc_filter          0.001
+%define       V_ipc_filter          0.002
 %define       V_file_tail           0.99.3
 %define       V_freezethaw          0.43
 %define       V_authen_sasl         2.10
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070916
+Release:      20070918
 
 #   package options
 %option       with_pam   no
