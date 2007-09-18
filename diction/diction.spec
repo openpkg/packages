@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Writing
 License:      GPL
-Version:      1.02
-Release:      20061013
+Version:      1.11
+Release:      20070918
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/diction/diction-%{version}.tar.gz
