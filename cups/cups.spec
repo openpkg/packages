@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL/LGPL (with exceptions)
-Version:      1.2.12
-Release:      20070713
+Version:      1.3.2
+Release:      20070919
 
 #   package options
 %option       with_ssl   no
@@ -93,6 +93,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc \
         --with-cups-user=%{l_musr} \
         --with-cups-group=%{l_mgrp} \
+        --disable-gssapi \
         --disable-slp \
 %if "%{with_ssl}" == "yes"
         --enable-ssl \
