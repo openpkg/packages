@@ -76,7 +76,7 @@ Index: DBD-SQLite-1.14/dbdimp.c
              /* There are bug reports that say this should be sqlite3_reset() */
              sqlite3_finalize(imp_sth->stmt);
 -            sqlite_error(sth, (imp_xxh_t*)imp_sth, imp_sth->retval, (char*)sqlite3_errmsg(imp_dbh->db));
-+            sqlite_error(sth, (imp_xxh_t*)imp_sth, retval, defererr);
++            sqlite_error(sth, (imp_xxh_t*)imp_sth, imp_sth->retval, defererr);
 +            free(defererr);
              return -5;
          }
