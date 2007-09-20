@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20070915
+Release:      20070920
 
 #   package options
 %option       with_assert          no
@@ -127,6 +127,7 @@ AutoReqProv:  no
 %if "%{with_assert}" == "no"
     CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
+    CFLAGS="$CFLAGS -DSQLITE_MAX_SQL_LENGTH=10000000"
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"
     LIBS="-lm"
