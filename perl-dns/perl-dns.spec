@@ -25,6 +25,7 @@
 #   versions of individual parts
 %define       V_perl                  5.8.8
 %define       V_net_dns               0.61
+%define       V_net_dns_async         1.06
 
 #   package information
 Name:         perl-dns
@@ -37,10 +38,11 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070802
+Release:      20070920
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-DNS-%{V_net_dns}.tar.gz
+Source1:      http://www.cpan.org/modules/by-module/Net/Net-DNS-Async-%{V_net_dns_async}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,16 +64,23 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-DNS-(__VER__)\.tar\.gz
     }
+    prog perl-dns:Net-DNS-Async = {
+        version   = %{V_net_dns_async}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-DNS-Async-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
