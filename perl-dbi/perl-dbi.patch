@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.13/Makefile.PL
---- DBD-SQLite-1.13/Makefile.PL.orig	2006-09-08 05:45:13 +0200
-+++ DBD-SQLite-1.13/Makefile.PL	2007-06-26 21:06:20 +0200
+Index: DBD-SQLite-1.14/Makefile.PL
+--- DBD-SQLite-1.14/Makefile.PL.orig	2007-08-28 21:57:09 +0200
++++ DBD-SQLite-1.14/Makefile.PL	2007-09-20 09:40:47 +0200
 @@ -10,34 +10,6 @@
  }
  use Config;
@@ -43,10 +43,10 @@ Index: DBD-SQLite-1.13/Makefile.PL
 -my $libs = '';
 -$libs .= "-L$sqlite_lib " if ($sqlite_lib); 
 -$libs .= "-lsqlite3 " unless ($force_local);
-+my $inc = `@l_prefix@/bin/pkg-config sqlite3 --cflags-only-I`;
-+$inc =~ s/\r?\n$//s;
++my $inc  = `@l_prefix@/bin/pkg-config sqlite3 --cflags-only-I`;
++$inc     =~ s/\r?\n$//s;
 +my $libs = `@l_prefix@/bin/pkg-config sqlite3 --libs`;
-+$libs =~ s/\r?\n$//s;
++$libs    =~ s/\r?\n$//s;
  
  WriteMakefile(
      'NAME'          => 'DBD::SQLite',
@@ -59,22 +59,23 @@ Index: DBD-SQLite-1.13/Makefile.PL
 -    $libs ? ('LIBS' => $libs) : (),
 +    'LIBS'          => [ $libs ],
      'OPTIMIZE'      => "-O2",
-     'DEFINE'        => "-DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize}" .
+     'DEFINE'        => "-DSQLITE_CORE -DSQLITE_ENABLE_FTS2 -DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize}" .
                         ( ($Config{d_usleep} ||
-Index: DBD-SQLite-1.13/dbdimp.c
---- DBD-SQLite-1.13/dbdimp.c.orig	2006-09-08 06:50:50 +0200
-+++ DBD-SQLite-1.13/dbdimp.c	2007-06-26 21:06:20 +0200
-@@ -394,14 +394,17 @@
+Index: DBD-SQLite-1.14/dbdimp.c
+--- DBD-SQLite-1.14/dbdimp.c.orig	2007-08-24 04:51:25 +0200
++++ DBD-SQLite-1.14/dbdimp.c	2007-09-20 09:42:02 +0200
+@@ -394,15 +394,18 @@
      
      sqlite_trace(3, "Execute returned %d cols\n", DBIc_NUM_FIELDS(imp_sth));
      if (DBIc_NUM_FIELDS(imp_sth) == 0) {
 +        char *defererr = strdup((char*)sqlite3_errmsg(imp_dbh->db));
-         while ((retval = sqlite3_step(imp_sth->stmt)) != SQLITE_DONE) {
-             if (retval == SQLITE_ROW) {
+         while ((imp_sth->retval = sqlite3_step(imp_sth->stmt)) != SQLITE_DONE) {
+             if (imp_sth->retval == SQLITE_ROW) {
                  continue;
              }
+             /* There are bug reports that say this should be sqlite3_reset() */
              sqlite3_finalize(imp_sth->stmt);
--            sqlite_error(sth, (imp_xxh_t*)imp_sth, retval, (char*)sqlite3_errmsg(imp_dbh->db));
+-            sqlite_error(sth, (imp_xxh_t*)imp_sth, imp_sth->retval, (char*)sqlite3_errmsg(imp_dbh->db));
 +            sqlite_error(sth, (imp_xxh_t*)imp_sth, retval, defererr);
 +            free(defererr);
              return -5;
@@ -83,9 +84,9 @@ Index: DBD-SQLite-1.13/dbdimp.c
          /* warn("Finalize\n"); */
          sqlite3_reset(imp_sth->stmt);
          imp_sth->nrow = sqlite3_changes(imp_dbh->db);
-Index: DBD-SQLite-1.13/dbdimp.h
---- DBD-SQLite-1.13/dbdimp.h.orig	2006-09-08 06:50:50 +0200
-+++ DBD-SQLite-1.13/dbdimp.h	2007-06-26 21:06:20 +0200
+Index: DBD-SQLite-1.14/dbdimp.h
+--- DBD-SQLite-1.14/dbdimp.h.orig	2007-08-23 02:45:08 +0200
++++ DBD-SQLite-1.14/dbdimp.h	2007-09-20 09:42:28 +0200
 @@ -4,7 +4,7 @@
  #define _DBDIMP_H   1
  
