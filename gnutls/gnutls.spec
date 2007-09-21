@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      GPL
-Version:      2.0.0
-Release:      20070904
+Version:      2.0.1
+Release:      20070921
 
 #   package options
 %option       with_cxx   no
