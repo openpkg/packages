@@ -210,9 +210,10 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
 
     #   post adjustment: move files
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/DB_CONFIG.example
 %if "%{with_server}" == "yes"
-    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/DB_CONFIG.example \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/DB_CONFIG
+    mv  $RPM_BUILD_ROOT%{l_prefix}/var/openldap/openldap-data/DB_CONFIG.example \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openldap/openldap-data/DB_CONFIG
 %endif
 
     #   post adjustment: enable and correct slurpd.pid (slapd.pid as a precaution, too)
@@ -264,7 +265,6 @@ AutoReqProv:  no
 %if "%{with_server}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/schema
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/DB_CONFIG
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/sbin
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/openldap
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/slapi-plugin.h
@@ -280,7 +280,6 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/fsl/fsl.openldap' \
         '%config %{l_prefix}/etc/openldap/schema/*.schema' \
         '%config %{l_prefix}/etc/openldap/schema/*.ldif' \
-        '%config %{l_prefix}/etc/openldap/DB_CONFIG' \
 %endif
         '%config %{l_prefix}/etc/openldap/*.conf'
 
