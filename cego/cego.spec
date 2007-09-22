@@ -27,7 +27,7 @@
 #   package version
 %define       V_base  1.1.4
 %define       V_xml   1.0.10
-%define       V_cego  1.4.0
+%define       V_cego  1.4.1
 
 #   package information
 Name:         cego
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20070910
+Release:      20070922
 
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
