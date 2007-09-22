@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      7.10
-Release:      20070608
+Version:      7.21
+Release:      20070922
 
 #   package options
 %option       with_ical   no
@@ -74,7 +74,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    #   tarball of 7.21 extracts as wrong version 7.20
+    %setup -q -n citadel-7.20
     %patch -p0
 
 %build
