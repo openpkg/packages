@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.38
-Release:      20070916
+Release:      20070922
 
 #   package options
 %option       with_server   yes
