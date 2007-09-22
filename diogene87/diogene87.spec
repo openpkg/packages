@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_diogene87  1.0.0rc3
+%define       V_diogene87  1.0.0rc4
 %define       V_narcisse81 0.0.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20070720
+Release:      20070922
 
 #   package options
 %option       with_fsl  yes
