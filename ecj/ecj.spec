@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4M1
-%define       V_dist S-3.4M1-200708091105
+%define       V_opkg 3.4M2
+%define       V_dist S-3.4M2-200709210919
 
 #   package information
 Name:         ecj
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_opkg}
-Release:      20070901
+Release:      20070923
 
 #   list of sources
-Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj.jar
+Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj-%{V_opkg}.jar
 Source1:      ecj.sh
 
 #   build information
@@ -77,7 +77,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE ecj.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/ecj
     %{l_shtool} install -c -m 644 \
-        %{SOURCE ecj.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ecj/
+        %{SOURCE ecj-%{V_opkg}.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ecj/ecj.jar
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
