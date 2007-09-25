@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_libevent     1.3d
+%define       V_libevent     1.3e
 %define       V_libeventxx   0.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20070827
+Release:      20070925
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{V_libevent}.tar.gz
