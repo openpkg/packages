@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_urpmi               4.10.10
-%define       V_urpmi_rpm           4.10.10-1mdv2008.0
+%define       V_urpmi               4.10.11
+%define       V_urpmi_rpm           4.10.11-1mdv2008.0
 %define       V_urpm                2.03
 %define       V_urpm_rpm            2.03-1mdv2008.0
 %define       V_mdv_distribconf     3.10
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20070921
+Release:      20070925
 
 #   package options
 %option       with_wget      no
