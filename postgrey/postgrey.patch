@@ -1,0 +1,9 @@
+Index: postgrey
+--- postgrey.orig	2007-09-06 16:32:58 +0200
++++ postgrey	2007-09-26 23:55:53 +0200
+@@ -1,4 +1,4 @@
+-#!/usr/bin/perl -T -w
++#!/usr/bin/perl -w
+ 
+ # Postgrey: a Postfix Greylisting Policy Server
+ # Copyright (c) 2004-2007 ETH Zurich
