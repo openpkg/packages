@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      3.9.7
-Release:      20070724
+Version:      3.9.8
+Release:      20070926
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
