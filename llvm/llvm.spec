@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      2.0
-Release:      20070603
+Version:      2.1
+Release:      20070927
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
