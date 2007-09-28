@@ -48,7 +48,7 @@
 %define       V_class_trigger            0.12
 %define       V_class_errorhandler       0.01
 %define       V_class_whitehole          0.04
-%define       V_class_singleton          1.03
+%define       V_class_singleton          1.4
 %define       V_data_locations           5.4
 %define       V_data_swap                0.05
 %define       V_data_flow                0.09
@@ -108,7 +108,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070920
+Release:      20070928
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
