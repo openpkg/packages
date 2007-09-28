@@ -33,7 +33,7 @@
 %define       V_business_paypal            0.02
 %define       V_business_paypal_ewp        1.00
 %define       V_business_paypal_ipn        1.94
-%define       V_business_paypal_api        0.51
+%define       V_business_paypal_api        0.52
 
 #   package information
 Name:         perl-biz
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070905
+Release:      20070928
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Business/Business-Hours-%{V_business_hours}.tar.gz
