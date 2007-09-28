@@ -25,8 +25,8 @@
 #   package version
 %define       V_urpmi               4.10.12
 %define       V_urpmi_rpm           4.10.12-1mdv2008.0
-%define       V_urpm                2.04
-%define       V_urpm_rpm            2.04-1mdv2008.0
+%define       V_urpm                2.05
+%define       V_urpm_rpm            2.05-1mdv2008.0
 %define       V_mdv_distribconf     3.10
 %define       V_mdv_distribconf_rpm 3.10-1mdv2008.0
 %define       V_mdv_packdrakeng     1.13
