@@ -33,11 +33,11 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.92.2
-Release:      20070720
+Release:      20070929
 
 #   package options
-%option       with_snmp no
 %option       with_fsl  yes
+%option       with_snmp no
 
 #   list of sources
 Source0:      ftp://puck.nether.net/pub/jared/sysmon-%{version}.tar.gz
@@ -67,7 +67,8 @@ AutoReqProv:  no
 %description
     Sysmon is a network monitoring tool designed to provide high
     performance and accurate network monitoring. Currently supported
-    protocols include SMTP, IMAP, HTTP, TCP, UDP, NNTP, and PING tests.
+    protocols include SMTP, IMAP, HTTP, NNTP, RADIUS, SNMP, TCP, UDP,
+    and ICMP/PING tests.
 
 %track
     prog sysmon = {
@@ -100,7 +101,6 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
-    CPPFLAGS="%{l_cppflags ncurses}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
 %if "%{with_snmp}" == "yes"
     LIBS="%{l_fsl_libs} `%{l_prefix}/bin/net-snmp-config --libs`" \
@@ -112,9 +112,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix}
 
     #   build program
-    %{l_make} %{l_mflags -O} \
-        CPPFLAGS="%{l_cppflags ncurses}" \
-        LDFLAGS="%{l_ldflags}"
+    %{l_make} %{l_mflags}
 
 %install
     #   install program
