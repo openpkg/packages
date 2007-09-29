@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20070720
+Release:      20070929
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
@@ -51,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib, gtk, tiff, jpeg, png, giflib
-PreReq:       glib, gtk, tiff, jpeg, png, giflib
+BuildPreReq:  glib, gtk, tiff, jpeg, png, giflib, freetype
+PreReq:       glib, gtk, tiff, jpeg, png, giflib, freetype
 AutoReq:      no
 AutoReqProv:  no
 
