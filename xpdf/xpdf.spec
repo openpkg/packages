@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_base       3.01
-%define       V_patchlevel 2
+%define       V_base       3.02
+%define       V_patchlevel 1
 
 #   package information
 Name:         xpdf
@@ -37,20 +37,19 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20061016
+Release:      20070929
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
-Patch0:       xpdf.patch
-Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl%{V_patchlevel}.patch
+Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl%{V_patchlevel}.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, freetype >= 2.2, t1lib, xpm, lesstif
-PreReq:       X11, freetype >= 2.2, t1lib, xpm, lesstif
+BuildPreReq:  X11, freetype >= 2.2, t1lib, xpm, openmotif
+PreReq:       X11, freetype >= 2.2, t1lib, xpm, openmotif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,8 +73,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p0
-    %patch -p1 -P 1
+    %patch -p1
 
 %build
     CC="%{l_cc}" \
