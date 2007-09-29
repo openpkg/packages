@@ -148,7 +148,8 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/fsl/fsl.sysmon'
+        '%config %{l_prefix}/etc/fsl/fsl.sysmon' \
+        '%config %{l_prefix}/etc/sysmon/sysmon.conf'
 
 %files -f files
 
