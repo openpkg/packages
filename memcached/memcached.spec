@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20070922
+Release:      20070929
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog memcached:memcached = {
         version   = %{V_memcached}
-        url       = http://www.danga.com/memcached/download.bml
+        url       = http://www.danga.com/memcached/dist/
         regex     = memcached-(__VER__)\.tar\.gz
     }
     prog memcached:cache-memcached = {
