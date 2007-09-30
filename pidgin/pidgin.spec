@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 2.2.0
-%define       V_opkg 2.2.0
+%define       V_dist 2.2.1
+%define       V_opkg 2.2.1
 
 #   package information
 Name:         pidgin
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070916
+Release:      20070930
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pidgin/pidgin-%{V_dist}.tar.bz2
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gtk2, gnutls, gcrypt, gpg-error, zlib
-PreReq:       gtk2, gnutls, gcrypt, gpg-error, zlib
+BuildPreReq:  gtk2, gnutls, gcrypt, gpg-error, zlib, perl, ncurses
+PreReq:       gtk2, gnutls, gcrypt, gpg-error, zlib, perl, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,7 +79,8 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --datadir=%{l_prefix}/share/pidgin \
         --enable-gnutls=yes \
-        --enable-nss=no
+        --enable-nss=no \
+        --enable-perl
     %{l_make} %{l_mflags -O}
 
 %install
