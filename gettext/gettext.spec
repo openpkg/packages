@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      0.16.1
-Release:      20070720
+Release:      20070930
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -60,10 +60,13 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+
+%build
     #   strip Automake version numbers from binaries
     %{l_shtool} subst \
         -e 's;-${am__api_version};;g' \
-        `find . -name configure`
+        `find . -name configure -print`
+
     #   remove part that conflicts with libiconv
     %{l_shtool} subst \
         -e '/localcharset.\$lo/d' \
@@ -76,6 +79,8 @@ AutoReqProv:  no
         -e 's;^.*intl-java/Makefile.*$;;' \
         -e 's;^.*intl-csharp/Makefile.*$;;' \
         gettext-runtime/configure
+
+    #   disable a few parts from building
     %{l_shtool} subst \
         -e 's;@BUILDJAVA@;no;g' \
         -e 's;@BUILDJAVAEXE@;no;g' \
@@ -89,7 +94,7 @@ AutoReqProv:  no
         gettext-tools/src/read-java.c \
         gettext-tools/src/urlget.c
 
-%build
+    #   configure toolkit
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -107,13 +112,19 @@ AutoReqProv:  no
         --disable-csharp \
         --disable-java \
         --disable-shared
+
+    #   build toolkit
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install toolkit
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
+
+    #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gettext/projects
@@ -122,6 +133,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/xemacs
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libgettext*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

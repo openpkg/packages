@@ -1,6 +1,39 @@
+Index: gettext-runtime/intl/libgnuintl.h.in
+--- gettext-runtime/intl/libgnuintl.h.in.orig	2006-11-27 18:02:00 +0100
++++ gettext-runtime/intl/libgnuintl.h.in	2007-09-30 10:24:14 +0200
+@@ -88,7 +88,7 @@
+    If he doesn't, we choose the method.  A third possible method is
+    _INTL_REDIRECT_ASM, supported only by GCC.  */
+ #if !(defined _INTL_REDIRECT_INLINE || defined _INTL_REDIRECT_MACROS)
+-# if __GNUC__ >= 2 && !(__APPLE_CC__ > 1) && !defined __MINGW32__ && !(__GNUC__ == 2 && defined _AIX) && (defined __STDC__ || defined __cplusplus)
++# if __GNUC__ >= 2 && !(__APPLE_CC__+0 > 1) && !defined __MINGW32__ && !(__GNUC__ == 2 && defined _AIX) && (defined __STDC__ || defined __cplusplus)
+ #  define _INTL_REDIRECT_ASM
+ # else
+ #  ifdef __cplusplus
+@@ -110,7 +110,7 @@
+ /* _INTL_MAY_RETURN_STRING_ARG(n) declares that the given function may return
+    its n-th argument literally.  This enables GCC to warn for example about
+    printf (gettext ("foo %y")).  */
+-#if __GNUC__ >= 3 && !(__APPLE_CC__ > 1 && defined __cplusplus)
++#if __GNUC__ >= 3 && !(__APPLE_CC__+0 > 1 && defined __cplusplus)
+ # define _INTL_MAY_RETURN_STRING_ARG(n) __attribute__ ((__format_arg__ (n)))
+ #else
+ # define _INTL_MAY_RETURN_STRING_ARG(n)
+Index: gettext-runtime/intl/plural-exp.c
+--- gettext-runtime/intl/plural-exp.c.orig	2006-11-27 18:02:00 +0100
++++ gettext-runtime/intl/plural-exp.c	2007-09-30 10:24:51 +0200
+@@ -27,7 +27,7 @@
+ 
+ #include "plural-exp.h"
+ 
+-#if (defined __GNUC__ && !(__APPLE_CC__ > 1)) \
++#if (defined __GNUC__ && !(__APPLE_CC__+0 > 1)) \
+     || (defined __STDC_VERSION__ && __STDC_VERSION__ >= 199901L)
+ 
+ /* These structs are the constant expression for the germanic plural
 Index: gettext-tools/gnulib-lib/execute.c
 --- gettext-tools/gnulib-lib/execute.c.orig	2006-11-27 18:14:50 +0100
-+++ gettext-tools/gnulib-lib/execute.c	2007-07-11 22:40:24 +0200
++++ gettext-tools/gnulib-lib/execute.c	2007-09-30 10:23:36 +0200
 @@ -193,6 +193,9 @@
       dependent which error is reported which way.  We treat both cases as
       equivalent.  */
@@ -13,7 +46,7 @@ Index: gettext-tools/gnulib-lib/execute.c
    bool actions_allocated;
 Index: gettext-tools/gnulib-lib/vasprintf.c
 --- gettext-tools/gnulib-lib/vasprintf.c.orig	2006-11-27 18:14:53 +0100
-+++ gettext-tools/gnulib-lib/vasprintf.c	2007-07-11 22:40:24 +0200
++++ gettext-tools/gnulib-lib/vasprintf.c	2007-09-30 10:23:36 +0200
 @@ -32,13 +32,14 @@
  #endif
  
@@ -51,7 +84,7 @@ Index: gettext-tools/gnulib-lib/vasprintf.c
  int
 Index: gettext-tools/libgettextpo/vasprintf.c
 --- gettext-tools/libgettextpo/vasprintf.c.orig	2006-11-27 18:15:09 +0100
-+++ gettext-tools/libgettextpo/vasprintf.c	2007-07-11 22:41:59 +0200
++++ gettext-tools/libgettextpo/vasprintf.c	2007-09-30 10:23:36 +0200
 @@ -32,13 +32,14 @@
  #endif
  
@@ -89,7 +122,7 @@ Index: gettext-tools/libgettextpo/vasprintf.c
  int
 Index: gnulib-local/lib/vasprintf.c
 --- gnulib-local/lib/vasprintf.c.orig	2006-09-15 14:01:51 +0200
-+++ gnulib-local/lib/vasprintf.c	2007-07-11 22:40:24 +0200
++++ gnulib-local/lib/vasprintf.c	2007-09-30 10:23:36 +0200
 @@ -32,13 +32,14 @@
  #endif
  
