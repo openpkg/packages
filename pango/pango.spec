@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_glib_major   2.12
-%define       V_pango_major  1.16
-%define       V_pango_minor  4
+%define       V_glib_major   2.14
+%define       V_pango_major  1.18
+%define       V_pango_minor  0
 
 #   package information
 Name:         pango
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20070720
+Release:      20070930
 
 #   list of sources
 Source0:      ftp://ftp.gtk.org/pub/pango/%{V_pango_major}/pango-%{version}.tar.bz2
@@ -92,6 +92,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
