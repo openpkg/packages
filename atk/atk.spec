@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_glib_major  2.12
-%define       V_atk_major   1.12
-%define       V_atk_minor   4
+%define       V_glib_major  2.14
+%define       V_atk_major   1.20
+%define       V_atk_minor   0
 
 #   package information
 Name:         atk
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_atk_major}.%{V_atk_minor}
-Release:      20070720
+Release:      20070930
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{version}.tar.bz2
