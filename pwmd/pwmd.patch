@@ -33,9 +33,9 @@ Index: libpwmd-4.0.3/pwmc.c
      timeout = -1;
  
      while ((opt = getopt(argc, argv, "T:N:D:EhvaP:t:p:s:Sd:")) != EOF) {
-Index: pwmd-1.0/src/Makefile.am
---- pwmd-1.0/src/Makefile.am.orig	2007-08-29 00:45:35 +0200
-+++ pwmd-1.0/src/Makefile.am	2007-09-04 10:36:13 +0200
+Index: pwmd-1.1/src/Makefile.am
+--- pwmd-1.1/src/Makefile.am.orig	2007-08-29 00:45:35 +0200
++++ pwmd-1.1/src/Makefile.am	2007-09-04 10:36:13 +0200
 @@ -1,7 +1,7 @@
  bin_PROGRAMS = pwmd
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
