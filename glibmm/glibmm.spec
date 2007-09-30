@@ -23,9 +23,8 @@
 ##
 
 #   package version
-%define       V_glibmm         2.12.10
-%define       V_glibmm_major   2.12
-%define       V_glib_major     2.12
+%define       V_glibmm         2.14.0
+%define       V_glibmm_major   2.14
 
 #   package information
 Name:         glibmm
@@ -38,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_glibmm}
-Release:      20070611
+Release:      20070930
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/glibmm-%{version}.tar.bz2
@@ -60,7 +59,7 @@ AutoReqProv:  no
 %track
     prog glibmm = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glib_major}/
+        url       = http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/
         regex     = glibmm-(__VER__)\.tar\.bz2
     }
 
