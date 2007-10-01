@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.2.1
-Release:      20070720
+Version:      2.2.2
+Release:      20071001
 
 #   package options
 %option       with_fsl  yes
@@ -99,7 +99,7 @@ AutoReqProv:  no
         --with-workdir=%{l_prefix}/var/cfengine
 
     #   build package
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     #   install package
