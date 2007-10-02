@@ -35,7 +35,7 @@
 %define       V_time_tai64         2.11
 %define       V_datetime_locale    0.35
 %define       V_datetime           0.41
-%define       V_datetime_timezone  0.67
+%define       V_datetime_timezone  0.68
 %define       V_time_piece         1.11
 
 #   package information
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070915
+Release:      20071002
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
