@@ -22,9 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_mod_perl     2.0.3
-
 #   package information
 Name:         apache-perl
 Summary:      Apache Extension: Perl Scripting Language
@@ -35,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      Artistic/GPL
-Version:      %{V_mod_perl}
-Release:      20070628
+Version:      2.0.3
+Release:      20071002
 
 #   list of sources
-Source0:      http://perl.apache.org/dist/mod_perl-%{V_mod_perl}.tar.gz
+Source0:      http://perl.apache.org/dist/mod_perl-%{version}.tar.gz
 Source1:      apache-perl.pl
 Source2:      apache-perl.conf
 Patch0:       apache-perl.patch
@@ -71,13 +68,13 @@ AutoReqProv:  no
 
 %track
     prog apache-perl:mod_perl = {
-        version   = %{V_mod_perl}
+        version   = %{version}
         url       = http://perl.apache.org/dist/
         regex     = mod_perl-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n mod_perl-%{V_mod_perl}
+    %setup -q -n mod_perl-%{version}
     %patch -p0
 
 %build
@@ -128,7 +125,7 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-         %{l_files_std} `cat perl-openpkg-files` \
+        %{l_files_std} `cat perl-openpkg-files` \
         '%config %{l_prefix}/etc/apache/apache-perl.pl' \
         '%config %{l_prefix}/etc/apache/apache.d/apache-perl.conf'
 
