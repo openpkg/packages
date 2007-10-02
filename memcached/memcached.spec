@@ -84,7 +84,7 @@ AutoReqProv:  no
     prog memcached:libmemcached = {
         version   = %{V_libmemcached}
         url       = http://tangent.org/552/libmemcached.html
-        regex     = libmemcache-(__VER__)\.tar\.gz
+        regex     = libmemcached-(__VER__)\.tar\.gz
     }
 
 %prep
