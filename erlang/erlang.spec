@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_real R11B-3
-%define       V_opkg R11B.3
+%define       V_real R11B-5
+%define       V_opkg R11B.5
 
 #   package information
 Name:         erlang
@@ -37,11 +37,12 @@ Class:        EVAL
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20070326
+Release:      20071002
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
 Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real}.tar.gz
+Patch0:       erlang.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +69,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n otp_src_%{V_real}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -84,7 +86,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
-      for file in erl erlc epmd run_erl to_erl dialyzer ; do
+      for file in erl erlc epmd run_erl to_erl dialyzer escript typer; do
           rm -f $file
           ln -s ../lib/erlang/bin/$file $file
       done
