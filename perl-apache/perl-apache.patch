@@ -7,19 +7,3 @@
 -);
 \ No newline at end of file
 +);
---- libapreq-1.1/Makefile.PL.orig	2007-03-07 14:19:02.000000000 +0100
-+++ libapreq-1.1/Makefile.PL	2007-03-07 15:22:56.000000000 +0100
-@@ -98,6 +98,13 @@
-     }
- }
- 
-+sub MY::subdirs {
-+     my $self = shift;
-+     my $string = $self->MM::subdirs;
-+     $string =~ s/(cd c\s.*all\s+)(.*)/$1 $2 LINKTYPE="static"/; 
-+     return $string;
-+}
-+
- sub MY::pasthru {
-      my $self = shift;
-     chomp(my $str = $self->MM::pasthru);

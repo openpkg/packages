@@ -38,7 +38,6 @@
 %define       V_apache_session_sharedmem 0.6
 %define       V_apache_tempfile          0.05
 %define       V_apache_db                0.13
-%define       V_apache_libapreq          1.1
 
 #   package information
 Name:         perl-apache
@@ -51,7 +50,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070622
+Release:      20071002
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
@@ -68,7 +67,6 @@ Source10:     http://www.cpan.org/modules/by-module/Apache/Apache-Session-SQLite
 Source11:     http://www.cpan.org/modules/by-module/Apache/Apache-Session-SharedMem-%{V_apache_session_sharedmem}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Apache/Apache-TempFile-%{V_apache_tempfile}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Apache/Apache-DB-%{V_apache_db}.tar.gz
-Source14:     http://www.cpan.org/modules/by-authors/id/J/JI/JIMW/libapreq-%{V_apache_libapreq}.tar.gz
 Patch0:       perl-apache.patch
 
 #   build information
@@ -97,7 +95,6 @@ AutoReqProv:  no
     - Apache::Session::SharedMem (%{V_apache_session_sharedmem})
     - Apache::TempFile (%{V_apache_tempfile})
     - Apache::DB (%{V_apache_db})
-    - libapreq (%{V_apache_libapreq})
 
 %track
     prog perl-apache:Apache-Admin-Config = {
@@ -170,11 +167,6 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Apache/
         regex     = Apache-TempFile-(__VER__)\.tar\.gz
     }
-    prog perl-apache:libapreq = {
-        version   = %{V_apache_libapreq}
-        url       = http://www.cpan.org/modules/by-authors/id/J/JI/JIMW/
-        regex     = libapreq-(__VER__)\.tar\.gz
-    }
 
 %prep
     %setup -q -c
@@ -191,7 +183,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
-    %setup -q -T -D -a 14
     %patch -p0
 
 %build
@@ -213,7 +204,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
