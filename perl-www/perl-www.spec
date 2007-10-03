@@ -87,7 +87,7 @@
 %define       V_net_openid_consumer                   0.14
 %define       V_net_openid_server                     0.13
 %define       V_www_scraper                           3.05
-%define       V_web_scraper                           0.19
+%define       V_web_scraper                           0.20
 
 #   package information
 Name:         perl-www
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070929
+Release:      20071003
 
 #   package options
 %option       with_curl  no
