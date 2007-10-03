@@ -25,7 +25,7 @@
 #   package versions
 %define       V_vl  7.1
 %define       V_vs  71
-%define       V_pl  132
+%define       V_pl  135
 
 #   package information
 Name:         vim
@@ -186,6 +186,9 @@ Patch129:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.129
 Patch130:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.130
 Patch131:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.131
 Patch132:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.132
+Patch133:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.133
+Patch134:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.134
+Patch135:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.135
 
 #   build information
 Prefix:       %{l_prefix}
