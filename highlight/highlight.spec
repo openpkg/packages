@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.6.4
-%define       V_dist 2.6.4
+%define       V_opkg 2.6.5
+%define       V_dist 2.6.5
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070914
+Release:      20071003
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
@@ -45,7 +45,7 @@ Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
