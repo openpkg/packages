@@ -25,7 +25,7 @@
 #   package versions
 %define       V_base    1.6.0
 %define       V_openpkg 1.6.0.3
-%define       V_sundist 6u2
+%define       V_sundist 6u3
 %define       V_sunfsys 1.6.0_03
 %define       V_sunsupp 6
 
