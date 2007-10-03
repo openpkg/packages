@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      2.8.5
-Release:      20070910
+Version:      2.8.6
+Release:      20071003
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
