@@ -24,9 +24,9 @@
 
 #   package versions
 %define       V_base    1.6.0
-%define       V_openpkg 1.6.0.2
+%define       V_openpkg 1.6.0.3
 %define       V_sundist 6u2
-%define       V_sunfsys 1.6.0_02
+%define       V_sunfsys 1.6.0_03
 %define       V_sunsupp 6
 
 #   package information
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20070827
+Release:      20071003
 
 #   package options
 %option       with_demo     no
