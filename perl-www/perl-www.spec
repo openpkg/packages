@@ -67,7 +67,7 @@
 %define       V_www_mechanize                         1.30
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.06
-%define       V_www_mechanize_shell                   0.44
+%define       V_www_mechanize_shell                   0.46
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.43
 %define       V_www_search                            2.495
@@ -87,7 +87,7 @@
 %define       V_net_openid_consumer                   0.14
 %define       V_net_openid_server                     0.13
 %define       V_www_scraper                           3.05
-%define       V_web_scraper                           0.20
+%define       V_web_scraper                           0.21
 
 #   package information
 Name:         perl-www
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071003
+Release:      20071004
 
 #   package options
 %option       with_curl  no
