@@ -46,6 +46,7 @@ Release:      20071004
 %option       with_threads         no
 %option       with_fts1            no
 %option       with_fts2            no
+%option       with_fts3            no
 %option       with_odbc            no
 %option       with_jdbc            no
 
