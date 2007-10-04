@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.45
-Release:      20061013
+Release:      20071004
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/sam2p-%{version}.tar.gz
