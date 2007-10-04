@@ -25,21 +25,21 @@
 #   package information
 Name:         sophie
 Summary:      Sophie Anti-Virus Scanner Daemon
-URL:          http://www.vanja.com/tools/sophie/
+URL:          http://www.clanfield.info/sophie/
 Vendor:       Vanja Hrustic et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        AntiVirus
 License:      GPL
-Version:      3.04rc2
-Release:      20070720
+Version:      3.05
+Release:      20071004
 
 #   package options
 %option       with_fsl yes
 
 #   list of sources
-Source0:      http://www.vanja.com/tools/sophie/sophie-%{version}.tar.bz2
+Source0:      http://www.clanfield.info/sophie/sophie-%{version}.tar.bz2
 Source1:      fsl.sophie
 Source2:      rc.sophie
 Source3:      sophie.cfg
@@ -71,8 +71,8 @@ AutoReqProv:  no
 %track
     prog sophie = {
         version   = %{version}
-        url       = http://www.vanja.com/tools/sophie/
-        regex     = sophie-(__VER__)\.tar\.bz2
+        url       = http://www.clanfield.info/sophie/
+        regex     = sophie-(\d+(\.\d+)+)\.tar\.bz2
     }
 
 %prep
