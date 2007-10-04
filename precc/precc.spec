@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Open Source
-Version:      2.58
-Release:      20070627
+Version:      2.60
+Release:      20071004
 
 #   list of sources
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
@@ -41,7 +41,7 @@ Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -67,38 +67,45 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    ( cd src
+    ( cd build
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      ./configure \
-            --prefix=$RPM_BUILD_ROOT%{l_prefix}
-      %{l_make} %{l_mflags} all
+      %{l_prefix}/bin/bash ../src/configure \
+          --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          --srcdir=$PWD/../src/
+      %{l_make} %{l_mflags} \
+          BLDDIR="$PWD" \
+          all
     ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include/precc \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/precc
-    ( cd src
+
+    ( cd build
       %{l_make} %{l_mflags} \
-           install install-doc
+          BLDDIR="$PWD" \
+          INSTALL_ROOT="$RPM_BUILD_ROOT" \
+          prefix="%{l_prefix}" \
+          install install-doc
     ) || exit $?
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
-       $RPM_BUILD_ROOT%{l_prefix}/include/precc/
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/preccx \
-       $RPM_BUILD_ROOT%{l_prefix}/share/precc/doc
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc1.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc1.a
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc2.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc2.a
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/libcc4.a \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc4.a
+
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/include/precc \
+        $RPM_BUILD_ROOT%{l_prefix}/share/precc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/precc/
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/preccx \
+        $RPM_BUILD_ROOT%{l_prefix}/share/precc/doc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libcc1.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc1.a
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libcc2.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc2.a
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libcc4.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libprecc4.a
+
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/precc/doc/*'
