@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_engine   3.2.07.161
+%define       V_engine   3.2.07.185
 %define       V_ides_maj 4
-%define       V_ides_min 14
+%define       V_ides_min 22
 
 #   package information
 Name:         sav
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20070206
+Release:      20071004
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
