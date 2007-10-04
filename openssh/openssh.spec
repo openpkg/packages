@@ -28,7 +28,7 @@
 %define       V_watchdog    4.4p1
 %define       V_ldap_base   4.6p1
 %define       V_ldap_vers   0.3.9
-%define       V_connect     1.96
+%define       V_connect     100
 %define       V_hpn         4.7p1-hpn12v19
 
 #   package information
@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20070929
+Release:      20071004
 
 #   package options
 %option       with_fsl          yes
