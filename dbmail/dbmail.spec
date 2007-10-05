@@ -25,8 +25,8 @@
 #   package component versions
 %define       V_major     2.2
 %define       V_minor     7
-%define       V_micro     rc2
-%define       V_micro_sep -rc2
+%define       V_micro     rc3
+%define       V_micro_sep -rc3
 
 #   package information
 Name:         dbmail
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}%{V_micro}
-Release:      20070927
+Release:      20071005
 
 #   package options
 %option       with_fsl    yes
@@ -104,7 +104,7 @@ AutoReqProv:  no
 
 %track
     prog dbmail = {
-        version   = %{version}
+        version   = %{V_major}.%{V_minor}%{V_micro_sep}
         url       = http://www.dbmail.org/index.php?page=download
         regex     = dbmail-(\d+\.[02468](?:\.\d+)+(-?rc\d+)?)\.tar\.gz
     }
