@@ -42,7 +42,6 @@ Release:      20071005
 #   package options
 %option       with_dnssec    yes
 %option       with_threads   no
-%option       with_libbind   no
 %option       with_dlz_pgsql no
 %option       with_dlz_mysql no
 %option       with_dlz_ldap  no
@@ -126,11 +125,6 @@ Conflicts:    powerdns
 %else
         --without-openssl \
 %endif
-%if "%{with_libbind}" == "yes"
-        --with-libbind \
-%else
-        --without-libbind \
-%endif
 %if "%{with_threads}" == "yes"
         --enable-threads \
 %else
@@ -145,6 +139,7 @@ Conflicts:    powerdns
 %if "%{with_dlz_ldap}" == "yes"
         --with-dlz-ldap=%{l_prefix} \
 %endif
+        --without-libbind \
         --with-libtool \
         --disable-shared \
         --disable-nls
