@@ -50,6 +50,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    editline
 
 %description
     Libedit is terminal library for convenient command line editing.

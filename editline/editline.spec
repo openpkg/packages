@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      1.12
-Release:      20061013
+Release:      20071005
 
 #   list of sources
 Source0:      http://http.us.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
@@ -46,6 +46,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
+Conflicts:    libedit
 
 %description
     Editline is a C library for convenient command line editing.
