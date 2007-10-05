@@ -35,7 +35,7 @@
 %define       V_dbix_wrapper                    0.24
 %define       V_dbix_contextualfetch            1.03
 %define       V_ima_dbi                         0.35
-%define       V_class_dbi                       3.0.16
+%define       V_class_dbi                       3.0.17
 %define       V_class_dbi_plugin                0.03
 %define       V_class_dbi_plugin_type           0.02
 %define       V_class_dbi_plugin_abstractcount  0.07
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070918
+Release:      20071005
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
