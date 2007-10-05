@@ -64,7 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -c -T
-    (cd .. && unzip -q %{SOURCE0}) || exit $?
+    ( cd .. && unzip -q %{SOURCE0} ) || exit $?
     %patch -p0
 
 %build
@@ -77,6 +77,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject
     cp -rp eclipsito.jar plugins \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/
+    find $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/ -type d -print0 | xargs -0 chmod 755
+    find $RPM_BUILD_ROOT%{l_prefix}/libexec/ganttproject/ -type f -print0 | xargs -0 chmod 644
     touch $RPM_BUILD_ROOT%{l_prefix}/etc/ganttproject/ganttproject-eclipsito-config.xml
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;/bin/bash;%{l_bash};' \
