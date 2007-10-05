@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.6.9p5
-Release:      20070907
+Release:      20071005
 
 #   package options
 %option       with_fsl    yes
@@ -121,6 +121,7 @@ AutoReqProv:  no
     true=`%{l_shtool} path true` \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/sudo \
         --with-noexec=%{l_prefix}/libexec/sudo/sudo_noexec.so \
         --with-logpath=%{l_prefix}/var/sudo/sudo.log \
@@ -169,6 +170,7 @@ AutoReqProv:  no
         Makefile
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         noexecdir=$RPM_BUILD_ROOT%{l_prefix}/libexec/sudo \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudo
 

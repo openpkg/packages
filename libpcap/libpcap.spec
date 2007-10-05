@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      0.9.8
-Release:      20070926
+Release:      20071005
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -66,7 +66,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    ./configure --prefix=%{l_prefix}
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
