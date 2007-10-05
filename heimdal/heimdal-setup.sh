@@ -65,3 +65,17 @@ echo "++ exporting keytab file for \"host/$host\" from Kerberos database"
 ( echo "ext_keytab host/$host"
 ) | @l_prefix@/sbin/kadmin -l -p admin/admin
 
+echo "++ adding ipropd master \"iprop/$host\" to Kerberos database"
+( echo -n "add"
+  echo -n " --random-key"
+  echo -n " --max-ticket-life=1day --max-renewable-life=1week"
+  echo -n " --expiration-time=never --pw-expiration-time=never"
+  echo -n " --attributes=\"\""
+  echo -n " iprop/$host"
+  echo ""
+) | @l_prefix@/sbin/kadmin -l -p admin/admin
+
+echo "++ exporting keytab file for \"host/$host\" from Kerberos database"
+( echo "ext_keytab iprop/$host"
+) | @l_prefix@/sbin/kadmin -l -p admin/admin
+

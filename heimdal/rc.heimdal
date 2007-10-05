@@ -9,6 +9,8 @@
     heimdal_flags_kdc=""
     heimdal_flags_kadmind=""
     heimdal_flags_kpasswdd=""
+    heimdal_flags_ipropd_master=""
+    heimdal_flags_ipropd_slave=""
     heimdal_log_prolog="true"
     heimdal_log_epilog="true"
     heimdal_log_numfiles="10"
@@ -20,6 +22,8 @@
     heimdal_pidfile_kdc="@l_prefix@/var/heimdal/run/kdc.pid"
     heimdal_pidfile_kadmind="@l_prefix@/var/heimdal/run/kadmind.pid"
     heimdal_pidfile_kpasswdd="@l_prefix@/var/heimdal/run/kpasswdd.pid"
+    heimdal_pidfile_ipropd_master="@l_prefix@/var/heimdal/run/ipropd-master.pid"
+    heimdal_pidfile_ipropd_slave="@l_prefix@/var/heimdal/run/ipropd-slave.pid"
     heimdal_signal () {
         [ -f $heimdal_pidfile_kdc ] \
             && kill -$1 `cat $heimdal_pidfile_kdc`
@@ -30,9 +34,17 @@
         [ -f $heimdal_pidfile_kpasswdd ] \
             && kill -$1 `cat $heimdal_pidfile_kpasswdd`
         local rc_heimdal_kpasswdd=$?
-        [ $rc_heimdal_kdc      -eq 0 -o \
-          $rc_heimdal_kadmind  -eq 0 -o \
-          $rc_heimdal_kpasswdd -eq 0     ]
+        [ -f $heimdal_pidfile_ipropd_master ] \
+            && kill -$1 `cat $heimdal_pidfile_ipropd_master`
+        local rc_heimdal_ipropd_master=$?
+        [ -f $heimdal_pidfile_ipropd_slave ] \
+            && kill -$1 `cat $heimdal_pidfile_ipropd_slave`
+        local rc_heimdal_ipropd_slave=$?
+        [ $rc_heimdal_kdc           -eq 0 -o \
+          $rc_heimdal_kadmind       -eq 0 -o \
+          $rc_heimdal_kpasswdd      -eq 0 -o \
+          $rc_heimdal_ipropd_master -eq 0 -o \
+          $rc_heimdal_ipropd_slave  -eq 0     ]
     }
 
 %status -u @l_susr@ -o
@@ -61,6 +73,15 @@
                 nohup @l_prefix@/sbin/kpasswdd $heimdal_flags_kpasswdd &
                 echo $! >$heimdal_pidfile_kpasswdd
                 ;;
+            ipropd-master )
+                nohup @l_prefix@/sbin/ipropd-master $heimdal_flags_ipropd_master &
+                echo $! >$heimdal_pidfile_ipropd_master
+                ;;
+            ipropd-slave )
+                nohup @l_prefix@/sbin/ipropd-slave $heimdal_flags_ipropd_slave \
+                    `cat @l_prefix@/etc/heimdal/ipropd.master` &
+                echo $! >$heimdal_pidfile_ipropd_slave
+                ;;
         esac
     done
 
@@ -69,9 +90,11 @@
     rcService heimdal active no && exit 0
     heimdal_signal TERM
     sleep 5
-    rm -f $heimdal_pidfile_kdc      2>/dev/null || true
-    rm -f $heimdal_pidfile_kadmind  2>/dev/null || true
-    rm -f $heimdal_pidfile_kpasswdd 2>/dev/null || true
+    rm -f $heimdal_pidfile_kdc           2>/dev/null || true
+    rm -f $heimdal_pidfile_kadmind       2>/dev/null || true
+    rm -f $heimdal_pidfile_kpasswdd      2>/dev/null || true
+    rm -f $heimdal_pidfile_ipropd_master 2>/dev/null || true
+    rm -f $heimdal_pidfile_ipropd_slave  2>/dev/null || true
 
 %restart -u @l_susr@
     rcService heimdal enable yes || exit 0
