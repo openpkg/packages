@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL/LGPL (with exceptions)
 Version:      1.3.3
-Release:      20070929
+Release:      20071005
 
 #   package options
 %option       with_ssl   no
@@ -86,6 +86,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --bindir=%{l_prefix}/libexec/cups \
         --sbindir=%{l_prefix}/libexec/cups \
+        --mandir=%{l_prefix}/man \
         --with-docdir=%{l_prefix}/share/doc/cups \
         --localstatedir=%{l_prefix}/var/cups \
         --with-logdir=%{l_prefix}/var/cups/log \
