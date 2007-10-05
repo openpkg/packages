@@ -50,15 +50,15 @@
 %daily -u @l_susr@
     rcService bind enable yes || exit 0
     shtool rotate -f \
-        -n ${bind_stats_numfiles} -s ${bind_stats_minsize} -d \
-        -z ${bind_stats_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${bind_stats_prolog}" \
-        -E "${bind_stats_epilog}" \
+        -n $bind_stats_numfiles -s $bind_stats_minsize -d \
+        -z $bind_stats_complevel -m 644 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$bind_stats_prolog" \
+        -E "$bind_stats_epilog" \
         @l_prefix@/var/bind/named.stats
     shtool rotate -f \
-        -n ${bind_log_numfiles} -s ${bind_log_minsize} -d \
-        -z ${bind_log_complevel} -m 644 -o @l_rusr@ -g @l_rgrp@ \
-        -P "${bind_log_prolog}" \
-        -E "${bind_log_epilog}; rc bind reload" \
+        -n $bind_log_numfiles -s $bind_log_minsize -d \
+        -z $bind_log_complevel -m 644 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$bind_log_prolog" \
+        -E "$bind_log_epilog; rc bind reload" \
         @l_prefix@/var/bind/named.log
 

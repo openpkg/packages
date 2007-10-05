@@ -49,7 +49,7 @@ Release:      20071005
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
 Source1:      bind.txt
-Source9:      rc.bind
+Source2:      rc.bind
 
 #   build information
 Prefix:       %{l_prefix}
