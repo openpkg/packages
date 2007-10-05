@@ -1,6 +1,6 @@
-;
-;   db.localhost -- zonefile for the forward mapping of the loopback network
-;
+;;
+;;  db.localhost -- zonefile for the forward mapping of the loopback network
+;;
 
 $TTL    86400
 

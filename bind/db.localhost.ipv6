@@ -1,6 +1,6 @@
-;
-;   db.localhost.ipv6 -- zonefile for the IPv6 reverse mapping of the loopback network
-;
+;;
+;;  db.localhost.ipv6 -- zonefile for the IPv6 reverse mapping of the loopback network
+;;
 
 $TTL    86400
 
