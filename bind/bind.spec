@@ -37,7 +37,12 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20070725
+Release:      20071005
+
+#   package options
+%option       with_dnssec   yes
+%option       with_threads  no
+%option       with_libbind  no
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
@@ -55,8 +60,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_dnssec}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    powerdns
@@ -79,25 +86,43 @@ Conflicts:    powerdns
 
 %prep
     %setup -q -n bind-%{V_dist}
+
+%build
+    #   configure program
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-
-%build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="`pkg-config openssl --libs`" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+%if "%{with_dnssec}" == "yes"
+    LIBS="$LIBS `pkg-config openssl --libs`"
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/bind \
         --localstatedir=%{l_prefix}/var/bind \
+%if "%{with_dnssec}" == "yes"
         --with-openssl=%{l_prefix} \
-        --with-libtool \
+%else
+        --without-openssl \
+%endif
+%if "%{with_libbind}" == "yes"
+        --with-libbind \
+%else
         --without-libbind \
+%endif
+%if "%{with_threads}" == "yes"
+        --enable-threads \
+%else
         --disable-threads \
+%endif
+        --with-libtool \
         --disable-shared \
         --disable-nls
+
+    #   build program
     %{l_make} %{l_mflags}
 
 %install
