@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.38
-Release:      20070922
+Release:      20071005
 
 #   package options
 %option       with_server   yes
@@ -117,6 +117,7 @@ AutoReqProv:  no
     ARGS="$ARGS --enable-slapd"
     ARGS="$ARGS --enable-slurpd"
     ARGS="$ARGS --disable-modules"
+    ARGS="$ARGS --enable-local"
     ARGS="$ARGS --enable-ldbm"
     ARGS="$ARGS --enable-ldbm-api=berkeley"
     ARGS="$ARGS --enable-ldbm-type=btree"
