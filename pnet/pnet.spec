@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Language
 License:      GPL
 Version:      0.8.0
-Release:      20070916
+Release:      20071005
 
 #   package options
 %option       with_threads  yes
@@ -89,6 +89,8 @@ Conflicts:    mono
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
 %if "%{with_threads}" == "yes"
         --enable-threads=posix \
 %else
