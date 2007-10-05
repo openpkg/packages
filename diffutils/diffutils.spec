@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      2.8.7
-Release:      20070924
+Release:      20071005
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz

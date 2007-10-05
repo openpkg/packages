@@ -32,7 +32,7 @@ Index: man/diff3.1
  Treat all files as text.
  .TP
 +\fB\-O\fR
-+Always show content of OLDFILE in bracketing output of unmerged changes.
++Always show content of OLDFILE in bracketing output of unmerged changes. (OpenPKG only)
 +.TP
  \fB\-\-strip\-trailing\-cr\fR
  Strip trailing carriage return on input.
