@@ -42,9 +42,9 @@ Release:      20071005
 #   package options
 %option       with_dnssec    yes
 %option       with_threads   no
-%option       with_dlz_pgsql no
-%option       with_dlz_mysql no
-%option       with_dlz_ldap  no
+%option       with_pgsql     no
+%option       with_mysql     no
+%option       with_ldap      no
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
@@ -66,15 +66,15 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-%if "%{with_dlz_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
 %endif
-%if "%{with_dlz_mysql}" == "yes"
+%if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
 %endif
-%if "%{with_dlz_ldap}" == "yes"
+%if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
@@ -110,7 +110,7 @@ Conflicts:    powerdns
     export CFLAGS="%{l_cflags -O} %{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
-%if "%{with_dlz_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes"
     CFLAGS="$CFLAGS %{l_cppflags postgresql .}"
 %endif
 %if "%{with_dnssec}" == "yes"
@@ -130,13 +130,13 @@ Conflicts:    powerdns
 %else
         --disable-threads \
 %endif
-%if "%{with_dlz_pgsql}" == "yes"
+%if "%{with_pgsql}" == "yes"
         --with-dlz-postgres=%{l_prefix} \
 %endif
-%if "%{with_dlz_mysql}" == "yes"
+%if "%{with_mysql}" == "yes"
         --with-dlz-mysql=%{l_prefix} \
 %endif
-%if "%{with_dlz_ldap}" == "yes"
+%if "%{with_ldap}" == "yes"
         --with-dlz-ldap=%{l_prefix} \
 %endif
         --without-libbind \
