@@ -33,10 +33,11 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      1.0.1
-Release:      20070809
+Release:      20071005
 
 #   package options
-%option       with_fsl  yes
+%option       with_fsl   yes
+%option       with_ldap  no
 
 #   list of sources
 Source0:      ftp://ftp.pdc.kth.se/pub/heimdal/src/heimdal-%{version}.tar.gz
@@ -45,6 +46,7 @@ Source2:      fsl.heimdal
 Source3:      krb5.conf
 Source4:      kdc.conf
 Source5:      heimdal-setup.sh
+Patch0:       heimdal.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,6 +59,10 @@ PreReq:       fsl >= 1.2.0
 %endif
 BuildPreReq:  readline, openssl, db
 PreReq:       readline, openssl, db
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
+%endif
 AutoReq:      no
 AutoReqProv:  no
 Conflicts:    kerberos
@@ -77,17 +83,18 @@ Conflicts:    kerberos
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;^\(DIST_SUBDIRS = \) appl \(.*\)$;\1\2;' \
-        Makefile.in
-    %{l_shtool} subst \
-        -e 's;^\(SUBDIRS = \) appl \(.*\)$;\1\2;' \
-        Makefile.in
+    %patch -p0
 
 %build
     #   configure toolkit
     %{l_shtool} subst \
-        -e 's;/krb5.conf:/etc/krb5.conf;%{l_prefix}/etc/heimdal/krb5.conf;g' \
+        -e 's;^\(DIST_SUBDIRS.*\) appl \(.*\)$;\1\2;' \
+        Makefile.in
+    %{l_shtool} subst \
+        -e 's;^\(SUBDIRS.*\) appl \(.*\)$;\1\2;' \
+        Makefile.in
+    %{l_shtool} subst \
+        -e 's;/krb5.conf:/etc/krb5.conf;/krb5.conf;g' \
         lib/krb5/constants.c
     %{l_shtool} subst \
         -e 's;/var/heimdal;%{l_prefix}/var/heimdal/db;g' \
@@ -107,6 +114,9 @@ Conflicts:    kerberos
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
+        --sysconfdir=%{l_prefix}/etc/heimdal \
         --includedir=%{l_prefix}/include/heimdal \
         --libdir=%{l_prefix}/lib/heimdal \
         --libexecdir=%{l_prefix}/sbin \
@@ -120,6 +130,11 @@ Conflicts:    kerberos
         --with-openssl-include=%{l_prefix}/include \
         --enable-berkeley-db \
         --disable-ndbm-db \
+%if "%{with_ldap}" == "yes"
+        --with-openldap=%{l_prefix} \
+        --with-openldap-lib=%{l_prefix}/lib \
+        --with-openldap-include=%{l_prefix}/include \
+%endif
         --enable-kcm \
         --without-krb4 \
         --enable-pthread-support \
@@ -151,6 +166,34 @@ Conflicts:    kerberos
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/compile_et
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+
+    #   provide executable wrappers
+    %{l_shtool} mkdir -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/heimdal
+    for bin in \
+        gss hxtool kdestroy kgetcred kinit klist \
+        kpasswd mk_cmds string2key verify_krb5_conf; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$bin \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/heimdal/$bin
+        ( echo "#!/bin/sh"
+          echo "LD_LIBRARY_PATH=\"%{l_prefix}/lib/heimdal:/lib:/usr/lib\""
+          echo "export LD_LIBRARY_PATH"
+          echo "exec %{l_prefix}/libexec/heimdal/$bin \${1+\"\$@\"}"
+        ) >$RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+        chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/$bin
+    done
+    for bin in \
+        hprop hpropd iprop-log ipropd-master ipropd-slave kadmin kadmind \
+        kcm kdc kdigest kimpersonate kpasswdd kstash ktutil; do
+        mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/$bin \
+            $RPM_BUILD_ROOT%{l_prefix}/libexec/heimdal/$bin
+        ( echo "#!/bin/sh"
+          echo "LD_LIBRARY_PATH=\"%{l_prefix}/lib/heimdal:/lib:/usr/lib\""
+          echo "export LD_LIBRARY_PATH"
+          echo "exec %{l_prefix}/libexec/heimdal/$bin \${1+\"\$@\"}"
+        ) >$RPM_BUILD_ROOT%{l_prefix}/sbin/$bin
+        chmod 755 $RPM_BUILD_ROOT%{l_prefix}/sbin/$bin
+    done
 
     #   install setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -201,25 +244,34 @@ Conflicts:    kerberos
           echo "  \$ $RPM_INSTALL_PREFIX/sbin/heimdal-setup <realm> <domain>"
           echo "where <domain> is the primary DNS zone of this setup and"
           echo "<realm> by convention is the upper-case version of <domain>."
+          echo ""
           echo "After this you should start the Kerberos server with:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/openpkg rc heimdal start"
           echo ""
+          echo "Then you should change the password of the admin/admin user"
+          echo "from the default \"admin\" to something secure:"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -l -p admin/admin \\ "
+          echo "    passwd -p <new-password> admin/admin"
+          echo ""
           echo "Then you should add and attach all remote hosts to Heimdal"
-          echo "by running the following command on each remote host:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin"
-          echo "  kadmin> add host/<hostname>.<domain>"
-          echo "  kadmin> ext_keytab host/<hostname>.<domain>"
-          echo "  kadmin> exit"
+          echo "by running the following command on each *remote* host:"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin \\ "
+          echo "     add --random-key --attributes=\"\" \\ "
+          echo "     --max-ticket-life=1day --max-renewable-life=1week \\ "
+          echo "     --expiration-time=never --pw-expiration-time=never \\ "
+          echo "     host/<hostname>.<domain>"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin \\ "
+          echo "     ext_keytab host/<hostname>.<domain>"
           echo ""
           echo "Then you should add all your users to Heimdal via:"
-          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin"
-          echo "  kadmin> add <user>/<user>@<realm>"
-          echo "  kadmin> exit"
+          echo "  \$ $RPM_INSTALL_PREFIX/sbin/kadmin -p admin/admin \\ "
+          echo "  add --password=<password> --use-defaults \\ "
+          echo "  <user>/<user>@<realm>"
           echo ""
-          echo "After this, your users can authenticate against"
-          echo "Heimdal on all attached hosts via:"
+          echo "After this, your users can use Kerberos all attached hosts:"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/kinit <user>/<user>"
           echo "  \$ $RPM_INSTALL_PREFIX/bin/klist"
+          echo "  \$ $RPM_INSTALL_PREFIX/bin/kdestroy"
         ) | %{l_rpmtool} msg -b -t notice
     fi
     #   after upgrade, restore status
