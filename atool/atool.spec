@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.33.0
-Release:      20070822
+Release:      20071005
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/atool/atool-%{version}.tar.gz
@@ -73,7 +73,8 @@ AutoReqProv:  no
 
 %build
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
 
 %install
