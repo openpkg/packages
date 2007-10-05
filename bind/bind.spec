@@ -44,6 +44,7 @@ Release:      20071005
 %option       with_threads   no
 %option       with_pgsql     no
 %option       with_mysql     no
+%option       with_odbc      no
 %option       with_ldap      no
 
 #   list of sources
@@ -67,6 +68,10 @@ PreReq:       postgresql, openssl
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
 PreReq:       mysql
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  ODBC
+PreReq:       ODBC
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl
@@ -129,6 +134,9 @@ Conflicts:    powerdns
 %endif
 %if "%{with_mysql}" == "yes"
         --with-dlz-mysql=%{l_prefix} \
+%endif
+%if "%{with_odbc}" == "yes"
+        --with-dlz-odbc=%{l_prefix} \
 %endif
 %if "%{with_ldap}" == "yes"
         --with-dlz-ldap=%{l_prefix} \
