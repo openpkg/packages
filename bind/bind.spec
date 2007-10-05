@@ -48,13 +48,7 @@ Release:      20071005
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
-Source2:      db.root
-Source3:      db.root.sh
-Source4:      db.localhost
-Source5:      db.localhost.ipv4
-Source6:      db.localhost.ipv6
-Source7:      named.conf
-Source8:      rndc.conf
+Source1:      bind.txt
 Source9:      rc.bind
 
 #   build information
@@ -174,22 +168,17 @@ Conflicts:    powerdns
         %{SOURCE rc.bind} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install a reasonable default configuration
+    #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/bind
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE named.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/bind/
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE rndc.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/bind/
-    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/bind \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bind/named.db
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE db.localhost} \
-        %{SOURCE db.localhost.ipv4} \
-        %{SOURCE db.localhost.ipv6} \
-        %{SOURCE db.root} \
-        %{SOURCE db.root.sh} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/bind/named.db/
+    for name in `grep "^<file" %{SOURCE bind.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        name_escaped=`echo "$name" | sed -e 's;/;\\\\/;g'`
+        (echo ""; cat %{SOURCE bind.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name_escaped\">/d" -e "/<\/file>/,\$d" >tmp.txt
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            tmp.txt $RPM_BUILD_ROOT%{l_prefix}/etc/bind/$name
+    done
 
     #   create an empty var directory
     %{l_shtool} mkdir -f -p -m 755 \
