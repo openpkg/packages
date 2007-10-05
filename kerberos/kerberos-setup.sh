@@ -49,6 +49,7 @@ echo "++ exporting keytab for \"kadmin/admin\" and \"kadmin/changepw\" from Kerb
 echo "++ adding \"host/$host\" to Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
     "add_principal -randkey host/$host"
+
 echo "++ exporting keytab for \"host/$host\" from Kerberos database"
 @l_prefix@/sbin/kadmin.local -p admin/admin -q \
     "ktadd -q -k @l_prefix@/etc/kerberos/krb5.keytab host/$host"
