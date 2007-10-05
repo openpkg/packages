@@ -2,13 +2,13 @@
 ##  fsl.heimdal -- OSSP fsl configuration
 ##
 
-ident (krlogind|krshd|login|ftpd|sserver|telnetd|kpropd)/.+ q{
+ident (kdc|kadmind|kpasswdd|ipropd-master|ipropd-slave)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/heimdal/heimdal.log",
+            path="@l_prefix@/var/heimdal/log/heimdal.log",
             perm=0644
         )
     }
