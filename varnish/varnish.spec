@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.1.1
-Release:      20070910
+Release:      20071006
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
@@ -72,32 +72,38 @@ AutoReqProv:  no
 
 %prep
     #   platform checks
-    ( case "%{l_platform -t}" in
-          *-freebsd[6-7]* ) ;;
-          *-linux2.6*     ) ;;
-          * )
-              set +x
-              ( echo "Platform \"%{l_platform -t}\" not supported."
-              ) | %{l_rpmtool} msg -b -t error
-              exit 1
-              ;;
-      esac
-    ) || exit $?
+    case "%{l_platform -t}" in
+        *-sunos5.1[01]* ) ;;
+        *-freebsd[6-7]* ) ;;
+        *-linux2.6*     ) ;;
+        * )
+            set +x
+            echo "Platform \"%{l_platform -t}\" not supported." |\
+                %{l_rpmtool} msg -b -t error
+            exit 1
+            ;;
+    esac
 
     #   unpack and patch Varnish distribution
     %setup -q
     %patch -p0
 
+%build
     #   ensure OpenPKG %{l_cc} is being used for VCL code generation
     %{l_shtool} subst \
         -e 's;@l_cc@;%{l_cc};g' \
         bin/varnishd/mgt_vcc.c
 
-%build
     #   configure package
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses} -DOPKG_PIDFILE=\\\"%{l_prefix}/var/varnish/varnishd.pid\\\"" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags ncurses}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS=""
+    CPPFLAGS="$CPPFLAGS -DOPKG_PIDFILE=\\\"%{l_prefix}/var/varnish/varnishd.pid\\\""
+    case "%{l_platform -t}" in
+        *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
+    esac
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
