@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_dist 1.5RC
-%define       V_opkg 1.5rc
+%define       V_dist   1.5RC3
+%define       V_opkg   1.5rc3
+%define       V_subdir 5652/16455
 
 #   package information
 Name:         joomla
@@ -37,10 +38,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20070803
+Release:      20071006
 
 #   list of sources
-Source0:      http://downloads.joomlacode.org/frsrelease/1/3/2/13213/Joomla-%{V_dist}.tar.gz
+Source0:      http://joomlacode.org/gf/download/frsrelease/%{V_subdir}/Joomla-%{V_dist}.tar.gz
 Source1:      joomla-setup.sh
 Source2:      joomla-apache.conf
 Source3:      rc.joomla
@@ -69,7 +70,12 @@ AutoReqProv:  no
     prog joomla = {
         version   = %{V_dist}
         url       = http://joomlacode.org/gf/project/joomla/frs/
-        regex     = Joomla-(__VER__)\.tar\.gz
+        regex     = frsrelease/\d+/\d+/Joomla-(__VER__)\.tar\.gz
+    }
+    prog joomla:subdir = {
+        version   = %{V_subdir}
+        url       = http://joomlacode.org/gf/project/joomla/frs/
+        regex     = frsrelease/(\d+/\d+)/Joomla-__VER__\.tar\.gz
     }
 
 %prep
