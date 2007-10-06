@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20071003
+Release:      20071006
 
 #   package options
 %option       with_demo     no
@@ -114,11 +114,11 @@ Provides:     JAVA-JDK
     cryptfile="%{SOURCE jce_policy-%{V_sunsupp}.zip}"
     pkgdir="%{V_sunfsys}"
     case "%{l_platform -t}" in
-        i?86-freebsd[456]* )
+        i?86-freebsd[567]* )
             pkgfile1="%{SOURCE diablo-caffe-freebsd6-i386-%{V_bsddist}.tar.bz2}"
             pkgdir="diablo-jdk%{V_bsdfsys}"
             ;;
-        amd64-freebsd[456]* )
+        amd64-freebsd[567]* )
             pkgfile1="%{SOURCE diablo-caffe-freebsd6-amd64-%{V_bsddist}.tar.bz2}"
             pkgdir="diablo-jdk%{V_bsdfsys}"
             ;;
@@ -163,11 +163,11 @@ Provides:     JAVA-JDK
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
         HOME=$RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk15
         case "%{l_platform -t}" in
-            i?86-freebsd[456]* )
+            i?86-freebsd[567]* )
                 %{l_bzip2} -d -c $pkgfile1 | %{l_tar} xf -
                 touch COPYING
                 ;;
-            amd64-freebsd[456]* )
+            amd64-freebsd[567]* )
                 %{l_bzip2} -d -c $pkgfile1 | %{l_tar} xf -
                 touch COPYING
                 ;;
