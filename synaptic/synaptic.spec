@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      0.57.2
-Release:      20061013
+Release:      20071006
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/synaptic/synaptic-%{version}.tar.gz
@@ -73,7 +73,6 @@ AutoReqProv:  no
 %build
     libs="`%{l_rpm_config} --ldflags --libs`"
     case "%{l_platform -t}" in
-        *-freebsd4* ) libs="$libs -lc_r"     ;;
         *-freebsd5* ) libs="$libs -lpthread" ;;
         *-linux*    ) libs="$libs -lpthread" ;;
         *-sunos*    ) libs="$libs -lpthread" ;;
