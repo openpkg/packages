@@ -1,16 +1,16 @@
 Index: dkim-filter/dkim-filter.c
---- dkim-filter/dkim-filter.c.orig	2007-03-01 22:16:43 +0100
-+++ dkim-filter/dkim-filter.c	2007-03-02 10:24:31 +0100
-@@ -62,7 +62,7 @@
+--- dkim-filter/dkim-filter.c.orig	2007-10-05 23:14:21 +0200
++++ dkim-filter/dkim-filter.c	2007-10-07 10:14:13 +0200
+@@ -56,7 +56,7 @@
+ #include <sm/string.h>
  
  /* libmilter includes */
- #ifndef DEBUG
 -#include "libmilter/mfapi.h"
 +#include "milter/mfapi.h"
- #endif /* !DEBUG */
  
  /* libdkim includes */
-@@ -2407,6 +2407,13 @@
+ #include <dkim.h>
+@@ -2879,6 +2879,13 @@
  		}
  	}
  
@@ -22,5 +22,5 @@ Index: dkim-filter/dkim-filter.c
 +	}
 +
  	/* get hostname; used in the X header and in new MIME boundaries */
- 	hostname = smfi_getsymval(ctx, "j");
+ 	hostname = dkimf_getsymval(ctx, "j");
  	if (hostname == NULL)
