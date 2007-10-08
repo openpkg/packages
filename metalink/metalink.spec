@@ -30,10 +30,10 @@ Vendor:       A. Bram Neijt
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Fileystem
+Group:        Filesystem
 License:      GPL
 Version:      0.3.3
-Release:      20070910
+Release:      20071008
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/metalinks/metalink-%{version}.tar.gz

@@ -30,10 +30,10 @@ Vendor:       Nadav Rotem
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Text
+Group:        Searching
 License:      GPL
 Version:      0.5.0
-Release:      20070610
+Release:      20071008
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libots/ots-%{version}.tar.gz

@@ -38,10 +38,10 @@ Vendor:       FreeDesktop Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        X11
+Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20070828
+Release:      20071008
 
 #   list of sources
 Source0:      http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-%{V_hicolor_icon_theme}.tar.gz

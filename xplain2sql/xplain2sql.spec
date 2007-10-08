@@ -30,10 +30,10 @@ Vendor:       Berend de Boer
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        RDBMS
+Group:        Database
 License:      Open Source
 Version:      3.0
-Release:      20070315
+Release:      20071008
 
 #   list of sources
 Source0:      http://www.berenddeboer.net/xplain2sql/xplain2sql-%{version}-csrc.tar.gz
