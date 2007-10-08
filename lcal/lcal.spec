@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      Open Source
-Version:      2.0.0
-Release:      20061013
+Version:      2.1.0
+Release:      20071008
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/lcal-%{version}.tgz
