@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_dist}
-Release:      20061016
+Release:      20071008
 
 #   list of sources
 Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
@@ -62,12 +62,12 @@ AutoReqProv:  no
     prog minicom = {
         version   = %{V_dist}
         url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
-        regex     = minicom-(__VER__)\.tar\.gz
+        regex     = minicom-(\d+\.\d+)\.tar\.gz
     }
     prog minicom:subdir = {
         version   = %{V_subdir}
         url       = http://alioth.debian.org/project/showfiles.php?group_id=30018&release_id=96
-        regex     = /(\d+)/minicom-__VER__\.tar\.gz
+        regex     = /(\d+)/minicom-\d+\.\d+\.tar\.gz
     }
 
 %prep
