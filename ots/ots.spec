@@ -30,7 +30,7 @@ Vendor:       Nadav Rotem
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Searching
+Group:        Writing
 License:      GPL
 Version:      0.5.0
 Release:      20071008
