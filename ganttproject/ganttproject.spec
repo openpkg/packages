@@ -30,10 +30,10 @@ Vendor:       Alexandre Thomas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Finance
+Group:        Calendar
 License:      GPL
 Version:      2.0.5
-Release:      20071005
+Release:      20071008
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip

@@ -30,10 +30,10 @@ Vendor:       Alec Thomas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Terminal
+Group:        Calendar
 License:      GPL
 Version:      0.1.20
-Release:      20070907
+Release:      20071008
 
 #   list of sources
 Source0:      http://swapoff.org/files/devtodo/devtodo-%{version}.tar.gz

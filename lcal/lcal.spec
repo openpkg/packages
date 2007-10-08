@@ -30,7 +30,7 @@ Vendor:       Andrew Rogers et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Postscript
+Group:        Calendar
 License:      Open Source
 Version:      2.1.0
 Release:      20071008

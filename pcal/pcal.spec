@@ -30,10 +30,10 @@ Vendor:       Andrew Rogers et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        Postscript
+Group:        Calendar
 License:      Open Source
 Version:      4.10.0
-Release:      20061013
+Release:      20071008
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/pcal-%{version}.tgz
