@@ -44,7 +44,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20071006
+Release:      20071009
 
 #   package options
 %option       with_ifsession  no
@@ -122,8 +122,8 @@ BuildPreReq:  opie
 PreReq:       opie
 %endif
 %if "%{with_kerberos}" == "yes"
-BuildPreReq:  kerberos
-PreReq:       kerberos
+BuildPreReq:  KERBEROS
+PreReq:       KERBEROS
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
@@ -283,7 +283,11 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
-          --enable-mit
+          `if [ -d %{l_prefix}/include/heimdal ]; then \
+              echo "--enable-heimdal"; \
+           else \
+              echo "--enable-mit"; \
+          fi`
       cp mod_gss.h ../include/
       cp mod_gss.c ../contrib/
     ) || exit $?
