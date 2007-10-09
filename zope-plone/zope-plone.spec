@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_major  2.5.3
+%define       V_major  2.5.4
 %define       V_minor  final
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20070720
+Release:      20071009
 
 #   list of sources
 Source0:      http://plone.googlecode.com/files/Plone-%{V_major}-%{V_minor}.tar.gz
