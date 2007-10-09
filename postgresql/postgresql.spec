@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20070925
+Release:      20071009
 
 #   package options
 %option       with_server       yes
@@ -103,8 +103,8 @@ BuildPreReq:  tcl, tcl::with_x11 = yes, X11
 PreReq:       tcl, tcl::with_x11 = yes, X11
 %endif
 %if "%{with_kerberos}" == "yes"
-BuildPreReq:  kerberos
-PreReq:       kerberos
+BuildPreReq:  KERBEROS
+PreReq:       KERBEROS
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -225,11 +225,6 @@ AutoReqProv:  no
 %if "%{with_jdbc}" == "yes"
     %setup -q -T -D -a 8
 %endif
-%if "%{with_kerberos}" == "yes"
-    %{l_shtool} subst \
-        -e 's;krb5 -ldes -lasn1 -lroken;krb5 -lk5crypto -lkrb5support -lcom_err;g' \
-        configure
-%endif
 
     #   adjust source tree
     %{l_shtool} subst \
@@ -263,8 +258,8 @@ AutoReqProv:  no
     LDFLAGS="$LDFLAGS -L`%{l_rc} --query x11_libdir`"
 %endif
 %if "%{with_kerberos}" == "yes"
-    CPPFLAGS="$CPPFLAGS %{l_cppflags kerberos}"
-    LDFLAGS="$LDFLAGS %{l_ldflags kerberos}"
+    CPPFLAGS="$CPPFLAGS `krb5-config --cflags`"
+    LIBS="$LIBS `krb5-config --libs`"
 %endif
 %if "%{with_pgcluster}" == "yes"
     case "%{l_platform -t}" in
