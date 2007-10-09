@@ -38,14 +38,15 @@ Release:      20071009
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/modauthkerb/mod_auth_kerb-%{version}.tar.gz
 Source1:      apache-kerberos.conf
+Patch0:       apache-kerberos.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  apache, kerberos
-PreReq:       apache, kerberos
+BuildPreReq:  apache, KERBEROS
+PreReq:       apache, KERBEROS
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mod_auth_kerb-%{version}
+    %patch -p0
 
 %build
     #   build module
