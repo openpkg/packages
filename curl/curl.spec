@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.17.0
-Release:      20070914
+Release:      20071009
 
 #   package options
 %option       with_ssl       yes
@@ -76,8 +76,8 @@ BuildPreReq:  ares
 PreReq:       ares
 %endif
 %if "%{with_kerberos}" == "yes"
-BuildPreReq:  kerberos
-PreReq:       kerberos
+BuildPreReq:  KERBEROS
+PreReq:       KERBEROS
 %endif
 %if "%{with_ssh}" == "yes"
 BuildPreReq:  libssh2
