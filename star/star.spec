@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major  1.5
-%define       V_minor  a85
+%define       V_minor  a86
 
 #   package information
 Name:         star
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Archiver
 License:      CDDL
 Version:      %{V_major}%{V_minor}
-Release:      20070913
+Release:      20071009
 
 #   list of sources
 Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
