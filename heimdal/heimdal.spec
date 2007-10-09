@@ -225,6 +225,14 @@ Conflicts:    kerberos
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 %endif
 
+    #   provide path compatibility to MIT Kerberos
+    %{l_shtool} mkln -s \
+        $RPM_BUILD_ROOT%{l_prefix}/include/heimdal \
+        $RPM_BUILD_ROOT%{l_prefix}/include/kerberos
+    %{l_shtool} mkln -s \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/heimdal \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
