@@ -33,20 +33,20 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20070804
+Release:      20071009
 
 #   package options
-%option       with_fsl    yes
-%option       with_sasldb yes
-%option       with_pam    no
-%option       with_login  no
-%option       with_ldap   no
-%option       with_mysql  no
-%option       with_pgsql  no
-%option       with_sqlite no
-%option       with_ntlm   no
-%option       with_otp    no
-%option       with_gss    no
+%option       with_fsl      yes
+%option       with_sasldb   yes
+%option       with_pam      no
+%option       with_login    no
+%option       with_ldap     no
+%option       with_mysql    no
+%option       with_pgsql    no
+%option       with_sqlite   no
+%option       with_ntlm     no
+%option       with_otp      no
+%option       with_kerberos no
 
 #   list of sources
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.gz
@@ -90,9 +90,9 @@ PreReq:       sqlite
 BuildPreReq:  opie
 PreReq:       opie
 %endif
-%if "%{with_gss}" == "yes"
-BuildPreReq:  kerberos
-PreReq:       kerberos
+%if "%{with_kerberos}" == "yes"
+BuildPreReq:  KERBEROS
+PreReq:       KERBEROS
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -135,7 +135,7 @@ AutoReqProv:  no
 %endif
 
     #   fix GSS/Kerberos support
-%if "%{with_gss}" == "yes"
+%if "%{with_kerberos}" == "yes"
     %{l_shtool} subst \
         -e 's;\(-lk5crypto\);\1 -lkrb5support;' \
         configure
@@ -163,8 +163,9 @@ AutoReqProv:  no
     cflags="$cflags -I%{l_cppflags postgresql}"
     libs="$libs -lssl -lcrypto -lcrypt"
 %endif
-%if "%{with_gss}" == "yes"
-    ldflags="$ldflags %{l_ldflags kerberos}"
+%if "%{with_kerberos}" == "yes"
+    cflags="$cflags `krb5-config --cflags gssapi`"
+    libs="$libs `krb5-config --libs gssapi`"
 %endif
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt" ;;
@@ -218,9 +219,9 @@ AutoReqProv:  no
         --disable-otp \
         --without-opie \
 %endif
-%if "%{with_gss}" == "yes"
+%if "%{with_kerberos}" == "yes"
         --enable-gssapi \
-        --with-gss_impl=mit \
+        --with-gss_impl=`if [ -d %{l_prefix}/include/heimdal ]; then echo "heimdal"; else echo "mit"; fi` \
 %else
         --disable-gssapi \
         --without-gss_impl \
