@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20071005
+Release:      20071009
 
 #   package options
 %option       with_fsl     yes
@@ -71,6 +71,7 @@ PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Provides:     KERBEROS
 Conflicts:    heimdal
 
 %description
