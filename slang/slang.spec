@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.1
+%define       V_minor 2
+
 #   package information
 Name:         slang
 Summary:      Display/Screen Management Library
@@ -32,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      BSD
-Version:      2.0.7
-Release:      20061105
+Version:      %{V_major}.%{V_minor}
+Release:      20071009
 
 #   list of sources
-Source0:      ftp://space.mit.edu/pub/davis/slang/v2.0/slang-%{version}.tar.bz2
+Source0:      ftp://space.mit.edu/pub/davis/slang/v%{V_major}/slang-%{version}.tar.bz2
 Source1:      slang.pc
 
 #   build information
@@ -58,26 +62,29 @@ AutoReqProv:  no
 %track
     prog slang = {
         version   = %{version}
-        url       = ftp://space.mit.edu/pub/davis/slang/v2.0/
+        url       = ftp://space.mit.edu/pub/davis/slang/v%{V_major}/
         regex     = slang-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
+    cp %{SOURCE slang.pc} slang.pc.in
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags}
-    cp %{SOURCE slang.pc} slang.pc.in
-    ./config.status --file=slang.pc
+    ./config.status \
+        --file=slang.pc
+    ( cd src
+      %{l_make} %{l_mflags} static
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd src
-      %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+      %{l_make} %{l_mflags} install-static DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_shtool} mkdir -f -p -m 755 \
