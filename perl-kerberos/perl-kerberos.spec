@@ -32,7 +32,7 @@
 
 #   package information
 Name:         perl-kerberos
-Summary:      Perl Modules for use with Kerberos
+Summary:      Perl Modules for use with MIT Kerberos
 URL:          http://www.cpan.org/
 Vendor:       Perl Community
 Packager:     OpenPKG Foundation e.V.
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070410
+Release:      20071009
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JH/JHORWITZ/Krb5-%{V_authen_krb5}.tar.gz
@@ -62,7 +62,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Perl modules for use with Kerberos:
+    Perl modules for use with MIT Kerberos:
     - Authen::Krb5 (%{V_authen_krb5})
     - Authen::Krb5::Admin (%{V_authen_krb5_admin})
     - Authen::Krb5::Simple (%{V_authen_krb5_simple})
