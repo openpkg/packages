@@ -33,11 +33,12 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.68
-Release:      20070830
+Release:      20071010
 
 #   package options
 %option       with_auth_cram_md5  no
 %option       with_auth_plaintext no
+%option       with_auth_sasl      no
 %option       with_content_scan   no
 %option       with_dlfunc         no
 %option       with_ipv6           no
@@ -64,6 +65,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, gzip
 PreReq:       OpenPKG, openpkg >= 20060823, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
+%if "%{with_auth_sasl}" == "yes"
+BuildPreReq:  sasl
+PreReq:       sasl
+%endif
 %if "%{with_dlfunc}" == "yes"
 BuildPreReq:  gcc
 %endif
@@ -186,6 +191,12 @@ Conflicts:    postfix, sendmail, ssmtp
 
       #   move frozen mails out of the main spool directory
       echo 'SUPPORT_MOVE_FROZEN_MESSAGES=yes'
+
+      #   support for external AUTH mechanisms
+%if "%{with_auth_sasl}" == "yes"
+      echo 'AUTH_CYRUS_SASL=yes'
+      echo 'AUTH_LIBS=%{l_ldflags} -lsasl2'
+%endif
 
       #   AUTH extensions of the SMTP as defined by RFC 2554
 %if "%{with_auth_cram_md5}" == "yes"
