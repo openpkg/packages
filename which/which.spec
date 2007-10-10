@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      2.16
-Release:      20061013
+Version:      2.17
+Release:      20071010
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~carlo17/which/which-%{version}.tar.gz
@@ -70,7 +70,9 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info
     %{l_make} %{l_mflags -O}
 
 %install
