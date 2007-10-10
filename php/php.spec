@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20070913
+Release:      20071010
 
 #   package options
 %option       with_suhosin              no
@@ -120,7 +120,7 @@ Source1:      http://www.hardened-php.net/suhosin/_media/suhosin-%{V_php_suhosin
 Source2:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
 Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
-Patch2:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/dev-lang/php/files/php-5.2.2-kolab.patch?format=raw
+Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/KOLAB_php_%{V_php}_Annotations.patch
 
 #   build information
 Prefix:       %{l_prefix}
