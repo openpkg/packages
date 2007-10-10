@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20070712
+Release:      20071010
 
 #   package options
 %option       with_ssl      yes
@@ -48,9 +48,9 @@ Release:      20070712
 %option       with_annotate no
 
 #   list of sources
-Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
+Source0:      ftp://ftp.cac.washington.edu/imap/old/imap-%{V_real}.tar.Z
 Patch0:       imap.patch
-Patch1:       imap.patch.annotate
+Patch1:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/imap/KOLAB_imap-c-client_%{V_real}_Annotations.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,7 +86,7 @@ Conflicts:    imaputils
     %setup -q -n imap-%{V_subdir}
     %patch -p0
 %if "%{with_annotate}" == "yes"
-    %patch -p0 -P 1
+    %patch -p1 -P 1
 %endif
 
 %build
