@@ -2,6 +2,7 @@
 2007
 ====
 
+20071010 upgrade to GNU tar 1.19
 20070914 upgrade to cURL 7.17.0
 20070909 print entire list of all %NoSource files instead of bailing out on the first missing file encountered
 20070321 upgrade to openpkg-registry 1.1.3 remove legacy code which had the side effect of the REGISTRY_UUID file being touched hourly

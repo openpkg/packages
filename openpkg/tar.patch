@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-06-29 13:01:32 +0200
-+++ Makefile.in	2007-06-30 09:41:22 +0200
-@@ -466,7 +466,7 @@
+--- Makefile.in.orig	2007-10-10 13:00:22 +0200
++++ Makefile.in	2007-10-10 17:01:10 +0200
+@@ -485,7 +485,7 @@
  target_alias = @target_alias@
  ACLOCAL_AMFLAGS = -I m4
  EXTRA_DIST = ChangeLog.1 PORTS
@@ -11,8 +11,8 @@ Index: Makefile.in
  	$(MAKE) $(AM_MAKEFLAGS) all-recursive
  
 Index: lib/argp-help.c
---- lib/argp-help.c.orig	2007-06-28 19:18:55 +0200
-+++ lib/argp-help.c	2007-06-30 09:41:22 +0200
+--- lib/argp-help.c.orig	2007-09-28 15:11:36 +0200
++++ lib/argp-help.c	2007-10-10 17:01:10 +0200
 @@ -570,8 +570,7 @@
    return val;
  }
@@ -24,8 +24,8 @@ Index: lib/argp-help.c
  			int (*func)(const struct argp_option *opt,
  				    const struct argp_option *real,
 Index: src/compare.c
---- src/compare.c.orig	2007-06-27 15:30:31 +0200
-+++ src/compare.c	2007-06-30 09:41:22 +0200
+--- src/compare.c.orig	2007-08-26 10:56:55 +0200
++++ src/compare.c	2007-10-10 17:01:10 +0200
 @@ -278,7 +278,7 @@
    size_t len = strlen (current_stat_info.link_name);
    char *linkbuf = alloca (len + 1);
@@ -36,9 +36,9 @@ Index: src/compare.c
    if (status < 0)
      {
 Index: src/create.c
---- src/create.c.orig	2007-06-27 15:30:31 +0200
-+++ src/create.c	2007-06-30 09:41:22 +0200
-@@ -1692,7 +1692,7 @@
+--- src/create.c.orig	2007-10-05 19:46:49 +0200
++++ src/create.c	2007-10-10 17:01:10 +0200
+@@ -1696,7 +1696,7 @@
        if (linklen != st->stat.st_size || linklen + 1 == 0)
  	xalloc_die ();
        buffer = (char *) alloca (linklen + 1);
@@ -48,9 +48,9 @@ Index: src/create.c
  	{
  	  readlink_diag (p);
 Index: src/incremen.c
---- src/incremen.c.orig	2007-06-27 15:30:32 +0200
-+++ src/incremen.c	2007-06-30 09:41:22 +0200
-@@ -481,6 +481,7 @@
+--- src/incremen.c.orig	2007-10-01 23:19:55 +0200
++++ src/incremen.c	2007-10-10 17:01:10 +0200
+@@ -526,6 +526,7 @@
             children = CHANGED_CHILDREN;
  	 but changed to: */
        free (name_buffer);
@@ -59,8 +59,8 @@ Index: src/incremen.c
        return NULL;
      }
 Index: src/tar.c
---- src/tar.c.orig	2007-06-27 15:30:32 +0200
-+++ src/tar.c	2007-06-30 09:41:22 +0200
+--- src/tar.c.orig	2007-09-26 23:36:58 +0200
++++ src/tar.c	2007-10-10 17:01:10 +0200
 @@ -20,6 +20,7 @@
     51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.  */
  
@@ -68,10 +68,10 @@ Index: src/tar.c
 +#include <locale.h>
  
  #include <fnmatch.h>
- #include <getline.h>
+ #include <argp.h>
 Index: src/utf8.c
 --- src/utf8.c.orig	2007-06-27 15:30:32 +0200
-+++ src/utf8.c	2007-06-30 09:41:22 +0200
++++ src/utf8.c	2007-10-10 17:01:10 +0200
 @@ -22,6 +22,9 @@
  #include "common.h"
  #ifdef HAVE_ICONV_H
@@ -84,7 +84,7 @@ Index: src/utf8.c
  #ifndef ICONV_CONST
 Index: src/xheader.c
 --- src/xheader.c.orig	2007-06-27 15:30:32 +0200
-+++ src/xheader.c	2007-06-30 09:41:22 +0200
++++ src/xheader.c	2007-10-10 17:01:10 +0200
 @@ -27,6 +27,10 @@
  
  #include <fnmatch.h>
