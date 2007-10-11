@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.35
-Release:      20070622
+Release:      20071011
 
 #   package options
 %option       with_xpm         no
@@ -125,6 +125,7 @@ AutoReqProv:  no
 %endif
         --disable-shared
     %{l_shtool} subst -e 's;-LNONE;;' Makefile
+    libtoolize --copy --force
     %{l_make} %{l_mflags}
     %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' bdftogd
 
