@@ -57,7 +57,7 @@
 %define       V_config   20060923
 %define       V_registry 1.1.3
 %define       V_perl     5.8.8
-%define       V_openssl  0.9.8e
+%define       V_openssl  0.9.8f
 %define       V_tools    1.4.5
 %define       V_exec     2.0.1-C
 
