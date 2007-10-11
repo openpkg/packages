@@ -340,7 +340,7 @@ case $tool in
                         fi
                     fi
                     ;;
-                *:FreeBSD:[4567].*:* )
+                *:FreeBSD:[4-8].*:* )
                     n=`/sbin/sysctl -n hw.ncpu`
                     if [ ".$n" != . ]; then
                         if [ $n -gt 1 ]; then
