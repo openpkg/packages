@@ -108,3 +108,15 @@ Index: modules/mod_auth_unix.c
    if (table == uid_table)
      return id.uid == idcomp.uid;
    else
+Index: configure
+--- configure.orig	2007-10-11 12:22:28.000000000 +0000
++++ configure	2007-10-11 13:01:52.000000000 +0000
+@@ -19236,7 +19236,7 @@
+ if test "${with_getopt+set}" = set; then
+   withval="$with_getopt"
+ 
+-    if test "$withval" != "no" ; then
++    if test "$withval" = "no" ; then
+ 
+ for ac_func in getopt
+ do
