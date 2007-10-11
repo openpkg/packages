@@ -48,7 +48,7 @@
 %define       V_module_nodevote            1.x
 %define       V_module_nodewords           1.5
 %define       V_module_notify              1.1
-%define       V_module_og                  4.0-rc8
+%define       V_module_og                  4.0-rc9
 %define       V_module_paypal_framework    1.0
 %define       V_module_print               2.2
 %define       V_module_project             0.1
