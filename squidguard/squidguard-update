@@ -45,3 +45,6 @@ rm -f ${db_dir}/blacklists.tar.gz
 echo "++ generating database files from blacklists:"
 @l_prefix@/bin/squidguard -C all </dev/null
 
+echo "++ triggering configuration update for Squid:"
+@l_prefix@/sbin/squid -k reconfigure >/dev/null 2>&1 || true
+
