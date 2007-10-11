@@ -33,13 +33,14 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.3.38
-Release:      20071005
+Release:      20071011
 
 #   package options
 %option       with_server   yes
 %option       with_fsl      yes
 %option       with_crypt    yes
 %option       with_overlays yes
+%option       with_pth      yes
 %option       with_sasl     no
 %option       with_perl     no
 %option       with_odbc     no
@@ -56,11 +57,15 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  readline, openssl, db >= 4.2, pth
-PreReq:       readline, openssl, db >= 4.2, pth
+BuildPreReq:  readline, openssl, db >= 4.2
+PreReq:       readline, openssl, db >= 4.2
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.2.0
 PreReq:       fsl >= 1.2.0
+%endif
+%if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
+BuildPreReq:  pth
+PreReq:       pth
 %endif
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
@@ -144,7 +149,7 @@ AutoReqProv:  no
 %endif
 
     #   configuration: force to use GNU pth
-%if "%{with_server}" == "yes"
+%if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
     CFLAGS="$CFLAGS `%{l_prefix}/bin/pth-config --cflags`"
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/bin/pth-config --includedir`"
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pth-config --ldflags`"
@@ -190,7 +195,7 @@ AutoReqProv:  no
     #   configuration: use hard-links and make sure our Berkeley-DB is picked up first
     %{l_shtool} subst \
         -e 's;ln -s;ln;g' \
-        -e 's;-ldb4[234];%{l_prefix}/lib/libdb.a;g' \
+        -e 's;-ldb4[1-9];%{l_prefix}/lib/libdb.a;g' \
         -e 's;<db\.h>;"db.h";g' \
         configure
 
