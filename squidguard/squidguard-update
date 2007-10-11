@@ -38,8 +38,8 @@ fi
 
 echo "++ unpacking blacklists:"
 cd ${db_dir} || exit $?
-@l_prefix@/bin/gzip -d -c blacklists.tar.gz |\
-@l_prefix@/bin/tar xf -
+@l_gzip@ -d -c blacklists.tar.gz |\
+@l_tar@ xf -
 rm -f ${db_dir}/blacklists.tar.gz
 
 echo "++ generating database files from blacklists:"

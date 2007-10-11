@@ -105,6 +105,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_bash@;%{l_bash};g' \
         -e 's;@l_shtool@;%{l_shtool};g' \
+        -e 's;@l_gzip@;%{l_gzip};g' \
+        -e 's;@l_tar@;%{l_tar};g' \
         %{SOURCE squidguard-update} $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install default configuration
