@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2005-12-02 06:29:54 +0100
-+++ Makefile.in	2006-03-10 15:59:05 +0100
-@@ -660,10 +661,6 @@
+--- Makefile.in.orig	2007-10-10 19:09:32 +0200
++++ Makefile.in	2007-10-11 08:17:24 +0200
+@@ -478,10 +478,6 @@
  	"CXX_FOR_BUILD=$(CXX_FOR_BUILD)" \
  	"EXPECT=$(EXPECT)" \
  	"FLEX=$(FLEX)" \
@@ -13,9 +13,9 @@ Index: Makefile.in
  	"M4=$(M4)" \
  	"MAKE=$(MAKE)" \
 Index: gdb/configure
---- gdb/configure.orig	2005-07-25 17:08:40 +0200
-+++ gdb/configure	2006-03-10 16:01:32 +0100
-@@ -12415,7 +12415,7 @@
+--- gdb/configure.orig	2007-09-29 22:54:13 +0200
++++ gdb/configure	2007-10-11 08:17:24 +0200
+@@ -10908,7 +10908,7 @@
  
  
  

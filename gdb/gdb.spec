@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      GPL
-Version:      6.6
-Release:      20061218
+Version:      6.7
+Release:      20071011
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
