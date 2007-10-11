@@ -1,0 +1,32 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-07-01 17:37:14 +0200
++++ Makefile.in	2007-10-11 14:45:23 +0200
+@@ -50,19 +50,16 @@
+ 	@if [ ! -d $(prefix)/squidGuard ]; then \
+ 		$(MKINSTALLDIRS) $(prefix)/squidGuard ; \
+ 		echo Created directory $(prefix)/squidGuard ; \
+-		chown -R $(SQUIDUSER) $(prefix)/squidGuard || exit 1  ; \
+ 		echo Assigned $(prefix)/squidGuard to user $(SQUIDUSER) ; \
+ 	fi ; 
+ 	@if [ ! -d $(dbhomedir) ]; then \
+ 		$(MKINSTALLDIRS) $(dbhomedir) ; \
+ 		echo Created directory $(dbhomedir) ; \
+-		chown -R $(SQUIDUSER) $(dbhomedir) || exit 1 ; \
+ 		echo Assigned $(dbhomedir) to user $(SQUIDUSER) ; \
+ 	fi ; 
+ 	@if [ ! -d $(logdir) ]; then \
+ 		$(MKINSTALLDIRS) $(logdir) ; \
+ 		echo Created directory $(logdir) ; \
+-		chown -R $(SQUIDUSER) $(logdir) || exit 1 ; \
+ 		echo Assigned $(logdir) to user $(SQUIDUSER) ; \
+ 	fi ; 
+ 	@if test ! -f $(configfile); then \
+@@ -83,7 +80,7 @@
+ 	@if [ ! -d $(bindir) ]; then \
+ 		$(MKINSTALLDIRS) $(bindir) ; \
+ 	fi ; \
+-	cp src/squidGuard $(bindir) || exit 1 ;  \
++	cp src/squidGuard $(bindir)/squidguard || exit 1 ;  \
+ 	echo Done. ;
+ 
+ clean::
