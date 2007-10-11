@@ -18,17 +18,17 @@ Index: Crypt-SSLeay-0.57/Makefile.PL
  }
  
  my @CANDIDATE = do {
-Index: IO-Socket-SSL-1.10/Makefile.PL
---- IO-Socket-SSL-1.10/Makefile.PL.orig	2007-08-10 10:54:23 +0200
-+++ IO-Socket-SSL-1.10/Makefile.PL	2007-09-18 08:28:09 +0200
+Index: IO-Socket-SSL-1.11/Makefile.PL
+--- IO-Socket-SSL-1.11/Makefile.PL.orig	2007-08-10 10:54:23 +0200
++++ IO-Socket-SSL-1.11/Makefile.PL	2007-09-18 08:28:09 +0200
 @@ -71,3 +71,4 @@
    'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
    'NO_META' => 1,
  );
 +
-Index: IO-Socket-SSL-1.10/SSL.pm
---- IO-Socket-SSL-1.10/SSL.pm.orig	2007-09-13 21:19:34 +0200
-+++ IO-Socket-SSL-1.10/SSL.pm	2007-09-18 08:28:09 +0200
+Index: IO-Socket-SSL-1.11/SSL.pm
+--- IO-Socket-SSL-1.11/SSL.pm.orig	2007-09-13 21:19:34 +0200
++++ IO-Socket-SSL-1.11/SSL.pm	2007-09-18 08:28:09 +0200
 @@ -388,10 +388,7 @@
  
  sub read {
