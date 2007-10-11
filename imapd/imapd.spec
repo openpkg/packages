@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.9
-Release:      20070820
+Release:      20071011
 
 #   package options
 %option       with_fsl           yes
@@ -68,11 +68,13 @@ Source3:      imapd.conf
 Source4:      fsl.imapd
 Patch0:       imapd.patch
 Patch1:       imapd.patch.group
-Patch2:       http://vman.de/cyrus/TV-annotation-definitions.diff
-Patch3:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/net-mail/cyrus-imap-admin/files/cyrus-imap-admin-2.3.7-cyradm.patch?format=raw
-Patch4:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/net-mail/cyrus-imapd/files/cyrus-imapd-2.3.7-morelogging.patch?format=raw
-Patch5:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/net-mail/cyrus-imapd/files/cyrus-imapd-2.3.7-kolab.patch?format=raw
-Patch6:       http://projects.pardus.de/kolab/browser/ebuilds-2.1/net-mail/cyrus-imapd/files/cyrus-imapd-2.3.7-goodchars.patch?format=raw
+##  Please ping p@rdus.de if the Kolab patches are unavailable for the latest
+##  cyrus version
+Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_Annotations2.patch
+Patch3:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-cyradm_2.3.9_Annotations.patch
+Patch4:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_Logging.patch
+Patch5:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_UID.patch
+Patch6:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_Folder-names.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -132,7 +134,7 @@ AutoReqProv:  no
 
     #   add optional folder annotation support
 %if "%{with_annotate}" == "yes"
-    sed <%{PATCH2} -e '3,25d' | %{l_patch} -p1
+    sed <%{PATCH2} -e '5,27d' | %{l_patch} -p1
     %patch -p1 -P 3
 %endif
 
@@ -148,7 +150,7 @@ AutoReqProv:  no
 
     #   add optional kolab specific stuff for ldap and goodchars
 %if "%{with_kolab}" == "yes"
-     sed <%{PATCH5} -e '1,12d' -e '/cyrus-imapd-2.3.7\/lib\/imapopts.c/,$d' | %{l_patch} -p1
+     sed <%{PATCH5} -e '3,14d' | %{l_patch} -p1
      %patch -p1 -P 6
 %endif
 
