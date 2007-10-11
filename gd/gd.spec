@@ -105,6 +105,9 @@ AutoReqProv:  no
     LIBS="-lm" \
 %endif
     GREP="grep" \
+    AUTOCONF="true" \
+    ACLOCAL="true" \
+    AUTOMAKE="true" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
@@ -124,8 +127,6 @@ AutoReqProv:  no
         --with-fontconfig=%{l_prefix} \
 %endif
         --disable-shared
-    %{l_shtool} subst -e 's;-LNONE;;' Makefile
-    libtoolize --copy --force
     %{l_make} %{l_mflags}
     %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' bdftogd
 
