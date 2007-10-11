@@ -121,6 +121,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/squidguard/squidguard.conf' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/squidguard/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/squidguard/*'
 
 %files -f files
