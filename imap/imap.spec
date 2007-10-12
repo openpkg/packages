@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20071010
+Release:      20071012
 
 #   package options
 %option       with_ssl      yes
