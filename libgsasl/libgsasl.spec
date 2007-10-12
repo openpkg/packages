@@ -33,7 +33,10 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.2.21
-Release:      20070822
+Release:      20071012
+
+#   package options
+%option       with_kerberos  no
 
 #   list of sources
 Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
@@ -45,6 +48,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  gcrypt, libidn
 PreReq:       gcrypt, libidn
+%if "%{with_kerberos}" == "yes"
+BuildPreReq:  KERBEROS
+PreReq:       KERBEROS
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,6 +82,11 @@ AutoReqProv:  no
         --with-libgcrypt \
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-stringprep \
+%if "%{with_kerberos}" == "yes"
+        --with-libgss-prefix=%{l_prefix} \
+%else
+        --without-libgss-prefix \
+%endif
         --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
@@ -83,8 +95,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
