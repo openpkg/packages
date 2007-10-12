@@ -148,7 +148,7 @@ AutoReqProv:  no
     LIBS="$LIBS %{l_fsl_libs}"
 %endif
 
-    #   configuration: force to use GNU pth
+    #   configuration: force to use GNU pth if enabled
 %if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
     CFLAGS="$CFLAGS `%{l_prefix}/bin/pth-config --cflags`"
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/bin/pth-config --includedir`"
