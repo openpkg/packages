@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      7.13.0
-Release:      20070616
+Version:      7.13.1
+Release:      20071013
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
@@ -41,8 +41,10 @@ Source0:      http://switch.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, zlib, libiconv, gettext, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses, zlib, libiconv, gettext
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses, zlib, libiconv, gettext
+PreReq:       ncurses, zlib, libiconv, gettext
 AutoReq:      no
 AutoReqProv:  no
 
