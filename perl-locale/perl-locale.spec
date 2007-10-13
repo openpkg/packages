@@ -38,7 +38,7 @@
 %define       V_locale_codes                 2.07
 %define       V_locale_subcountry            1.38
 %define       V_locale_keyedtext             1.73.0
-%define       V_text_iconv                   1.5
+%define       V_text_iconv                   1.6
 
 #   package information
 Name:         perl-locale
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070904
+Release:      20071013
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/I18N/I18N-LangTags-%{V_i18n_langtags}.tar.gz
