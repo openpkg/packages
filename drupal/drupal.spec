@@ -48,7 +48,7 @@
 %define       V_module_nodevote            1.x
 %define       V_module_nodewords           1.5
 %define       V_module_notify              1.1
-%define       V_module_og                  4.0-rc10
+%define       V_module_og                  4.0-rc11
 %define       V_module_paypal_framework    1.0
 %define       V_module_print               2.2
 %define       V_module_project             0.1
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071012
+Release:      20071013
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
