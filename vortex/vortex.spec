@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_external 1.0.7
-%define       V_internal b2910.g2911
+%define       V_external 1.0.8
+%define       V_internal b3048.g3052
 
 #   package information
 Name:         vortex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20070903
+Release:      20071013
 
 #   package options
 %option       with_ssl     yes
@@ -88,15 +88,15 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"
-    LIBRARIES_CFLAGS="%{l_cppflags} `pkg-config gthread-2.0 glib-2.0 --cflags`"
-    LIBRARIES_LIBS="%{l_ldflags} `pkg-config gthread-2.0 glib-2.0 --libs`"
-    LIBRARIES_CFLAGS="$LIBRARIES_CFLAGS `pkg-config readline --cflags`"
-    LIBRARIES_LIBS="$LIBRARIES_LIBS `pkg-config readline --libs`"
+    CFLAGS="%{l_cppflags} `pkg-config gthread-2.0 glib-2.0 --cflags`"
+    LIBS="%{l_ldflags} `pkg-config gthread-2.0 glib-2.0 --libs`"
+    CFLAGS="$CFLAGS `pkg-config readline --cflags`"
+    LIBS="$LIBS `pkg-config readline --libs`"
 %if "%{with_ssl}" == "yes"
-    LIBRARIES_CFLAGS="$LIBRARIES_CFLAGS `pkg-config openssl --cflags`"
-    LIBRARIES_LIBS="$LIBRARIES_LIBS `pkg-config openssl --libs`"
+    CFLAGS="$CFLAGS `pkg-config openssl --cflags`"
+    LIBS="$LIBS `pkg-config openssl --libs`"
 %endif
-    export CC CFLAGS CPPFLAGS LDFLAGS LIBRARIES_CFLAGS LIBRARIES_LIBS
+    export CC CFLAGS CPPFLAGS LDFLAGS LIBS
     ./configure \
         --prefix=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
