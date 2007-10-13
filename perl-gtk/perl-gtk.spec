@@ -25,9 +25,9 @@
 #   package versions
 %define       V_perl               5.8.8
 %define       V_gtk_perl           0.7009
-%define       V_cairo              1.022
-%define       V_glib               1.141
-%define       V_gtk2               1.141
+%define       V_cairo              1.042
+%define       V_glib               1.160
+%define       V_gtk2               1.160
 
 #   package information
 Name:         perl-gtk
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20061231
+Release:      20071013
 
 #   package options
 %option       with_gtk1          yes
@@ -97,7 +97,6 @@ AutoReqProv:  no
         regex     = Gtk2-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Cairo = {
-        comment   = "rse: 0.4 requires cairo >= 1.1.8 (unstable)"
         version   = %{V_cairo}
         url       = http://prdownloads.sourceforge.net/gtk2-perl/
         regex     = Cairo-(__VER__)\.tar\.gz
@@ -122,6 +121,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_gtk2}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
+    export FORCE_GMAKE=1
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3}  configure build install
 %endif
