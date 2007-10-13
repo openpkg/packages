@@ -25,7 +25,7 @@
 #   package versions
 %define       V_python        2.5
 %define       V_webpy         0.22
-%define       V_cheetah       2.0rc8
+%define       V_cheetah       2.0
 
 #   package information
 Name:         python-www
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20070824
+Release:      20071013
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
