@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.2.46
+Version:      2.2.47
 Release:      20071014
 
 #   list of sources
