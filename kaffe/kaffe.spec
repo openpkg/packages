@@ -32,16 +32,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.1.7
-Release:      20061013
+Version:      1.1.8
+Release:      20071014
 
 #   list of sources
 Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.tar.gz
+Patch0:       kaffe.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, jikes, infozip, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, ecj, infozip, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libiconv, gmp, libffi
 PreReq:       libiconv, gmp, libffi
@@ -62,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -73,8 +75,10 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-iconv-prefix=%{l_prefix} \
-        --with-jikes=%{l_prefix}/bin/jikes \
+        --with-ecj=%{l_prefix}/bin/ecj \
         --with-libffi \
         --with-gmp \
         --disable-native-awt \
@@ -88,6 +92,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

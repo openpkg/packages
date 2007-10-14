@@ -1,0 +1,12 @@
+Index: libraries/javalib/Makefile.in
+--- libraries/javalib/Makefile.in.orig	2007-09-13 12:31:58 +0200
++++ libraries/javalib/Makefile.in	2007-10-14 09:53:45 +0200
+@@ -720,7 +720,7 @@
+ install-data-local: installdirs
+ 	if test -f $(DESTDIR)${jrelibdir}/glibj.zip ; then \
+ 		if ! test -f $(DESTDIR)${jrelibdir}/rt.jar ; then \
+-			$(LN_S) $(DESTDIR)${jrelibdir}/glibj.zip $(DESTDIR)${jrelibdir}/rt.jar ; \
++			$(LN_S) ${jrelibdir}/glibj.zip $(DESTDIR)${jrelibdir}/rt.jar ; \
+ 		fi ; \
+ 	fi
+ 
