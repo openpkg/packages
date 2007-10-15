@@ -2,6 +2,7 @@
 2007
 ====
 
+20071015 avoid calling of autoconf while building GNU bash
 20071014 fix OpenSSL patch (some important portability related hunks were lost)
 20071011 upgrade to OpenSSL 0.9.8f
 20071011 add support for FreeBSD 8.0-CURRENT

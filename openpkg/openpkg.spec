@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20071014
+%define       V_openpkg  20071015
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -696,6 +696,7 @@ Provides:     OpenPKG
         #   disable building with debug symbols
         echo "ac_cv_prog_cc_g=no"
       ) >config.cache
+      AUTOCONF="true" \
       CC="${l_cc}"
       ./configure \
           --cache-file=./config.cache \

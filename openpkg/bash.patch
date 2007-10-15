@@ -337,3 +337,26 @@ Index: y.tab.c
  	{
  	  peek_char = shell_getc (1);
  	  if MBTEST(peek_char == '(')		/* ) */
+
+-----------------------------------------------------------------------------
+
+Do not require autoconf. Fixes build on Solaris 10 8/07 u4 on sparc64
+
+Index: Makefile.in
+--- Makefile.in.orig	2006-08-17 20:03:35 +0200
++++ Makefile.in	2007-10-15 13:00:34 +0200
+@@ -682,13 +682,9 @@
+ stamp-h:	config.status $(srcdir)/config.h.in $(srcdir)/config-top.h $(srcdir)/config-bot.h
+ 	CONFIG_FILES= CONFIG_HEADERS=config.h $(SHELL) ./config.status
+ 
+-config.status:	$(srcdir)/configure
++config.status:
+ 	$(SHELL) ./config.status --recheck
+ 
+-# comment out for distribution
+-$(srcdir)/configure:	$(srcdir)/configure.in $(srcdir)/aclocal.m4 $(srcdir)/config.h.in
+-	cd $(srcdir) && autoconf
+-
+ # for chet
+ reconfig: force
+ 	sh $(srcdir)/configure -C
