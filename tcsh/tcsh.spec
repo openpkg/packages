@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  6.15.01
+%define       V_base  6.15.00
+
 #   package information
 Name:         tcsh
 Summary:      TENEX C-Shell
@@ -32,12 +36,13 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD
-Version:      6.15.00
-Release:      20070304
+Version:      %{V_opkg}
+Release:      20071015
 
 #   list of sources
-Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{version}.tar.gz
+Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{V_base}.tar.gz
 Patch0:       tcsh.patch
+Patch1:       ftp://ftp.astron.com/pri/patch1.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,14 +62,15 @@ AutoReqProv:  no
 
 %track
     prog tcsh = {
-        version   = %{version}
+        version   = %{V_base}
         url       = ftp://ftp.gw.com/pub/unix/tcsh/
         regex     = tcsh-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n tcsh-%{V_base}
     %patch -p0
+    %patch -p1 -P 1
 
 %build
     ( echo "ac_cv_search_iconv=no"
