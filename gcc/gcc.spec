@@ -37,9 +37,10 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20071009
+Release:      20071016
 
 #   package options
+%option       with_binutils  yes
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_java      no
@@ -58,8 +59,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060622, make
 PreReq:       OpenPKG, openpkg >= 20060622
+%if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
+%endif
 %if "%{with_fortran}" == "yes"
 BuildPreReq:  mpfr
 PreReq:       mpfr
