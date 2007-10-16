@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20071009
+Release:      20071016
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v%{V_major}/slang-%{version}.tar.bz2
@@ -73,6 +73,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix}
     ./config.status \
