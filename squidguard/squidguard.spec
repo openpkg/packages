@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20071011
+Release:      20071016
 
 #   list of sources
 Source0:      http://www.squidguard.org/Downloads/Devel/squidGuard-%{V_dist}.tar.gz
@@ -62,9 +62,9 @@ AutoReqProv:  no
 
 %track
     prog squidguard = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.squidguard.org/Downloads/Devel/
-        regex     = squidguard-(__VER__)\.tar\.gz
+        regex     = squidGuard-(__VER__)\.tar\.gz
     }
 
 %prep
