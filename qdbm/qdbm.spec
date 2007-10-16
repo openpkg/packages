@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      LGPL
-Version:      1.8.75
-Release:      20070329
+Version:      1.8.76
+Release:      20071016
 
 #   package options
 %option       with_ndbm  no
