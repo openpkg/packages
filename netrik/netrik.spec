@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.15.5
-Release:      20061218
+Version:      1.15.6
+Release:      20071016
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
@@ -75,7 +75,8 @@ AutoReqProv:  no
         *-sunos* ) LIBS="$LIBS -lsocket -lnsl" ;;
     esac
     %{l_bash} ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
