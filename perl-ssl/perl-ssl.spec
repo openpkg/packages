@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071011
+Release:      20071017
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSLeay-%{V_net_ssleay}.tar.gz
@@ -90,6 +90,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    OPENSSL_PREFIX="%{l_prefix}"
+    export OPENSSL_PREFIX
+
     %{l_prefix}/bin/perl-openpkg prepare
 
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
