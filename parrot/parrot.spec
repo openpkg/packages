@@ -32,14 +32,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.4.15
-Release:      20070825
+Version:      0.4.17
+Release:      20071017
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/P/PM/PMIC/parrot-%{version}.tar.gz
+Source0:      http://www.cpan.org/authors/id/C/CO/COKE/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = http://www.cpan.org/authors/id/P/PM/PMIC/
+        url       = http://www.cpan.org/authors/id/C/CO/COKE/
         regex     = parrot-(__VER__)\.tar\.gz
     }
 
