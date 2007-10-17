@@ -1,6 +1,20 @@
+Index: Configure
+--- Configure.orig	2007-10-17 08:55:51 +0200
++++ Configure	2007-10-17 08:56:05 +0200
+@@ -402,8 +402,8 @@
+ 
+ #### IBM's AIX.
+ "aix3-cc",  "cc:-O -DB_ENDIAN -qmaxmem=16384::(unknown):AIX::RC4_CHAR:::",
+-"aix-gcc",  "gcc:-O -DB_ENDIAN::-D_THREAD_SAFE:AIX::RC4_CHAR::aix_ppc32.o::::::::::dlfcn:aix-shared:::.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X 32",
+-"aix64-gcc","gcc:-maix64 -O -DB_ENDIAN::-D_THREAD_SAFE:AIX::SIXTY_FOUR_BIT_LONG RC4_CHAR::aix_ppc64.o::::::::::dlfcn:aix-shared::-maix64:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X64",
++"aix-gcc",  "gcc:-O -DB_ENDIAN::-D_THREAD_SAFE:AIX::RC4_CHAR::aix_ppc32.o::::::::::dlfcn:aix-shared:::.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::",
++"aix64-gcc","gcc:-maix64 -O -DB_ENDIAN::-D_THREAD_SAFE:AIX::SIXTY_FOUR_BIT_LONG RC4_CHAR::aix_ppc64.o::::::::::dlfcn:aix-shared::-maix64:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::",
+ # Below targets assume AIX 5. Idea is to effectively disregard $OBJECT_MODE
+ # at build time. $OBJECT_MODE is respected at ./config stage!
+ "aix-cc",   "cc:-q32 -O -DB_ENDIAN -qmaxmem=16384 -qro -qroconst::-qthreaded:AIX::RC4_CHAR::aix_ppc32.o::::::::::dlfcn:aix-shared::-q32:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X 32",
 Index: config
---- config.orig	2005-09-20 14:16:30 +0200
-+++ config	2006-04-07 19:17:06 +0200
+--- config.orig	2007-08-01 13:21:35 +0200
++++ config	2007-10-17 08:55:51 +0200
 @@ -469,6 +469,7 @@
  
  if [ "${SYSTEM}" = "AIX" ]; then	# favor vendor cc over gcc
@@ -9,7 +23,7 @@ Index: config
  fi
  
  CCVER=${CCVER:-0}
-@@ -640,7 +641,7 @@
+@@ -644,7 +645,7 @@
    sun4*-*-solaris2)	OUT="solaris-sparcv7-$CC" ;;
    *86*-*-solaris2)
  	ISA64=`(isalist) 2>/dev/null | grep amd64`
@@ -19,8 +33,8 @@ Index: config
  	else
  	    OUT="solaris-x86-$CC"
 Index: crypto/rand/rand_lib.c
---- crypto/rand/rand_lib.c	30 Jan 2003 17:39:23 -0000	1.16
-+++ crypto/rand/rand_lib.c	2 Mar 2007 17:54:31 -0000	1.16.2.1
+--- crypto/rand/rand_lib.c.orig	2007-09-21 12:10:47 +0200
++++ crypto/rand/rand_lib.c	2007-10-17 08:55:51 +0200
 @@ -154,6 +154,7 @@
  int RAND_bytes(unsigned char *buf, int num)
  	{
