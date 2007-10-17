@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.2.1
-Release:      20070907
+Version:      2.12.2.2
+Release:      20071017
 
 #   list of sources
-Source0:      http://www.isthe.com/chongo/src/calc/calc-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/calc/calc-%{version}.tar.bz2
 Patch0:       calc.patch
 
 #   build information
@@ -60,8 +60,8 @@ AutoReqProv:  no
 %track
     prog calc = {
         version   = %{version}
-        url       = http://www.isthe.com/chongo/src/calc/
-        regex     = calc-(__VER__)\.tar\.gz
+        url       = http://prdownloads.sourceforge.net/calc/
+        regex     = calc-(__VER__)\.tar\.bz2
     }
 
 %prep
