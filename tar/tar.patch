@@ -23,20 +23,6 @@ Index: lib/argp-help.c
  hol_entry_long_iterate (const struct hol_entry *entry,
  			int (*func)(const struct argp_option *opt,
  				    const struct argp_option *real,
-Index: lib/system.h
---- lib/system.h.orig	2007-06-27 15:49:45 +0200
-+++ lib/system.h	2007-10-17 08:43:09 +0200
-@@ -417,6 +417,10 @@
- 
- #include <limits.h>
- 
-+#ifndef CHAR_BIT
-+# define CHAR_BIT 8
-+#endif
-+
- #ifndef MB_LEN_MAX
- # define MB_LEN_MAX 1
- #endif
 Index: src/compare.c
 --- src/compare.c.orig	2007-08-26 10:56:55 +0200
 +++ src/compare.c	2007-10-17 08:40:12 +0200
@@ -110,3 +96,14 @@ Index: src/xheader.c
  static bool xheader_protected_pattern_p (char const *pattern);
  static bool xheader_protected_keyword_p (char const *keyword);
  static void xheader_set_single_keyword (char *) __attribute__ ((noreturn));
+Index: lib/strerror.c
+--- lib/strerror.c.orig	2007-09-28 15:11:37 +0200
++++ lib/strerror.c	2007-10-18 00:55:28 +0200
+@@ -23,6 +23,7 @@
+ 
+ # include <string.h>
+ # include <stdio.h>
++# include <limits.h>
+ 
+ # undef strerror
+ 
