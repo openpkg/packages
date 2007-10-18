@@ -2,6 +2,7 @@
 2007
 ====
 
+20071018 upgrade to latest Tar patch
 20071017 try to port Tar and OpenSSL to AIX 5 and Solaris 8 again
 20071015 avoid calling of autoconf while building GNU bash
 20071014 fix OpenSSL patch (some important portability related hunks were lost)
