@@ -100,6 +100,8 @@ AutoReqProv:  no
     GREP="grep" \
     ../dist/configure \
         --prefix=%{l_prefix} \
+        --includedir=%{l_prefix}/include/db45 \
+        --libdir=%{l_prefix}/lib/db45 \
         --disable-compat185 \
         --disable-cxx \
         --disable-java \
@@ -115,21 +117,19 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     ( cd build_unix
       %{l_make} %{l_mflags} install \
-          prefix=$RPM_BUILD_ROOT%{l_prefix}
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          includedir=$RPM_BUILD_ROOT%{l_prefix}/include/db45 \
+          libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/db45
     ) || exit $?
 
     #   strip down installation
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libdb-[0-9]*.a
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_185.h
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db_cxx.h
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/cxx_*.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/db45/libdb-[0-9]*.a
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db45/db_185.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db45/db_cxx.h
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/db45/cxx_*.h
 
     #   cleanup namespace
-    mv  $RPM_BUILD_ROOT%{l_prefix}/include/db.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/db45.h
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libdb.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libdb45.a
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for bin in db_*; do
           mv $bin `echo $bin | sed -e 's;^db_;db45_;'`
@@ -137,7 +137,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   install pkg-config configuration
-    libs="-ldb45"
+    libs="-ldb"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt" ;;
     esac

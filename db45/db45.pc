@@ -1,7 +1,7 @@
 prefix=@l_prefix@
 exec_prefix=${prefix}
-libdir=${exec_prefix}/lib
-includedir=${prefix}/include
+libdir=${exec_prefix}/lib/db45
+includedir=${prefix}/include/db45
 
 Name: db45
 Description: Berkeley-DB Library
