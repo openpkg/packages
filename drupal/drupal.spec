@@ -40,7 +40,7 @@
 %define       V_module_front               4.0
 %define       V_module_glossary            1.x
 %define       V_module_hof                 1.1
-%define       V_module_image               1.5
+%define       V_module_image               1.6
 %define       V_module_interwiki           1.x
 %define       V_module_legal               1.1
 %define       V_module_livediscussions     1.2
@@ -56,7 +56,7 @@
 %define       V_module_rsvp                1.2
 %define       V_module_scheduler           1.7
 %define       V_module_securesite          1.0
-%define       V_module_shoutbox            1.0
+%define       V_module_shoutbox            1.1
 %define       V_module_simplenews          1.1
 %define       V_module_sitemap             1.1
 %define       V_module_sitemenu            1.0
@@ -74,7 +74,7 @@
 %define       V_module_tinymce             1.x
 %define       V_module_trackback           1.3
 %define       V_module_troll               1.1
-%define       V_module_webform             1.4
+%define       V_module_webform             1.5
 %define       V_module_week                1.2
 %define       V_module_wordfilter          1.x
 %define       V_theme_aeon                 1.x
