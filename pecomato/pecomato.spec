@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.0.14
-Release:      20070928
+Version:      0.0.15
+Release:      20071019
 
 #   list of sources
 Source0:      http://www.mollux.org/projects/pecomato/download/sources/pecomato-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      http://www.mollux.org/projects/pecomato/download/sources/pecomato-
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, python
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
@@ -88,23 +88,27 @@ AutoReqProv:  no
         CC="%{l_cc}" \
         PREFIX="%{l_prefix}"
 
+    #   build manual page
+    ( cd doc
+      %{l_prefix}/bin/python ../devtools/txt2tags.py \
+          --no-rc -t man -i manpage.t2t -o pecomato.1
+    ) || exit $?
+
 %install
     rm -rf $RPM_BUILD_ROOT
 
-    #   determine platform-specific Makefile
-    makefile="Makefile.unix"
-    case "%{l_platform -t}" in
-        *-linux* ) makefile="Makefile.linux" ;;
-    esac
+    #   create installation hierarchy
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
-    #   install pecomato
-    %{l_make} %{l_mflags} -f $makefile install-dirs install-bin \
-        PREFIX="$RPM_BUILD_ROOT%{l_prefix}"
+    #   install program and manual page
+    %{l_shtool} install -c -s -m 755 \
+        pecomato $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        doc/pecomato.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
-    #   strip installation
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc   >/dev/null 2>&1 || true
-    strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
