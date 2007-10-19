@@ -74,7 +74,7 @@
 %define       V_module_tinymce             1.x
 %define       V_module_trackback           1.3
 %define       V_module_troll               1.1
-%define       V_module_webform             1.5
+%define       V_module_webform             1.6
 %define       V_module_week                1.2
 %define       V_module_wordfilter          1.x
 %define       V_theme_aeon                 1.x
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071018
+Release:      20071019
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
