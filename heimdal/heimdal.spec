@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      1.0.1
-Release:      20071009
+Release:      20071019
 
 #   package options
 %option       with_fsl     yes
