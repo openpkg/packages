@@ -25,7 +25,7 @@
 #   package information
 Name:         email
 Summary:      SMTP Message Sending Command Line Interface
-URL:          http://email.cleancode.org/
+URL:          http://www.cleancode.org/projects/email
 Vendor:       Dean Jones, Ross Smith II
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.5.1
-Release:      20061121
+Release:      20071019
 
 #   list of sources
-Source0:      http://email.cleancode.org/download/email-%{version}.tar.gz
+Source0:      http://www.cleancode.org/downloads/email/email-%{version}.tar.gz
 Patch0:       email.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog email = {
         version   = %{version}
-        url       = http://email.cleancode.org/?pid=download
+        url       = http://www.cleancode.org/downloads/email/
         regex     = email-(__VER__)\.tar\.gz
     }
 

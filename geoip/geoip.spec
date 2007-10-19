@@ -29,7 +29,7 @@
 #   package information
 Name:         geoip
 Summary:      Geographic IP Resolution
-URL:          http://www.maxmind.com/geoip/
+URL:          http://www.maxmind.com/app/geolitecity
 Vendor:       MaxMind
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20070831
+Release:      20071019
 
 #   package options
 %option       with_perl   no
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog geoip = {
         version   = %{version}
-        url       = http://maxmind.com/download/geoip/api/c/
+        url       = http://www.maxmind.com/download/geoip/api/c/
         regex     = GeoIP-(__VER__)\.tar\.gz
     }
     prog geoip:perl = {
