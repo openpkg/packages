@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20071017
+Release:      20071019
 
 #   package options
 %option       with_fsl  yes
@@ -74,7 +74,7 @@ Conflicts:    openvpn
     prog openvpn21 = {
         version   = %{V_dist}
         url       = http://openvpn.net/release/
-        regex     = openvpn-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = openvpn-(2\.1(?:\.\d+|_rc\d+))\.tar\.gz
     }
 
 %prep
