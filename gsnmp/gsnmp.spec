@@ -25,7 +25,7 @@
 #   package information
 Name:         gsnmp
 Summary:      SNMP Library
-URL:          ftp://ftp.ibr.cs.tu-bs.de/pub/local/gsnmp/
+URL:          ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/
 Vendor:       Juergen Schoenwaelder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.2.0
-Release:      20070104
+Release:      20071020
 
 #   list of sources
-Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/gsnmp/gsnmp-%{version}.tar.gz
+Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/gsnmp-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog gsnmp = {
         version   = %{version}
-        url       = ftp://ftp.ibr.cs.tu-bs.de/pub/local/gsnmp/
+        url       = ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/
         regex     = gsnmp-(__VER__)\.tar\.gz
     }
 

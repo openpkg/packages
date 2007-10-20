@@ -25,7 +25,7 @@
 #   package information
 Name:         scli
 Summary:      SNMP Command Line Interface
-URL:          http://www.ibr.cs.tu-bs.de/projects/scli/
+URL:          https://trac.eecs.iu-bremen.de/projects/scli/
 Vendor:       Juergen Schoenwaelder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      0.3.1
-Release:      20070104
+Release:      20071020
 
 #   list of sources
-Source0:      ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/scli-%{version}.tar.gz
+Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/scli/scli-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog scli = {
         version   = %{version}
-        url       = ftp://ftp.ibr.cs.tu-bs.de/pub/local/scli/
+        url       = ftp://ftp.ibr.cs.tu-bs.de/local/scli/
         regex     = scli-(__VER__)\.tar\.gz
     }
 
