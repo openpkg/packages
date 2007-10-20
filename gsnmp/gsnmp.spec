@@ -25,7 +25,7 @@
 #   package information
 Name:         gsnmp
 Summary:      SNMP Library
-URL:          ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/
+URL:          https://trac.eecs.iu-bremen.de/projects/gsnmp/
 Vendor:       Juergen Schoenwaelder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
