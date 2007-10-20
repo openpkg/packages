@@ -1,6 +1,6 @@
-Index: ExtUtils-PkgConfig-1.07/Makefile.PL
---- ExtUtils-PkgConfig-1.07/Makefile.PL.orig	2005-11-09 14:25:08 +0100
-+++ ExtUtils-PkgConfig-1.07/Makefile.PL	2005-11-09 14:25:44 +0100
+Index: ExtUtils-PkgConfig-1.08/Makefile.PL
+--- ExtUtils-PkgConfig-1.08/Makefile.PL.orig	2005-11-09 14:25:08 +0100
++++ ExtUtils-PkgConfig-1.08/Makefile.PL	2005-11-09 14:25:44 +0100
 @@ -1,13 +1,6 @@
  use 5.006;
  use ExtUtils::MakeMaker;
