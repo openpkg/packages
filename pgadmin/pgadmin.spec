@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Artistic
-Version:      1.6.3
-Release:      20070324
+Version:      1.8.0
+Release:      20071020
 
 #   list of sources
 Source0:      ftp://ftp.postgresql.org/pub/pgadmin3/release/v%{version}/src/pgadmin3-%{version}.tar.gz
