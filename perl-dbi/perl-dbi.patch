@@ -1,6 +1,6 @@
 Index: DBD-SQLite-1.14/Makefile.PL
 --- DBD-SQLite-1.14/Makefile.PL.orig	2007-08-28 21:57:09 +0200
-+++ DBD-SQLite-1.14/Makefile.PL	2007-09-20 09:40:47 +0200
++++ DBD-SQLite-1.14/Makefile.PL	2007-10-21 21:55:59 +0200
 @@ -10,34 +10,6 @@
  }
  use Config;
@@ -63,7 +63,7 @@ Index: DBD-SQLite-1.14/Makefile.PL
                         ( ($Config{d_usleep} ||
 Index: DBD-SQLite-1.14/dbdimp.c
 --- DBD-SQLite-1.14/dbdimp.c.orig	2007-08-24 04:51:25 +0200
-+++ DBD-SQLite-1.14/dbdimp.c	2007-09-20 09:42:02 +0200
++++ DBD-SQLite-1.14/dbdimp.c	2007-10-21 21:55:59 +0200
 @@ -394,15 +394,18 @@
      
      sqlite_trace(3, "Execute returned %d cols\n", DBIc_NUM_FIELDS(imp_sth));
@@ -86,7 +86,7 @@ Index: DBD-SQLite-1.14/dbdimp.c
          imp_sth->nrow = sqlite3_changes(imp_dbh->db);
 Index: DBD-SQLite-1.14/dbdimp.h
 --- DBD-SQLite-1.14/dbdimp.h.orig	2007-08-23 02:45:08 +0200
-+++ DBD-SQLite-1.14/dbdimp.h	2007-09-20 09:42:28 +0200
++++ DBD-SQLite-1.14/dbdimp.h	2007-10-21 21:55:59 +0200
 @@ -4,7 +4,7 @@
  #define _DBDIMP_H   1
  
@@ -98,7 +98,7 @@ Index: DBD-SQLite-1.14/dbdimp.h
  #define SQL_TIMEOUT 30000
 Index: DBD-cego/Makefile.PL
 --- DBD-cego/Makefile.PL.orig	2007-06-25 20:38:07 +0200
-+++ DBD-cego/Makefile.PL	2007-06-26 21:07:10 +0200
++++ DBD-cego/Makefile.PL	2007-10-21 21:55:59 +0200
 @@ -43,7 +43,7 @@
      'VERSION_FROM'  => 'Cego.pm',
      'PREREQ_PM'     => {DBI => 1.03},
@@ -110,7 +110,7 @@ Index: DBD-cego/Makefile.PL
  	      . $opt->{'prefix'} . "/lib/libBase.a",
 Index: DBD-mysql-4.005/dbdimp.h
 --- DBD-mysql-4.005/dbdimp.h.orig	2007-06-07 13:51:16 +0200
-+++ DBD-mysql-4.005/dbdimp.h	2007-06-26 21:06:20 +0200
++++ DBD-mysql-4.005/dbdimp.h	2007-10-21 21:55:59 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
@@ -119,3 +119,90 @@ Index: DBD-mysql-4.005/dbdimp.h
  #include <mysql.h>  /* Comes with MySQL-devel */
  #include <mysqld_error.h>  /* Comes MySQL */
  #include <errmsg.h> /* Comes with MySQL-devel */
+Index: DBI-1.59/Makefile.PL
+--- DBI-1.59/Makefile.PL.orig	2007-06-28 15:12:27 +0200
++++ DBI-1.59/Makefile.PL	2007-10-21 21:55:59 +0200
+@@ -343,3 +343,4 @@
+ }
+ 
+ # end.
++
+Index: SQL-Translator-0.0899_01/Build.PL
+--- SQL-Translator-0.0899_01/Build.PL.orig	2007-10-21 14:43:48 +0200
++++ SQL-Translator-0.0899_01/Build.PL	2007-10-21 21:56:21 +0200
+@@ -25,7 +25,6 @@
+         'Class::Data::Inheritable' => 0.02,
+         'Class::MakeMethods'       => 0,
+         'IO::Dir'                  => 0,
+-        'Log::Log4perl'            => 0,
+         'Parse::RecDescent'        => 1.94,
+         'Pod::Usage'               => 0,
+     },
+@@ -43,12 +42,6 @@
+         'XML::XPath'              => 1.13,
+     },
+     build_requires    => {
+-        'File::Basename'          => 0,
+-        'File::Spec'              => 0,
+-        'Test::More'              => 0.6,
+-        'Test::Exception'         => 0,
+-        'Test::Differences'       => 0,
+-        'YAML'                    => 0.39,
+     },
+     get_options => {
+         # Where to store additional files such as templates.
+Index: SQL-Translator-0.0899_01/lib/SQL/Translator/Schema/Graph.pm
+--- SQL-Translator-0.0899_01/lib/SQL/Translator/Schema/Graph.pm.orig	2007-10-21 14:43:48 +0200
++++ SQL-Translator-0.0899_01/lib/SQL/Translator/Schema/Graph.pm	2007-10-21 21:55:59 +0200
+@@ -5,8 +5,6 @@
+ use Data::Dumper;
+ local $Data::Dumper::Maxdepth = 3;
+ 
+-use Log::Log4perl qw(:easy);
+-Log::Log4perl->easy_init($ERROR);
+ use SQL::Translator::Schema::Graph::Node;
+ use SQL::Translator::Schema::Graph::Edge;
+ use SQL::Translator::Schema::Graph::Port;
+@@ -173,7 +171,6 @@
+   }
+ 
+   my $graph = $self; #hack
+-  my $log   = Log::Log4perl->get_logger('SQL.Translator.Schema.Graph');
+ 
+   #
+   # create methods
+@@ -208,8 +205,6 @@
+           $hyperedge->push_thatfield($edge->thisfield);
+           $hyperedge->push_thatviafield($edge->thatfield);
+         }
+-        $log->debug($edge->thisfield->name);
+-        $log->debug($edge->thatfield->name);
+       }
+ 
+       if ($hyperedge->count_thisnode == 1 and $hyperedge->count_thatnode == 1) {
+@@ -222,25 +217,11 @@
+         $hyperedge->type('many2many');
+       }
+ 
+-      $log->debug($_) foreach sort keys %::SQL::Translator::Schema::Graph::HyperEdge::;
+-
+       #node_to won't always be defined b/c of multiple edges to a single other node
+       if (defined($node_to)) {
+-        $log->debug($node_from->name);
+-        $log->debug($node_to->name);
+-
+         if (scalar($hyperedge->thisnode) > 1) {
+-          $log->debug($hyperedge->type ." via ". $hyperedge->vianode->name);
+           my $i = 0;
+           foreach my $thisnode ( $hyperedge->thisnode ) {
+-            $log->debug($thisnode->name .' '.
+-                        $hyperedge->thisfield_index(0)->name .' -> '.
+-                        $hyperedge->thisviafield_index($i)->name .' '.
+-                        $hyperedge->vianode->name .' '.
+-                        $hyperedge->thatviafield_index(0)->name .' <- '.
+-                        $hyperedge->thatfield_index(0)->name .' '.
+-                        $hyperedge->thatnode_index(0)->name ."\n"
+-                       );
+             $i++;
+           }
+         }
