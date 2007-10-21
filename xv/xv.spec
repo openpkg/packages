@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        XWindow
 License:      XV
 Version:      %{V_base}.%{V_patches}
-Release:      20070527
+Release:      20071021
 
 #   list of sources
-Source0:      ftp://ftp.trilon.com/pub/xv/xv-%{V_base}.tar.gz
+Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{V_base}.tar.gz
 Source1:      http://osdn.dl.sourceforge.net/png-mng/xv-%{V_base}-jumbo-patches-%{V_patches}.tar.gz
 Patch0:       xv.patch
 
@@ -64,14 +64,14 @@ AutoReqProv:  no
 
 %track
     prog xv = {
-        version   = %{version}
-        url       = ftp://ftp.trilon.com/pub/xv/
+        version   = %{V_base}
+        url       = http://www.trilon.com/xv/downloads.html
         regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
     }
     prog xv:patchset = {
-        version   = %{version}
-        url       = ftp://ftp.trilon.com/pub/xv/
-        regex     = xv-(\d+\.\d+[a-z]?)\.tar\.gz
+        version   = %{V_patches}
+        url       = http://prdownloads.sourceforge.net/png-mng/
+        regex     = xv-%{V_base}-jumbo-patches-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -131,6 +131,7 @@ AutoReqProv:  no
         PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/share/xv \
+        DOCDIR=$RPM_BUILD_ROOT%{l_prefix}/share/xv \
         MANSUF=1 MANDIR=$RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   strip binaries
