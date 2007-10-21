@@ -96,6 +96,7 @@
 %define       V_readonly                 1.03
 %define       V_sub_uplevel              0.16
 %define       V_sub_exporter             0.976
+%define       V_class_base               0.03
 
 #   package information
 Name:         perl-util
@@ -108,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071015
+Release:      20071021
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
@@ -183,6 +184,7 @@ Source68:     http://www.cpan.org/authors/id/R/RO/ROODE/Readonly-%{V_readonly}.t
 Source69:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
 Source70:     http://www.cpan.org/modules/by-module/Sub/Sub-Uplevel-%{V_sub_uplevel}.tar.gz
 Source71:     http://www.cpan.org/modules/by-module/Sub/Sub-Exporter-%{V_sub_exporter}.tar.gz
+Source72:     http://www.cpan.org/modules/by-module/Class/Class-Base-%{V_class_base}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -267,6 +269,7 @@ AutoReqProv:  no
     - Readonly (%{V_readonly})
     - Sub::Uplevel (%{V_sub_uplevel})
     - Sub::Exporter (%{V_sub_exporter})
+    - Class::Base (%{V_class_base})
 
 %track
     prog perl-util:Alias = {
@@ -629,6 +632,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Sub/
         regex     = Sub-Exporter-(__VER__)\.tar\.gz
     }
+    prog perl-util:Class-Base = {
+        version   = %{V_class_base}
+        url       = http://www.cpan.org/modules/by-module/Class/
+        regex     = Class-Base-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -703,6 +711,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 69
     %setup -q -T -D -a 70
     %setup -q -T -D -a 71
+    %setup -q -T -D -a 72
 
 %build
 
@@ -781,6 +790,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE71} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE72} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
