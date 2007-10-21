@@ -25,9 +25,9 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_base  1.1.4
+%define       V_base  1.1.5
 %define       V_xml   1.0.11
-%define       V_cego  1.4.2
+%define       V_cego  2.0.0
 
 #   package information
 Name:         cego
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20070923
+Release:      20071021
 
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
