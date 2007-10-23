@@ -25,21 +25,21 @@
 #   package information
 Name:         gnutls
 Summary:      GNU SSL/TLS Library
-URL:          http://www.gnutls.org/
-Vendor:       The GnuTLS Project
+URL:          http://www.gnu.org/software/gnutls/
+Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
-License:      GPL
-Version:      2.0.1
-Release:      20070921
+License:      LGPL
+Version:      2.0.2
+Release:      20071023
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.gnutls.org/pub/gnutls/gnutls-%{version}.tar.bz2
+Source0:      http://www.gnu.org/software/gnutls/releases/gnutls-%{version}.tar.bz2
 Patch0:       gnutls.patch
 
 #   build information
@@ -65,8 +65,8 @@ AutoReqProv:  no
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnutls.org/pub/gnutls/
-        regex     = gnutls-(__VER__)\.tar\.bz2
+        url       = http://www.gnu.org/software/gnutls/releases/
+        regex     = gnutls-(\d+\.\d*[02468](\.\d+)+)\.tar\.bz2
     }
 
 %prep
@@ -106,6 +106,7 @@ AutoReqProv:  no
 %else
         --disable-cxx \
 %endif
+        --disable-guile \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
