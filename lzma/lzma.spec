@@ -25,7 +25,7 @@
 #   package version
 %define       V_opkg      4.x
 %define       V_lzmautils 4.42.0alpha6
-%define       V_sdk       452
+%define       V_sdk       456
 
 #   package information
 Name:         lzma
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20071014
+Release:      20071024
 
 #   list of sources
 Source0:      http://tukaani.org/lzma/lzma-%{V_lzmautils}.tar.gz
