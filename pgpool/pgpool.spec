@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20070801
+Release:      20071024
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-%{V_pgpool}.tar.gz
@@ -65,10 +65,9 @@ AutoReqProv:  no
 
 %track
     prog pgpool = {
-        version   = %{V_pgpool}.%{V_pgpool_dir}
+        version   = %{V_pgpool}
         url       = http://pgfoundry.org/frs/?group_id=1000055
         regex     = /(\d+/pgpool-__VER__)\.tar\.gz
-        transform = "s/^(\\d+)\/pgpool-(\d+(\.\d+)+)/$2.$1/; $_"
     }
 
 %prep
