@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_major 2.2
-%define       V_minor 17
+%define       V_major 2.4
+%define       V_minor 0
 
 #   package information
 Name:         gimp
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070713
+Release:      20071024
 
 #   list of sources
 Source0:      ftp://ftp.gimp.org/pub/gimp/v%{V_major}/gimp-%{version}.tar.bz2
@@ -91,6 +91,7 @@ AutoReqProv:  no
         --with-libmng \
         --with-aa \
         --without-libexif \
+        --disable-python \
         --disable-print \
         --disable-static \
         --enable-shared
