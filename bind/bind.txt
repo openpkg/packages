@@ -20,20 +20,23 @@ logging {
         print-time yes;
     };
     category "default"         { "logfile"; };
-    category "general"         { "logfile"; };
-    category "security"        { "logfile"; };
+    category "client"          { "logfile"; };
     category "config"          { "logfile"; };
-    category "queries"         { "logfile"; };
-    category "update"          { "logfile"; };
-    category "notify"          { "logfile"; };
     category "database"        { "logfile"; };
+    category "delegation-only" { "logfile"; };
+    category "dispatch"        { "logfile"; };
     category "dnssec"          { "logfile"; };
+    category "general"         { "logfile"; };
+    category "lame-servers"    { "logfile"; };
+    category "network"         { "logfile"; };
+    category "notify"          { "logfile"; };
+    category "queries"         { "logfile"; };
     category "resolver"        { "logfile"; };
+    category "security"        { "logfile"; };
+    category "update"          { "logfile"; };
     category "xfer-in"         { "logfile"; };
     category "xfer-out"        { "logfile"; };
-    category "dispatch"        { "logfile"; };
-    category "lame-servers"    { "logfile"; };
-    category "delegation-only" { "logfile"; };
+    category "unmatched"       { "null";    };
 };
 
 options {
