@@ -23,8 +23,8 @@
 ##
 
 #   package versions
-%define       V_pgpool       3.4
-%define       V_pgpool_dir   1418
+%define       V_pgpool       3.4.1
+%define       V_pgpool_dir   1446
 
 #   package information
 Name:         pgpool
