@@ -26,14 +26,14 @@
 Name:         awk
 Summary:      The One True Awk
 URL:          http://cm.bell-labs.com/who/bwk/
-Vendor:       Brian Kernighan
+Vendor:       Brian W. Kernighan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      BSD
-Version:      20070501
-Release:      20070502
+Version:      20071023
+Release:      20071025
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz
@@ -50,7 +50,7 @@ Conflicts:    gawk
 
 %description
     Awk is the one true implementation of the AWK programming language
-    from Brian Kernighan.
+    from Brian W. Kernighan.
 
 %track
     prog awk = {

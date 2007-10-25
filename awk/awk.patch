@@ -19,15 +19,3 @@ Index: b.c
  	{ "cntrl",	5,	iscntrl },
  	{ "digit",	5,	isdigit },
  	{ "graph",	5,	isgraph },
-Index: lib.c
---- lib.c.orig	2005-04-24 20:37:01 +0200
-+++ lib.c	2006-09-15 19:25:25 +0200
-@@ -58,7 +58,7 @@
- void recinit(unsigned int n)
- {
- 	if ( (record = (char *) malloc(n)) == NULL
--	  || (fields = (char *) malloc(n)) == NULL
-+	  || (fields = (char *) malloc(n+1)) == NULL
- 	  || (fldtab = (Cell **) malloc((nfields+1) * sizeof(Cell *))) == NULL
- 	  || (fldtab[0] = (Cell *) malloc(sizeof(Cell))) == NULL )
- 		FATAL("out of space for $0 and fields");
