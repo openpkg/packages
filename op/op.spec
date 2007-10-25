@@ -78,26 +78,17 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    l_su="`%{l_shtool} path su`"
+    l_shutdown="`%{l_shtool} path shutdown`"
+    l_reboot="`%{l_shtool} path shutdown`"
     case "%{l_platform -t}" in
-        *-freebsd* )
-            l_su="/bin/su"
-            l_shutdown="/usr/bin/shutdown -h now"
-            l_reboot="/usr/bin/shutdown -r now"
-            ;;
-        *-linux* )
-            l_su="/bin/su"
-            l_shutdown="/bin/shutdown -h now"
-            l_reboot="/bin/shutdown -r now"
-            ;;
         *-sunos* )
-            l_su="/usr/bin/su"
-            l_shutdown="/usr/bin/shutdown -i0 -g0 -y"
-            l_reboot="/usr/bin/shutdown -i6 -g0 -y"
+            l_shutdown="$l_shutdown -i0 -g0 -y"
+            l_reboot="$l_reboot -i6 -g0 -y"
             ;;
         * )
-            l_su="`%{l_shtool} path su`"
-            l_shutdown="`%{l_shtool} path shutdown` -h now"
-            l_reboot="`%{l_shtool} path shutdown` -r now"
+            l_shutdown="$l_shutdown -r now"
+            l_reboot="$l_reboot -r now"
             ;;
     esac
     %{l_shtool} mkdir -f -p -m 755 \
