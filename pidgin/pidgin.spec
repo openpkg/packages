@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 2.2.1
-%define       V_opkg 2.2.1
+%define       V_dist 2.2.2
+%define       V_opkg 2.2.2
 
 #   package information
 Name:         pidgin
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20070930
+Release:      20071025
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pidgin/pidgin-%{V_dist}.tar.bz2
