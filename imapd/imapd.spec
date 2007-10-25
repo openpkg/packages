@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.9
-Release:      20071015
+Version:      2.3.10
+Release:      20071025
 
 #   package options
 %option       with_fsl           yes
@@ -61,6 +61,7 @@ Release:      20071015
 %endif
 
 #   list of sources
+#   (ping p@rdus.de if the Kolab patches are unavailable for the latest Cyrus IMAPd version)
 Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-imapd-%{version}.tar.gz
 Source1:      rc.imapd
 Source2:      cyrus.conf
@@ -68,8 +69,6 @@ Source3:      imapd.conf
 Source4:      fsl.imapd
 Patch0:       imapd.patch
 Patch1:       imapd.patch.group
-##  Please ping p@rdus.de if the Kolab patches are unavailable for the latest
-##  cyrus version
 Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_Annotations2.patch
 Patch3:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-cyradm_2.3.9_Annotations.patch
 Patch4:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/cyrus-imapd/KOLAB_cyrus-imapd_2.3.9_Logging.patch
@@ -162,12 +161,6 @@ AutoReqProv:  no
 
     #   make sure config2header rebuilds imapopts based on imapoptions
     rm -f lib/imapopts.h lib/imapopts.c >/dev/null 2>&1 || true
-
-    #   ensure local et/com_err can be found
-    %{l_shtool} subst -s \
-        -e 's;#include <et/com_err.h>;#include "et/com_err.h";' \
-        imap/nntp_err.h imap/mupdate_err.h imap/imap_err.h \
-        sieve/sieve_err.h config.h.in configure
 
     #   fix Berkeley-DB detection
     %{l_shtool} subst\
