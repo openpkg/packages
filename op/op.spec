@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      MIT-style
 Version:      1.32
-Release:      20071025
+Release:      20071026
 
 #   list of sources
 Source0:      http://swapoff.org/files/op/op-%{version}.tar.gz
@@ -62,9 +62,17 @@ AutoReqProv:  no
     }
 
 %prep
+    #   unpack distribution
     %setup -q
 
+    #   fix paths on man page
+    %{l_shtool} subst \
+        -e 's;/etc/op.conf;%{l_prefix}/etc/op/op.conf;g' \
+        -e 's;/etc/op.d;%{l_prefix}/etc/op/op.d;g' \
+        op.1
+
 %build
+    #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -72,36 +80,37 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/op
+
+    #   build package
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
+    #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   install default configuration with examples
     l_su="`%{l_shtool} path su`"
-    l_shutdown="`%{l_shtool} path shutdown`"
-    l_reboot="`%{l_shtool} path shutdown`"
-    case "%{l_platform -t}" in
-        *-sunos* )
-            l_shutdown="$l_shutdown -i0 -g0 -y"
-            l_reboot="$l_reboot -i6 -g0 -y"
-            ;;
-        * )
-            l_shutdown="$l_shutdown -r now"
-            l_reboot="$l_reboot -r now"
-            ;;
-    esac
+    l_id="`%{l_shtool} path id`"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/op/op.d
     %{l_shtool} install -c -m 644 \
         -e "s;@l_su@;$l_su;g" \
-        -e "s;@l_shutdown@;$l_shutdown;g" \
-        -e "s;@l_reboot@;$l_reboot;g" \
+        -e "s;@l_id@;$l_id;g" \
         %{SOURCE op.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/op/
+
+    #   strip installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/op/op.conf'
+        '%attr(4111,%{l_susr},%{l_sgrp})         %{l_prefix}/bin/op' \
+        '%dir    %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/op' \
+        '%dir    %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/op/op.d' \
+        '%config %attr(0600,%{l_susr},%{l_sgrp}) %{l_prefix}/etc/op/op.conf'
 
 %files -f files
 
