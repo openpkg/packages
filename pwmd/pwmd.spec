@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_pwmd     1.2
+%define       V_pwmd     1.3
 %define       V_libpwmd  4.0.3
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_pwmd}.%{V_libpwmd}
-Release:      20071014
+Release:      20071026
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
@@ -98,6 +98,7 @@ AutoReqProv:  no
           --with-xml-prefix=%{l_prefix} \
           --with-libassuan-prefix=%{l_prefix} \
           --with-gpg-error-prefix=%{l_prefix} \
+          --disable-locking \
           --disable-nls
       %{l_make} %{l_mflags}
     ) || exit $?
