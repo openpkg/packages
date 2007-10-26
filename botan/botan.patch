@@ -1,6 +1,20 @@
+Index: misc/config/cc/gcc
+--- misc/config/cc/gcc.orig	2007-07-23 18:11:54 +0200
++++ misc/config/cc/gcc	2007-09-05 08:24:07 +0200
+@@ -10,8 +10,8 @@
+ 
+ lib_opt_flags "-O2 -finline-functions"
+ check_opt_flags "-O2"
+-lang_flags "-D_REENTRANT -ansi -Wno-long-long"
+-warning_flags "-W -Wall"
++lang_flags "-D_REENTRANT"
++warning_flags ""
+ 
+ so_obj_flags "-fPIC"
+ debug_flags "-g"
 Index: misc/config/makefile/unix.in
---- misc/config/makefile/unix.in.orig	2007-01-20 11:57:30 +0100
-+++ misc/config/makefile/unix.in	2007-03-02 08:55:38 +0100
+--- misc/config/makefile/unix.in.orig	2007-07-23 18:11:54 +0200
++++ misc/config/makefile/unix.in	2007-09-05 08:23:05 +0200
 @@ -26,7 +26,7 @@
  BINDIR        = $(INSTALLROOT)/bin
  LIBDIR        = $(INSTALLROOT)/@{var:libdir}
@@ -10,3 +24,15 @@ Index: misc/config/makefile/unix.in
  
  OWNER         = @{var:install_user}
  GROUP         = @{var:install_group}
+Index: include/types.h
+--- include/types.h.orig	2007-07-23 18:11:53 +0200
++++ include/types.h	2007-09-05 08:27:30 +0200
+@@ -20,7 +20,7 @@
+    typedef unsigned __int64 u64bit;
+ #elif defined(__KCC)
+    typedef unsigned __long_long u64bit;
+-#elif defined(__GNUG__)
++#elif defined(__GNUC__)
+    __extension__ typedef unsigned long long u64bit;
+ #else
+    typedef unsigned long long u64bit;
