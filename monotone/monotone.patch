@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2007-10-26 00:41:00 +0200
++++ configure	2007-10-26 11:18:21 +0200
+@@ -12100,7 +12100,7 @@
+        # automatically.
+        PCRE_LIBS="`pcre-config --libs | \
+                    sed -e 's:-L */usr/lib/*::' -e 's:-R */usr/lib/*::' \
+-                       -e 's:-L */lib/*:: -e 's:-R */lib/*::'`"
++                       -e 's:-L */lib/*::' -e 's:-R */lib/*::'`"
+        found_libpcre=yes
+        { echo "$as_me:$LINENO: result: yes" >&5
+ echo "${ECHO_T}yes" >&6; }
