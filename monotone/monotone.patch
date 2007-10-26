@@ -10,3 +10,14 @@ Index: configure
         found_libpcre=yes
         { echo "$as_me:$LINENO: result: yes" >&5
  echo "${ECHO_T}yes" >&6; }
+Index: pcrewrap.cc
+--- pcrewrap.cc.orig	2007-10-26 00:40:22 +0200
++++ pcrewrap.cc	2007-10-26 15:19:23 +0200
+@@ -15,7 +15,6 @@
+ // This dirty trick is necessary to prevent the 'pcre' typedef defined by
+ // pcre.h from colliding with namespace pcre.
+ #define pcre pcre_t
+-#include "pcre_config.h"
+ #include "pcre.h"
+ #undef pcre
+ 

@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail, perl-term, less
-BuildPreReq:  boost, zlib
-PreReq:       boost, zlib
+BuildPreReq:  boost, zlib, pcre
+PreReq:       boost, zlib, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -100,6 +100,7 @@ AutoReqProv:  no
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
         --enable-static-boost=%{l_prefix} \
+        --with-system-pcre \
         --disable-nls
 
     #   build program
