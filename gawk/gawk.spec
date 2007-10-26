@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      3.1.5
-Release:      20070904
+Version:      3.1.6
+Release:      20071026
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gawk/gawk-%{version}.tar.gz
-Patch0:       gawk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,13 +65,14 @@ Conflicts:    awk
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
