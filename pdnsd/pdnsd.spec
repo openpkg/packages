@@ -33,7 +33,10 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      1.2.6
-Release:      20070905
+Release:      20071027
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      http://www.phys.uu.nl/~rombouts/pdnsd/releases/pdnsd-%{version}-par.tar.gz
@@ -47,6 +50,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -74,8 +81,8 @@ AutoReqProv:  no
     export CC="%{l_cc} -pthread"
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
-    export LIBS=""
+    export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
+    export LIBS="%{l_fsl_libs}"
     configure_opts=""
     case "%{l_platform -t}" in
         *-freebsd* ) configure_opts="$configure_opts --disable-src-addr-disc" ;;
