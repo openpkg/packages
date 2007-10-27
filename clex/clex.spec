@@ -32,12 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.16
-Release:      20070927
+Version:      3.17
+Release:      20071027
 
 #   list of sources
 Source0:      http://www.clex.sk/download/clex-%{version}.tar.gz
-Patch0:       clex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
