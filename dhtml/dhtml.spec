@@ -66,6 +66,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20070824
 %define       V_oat                      2.6
+%define       V_extjs                    2.0-beta1
 
 #   package information
 Name:         dhtml
@@ -78,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20070920
+Release:      20071027
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -124,7 +125,8 @@ Source39:     http://jqueryjs.googlecode.com/files/jquery-%{V_jquery}.pack.js
 Source40:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interface}.zip
 Source41:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/excanvas-%{V_excanvas}.js
 Source42:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
-Source43:     dhtml.txt
+Source43:     http://extjs.com/deploy/ext-%{V_extjs}.zip
+Source44:     dhtml.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -355,6 +357,11 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/oat/
         regex     = oat-(__VER__)\.tar\.gz
     }
+    prog dhtml:extjs = {
+        version   = %{V_extjs}
+        url       = http://extjs.com/download
+        regex     = ext-(__VER__)\.zip
+    }
 
 %prep
     %setup -q -c -T
@@ -394,6 +401,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 38
     %{l_prefix}/bin/unzip -q -x %{SOURCE40}
     %setup -q -T -D -a 42
+    %{l_prefix}/bin/unzip -q -x %{SOURCE43}
 
 %build
 
@@ -430,7 +438,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/dwt \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jquery \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/excanvas \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext
     %{l_shtool} install -c -m 644 \
         %{SOURCE prototype-%{V_prototype}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype/
@@ -557,6 +566,15 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/excanvas/excanvas.js
     cp -rp oat-%{V_oat}/oat/*.js \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat/
+    rm -rf \
+        ext-%{V_extjs}/docs \
+        ext-%{V_extjs}/source \
+        ext-%{V_extjs}/package \
+        ext-%{V_extjs}/examples \
+        ext-%{V_extjs}/build \
+        ext-%{V_extjs}/[A-Z]*
+    cp -rp ext-%{V_extjs}/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
