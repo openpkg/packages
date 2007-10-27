@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      2.3.2
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -56,8 +56,8 @@ PreReq:       pcre, openssl, openssl::with_threads = yes
 BuildPreReq:  pth, pth::with_pthread = yes
 PreReq:       pth, pth::with_pthread = yes
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

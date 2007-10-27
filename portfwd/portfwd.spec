@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      0.29
-Release:      20071023
+Release:      20071027
 
 #   package options
 %option       with_fsl yes
@@ -51,8 +51,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, flex
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

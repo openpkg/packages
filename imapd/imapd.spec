@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.10
-Release:      20071025
+Release:      20071027
 
 #   package options
 %option       with_fsl           yes
@@ -83,8 +83,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, perl, MTA
 BuildPreReq:  sasl, db >= 4.4, openssl
 PreReq:       sasl, db >= 4.4, openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap >= 2.2.14

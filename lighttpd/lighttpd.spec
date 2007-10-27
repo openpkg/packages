@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      1.4.18
-Release:      20070910
+Release:      20071027
 
 #   package options
 %option       with_fsl    yes
@@ -64,8 +64,8 @@ BuildPreReq:  bzip2
 PreReq:       bzip2
 %endif
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.5.0
-PreReq:       fsl >= 1.5.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib

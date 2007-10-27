@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl     yes
@@ -50,8 +50,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823, openssh
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

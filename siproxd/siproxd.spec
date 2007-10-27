@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.5.13
-Release:      20061013
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  osip >= 2.2.3
 PreReq:       osip >= 2.2.3
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

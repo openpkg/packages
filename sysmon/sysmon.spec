@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.92.2
-Release:      20070929
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -58,8 +58,8 @@ BuildPreReq:  snmp
 PreReq:       snmp
 %endif
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

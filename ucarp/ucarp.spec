@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Routing
 License:      Specific
 Version:      1.3
-Release:      20070916
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -52,8 +52,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, libpcap, libiconv
 PreReq:       OpenPKG, openpkg >= 20060823, libpcap, libiconv
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

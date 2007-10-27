@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, openssl, db45
 PreReq:       readline, openssl, db45
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
 BuildPreReq:  pth

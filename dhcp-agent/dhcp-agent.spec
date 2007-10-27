@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        DHCP
 License:      MIT-style
 Version:      0.41
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

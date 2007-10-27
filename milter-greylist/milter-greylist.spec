@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      4.0rc2
-Release:      20071023
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  milter, pcre
 PreReq:       milter, pcre
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_curl}" == "yes"
 BuildPreReq:  curl

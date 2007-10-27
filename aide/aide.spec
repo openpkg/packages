@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.13
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ BuildPreReq:  mhash, zlib
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       mhash, zlib
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

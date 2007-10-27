@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Routing
 License:      GPL
 Version:      %{V_here}
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -58,8 +58,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

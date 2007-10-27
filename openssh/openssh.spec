@@ -42,7 +42,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20071009
+Release:      20071027
 
 #   package options
 %option       with_fsl          yes
@@ -97,8 +97,8 @@ BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
 %endif
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_skey}" == "yes"
 BuildPreReq:  skey

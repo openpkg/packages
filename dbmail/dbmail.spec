@@ -67,8 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, MTA
 BuildPreReq:  libiconv, gettext, gc, glib2, gmime
 PreReq:       libiconv, gettext, gc, glib2, gmime
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.6.0
-PreReq:       fsl >= 1.6.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_sieve}" == "yes"
 BuildPreReq:  libsieve >= 2.2

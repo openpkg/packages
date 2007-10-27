@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      GPL
 Version:      3.05
-Release:      20071004
+Release:      20071027
 
 #   package options
 %option       with_fsl yes
@@ -53,8 +53,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, sav, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823, sav
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.0.6
-PreReq:       fsl >= 1.0.6
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

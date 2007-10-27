@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg

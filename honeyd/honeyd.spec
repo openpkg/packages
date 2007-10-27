@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Security
 License:      BSD
 Version:      %{V_honeyd}
-Release:      20070827
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -72,8 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  libdnet, libpcap, libevent, libedit, zlib, pcre
 PreReq:       libdnet, libpcap, libevent, libedit, zlib, pcre
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_gui}" == "yes"
 PreReq:       java, JAVA-JDK

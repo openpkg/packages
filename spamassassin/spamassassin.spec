@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      ASF
 Version:      %{V_here}
-Release:      20070810
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  perl-db, perl-crypto, perl-xml, perl-dns
 PreReq:       perl-db, perl-crypto, perl-xml, perl-dns
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

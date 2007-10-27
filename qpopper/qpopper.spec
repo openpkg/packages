@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      4.0.9
-Release:      20070916
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
 PreReq:       OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM

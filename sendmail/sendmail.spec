@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.14.1
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl       yes
@@ -61,8 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl

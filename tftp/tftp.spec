@@ -33,7 +33,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      0.48
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  getopt
 PreReq:       getopt
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

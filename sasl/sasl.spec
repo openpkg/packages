@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20071009
+Release:      20071027
 
 #   package options
 %option       with_fsl      yes
@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM

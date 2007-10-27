@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      BSD
 Version:      1.5.6
-Release:      20071015
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bison, flex
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

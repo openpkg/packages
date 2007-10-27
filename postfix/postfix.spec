@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20071018
+Release:      20071027
 
 #   package options
 %option       with_fsl       yes
@@ -68,8 +68,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, perl, procmail, perl-time
 BuildPreReq:  make, pcre, db
 PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl

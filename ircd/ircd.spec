@@ -33,7 +33,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      BSD
 Version:      2.11.1p1
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

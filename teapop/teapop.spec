@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      BSD
 Version:      0.3.8
-Release:      20070915
+Release:      20071027
 
 #   package options
 %option       with_fsl yes
@@ -49,8 +49,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.0.6
-PreReq:       fsl >= 1.0.6
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

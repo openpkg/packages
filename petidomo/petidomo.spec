@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, perl
 PreReq:       OpenPKG, openpkg >= 20060823, MTA
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.4.0-20040310
-PreReq:       fsl >= 1.4.0-20040310
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

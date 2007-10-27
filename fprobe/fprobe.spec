@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      GPL
 Version:      1.1
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 BuildPreReq:  libpcap
 PreReq:       libpcap

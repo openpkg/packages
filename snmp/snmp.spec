@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.4.1
-Release:      20070728
+Release:      20071027
 
 #   package options
 %option       with_fsl          yes
@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl

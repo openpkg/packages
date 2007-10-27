@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        DNS
 License:      GPL
 Version:      3.0.6
-Release:      20070907
+Release:      20071027
 
 #   package option
 %option       with_fsl  yes
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

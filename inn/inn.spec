@@ -33,7 +33,7 @@ Class:        BASE
 Group:        News
 License:      ISC
 Version:      2.4.3
-Release:      20070927
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, gcc, gzip, perl, MTA
 BuildPreReq:  db >= 4.3, openssl
 PreReq:       db >= 4.3, openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

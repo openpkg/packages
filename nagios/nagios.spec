@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20071022
+Release:      20071027
 
 #   package options
 %option       with_perl   yes
@@ -72,8 +72,8 @@ PreReq:       zlib, jpeg, png, gd
 BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
 PreReq:       traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no

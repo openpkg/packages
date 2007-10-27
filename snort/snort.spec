@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20070927
+Release:      20071027
 
 #   package options
 %option       with_fsl    yes
@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, perl-sys, perl-comp
 BuildPreReq:  libpcap, libnet, pcre
 PreReq:       libpcap, libnet, pcre
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql

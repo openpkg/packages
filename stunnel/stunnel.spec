@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SSL
 License:      GPL
 Version:      4.20
-Release:      20070910
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_wrap}" == "yes"
 BuildPreReq:  tcpwrappers

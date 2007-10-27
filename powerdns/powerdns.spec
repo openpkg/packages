@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        DNS
 License:      GPL
 Version:      2.9.21
-Release:      20070824
+Release:      20071027
 
 #   package options
 %option       with_fsl    yes
@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, boost
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.3.0
-PreReq:       fsl >= 1.3.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql

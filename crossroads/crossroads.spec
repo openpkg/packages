@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Open Source
 Version:      1.62
-Release:      20071003
+Release:      20071027
 
 #   package options
 %option       with_fsl  yes
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  perl
 PreReq:       perl
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl >= 1.2.0
-PreReq:       fsl >= 1.2.0
+BuildPreReq:  fsl
+PreReq:       fsl
 %endif
 AutoReq:      no
 AutoReqProv:  no
