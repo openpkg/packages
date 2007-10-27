@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Auditing
 License:      BSD
 Version:      %{V_flowtools}
-Release:      20070720
+Release:      20071027
 
 #   package options
 %option       with_fsl    yes
@@ -49,7 +49,7 @@ Release:      20070720
 
 #   list of sources
 Source0:      ftp://ftp.eng.oar.net/pub/flow-tools/flow-tools-%{V_flowtools}.tar.gz
-Source1:      http://security.uchicago.edu/tools/net-forensics/files/flow-extract-%{V_flowextract}.tar.gz
+Source1:      http://security.uchicago.edu/tools/net-forensics/flow-extract-%{V_flowextract}.tar.gz
 Source2:      http://net.doit.wisc.edu/~plonka/Cflow/Cflow-%{V_cflow}.tar.gz
 Source3:      rc.flowtools
 Source4:      fsl.flowtools
