@@ -25,8 +25,6 @@
 #   package component versions
 %define       V_major     2.2
 %define       V_minor     7
-%define       V_micro     rc4
-%define       V_micro_sep -rc4
 
 #   package information
 Name:         dbmail
@@ -38,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      %{V_major}.%{V_minor}%{V_micro}
-Release:      20071020
+Version:      %{V_major}.%{V_minor}
+Release:      20071027
 
 #   package options
 %option       with_fsl    yes
@@ -55,7 +53,7 @@ Release:      20071020
 %endif
 
 #   list of sources
-Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}%{V_micro_sep}.tar.gz
+Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_minor}.tar.gz
 Source1:      fsl.dbmail
 Source2:      rc.dbmail
 Source3:      dbmail-setup.sh
@@ -104,13 +102,13 @@ AutoReqProv:  no
 
 %track
     prog dbmail = {
-        version   = %{V_major}.%{V_minor}%{V_micro_sep}
+        version   = %{V_major}.%{V_minor}
         url       = http://www.dbmail.org/index.php?page=download
-        regex     = dbmail-(\d+\.[02468](?:\.\d+)+(-?rc\d+)?)\.tar\.gz
+        regex     = dbmail-(\d+\.\d*[02468](\.\d+)+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n dbmail-%{V_major}.%{V_minor}%{V_micro_sep}
+    %setup -q -n dbmail-%{V_major}.%{V_minor}
     %patch -p0
 
 %build
