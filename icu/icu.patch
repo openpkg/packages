@@ -31,3 +31,15 @@ Index: source/icudefs.mk.in
  
  # What kind of libraries are we building and linking against?
  ENABLE_STATIC = @ENABLE_STATIC@
+Index: source/common/putil.c
+--- source/common/putil.c.orig	2007-09-14 01:18:00 +0200
++++ source/common/putil.c	2007-10-27 16:40:08 +0200
+@@ -576,7 +576,7 @@
+ #if !UCONFIG_NO_FILE_IO && (defined(U_DARWIN) || defined(U_LINUX) || defined(U_BSD))
+ /* These platforms are likely to use Olson timezone IDs. */
+ #define CHECK_LOCALTIME_LINK 1
+-#if defined(U_LINUX)
++#if defined(U_LINUX) || defined(U_BSD)
+ #define TZDEFAULT       "/etc/localtime"
+ #define TZZONEINFO      "/usr/share/zoneinfo/"
+ #else

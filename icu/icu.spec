@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.6
-%define       V_dist  3_6
+%define       V_opkg  3.8
+%define       V_dist  3_8
 
 #   package information
 Name:         icu
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20070915
+Release:      20071027
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -46,7 +46,7 @@ Patch0:       icu.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
