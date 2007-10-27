@@ -15,30 +15,6 @@ Index: include/ac/fdset.h
  #if !defined( OPENLDAP_FD_SETSIZE ) && !defined( FD_SETSIZE )
  #  define OPENLDAP_FD_SETSIZE 4096
  #endif
-Index: include/ac/termios.h
---- include/ac/termios.h.orig	2007-01-02 22:43:47 +0100
-+++ include/ac/termios.h	2007-10-18 11:47:55 +0200
-@@ -17,7 +17,7 @@
- #ifndef _AC_TERMIOS_H
- #define _AC_TERMIOS_H
- 
--#ifdef HAVE_POSIX_TERMIOS
-+#ifdef HAVE_TERMIOS_H
- #include <termios.h>
- 
- #ifdef GCWINSZ_IN_SYS_IOCTL
-Index: libraries/liblutil/getpass.c
---- libraries/liblutil/getpass.c.orig	2007-01-02 22:43:52 +0100
-+++ libraries/liblutil/getpass.c	2007-10-18 11:48:27 +0200
-@@ -60,7 +60,7 @@
- char *
- lutil_getpass( const char *prompt )
- {
--#if !defined(HAVE_POSIX_TERMIOS) && !defined(HAVE_SGTTY_H)
-+#if !defined(HAVE_TERMIOS_H) && !defined(HAVE_SGTTY_H)
- 	static char buf[256];
- 	int i, c;
- 
 Index: servers/slapd/back-perl/config.c
 --- servers/slapd/back-perl/config.c.orig	2007-01-02 22:44:06 +0100
 +++ servers/slapd/back-perl/config.c	2007-10-18 11:46:32 +0200
