@@ -29,11 +29,14 @@ URL:          http://www.lysator.liu.se/~nisse/lsh/
 Vendor:       Niels Möller
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        JUNK
 Group:        SSH
 License:      GPL
 Version:      2.0.4
-Release:      20070907
+Release:      20071027
+
+#   package options
+%option       with_fsl  yes
 
 #   list of sources
 Source0:      ftp://ftp.lysator.liu.se/pub/security/lsh/lsh-%{version}.tar.gz
@@ -49,6 +52,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, m4
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  gmp, liboop, zlib, readline
 PreReq:       gmp, liboop, zlib, readline
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,7 +90,8 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
     INSTALL="%{l_shtool} install" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -149,6 +157,7 @@ AutoReqProv:  no
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %{l_prefix}/etc/fsl/fsl.lsh' \
         '%config %{l_prefix}/etc/lsh/*'
 
 %files -f files
