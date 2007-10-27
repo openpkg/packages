@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_wordpress            2.3
+%define       V_wordpress            2.3.1
 %define       V_plugin_dbmanager     220
 %define       V_plugin_pagenavi      220
 %define       V_plugin_polls         221
@@ -45,7 +45,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20071001
+Release:      20071027
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
