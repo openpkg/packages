@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_gtk2  2.6.0
+%define       V_gtk2  2.10.0
 %define       V_gtk1  1.2.7
 
 #   package information
 Name:         ocaml-gtk
 Summary:      Gtk/X11 Interface for OCaml
-URL:          http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/
+URL:          http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/lablgtk.html
 Vendor:       Jacques Garrigue
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_gtk2}
-Release:      20061013
+Release:      20071028
 
 #   package options
 %option       with_gtk1  yes
@@ -60,8 +60,8 @@ BuildPreReq:  gtk
 PreReq:       gtk
 %endif
 %if "%{with_gtk2}" == "yes"
-BuildPreReq:  gtk2, librsvg >= 2.13.5
-PreReq:       gtk2, librsvg >= 2.13.5
+BuildPreReq:  gtk2, librsvg >= 2.13.5, bzip2
+PreReq:       gtk2, librsvg >= 2.13.5, bzip2
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog ocaml-gtk = {
         version   = %{version}
-        url       = http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/dist/
+        url       = http://wwwfun.kurims.kyoto-u.ac.jp/soft/olabl/lablgtk.html
         regex     = lablgtk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
 
@@ -96,6 +96,7 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="-lbz2" \
       ./configure \
           --prefix=%{l_prefix} \
           --with-rsvg \
