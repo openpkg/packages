@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_xemacs      21.4.20
+%define       V_xemacs      21.4.21
 %define       V_sumo        2007-04-27
 
 #   package information
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_xemacs}
-Release:      20070428
+Release:      20071028
 
 #   package options
-%option       with_gtk      yes
 %option       with_sumo     yes
+%option       with_gtk      no
 
 #   list of sources
 Source0:      http://ftp.xemacs.org/pub/xemacs/stable/xemacs-%{V_xemacs}.tar.gz
@@ -109,6 +109,7 @@ AutoReqProv:  no
 %else
         --without-gtk \
 %endif
+        --without-gnome \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \

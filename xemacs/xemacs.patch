@@ -10,15 +10,3 @@ Index: src/glyphs-gtk.h
  #define IMAGE_INSTANCE_GTK_CURSOR(i) (GTK_IMAGE_INSTANCE_DATA (i)->cursor)
  #define IMAGE_INSTANCE_GTK_COLORMAP(i) (GTK_IMAGE_INSTANCE_DATA (i)->colormap)
  #define IMAGE_INSTANCE_GTK_PIXELS(i) (GTK_IMAGE_INSTANCE_DATA (i)->pixels)
-Index: src/s/sol2.h
---- src/s/sol2.h.orig	2003-09-18 06:36:54.000000000 +0200
-+++ src/s/sol2.h	2006-06-13 08:02:32.908936073 +0200
-@@ -11,7 +11,7 @@
- #endif
- 
- /* Fix understandable GCC lossage on Solaris 2.6 */
--#if defined(__GNUC__) && OS_RELEASE >= 506 && !defined(NOT_C_CODE)
-+#if defined(__GNUC__) && OS_RELEASE >= 506 && OS_RELEASE < 510 && !defined(NOT_C_CODE)
- 
- /* GCC va_list munging is a little messed up */
- #define __GNUC_VA_LIST
