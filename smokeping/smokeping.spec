@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      2.2.5
+Version:      2.2.6
 Release:      20071028
 
 #   list of sources
