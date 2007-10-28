@@ -92,6 +92,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --bindir=%{l_prefix}/sbin \
         --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
         --with-threads=fork \
