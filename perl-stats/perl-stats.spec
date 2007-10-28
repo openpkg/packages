@@ -32,7 +32,7 @@
 %define       V_statistics_ttest             1.1.0
 %define       V_statistics_chisquare         0.5
 %define       V_statistics_regression        0.53
-%define       V_statistics_rankcorrelation   0.10
+%define       V_statistics_rankcorrelation   0.11_1
 %define       V_statistics_serialcorrelation 1.1
 
 #   package information
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20070708
+Release:      20071028
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Basic-%{V_statistics_basic}.tar.gz
@@ -57,7 +57,7 @@ Source4:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Distri
 Source5:      http://www.cpan.org/modules/by-module/Statistics/Statistics-TTest-%{V_statistics_ttest}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Statistics/Statistics-ChiSquare-%{V_statistics_chisquare}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Regression-%{V_statistics_regression}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Statistics/Statistics-RankCorrelation-%{V_statistics_rankcorrelation}.tar.gz
+Source8:      http://www.cpan.org/authors/id/G/GE/GENE/Statistics-RankCorrelation-%{V_statistics_rankcorrelation}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Statistics/Statistics-SerialCorrelation-%{V_statistics_serialcorrelation}.tar.gz
 
 #   build information
@@ -124,7 +124,7 @@ AutoReqProv:  no
     }
     prog perl-stats:Statistics-RankCorrelation = {
         version   = %{V_statistics_rankcorrelation}
-        url       = http://www.cpan.org/modules/by-module/Statistics/
+        url       = http://www.cpan.org/authors/id/G/GE/GENE/
         regex     = Statistics-RankCorrelation-(__VER__)\.tar\.gz
     }
     prog perl-stats:Statistics-SerialCorrelation = {
