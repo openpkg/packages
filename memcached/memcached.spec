@@ -25,7 +25,7 @@
 #   package versions
 %define       V_memcached       1.2.3
 %define       V_libmemcache     1.4.0.rc2
-%define       V_libmemcached    0.5
+%define       V_libmemcached    0.6
 %define       V_cache_memcached 1.24
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20071009
+Release:      20071028
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -92,7 +92,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
-    %patch -p0 -d memcached-%{V_memcached}
+    %patch -p0
 
 %build
     #   build daemon
