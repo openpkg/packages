@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20071012
+Release:      20071028
 
 #   package options
 %option       with_ssl      yes
@@ -78,7 +78,7 @@ Conflicts:    imaputils
 %track
     prog imap = {
         version   = %{V_real}
-        url       = ftp://ftp.cac.washington.edu/imap/
+        url       = ftp://ftp.cac.washington.edu/imap/old/
         regex     = imap-(\d+[a-z]?\d?)\.tar\.Z
     }
 
