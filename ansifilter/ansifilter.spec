@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      0.1
-Release:      20071025
+Release:      20071028
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog ansifilter = {
         version   = %{version}
         url       = http://www.andre-simon.de/zip/download.html
-        regex     = ansifilter-(__VER__)\.tar\.gz
+        regex     = ansifilter-(__VER__)\.tar\.bz2
     }
 
 %prep

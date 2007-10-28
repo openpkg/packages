@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0.98
-Release:      20071027
+Release:      20071028
 
 #   list of sources
 Source0:      http://hoopajoo.net/static/projects/xautomation-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog xautomation = {
         version   = %{version}
-        url       = ftp://ftp.xautomation.org/pub/xautomation/
+        url       = http://hoopajoo.net/projects/xautomation.html
         regex     = xautomation-(__VER__)\.tar\.gz
     }
 
