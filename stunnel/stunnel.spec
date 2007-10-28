@@ -92,6 +92,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
         --with-threads=fork \
 %if "%{with_wrap}" != "yes"
@@ -107,7 +108,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;uname | grep SunOS;false;g' \
         tools/Makefile
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix} </dev/null
+    %{l_make} %{l_mflags} install \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" </dev/null
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
