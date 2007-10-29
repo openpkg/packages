@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
-Version:      0.5.13
-Release:      20071027
+Version:      0.6.0
+Release:      20071029
 
 #   package options
 %option       with_fsl  yes
@@ -91,7 +91,7 @@ AutoReqProv:  no
         --with-libosip-prefix=%{l_prefix}
 
     #   build program
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
