@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.2.48
-Release:      20071017
+Version:      2.2.49
+Release:      20071029
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/zile/zile-%{version}.tar.gz
