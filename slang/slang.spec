@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 2.1
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         slang
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20071016
+Release:      20071029
 
 #   list of sources
 Source0:      ftp://space.mit.edu/pub/davis/slang/v%{V_major}/slang-%{version}.tar.bz2
