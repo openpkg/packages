@@ -64,7 +64,7 @@
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
 %define       V_www_curl                              3.02
-%define       V_www_mechanize                         1.30
+%define       V_www_mechanize                         1.32
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.08
 %define       V_www_mechanize_shell                   0.46
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071018
+Release:      20071030
 
 #   package options
 %option       with_curl  no
