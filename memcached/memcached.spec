@@ -129,6 +129,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --disable-shared
       %{l_make} %{l_mflags -O}
     ) || exit $?
