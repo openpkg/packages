@@ -51,8 +51,8 @@
     patch(1) to clearly identify the file to patch.
 
   o extra-commands:
-    This adds "mtn fuse", "mtn conflicts" and "mtn revision" commands.
-    They are all simple but convenient Lua wrappers.
+    This adds "mtn fuse", "mtn conflicts", "mtn revision" and "mtn base"
+    commands. They are all simple but convenient Lua wrappers.
 
   o dot-mtn-message:
     Support a ".mtn-message" file in the root-directory as a template
@@ -531,7 +531,7 @@ Index: roster_merge.cc
 ===================================================================
 Index: std_hooks.lua
 --- std_hooks.lua	a53348ca15431cc67266c65e6215640f6f55eee7
-+++ std_hooks.lua	2bf9ca9c0181225388eba671beb3d6ca05fe8089
++++ std_hooks.lua	916cd22d3934d696d72799215b5e579e0b0ea899
 @@ -284,6 +284,15 @@ function edit_comment(basetext, user_log
     if user_log_message == "" or string.sub(user_log_message, -1) ~= "\n" then
        tmp:write("\n")
@@ -548,7 +548,7 @@ Index: std_hooks.lua
     tmp:write(basetext)
     io.close(tmp)
  
-@@ -1175,3 +1184,153 @@ end
+@@ -1175,3 +1184,164 @@ end
     netsync_notifiers[precedence] = notifier
     return true, warning
  end
@@ -644,7 +644,8 @@ Index: std_hooks.lua
 +    "Upgrades or compares current branch against base branch",
 +    "Upgrade current branch from base branch or compares current " ..
 +    "branch against base branch. The base branch has to be stored " ..
-+    "in the \".mtn-base\" file in the workspace root directory.",
++    "either in the \"mtn:base\" attribute of the root directory " ..
++    "or in a \".mtn-base\" file in the root directory.",
 +    "command_base"
 +)
 +function command_base(op)
@@ -658,18 +659,28 @@ Index: std_hooks.lua
 +        return
 +    end
 +
-+    --  determine current branch of workspace and base base
-+    local rc, branch_this = mtn_automate("get_option", "branch")
-+    if branch_this ~= nil then
-+        branch_this = string.match(branch_this, "^%s*(%S+)%s*$")
++    --  determine current branch of workspace
++    local branch_this = nil
++    local rc, txt = mtn_automate("get_option", "branch")
++    if txt ~= nil then
++        branch_this = string.match(txt, "^%s*(%S+)%s*$")
 +    end
 +    if branch_this == nil then
 +        io.stderr:write("mtn: base: ERROR: failed to determine current branch\n")
 +        return
 +    end
-+    local branch_base = read_contents_of_file(".mtn-base", "r")
-+    if branch_base ~= nil then
-+        branch_base = string.match(branch_base, "^%s*(%S+)%s*$")
++
++    --  determine base branch of workspace
++    local branch_base = nil
++    local rc, txt = mtn_automate("get_attributes", ".")
++    if txt ~= nil then
++        branch_base = string.match(txt, "attr%s+\"mtn:base\"%s+\"([^\"]+)\"")
++    end
++    if branch_base == nil then
++        local txt = read_contents_of_file(".mtn-base", "r")
++        if txt ~= nil then
++            branch_base = string.match(txt, "^%s*(%S+)%s*$")
++        end
 +    end
 +    if branch_base == nil then
 +        io.stderr:write("mtn: base: ERROR: failed to determine base branch\n")
