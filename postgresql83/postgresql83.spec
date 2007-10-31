@@ -23,8 +23,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.3b1
-%define       V_postgresql_dist 8.3beta1
+%define       V_postgresql      8.3b2
+%define       V_postgresql_dist 8.3beta2
+%define       V_postgresql_dir  8.3beta
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_perl            5.8.8
@@ -49,7 +50,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20071009
+Release:      20071031
 
 #   package options
 %option       with_server       yes
@@ -67,7 +68,7 @@ Release:      20071009
 %option       with_xml          no
 
 #   list of sources
-Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_dist}/postgresql-%{V_postgresql_dist}.tar.bz2
+Source0:      ftp://ftp.postgresql.org/pub/source/v%{V_postgresql_dir}/postgresql-%{V_postgresql_dist}.tar.bz2
 Source1:      ftp://gborg.postgresql.org/pub/libpqpp/stable/libpq++-%{V_libpqpp}.tar.gz
 Source2:      ftp://gborg.postgresql.org/pub/libpqxx/stable/libpqxx-%{V_libpqxx}.tar.gz
 Source3:      ftp://gborg.postgresql.org/pub/pgperl/stable/pgperl-%{V_pgperl}.tar.gz
@@ -140,7 +141,7 @@ Conflicts:    postgresql
     prog postgresql83 = {
         version   = %{V_postgresql_dist}
         url       = ftp://ftp.postgresql.org/pub/source/
-        regex     = v(\d+\.\d+(\.\d+)*)
+        regex     = v(\d+\.\d+(\.\d+)*(?:beta\d*)?)
         url       = ftp://ftp.postgresql.org/pub/source/v__NEWVER__/
         regex     = postgresql-(\d+(\.\d+)+)\.tar\.(bz2|gz)
     }
@@ -189,7 +190,7 @@ Conflicts:    postgresql
     }
 
 %prep
-    %setup -q -n postgresql-%{version}
+    %setup -q -n postgresql-%{V_postgresql_dist}
     %patch -p0
 %if "%{with_cxx}" == "yes"
     %setup -q -T -D -a 1
