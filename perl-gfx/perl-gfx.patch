@@ -86,7 +86,7 @@ Index: PostScript-Simple-0.07/lib/PostScript/Simple.pm
    }
 Index: PDF-Table-0.9.3/lib/PDF/Table.pm
 --- PDF-Table-0.9.3/lib/PDF/Table.pm.orig	2006-12-27 15:44:26 +0100
-+++ PDF-Table-0.9.3/lib/PDF/Table.pm	2007-10-31 11:14:06 +0100
++++ PDF-Table-0.9.3/lib/PDF/Table.pm	2007-10-31 13:20:00 +0100
 @@ -384,15 +384,14 @@
  
  				# Keep a running total of the overall min and max widths
@@ -106,6 +106,20 @@ Index: PDF-Table-0.9.3/lib/PDF/Table.pm
  				}
  			}#End of for(my $j....
  			$row_props->[$rows_counter] = $column_widths;
+@@ -599,11 +598,11 @@
+ 							$background_color ) 
+ 					{
+ 						$gfx_bg->rect( $cur_x, $cur_y-$row_h, $calc_column_widths->[$j], $row_h);
+-						if ( $cell_props->[$row_cnt][$j]->{'background_color'} && !$first_row )
++						if ( $cell_props->[$row_cnt][$j]->{'background_color'} && !($first_row and ref $header_props) )
+ 						{
+ 						    $gfx_bg->fillcolor($cell_props->[$row_cnt][$j]->{'background_color'});
+ 						}
+-						elsif( $col_props->[$j]->{'background_color'} && !$first_row  )
++						elsif( $col_props->[$j]->{'background_color'} && !($first_row and ref $header_props) )
+ 						{
+ 						    $gfx_bg->fillcolor($col_props->[$j]->{'background_color'});
+ 						}
 @@ -679,12 +678,23 @@
  
  	}
