@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20071016
+Release:      20071031
 
 #   package options
 %option       with_binutils  yes
@@ -190,6 +190,7 @@ AutoReqProv:  no
         l_ccisgcc=yes
     fi
     l_cflags=""
+    l_cxxflags=""
     l_boot_cflags=""
     l_libcflags="-g"
     l_libcxxflags="-g"
@@ -225,12 +226,18 @@ AutoReqProv:  no
         maketarget="profiledbootstrap"
     fi
 %endif
+    case "%{l_platform -t}" in
+        amd64-*          ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
+        ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
+        sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
+    esac
 
     #   build the package
     %{l_make} %{l_mflags} \
         MAKE="%{l_make} %{l_mflags}" \
         BOOT_CFLAGS="${l_boot_cflags}" \
         CFLAGS="${l_cflags}" \
+        CXXFLAGS="${l_cxxflags}" \
         LIBCFLAGS="${l_libcflags}" \
         LIBCXXFLAGS="${l_libcxxflags}" \
         $maketarget
