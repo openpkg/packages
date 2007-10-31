@@ -57,8 +57,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  readline, openssl, db45
-PreReq:       readline, openssl, db45
+BuildPreReq:  readline, openssl, db >= 4.5
+PreReq:       readline, openssl, db >= 4.5
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -105,8 +105,8 @@ AutoReqProv:  no
     #   configuration: standard build flags
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags db45 .}"
-    export LDFLAGS="%{l_ldflags db45 .}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
     export LIBS=""
     export ARGS=""
     ARGS="$ARGS --prefix=%{l_prefix}"
@@ -195,7 +195,7 @@ AutoReqProv:  no
     #   configuration: use hard-links and make sure our Berkeley-DB is picked up first
     %{l_shtool} subst \
         -e 's;ln -s;ln;g' \
-        -e 's;-ldb4[1-9];%{l_prefix}/lib/db45/libdb.a;g' \
+        -e 's;-ldb4[1-9];%{l_prefix}/lib/libdb.a;g' \
         -e 's;<db\.h>;"db.h";g' \
         configure
 
