@@ -22,10 +22,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg 3.2.1
-%define       V_dist 3.2.1
-
 #   package information
 Name:         tcpreplay
 Summary:      TCP Packet Replaying
@@ -36,11 +32,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      BSD-style
-Version:      %{V_opkg}
-Release:      20071026
+Version:      3.2.2
+Release:      20071031
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{V_dist}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/tcpreplay/tcpreplay-%{version}.tar.gz
+Patch0:       tcpreplay.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,13 +55,14 @@ AutoReqProv:  no
 
 %track
     prog tcpreplay = {
-        version   = %{V_dist}
+        version   = %{version}
         url       = http://prdownloads.sourceforge.net/tcpreplay/
         regex     = tcpreplay-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n tcpreplay-%{V_dist}
+    %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -73,6 +71,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libnet=%{l_prefix} \
         --with-libpcap=%{l_prefix} \
         --with-pcapnav-config=%{l_prefix}/bin/pcapnav-config \
@@ -81,7 +80,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/man2html
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
