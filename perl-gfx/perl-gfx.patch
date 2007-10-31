@@ -84,3 +84,55 @@ Index: PostScript-Simple-0.07/lib/PostScript/Simple.pm
      $self->_error("importepsfile: wrong number of arguments");
      return 0;
    }
+Index: PDF-Table-0.9.3/lib/PDF/Table.pm
+--- PDF-Table-0.9.3/lib/PDF/Table.pm.orig	2006-12-27 15:44:26 +0100
++++ PDF-Table-0.9.3/lib/PDF/Table.pm	2007-10-31 11:14:06 +0100
+@@ -384,15 +384,14 @@
+ 
+ 				# Keep a running total of the overall min and max widths
+ 				$col_props->[$j]->{min_w} = $col_props->[$j]->{min_w} || 0;
+-				$col_props->[$j]->{max_w} = $col_props->[$j]->{max_w} || 0;
++				$col_props->[$j]->{max_w} = $col_props->[$j]->{max_w} || 99999999;
+ 
+ 				if( $min_col_w > $col_props->[$j]->{min_w} )
+ 				{	# Calculated Minimum Column Width is more than user-defined
+ 					$col_props->[$j]->{min_w} 	 = $min_col_w ;
+ 				}
+-				if( $max_col_w > $col_props->[$j]->{max_w} )
+-				{	# Calculated Maximum Column Width is more than user-defined
+-					$col_props->[$j]->{max_w} 	 = $max_col_w ;
++				if( $col_props->[$j]->{min_w} > $col_props->[$j]->{max_w} ) {
++					$col_props->[$j]->{max_w} = $col_props->[$j]->{min_w};
+ 				}
+ 			}#End of for(my $j....
+ 			$row_props->[$rows_counter] = $column_widths;
+@@ -679,12 +678,23 @@
+ 
+ 	}
+ 
+-	my $span = 0;
+-	# Calculate how much can be added to every column to fit the available width
+-	$span = ($avail_width - $min_width) / scalar( @$col_props);
+-	for(my $j = 0; $j < scalar(@$col_props); $j++ )
+-	{
+-		$calc_widths->[$j] = $col_props->[$j]->{min_w} + $span;
++	my $expansion_width = ($avail_width - $min_width);
++	my $expansion_cols  = scalar(@$col_props);
++	my $expansion_span  = int($expansion_width / $expansion_cols);
++	foreach my $j ( sort { $col_props->[$a]->{max_w} <=> $col_props->[$b]->{max_w} } (0..$#{$col_props}) ) {
++		$calc_widths->[$j] = $col_props->[$j]->{min_w};
++		my $expansion_possible = $col_props->[$j]->{max_w} - $col_props->[$j]->{min_w};
++		if ($expansion_span <= $expansion_possible) {
++			$calc_widths->[$j] += $expansion_span;
++			$expansion_width -= $expansion_span;
++			$expansion_cols--;
++		}
++		else {
++			$calc_widths->[$j] += $expansion_possible;
++			$expansion_width -= $expansion_possible;
++			$expansion_cols--;
++			$expansion_span = int($expansion_width / $expansion_cols);
++		}
+ 	}
+ 
+ 	return ($calc_widths,$avail_width);
