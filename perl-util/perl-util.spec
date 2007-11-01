@@ -61,7 +61,7 @@
 %define       V_object_realize_later     0.18
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
-%define       V_params_validate          0.88
+%define       V_params_validate          0.89
 %define       V_startup                  0.103
 %define       V_string_divert            0.96
 %define       V_test                     1.25
