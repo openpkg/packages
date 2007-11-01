@@ -94,7 +94,7 @@
 %define       V_class_trait              0.22
 %define       V_hash_merge               0.10
 %define       V_readonly                 1.03
-%define       V_sub_uplevel              0.16
+%define       V_sub_uplevel              0.18
 %define       V_sub_exporter             0.976
 %define       V_class_base               0.03
 
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071028
+Release:      20071101
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
