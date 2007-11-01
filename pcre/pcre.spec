@@ -33,13 +33,14 @@ Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      7.4
-Release:      20070921
+Release:      20071101
 
 #   package options
 %option       with_utf8  yes
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
+Patch0:       pcre.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
