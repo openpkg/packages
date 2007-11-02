@@ -37,6 +37,7 @@
 %define       V_datetime           0.41
 %define       V_datetime_timezone  0.69
 %define       V_time_piece         1.11
+%define       V_time_duration      1.06
 
 #   package information
 Name:         perl-time
@@ -65,6 +66,7 @@ Source9:      http://www.cpan.org/modules/by-module/DateTime/DateTime-Locale-%{V
 Source10:     http://www.cpan.org/modules/by-module/DateTime/DateTime-%{V_datetime}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/DateTime/DateTime-TimeZone-%{V_datetime_timezone}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/Time/Time-Piece-%{V_time_piece}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/Time/Time-Duration-%{V_time_duration}.tar.gz
 Patch0:       perl-time.patch
 
 #   build information
@@ -72,8 +74,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-util, perl-ds, perl-stats
-PreReq:       perl-util, perl-ds, perl-stats
+BuildPreReq:  perl-util, perl-ds, perl-stats, perl-module
+PreReq:       perl-util, perl-ds, perl-stats, perl-module
 AutoReq:      no
 AutoReqProv:  no
 
@@ -92,6 +94,7 @@ AutoReqProv:  no
     - DateTime::Locale (%{V_datetime_locale})
     - DateTime::TimeZone (%{V_datetime_timezone})
     - Time::Piece (%{V_time_piece})
+    - Time::Duration (%{V_time_duration})
 
 %track
     prog perl-time:Benchmark-Timer = {
@@ -159,6 +162,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Time/
         regex     = Time-Piece-(__VER__)\.tar\.gz
     }
+    prog perl-time:Time-Duration = {
+        version   = %{V_time_duration}
+        url       = http://www.cpan.org/modules/by-module/Time/
+        regex     = Time-Duration-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -174,6 +182,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
     %patch -p0
 
 %build
@@ -194,6 +203,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
     #   FIXME: remove the Date::Calc conflict files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
