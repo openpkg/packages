@@ -41,6 +41,7 @@ Release:      20071103
 %option       with_crypt    yes
 %option       with_overlays yes
 %option       with_pth      yes
+%option       with_pthreads no
 %option       with_sasl     no
 %option       with_perl     no
 %option       with_odbc     no
@@ -62,6 +63,10 @@ PreReq:       readline, openssl, db >= 4.5
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
+%endif
+%if "%{with_server}" == "yes" && "%{with_pthreads}" == "yes"
+BuildPreReq:  db::with_pthreads = yes
+PreReq:       db::with_pthreads = yes
 %endif
 %if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
 BuildPreReq:  pth
@@ -149,15 +154,20 @@ AutoReqProv:  no
 %endif
 
     #   configuration: force to use GNU pth if enabled
-%if "%{with_server}" == "yes" && "%{with_pth}" == "yes"
+%if "%{with_server}" == "yes"
+%if "%{with_pth}" == "yes"
     CFLAGS="$CFLAGS `%{l_prefix}/bin/pth-config --cflags`"
     CPPFLAGS="$CPPFLAGS -I`%{l_prefix}/bin/pth-config --includedir`"
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pth-config --ldflags`"
     LIBS="`%{l_prefix}/bin/pth-config --libs` $LIBS"
     ARGS="$ARGS --with-threads=pth"
-%endif
-%if "%{with_server}" == "yes" && "%{with_pth}" != "yes"
+%else
+%if "%{with_pthreads}" == "yes"
+    ARGS="$ARGS --with-threads=posix"
+%else
     ARGS="$ARGS --with-threads=no"
+%endif
+%endif
 %endif
 
     #   configuration: optional overlay support
