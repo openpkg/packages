@@ -37,11 +37,17 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20071018
+Release:      20071103
 
 #   package options
-%option       with_compat no
-%option       with_cxx    no
+%option       with_pthreads no
+%option       with_compat   no
+%option       with_cxx      no
+
+#   package options sanity check
+%if "%{with_pthreads}" == "yes"
+    %{warn: WARNING: enabling Pthreads will potentially let other packages fail to build! }
+%endif
 
 #   list of sources
 Source0:      http://download-uk.oracle.com/berkeley-db/db-%{V_version}.tar.gz
@@ -85,6 +91,9 @@ AutoReqProv:  no
 
 %build
     #   configure library
+%if "%{with_pthreads}" == "yes"
+    mutex="POSIX/pthreads"
+%else
     mutex="no"
     case "%{l_platform -p}" in
         ix86-*   ) mutex="x86/gcc-assembly"   ;;
@@ -94,6 +103,7 @@ AutoReqProv:  no
         alpha*-* ) mutex="ALPHA/gcc-assembly" ;;
         *        ) mutex="UNIX/fcntl"         ;;
     esac
+%endif
     cd build_unix
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -116,6 +126,9 @@ AutoReqProv:  no
 %endif
         --disable-java \
         --with-mutex="$mutex" \
+%if "%{with_pthreads}" == "yes"
+        --enable-pthread_api \
+%endif
         --disable-shared
 
     #   build library
