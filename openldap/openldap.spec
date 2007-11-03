@@ -156,6 +156,9 @@ AutoReqProv:  no
     LIBS="`%{l_prefix}/bin/pth-config --libs` $LIBS"
     ARGS="$ARGS --with-threads=pth"
 %endif
+%if "%{with_server}" == "yes" && "%{with_pth}" != "yes"
+    ARGS="$ARGS --with-threads=no"
+%endif
 
     #   configuration: optional overlay support
 %if "%{with_server}" == "yes" && "%{with_overlays}" == "yes"
