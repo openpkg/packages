@@ -32,14 +32,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      Artistic
-Version:      0.33
-Release:      20070407
+Version:      0.40
+Release:      20071104
 
 #   list of sources
 Source0:      http://bitflu.workaround.ch/bitflu/bitflu-%{version}.tgz
 Source1:      rc.bitflu
 Source2:      bitflu.config
-Patch0:       bitflu.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,8 +59,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n bitflu
-    %patch -p0
+    %setup -q
 
 %build
 
