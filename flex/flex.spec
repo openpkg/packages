@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20070507
+Release:      20071104
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
