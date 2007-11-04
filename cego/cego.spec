@@ -28,6 +28,7 @@
 %define       V_base  1.1.6
 %define       V_xml   1.0.11
 %define       V_cego  2.0.1
+%define       V_jdbc  1.2.5
 
 #   package information
 Name:         cego
@@ -42,10 +43,14 @@ License:      GPL
 Version:      %{V_cego}
 Release:      20071104
 
+#   package options
+%option       with_jdbc   no
+
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
 Source1:      http://www.lemke-it.com/xml-%{V_xml}.tar.gz
 Source2:      http://www.lemke-it.com/cego-%{V_cego}.tar.gz
+Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
 Patch0:       cego.patch
 
 #   build information
@@ -55,6 +60,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, make
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
+%if "%{with_jdbc}" == "yes"
+PreReq:       java, JAVA-JDK
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -84,6 +92,11 @@ AutoReqProv:  no
         version   = %{V_cego}
         url       = http://www.lemke-it.com/opensource.html
         regex     = cego-(__VER__)\.tar\.gz
+    }
+    prog cego:jdbc = {
+        version   = %{V_jdbc}
+        url       = http://www.lemke-it.com/opensource.html
+        regex     = cegojdbc-(__VER__)\.jar
     }
 
 %prep
@@ -148,6 +161,13 @@ AutoReqProv:  no
     ( cd cego
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
+%if "%{with_jdbc}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/cego
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE cegojdbc-%{V_jdbc}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/cego/cego.jar
+%endif
     mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
        $RPM_BUILD_ROOT%{l_prefix}/include/cego/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
