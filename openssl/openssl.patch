@@ -106,3 +106,18 @@ Index: ssl/ssl_asn1.c
   	os.length=0;
   	os.data=NULL;
    	M_ASN1_D2I_get_EXP_opt(osp,d2i_ASN1_OCTET_STRING,10);
+Index: ssl/s3_clnt.c
+--- ssl/s3_clnt.c	14 Oct 2007 14:07:46 -0000	1.88.2.11
++++ ssl/s3_clnt.c	3 Nov 2007 13:07:39 -0000	1.88.2.12
+@@ -273,7 +273,10 @@
+ 			if (ret == 2)
+ 				{
+ 				s->hit = 1;
+-				s->state=SSL3_ST_CR_FINISHED_A;
++				if (s->tlsext_ticket_expected)
++					s->state=SSL3_ST_CR_SESSION_TICKET_A;
++				else
++					s->state=SSL3_ST_CR_FINISHED_A;
+ 				s->init_num=0;
+ 				break;
+ 				}
