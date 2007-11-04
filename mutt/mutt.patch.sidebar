@@ -2,8 +2,8 @@ Fix drawing of sidebar delimiter with the intended
 attributes of the "status" bar --rse 20070906
 
 Index: sidebar.c
---- sidebar.c.orig	2007-09-06 16:47:29 +0200
-+++ sidebar.c	2007-09-06 16:48:21 +0200
+--- sidebar.c.orig	2007-11-04 15:05:17 +0100
++++ sidebar.c	2007-11-04 15:05:17 +0100
 @@ -186,23 +186,14 @@
        return 0;
      }
