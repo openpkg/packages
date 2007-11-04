@@ -27,7 +27,7 @@
 #   package version
 %define       V_base  1.1.6
 %define       V_xml   1.0.11
-%define       V_cego  2.0.0
+%define       V_cego  2.0.1
 
 #   package information
 Name:         cego
