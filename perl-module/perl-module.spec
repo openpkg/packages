@@ -42,7 +42,7 @@
 %define       V_module_pluggable         3.6
 %define       V_module_pluggable_ordered 1.5
 %define       V_class_inspector          1.17
-%define       V_cpan                     1.9203
+%define       V_cpan                     1.9204
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.7203
 
@@ -57,7 +57,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071020
+Release:      20071106
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
