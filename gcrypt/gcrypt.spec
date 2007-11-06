@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.2.4
-Release:      20070720
+Release:      20071106
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
