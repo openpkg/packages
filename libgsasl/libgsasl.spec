@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.2.21
-Release:      20071012
+Release:      20071106
 
 #   package options
 %option       with_kerberos  no
@@ -83,8 +83,10 @@ AutoReqProv:  no
         --with-libgcrypt-prefix=%{l_prefix} \
         --with-stringprep \
 %if "%{with_kerberos}" == "yes"
+        --enable-gssapi \
         --with-libgss-prefix=%{l_prefix} \
 %else
+        --disable-gssapi \
         --without-libgss-prefix \
 %endif
         --disable-shared \
