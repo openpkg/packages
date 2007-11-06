@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.10
-Release:      20071027
+Release:      20071106
 
 #   package options
 %option       with_fsl           yes
@@ -162,14 +162,6 @@ AutoReqProv:  no
     #   make sure config2header rebuilds imapopts based on imapoptions
     rm -f lib/imapopts.h lib/imapopts.c >/dev/null 2>&1 || true
 
-    #   fix Berkeley-DB detection
-    %{l_shtool} subst\
-        -e 's;-L/usr/local/lib;;g' \
-        -e 's;-I/usr/local/include;;g' \
-        -e 's;db-4\.[0-9];db;g' \
-        -e 's;-l\$dbname;%{l_prefix}/lib/lib$dbname.a;g' \
-        configure
-
     #   ensure correct linking of Berkeley-DB in perl bindings
     loclibs=""
     case "%{l_platform -t}" in
@@ -257,8 +249,6 @@ AutoReqProv:  no
         --with-lib-subdir=%{l_prefix}/lib \
         --with-openssl=%{l_prefix} \
         --with-bdb=%{l_prefix} \
-        --with-bdb-incdir=%{l_prefix}/include \
-        --with-bdb-libdir=%{l_prefix}/lib \
         --with-sasl=%{l_prefix} \
         --with-staticsasl=%{l_prefix} \
         --with-com_err \
