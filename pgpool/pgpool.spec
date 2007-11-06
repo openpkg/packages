@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20071025
+Release:      20071106
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-%{V_pgpool}.tar.gz
@@ -97,6 +97,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool \
         $RPM_BUILD_ROOT%{l_prefix}/var/pgpool \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat8
 
     #   install program
@@ -105,7 +106,9 @@ AutoReqProv:  no
 
     #   install documentation
     %{l_shtool} install -c -m 644 \
-        README $RPM_BUILD_ROOT%{l_prefix}/man/cat8/pgpool.8
+        pgpool.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
+    %{l_shtool} install -c -m 644 \
+        README $RPM_BUILD_ROOT%{l_prefix}/man/cat8/pgpool_readme.8
 
     #   install default configuration
     %{l_shtool} install -c -m 644 \
