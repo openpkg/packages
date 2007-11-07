@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20070828
+Release:      20071107
 
 #   package options
 %option       with_cvs2svn  no
@@ -283,7 +283,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/subversion
     %{l_shtool} install -c -m 644 \
-        %{SOURCE subversion.config} \
+        %{SOURCE subversion.config} %{l_value -s -a} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/subversion/config
     %{l_shtool} install -c -m 644 \
         %{SOURCE subversion.servers} \
