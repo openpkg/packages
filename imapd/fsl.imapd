@@ -38,7 +38,7 @@ ident (sieve)/.+ q{
     }
 };
 
-ident (lmtpd)/.+ q{
+ident (lmtp)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
