@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %build
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/java -Vsun-jdk \\%{l_nil}"
+      echo "exec %{l_prefix}/bin/java \\%{l_nil}"
       echo "    -jar %{l_prefix}/libexec/cup/cup.jar \\%{l_nil}"
       echo "    \${1+\"\$@\"}"
     ) >cup

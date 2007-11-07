@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %build
     ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/java -Vsun-jdk \\%{l_nil}"
+      echo "exec %{l_prefix}/bin/java \\%{l_nil}"
       echo "    -cp %{l_prefix}/libexec/jflex/jflex.jar \\%{l_nil}"
       echo "     JFlex.Main \${1+\"\$@\"}"
     ) >jflex
