@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      4.0
-Release:      20061111
+Version:      4.1
+Release:      20071107
 
 #   list of sources
 Source0:      http://ftp.rz.tu-bs.de/pub/mirror/ftp.easysw.com/ftp/pub/epm/%{version}/epm-%{version}-source.tar.bz2
@@ -72,7 +72,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-docdir=%{l_prefix}/share/epm \
         --with-software=%{l_prefix}/var/epm/software
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
