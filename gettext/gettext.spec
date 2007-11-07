@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
-Version:      0.16.1
-Release:      20070930
+Version:      0.17
+Release:      20071107
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -87,7 +87,7 @@ AutoReqProv:  no
         -e 's;@BUILDCSHARP@;no;g' \
         gettext-tools/src/Makefile.in
     %{l_shtool} subst \
-        -e 's;^\(SUBDIRS =.*\)tests examples;\1;' \
+        -e 's;^\(SUBDIRS =.*\)tests gnulib-tests examples;\1;' \
         gettext-tools/Makefile.in
     %{l_shtool} subst \
         -e 's;\#if USEJEXE;#ifdef USEJEXE;' \
