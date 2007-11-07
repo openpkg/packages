@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
 Version:      2.1
-Release:      20070927
+Release:      20071107
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
@@ -80,7 +80,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
