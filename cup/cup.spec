@@ -53,8 +53,8 @@ AutoReqProv:  no
 %track
     prog cup = {
         version   = %{version}
-        url       = ftp://ftp.cup.org/pub/cup/
-        regex     = cup-(__VER__)\.tar\.gz
+        url       = http://www2.cs.tum.edu/projects/cup/
+        regex     = java-cup-(__VER__)\.jar
     }
 
 %prep
