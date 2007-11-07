@@ -42,8 +42,10 @@ Patch0:       gettext.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libiconv, gcc, make, automake
-PreReq:       OpenPKG, openpkg >= 20040130, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, automake
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libiconv
+PreReq:       libiconv
 AutoReq:      no
 AutoReqProv:  no
 
