@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      12.18.2
-Release:      20061013
+Version:      14.0.0
+Release:      20071107
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -75,14 +75,14 @@ AutoReqProv:  no
         *-netbsd* ) LIBS="$LIBS -lossaudio" ;;
     esac
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         LN_S="ln"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
