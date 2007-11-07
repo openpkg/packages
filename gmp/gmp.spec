@@ -35,6 +35,9 @@ License:      LGPL
 Version:      4.2.2
 Release:      20071107
 
+#   package options
+%option       with_cxx  no
+
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
 Patch0:       gmp.patch
@@ -42,8 +45,11 @@ Patch0:       gmp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, m4, binutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, m4, binutils
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  gcc::with_cxx = yes
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -80,7 +86,9 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
+%if "%{with_cxx}" == "yes"
         --enable-cxx \
+%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
