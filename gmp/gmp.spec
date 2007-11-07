@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      LGPL
-Version:      4.2.1
-Release:      20061222
+Version:      4.2.2
+Release:      20071107
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gmp/gmp-%{version}.tar.gz
@@ -42,7 +42,7 @@ Patch0:       gmp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, m4, binutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, m4, binutils
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -74,6 +74,7 @@ AutoReqProv:  no
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     case "%{l_platform -p}" in
+        ix86-*         ) export ABI=32 ;;
         sparc*-*       ) CFLAGS="$CFLAGS -DNO_ASM" ;;
         amd64-solaris* ) CFLAGS="$CFLAGS -DNO_ASM"; export ABI=32 ;;
     esac
