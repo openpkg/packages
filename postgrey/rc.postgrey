@@ -5,6 +5,7 @@
 
 %config
     postgrey_enable="$openpkg_rc_def"
+    postgrey_flags=""
     postgrey_delay="300"
     postgrey_maxage="28"
     postgrey_autowhitelist="5"
@@ -40,7 +41,7 @@
 %start -u @l_rusr@
     rcService postgrey enable yes || exit 0
     rcService postgrey active yes && exit 0
-    @l_prefix@/sbin/postgrey \
+    @l_prefix@/sbin/postgrey ${postgrey_flags} \
         --daemonize \
         --user="@l_rusr@" \
         --group="@l_rgrp@" \
