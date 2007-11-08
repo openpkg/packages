@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_prototype                1.5.1.1
+%define       V_prototype                1.6
 %define       V_rico                     1.1.2
 %define       V_rico_prototype           1.4
 %define       V_scriptaculous            1.8.0
@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20071106
+Release:      20071108
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
