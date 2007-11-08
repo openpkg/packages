@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_base       3.02
-%define       V_patchlevel 1
+%define       V_patchlevel 2
 
 #   package information
 Name:         xpdf
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20070929
+Release:      20071108
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
