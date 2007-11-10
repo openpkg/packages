@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_diogene87  1.0.0rc4
+%define       V_diogene87  1.0.0rc5
 %define       V_narcisse81 0.0.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20071027
+Release:      20071110
 
 #   package options
 %option       with_fsl  yes
@@ -88,10 +88,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-%if "%{with_x11}" == "yes"
     %setup -q -T -D -a 1
-    %patch -p0 -d narcisse81-%{V_narcisse81}
-%endif
+    %patch -p0
 
 %build
     #   configure program
