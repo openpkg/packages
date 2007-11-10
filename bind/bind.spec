@@ -162,12 +162,13 @@ Conflicts:    powerdns
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/bind/run
 
     #   install BIND9 ARM
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/bind
     %{l_shtool} install -c -m 644 \
-        doc/arm/*.html $RPM_BUILD_ROOT%{l_prefix}/share/bind/
+        doc/arm/*ARM*.html $RPM_BUILD_ROOT%{l_prefix}/share/bind/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
