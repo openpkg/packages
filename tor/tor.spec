@@ -23,13 +23,13 @@
 ##
 
 #   package version
-%define       V_dist  0.2.0.9-alpha
-%define       V_opkg  0.2.0.9
+%define       V_dist  0.2.0.10-alpha
+%define       V_opkg  0.2.0.10
 
 #   package information
 Name:         tor
 Summary:      Anonymous Internet Communication System
-URL:          http://tor.eff.org/
+URL:          http://www.torproject.org/
 Vendor:       R. Dingledine & N. Mathewson
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20071025
+Release:      20071110
 
 #   list of sources
-Source0:      http://tor.eff.org/dist/tor-%{V_dist}.tar.gz
+Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz
 Source1:      rc.tor
 Source2:      torrc
 
@@ -71,7 +71,7 @@ AutoReqProv:  no
 %track
     prog tor = {
         version   = %{V_dist}
-        url       = http://tor.eff.org/dist/
+        url       = http://www.torproject.org/dist/
         regex     = tor-(\d+\.\d+(\.\d+)*(-(alpha|beta|rc))?)\.tar\.gz
     }
 
