@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_graphviz                     2.14.1
+%define       V_graphviz                     2.16
 %define       V_graphviz_perl_base           2.02
 %define       V_graphviz_perl_data_structure 0.17
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20070914
+Release:      20071110
 
 #   package options
 %option       with_x11   no
@@ -183,6 +183,7 @@ AutoReqProv:  no
 
     #   post-adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/*.tcl
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/graphviz/python*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/doc/html
 %if "%{with_x11}" != "yes"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/graphviz/lefty
