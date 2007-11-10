@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      8.2.3
-Release:      20070914
+Version:      8.2.4
+Release:      20071110
 
 #   list of sources
 Source0:      http://www.methods.co.nz/asciidoc/asciidoc-%{version}.tar.gz
