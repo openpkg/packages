@@ -151,3 +151,27 @@ Index: libiberty/fibheap.c
  static void fibheap_ins_root (fibheap_t, fibnode_t);
  static void fibheap_rem_root (fibheap_t, fibnode_t);
 
+-----------------------------------------------------------------------------
+
+Disable the "error" about "eh_frame_hdr" as it is actually more a
+warning (the linking is *not* aborted) and it occurs at least under
+FreeBSD-7.0/amd64 regularily without doing any obvious harm. Seems
+like the issue itself exists since a longer time, but in recent GNU
+binutils this additional message was introduced. As we cannot observe
+any problems and this message really confused, just disable it for now.
+
+Index: bfd/elf-eh-frame.c
+--- bfd/elf-eh-frame.c.orig	2007-08-06 21:59:22 +0200
++++ bfd/elf-eh-frame.c	2007-11-11 15:46:44 +0100
+@@ -970,9 +970,11 @@
+   return offset != sec->rawsize;
+ 
+ free_no_table:
++#if 0
+   (*info->callbacks->einfo)
+     (_("%P: error in %B(%A); no .eh_frame_hdr table will be created.\n"),
+      abfd, sec);
++#endif
+   if (ehbuf)
+     free (ehbuf);
+   if (sec_info)
