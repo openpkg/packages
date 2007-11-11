@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      1.12
-Release:      20070717
+Release:      20071111
 
 #   list of sources
 Source0:      http://rpm5.org/files/popt/popt-%{version}.tar.gz

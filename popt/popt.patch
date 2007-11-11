@@ -1,6 +1,18 @@
+Index: configure
+--- configure.orig	2007-07-14 09:21:21 +0200
++++ configure	2007-11-11 18:13:17 +0100
+@@ -20800,7 +20800,7 @@
+ MARK64=
+ if ! echo "${libdir}" | grep -q '64$' ; then
+     case "${target_cpu}" in
+-    x86_64*|powerpc64*|ppc64*|sparc64*|s390x*) MARK64=64 ;;
++    x86_64*|powerpc64*|ppc64*|sparc64*|s390x*) MARK64= ;;
+     esac
+ fi
+ 
 Index: popt.c
---- popt.c	22 Jun 2007 00:02:01 -0000	1.103
-+++ popt.c	17 Jul 2007 07:51:44 -0000
+--- popt.c.orig	2007-06-22 01:00:55 +0200
++++ popt.c	2007-11-11 18:12:46 +0100
 @@ -417,6 +417,11 @@
      }
  
@@ -35,8 +47,8 @@ Index: popt.c
  		    /*@switchbreak@*/ break;
  	    }
 Index: popthelp.c
---- popthelp.c	14 Jun 2007 13:31:10 -0000	1.57
-+++ popthelp.c	17 Jul 2007 07:51:44 -0000
+--- popthelp.c.orig	2007-06-14 15:31:10 +0200
++++ popthelp.c	2007-11-11 18:12:46 +0100
 @@ -10,7 +10,9 @@
  
  #include "system.h"
