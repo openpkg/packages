@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      7.0.1
-Release:      20070804
+Version:      7.0.2
+Release:      20071111
 
 #   package options
 %option       with_demos  no
