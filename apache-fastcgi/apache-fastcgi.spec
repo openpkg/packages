@@ -32,13 +32,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      2.4.2
-Release:      20070622
+Version:      2.4.4
+Release:      20071112
 
 #   list of sources
 Source0:      http://www.fastcgi.com/dist/mod_fastcgi-%{version}.tar.gz
 Source1:      apache-fastcgi.conf
-Patch0:       apache-fastcgi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mod_fastcgi-%{version}
-    %patch -p0
 
 %build
     #   build module
