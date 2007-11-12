@@ -1,6 +1,6 @@
 Index: Makefile.defs
---- Makefile.defs.orig	2007-05-23 18:53:19 +0200
-+++ Makefile.defs	2007-05-24 08:59:11 +0200
+--- Makefile.defs.orig	2007-08-16 16:23:20 +0200
++++ Makefile.defs	2007-11-12 08:39:32 +0100
 @@ -983,6 +983,8 @@
  
  endif #mode=release
@@ -21,92 +21,9 @@ Index: Makefile.defs
  endif
  
  ifneq ($(found_lock_method), yes)
-Index: rtpproxy/main.c
---- rtpproxy/main.c.orig	2006-07-05 02:14:19 +0200
-+++ rtpproxy/main.c	2007-05-24 08:55:28 +0200
-@@ -38,7 +38,7 @@
- #include <sys/select.h>
- #include <sys/stat.h>
- #include <assert.h>
--#if !defined(__solaris__)
-+#if !defined(__sun__)
- #include <err.h>
- #endif
- #include <errno.h>
-@@ -128,7 +128,11 @@
- 	bindhost = NULL;
- 
-     if ((n = resolve(ia, pf, bindhost, servname, AI_PASSIVE)) != 0)
-+#if defined(__sun__)
-+	errx(1, "setbindhost");
-+#else
- 	errx(1, "setbindhost: %s", gai_strerror(n));
-+#endif
- }
- 
- static void
-@@ -386,10 +390,9 @@
- 
-     rtpp_log_write(RTPP_LOG_DBUG, glog, "received command \"%s\"", buf);
- 
--    cp = buf;
-     argc = 0;
-     memset(argv, 0, sizeof(argv));
--    for (ap = argv; (*ap = strsep(&cp, "\r\n\t ")) != NULL;)
-+    for (ap = argv, cp = strtok(buf, "\r\n\t "); (cp = strtok(NULL, "\r\n\t ")) != NULL;)
- 	if (**ap != '\0') {
- 	    argc++;
- 	    if (++ap >= &argv[10])
-@@ -642,7 +645,11 @@
- 		}
- 	    } else {
- 		rtpp_log_write(RTPP_LOG_ERR, glog, "getaddrinfo: %s",
-+#if defined(__sun__)
-+		  "unknown");
-+#else
- 		  gai_strerror(n));
-+#endif
- 	    }
- 	}
-     }
-@@ -1170,7 +1177,7 @@
-     if (umode == 0) {
- 	unlink(cmd_sock);
- 	memset(&ifsun, '\0', sizeof ifsun);
--#if !defined(__linux__) && !defined(__solaris__)
-+#if !defined(__linux__) && !defined(__sun__)
- 	ifsun.sun_len = strlen(cmd_sock);
- #endif
- 	ifsun.sun_family = AF_LOCAL;
-@@ -1203,7 +1210,7 @@
-     flags = fcntl(controlfd, F_GETFL);
-     fcntl(controlfd, F_SETFL, flags | O_NONBLOCK);
- 
--#if !defined(__solaris__)
-+#if !defined(__sun__)
-     if (nodaemon == 0) {
- 	if (daemon(0, 0) == -1)
- 	    err(1, "can't switch into daemon mode");
-Index: rtpproxy/rtpp_util.h
---- rtpproxy/rtpp_util.h.orig	2006-04-13 06:29:19 +0200
-+++ rtpproxy/rtpp_util.h	2007-05-24 08:55:28 +0200
-@@ -83,7 +83,7 @@
- #define	DEFFILEMODE	(S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP|S_IROTH|S_IWOTH)
- #endif
- 
--#if defined(__solaris__)
-+#if defined(__sun__)
- #define err(exitcode, format, args...) \
-   errx(exitcode, format ": %s", ## args, strerror(errno))
- #define errx(exitcode, format, args...) \
-
-------------------------------------------------------------------------------
-
-Security Fix (OpenPKG-SA-2006.042, OpenPKG-TT-E1#29)
-
 Index: modules/permissions/parse_config.c
---- modules/permissions/parse_config.c.orig	2007-03-12 16:22:54 +0100
-+++ modules/permissions/parse_config.c	2007-05-24 08:55:28 +0200
+--- modules/permissions/parse_config.c.orig	2007-08-16 16:22:57 +0200
++++ modules/permissions/parse_config.c	2007-11-12 08:39:32 +0100
 @@ -114,8 +114,11 @@
  	except = strstr(str, " EXCEPT ");
  	if (except) {
@@ -131,3 +48,81 @@ Index: modules/permissions/parse_config.c
  		*e_exceptions = NULL;
  	}
  
+Index: rtpproxy/main.c
+--- rtpproxy/main.c.orig	2007-11-12 03:17:02 +0100
++++ rtpproxy/main.c	2007-11-12 08:43:47 +0100
+@@ -40,7 +40,7 @@
+ #include <sys/select.h>
+ #include <sys/stat.h>
+ #include <assert.h>
+-#if !defined(__solaris__)
++#if !defined(__sun__)
+ #include <err.h>
+ #endif
+ #include <errno.h>
+@@ -139,7 +139,11 @@
+ 	bindhost = NULL;
+ 
+     if ((n = resolve(ia, pf, bindhost, servname, AI_PASSIVE)) != 0)
++#if defined(__sun__)
++	errx(1, "setbindhost");
++#else
+ 	errx(1, "setbindhost: %s", gai_strerror(n));
++#endif
+ }
+ 
+ static void
+@@ -399,10 +403,9 @@
+ 
+     rtpp_log_write(RTPP_LOG_DBUG, glog, "received command \"%s\"", buf);
+ 
+-    cp = buf;
+     argc = 0;
+     memset(argv, 0, sizeof(argv));
+-    for (ap = argv; (*ap = strsep(&cp, "\r\n\t ")) != NULL;)
++    for (ap = argv, cp = strtok(buf, "\r\n\t "); (cp = strtok(NULL, "\r\n\t ")) != NULL;)
+ 	if (**ap != '\0') {
+ 	    argc++;
+ 	    if (++ap >= &argv[10])
+@@ -660,7 +663,11 @@
+ 		}
+ 	    } else {
+ 		rtpp_log_write(RTPP_LOG_ERR, glog, "getaddrinfo: %s",
++#if defined(__sun__)
++		  "unknown");
++#else
+ 		  gai_strerror(n));
++#endif
+ 	    }
+ 	}
+     }
+@@ -1181,7 +1188,7 @@
+     if (cf->umode == 0) {
+ 	unlink(cmd_sock);
+ 	memset(&ifsun, '\0', sizeof ifsun);
+-#if !defined(__linux__) && !defined(__solaris__)
++#if !defined(__linux__) && !defined(__sun__)
+ 	ifsun.sun_len = strlen(cmd_sock);
+ #endif
+ 	ifsun.sun_family = AF_LOCAL;
+@@ -1483,7 +1490,7 @@
+ 
+     controlfd = init_controlfd(&cf);
+ 
+-#if !defined(__solaris__)
++#if !defined(__sun__)
+     if (cf.nodaemon == 0) {
+ 	if (daemon(0, 0) == -1)
+ 	    err(1, "can't switch into daemon mode");
+Index: rtpproxy/rtpp_util.h
+--- rtpproxy/rtpp_util.h.orig	2007-07-28 10:17:02 +0200
++++ rtpproxy/rtpp_util.h	2007-11-12 08:39:32 +0100
+@@ -84,7 +84,7 @@
+ #define	DEFFILEMODE	(S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP|S_IROTH|S_IWOTH)
+ #endif
+ 
+-#if defined(__solaris__)
++#if defined(__sun__)
+ #define err(exitcode, format, args...) \
+   errx(exitcode, format ": %s", ## args, strerror(errno))
+ #define errx(exitcode, format, args...) \
