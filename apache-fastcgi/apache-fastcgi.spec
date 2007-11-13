@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      2.4.4
-Release:      20071112
+Version:      2.4.6
+Release:      20071113
 
 #   list of sources
 Source0:      http://www.fastcgi.com/dist/mod_fastcgi-%{version}.tar.gz
