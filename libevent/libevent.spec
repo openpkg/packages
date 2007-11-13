@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_libevent}
-Release:      20070925
+Release:      20071113
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{V_libevent}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog libevent = {
         version   = %{V_libevent}
         url       = http://monkey.org/~provos/libevent/
-        regex     = libevent-(__VER__)\.tar\.gz
+        regex     = libevent-(\d+(\.\d+)+[a-z]?)\.tar\.gz
     }
     prog libevent:libeventxx = {
         version   = %{V_libeventxx}
