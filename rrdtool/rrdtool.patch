@@ -123,17 +123,17 @@ Index: bindings/perl-shared/Makefile.PL
      'NAME'         => 'RRDs',
      'VERSION_FROM' => 'RRDs.pm', # finds $VERSION
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig       2007-05-02 20:06 +0200
-+++ bindings/python/setup.py    2007-08-03 03:31 +0200
+--- bindings/python/setup.py.orig	2007-11-13 03:22:56 +0100
++++ bindings/python/setup.py	2007-11-13 17:42:42 +0100
 @@ -47,7 +47,7 @@
            Extension(
              "rrdtoolmodule",
              ["rrdtoolmodule.c"],
 -            libraries=['rrd'],
 +            libraries=['rrd', 'freetype', 'art_lgpl', 'png', 'z'],
-             runtime_library_dirs=[library_dir],
              library_dirs=[library_dir],
              include_dirs=[include_dir],
+           )
 Index: configure
 --- configure.orig      2007-05-02 20:07:06 +0200
 +++ configure   2007-08-03 04:37:34 +0200
