@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      GPL
-Version:      3.0.6
-Release:      20071027
+Version:      3.0.7
+Release:      20071113
 
 #   package option
 %option       with_fsl  yes
@@ -88,6 +88,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_ldflags} %{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-configdir=%{l_prefix}/etc/nsd \
         --with-configfile=%{l_prefix}/etc/nsd/nsd.conf \
         --with-pidfile=%{l_prefix}/var/nsd/nsd.pid \
