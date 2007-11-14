@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_api_c   0.7
-%define       V_api_pl1 1.14
+%define       V_api_pl1 1.15
 %define       V_api_pl2 0.01
 %define       V_api_pl3 0.19
 %define       V_api_pl4 1.53
