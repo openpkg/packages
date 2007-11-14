@@ -70,7 +70,7 @@
 %define       V_www_mechanize_shell                   0.46
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.43
-%define       V_www_search                            2.495
+%define       V_www_search                            2.496
 %define       V_www_search_google                     0.22
 %define       V_www_search_yahoo                      2.409
 %define       V_www_search_lycos                      2.221
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071030
+Release:      20071114
 
 #   package options
 %option       with_curl  no
