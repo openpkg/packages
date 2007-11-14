@@ -59,7 +59,7 @@ Source1:      http://www.cpan.org/modules/by-module/Time/Time-HiRes-%{V_time_hir
 Source2:      http://www.cpan.org/modules/by-module/Time/Time-Local-%{V_time_local}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Date/Date-Manip-%{V_date_manip}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Date/Date-Calc-%{V_date_calc}.tar.gz
-Source5:      http://hacks.dlux.hu/Class-Date/download/Class-Date-%{V_class_date}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/Class/Class-Date-%{V_class_date}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Benchmark/Benchmark-Timer-%{V_benchmark_timer}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/Time/Time-modules-%{V_time_modules}.tar.gz
 Source8:      http://www.cpan.org/modules/by-module/Time/Time-TAI64-%{V_time_tai64}.tar.gz
@@ -107,7 +107,7 @@ AutoReqProv:  no
     }
     prog perl-time:Class-Date = {
         version   = %{V_class_date}
-        url       = http://hacks.dlux.hu/Class-Date/download/
+        url       = http://www.cpan.org/modules/by-module/Class/
         regex     = Class-Date-(__VER__)\.tar\.gz
     }
     prog perl-time:Date-Calc = {
