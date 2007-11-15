@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: cs: according to the changelog of gmime 2.11 license has been
+#   changed to LGPLv2 but this change isn't reflected in various other
+#   sources like the COPYING file. Contacted vendor for clarification.
+
 #   package version
 %define       V_major  2.2
 %define       V_minor  11
@@ -38,7 +42,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20071113
+Release:      20071115
 
 #   package options
 %option       with_perl  no
