@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
-Version:      1.3.1
-Release:      20061025
+Version:      2.0.0
+Release:      20071115
 
 #   list of sources
 Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.gecode.org/download/gecode-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
