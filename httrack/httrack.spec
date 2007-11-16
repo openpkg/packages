@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_major    3.41
-%define       V_minor    22
-%define       V_revision 3
+%define       V_major    3
+%define       V_minor    42
+%define       V_revision 1
 
 #   package information
 Name:         httrack
@@ -38,10 +38,10 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070617
+Release:      20071116
 
 #   list of sources
-Source0:      http://www.httrack.com/httrack-%{V_major}-%{V_revision}.tar.gz
+Source0:      http://www.httrack.com/httrack-%{version}.tar.gz
 Source1:      httrack.conf
 Patch0:       httrack.patch
 
@@ -69,13 +69,13 @@ AutoReqProv:  no
 
 %track
     prog httrack = {
-        version = %{V_major}-%{V_revision}
+        version = %{version}
         url     = http://www.httrack.com/page/2/en/index.html
         regex   = httrack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n httrack-%{version}.%{V_revision}
     %patch -p0
 
 %build
@@ -85,6 +85,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/httrack \
         --disable-shared
     %{l_make} %{l_mflags}
