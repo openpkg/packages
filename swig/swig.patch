@@ -1,24 +1,12 @@
 Index: configure
---- configure.orig	2006-11-20 23:31:44 +0100
-+++ configure	2007-07-05 14:56:39 +0200
-@@ -7405,7 +7405,7 @@
+--- configure.orig	2007-11-15 22:30:41 +0100
++++ configure	2007-11-16 13:36:02 +0100
+@@ -8075,7 +8075,7 @@
  if test -n "$MZSCHEME"; then
- echo "$as_me:$LINENO: checking for MzScheme dynext object" >&5
- echo $ECHO_N "checking for MzScheme dynext object... $ECHO_C" >&6
+ { echo "$as_me:$LINENO: checking for MzScheme dynext object" >&5
+ echo $ECHO_N "checking for MzScheme dynext object... $ECHO_C" >&6; }
 -MZDYNOBJ=`$MZSCHEME --mute-banner --version --eval '(begin (require (lib "link.ss" "dynext")) (with-handlers (((lambda args #t) (lambda args #f))) (for-each (lambda (x) (display x) (display " ")) ((current-make-standard-link-libraries)))) (with-handlers (((lambda args #t) (lambda args #f))) (for-each (lambda (x) (display x) (display " ")) (expand-for-link-variant (current-standard-link-libraries)))))'`
 +MZDYNOBJ=""
- echo "$as_me:$LINENO: result: $MZDYNOBJ" >&5
- echo "${ECHO_T}$MZDYNOBJ" >&6
+ { echo "$as_me:$LINENO: result: $MZDYNOBJ" >&5
+ echo "${ECHO_T}$MZDYNOBJ" >&6; }
  fi
-Index: Lib/lua/luarun.swg
---- Lib/lua/luarun.swg.orig	2006-10-24 08:26:48 +0200
-+++ Lib/lua/luarun.swg	2007-07-12 07:13:02 +0200
-@@ -15,7 +15,7 @@
- 
- #include "lua.h"
- #include "lauxlib.h"
--#include <malloc.h>
-+#include <stdlib.h>
- #include <assert.h>	/* for a few sanity tests */
- 
- /* -----------------------------------------------------------------------------
