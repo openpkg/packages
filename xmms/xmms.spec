@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      1.2.10
-Release:      20061013
+Version:      1.2.11
+Release:      20071117
 
 #   list of sources
 Source0:      http://xmms.org/files/1.2.x/xmms-%{version}.tar.bz2
