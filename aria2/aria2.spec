@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.11.4
-Release:      20071028
+Version:      0.11.5
+Release:      20071118
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
@@ -41,7 +41,7 @@ Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl, libxml, ares
 PreReq:       openssl, libxml, ares
