@@ -1,12 +1,12 @@
 Index: PerlMagick/Makefile.PL
---- PerlMagick/Makefile.PL.orig	2007-11-05 02:48:40 +0100
-+++ PerlMagick/Makefile.PL	2007-11-05 17:39:12 +0100
+--- PerlMagick/Makefile.PL.orig	2007-11-16 19:14:27 +0100
++++ PerlMagick/Makefile.PL	2007-11-18 02:42:02 +0100
 @@ -27,7 +27,7 @@
  # Compute test specification
  my $delegate_tests='t/*.t';
  my $delegate;
--foreach $delegate (qw/bzlib fontconfig freetype gs gvc jpeg jp2 lcms openexr png tiff wmf x11 xml wmf zlib/) {
-+foreach $delegate (qw/bzlib fontconfig freetype gs gvc jpeg lcms openexr png tiff wmf x11 xml wmf zlib/) {
+-foreach $delegate (qw/bzlib fontconfig freetype gs gvc jpeg jp2 lcms openexr png tiff wmf x11 xml zlib/) {
++foreach $delegate (qw/bzlib fontconfig freetype gs gvc jpeg lcms openexr png tiff wmf x11 xml zlib/) {
    if ( -d "t/$delegate" ) {
      if ($delegate =~ /x11/) {
        if ( defined $ENV{'DISPLAY'} ) {
