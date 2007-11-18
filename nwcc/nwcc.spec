@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      BSD
-Version:      0.7.3
-Release:      20070527
+Version:      0.7.4
+Release:      20071118
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
