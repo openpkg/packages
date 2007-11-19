@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      20071112
-Release:      20071112
+Version:      20071119
+Release:      20071119
 
 #   list of sources
 Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/mgp-snap/mgp-snap-%{version}.tar.gz
@@ -74,11 +74,15 @@ AutoReqProv:  no
         -e 's;\$(LIBDIR)/mgp;%{l_prefix}/share/mgp;g' \
         -e '/^SYS_LIBRARIES=/s;$; -lz;g' \
         Imakefile.in
-
-    echo 'ac_cv_path_mgp_cv_path_perl="%{l_prefix}/bin/perl"' >config.cache
-
+    %{l_shtool} subst \
+        -e 's;/usr/include/gif_lib.h;%{l_prefix}/include/gif_lib.h;g' \
+        configure
+    ( echo 'ac_cv_path_mgp_cv_path_perl="%{l_prefix}/bin/perl"'
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
