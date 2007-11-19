@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_git       1.5.3.5
+%define       V_git       1.5.3.6
 %define       V_cogito    0.18.2
 %define       V_stgit     0.13
 %define       V_guilt     0.27
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20071101
+Release:      20071119
 
 #   package options
 %option       with_cogito yes
@@ -78,7 +78,7 @@ AutoReqProv:  no
     prog git:git = {
         version   = %{V_git}
         url       = http://www.kernel.org/pub/software/scm/git/
-        regex     = git-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = git-(\d+(\.\d+)+)\.tar\.gz
     }
     prog git:cogito = {
         version   = %{V_cogito}
