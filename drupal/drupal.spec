@@ -50,7 +50,7 @@
 %define       V_module_notify              1.1
 %define       V_module_og                  4.0
 %define       V_module_paypal_framework    1.0
-%define       V_module_print               2.2
+%define       V_module_print               3.0
 %define       V_module_project             0.1
 %define       V_module_quotes              1.1
 %define       V_module_rsvp                1.2
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071101
+Release:      20071120
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -278,7 +278,7 @@ AutoReqProv:  no
     prog drupal:buddylist = {
         version   = %{V_module_buddylist}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >buddylist-5.x-(__VER__).tar.gz
+        regex     = >buddylist-5.x-(\d+(\.\d+)+).tar.gz
     }
     prog drupal:commentcloser = {
         version   = %{V_module_commentcloser}
