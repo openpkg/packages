@@ -215,7 +215,7 @@ AutoReqProv:  no
         --enable-file-cache \
 %endif
 %if "%{with_mod_authn_alias}" == "yes"
-        --enable-authn-alias
+        --enable-authn-alias \
 %endif
         --enable-expires \
         --enable-so \
