@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.6
-Release:      20070910
+Release:      20071121
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -51,6 +51,7 @@ Release:      20070910
 %option       with_mod_diskcache        no
 %option       with_mod_memcache         no
 %option       with_mod_filecache        no
+%option       with_mod_authn_alias      no
 
 #   fixing implicit inter-module dependencies and correlations
 %if "%{with_mpm_prefork}" == "yes"
@@ -212,6 +213,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_mod_filecache}" == "yes"
         --enable-file-cache \
+%endif
+%if "%{with_mod_authn_alias}" == "yes"
+        --enable-authn-alias
 %endif
         --enable-expires \
         --enable-so \
