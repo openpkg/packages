@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.11.5
-Release:      20071119
+Release:      20071121
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog aria2 = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/aria2/
-        regex     = aria2-(\d\(\.\d+)+)\.tar\.bz2
+        regex     = aria2-(\d(\.\d+)+)\.tar\.bz2
     }
 
 %prep
