@@ -42,7 +42,7 @@
 %define       V_patch16 20071117
 %define       V_patch17 20071124
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch16}
+%define       V_patchL  %{V_patch17}
 %define       V_patches 17
 
 #   package information
@@ -56,7 +56,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20071125
+Release:      20071126
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
