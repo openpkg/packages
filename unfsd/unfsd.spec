@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.9.18
-Release:      20071027
+Version:      0.9.19
+Release:      20071127
 
 #   package options
 %option       with_fsl  yes
@@ -82,6 +82,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-cluster
 
     #   build program
