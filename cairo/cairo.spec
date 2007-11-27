@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.4.10
-Release:      20070720
+Version:      1.4.12
+Release:      20071127
 
 #   package options
 %option       with_pdf      yes
