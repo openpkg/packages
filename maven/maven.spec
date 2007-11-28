@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
-Version:      2.0.7
-Release:      20071117
+Version:      2.0.8
+Release:      20071128
 
 #   list of sources
-Source0:      http://archive.apache.org/dist/maven/binaries/maven-%{version}-bin.tar.bz2
+Source0:      http://archive.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.bz2
 Source1:      maven.sh
 Source2:      maven.conf
 
@@ -58,11 +58,11 @@ AutoReqProv:  no
     prog maven = {
         version   = %{version}
         url       = http://archive.apache.org/dist/maven/binaries/
-        regex     = maven-(__VER__)-bin\.tar\.bz2
+        regex     = apache-maven-(__VER__)-bin\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n apache-maven-%{version}
 
 %build
 
