@@ -25,7 +25,7 @@
 #   package information
 Name:         mksh
 Summary:      MirBSD Korn Shell
-URL:          http://www.mirbsd.org/dist/mir/mksh/
+URL:          http://www.mirbsd.org/mksh.htm
 Vendor:       MirBSD
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      R32
-Release:      20071026
+Release:      20071128
 
 #   list of sources
-Source0:      http://www.mirbsd.org/dist/mir/mksh/mksh-%{version}.cpio.gz
+Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.cpio.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog mksh = {
         version   = %{version}
-        url       = http://www.mirbsd.org/dist/mir/mksh/
+        url       = http://www.mirbsd.org/MirOS/dist/mir/mksh/
         regex     = mksh-(__VER__)\.cpio\.gz
     }
 
