@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.37
-Release:      20071112
+Release:      20071130
 
 #   package options
 %option       with_rse  yes
@@ -51,7 +51,7 @@ Patch1:       monotone.patch.rse
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, texinfo
 PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail, perl-term, less
 BuildPreReq:  boost, zlib, pcre
 PreReq:       boost, zlib, pcre
