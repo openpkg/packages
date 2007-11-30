@@ -18,18 +18,3 @@ Index: gtk+-2/gtksecentry.c
  #include "gtksecentry.h"
  #include "memory.h"
  
-@@ -3210,11 +3220,11 @@
- get_cursor_time(GtkSecureEntry * entry)
- {
-     GtkSettings *settings = gtk_widget_get_settings(GTK_WIDGET(entry));
--    gint time;
-+    gint _time;
- 
--    g_object_get(settings, "gtk-cursor-blink-time", &time, NULL);
-+    g_object_get(settings, "gtk-cursor-blink-time", &_time, NULL);
- 
--    return time;
-+    return _time;
- }
- 
- static void
