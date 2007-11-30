@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.0.2
-Release:      20070926
+Version:      1.0.3
+Release:      20071130
 
 #   list of sources
 Source0:      http://framework.zend.com/releases/ZendFramework-%{version}/ZendFramework-%{version}.tar.gz
