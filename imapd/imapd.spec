@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.3.10
-Release:      20071107
+Release:      20071130
 
 #   package options
 %option       with_fsl           yes
@@ -125,7 +125,7 @@ AutoReqProv:  no
 %if "%{with_group_igncase}" == "yes"
     %{l_shtool} subst -e 's;^\(\+.*\)strcmp;\1strcasecmp;' imapd.patch.group
 %endif
-    %{l_patch} -p0 <imapd.patch.group
+    %{l_patch} -p1 <imapd.patch.group
     %{l_shtool} subst \
         -e 's;/etc/imapd\.group;%{l_prefix}/etc/imapd/imapd.group;' \
         lib/auth_unix.c

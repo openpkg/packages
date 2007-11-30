@@ -38,7 +38,7 @@ ident (sieve)/.+ q{
     }
 };
 
-ident (lmtp)/.+ q{
+ident (lmtp|lmtpunix)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
@@ -110,7 +110,7 @@ ident (cyr_expire|ctl_cyrusdb|tls_prune|delprune)/.+ q{
     }
 };
 
-ident (lmtpunix|squatter)/.+ q{
+ident (squatter)/.+ q{
     prefix(
         prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
     )
