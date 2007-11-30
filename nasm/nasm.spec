@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      LGPL
-Version:      2.00rc3
-Release:      20071127
+Version:      2.00
+Release:      20071130
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
