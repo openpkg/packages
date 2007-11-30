@@ -72,7 +72,7 @@
 %define       V_module_taxonomy_theme      1.1
 %define       V_module_textile             2.1
 %define       V_module_tinymce             1.x
-%define       V_module_trackback           1.3
+%define       V_module_trackback           1.4
 %define       V_module_troll               1.1
 %define       V_module_webform             1.7
 %define       V_module_week                1.2
@@ -122,7 +122,7 @@
 %define       V_theme_spreadfirefox        1.0
 %define       V_theme_stylizedbeauty       1.0
 %define       V_theme_votebob              0.1
-%define       V_theme_zen                  0.7
+%define       V_theme_zen                  0.8
 
 #   package information
 Name:         drupal
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071120
+Release:      20071130
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
