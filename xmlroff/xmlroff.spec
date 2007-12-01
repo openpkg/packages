@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.5.2
-Release:      20070815
+Version:      0.5.3
+Release:      20071201
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
@@ -86,7 +86,8 @@ AutoReqProv:  no
         --disable-pangoxsl \
         --disable-libfo-debug \
         --disable-rebuilds \
-        --disable-shared
+        --disable-shared \
+        --disable-cunit
     %{l_make} %{l_mflags -O}
 
 %install

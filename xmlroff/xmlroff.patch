@@ -1,6 +1,35 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-10-04 21:16:43 +0200
++++ Makefile.in	2007-12-01 10:37:48 +0100
+@@ -249,7 +249,7 @@
+ sharedstatedir = @sharedstatedir@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+-SUBDIRS = libfo xmlroff . examples docs cunit
++SUBDIRS = libfo xmlroff . examples docs
+ @PLATFORM_WIN32_TRUE@no_undefined = -no-undefined
+ INCLUDES = \
+ 	-DG_LOG_DOMAIN=\"libfo\"	\
+Index: libfo-0.5.pc.in
+--- libfo-0.5.pc.in.orig	2007-07-18 12:51:18 +0200
++++ libfo-0.5.pc.in	2007-12-01 10:20:14 +0100
+@@ -1,11 +1,11 @@
+ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+ libdir=@libdir@
+-pkgincludedir=@includedir@/libfo-@LT_RELEASE@
++pkgincludedir=@includedir@/libfo
+ 
+ enable_cairo=@ENABLE_CAIRO@
+ enable_gp=@ENABLE_GP@
+-compat_stylesheet=@prefix@/share/xml/libfo-@VERSION@/libfo-compat.xsl
++compat_stylesheet=@prefix@/share/xml/libfo/libfo-compat.xsl
+ 
+ Name: libfo
+ Description: XSL formatter library for xmlroff
 Index: libfo/Makefile.in
---- libfo/Makefile.in.orig	2007-08-14 22:50:01 +0200
-+++ libfo/Makefile.in	2007-08-15 11:04:42 +0200
+--- libfo/Makefile.in.orig	2007-10-04 21:16:41 +0200
++++ libfo/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -340,7 +340,7 @@
  	$(fodoc_headers)        \
  	$(libfo_headers)
@@ -20,8 +49,8 @@ Index: libfo/Makefile.in
  	fo-object.h		\
  	fo-node.h		\
 Index: libfo/area/Makefile.in
---- libfo/area/Makefile.in.orig	2007-08-14 22:50:01 +0200
-+++ libfo/area/Makefile.in	2007-08-15 11:05:16 +0200
+--- libfo/area/Makefile.in.orig	2007-10-04 21:16:42 +0200
++++ libfo/area/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -255,7 +255,7 @@
  @STRIP_END@
  
@@ -32,8 +61,8 @@ Index: libfo/area/Makefile.in
  	fo-area.h
  
 Index: libfo/datatype/Makefile.in
---- libfo/datatype/Makefile.in.orig	2007-08-14 22:50:01 +0200
-+++ libfo/datatype/Makefile.in	2007-08-15 11:05:38 +0200
+--- libfo/datatype/Makefile.in.orig	2007-10-04 21:16:42 +0200
++++ libfo/datatype/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -253,7 +253,7 @@
  @STRIP_END@
  
@@ -44,8 +73,8 @@ Index: libfo/datatype/Makefile.in
  	fo-datatype.h		\
  	fo-enum.h
 Index: libfo/fo/Makefile.in
---- libfo/fo/Makefile.in.orig	2007-08-14 22:50:01 +0200
-+++ libfo/fo/Makefile.in	2007-08-15 11:06:05 +0200
+--- libfo/fo/Makefile.in.orig	2007-10-04 21:16:42 +0200
++++ libfo/fo/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -322,7 +322,7 @@
  	fo-wrapper-block-area.c \
  	fo-wrapper-block-area.h
@@ -56,8 +85,8 @@ Index: libfo/fo/Makefile.in
  	fo-fo.h
  
 Index: libfo/property/Makefile.in
---- libfo/property/Makefile.in.orig	2007-08-14 22:50:02 +0200
-+++ libfo/property/Makefile.in	2007-08-15 11:06:25 +0200
+--- libfo/property/Makefile.in.orig	2007-10-04 21:16:42 +0200
++++ libfo/property/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -391,7 +391,7 @@
  # libfo-text-property.la is a convenience library containing
  # properties that depend on Pango.
@@ -68,8 +97,8 @@ Index: libfo/property/Makefile.in
  	fo-property.h
  
 Index: libfo/util/Makefile.in
---- libfo/util/Makefile.in.orig	2007-08-14 22:50:02 +0200
-+++ libfo/util/Makefile.in	2007-08-15 11:06:39 +0200
+--- libfo/util/Makefile.in.orig	2007-10-04 21:16:43 +0200
++++ libfo/util/Makefile.in	2007-12-01 10:20:14 +0100
 @@ -252,7 +252,7 @@
  @STRIP_END@
  
@@ -79,20 +108,3 @@ Index: libfo/util/Makefile.in
  libfo_util_include_HEADERS = \
  	fo-hash-table.h		\
  	fo-image.h		\
-Index: libfo-0.5.pc.in
---- libfo-0.5.pc.in.orig	2007-07-18 12:51:18 +0200
-+++ libfo-0.5.pc.in	2007-08-15 11:03:17 +0200
-@@ -1,11 +1,11 @@
- prefix=@prefix@
- exec_prefix=@exec_prefix@
- libdir=@libdir@
--pkgincludedir=@includedir@/libfo-@LT_RELEASE@
-+pkgincludedir=@includedir@/libfo
- 
- enable_cairo=@ENABLE_CAIRO@
- enable_gp=@ENABLE_GP@
--compat_stylesheet=@prefix@/share/xml/libfo-@VERSION@/libfo-compat.xsl
-+compat_stylesheet=@prefix@/share/xml/libfo/libfo-compat.xsl
- 
- Name: libfo
- Description: XSL formatter library for xmlroff
