@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      Open Source
-Version:      2.3.2
-Release:      20071027
+Version:      2.4.0
+Release:      20071201
 
 #   package options
 %option       with_fsl  yes
