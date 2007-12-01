@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071130
+Release:      20071201
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
@@ -109,7 +109,6 @@ AutoReqProv:  no
         version   = %{V_compress_lzf}
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-LZF-(__VER__)\.tar\.gz
-        transform = "s/^(\\d+\\.\\d)$/${1}0/; $_"
     }
     prog perl-comp:IO-Compress-Base = {
         version   = %{V_io_compress_base}
