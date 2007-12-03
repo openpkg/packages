@@ -48,12 +48,13 @@ BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache
-PreReq:       apache::with_mod_php = yes
-PreReq:       apache::with_mod_php_pgsql = yes
-PreReq:       apache::with_mod_php_zlib = yes
-PreReq:       apache::with_mod_php_pcre = yes
-PreReq:       apache::with_mod_php_xml = yes
-PreReq:       pcre, pcre::with_utf8 = yes
+PreReq:       apache-php
+PreReq:       apache-php::with_pgsql = yes
+PreReq:       apache-php::with_zlib = yes
+PreReq:       apache-php::with_pcre = yes
+PreReq:       apache-php::with_xml = yes
+PreReq:       pcre
+PreReq:       pcre::with_utf8 = yes
 PreReq:       postgresql >= 8.2.4-20070906
 AutoReq:      no
 AutoReqProv:  no
@@ -140,7 +141,7 @@ AutoReqProv:  no
           echo "1. start the PostgreSQL RDBMS:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "2. create the PunBB database:"
-          echo "   \$ $RPM_INSTALL_PREFIX/sbin/punbb-setup"
+          echo "   \$ $RPM_INSTALL_PREFIX/sbin/punbb-setup install"
           echo "3. start the PunBB Apache:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc punbb start"
           echo "4. install the PunBB database by accessing the"
@@ -161,6 +162,9 @@ AutoReqProv:  no
     if [ $1 -eq 0 ]; then
         #   before erase, stop service
         %{l_rc} punbb stop 2>/dev/null
+
+        #   destroy database
+        $RPM_INSTALL_PREFIX/sbin/punbb-setup uninstall >/dev/null 2>&1 || true
 
         #   remove run-time files
         rm -f $RPM_INSTALL_PREFIX/var/punbb/db/*   >/dev/null 2>&1 || true
