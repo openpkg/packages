@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.3snap20070906
-Release:      20070906
+Version:      1.3snap20071203
+Release:      20071203
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/punbb/punbb-%{version}.tar.gz
