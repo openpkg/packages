@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20071120
+Release:      20071203
 
 #   package options
 %option       with_perl        no
@@ -106,6 +106,7 @@ AutoReqProv:  no
     #   configure package
     %{l_shtool} subst \
         -e 's;lart_lgpl_2;lart_lgpl;g' \
+        -e 's;art_lgpl_2;art_lgpl;g' \
         configure
     echo "ac_cv_path_PERL=no" >config.cache
     CC="%{l_cc}" \
