@@ -23,13 +23,13 @@
 ##
 
 #   package versions
-%define       V_ctalk 0.0.20a
-%define       V_ctpp  1.0.26
+%define       V_ctalk 0.0.21a
+%define       V_ctpp  1.0.27
 
 #   package information
 Name:         ctalk
 Summary:      Object-Orientation Extensions for ISO-C
-URL:          http://ctalk-lang.sourceforge.net/
+URL:          http://www.ctalklang.org/
 Vendor:       Robert Kiesling
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_ctalk}
-Release:      20071128
+Release:      20071203
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ctalk-lang/ctalk-%{V_ctalk}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/ctalk-lang/ctpp-%{V_ctpp}.tar.gz
+Source0:      http://www.ctalklang.org/files/ctalk-%{V_ctalk}.tar.gz
+Source1:      http://www.ctalklang.org/files/ctpp-%{V_ctpp}.tar.gz
 Patch0:       ctalk.patch
 
 #   build information
@@ -61,12 +61,12 @@ AutoReqProv:  no
 %track
     prog ctalk = {
         version   = %{V_ctalk}
-        url       = http://prdownloads.sourceforge.net/ctalk-lang/
+        url       = http://www.ctalklang.org/files/index.shtml
         regex     = ctalk-(__VER__)\.tar\.gz
     }
     prog ctalk:ctpp = {
         version   = %{V_ctpp}
-        url       = http://prdownloads.sourceforge.net/ctalk-lang/
+        url       = http://www.ctalklang.org/files/index.shtml
         regex     = ctpp-(__VER__)\.tar\.gz
     }
 
