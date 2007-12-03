@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Network
 License:      Freely distributable
 Version:      9.8.1
-Release:      20071116
+Release:      20071203
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
@@ -109,7 +109,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/delegate/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/delegate/work \
         $RPM_BUILD_ROOT%{l_prefix}/var/delegate/tmp
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         src/delegated $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         doc/Manual.htm $RPM_BUILD_ROOT%{l_prefix}/share/delegate/docs/manual.html
