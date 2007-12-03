@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_tool    1.32
-%define       V_library 20071004
+%define       V_library 20071203
 
 #   package information
 Name:         xml2rfc
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20071004
+Release:      20071203
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
@@ -100,6 +100,10 @@ AutoReqProv:  no
       %{l_gzip} -d <%{SOURCE5} | %{l_tar} xf -
       rm -f .htaccess browse.html index.xml
     ) || exit $?
+    mv "$RPM_BUILD_ROOT%{l_prefix}/share/xml2rfc/reference/reference.I-D.lee-pce-wson-routing and wavelength.xml" \
+       "$RPM_BUILD_ROOT%{l_prefix}/share/xml2rfc/reference/reference.I-D.lee-pce-wson-routing-and-wavelength.xml"
+    mv "$RPM_BUILD_ROOT%{l_prefix}/share/xml2rfc/reference/reference.I-D.draft-lee-pce-wson-routing and wavelength-00.xml" \
+       "$RPM_BUILD_ROOT%{l_prefix}/share/xml2rfc/reference/reference.I-D.draft-lee-pce-wson-routing-and-wavelength-00.xml"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
