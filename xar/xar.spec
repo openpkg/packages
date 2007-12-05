@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Archiver
 License:      BSD
 Version:      1.5.1
-Release:      20070611
+Release:      20071205
 
 #   list of sources
 Source0:      http://xar.googlecode.com/files/xar-%{version}.tar.gz
@@ -78,6 +78,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-autogen \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
