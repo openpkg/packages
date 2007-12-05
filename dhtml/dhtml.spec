@@ -65,7 +65,7 @@
 %define       V_jquery                   1.2.1
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20070824
-%define       V_oat                      2.6
+%define       V_oat                      2.7
 %define       V_extjs                    2.0
 
 #   package information
