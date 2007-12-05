@@ -33,7 +33,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.6.30
-Release:      20070824
+Release:      20071205
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -76,7 +76,6 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lz -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-iconv=%{l_prefix} \
