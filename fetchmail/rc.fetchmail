@@ -32,7 +32,8 @@
                 cat $fetchmail_master
             fi
             if [ -s $fetchmail_users ]; then
-                sed -e '/^[[:space:]]*#.*/d' <$fetchmail_users |\
+                sed -e '/^[[:space:]]*#.*/d' \
+                    -e '/^$/d' <$fetchmail_users |\
                 while read user comment; do
                     fetchmailrc=`eval echo ~$user`/.fetchmailrc
                     if [ -s $fetchmailrc ]; then
