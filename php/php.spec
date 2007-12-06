@@ -27,7 +27,7 @@
 %define       V_php_suhosin_p           5.2.5-0.9.6.2
 %define       V_php_suhosin_e           0.9.22
 %define       V_php_hardened            5.1.6-0.4.15
-%define       V_php_kolab               5.2.4
+%define       V_php_kolab               5.2.5
 
 #   package information
 Name:         php
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20071202
+Release:      20071206
 
 #   package options
 %option       with_suhosin              no
@@ -121,7 +121,7 @@ Source1:      http://www.hardened-php.net/suhosin/_media/suhosin-%{V_php_suhosin
 Source2:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
 Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
-Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/KOLAB_php_%{V_php_kolab}_Annotations.patch
+Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/php-%{V_php_kolab}/KOLAB_Annotations.patch
 
 #   build information
 Prefix:       %{l_prefix}
