@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20071027
+Release:      20071206
 
 #   package options
 %option       with_fsl      yes
@@ -118,6 +118,11 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    #   ensure the OpenPKG Berkeley-DB is picked up only
+    %{l_shtool} subst \
+        -e 's;for dbname in db-.*db$;for dbname in db;' \
+        saslauthd/configure configure
+
     #   disable some unwanted configure checks
     %{l_shtool} subst \
         -e 's;\(SASL_DB_UTILS="saslpasswd2 sasldblistusers2\);\1 dbconverter-2;' \
