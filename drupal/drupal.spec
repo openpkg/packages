@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_drupal                     5.3
+%define       V_drupal                     5.4
 %define       V_module_adminblock          1.0
 %define       V_module_adsense             1.6
 %define       V_module_article             2.4
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071202
+Release:      20071206
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -423,7 +423,7 @@ AutoReqProv:  no
     prog drupal:subscriptions = {
         version   = %{V_module_subscriptions}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >subscriptions-5.x-(__VER__).tar.gz
+        regex     = >subscriptions-5.x-(\d+(\.\d+)+).tar.gz
     }
     prog drupal:taxonomy_dhtml = {
         version   = %{V_module_taxonomy_dhtml}
