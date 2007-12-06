@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.3.2
-Release:      20071003
+Version:      4.3.3
+Release:      20071206
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
