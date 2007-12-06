@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      0.6.6
-Release:      20070103
+Version:      0.6.7
+Release:      20071206
 
 #   list of sources
 Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
@@ -76,6 +76,7 @@ AutoReqProv:  no
     LIBS="`pkg-config --libs libextractor` -lgetopt -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-extractor=%{l_prefix} \
         --disable-shared \
         --disable-nls
