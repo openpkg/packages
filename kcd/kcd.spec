@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      7.13.1
-Release:      20071013
+Version:      7.14.0
+Release:      20071206
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
