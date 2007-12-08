@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      2.0.4
-Release:      20071116
+Release:      20071208
 
 #   package options
 %option       with_cxx   no
@@ -87,7 +87,7 @@ AutoReqProv:  no
 %endif
     CPPFLAGS="%{l_cppflags} %{l_cppflags lzo}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs`" \
+    LIBS="$libs -lgetopt `%{l_prefix}/bin/gpg-error-config --libs` -lz" \
     GREP="grep" \
     ./configure \
         --cache-file=config.cache \
