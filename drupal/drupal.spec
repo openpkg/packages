@@ -91,7 +91,7 @@
 %define       V_theme_arcmateria           1.1
 %define       V_theme_aurora               1.2
 %define       V_theme_barlow               1.2
-%define       V_theme_barron               1.4
+%define       V_theme_barron               1.5
 %define       V_theme_bluebreeze           1.2
 %define       V_theme_boxgrey              1.1
 %define       V_theme_channelnine          1.1
@@ -135,7 +135,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20071207
+Release:      20071208
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
