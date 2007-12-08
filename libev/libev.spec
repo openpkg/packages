@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.7
-%define       V_ev    1.7
+%define       V_opkg  1.72
+%define       V_ev    1.72
 %define       V_event 1.4.0-beta
 
 #   package information
