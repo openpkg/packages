@@ -23,8 +23,9 @@
 ##
 
 #   package version
-%define       V_opkg  1.4.0
-%define       V_dist  1.4.0-beta
+%define       V_opkg  1.7
+%define       V_ev    1.7
+%define       V_event 1.4.0-beta
 
 #   package information
 Name:         libev
@@ -37,10 +38,10 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20071204
+Release:      20071208
 
 #   list of sources
-Source0:      http://dist.schmorp.de/libev/libev-%{V_dist}.tar.gz
+Source0:      http://dist.schmorp.de/libev/libevent-%{V_event}+libev-%{V_ev}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,13 +62,13 @@ Conflicts:    libevent
 
 %track
     prog libev = {
-        version   = %{V_dist}
+        version   = %{V_ev}
         url       = http://dist.schmorp.de/libev/
         regex     = libev-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n libev-%{V_dist}
+    %setup -q -n libevent-%{V_event}+libev-%{V_ev}
 
 %build
     CC="%{l_cc}" \
