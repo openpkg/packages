@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20071206
+Release:      20071209
 
 #   package options
 %option       with_suhosin              no
@@ -289,7 +289,7 @@ AutoReqProv:  no
     prog php:kolab = {
         version   = %{V_php_kolab}
         url       = http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/
-        regex     = KOLAB_php_(\d+(\.\d+)+)_Annotations\.patch
+        regex     = php-(\d+(\.\d+)+)/
     }
 
 %prep
