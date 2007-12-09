@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.92.2
-Release:      20071027
+Release:      20071209
 
 #   package options
 %option       with_fsl  yes
