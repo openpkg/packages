@@ -23,9 +23,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.3b2
-%define       V_postgresql_dist 8.3beta2
-%define       V_postgresql_dir  8.3beta
+%define       V_postgresql      8.3b4
+%define       V_postgresql_dist 8.3beta4
+%define       V_postgresql_dir  8.3beta4
 %define       V_libpqpp         4.0
 %define       V_libpqxx         2.5.5
 %define       V_perl            5.8.8
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20071203
+Release:      20071210
 
 #   package options
 %option       with_server       yes
