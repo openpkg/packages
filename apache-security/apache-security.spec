@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_module}
-Release:      20071207
+Release:      20071210
 
 #   list of sources
 Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_module}.tar.gz
@@ -48,8 +48,10 @@ Patch0:       apache-security.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make
-PreReq:       OpenPKG, openpkg >= 20060823, apache
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make
+PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  apache, libxml
+PreReq:       apache, libxml
 AutoReq:      no
 AutoReqProv:  no
 
