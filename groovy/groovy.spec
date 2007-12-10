@@ -32,16 +32,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-style
-Version:      1.0
-Release:      20070827
+Version:      1.5.0
+Release:      20071210
 
 #   list of sources
-Source0:      http://dist.codehaus.org/groovy/distributions/groovy-%{version}.tar.gz
+Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{version}.zip
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
 PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
@@ -58,11 +58,13 @@ AutoReqProv:  no
     prog groovy = {
         version   = %{version}
         url       = http://dist.codehaus.org/groovy/distributions/
-        regex     = groovy-(\d+.\d+)\.tar\.gz
+        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.(zip|tar\.gz)
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
+    cd ..
+    %{l_prefix}/bin/unzip -q -x %{SOURCE0}
 
 %build
 
