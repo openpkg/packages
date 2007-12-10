@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      BSD/CDDL & GPL
 Version:      %{V_sccs}
-Release:      20070607
+Release:      20071210
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-devtools-%{V_sccs}.tar.bz2
