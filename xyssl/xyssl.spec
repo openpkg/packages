@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        SSL
 License:      LGPL
 Version:      0.8
-Release:      20071021
+Release:      20071210
 
 #   list of sources
-Source0:      http://xyssl.org/code/download/xyssl-%{version}.tgz
+Source0:      http://xyssl.org/code/download/xyssl-%{version}-lgpl.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog xyssl = {
         version   = %{version}
         url       = http://xyssl.org/code/
-        regex     = xyssl-(__VER__)\.tgz
+        regex     = xyssl-(__VER__)-lgpl\.tgz
     }
 
 %prep
