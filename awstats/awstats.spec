@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        JUNK
 Group:        Logfile
 License:      GPL
-Version:      6.6
-Release:      20070213
+Version:      6.8
+Release:      20071210
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz
