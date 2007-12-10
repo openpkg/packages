@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_module 2.1.4
-%define       V_rules  2.1.4-1.5.1
+%define       V_rules  2.1-1.5.1
 
 #   package information
 Name:         apache-security
