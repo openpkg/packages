@@ -25,7 +25,7 @@
 #   package information
 Name:         arptools
 Summary:      Address Resolution Protocol (ARP) Tools
-URL:          http://www.burghardt.pl/wiki/software/arptools
+URL:          http://www.burghardt.pl/
 Vendor:       Krzysztof Burghardt
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -33,10 +33,10 @@ Class:        EVAL
 Group:        Mapping
 License:      GPL
 Version:      1.0.2
-Release:      20070509
+Release:      20071210
 
 #   list of sources
-Source0:      http://www.burghardt.pl/wiki/_media/software/arptools-%{version}.tar.gz
+Source0:      http://www.burghardt.pl/files/arptools-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,8 +56,10 @@ AutoReqProv:  no
 
 %track
     prog arptools = {
+        disabled
+        comment   = "rse: vendor site still exists, but no references to arptools"
         version   = %{version}
-        url       = http://www.burghardt.pl/wiki/software/arptools
+        url       = http://www.burghardt.pl/
         regex     = arptools-(__VER__)\.tar\.gz
     }
 
