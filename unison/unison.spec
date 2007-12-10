@@ -33,11 +33,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      2.13.16
-Release:      20070517
+Release:      20071210
 
 #   list of sources
-Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}/unison-%{version}.tar.gz
-Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}/unison-%{version}-manual.html
+Source0:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}.tar.gz
+Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/unison-%{version}-manual.html
 Patch0:       unison.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog unison = {
         version   = %{version}
         url       = http://www.seas.upenn.edu/~bcpierce/unison/download/releases/stable/
-        regex     = unison-(\d+\.\d+\.\d+)
+        regex     = unison-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
