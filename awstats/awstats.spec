@@ -31,11 +31,11 @@ URL:          http://awstats.sourceforge.net/
 Vendor:       Laurent Destailleur
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      6.8
-Release:      20071210
+Release:      20071211
 
 #   list of sources
 Source0:      http://awstats.sourceforge.net/files/awstats-%{version}.tar.gz

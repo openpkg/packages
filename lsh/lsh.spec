@@ -29,11 +29,11 @@ URL:          http://www.lysator.liu.se/~nisse/lsh/
 Vendor:       Niels Möller
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        SSH
 License:      GPL
 Version:      2.0.4
-Release:      20071027
+Release:      20071211
 
 #   package options
 %option       with_fsl  yes
@@ -96,6 +96,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/lsh \
         --enable-tcp-forward \
         --enable-x11-forward \
