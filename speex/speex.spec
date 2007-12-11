@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_dist 1.2beta2
-%define       V_opkg 1.2b2
+%define       V_dist 1.2beta3
+%define       V_opkg 1.2b3
 
 #   package information
 Name:         speex
@@ -37,11 +37,10 @@ Class:        BASE
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20070525
+Release:      20071211
 
 #   list of sources
 Source0:      http://downloads.us.xiph.org/releases/speex/speex-%{V_dist}.tar.gz
-Patch0:       speex.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,13 +67,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n speex-%{V_dist}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags}
 
