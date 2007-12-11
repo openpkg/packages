@@ -31,11 +31,11 @@ URL:          http://mixmaster.sourceforge.net/
 Vendor:       Lance Cottrell & Ulf Möller
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        JUNK
+Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      3.0rc1
-Release:      20070112
+Release:      20071211
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -58,8 +58,6 @@ AutoReqProv:  no
 
 %track
     prog mixmaster = {
-        disabled
-        comment   = "rse: JUNK class package"
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/mixmaster/
         regex     = mixmaster-(__VER__)\.tar\.gz
