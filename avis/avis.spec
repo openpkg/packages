@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_avis_server 1.1.2
+%define       V_avis_server 1.1.3
 %define       V_avis_client 1.0.6
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_avis_server}
-Release:      20071123
+Release:      20071211
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/avis/avis-src-%{V_avis_server}.zip
