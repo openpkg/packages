@@ -37,10 +37,10 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_dist}
-Release:      20071008
+Release:      20071211
 
 #   list of sources
-Source0:      http://alioth.debian.org/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
+Source0:      http://alioth.debian.org/frs/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
 Patch0:       minicom.patch
 
 #   build information
