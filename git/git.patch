@@ -49,9 +49,9 @@ Index: git-1.5.3.7/perl/Makefile.PL
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3',
  	%extra
  );
-Index: stgit-0.13/setup.py
---- stgit-0.13/setup.py.orig	2007-02-13 23:27:01 +0100
-+++ stgit-0.13/setup.py	2007-10-05 09:53:14 +0200
+Index: stgit-0.14.1/setup.py
+--- stgit-0.14.1/setup.py.orig	2007-02-13 23:27:01 +0100
++++ stgit-0.14.1/setup.py	2007-10-05 09:53:14 +0200
 @@ -15,10 +15,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -67,9 +67,9 @@ Index: stgit-0.13/setup.py
                                               'contrib/stgbashprompt.sh',
                                               'contrib/stgit-completion.bash']),
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
-Index: stgit-0.13/stg
---- stgit-0.13/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.13/stg	2007-10-05 09:53:14 +0200
+Index: stgit-0.14.1/stg
+--- stgit-0.14.1/stg.orig	2006-04-07 23:38:54 +0200
++++ stgit-0.14.1/stg	2007-10-05 09:53:14 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])

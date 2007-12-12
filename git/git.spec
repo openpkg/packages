@@ -25,7 +25,7 @@
 #   package version
 %define       V_git       1.5.3.7
 %define       V_cogito    0.18.2
-%define       V_stgit     0.13
+%define       V_stgit     0.14.1
 %define       V_guilt     0.28
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20071202
+Release:      20071212
 
 #   package options
 %option       with_cogito yes
@@ -195,6 +195,7 @@ AutoReqProv:  no
     #   install StGIT add-on
 %if "%{with_stgit}" == "yes"
     ( cd stgit-%{V_stgit}
+      PATH="`pwd`/../git-%{V_git}:$PATH"
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix} \
