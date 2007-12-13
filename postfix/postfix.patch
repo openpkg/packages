@@ -1,18 +1,20 @@
 Index: makedefs
 --- makedefs.orig	2007-03-24 14:30:18 +0100
-+++ makedefs	2007-03-29 11:51:18 +0200
-@@ -130,6 +130,8 @@
++++ makedefs	2007-12-13 18:42:19 +0100
+@@ -130,6 +130,10 @@
  		;;
    FreeBSD.6*)	SYSTYPE=FREEBSD6
  		;;
 +  FreeBSD.7*)	SYSTYPE=FREEBSD7
++		;;
++  FreeBSD.8*)	SYSTYPE=FREEBSD8
 +		;;
    OpenBSD.2*)	SYSTYPE=OPENBSD2
  		;;
    OpenBSD.3*)	SYSTYPE=OPENBSD3
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36 +0200
-+++ src/util/file_limit.c	2007-03-29 11:51:18 +0200
++++ src/util/file_limit.c	2007-12-13 18:41:59 +0100
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -37,7 +39,7 @@ Index: src/util/file_limit.c
  #ifdef SIGXFSZ
 Index: src/util/msg_syslog.c
 --- src/util/msg_syslog.c.orig	2006-06-15 20:07:16 +0200
-+++ src/util/msg_syslog.c	2007-03-29 11:51:18 +0200
++++ src/util/msg_syslog.c	2007-12-13 18:41:59 +0100
 @@ -50,6 +50,11 @@
  #include <syslog.h>
  #include <string.h>
@@ -88,13 +90,13 @@ Index: src/util/msg_syslog.c
  /* msg_syslog_init - initialize */
 Index: src/util/sys_defs.h
 --- src/util/sys_defs.h.orig	2007-03-24 23:45:33 +0100
-+++ src/util/sys_defs.h	2007-03-29 11:51:18 +0200
++++ src/util/sys_defs.h	2007-12-13 18:42:42 +0100
 @@ -24,7 +24,7 @@
    * 4.4BSD and close derivatives.
    */
  #if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4) \
 -    || defined(FREEBSD5) || defined(FREEBSD6) \
-+    || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
++    || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) || defined(FREEBSD8) \
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
      || defined(NETBSD1) || defined(NETBSD2) || defined(NETBSD3) \
