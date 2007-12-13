@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20071006
+Release:      20071213
 
 #   package options
 %option       with_demo     no
@@ -108,11 +108,11 @@ Provides:     JAVA-JDK
     cryptfile="%{SOURCE jce_policy-%{V_sunsupp}.zip}"
     pkgdir="%{V_sunfsys}"
     case "%{l_platform -t}" in
-        i?86-linux2.[2-6]* | i?86-freebsd[567]* )
+        i?86-linux2.[2-6]* | i?86-freebsd[5-8]* )
             pkgfile1="%{SOURCE jdk-%{V_sundist}-linux-i586.bin}"
             pkgdir="jdk%{V_sunfsys}"
             ;;
-        amd64-linux2.[2-6]* | amd64-freebsd[567]* )
+        amd64-linux2.[2-6]* | amd64-freebsd[5-8]* )
             pkgfile1="%{SOURCE jdk-%{V_sundist}-linux-i586.bin}"
             pkgfile2="%{SOURCE jdk-%{V_sundist}-linux-amd64.bin}"
             pkgdir="jdk%{V_sunfsys}"
@@ -149,10 +149,10 @@ Provides:     JAVA-JDK
         cd $RPM_BUILD_ROOT%{l_prefix}/libexec
         HOME=$RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk16
         case "%{l_platform -t}" in
-            i?86-linux2.[2-6]* | i?86-freebsd[567]* )
+            i?86-linux2.[2-6]* | i?86-freebsd[5-8]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 ;;
-            amd64-linux2.[2-6]* | amd64-freebsd[567]* )
+            amd64-linux2.[2-6]* | amd64-freebsd[5-8]* )
                 echo "yes" | sh $pkgfile1 >COPYING.32
                 echo "yes" | sh $pkgfile2 >COPYING.64
                 ;;
@@ -222,7 +222,7 @@ Provides:     JAVA-JDK
 
     #   optionally brand ELF binaries (FreeBSD only)
     case "%{l_platform -t}" in
-        *-freebsd[567]* )
+        *-freebsd[5-8]* )
             brandelf -t Linux \
                 `find $RPM_BUILD_ROOT%{l_prefix}/libexec/java-jdk16/bin/ -type f -print` \
                 >/dev/null 2>&1 || true

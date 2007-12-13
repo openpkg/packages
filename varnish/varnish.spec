@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.1.1
-Release:      20071006
+Release:      20071213
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
     #   platform checks
     case "%{l_platform -t}" in
         *-sunos5.1[01]* ) ;;
-        *-freebsd[6-7]* ) ;;
+        *-freebsd[6-8]* ) ;;
         *-linux2.6*     ) ;;
         * )
             set +x

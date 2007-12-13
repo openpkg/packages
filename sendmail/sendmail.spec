@@ -33,7 +33,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      8.14.2
-Release:      20071102
+Release:      20071213
 
 #   package options
 %option       with_fsl       yes
@@ -267,7 +267,7 @@ Conflicts:    exim, postfix, ssmtp
     l_domainname=`%{l_shtool} echo -e %d | cut -c2-`
     l_ostype=bsd4.4
     case "%{l_platform -t}" in
-        *-freebsd[6-7]*              ) l_ostype=freebsd6 ;;
+        *-freebsd[6-8]*              ) l_ostype=freebsd6 ;;
         *-freebsd5*                  ) l_ostype=freebsd5 ;;
         *-freebsd4*                  ) l_ostype=freebsd4 ;;
         *-freebsd*                   ) l_ostype=bsd4.4   ;;
