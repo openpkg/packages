@@ -1,0 +1,51 @@
+Index: Makefile.in
+--- Makefile.in.orig	2007-12-12 18:30:04 +0100
++++ Makefile.in	2007-12-13 09:09:03 +0100
+@@ -2,7 +2,7 @@
+ PACKAGE     = @PACKAGE@
+ prefix      = @prefix@
+ datadir     = $(prefix)/share
+-mandir	    = $(datadir)/man/man1
++mandir	    = $(prefix)/man/man1
+ exec_prefix = @exec_prefix@
+ bindir=@bindir@
+ 
+@@ -17,7 +17,7 @@
+ install: all
+ 	cd po && $(MAKE) $(MAKEDEFS) $@
+ 	install -m0755 wput $(bindir)
+-	install -m0644 doc/wput.1.gz $(mandir)
++	install -m0644 doc/wput.1 $(mandir)
+ 	@echo "----------------"
+ 	@echo "Wput installed. See 'wput -h' or 'man wput' for usage information."
+ 	@echo "Further documentation is located in the doc/USAGE.* files."
+Index: doc/Makefile
+--- doc/Makefile.orig	2007-12-12 18:30:04 +0100
++++ doc/Makefile	2007-12-13 09:09:09 +0100
+@@ -1,4 +1,2 @@
+ all:
+-	gzip < wput.1 > wput.1.gz
+ clean:
+-	rm -f wput.1.gz
+Index: src/memdbg.c
+--- src/memdbg.c.orig	2007-12-12 18:30:04 +0100
++++ src/memdbg.c	2007-12-13 09:08:03 +0100
+@@ -1,5 +1,5 @@
+ #include <stdio.h>
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <fcntl.h>
+ #ifndef WIN32
+ #include <sys/socket.h>
+Index: src/socketlib.c
+--- src/socketlib.c.orig	2007-12-12 18:30:04 +0100
++++ src/socketlib.c	2007-12-13 09:08:03 +0100
+@@ -20,7 +20,7 @@
+  * It is meant to provide some library functions. The only required external depency
+  * the printip function that is provided in utils.c */
+ 
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <fcntl.h>
+ #ifndef WIN32
