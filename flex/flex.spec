@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_new        2.5.33
+%define       V_new        2.5.34
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
 
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20071104
+Release:      20071213
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
