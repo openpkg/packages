@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.37
-Release:      20071130
+Version:      0.38
+Release:      20071213
 
 #   package options
 %option       with_rse  yes
@@ -45,7 +45,6 @@ Source3:      monotone-setup.sh
 Source4:      monotone-colorize.pl
 Source5:      monotone-colorize.bashrc
 Source6:      monotone.bashrc
-Patch0:       monotone.patch
 Patch1:       monotone.patch.rse
 
 #   build information
@@ -78,7 +77,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 %if "%{with_rse}" == "yes"
     %patch -p0 -P 1
 %endif
