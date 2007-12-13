@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
-Version:      1.12
-Release:      20071111
+Version:      1.13
+Release:      20071213
 
 #   list of sources
 Source0:      http://rpm5.org/files/popt/popt-%{version}.tar.gz

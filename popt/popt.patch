@@ -1,19 +1,7 @@
-Index: configure
---- configure.orig	2007-07-14 09:21:21 +0200
-+++ configure	2007-11-11 18:13:17 +0100
-@@ -20800,7 +20800,7 @@
- MARK64=
- if ! echo "${libdir}" | grep -q '64$' ; then
-     case "${target_cpu}" in
--    x86_64*|powerpc64*|ppc64*|sparc64*|s390x*) MARK64=64 ;;
-+    x86_64*|powerpc64*|ppc64*|sparc64*|s390x*) MARK64= ;;
-     esac
- fi
- 
 Index: popt.c
---- popt.c.orig	2007-06-22 01:00:55 +0200
-+++ popt.c	2007-11-11 18:12:46 +0100
-@@ -417,6 +417,11 @@
+--- popt.c.orig	2007-12-11 19:04:06 +0100
++++ popt.c	2007-12-13 19:30:59 +0100
+@@ -404,6 +404,11 @@
      }
  
      if (con->leftovers != NULL && con->numLeftovers > 0) {
@@ -25,7 +13,7 @@ Index: popt.c
  	memcpy(argv + argc, con->leftovers, sizeof(*argv) * con->numLeftovers);
  	argc += con->numLeftovers;
      }
-@@ -604,10 +609,19 @@
+@@ -587,10 +592,19 @@
  	    /*@switchbreak@*/ break;
  #endif
  	case '!':
@@ -47,11 +35,11 @@ Index: popt.c
  		    /*@switchbreak@*/ break;
  	    }
 Index: popthelp.c
---- popthelp.c.orig	2007-06-14 15:31:10 +0200
-+++ popthelp.c	2007-11-11 18:12:46 +0100
-@@ -10,7 +10,9 @@
- 
- #include "system.h"
+--- popthelp.c.orig	2007-11-04 16:46:25 +0100
++++ popthelp.c	2007-12-13 19:30:59 +0100
+@@ -15,7 +15,9 @@
+ #include <sys/ioctl.h>
+ #endif
  
 +#if !defined(OPENPKG)
  #define	POPT_WCHAR_HACK
