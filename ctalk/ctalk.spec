@@ -23,7 +23,7 @@
 ##
 
 #   package versions
-%define       V_ctalk 0.0.25a
+%define       V_ctalk 0.0.26a
 %define       V_ctpp  1.0.27
 
 #   package information
