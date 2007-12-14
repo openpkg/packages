@@ -23,8 +23,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.81
-%define       V_ev    1.81
+%define       V_opkg  1.85
+%define       V_ev    1.85
 %define       V_event 1.4.0-beta
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20071212
+Release:      20071214
 
 #   list of sources
 Source0:      http://dist.schmorp.de/libev/libevent-%{V_event}+libev-%{V_ev}.tar.gz
