@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_bzr      0.92
+%define       V_bzr      1.0
 %define       V_bzrtools 1.0.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr}
-Release:      20071202
+Release:      20071214
 
 #   list of sources
 Source0:      http://bazaar-vcs.org/releases/src/bzr-%{V_bzr}.tar.gz
