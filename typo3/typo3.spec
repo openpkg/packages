@@ -32,12 +32,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      4.1.4
-Release:      20071213
+Version:      4.1.5
+Release:      20071214
 
 #   list of sources
-Source0:      http://typo3.org/fileadmin/dl/packages/typo3_src-%{version}.tar.gz
-Source1:      http://typo3.org/fileadmin/dl/packages/dummy-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/typo3/typo3_src-%{version}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/typo3/dummy-%{version}.tar.gz
 Source2:      rc.typo3
 Source3:      typo3-apache.conf
 Source4:      typo3-setup.sh
