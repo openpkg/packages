@@ -25,7 +25,7 @@
 #   package version
 %define       V_liberation 3
 %define       V_vera       1.10
-%define       V_dejavu     2.21
+%define       V_dejavu     2.22
 %define       V_cardo      98
 %define       V_gentium    102_W
 %define       V_lido       20050821
@@ -48,12 +48,12 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20071029
+Release:      20071214
 
 #   list of sources
 Source0:      http://www.redhat.com/f/fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
 Source1:      http://ftp.gnome.org/pub/GNOME/sources/ttf-bitstream-vera/%{V_vera}/ttf-bitstream-vera-%{V_vera}.tar.bz2
-Source2:      http://switch.dl.sourceforge.net/dejavu/dejavu-ttf-%{V_dejavu}.tar.bz2
+Source2:      http://switch.dl.sourceforge.net/dejavu/dejavu-fonts-ttf-%{V_dejavu}.tar.bz2
 Source3:      http://scholarsfonts.net/cardo%{V_cardo}.zip
 Source4:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/Gentium_%{V_gentium}.zip
 Source5:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/Lido-STF-%{V_lido}.zip
@@ -96,7 +96,7 @@ AutoReqProv:  no
     prog fonts-free:dejavu = {
         version   = %{V_dejavu}
         url       = http://dejavu.sourceforge.net/wiki/index.php/Download
-        regex     = dejavu-ttf-(__VER__)\.tar\.bz2
+        regex     = dejavu-fonts-ttf-(__VER__)\.tar\.bz2
     }
     prog fonts-free:cardo = {
         version   = %{V_cardo}
@@ -190,7 +190,7 @@ AutoReqProv:  no
     #   install font: DejaVu
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/DejaVu
-    cp  dejavu-ttf-*/DejaVu*.ttf \
+    cp  dejavu-fonts-ttf-*/ttf/DejaVu*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/DejaVu
 
     #   install font: Cardo
