@@ -35,7 +35,7 @@
 %define       V_term_progressbar   2.09
 %define       V_term_statusbar     1.18
 %define       V_term_prompt        1.04
-%define       V_term_readpassword  0.09
+%define       V_term_readpassword  0.11
 %define       V_term_menus         1.29
 %define       V_io_tty             1.07
 %define       V_io_stty            .02
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071213
+Release:      20071215
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
