@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_squirrelmail        1.4.12
+%define       V_squirrelmail        1.4.13
 %define       V_locale              1.4.9-20070106
 %define       V_plugin_compat       2.0.7-1.0
 %define       V_plugin_logger       1.4.0-1.0.6
@@ -51,7 +51,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_squirrelmail}
-Release:      20071205
+Release:      20071215
 
 #   package options
 %option       with_plugins  no
@@ -91,14 +91,13 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    SquirrelMail is a standards-based webmail package written in
-    PHP4. It includes built-in pure PHP support for the IMAP and
-    SMTP protocols, and all pages render in pure HTML 4.0 (with no
-    Javascript) for maximum compatibility across browsers. It has
-    very few requirements and is very easy to configure and install.
-    SquirrelMail has all the functionality you would want from an email
-    client, including strong MIME support, address books, and folder
-    manipulation.
+    SquirrelMail is a standards-based webmail package written in PHP. It
+    includes built-in pure PHP support for the IMAP and SMTP protocols,
+    and all pages render in pure HTML 4.0 (with no Javascript) for
+    maximum compatibility across browsers. It has very few requirements
+    and is very easy to configure and install. SquirrelMail has all the
+    functionality you would want from an email client, including strong
+    MIME support, address books, and folder manipulation.
 
 %track
     prog squirrelmail = {
@@ -115,7 +114,7 @@ AutoReqProv:  no
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_compat}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = compatibility-(__VER__)\.tar\.gz
     }
     prog squirrelmail:logger = {
@@ -127,84 +126,84 @@ AutoReqProv:  no
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_addgraphics}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = addgraphics-(__VER__)\.tar\.gz
     }
     prog squirrelmail:avelsieve = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_avelsieve}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = avelsieve-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog squirrelmail:saslpwd = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_saslpwd}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = chg_sasl_passwd-(\d+\.\d+\.\d+-\d+\.\d+)\.tar\.gz
     }
     prog squirrelmail:checkquota = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_checkquota}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = check_quota-(__VER__)\.tar\.gz
     }
     prog squirrelmail:foldersize = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_foldersize}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = folder_sizes.(__VER__)\.tar\.gz
     }
     prog squirrelmail:gnupg = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_gnupg}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = gpg.(\d+\.\d+\.\d+-\d+\.\d+\.\d+)\.tar\.gz
     }
     prog squirrelmail:ldif = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_ldif}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = ldifimport-(__VER__)\.tar\.gz
     }
     prog squirrelmail:update = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_update}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = pupdate.(__VER__)\.tar\.gz
     }
     prog squirrelmail:userip = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_userip}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = show_user_and_ip-(__VER__)\.tar\.gz
     }
     prog squirrelmail:smallcal = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_smallcal}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = smallcal-(__VER__)\.tar\.gz
     }
     prog squirrelmail:vkeyboard = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_vkeyboard}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = vkeyboard-(__VER__)\.tar\.gz
     }
     prog squirrelmail:username = {
         comment   = "cs: untrackable due to CMS generated URLs"
         disabled
         version   = %{V_plugin_username}
-        url       = http://www.squirrelmail.org/plugins/
+        url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
         regex     = username-(__VER__)\.tar\.gz
     }
 
@@ -319,6 +318,7 @@ AutoReqProv:  no
           -e "s;@l_fqdm@;${l_fqdm};g" \
           %{SOURCE config.php} \
           config/config_default.php \
+          config/config_local.php \
           $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/
 %if "%{with_plugins}" == "yes"
       ( cd $RPM_BUILD_ROOT%{l_prefix}
@@ -328,9 +328,6 @@ AutoReqProv:  no
         rm -f $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/chg_sasl_passwd/*.orig
       ) || exit $?
 %endif
-      %{l_shtool} install -c -m 644 \
-          config/config_local.php \
-          $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
 
       #   install plugin config files
       ( cd $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins
