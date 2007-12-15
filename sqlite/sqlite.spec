@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.5.3
+%define       V_sqlite   3.5.4
 %define       V_odbc     0.76
 %define       V_jdbc     20071108
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20071128
+Release:      20071215
 
 #   package options
 %option       with_assert          no
@@ -128,7 +128,6 @@ AutoReqProv:  no
 %if "%{with_assert}" == "no"
     CFLAGS="$CFLAGS -DNDEBUG=1"
 %endif
-    CFLAGS="$CFLAGS -DSQLITE_MAX_SQL_LENGTH=10000000"
     CPPFLAGS="%{l_cppflags}"
     LDFLAGS="%{l_ldflags}"
     LIBS="-lm"

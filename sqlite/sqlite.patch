@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-11-23 16:05:48 +0100
-+++ Makefile.in	2007-11-28 20:11:50 +0100
+--- Makefile.in.orig	2007-12-13 19:17:41 +0100
++++ Makefile.in	2007-12-15 09:53:39 +0100
 @@ -132,6 +132,24 @@
           vdbe.lo vdbeapi.lo vdbeaux.lo vdbeblob.lo vdbefifo.lo vdbemem.lo \
           where.lo utf.lo legacy.lo vtab.lo
@@ -26,7 +26,7 @@ Index: Makefile.in
  # All of the source code files.
  #
  SRC = \
-@@ -543,6 +561,33 @@
+@@ -554,6 +572,33 @@
  	$(LTLINK) -o tclsqlite3 tclsqlite-shell.lo \
  		 libsqlite3.la $(LIBTCL)
  
@@ -61,8 +61,8 @@ Index: Makefile.in
  	$(LTLINK) -DTCLSH=1 -DSQLITE_TEST=1 -DSQLITE_CRASH_TEST=1 \
                  -DSQLITE_NO_SYNC=1 $(TEMP_STORE) \
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2007-11-22 01:47:05 +0100
-+++ sqlite3.pc.in	2007-11-28 20:12:30 +0100
+--- sqlite3.pc.in.orig	2007-11-30 02:28:10 +0100
++++ sqlite3.pc.in	2007-12-15 09:53:39 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
