@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.7a
-Release:      20071118
+Release:      20071216
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -189,7 +189,7 @@ AutoReqProv:  no
           echo ""
           echo "3. By default, Cacti runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 8080. Please change this by editing the"
-          echo "   \"Port 8080\" and \"Listen 127.0.0.1:8080\" directives in"
+          echo "   \"Listen 127.0.0.1:8080\" directive in the configuration file"
           echo "   $RPM_INSTALL_PREFIX/etc/cacti/cacti-apache.conf"
           echo ""
           echo "4. After this postinstallation, start Cacti by running"
