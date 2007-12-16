@@ -35,7 +35,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
-License:      Open Source
+License:      Open Source, GPL
 Version:      %{V_mod_fastcgi}
 Release:      20071216
 
