@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_pgpool}
-Release:      20071215
+Release:      20071216
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-II-%{V_pgpool}.tar.gz
@@ -65,7 +65,7 @@ AutoReqProv:  no
     secondary server. Moreover, PGPool supports scheduled switch over.
 
 %track
-    prog pgpool = {
+    prog pgpool2 = {
         version   = %{V_pgpool_dir}-%{V_pgpool}
         url       = http://pgfoundry.org/frs/?group_id=1000055
         regex     = /(\d+/pgpool-II-__VER__)\.tar\.gz
