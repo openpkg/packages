@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Auditing
 License:      GPL
 Version:      0.9.1
-Release:      20061013
+Release:      20071216
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
@@ -47,7 +47,7 @@ PreReq:       OpenPKG, openpkg >= 20050615
 PreReq:       perl, perl-time, perl-text, perl-net >= 5.8.6-20041217, perl-www
 PreReq:       cfg, cfg::with_perl = yes
 PreReq:       flowtools, flowtools::with_perl = yes
-PreReq:       rrdtool, apache
+PreReq:       rrdtool, rrdtool::with_perl = yes, apache
 AutoReq:      no
 AutoReqProv:  no
 
@@ -113,6 +113,10 @@ AutoReqProv:  no
         apacheconf="$RPM_INSTALL_PREFIX/etc/apache/apache.conf"
         if [ -f $apacheconf ]; then
             ( echo "ScriptAlias /flow2rrd $RPM_INSTALL_PREFIX/bin/flow2rrd"
+              echo "<Location /flow2rrd>"
+              echo "    Order allow,deny"
+              echo "    Allow from all"
+              echo "</Location>"
             ) | $RPM_INSTALL_PREFIX/lib/openpkg/rpmtool config \
                     -a -i "$RPM_INSTALL_PREFIX:flow2rrd" $apacheconf
         fi
