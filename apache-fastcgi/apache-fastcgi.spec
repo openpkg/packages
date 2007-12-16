@@ -22,6 +22,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_mod_fastcgi  2.4.6
+%define       V_mod_fcgid    2.2
+
 #   package information
 Name:         apache-fastcgi
 Summary:      Apache Extension: FastCGI Support
@@ -32,12 +36,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      2.4.6
-Release:      20071113
+Version:      %{V_mod_fastcgi}
+Release:      20071216
 
 #   list of sources
-Source0:      http://www.fastcgi.com/dist/mod_fastcgi-%{version}.tar.gz
-Source1:      apache-fastcgi.conf
+Source0:      http://www.fastcgi.com/dist/mod_fastcgi-%{V_mod_fastcgi}.tar.gz
+Source1:      http://switch.dl.sourceforge.net/mod-fcgid/mod_fcgid.%{V_mod_fcgid}.tar.gz
+Source2:      apache-fastcgi.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -51,20 +56,32 @@ AutoReqProv:  no
     This is the FastCGI extension module for the Apache HTTP webserver.
 
 %track
-    prog apache-fastcgi = {
-        version   = %{version}
+    prog apache-fastcgi:mod_fastcgi = {
+        version   = %{V_mod_fastcgi}
         url       = http://www.fastcgi.com/dist/
         regex     = mod_fastcgi-(__VER__)\.tar\.gz
     }
+    prog apache-fastcgi:mod_fcgid = {
+        version   = %{V_mod_fcgid}
+        url       = http://fastcgi.coremail.cn/download.htm
+        regex     = mod_fcgid\.(__VER__)\.tar.gz
+    }
 
 %prep
-    %setup -q -n mod_fastcgi-%{version}
+    %setup -q -c
+    %setup -q -T -D -a 1
 
 %build
     #   build module
-    cp Makefile.AP2 Makefile
-    %{l_make} %{l_mflags} \
-        top_dir=%{l_prefix}/share/apache
+    ( cd mod_fastcgi-%{V_mod_fastcgi}
+      cp Makefile.AP2 Makefile
+      %{l_make} %{l_mflags} \
+          top_dir=%{l_prefix}/share/apache
+    ) || exit $?
+    ( cd mod_fcgid.%{V_mod_fcgid}
+      %{l_make} %{l_mflags} \
+          top_dir=%{l_prefix}/share/apache
+    ) || exit $?
 
 %install
     #   install module
@@ -72,8 +89,14 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/apache
-    %{l_shtool} install -c -m 755 \
-        .libs/mod_fastcgi.so $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/
+    ( cd mod_fastcgi-%{V_mod_fastcgi}
+      %{l_shtool} install -c -m 755 \
+          .libs/mod_fastcgi.so $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/
+    ) || exit $?
+    ( cd mod_fcgid.%{V_mod_fcgid}
+      %{l_shtool} install -c -m 755 \
+          .libs/mod_fcgid.so $RPM_BUILD_ROOT%{l_prefix}/libexec/apache/
+    ) || exit $?
     %{l_shtool} install -c -m 755 \
         %{SOURCE apache-fastcgi.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
