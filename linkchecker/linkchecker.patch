@@ -1,6 +1,6 @@
 Index: setup.py
---- setup.py.orig	2006-11-21 18:49:07 +0100
-+++ setup.py	2006-12-16 12:03:49 +0100
+--- setup.py.orig	2007-12-14 23:32:33 +0100
++++ setup.py	2007-12-17 10:54:49 +0100
 @@ -97,7 +97,7 @@
              else:
                  val = getattr(self, attr)
@@ -35,16 +35,18 @@ Index: setup.py
               ['config/linkcheckerrc', 'config/logging.conf', ]),
           ('share/linkchecker/examples',
               ['cgi-bin/lconline/leer.html.en',
-@@ -500,9 +492,9 @@
+@@ -500,10 +492,10 @@
        ]
  
  if os.name == 'posix':
 -    data_files.append(('share/man/man1', ['doc/en/linkchecker.1']))
+-    data_files.append(('share/man/man5', ['doc/en/linkcheckerrc.5']))
 -    data_files.append(('share/man/de/man1', ['doc/de/linkchecker.1']))
--    data_files.append(('share/man/fr/man1', ['doc/fr/linkchecker.1']))
+-    data_files.append(('share/man/de/man5', ['doc/de/linkcheckerrc.5']))
 +    data_files.append(('man/man1', ['doc/en/linkchecker.1']))
++    data_files.append(('man/man5', ['doc/en/linkcheckerrc.5']))
 +    data_files.append(('man/de/man1', ['doc/de/linkchecker.1']))
-+    data_files.append(('man/fr/man1', ['doc/fr/linkchecker.1']))
++    data_files.append(('man/de/man5', ['doc/de/linkcheckerrc.5']))
      data_files.append(('share/linkchecker/examples',
                ['config/linkchecker-completion',
                 'doc/examples/check_blacklist.sh',
