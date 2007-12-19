@@ -30,10 +30,10 @@ Vendor:       Theodore Ts'o
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
-Group:        System
+Group:        Logfile
 License:      BSD
 Version:      1.1
-Release:      20061013
+Release:      20071219
 
 #   list of sources
 Source0:      ftp://ftp.weird.com/pub/local/newsyslog-%{version}.tar.gz
