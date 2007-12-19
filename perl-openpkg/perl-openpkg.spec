@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_perl   5.8.8
+%define       V_perl   5.10.0
 
 #   package information
 Name:         perl-openpkg
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Perl
 License:      PD
 Version:      %{V_perl}
-Release:      20061013
+Release:      20071219
 
 #   list of sources
 Source0:      perl-openpkg.pl

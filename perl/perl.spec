@@ -32,7 +32,7 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
-Version:      5.8.8
+Version:      5.10.0
 Release:      20071219
 
 #   list of sources
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog perl = {
         version   = %{version}
         url       = ftp://ftp.cpan.org/pub/CPAN/src/
-        regex     = perl-(5\.8\.\d+)\.tar\.gz
+        regex     = perl-(5\.10\.\d+)\.tar\.gz
     }
 
 %prep
@@ -107,7 +107,8 @@ AutoReqProv:  no
         -Dglibpth="$libdirs" \
         -Dscriptdir="%{l_prefix}/bin" \
         -Uinstallusrbinperl \
-        -Ui_malloc -Ui_iconv -Ui_db
+        -Ui_malloc -Ui_iconv -Ui_db \
+        -Uusedevel
 
     #   build the Perl package
     %{l_make} %{l_mflags} -f Makefile

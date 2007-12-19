@@ -365,7 +365,7 @@ if (grep { $_ eq "configure" } @steps_run) {
     #   determine build-time extra arguments
     #   (assuming that they are either work for both Module::Build and
     #   ExtUtils::MakeMaker or the supplier knows what is used by us)
-    if ($#{@{$CF->{perl_args}}} >= 0) {
+    if ($#{$CF->{perl_args}} >= 0) {
         my $user_args = join(" ", @{$CF->{perl_args}});
         if ($user_args =~ m|#|) {
             $user_args =~ s|#| $perl_args |;
