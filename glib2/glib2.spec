@@ -51,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  gettext, libiconv, pcre
-PreReq:       gettext, libiconv, pcre
+BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes
+PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
 AutoReq:      no
 AutoReqProv:  no
 
