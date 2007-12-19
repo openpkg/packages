@@ -1,13 +1,14 @@
 Index: ganttproject.sh
---- ganttproject.sh.orig	2006-06-05 21:19:05 +0200
-+++ ganttproject.sh	2006-08-06 10:45:39 +0200
-@@ -1,27 +1,7 @@
- #!/bin/bash
+--- ganttproject.sh.orig	2007-12-17 01:51:22 +0100
++++ ganttproject.sh	2007-12-19 10:48:49 +0100
+@@ -1,27 +1,9 @@
+-#!/bin/bash
 -
 -GP_HOME=.
 -COMMAND_PATH=`echo ${0} | sed -e "s/\(.*\)\/.*$/\1/g"`
 -cd ${COMMAND_PATH}
--
++#!/bin/sh
+ 
 +GP_HOME=@l_prefix@/libexec/ganttproject
  LOCAL_CLASSPATH=$GP_HOME/eclipsito.jar
 -
@@ -28,7 +29,8 @@ Index: ganttproject.sh
 -  echo "$JAVA_COMMAND is not executable. Please check the permissions."
 -  exit
 -fi
+-$JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE $* >$GP_HOME/ganttproject.log 2>&1
+-
 +JAVA_COMMAND=@l_prefix@/bin/java
- $JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE $*
--
--
++$JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE $*
+ 

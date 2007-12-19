@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      2.0.5
-Release:      20071008
+Version:      2.0.6
+Release:      20071219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ganttproject/ganttproject-%{version}.zip
