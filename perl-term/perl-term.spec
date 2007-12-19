@@ -23,7 +23,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl               5.8.8
+%define       V_perl               5.10.0
 %define       V_term_readkey       2.30
 %define       V_term_inkey         1.04
 %define       V_term_size          0.2
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071215
+Release:      20071219
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz

@@ -23,7 +23,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                     5.8.8
+%define       V_perl                     5.10.0
 %define       V_authen_krb5              1.6
 %define       V_authen_krb5_admin        0.09
 %define       V_authen_krb5_simple       0.32
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071009
+Release:      20071219
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JH/JHORWITZ/Krb5-%{V_authen_krb5}.tar.gz
