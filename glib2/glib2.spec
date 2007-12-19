@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20071125
+Release:      20071219
 
 #   package options
 %option       with_threads  yes
@@ -49,10 +49,10 @@ Patch0:       glib2.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gettext, libiconv, perl
-PreReq:       gettext, libiconv, perl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  gettext, libiconv, pcre
+PreReq:       gettext, libiconv, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -114,6 +114,7 @@ AutoReqProv:  no
         --with-libiconv=gnu \
         --disable-debug \
         --disable-shared \
+        --with-pcre=system \
 %if "%{with_threads}" == "yes"
         --enable-threads
 %else
