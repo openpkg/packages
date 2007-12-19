@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_maj  2
-%define       V_min  6
-%define       V_rev  17
+%define       V_maj  3
+%define       V_min  0
+%define       V_rev  1
 
 #   package information
 Name:         squid
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20071201
+Release:      20071219
 
 #   package options
 %option       with_fsl   yes
@@ -54,7 +54,7 @@ Source2:      fsl.squid
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, perl
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20060823
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
@@ -97,7 +97,7 @@ AutoReqProv:  no
     #   configure package
     %{l_shtool} subst \
         -e 's;/cgi-bin/;/openpkg-cgi/;' \
-        tools/cachemgr.c
+        tools/cachemgr.cc
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
