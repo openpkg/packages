@@ -36,7 +36,7 @@
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          0.81
 %define       V_module_build             0.2808
-%define       V_module_corelist          2.12
+%define       V_module_corelist          2.13
 %define       V_module_info              0.31
 %define       V_module_locate            1.7
 %define       V_module_pluggable         3.6
