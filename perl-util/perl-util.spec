@@ -71,15 +71,6 @@
 %define       V_universal_moniker        0.08
 %define       V_universal_require        0.11
 %define       V_fields_aliased           1.05
-%define       V_regexp_bind              0.05
-%define       V_regexp_common            2.120
-%define       V_regexp_copy              0.06
-%define       V_regexp_extended          0.01
-%define       V_regexp_keep              0.02
-%define       V_regexp_parser            0.20
-%define       V_regexp_shellish          0.93
-%define       V_regexp_assemble          0.32
-%define       V_regexp_wildcards         0.07
 %define       V_contize                  0.3
 %define       V_memoize                  1.01
 %define       V_path_class               0.16
@@ -151,40 +142,31 @@ Source35:     http://www.cpan.org/modules/by-module/Class/Class-Trigger-%{V_clas
 Source36:     http://www.cpan.org/modules/by-module/Class/Class-WhiteHole-%{V_class_whitehole}.tar.gz
 Source37:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-moniker-%{V_universal_moniker}.tar.gz
 Source38:     http://www.cpan.org/modules/by-module/fields/fields-aliased-%{V_fields_aliased}.tar.gz
-Source39:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Bind-%{V_regexp_bind}.tar.gz
-Source40:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Common-%{V_regexp_common}.tar.gz
-Source41:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Copy-%{V_regexp_copy}.tar.gz
-Source42:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Extended-%{V_regexp_extended}.tar.gz
-Source43:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Keep-%{V_regexp_keep}.tar.gz
-Source44:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Parser-%{V_regexp_parser}.tar.gz
-Source45:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Shellish-%{V_regexp_shellish}.tar.gz
-Source46:     http://www.cpan.org/authors/id/A/AW/AWWAIID/Contize-%{V_contize}.tar.gz
-Source47:     http://www.cpan.org/modules/by-module/Data/Data-Flow-%{V_data_flow}.tar.gz
-Source48:     http://www.cpan.org/modules/by-module/Data/Data-Table-%{V_data_table}.tar.gz
-Source49:     http://www.cpan.org/authors/id/M/MJ/MJD/Memoize-%{V_memoize}.tar.gz
-Source50:     http://www.cpan.org/modules/by-module/Data/Data-Compare-%{V_data_compare}.tar.gz
-Source51:     http://www.cpan.org/modules/by-module/Data/Data-Dumper-Simple-%{V_data_dumper_simple}.tar.gz
-Source52:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Path-Class-%{V_path_class}.tar.gz
-Source53:     http://www.cpan.org/modules/by-module/AnyData/AnyData-%{V_anydata}.tar.gz
-Source54:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.tar.gz
-Source55:     http://www.cpan.org/modules/by-module/Data/Data-Hierarchy-%{V_data_hierarchy}.tar.gz
-Source56:     http://www.cpan.org/modules/by-module/Clone/Clone-%{V_clone}.tar.gz
-Source57:     http://www.cpan.org/modules/by-module/Clone/Clone-PP-%{V_clone_pp}.tar.gz
-Source58:     http://www.cpan.org/modules/by-module/Data/Data-Page-%{V_data_page}.tar.gz
-Source59:     http://www.cpan.org/modules/by-module/Data/Data-Page-Pageset-%{V_data_page_pageset}.tar.gz
-Source60:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Assemble-%{V_regexp_assemble}.tar.gz
-Source61:     http://www.cpan.org/authors/id/R/RO/ROBIN/Want-%{V_want}.tar.gz
-Source62:     http://www.cpan.org/modules/by-module/Class/Class-ErrorHandler-%{V_class_errorhandler}.tar.gz
-Source63:     http://www.cpan.org/modules/by-module/Class/Class-Singleton-%{V_class_singleton}.tar.gz
-Source64:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-require-%{V_universal_require}.tar.gz
-Source65:     http://www.cpan.org/modules/by-module/Class/Class-InsideOut-%{V_class_insideout}.tar.gz
-Source66:     http://www.cpan.org/modules/by-module/Class/Class-Trait-%{V_class_trait}.tar.gz
-Source67:     http://www.cpan.org/modules/by-module/Hash/Hash-Merge-%{V_hash_merge}.tar.gz
-Source68:     http://www.cpan.org/authors/id/R/RO/ROODE/Readonly-%{V_readonly}.tar.gz
-Source69:     http://www.cpan.org/modules/by-module/Regexp/Regexp-Wildcards-%{V_regexp_wildcards}.tar.gz
-Source70:     http://www.cpan.org/modules/by-module/Sub/Sub-Uplevel-%{V_sub_uplevel}.tar.gz
-Source71:     http://www.cpan.org/modules/by-module/Sub/Sub-Exporter-%{V_sub_exporter}.tar.gz
-Source72:     http://www.cpan.org/modules/by-module/Class/Class-Base-%{V_class_base}.tar.gz
+Source39:     http://www.cpan.org/authors/id/A/AW/AWWAIID/Contize-%{V_contize}.tar.gz
+Source40:     http://www.cpan.org/modules/by-module/Data/Data-Flow-%{V_data_flow}.tar.gz
+Source41:     http://www.cpan.org/modules/by-module/Data/Data-Table-%{V_data_table}.tar.gz
+Source42:     http://www.cpan.org/authors/id/M/MJ/MJD/Memoize-%{V_memoize}.tar.gz
+Source43:     http://www.cpan.org/modules/by-module/Data/Data-Compare-%{V_data_compare}.tar.gz
+Source44:     http://www.cpan.org/modules/by-module/Data/Data-Dumper-Simple-%{V_data_dumper_simple}.tar.gz
+Source45:     http://www.cpan.org/authors/id/K/KW/KWILLIAMS/Path-Class-%{V_path_class}.tar.gz
+Source46:     http://www.cpan.org/modules/by-module/AnyData/AnyData-%{V_anydata}.tar.gz
+Source47:     http://www.cpan.org/authors/id/D/DO/DOMIZIO/OOTools-%{V_ootools}.tar.gz
+Source48:     http://www.cpan.org/modules/by-module/Data/Data-Hierarchy-%{V_data_hierarchy}.tar.gz
+Source49:     http://www.cpan.org/modules/by-module/Clone/Clone-%{V_clone}.tar.gz
+Source50:     http://www.cpan.org/modules/by-module/Clone/Clone-PP-%{V_clone_pp}.tar.gz
+Source51:     http://www.cpan.org/modules/by-module/Data/Data-Page-%{V_data_page}.tar.gz
+Source52:     http://www.cpan.org/modules/by-module/Data/Data-Page-Pageset-%{V_data_page_pageset}.tar.gz
+Source53:     http://www.cpan.org/authors/id/R/RO/ROBIN/Want-%{V_want}.tar.gz
+Source54:     http://www.cpan.org/modules/by-module/Class/Class-ErrorHandler-%{V_class_errorhandler}.tar.gz
+Source55:     http://www.cpan.org/modules/by-module/Class/Class-Singleton-%{V_class_singleton}.tar.gz
+Source56:     http://www.cpan.org/modules/by-module/UNIVERSAL/UNIVERSAL-require-%{V_universal_require}.tar.gz
+Source57:     http://www.cpan.org/modules/by-module/Class/Class-InsideOut-%{V_class_insideout}.tar.gz
+Source58:     http://www.cpan.org/modules/by-module/Class/Class-Trait-%{V_class_trait}.tar.gz
+Source59:     http://www.cpan.org/modules/by-module/Hash/Hash-Merge-%{V_hash_merge}.tar.gz
+Source60:     http://www.cpan.org/authors/id/R/RO/ROODE/Readonly-%{V_readonly}.tar.gz
+Source61:     http://www.cpan.org/modules/by-module/Sub/Sub-Uplevel-%{V_sub_uplevel}.tar.gz
+Source62:     http://www.cpan.org/modules/by-module/Sub/Sub-Exporter-%{V_sub_exporter}.tar.gz
+Source63:     http://www.cpan.org/modules/by-module/Class/Class-Base-%{V_class_base}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -247,14 +229,6 @@ AutoReqProv:  no
     - UNIVERSAL::moniker (%{V_universal_moniker})
     - UNIVERSAL::require (%{V_universal_require})
     - fields::aliased (%{V_fields_aliased})
-    - Regexp::Bind (%{V_regexp_bind})
-    - Regexp::Common (%{V_regexp_common})
-    - Regexp::Copy (%{V_regexp_copy})
-    - Regexp::Extended (%{V_regexp_extended})
-    - Regexp::Keep (%{V_regexp_keep})
-    - Regexp::Parser (%{V_regexp_parser})
-    - Regexp::Shellish (%{V_regexp_shellish})
-    - Regexp::Assemble (%{V_regexp_assemble})
     - Contize (%{V_contize})
     - Memoize (%{V_memoize})
     - Path::Class (%{V_path_class})
@@ -497,51 +471,6 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/fields/
         regex     = fields-aliased-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Bind = {
-        version   = %{V_regexp_bind}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Bind-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Common = {
-        version   = %{V_regexp_common}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Common-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Copy = {
-        version   = %{V_regexp_copy}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Copy-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Extended = {
-        version   = %{V_regexp_extended}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Extended-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Keep = {
-        version   = %{V_regexp_keep}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Keep-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Parser = {
-        version   = %{V_regexp_parser}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Parser-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Shellish = {
-        version   = %{V_regexp_shellish}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Shellish-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Assemble = {
-        version   = %{V_regexp_assemble}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Assemble-(__VER__)\.tar\.gz
-    }
-    prog perl-util:Regexp-Wildcards = {
-        version   = %{V_regexp_wildcards}
-        url       = http://www.cpan.org/modules/by-module/Regexp/
-        regex     = Regexp-Wildcards-(__VER__)\.tar\.gz
-    }
     prog perl-util:Contize = {
         version   = %{V_contize}
         url       = http://www.cpan.org/authors/id/A/AW/AWWAIID/
@@ -703,15 +632,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 61
     %setup -q -T -D -a 62
     %setup -q -T -D -a 63
-    %setup -q -T -D -a 64
-    %setup -q -T -D -a 65
-    %setup -q -T -D -a 66
-    %setup -q -T -D -a 67
-    %setup -q -T -D -a 68
-    %setup -q -T -D -a 69
-    %setup -q -T -D -a 70
-    %setup -q -T -D -a 71
-    %setup -q -T -D -a 72
 
 %build
 
@@ -782,15 +702,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE61} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE62} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE63} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE64} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE65} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE66} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE71} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE72} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/prove.1

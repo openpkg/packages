@@ -1,0 +1,33 @@
+Index: Regexp-Keep-0.02/Keep.xs
+--- Regexp-Keep-0.02/Keep.xs.orig	2004-05-07 19:23:36 +0200
++++ Regexp-Keep-0.02/Keep.xs	2007-12-19 17:35:18 +0100
+@@ -11,4 +11,4 @@
+ KEEP()
+     PROTOTYPE:
+     CODE:
+-	PL_regstartp[0] = PL_reginput - PL_bostr;
++	PL_reg_state.re_state_regoffs[0].start = PL_reginput - PL_bostr;
+Index: re-engine-PCRE-0.15/Makefile.PL
+--- re-engine-PCRE-0.15/Makefile.PL.orig	2007-12-19 00:38:26 +0100
++++ re-engine-PCRE-0.15/Makefile.PL	2007-12-19 17:39:36 +0100
+@@ -7,5 +7,6 @@
+     VERSION_FROM  => 'PCRE.pm',
+     ABSTRACT_FROM => 'PCRE.pm',
+     LICENSE       => 'perl',
+-    LIBS          => [ '-lpcre' ],
++    INC           => `pcre-config --cflags`,
++    LIBS          => [ `pcre-config --libs` ],
+ );
+Index: re-engine-TRE-0.01/Makefile.PL
+--- re-engine-TRE-0.01/Makefile.PL.orig	2007-07-12 07:09:51 +0200
++++ re-engine-TRE-0.01/Makefile.PL	2007-12-19 17:41:52 +0100
+@@ -14,7 +14,8 @@
+ build_requires 'Test::More' => 0; # 5.007003
+ 
+ makemaker_args DIR => [ 'tre' ];
+-makemaker_args INC => '-Itre';
++makemaker_args INC => `pkg-config tre --cflags`;
++makemaker_args LIBS => [ `pkg-config tre --libs` ];
+ makemaker_args LDDLFLAGS => '-shared tre/*.o';
+ 
+ tests 't/*.t';
