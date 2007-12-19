@@ -1,6 +1,6 @@
 Index: Makefile.defs
 --- Makefile.defs.orig	2007-12-13 14:39:06 +0100
-+++ Makefile.defs	2007-12-13 17:37:18 +0100
++++ Makefile.defs	2007-12-19 10:45:51 +0100
 @@ -1018,6 +1018,8 @@
  
  endif #mode=release
@@ -22,8 +22,8 @@ Index: Makefile.defs
  
  #add libsctp if needed
 Index: modules/permissions/parse_config.c
---- modules/permissions/parse_config.c.orig	2007-08-16 16:22:57 +0200
-+++ modules/permissions/parse_config.c	2007-11-24 19:39:03 +0100
+--- modules/permissions/parse_config.c.orig	2007-12-13 14:38:28 +0100
++++ modules/permissions/parse_config.c	2007-12-19 10:45:51 +0100
 @@ -114,8 +114,11 @@
  	except = strstr(str, " EXCEPT ");
  	if (except) {
@@ -49,18 +49,9 @@ Index: modules/permissions/parse_config.c
  	}
  
 Index: rtpproxy/main.c
---- rtpproxy/main.c.orig	2007-11-23 11:17:02 +0100
-+++ rtpproxy/main.c	2007-11-24 19:39:55 +0100
-@@ -40,7 +40,7 @@
- #include <sys/select.h>
- #include <sys/stat.h>
- #include <assert.h>
--#if !defined(__solaris__)
-+#if !defined(__sun__)
- #include <err.h>
- #endif
- #include <errno.h>
-@@ -113,7 +113,11 @@
+--- rtpproxy/main.c.orig	2007-12-19 03:17:03 +0100
++++ rtpproxy/main.c	2007-12-19 10:45:51 +0100
+@@ -111,7 +111,11 @@
  	bindhost = NULL;
  
      if ((n = resolve(ia, pf, bindhost, servname, AI_PASSIVE)) != 0)
@@ -72,7 +63,7 @@ Index: rtpproxy/main.c
  }
  
  static void
-@@ -371,10 +375,9 @@
+@@ -370,10 +374,9 @@
  
      rtpp_log_write(RTPP_LOG_DBUG, cf->glog, "received command \"%s\"", buf);
  
@@ -84,7 +75,7 @@ Index: rtpproxy/main.c
  	if (**ap != '\0') {
  	    argc++;
  	    if (++ap >= &argv[10])
-@@ -651,7 +654,11 @@
+@@ -665,7 +668,11 @@
  		}
  	    } else {
  		rtpp_log_write(RTPP_LOG_ERR, cf->glog, "getaddrinfo: %s",
@@ -96,7 +87,7 @@ Index: rtpproxy/main.c
  	    }
  	}
      }
-@@ -1222,7 +1229,7 @@
+@@ -1265,7 +1272,7 @@
      if (cf->umode == 0) {
  	unlink(cmd_sock);
  	memset(&ifsun, '\0', sizeof ifsun);
@@ -105,7 +96,7 @@ Index: rtpproxy/main.c
  	ifsun.sun_len = strlen(cmd_sock);
  #endif
  	ifsun.sun_family = AF_LOCAL;
-@@ -1537,7 +1544,7 @@
+@@ -1579,7 +1586,7 @@
  
      controlfd = init_controlfd(&cf);
  
@@ -115,9 +106,9 @@ Index: rtpproxy/main.c
  	if (daemon(0, 0) == -1)
  	    err(1, "can't switch into daemon mode");
 Index: rtpproxy/rtpp_util.h
---- rtpproxy/rtpp_util.h.orig	2007-07-28 10:17:02 +0200
-+++ rtpproxy/rtpp_util.h	2007-11-24 19:39:03 +0100
-@@ -84,7 +84,7 @@
+--- rtpproxy/rtpp_util.h.orig	2007-12-19 03:17:03 +0100
++++ rtpproxy/rtpp_util.h	2007-12-19 10:45:51 +0100
+@@ -90,7 +90,7 @@
  #define	DEFFILEMODE	(S_IRUSR|S_IWUSR|S_IRGRP|S_IWGRP|S_IROTH|S_IWOTH)
  #endif
  
