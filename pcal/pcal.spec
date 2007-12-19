@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Calendar
 License:      Open Source
-Version:      4.10.0
-Release:      20071008
+Version:      4.11.0
+Release:      20071219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pcal/pcal-%{version}.tgz
