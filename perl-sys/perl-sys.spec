@@ -27,7 +27,7 @@
 %define       V_unix_syslog         1.0
 %define       V_archive_tar         1.36
 %define       V_archive_zip         1.23
-%define       V_archive_cpio        0.06
+%define       V_archive_cpio        0.07
 %define       V_expect              1.21
 %define       V_storable            2.18
 %define       V_ipc_sharelite       0.09
