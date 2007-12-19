@@ -31,8 +31,8 @@
 %define       V_mdv_distribconf_rpm 3.13-1mdv2008.1
 %define       V_mdv_packdrakeng     1.13
 %define       V_mdv_packdrakeng_rpm 1.13-1mdv2008.0
-%define       V_rpmtools            5.3.2
-%define       V_rpmtools_rpm        5.3.2-1mdv2008.0
+%define       V_rpmtools            5.3.4
+%define       V_rpmtools_rpm        5.3.4-1mdv2008.1
 
 #   package information
 Name:         urpmi
@@ -45,7 +45,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20071217
+Release:      20071219
 
 #   package options
 %option       with_wget      no
