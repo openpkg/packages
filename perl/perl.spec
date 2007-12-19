@@ -33,7 +33,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.8.8
-Release:      20071108
+Release:      20071219
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -50,8 +50,8 @@ AutoReqProv:  no
 %description
     Perl ("Practical Reporting and Extraction Language") is a very
     sophisticated and flexible (but this way also complex) programming
-    language. This is the original implementation of the Perl 5 interpreter
-    from Larry Wall and his community.
+    language. This is the original implementation of the Perl 5
+    interpreter from Larry Wall and his community.
 
 %track
     prog perl = {
