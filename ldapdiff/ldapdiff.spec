@@ -32,11 +32,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
-Version:      1.3.0
-Release:      20070927
+Version:      1.3.1
+Release:      20071220
 
 #   list of sources
-Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tgz
+Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
