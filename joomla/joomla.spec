@@ -23,9 +23,9 @@
 ##
 
 #   package version
-%define       V_dist   1.5RC3
-%define       V_opkg   1.5rc3
-%define       V_subdir 5652/16455
+%define       V_dist   1.5RC4
+%define       V_opkg   1.5rc4
+%define       V_subdir 6223/19385
 
 #   package information
 Name:         joomla
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20071006
+Release:      20071220
 
 #   list of sources
 Source0:      http://joomlacode.org/gf/download/frsrelease/%{V_subdir}/Joomla-%{V_dist}.tar.gz
