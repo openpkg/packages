@@ -24,8 +24,8 @@
 
 #   package version
 %define       V_major  8
-%define       V_minor  4
-%define       V_level  16
+%define       V_minor  5
+%define       V_level  0
 
 #   package information
 Name:         tcl
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20070922
+Release:      20071220
 
 #   package options
 %option       with_x11  no
