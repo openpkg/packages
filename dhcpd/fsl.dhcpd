@@ -8,7 +8,43 @@ ident (dhcpd.*)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/dhcpd/dhcpd.log",
+            path="@l_prefix@/var/dhcpd/log/dhcpd.log",
+            perm=0644
+        )
+    }
+};
+
+ident (dhclient.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dhcpd/log/dhclient.log",
+            perm=0644
+        )
+    }
+};
+
+ident (dhrelay.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dhcpd/log/dhrelay.log",
+            perm=0644
+        )
+    }
+};
+
+ident (omshell.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dhcpd/log/omshell.log",
             perm=0644
         )
     }

@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
-Version:      3.1.0
-Release:      20071027
+Version:      4.0.0
+Release:      20071220
 
 #   package options
 %option       with_fsl  yes
@@ -43,7 +43,6 @@ Source0:      ftp://ftp.isc.org/isc/dhcp/dhcp-%{version}.tar.gz
 Source1:      dhcpd.conf
 Source2:      rc.dhcpd
 Source3:      fsl.dhcpd
-Patch0:       dhcpd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,51 +68,29 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n dhcp-%{version}
-    %patch -p0
-    %{l_shtool} subst \
-        -e 's;^\(MANCAT.*\)[a-zA-Z0-9\.\-\/]*;\1man;' \
-        Makefile.conf
-    %{l_shtool} subst \
-        -e 's;nroff;true;g' \
-        `find . -name "Makefile.dist" -print`
 
 %build
     #   configure program
-    ( echo 'CC           = %{l_cc}'
-      echo 'CFLAGS       = %{l_cflags -O}'
-%if "%{with_fsl}" == "yes"
-      echo 'LDFLAGS      = %{l_fsl_ldflags}'
-      echo 'LIBS         = %{l_fsl_ldflags} %{l_fsl_libs}'
-%endif
-      echo 'USERBINDIR   = %{l_prefix}/bin'
-      echo 'BINDIR       = %{l_prefix}/sbin'
-      echo 'CLIENTBINDIR = %{l_prefix}/sbin'
-      echo 'ADMMANDIR    = %{l_prefix}/man/man8'
-      echo 'ADMMANEXT    = .8'
-      echo 'FFMANDIR     = %{l_prefix}/man/man5'
-      echo 'FFMANEXT     = .5'
-      echo 'LIBMANDIR    = %{l_prefix}/man/man3'
-      echo 'LIBMANEXT    = .3'
-      echo 'USRMANDIR    = %{l_prefix}/man/man1'
-      echo 'USRMANEXT    = .1'
-      echo 'MANCAT       = man'
-      echo 'ETC          = %{l_prefix}/etc/dhcpd'
-      echo 'VARRUN       = %{l_prefix}/var/dhcpd'
-      echo 'VARDB        = %{l_prefix}/var/dhcpd'
-      echo 'LIBDIR       = %{l_prefix}/lib'
-      echo 'INCDIR       = %{l_prefix}/include/dhcpd'
-      echo 'INSTALL      = %{l_shtool} install -c'
-      echo 'MANINSTALL   = %{l_shtool} install -c'
-    ) >>site.conf
     %{l_shtool} subst \
-        -e 's; -Werror; ;' \
-        Makefile.conf
-    ./configure
-    %{l_shtool} subst \
-        -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_PID[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/dhcpd.pid";' \
-        -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_DB[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/dhcpd.leases";' \
+        -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_PID[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/run/dhcpd.pid";' \
+        -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_DB[^"]*\).*;\1 "%{l_prefix}/var/dhcpd/db/dhcpd.leases";' \
         -e 's;^[^#]*\(#define[^_]*_PATH_DHCPD_CONF[^"]*\).*;\1 "%{l_prefix}/etc/dhcpd/dhcpd.conf";' \
         includes/site.h
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags} -DNOMINUM" \
+    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
+    LIBS="%{l_fsl_libs}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --sysconfdir=%{l_prefix}/etc/dhcpd \
+        --localstatedir=%{l_prefix}/var/dhcpd \
+        --with-srv-lease-file=%{l_prefix}/var/dhcpd/db/dhcpd.leases \
+        --with-cli-lease-file=%{l_prefix}/var/dhcpd/db/dhclient.leases \
+        --with-srv-pid-file=%{l_prefix}/var/dhcpd/run/dhcpd.pid \
+        --with-cli-pid-file=%{l_prefix}/var/dhcpd/run/dhclient.pid \
+        --with-relay-pid-file=%{l_prefix}/var/dhcpd/run/dhrelay.pid
 
     #   build program
     %{l_make} %{l_mflags}
@@ -129,7 +106,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/dhcpd/dhcpd.conf
 
     #   post-adjust and strip down installation
-    chmod a-x $RPM_BUILD_ROOT%{l_prefix}/man/man*/*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dhclient-script
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/dhclient-script.8
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  2>/dev/null || true
@@ -147,16 +123,22 @@ AutoReqProv:  no
         %{SOURCE fsl.dhcpd} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
 
+    #   create run-time directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd/db \
+        $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/dhcpd/log
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/fsl.dhcpd' \
-        '%config %{l_prefix}/etc/dhcpd/dhcpd.conf'
+        '%config %{l_prefix}/etc/dhcpd/*'
 
 %files -f files
 
 %clean
-   rm -rf $RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then
@@ -177,7 +159,7 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} dhcpd stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/dhcpd/dhcpd.log* >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/dhcpd/dhcpd.leases~ >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/dhcpd/db/*  >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/dhcpd/run/* >/dev/null 2>&1 || true
     exit 0
 

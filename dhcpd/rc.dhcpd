@@ -15,8 +15,8 @@
     dhcpd_log_complevel="9"
 
 %common
-    dhcpd_pidfile="@l_prefix@/var/dhcpd/dhcpd.pid"
-    dhcpd_leases="@l_prefix@/var/dhcpd/dhcpd.leases"
+    dhcpd_pidfile="@l_prefix@/var/dhcpd/run/dhcpd.pid"
+    dhcpd_leases="@l_prefix@/var/dhcpd/db/dhcpd.leases"
     dhcpd_signal () {
         [ -f $dhcpd_pidfile ] && kill -$1 `cat $dhcpd_pidfile`
     }
@@ -74,10 +74,18 @@
 
 %daily -u @l_susr@
     rcService dhcpd enable yes || exit 0
-    shtool rotate -f \
-        -n ${dhcpd_log_numfiles} -s ${dhcpd_log_minsize} -d \
-        -z ${dhcpd_log_complevel} -m 644 -o @l_susr@ -g @l_mgrp@ \
-        -P "${dhcpd_log_prolog}" \
-        -E "${dhcpd_log_epilog}; rc dhcpd restart" \
-        @l_prefix@/var/dhcpd/dhcpd.log
+    rcTmp -i
+    hintfile=`rcTmp -f -n hint`
+    for tool in dhcpd dhclient dhrelay omshell; do
+        shtool rotate -f \
+            -n $dhcpd_log_numfiles -s $dhcpd_log_minsize -d \
+            -z $dhcpd_log_complevel -m 644 -o @l_susr@ -g @l_mgrp@ \
+            -P "$dhcpd_log_prolog" \
+            -E "$dhcpd_log_epilog; echo 1 >$hintfile" \
+            @l_prefix@/var/dhcpd/log/$tool.log
+    done
+    if [ -s $hintfile ]; then
+        rc dhcpd restart
+    fi
+    rcTmp -k
 
