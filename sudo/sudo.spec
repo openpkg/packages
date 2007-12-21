@@ -33,7 +33,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.6.9p10
-Release:      20071220
+Release:      20071221
 
 #   package options
 %option       with_fsl    yes
@@ -138,6 +138,8 @@ AutoReqProv:  no
         --with-ignore-dot \
 %if "%{with_pam}" == "yes"
         --with-pam \
+%else
+        --without-pam \
 %endif
 %if "%{with_skey}" == "yes" || "%{with_opie}" == "yes"
         --with-long-otp-prompt \
