@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20071209
+Release:      20071221
 
 #   package options
 %option       with_suhosin              no
@@ -546,8 +546,17 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE apache-php.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
+    #   create session storage directory
+%if "%{with_mm}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache-php.session
+%endif
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+%if "%{with_mm}" == "yes"
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache-php.session' \
+%endif
         '%config %{l_prefix}/etc/apache/apache-php.ini' \
         '%config %{l_prefix}/etc/apache/apache.d/apache-php.conf'
 
