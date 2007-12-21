@@ -91,7 +91,7 @@
 %define       V_sub_install              0.924
 %define       V_sub_exporter             0.978
 %define       V_class_base               0.03
-%define       V_self                     0.14
+%define       V_self                     0.15
 
 #   package information
 Name:         perl-util
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071220
+Release:      20071221
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
