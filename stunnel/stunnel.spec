@@ -33,7 +33,7 @@ Class:        BASE
 Group:        SSL
 License:      GPL
 Version:      4.21
-Release:      20071028
+Release:      20071221
 
 #   package options
 %option       with_fsl  yes
@@ -78,7 +78,7 @@ AutoReqProv:  no
     prog stunnel = {
         version   = %{version}
         url       = ftp://stunnel.mirt.net/stunnel/
-        regex     = stunnel-(__VER__)\.tar\.gz
+        regex     = stunnel-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 
 %prep
