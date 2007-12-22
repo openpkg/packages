@@ -37,7 +37,10 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20070312
+Release:      20071222
+
+#   package options
+%option       with_old   no
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_new}.tar.gz
@@ -93,6 +96,7 @@ Conflicts:    yacc
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
+%if "%{with_old}" == "yes"
     ( cd bison-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -102,9 +106,11 @@ Conflicts:    yacc
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
+%if "%{with_old}" == "yes"
     ( cd bison-%{V_old}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv $RPM_BUILD_ROOT%{l_prefix}/bin/bison \
@@ -112,6 +118,7 @@ Conflicts:    yacc
       mv $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison.1 \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1/bison-old.1
     ) || exit $?
+%endif
     ( cd bison-%{V_new}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
