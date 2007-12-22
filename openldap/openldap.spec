@@ -107,6 +107,8 @@ AutoReqProv:  no
         configure
 
 %build
+    cp /dev/null config.cache
+
     #   configuration: standard build flags
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
@@ -155,6 +157,9 @@ AutoReqProv:  no
     LDFLAGS="$LDFLAGS `%{l_prefix}/bin/pth-config --ldflags`"
     LIBS="`%{l_prefix}/bin/pth-config --libs` $LIBS"
     ARGS="$ARGS --with-threads=pth"
+    ( echo "ac_cv_header_sys_devpoll_h=no"
+      echo "ac_cv_header_sys_epoll_h=no"
+    ) >>config.cache
 %else
 %if "%{with_pthreads}" == "yes"
     ARGS="$ARGS --with-threads=posix"
@@ -172,7 +177,7 @@ AutoReqProv:  no
     #   configuration: optional SASL support
 %if "%{with_sasl}" == "yes"
     ( echo "ac_cv_lib_sasl2_sasl_client_init=yes"
-    ) >config.cache
+    ) >>config.cache
     CPPFLAGS="%{l_cppflags sasl} $CPPFLAGS"
     ARGS="$ARGS --with-cyrus-sasl --enable-spasswd"
 %else
