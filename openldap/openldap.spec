@@ -33,7 +33,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.4.7
-Release:      20071214
+Release:      20071222
 
 #   package options
 %option       with_server   yes
@@ -58,8 +58,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  readline, openssl, db >= 4.5
-PreReq:       readline, openssl, db >= 4.5
+BuildPreReq:  openssl, db >= 4.5
+PreReq:       openssl, db >= 4.5
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -118,7 +118,6 @@ AutoReqProv:  no
     ARGS="$ARGS --libexecdir=%{l_prefix}/libexec/openldap"
     ARGS="$ARGS --localstatedir=%{l_prefix}/var/openldap"
     ARGS="$ARGS --enable-syslog"
-    ARGS="$ARGS --with-readline"
     ARGS="$ARGS --with-tls"
     ARGS="$ARGS --without-fetch"
     ARGS="$ARGS --disable-dynamic"
