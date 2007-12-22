@@ -87,7 +87,7 @@ AutoReqProv:  no
     OpenLDAP is an open source implementation of the Lightweight
     Directory Access Protocol (LDAP). The suite includes libraries
     implementing the LDAP protocol plus a stand-alone LDAP server
-    slapd(8) and a stand-alone LDAP replication server slurpd(8).
+    slapd(8).
 
 %track
     prog openldap = {
@@ -124,7 +124,6 @@ AutoReqProv:  no
     ARGS="$ARGS --disable-shared"
 %if "%{with_server}" == "yes"
     ARGS="$ARGS --enable-slapd"
-    ARGS="$ARGS --enable-slurpd"
     ARGS="$ARGS --disable-modules"
     ARGS="$ARGS --enable-local"
     ARGS="$ARGS --enable-ldbm"
@@ -142,7 +141,6 @@ AutoReqProv:  no
     ARGS="$ARGS --with-proxycache"
 %else
     ARGS="$ARGS --disable-slapd"
-    ARGS="$ARGS --disable-slurpd"
     ARGS="$ARGS --disable-modules"
 %endif
 
@@ -234,11 +232,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/openldap/openldap-data/DB_CONFIG
 %endif
 
-    #   post adjustment: enable and correct slurpd.pid (slapd.pid as a precaution, too)
+    #   post adjustment: enable and correct slapd.pid
 %if "%{with_server}" == "yes"
     %{l_shtool} subst \
         -e 's;^[ #]*\(pidfile \).*$;\1 %{l_prefix}/var/openldap/run/slapd.pid;' \
-        -e 's;^[ #]*\(replica-pidfile \).*$;\1 %{l_prefix}/var/openldap/run/slurpd.pid;' \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/slapd.conf
 %endif
 
@@ -288,7 +285,6 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/slapi-plugin.h
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man5/slap*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/slap*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/slurp*
 %endif
 
     #   determine installation files

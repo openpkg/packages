@@ -39,26 +39,3 @@ Index: servers/slapd/back-perl/config.c
  		snprintf( eval_str, EVAL_BUF_SIZE, "use %s;", argv[1] );
  		eval_pv( eval_str, 0 );
  
-Index: servers/slapd/slapd.conf
---- servers/slapd/slapd.conf.orig	2007-02-13 21:22:22 +0100
-+++ servers/slapd/slapd.conf	2007-11-03 11:57:26 +0100
-@@ -63,3 +63,19 @@
- directory	%LOCALSTATEDIR%/openldap-data
- # Indices to maintain
- index	objectClass	eq
-+
-+#######################################################################
-+# replication via slurpd(8)
-+#######################################################################
-+
-+# master server configuration
-+#replogfile      %LOCALSTATEDIR%/openldap-slurp
-+#replica-pidfile %LOCALSTATEDIR%/slurpd.pid
-+#replica         host=slave.example.com:389
-+#                binddn="cn=admin,dc=example,dc=org"
-+#                bindmethod=simple credentials=secret
-+
-+# slave server(s) configuration
-+#updatedn        "cn=admin,dc=example,dc=org"
-+#updateref       ldap://master.example.org
-+

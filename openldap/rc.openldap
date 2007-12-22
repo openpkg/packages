@@ -16,16 +16,8 @@
 %common
     openldap_slapd_cfgfile="@l_prefix@/etc/openldap/slapd.conf"
     openldap_slapd_pidfile="@l_prefix@/var/openldap/run/slapd.pid"
-    openldap_slurpd_pidfile="@l_prefix@/var/openldap/run/slurpd.pid"
     openldap_slapd_signal () {
         [ -f $openldap_slapd_pidfile ] && kill -$1 `cat $openldap_slapd_pidfile`
-    }
-    openldap_slurpd_signal () {
-        [ -f $openldap_slurpd_pidfile ] && kill -$1 `cat $openldap_slurpd_pidfile`
-    }
-    openldap_slurpd_needed () {
-        [ ".`grep '^replogfile' $openldap_slapd_cfgfile`" != . ] && return 0
-        return 1
     }
 
 %status -u @l_susr@ -o
@@ -33,8 +25,6 @@
     openldap_active="no"
     rcService openldap enable yes && \
         openldap_slapd_signal 0 && openldap_active="yes"
-    rcService openldap enable yes && openldap_slurpd_needed && \
-        openldap_slurpd_signal 0 && openldap_active="yes"
     echo "openldap_enable=\"$openldap_enable\""
     echo "openldap_usable=\"$openldap_usable\""
     echo "openldap_active=\"$openldap_active\""
@@ -50,17 +40,11 @@
         fi
         eval @l_prefix@/libexec/openldap/slapd $flags || exit $?
     fi
-    openldap_slurpd_needed || exit 0
-    openldap_slurpd_signal 0
-    if [ $? -ne 0 ]; then
-        @l_prefix@/libexec/openldap/slurpd || exit $?
-    fi
 
 %stop -p 700 -u @l_susr@
     rcService openldap enable yes || exit 0
     rcService openldap active no  && exit 0
     openldap_slapd_signal INT
-    openldap_slurpd_signal INT
     sleep 2
 
 %restart -u @l_susr@
