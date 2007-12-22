@@ -25,10 +25,10 @@
 #   package version
 %define       V_dist      1.4.6
 %define       V_opkg      1.4.6
-%define       V_cvs2svn   1.5.0
-%define       V_svn2cvs   20060127
-%define       V_book_html 20070110
-%define       V_book_pdf  20070110
+%define       V_cvs2svn   2.0.1
+%define       V_svn2cvs   20071222
+%define       V_book_html 20071222
+%define       V_book_pdf  20071222
 
 #   package information
 Name:         subversion
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20071221
+Release:      20071222
 
 #   package options
 %option       with_cvs2svn  no
