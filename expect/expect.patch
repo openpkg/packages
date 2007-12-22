@@ -1,0 +1,12 @@
+Index: tcl8.4.16/unix/configure
+--- tcl8.4.16/unix/configure.orig	2007-09-21 19:07:02 +0200
++++ tcl8.4.16/unix/configure	2007-12-22 10:09:33 +0100
+@@ -9150,7 +9150,7 @@
+ DBGX='${TCL_DBGX}'
+ eval "TCL_LIB_FILE=${TCL_LIB_FILE}"
+ 
+-TCL_LIBRARY='$(prefix)/lib/tcl$(VERSION)'
++TCL_LIBRARY='$(prefix)/lib/expect/tcl'
+ PRIVATE_INCLUDE_DIR='$(includedir)'
+ HTML_DIR='$(DISTDIR)/html'
+ 
