@@ -37,10 +37,11 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      %{V_here}
-Release:      20061204
+Release:      20071222
 
 #   list of sources
 Source0:      ftp://ftp.research.canon.com.au/pub/misc/c2man/c2man-%{V_real}.tar.gz
+Patch0:       c2man.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,13 +70,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c %{V_here}
+    %patch -p0
 
 %build
     ./Configure -d -e -s \
         -Dcc="%{l_cc}" \
         -Doptimize="%{l_cflags -O}" \
         -Dprefix=%{l_prefix} \
-        -Dlex="%{l_prefix}/bin/flex-old" \
+        -Dlex="%{l_prefix}/bin/flex" \
         -Dyacc="%{l_prefix}/bin/bison -y"
     %{l_make} %{l_mflags -O}
 
