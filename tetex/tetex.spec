@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20070207
+Release:      20071222
 
 #   package options
 %option       with_x11  no
@@ -176,6 +176,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
+    LEX="%{l_prefix}/bin/flex-old" \
     ./configure \
         --prefix=$RPM_BUILD_ROOT%{l_prefix} \
         --datadir=$RPM_BUILD_ROOT%{l_prefix}/share \
