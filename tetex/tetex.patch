@@ -50,3 +50,19 @@ Index: texk/dvipsk/texc.script
 +-e '/% begin code for uncompressed fonts only/,/end code for uncompressed fonts only/d' \
 +>$2
 
+Index: texk/web2c/omegafonts/pl.l
+--- texk/web2c/omegafonts/pl.l.orig	2003-05-06 10:30:52 +0200
++++ texk/web2c/omegafonts/pl.l	2007-12-22 12:11:05 +0100
+@@ -63,12 +63,6 @@
+ 
+ %}
+ 
+-/* For Solaris's lex, to increase tables sizes --RP */
+-/* Space before number keeps ancient flex happy. */
+-%e 4000
+-%p 7000
+-%n 1000
+-
+ ws		[ \t]+
+ hexnumber       H{ws}[A-F0-9]+
+ octnumber       O{ws}[0-7]+
