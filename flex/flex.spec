@@ -38,7 +38,10 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20071213
+Release:      20071222
+
+#   package options
+%option       with_old     no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/flex/flex-%{V_new}.tar.gz
@@ -105,6 +108,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   configure and build Flex (old version)
+%if "%{with_old}" == "yes"
     ( cd flex-%{V_old_maj}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
@@ -112,11 +116,13 @@ AutoReqProv:  no
           --prefix=$RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags}
     ) || exit $?
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
 
     #   install Flex (old version)
+%if "%{with_old}" == "yes"
     ( cd flex-%{V_old_maj}
       %{l_make} %{l_mflags} install
       rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/flex++
@@ -129,6 +135,7 @@ AutoReqProv:  no
       mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex.1 \
           $RPM_BUILD_ROOT%{l_prefix}/man/man1/flex-old.1
     ) || exit $?
+%endif
 
     #   install Flex (new version)
     ( cd flex-%{V_new}
