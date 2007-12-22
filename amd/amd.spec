@@ -33,7 +33,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.1.5
-Release:      20061013
+Release:      20071222
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
@@ -44,7 +44,7 @@ Patch0:       amd.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex >= 2.5.31-20041031
+BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex
 PreReq:       OpenPKG, openpkg >= 20060823, perl
 AutoReq:      no
 AutoReqProv:  no
@@ -97,7 +97,7 @@ AutoReqProv:  no
     MAKEINFO=true \
     AMTAR=true \
     CC="%{l_cc}" \
-    LEX=flex-old \
+    LEX="flex" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
     ./configure \
