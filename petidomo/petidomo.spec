@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.0b6
-Release:      20071027
+Release:      20071222
 
 #   package options
 %option       with_fsl  yes
@@ -85,7 +85,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
     LIBS="%{l_fsl_libs}" \
-    LEX="flex-old" \
+    LEX="flex" \
+    YACC="bison -y" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/petidomo
