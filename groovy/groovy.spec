@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-style
-Version:      1.5.0
-Release:      20071210
+Version:      1.5.1
+Release:      20071222
 
 #   list of sources
 Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{version}.zip
