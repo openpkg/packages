@@ -32,7 +32,7 @@
 %define       V_apache_htpasswd          1.8
 %define       V_apache_proxyrewrite      0.17
 %define       V_apache_ssi               2.19
-%define       V_apache_session           1.84
+%define       V_apache_session           1.85
 %define       V_apache_session_lazy      0.05
 %define       V_apache_session_sqlite    0.21
 %define       V_apache_session_sharedmem 0.6
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071219
+Release:      20071222
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Apache/Apache-AuthCookie-%{V_apache_authcookie}.tar.gz
