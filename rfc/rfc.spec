@@ -24,7 +24,7 @@
 
 #   package versions
 %define       V_rfctool   3.2.3
-%define       V_rfcindex  20071203
+%define       V_rfcindex  20071222
 %define       V_services  20041012
 
 #   package information
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Searching
 License:      PD
 Version:      %{V_rfctool}
-Release:      20071203
+Release:      20071222
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{V_rfctool}.tar.gz
