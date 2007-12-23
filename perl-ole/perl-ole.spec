@@ -35,6 +35,7 @@
 %define       V_spreadsheet_basicread          1.10
 %define       V_spreadsheet_convertaa          0.05
 %define       V_spreadsheet_perl               0.08
+%define       V_spreadsheet_engine             0.05
 
 #   package information
 Name:         perl-ole
@@ -47,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20071219
+Release:      20071223
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -61,6 +62,7 @@ Source7:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Pars
 Source8:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-BasicRead-%{V_spreadsheet_basicread}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-ConvertAA-%{V_spreadsheet_convertaa}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Perl-%{V_spreadsheet_perl}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/Spreadsheet/Spreadsheet-Engine-%{V_spreadsheet_engine}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -85,6 +87,7 @@ AutoReqProv:  no
     - Spreadsheet::BasicRead (%{V_spreadsheet_basicread})
     - Spreadsheet::ConvertAA (%{V_spreadsheet_convertaa})
     - Spreadsheet::Perl (%{V_spreadsheet_perl})
+    - Spreadsheet::Engine (%{V_spreadsheet_engine})
 
 %track
     prog perl-ole:OLE-Storage = {
@@ -142,6 +145,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
         regex     = Spreadsheet-Perl-(__VER__)\.tar\.gz
     }
+    prog perl-ole:Spreadsheet-Engine = {
+        version   = %{V_spreadsheet_engine}
+        url       = http://www.cpan.org/modules/by-module/Spreadsheet/
+        regex     = Spreadsheet-Engine-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -155,6 +163,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
 
 %build
 
@@ -172,6 +181,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
