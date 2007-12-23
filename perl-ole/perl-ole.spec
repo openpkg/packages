@@ -35,7 +35,7 @@
 %define       V_spreadsheet_basicread          1.10
 %define       V_spreadsheet_convertaa          0.05
 %define       V_spreadsheet_perl               0.08
-%define       V_spreadsheet_engine             0.05
+%define       V_spreadsheet_engine             0.06
 
 #   package information
 Name:         perl-ole
