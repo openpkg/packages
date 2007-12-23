@@ -24,12 +24,12 @@
 
 #   package version
 %define       V_major 2.3
-%define       V_minor 2
+%define       V_minor 3
 %define       V_perl  2.010709
 
 #   package information
 Name:         pari
-Summary:      GP/PARI number-theory library
+Summary:      GP/PARI Number-Theory Library
 URL:          http://pari.math.u-bordeaux.fr/
 Vendor:       Henri Cohen et al.
 Packager:     OpenPKG Foundation e.V.
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070328
+Release:      20071223
 
 #   package options
 %option       with_perl  no
