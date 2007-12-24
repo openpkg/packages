@@ -1,12 +1,13 @@
 Index: configure
---- configure.orig	2006-09-14 00:41:37 +0200
-+++ configure	2006-09-14 10:33:40 +0200
-@@ -4555,9 +4555,9 @@
+--- configure.orig	2007-12-24 10:40:46 +0100
++++ configure	2007-12-24 18:51:31 +0100
+@@ -5838,10 +5838,10 @@
  
  
  if test "$prefix" = "NONE"; then
 -	GLE_INSTALL_DATA=/usr/share/gle/$GLE_VERSION
 +	GLE_INSTALL_DATA=/usr/share/gle
+ 	prefix="/usr"
  else
 -	GLE_INSTALL_DATA=$prefix/share/gle/$GLE_VERSION
 +	GLE_INSTALL_DATA=$prefix/share/gle
