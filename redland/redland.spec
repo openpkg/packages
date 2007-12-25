@@ -25,7 +25,7 @@
 #   package version
 %define       V_raptor           1.4.16
 %define       V_rasqal           0.9.15
-%define       V_redland          1.0.6
+%define       V_redland          1.0.7
 
 #   package information
 Name:         redland
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XML
 License:      LGPL/GPL
 Version:      %{V_redland}
-Release:      20071118
+Release:      20071225
 
 #   list of sources
 Source0:      http://download.librdf.org/source/raptor-%{V_raptor}.tar.gz
@@ -94,6 +94,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --datarootdir=%{l_prefix} \
           --includedir=%{l_prefix}/include/redland \
           --with-xml2-config=%{l_prefix}/bin/xml2-config \
@@ -110,6 +111,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --includedir=%{l_prefix}/include/redland \
           --enable-pcre \
           --with-pcre-config=%{l_prefix}/bin/pcre-config \
@@ -136,6 +138,7 @@ AutoReqProv:  no
       RASQAL_CONFIG="`pwd`/../rasqal-%{V_rasqal}/src/rasqal-config" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --includedir=%{l_prefix}/include/redland \
           --enable-release \
           --disable-assertions \
@@ -163,6 +166,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
