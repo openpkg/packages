@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20071223
+Release:      20071226
 
 #   package options
 %option       with_perl   no
@@ -117,6 +117,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-liconv" \
+    CONFIG_SHELL="%{l_bash}" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
