@@ -39,7 +39,7 @@
 #   o any cc(1)
 
 #   the package version/release
-%define       V_openpkg  20071222
+%define       V_openpkg  20071227
 
 #   the used software versions
 %define       V_rpm      4.2.1
@@ -1886,51 +1886,7 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/4.* )
-                if [ ! -f /etc/rc.d/${name}.sh ]; then
-                    #   make sure /etc/rc.d exists
-                    if [ ! -d /etc/rc.d ]; then
-                        mkdir /etc/rc.d
-                    fi
-                    #   make sure /etc/rc.d is activated
-                    ( . /etc/defaults/rc.conf
-                      . /etc/rc.conf
-                      found=0
-                      for p in ${local_startup-x}; do
-                          if [ ".$p" = "./etc/rc.d" ]; then
-                              found=1
-                              break
-                          fi
-                      done
-                      if [ ".$found" = .0 ]; then
-                        cp -p /etc/rc.conf /etc/rc.conf.bak
-                        ( grep -v local_startup /etc/rc.conf.bak
-                          echo "local_startup=\"/etc/rc.d $local_startup\""
-                        ) >/etc/rc.conf
-                        rm -f /etc/rc.conf.bak >/dev/null 2>&1
-                      fi
-                    ) || exit $?
-                    #   install transfer script
-                    rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
-                    ( echo "#!/bin/sh"
-                      echo "##"
-                      echo "##  ${name}.sh -- startup/shutdown transfer script for OpenPKG ${prefix} hierarchy"
-                      echo "##"
-                      echo ""
-                      echo "[ ! -f ${prefix}/etc/rc ] && exit 0"
-                      echo "case \$1 in"
-                      echo "    start ) exec ${prefix}/etc/rc all start ;;"
-                      echo "    stop  ) exec ${prefix}/etc/rc all stop  ;;"
-                      echo "esac"
-                    ) >/etc/rc.d/${name}.sh
-                    chmod 755 /etc/rc.d/${name}.sh
-                fi
-                ;;
             FreeBSD/* )
-                if [ -f /etc/rc.d/${name}.sh ]; then
-                    #   remove old transfer script (for upgrading from FreeBSD 4 only)
-                    rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
-                fi
                 if [ ! -f /etc/rc.d/openpkg-${name} ]; then
                     #   install transfer script
                     rm -f /etc/rc.d/openpkg-${name} >/dev/null 2>&1
@@ -2700,9 +2656,6 @@ Provides:     OpenPKG
         echo "openpkg:WARNING: (would require root-privileges)" 1>&2
     else
         case "$plid" in
-            FreeBSD/4.* )
-                rm -f /etc/rc.d/${name}.sh >/dev/null 2>&1
-                ;;
             FreeBSD/* )
                 rm -f /etc/rc.d/openpkg-${name} >/dev/null 2>&1
                 ;;
