@@ -31,9 +31,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
-License:      GPL
+License:      MIT
 Version:      1.0.4
-Release:      20070507
+Release:      20071227
 
 #   list of sources
 Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
