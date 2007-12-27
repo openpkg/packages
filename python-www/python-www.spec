@@ -26,6 +26,7 @@
 %define       V_python        2.5
 %define       V_webpy         0.22
 %define       V_cheetah       2.0.1
+%define       V_genshi        0.4.4
 
 #   package information
 Name:         python-www
@@ -38,11 +39,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20071117
+Release:      20071227
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/cheetahtemplate/Cheetah-%{V_cheetah}.tar.gz
+Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,10 +68,16 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/cheetahtemplate/
         regex     = Cheetah-(__VER__)\.tar\.gz
     }
+    prog python-www:genshi = {
+        version   = %{V_genshi}
+        url       = http://genshi.edgewall.org/wiki/Download
+        regex     = Genshi-(__VER__)\.tar\.bz2
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
 
 %build
 
@@ -83,6 +91,13 @@ AutoReqProv:  no
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd Cheetah-%{V_cheetah}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd Genshi-%{V_genshi}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
           setup.py install \
