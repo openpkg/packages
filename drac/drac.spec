@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.12
-Release:      20071027
+Release:      20071227
 
 #   package options
 %option       with_fsl     yes
@@ -86,6 +86,11 @@ AutoReqProv:  no
     ldflags="%{l_ldflags} -ldb"
     ldflags_tst="-L. -ldrac"
     case "%{l_platform -t}" in
+        *-sunos5.10* )
+            cppflags="$cppflags -DTI_RPC -DFCNTL_LOCK -DSYSINFO"
+            ldflags="$ldflags -lnsl -lrt"
+            ldflags_tst="$ldflags_tst -lnsl -lsocket"
+            ;;
         *-sunos5.[6-9]* )
             cppflags="$cppflags -DTI_RPC -DFCNTL_LOCK -DSYSINFO"
             ldflags="$ldflags -lnsl"
