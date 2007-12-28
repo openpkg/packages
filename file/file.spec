@@ -23,7 +23,7 @@
 ##
 
 #   package version
-%define       V_api_c   4.21
+%define       V_api_c   4.22
 %define       V_api_pl  0.85
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Filesystem
 License:      BSD
 Version:      %{V_api_c}
-Release:      20070829
+Release:      20071228
 
 #   package options
 %option       with_perl  no
@@ -93,6 +93,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags}
