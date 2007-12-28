@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
 Version:      1.8.2
-Release:      20071027
+Release:      20071228
 
 #   package options
 %option       with_fsl  yes
