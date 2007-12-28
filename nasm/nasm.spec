@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        Compiler
 License:      LGPL
 Version:      2.00
-Release:      20071130
+Release:      20071228
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog nasm = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/nasm/
-        regex     = nasm-(__VER__)\.tar\.bz2
+        regex     = nasm-(\d+\.\d+)\.tar\.bz2
     }
 
 %prep
