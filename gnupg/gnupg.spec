@@ -82,6 +82,9 @@ AutoReqProv:  no
     %setup -q -n gnupg-%{version}
     %patch -p0
     chmod a+rx scripts/install-sh
+    %{l_shtool} subst \
+        -e 's;PRINTABLE_OS_NAME;"%{l_openpkg_release}";g' \
+        g10/armor.c
 
 %build
     #   configure program
