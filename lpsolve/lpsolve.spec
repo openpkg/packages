@@ -24,7 +24,7 @@
 
 #   package version
 %define       V_major 5.5
-%define       V_minor 0.10
+%define       V_minor 0.11
 
 #   package information
 Name:         lpsolve
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20070115
+Release:      20071228
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz
