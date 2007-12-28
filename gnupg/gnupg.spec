@@ -33,7 +33,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.0.8
-Release:      20071221
+Release:      20071228
 
 #   package options
 %option       with_curl  yes
@@ -64,12 +64,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-     GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and
-     creating digital signatures. GnuPG has advanced key management
-     capabilities and is compliant with the proposed OpenPGP Internet
-     standard described in RFC2440. Since GnuPG doesn't use any patented
-     algorithm, it is not compatible with any version of PGP2 (PGP2.x
-     uses only IDEA, patented worldwide).
+    GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and
+    creating digital signatures. GnuPG has advanced key management
+    capabilities and is compliant with the proposed OpenPGP Internet
+    standard described in RFC2440. Since GnuPG doesn't use any patented
+    algorithm, it is not compatible with any version of PGP2 (PGP2.x
+    uses only IDEA, patented worldwide).
 
 %track
     prog gnupg = {
