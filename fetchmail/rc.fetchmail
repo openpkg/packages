@@ -19,7 +19,7 @@
     fetchmail_logfile="@l_prefix@/var/fetchmail/fetchmail.log"
     fetchmail_pidfile="@l_prefix@/var/fetchmail/fetchmail.pid"
     fetchmail_signal () {
-        [ -f $fetchmail_pidfile ] && kill -$1 `cat $fetchmail_pidfile`
+        [ -f $fetchmail_pidfile ] && kill -$1 `head -1 $fetchmail_pidfile`
     }
     fetchmail_reconfigure () {
         umask 077
