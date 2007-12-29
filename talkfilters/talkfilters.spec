@@ -32,8 +32,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Writing
 License:      GPL
-Version:      2.3.7
-Release:      20061028
+Version:      2.3.8
+Release:      20071229
 
 #   list of sources
 Source0:      http://www.hyperrealm.com/talkfilters/talkfilters-%{version}.tar.gz
