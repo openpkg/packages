@@ -32,14 +32,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.2.2
-Release:      20071027
+Version:      2.2.3
+Release:      20071229
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.iu.hio.no/pub/cfengine/cfengine-%{version}.tar.gz
+Source0:      http://www.cfengine.org/downloads/cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
 Patch0:       cfengine.patch
@@ -71,7 +71,7 @@ AutoReqProv:  no
 %track
     prog cfengine = {
         version   = %{version}
-        url       = ftp://ftp.iu.hio.no/pub/cfengine/
+        url       = http://www.cfengine.org/downloads/
         regex     = \bcfengine-(\d+.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
