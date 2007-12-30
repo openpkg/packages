@@ -1,20 +1,22 @@
 Index: lib/Makefile.inc.in
---- lib/Makefile.inc.in.orig	2007-05-11 04:51:24 +0200
-+++ lib/Makefile.inc.in	2007-05-15 07:54:37 +0200
-@@ -24,30 +24,12 @@
+--- lib/Makefile.inc.in.orig	2007-12-29 19:49:57 +0100
++++ lib/Makefile.inc.in	2007-12-30 12:45:20 +0100
+@@ -24,32 +24,14 @@
  # Libraries.  librxar is created such that it's possible to run xar without
  # first installing libxar.
  
++LIBRXAR_SNAME := librxar.a
++LIBRXAR_LNAME := librxar.a.1
+ LIBXAR_LANAME := libxar.la
+ LIBXAR_ANAME := libxar.a
 -ifeq (elf, @abi@)
 -LIBRXAR_SNAME := librxar.so.@LIB_REV@
 -LIBRXAR_LNAME := librxar.so
-+LIBRXAR_SNAME := librxar.a
-+LIBRXAR_LNAME := librxar.a.1
++LIBXAR_SNAME := libxar.a
++LIBXAR_LNAME := libxar.a.1
  LIBRXAR_L := @objroot@lib/$(LIBRXAR_LNAME)
 -LIBXAR_SNAME := libxar.so.@LIB_REV@
 -LIBXAR_LNAME := libxar.so
-+LIBXAR_SNAME := libxar.a
-+LIBXAR_LNAME := libxar.a.1
  LIBXAR_L := @objroot@lib/$(LIBXAR_LNAME)
 -endif
 -ifeq (macho, @abi@)
@@ -33,10 +35,10 @@ Index: lib/Makefile.inc.in
 -LIBXAR_LNAME :=
 -LIBXAR_L :=
 -endif
+ LIBXAR_LA := @objroot@lib/$(LIBXAR_LANAME)
+ LIBXAR_A := @objroot@lib/$(LIBXAR_ANAME)
  LIBRXAR_S := @objroot@lib/$(LIBRXAR_SNAME)
- LIBXAR_S := @objroot@lib/$(LIBXAR_SNAME)
- 
-@@ -104,15 +86,7 @@
+@@ -133,15 +115,7 @@
  # installing libxar.
  $(LIBRXAR_S) : $(LIBXAR_SRCS:@srcroot@%.c=@objroot@%.o)
  	@mkdir -p $(@D)
@@ -53,7 +55,7 @@ Index: lib/Makefile.inc.in
  ifneq ($(words "" $(LIBRXAR_L)), 1)
  	rm -f $(LIBRXAR_L)
  	ln -s $(LIBRXAR_SNAME) $(LIBRXAR_L)
-@@ -120,15 +94,7 @@
+@@ -149,15 +123,7 @@
  
  $(LIBXAR_S) : $(LIBXAR_SRCS:@srcroot@%.c=@objroot@%.o)
  	@mkdir -p $(@D)
