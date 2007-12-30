@@ -33,7 +33,7 @@ Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      1.21.2
-Release:      20071229
+Release:      20071230
 
 #   package options
 %option       with_kerberos no
@@ -81,7 +81,7 @@ AutoReqProv:  no
     prog rsyslog = {
         version   = %{version}
         url       = http://download.rsyslog.com/rsyslog/
-        regex     = rsyslog-(__VER__)\.tar\.gz
+        regex     = rsyslog-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
