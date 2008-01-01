@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2007j
+Version:      2007k
 Release:      20080101
 
 #   list of sources
