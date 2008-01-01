@@ -1,7 +1,6 @@
 ##
 ##  sav.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -38,7 +37,7 @@ Class:        EVAL
 Group:        AntiVirus
 License:      Commercial/Free-Trial
 Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
-Release:      20071004
+Release:      20080101
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z

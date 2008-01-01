@@ -1,7 +1,6 @@
 ##
 ##  libarchive.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -33,7 +32,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT-style
 Version:      2.4.11
-Release:      20071231
+Release:      20080101
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/libarchive-%{version}.tar.gz

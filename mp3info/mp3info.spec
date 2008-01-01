@@ -1,7 +1,6 @@
 ##
 ##  mp3info.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -33,7 +32,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      0.8.5a
-Release:      20061115
+Release:      20080101
 
 #   list of sources
 Source0:      ftp://ftp.ibiblio.org/pub/linux/apps/sound/mp3-utils/mp3info/mp3info-%{version}.tgz

@@ -1,7 +1,6 @@
 ##
 ##  xv.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -37,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      XV
 Version:      %{V_base}.%{V_patches}
-Release:      20071021
+Release:      20080101
 
 #   list of sources
 Source0:      ftp://ftp.cis.upenn.edu/pub/xv/xv-%{V_base}.tar.gz

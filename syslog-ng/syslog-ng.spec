@@ -1,7 +1,6 @@
 ##
 ##  syslog-ng.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -41,7 +40,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20071201
+Release:      20080101
 
 #   list of sources
 Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz

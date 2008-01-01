@@ -1,7 +1,6 @@
 ##
 ##  axkit.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -61,7 +60,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_axkit}
-Release:      20070626
+Release:      20080101
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/axkit/AxKit-%{V_axkit}.tar.gz

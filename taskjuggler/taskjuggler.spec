@@ -1,7 +1,6 @@
 ##
 ##  taskjuggler.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -33,7 +32,7 @@ Class:        EVAL
 Group:        Calendar
 License:      GPL
 Version:      2.1.1
-Release:      20071008
+Release:      20080101
 
 #   list of sources
 Source0:      http://www.taskjuggler.org/download/taskjuggler-%{version}.tar.bz2

@@ -1,7 +1,6 @@
 ##
 ##  zope-plone.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2007 OpenPKG Foundation e.V. <http://openpkg.net/>
-##  Copyright (c) 2000-2007 Ralf S. Engelschall <http://engelschall.com/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -37,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      Zope Public License
 Version:      %{V_major}
-Release:      20071009
+Release:      20080101
 
 #   list of sources
 Source0:      http://plone.googlecode.com/files/Plone-%{V_major}-%{V_minor}.tar.gz
