@@ -1,6 +1,6 @@
 Index: Net-Packet-3.25/Makefile.PL
 --- Net-Packet-3.25/Makefile.PL.orig	2006-12-16 16:26:26 +0100
-+++ Net-Packet-3.25/Makefile.PL	2006-12-17 10:23:45 +0100
++++ Net-Packet-3.25/Makefile.PL	2008-01-01 22:05:18 +0100
 @@ -14,7 +14,6 @@
        Net::Libdnet  => 0,
        Time::HiRes   => 0,
@@ -11,7 +11,7 @@ Index: Net-Packet-3.25/Makefile.PL
     ABSTRACT_FROM => 'lib/Net/Packet.pm',
 Index: Net-Patricia-1.014/libpatricia/patricia.c
 --- Net-Patricia-1.014/libpatricia/patricia.c.orig	2005-12-07 21:55:39 +0100
-+++ Net-Patricia-1.014/libpatricia/patricia.c	2006-12-17 10:23:09 +0100
++++ Net-Patricia-1.014/libpatricia/patricia.c	2008-01-01 22:05:18 +0100
 @@ -38,24 +38,24 @@
  /* prefix_tochar
   * convert prefix information to bytes
@@ -121,7 +121,7 @@ Index: Net-Patricia-1.014/libpatricia/patricia.c
      assert (patricia);
 Index: Net-Patricia-1.014/libpatricia/patricia.h
 --- Net-Patricia-1.014/libpatricia/patricia.h.orig	2005-12-07 21:54:52 +0100
-+++ Net-Patricia-1.014/libpatricia/patricia.h	2006-12-17 10:23:09 +0100
++++ Net-Patricia-1.014/libpatricia/patricia.h	2008-01-01 22:05:18 +0100
 @@ -15,10 +15,10 @@
  #ifndef _PATRICIA_H
  #define _PATRICIA_H
@@ -173,22 +173,22 @@ Index: Net-Patricia-1.014/libpatricia/patricia.h
     int num_active_node;		/* for debug purpose */
  } patricia_tree_t;
  
-Index: Net-Pcap-0.15/Makefile.PL
---- Net-Pcap-0.15/Makefile.PL.orig	2006-08-30 18:38:04 +0200
-+++ Net-Pcap-0.15/Makefile.PL	2006-12-17 10:23:09 +0100
-@@ -22,7 +22,8 @@
- 
- } else {
-     $options{CCFLAGS} = '-Wall' if $Config{cc} eq 'gcc' and $] >= 5.006;
+Index: Net-Pcap-0.16/Makefile.PL
+--- Net-Pcap-0.16/Makefile.PL.orig	2007-12-24 00:06:15 +0100
++++ Net-Pcap-0.16/Makefile.PL	2008-01-01 22:08:20 +0100
+@@ -23,7 +23,8 @@
+ }
+ else {
+     $options{CCFLAGS} = '-Wall -Wwrite-strings' if $Config{ccname} eq 'gcc' and $] >= 5.006;
 -    $options{LIBS}    = '-lpcap';
-+    $options{INC}     = '-I/openpkg-dev/include';
-+    $options{LIBS}    = '-L/openpkg-dev/lib -lpcap';
++    $options{INC}     = '-I@l_prefix@/include';
++    $options{LIBS}    = '-L@l_prefix@/lib -lpcap';
  }
  
  for my $arg (@ARGV) {
-Index: Net-Pcap-0.15/Pcap.xs
---- Net-Pcap-0.15/Pcap.xs.orig	2006-03-14 20:58:53 +0100
-+++ Net-Pcap-0.15/Pcap.xs	2006-12-17 10:23:09 +0100
+Index: Net-Pcap-0.16/Pcap.xs
+--- Net-Pcap-0.16/Pcap.xs.orig	2008-01-01 05:22:22 +0100
++++ Net-Pcap-0.16/Pcap.xs	2008-01-01 22:05:18 +0100
 @@ -33,7 +33,7 @@
  #define NEED_sv_2pv_nolen 1
  #include "ppport.h"

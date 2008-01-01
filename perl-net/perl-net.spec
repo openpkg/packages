@@ -39,7 +39,7 @@
 %define       V_plrpc                 0.2020
 %define       V_net_imap_simple       1.14
 %define       V_net_bgp               0.09
-%define       V_net_pcap              0.15
+%define       V_net_pcap              0.16
 %define       V_net_radius            1.56
 %define       V_net_ip                1.25
 %define       V_class_gomor           1.01
