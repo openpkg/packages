@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_xterm        229
+%define       V_xterm        230
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.9
 
