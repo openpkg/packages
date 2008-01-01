@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.1
+Version:      1.2
 Release:      20080101
 
 #   list of sources
