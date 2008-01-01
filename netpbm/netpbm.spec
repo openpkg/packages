@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.26.47
+Version:      10.26.48
 Release:      20080101
 
 #   list of sources
