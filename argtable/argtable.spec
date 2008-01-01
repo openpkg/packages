@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2
-%define       V_minor 7
+%define       V_minor 8
 
 #   package information
 Name:         argtable
