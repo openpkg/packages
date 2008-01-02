@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20080101
+Release:      20080102
 
 #   package options
 %option       with_assert          no
