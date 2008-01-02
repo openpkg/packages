@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.7e
-%define       V_dist 4_7e
+%define       V_opkg 4.7f
+%define       V_dist 4.7f
 
 #   package information
 Name:         cproto
@@ -36,10 +36,11 @@ Class:        PLUS
 Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080102
 
 #   list of sources
 Source0:      ftp://invisible-island.net/cproto/cproto-%{V_dist}.tgz
+Patch0:       cproto.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n cproto-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
