@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      2.0.2
-Release:      20080101
+Release:      20080102
 
 #   list of sources
 Source0:      http://www.openinfo.co.uk/apache/extract_forwarded-%{version}.tar.gz
