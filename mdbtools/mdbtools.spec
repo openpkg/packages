@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Database
 License:      LGPL/GPL
 Version:      0.6pre1
-Release:      20080101
+Release:      20080102
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.gz
