@@ -1430,7 +1430,7 @@ case $usedl in
 #define HAVE_PERL_DYNALOADER 1
 _ACEOF
 
-        perl_dla=$perl_archlib/auto/DynaLoader/DynaLoader.a
+        perl_dla=
         ;;
     * )
         rc=no

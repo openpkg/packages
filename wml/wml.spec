@@ -32,7 +32,7 @@ Class:        BASE
 Group:        MacroProcessor
 License:      GPL
 Version:      2.0.11
-Release:      20080101
+Release:      20080102
 
 #   list of sources
 Source0:      ftp://thewml.org/distrib/wml-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       wml.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, perl, gcc, lynx
-PreReq:       OpenPKG, openpkg >= 20050615, perl
+BuildPreReq:  OpenPKG, openpkg >= 20050615, perl >= 5.10, gcc, lynx
+PreReq:       OpenPKG, openpkg >= 20050615, perl >= 5.10
 BuildPreReq:  png, zlib, ncurses
 PreReq:       png, zlib, ncurses
 AutoReq:      no
