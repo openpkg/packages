@@ -41,9 +41,9 @@ Index: Authen-Krb5-Easy-0.90/Makefile.PL
  chomp($krbincs);
  
  WriteMakefile(
-Index: Krb5-1.6/Makefile.PL
---- Krb5-1.6/Makefile.PL.orig	2006-06-11 18:37:01 +0200
-+++ Krb5-1.6/Makefile.PL	2007-01-20 15:56:08 +0100
+Index: Krb5-1.7/Makefile.PL
+--- Krb5-1.7/Makefile.PL.orig	2006-06-11 18:37:01 +0200
++++ Krb5-1.7/Makefile.PL	2007-01-20 15:56:08 +0100
 @@ -37,3 +37,4 @@
      'DEFINE'	=> '',
      'INC'	=> "-I${KRB5_INCDIR} $KRB5_EXTRAINCS"
