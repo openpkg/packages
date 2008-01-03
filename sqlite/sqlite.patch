@@ -71,18 +71,28 @@ Index: sqlite3.pc.in
 -Libs.private: -lpthread
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
-Index: Makefile.in
---- Makefile.in.orig    Thu Dec 13 19:17:42 2007
-+++ Makefile.in  Wed Jan  2 11:37:50 2008
-@@ -322,7 +322,7 @@
+Index: sqlite/Makefile.in
+--- Makefile.in	2007/12/13 18:20:46	1.191
++++ Makefile.in	2007/12/17 16:20:07	1.192
+@@ -317,17 +317,10 @@
+                 -rpath $(libdir)/sqlite \
+ 		-version-info "8:6:8"
+ 
+-testcli$(TEXE):	$(TOP)/src/shell.c libsqlite3.la sqlite3.h
++sqlite3$(TEXE):	$(TOP)/src/shell.c libsqlite3.la sqlite3.h
+ 	$(LTLINK) $(READLINE_FLAGS) $(LIBPTHREAD) \
  		-o $@ $(TOP)/src/shell.c libsqlite3.la \
  		$(LIBREADLINE) $(TLIBS)
- 
+-
 -sqlite3$(EXE):	$(TOP)/src/shell.c sqlite3.c sqlite3.h
-+sqlite3$(TEXE):	$(TOP)/src/shell.c sqlite3.c sqlite3.h
- 	$(LTLINK) $(READLINE_FLAGS) -o $@                          \
- 		-DSQLITE_MAX_SQL_LENGTH=1000000000                  \
- 		-USQLITE_THREADSAFE -DSQLITE_THREADSAFE=0           \
+-	$(LTLINK) $(READLINE_FLAGS) -o $@                          \
+-		-DSQLITE_MAX_SQL_LENGTH=1000000000                  \
+-		-USQLITE_THREADSAFE -DSQLITE_THREADSAFE=0           \
+-		$(TOP)/src/shell.c sqlite3.c                        \
+-		$(LIBREADLINE) $(TLIBS) $(THREADLIB)
+ 
+ # This target creates a directory named "tsrc" and fills it with
+ # copies of all of the C source code and header files needed to
 @@ -577,7 +577,7 @@
  	  -e 's,$$,\\n",' \
  	  $(TOP)/tool/spaceanal.tcl >spaceanal_tcl.h

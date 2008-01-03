@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20080102
+Release:      20080103
 
 #   package options
 %option       with_assert          no
@@ -59,7 +59,7 @@ Patch1:       sqlite.patch.odbc
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gawk, tcl
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gawk
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
