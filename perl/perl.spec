@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.10.0
-Release:      20080101
+Release:      20080103
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -162,6 +162,11 @@ AutoReqProv:  no
     #   resolve file conflicts (with perl-locale)
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/enc2xs \
           $RPM_BUILD_ROOT%{l_prefix}/bin/piconv
+
+    #   resolve file conflicts (with perl-module)
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/corelist \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/config_data \
+          $RPM_BUILD_ROOT%{l_prefix}/man/man1/config_data.1
 
     #   determine installed files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
