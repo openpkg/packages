@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.1
 %define       V_vs  71
-%define       V_pl  196
+%define       V_pl  201
 
 #   package information
 Name:         vim
@@ -249,6 +249,11 @@ Patch193:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.193
 Patch194:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.194
 Patch195:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.195
 Patch196:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.196
+Patch197:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.197
+Patch198:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.198
+Patch199:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.199
+Patch200:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.200
+Patch201:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.201
 
 #   build information
 Prefix:       %{l_prefix}
