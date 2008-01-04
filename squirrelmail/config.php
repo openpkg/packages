@@ -187,7 +187,7 @@ $use_imap_tls = false;
 $use_smtp_tls = false;
 $session_name = 'SQMSESSID';
 
-@include SM_PATH . 'config_local.php';
+@include 'config_local.php';
 
 /**
  * Make sure there are no characters after the PHP closing

@@ -71,3 +71,17 @@ diff -Nau share/squirrelmail/plugins/chg_sasl_passwd/setup.php.orig share/squirr
  
      /* Switch back to the SquirrelMail domain */
      textdomain('squirrelmail');
+Index: share/squirrelmail/plugins/check_quota/config.sample.php
+diff -uaN share/squirrelmail/plugins/check_quota/config.sample.php.orig share/squirrelmail/plugins/check_quota/config.sample.php     
+--- share/squirrelmail/plugins/check_quota/config.sample.php.orig       2008-01-03 06:39:34.000000000 +0100
++++ share/squirrelmail/plugins/check_quota/config.sample.php    2008-01-03 06:39:48.000000000 +0100
+@@ -25,7 +25,7 @@
+  * 0: UNIX / 1: IMAP / 2: cPanel
+ */
+ 
+-$settings['quota_type'] = 0;
++$settings['quota_type'] = 1;
+ 
+ 
+ /*
+

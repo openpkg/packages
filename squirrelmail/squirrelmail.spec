@@ -24,17 +24,17 @@
 #   package version
 %define       V_squirrelmail        1.4.13
 %define       V_locale              1.4.13-20071220
-%define       V_plugin_compat       2.0.7-1.0
+%define       V_plugin_compat       2.0.9-1.0
 %define       V_plugin_logger       1.4.0-1.0.6
 %define       V_plugin_addgraphics  2.3-1.0.3
 %define       V_plugin_avelsieve    1.9.7
 %define       V_plugin_saslpwd      1.4.1-1.4
-%define       V_plugin_checkquota   1.4-1.2.7
+%define       V_plugin_checkquota   2.2-1.4.0
 %define       V_plugin_foldersize   1.5-1.4.0
 %define       V_plugin_gnupg        2.0.1-1.4.2
 %define       V_plugin_ldif         1.4-1.2.x
 %define       V_plugin_update       0.7-1.4.2
-%define       V_plugin_userip       3.3-1.2.2
+%define       V_plugin_userip       3.3-re-1.2.2
 %define       V_plugin_smallcal     0.8-1.2.3
 %define       V_plugin_vkeyboard    0.9
 %define       V_plugin_username     2.3-1.0.0
@@ -50,10 +50,11 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_squirrelmail}
-Release:      20080101
+Release:      20080104
 
 #   package options
 %option       with_plugins  no
+%option       with_kolab    no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/squirrelmail/squirrelmail-%{V_squirrelmail}.tar.bz2
@@ -77,6 +78,9 @@ Source17:     defprefs.txt
 Source18:     opkg_large.png
 Source19:     opkg_small.png
 Source20:     rc.squirrelmail
+Source21:     squirrelmail.conf
+Source22:     config_local_kolab.php
+Source23:     index.php
 Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
@@ -154,7 +158,7 @@ AutoReqProv:  no
         disabled
         version   = %{V_plugin_foldersize}
         url       = http://www.squirrelmail.org/plugins_category.php?category_id=all
-        regex     = folder_sizes.(__VER__)\.tar\.gz
+        regex     = folder_sizes-(__VER__)\.tar\.gz
     }
     prog squirrelmail:gnupg = {
         comment   = "cs: untrackable due to CMS generated URLs"
@@ -298,11 +302,6 @@ AutoReqProv:  no
       #   create initial administrator list
       echo %{l_musr} >>$RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/admins
 
-      #   install main index file to view in client browser
-      %{l_shtool} install -c -m 644 \
-          index.php \
-          $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
-
       #   copy over most functional directories, a lot of stuff
       for dir in class doc functions include plugins src themes; do
           cp -rpf $dir $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
@@ -335,7 +334,7 @@ AutoReqProv:  no
             -e 's;\(\$sl_dateformat = \)"m/d/Y G:i:s";\1"d/m/Y G:i:s";' \
             squirrel_logger/setup.php
 %if "%{with_plugins}" == "yes"
-        cp -pf check_quota/config.php.sample check_quota/config.php
+        cp -pf check_quota/config.sample.php check_quota/config.php
         cp -pf chg_sasl_passwd/config.php.sample chg_sasl_passwd/config.php
         cp -pf show_user_and_ip/config.php.sample show_user_and_ip/config.php
         %{l_shtool} install -c -m 644 \
@@ -406,6 +405,23 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/plugins/calendar/*.php \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/src/*.php
 
+    #   integration into Apache under /webmail
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE squirrelmail.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE index.php} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
+
+    #   optional KOLAB configuration
+%if "%{with_kolab}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE config_local_kolab.php} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/config_local.php
+%endif
+
     #   determine package ingredients and tag config files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -417,7 +433,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/share/squirrelmail/plugins/avelsieve/config/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/check_quota/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/chg_sasl_passwd/config.php' \
-        '%config %{l_prefix}/share/squirrelmail/plugins/folder_sizes/folder_sizes_config.php' \
+        '%config %{l_prefix}/share/squirrelmail/plugins/folder_sizes/folder_sizes.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/gpg/gpg_local_prefs.txt' \
         '%config %{l_prefix}/share/squirrelmail/plugins/ldifimport/config.php' \
         '%config %{l_prefix}/share/squirrelmail/plugins/pupdate/config.php' \
