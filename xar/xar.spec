@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Archiver
 License:      BSD
 Version:      1.5.2
-Release:      20080101
+Release:      20080105
 
 #   list of sources
 Source0:      http://xar.googlecode.com/files/xar-%{version}.tar.gz
