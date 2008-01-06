@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      1.39
-Release:      20080105
+Version:      1.40
+Release:      20080106
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.src.tgz
@@ -41,7 +41,7 @@ Patch0:       asymptote.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130, tetex
 BuildPreReq:  gc, gsl, ncurses, readline
 PreReq:       gc, gsl, ncurses, readline
