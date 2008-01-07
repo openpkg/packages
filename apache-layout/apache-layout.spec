@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASF
-Version:      5.0
-Release:      20080101
+Version:      5.1
+Release:      20080107
 
 #   list of sources
 Source0:      http://download.tangent.org/mod_layout-%{version}.tar.gz
