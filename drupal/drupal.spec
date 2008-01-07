@@ -95,7 +95,7 @@
 %define       V_theme_boxgrey              1.1
 %define       V_theme_channelnine          1.1
 %define       V_theme_combustion           1.0
-%define       V_theme_contented7           1.0
+%define       V_theme_contented7           1.1
 %define       V_theme_danger4k             1.1
 %define       V_theme_dreamy               1.4
 %define       V_theme_fancy                1.0
@@ -134,7 +134,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080101
+Release:      20080107
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
