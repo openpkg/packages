@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      20071224
-Release:      20080101
+Version:      20080107
+Release:      20080107
 
 #   list of sources
 Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/mgp-snap/mgp-snap-%{version}.tar.gz
@@ -43,8 +43,10 @@ Patch0:       magicpoint.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, flex, bison, make, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, X11, perl, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  X11, zlib, giflib
+PreReq:       X11, zlib, giflib
 AutoReq:      no
 AutoReqProv:  no
 
