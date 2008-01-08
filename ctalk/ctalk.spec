@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_ctalk 0.0.32a
+%define       V_ctalk 0.0.33a
 %define       V_ctpp  1.0.27
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_ctalk}
-Release:      20080101
+Release:      20080108
 
 #   list of sources
 Source0:      http://www.ctalklang.org/files/ctalk-%{V_ctalk}.tar.gz
@@ -73,14 +73,17 @@ AutoReqProv:  no
     %setup -q -c
     %setup -q -T -D -a 1
     %patch -p0
-    cp ctpp-*/install-sh ctalk-*/install-sh
-    chmod a+x ctalk-*/install-sh
+    for dir in ctpp-* ctalk-*; do
+        ( echo "#!/bin/sh"
+          echo "%{l_shtool} install \${1+\"\$@\"}"
+        ) >$dir/install-sh
+        chmod a+x $dir/install-sh
+    done
 
 %build
     ( cd ctalk-*
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      INSTALL="%{l_shtool} install -c" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
@@ -91,7 +94,6 @@ AutoReqProv:  no
     ( cd ctpp-*
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      INSTALL="%{l_shtool} install -c" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
