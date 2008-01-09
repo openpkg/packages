@@ -36,10 +36,11 @@ Class:        PLUS
 Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080109
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
+Patch0:       libidl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n libIDL-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/libIDL-2\.0\([^.]\);/libIDL\1;g' \
         -e 's;libIDL-2\.la;libIDL2.la;g' \
