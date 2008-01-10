@@ -1,6 +1,6 @@
 Index: pcreposix.h
 --- pcreposix.h.orig	2007-08-01 11:06:39 +0200
-+++ pcreposix.h	2007-11-01 20:28:15 +0100
++++ pcreposix.h	2008-01-10 21:46:25 +0100
 @@ -129,6 +129,12 @@
  
  /* The functions */
