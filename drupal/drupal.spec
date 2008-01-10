@@ -83,7 +83,7 @@
 %define       V_theme_shinobi              1.3
 %define       V_theme_abac                 1.4
 %define       V_theme_aberdeen             1.7
-%define       V_theme_amadou               3.4
+%define       V_theme_amadou               3.5
 %define       V_theme_andreas09            1.0
 %define       V_theme_antiquemodern        1.2
 %define       V_theme_aquasoft             1.0
@@ -134,7 +134,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080109
+Release:      20080110
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
