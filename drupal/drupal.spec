@@ -90,12 +90,12 @@
 %define       V_theme_arcmateria           1.1
 %define       V_theme_aurora               1.2
 %define       V_theme_barlow               1.3
-%define       V_theme_barron               1.5
+%define       V_theme_barron               1.6
 %define       V_theme_bluebreeze           1.2
 %define       V_theme_boxgrey              1.1
 %define       V_theme_channelnine          1.1
 %define       V_theme_combustion           1.0
-%define       V_theme_contented7           1.2
+%define       V_theme_contented7           1.4
 %define       V_theme_danger4k             1.1
 %define       V_theme_dreamy               1.4
 %define       V_theme_fancy                1.0
