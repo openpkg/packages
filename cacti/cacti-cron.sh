@@ -3,6 +3,5 @@
 ##  cacti-cron.sh -- Cacti Cron Job
 ##
 
-server=`grep '^Listen' @l_prefix@/etc/cacti/cacti-apache.conf | head -1 | awk '{ print $2; }'`
-@l_prefix@/bin/wget -qO /dev/null http://$server/cacti/poller.php || true
+@l_prefix@/bin/php @l_prefix@/share/cacti/poller.php >/dev/null 2>&1 || true
 

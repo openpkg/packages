@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.7a
-Release:      20080101
+Release:      20080112
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -46,7 +46,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-PreReq:       rrdtool, mysql, snmp, perl, php, wget
+PreReq:       rrdtool, mysql, snmp, perl, php
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
@@ -103,6 +103,7 @@ AutoReqProv:  no
         cacti.sql
     %{l_shtool} subst \
         -e 's;docs/;../docs/;g' \
+        -e 's;"/bin";"%{l_prefix}/bin", "%{l_prefix}/sbin", "/bin";g' \
         install/index.php
     %{l_shtool} subst \
         -e 's;#!/usr/bin/php;#!%{l_prefix}/bin/php;' \
