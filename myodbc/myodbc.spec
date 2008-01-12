@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 3.51
-%define       V_minor 22r857
+%define       V_minor 23r998
 
 #   package information
 Name:         myodbc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080112
 
 #   list of sources
 Source0:      http://dev.mysql.com/downloads/connector/odbc/::/mysql-connector-odbc-%{version}.tar.gz
