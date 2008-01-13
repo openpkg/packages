@@ -60,7 +60,8 @@ do_manage () {
             echo "JAVA_HOME=\"$JAVA_HOME\"; export JAVA_HOME"
             ;;
         -l | --list )
-            awk '{ printf("%s %-15s %s\n", $1, $2, $3); }' <@l_prefix@/etc/java/toolkits
+            sort <@l_prefix@/etc/java/toolkits |\
+            awk '{ printf("%s %-15s %s\n", $1, $2, $3); }' 
             ;;
         --register=* )
             eval `echo "$1" | sed -e 's%^--register=\(.*\):\(.*\)$%_platform="\1"; _home="\2"%'`
@@ -159,6 +160,14 @@ do_execute () {
         echo "$0:ERROR: invalid JAVA_HOME: \"$JAVA_HOME\"" 1>&2
         exit 1
     fi
+
+    #   determine Java class path
+    if [ ".$CLASSPATH" = . ]; then
+        CLASSPATH="@l_prefix@/lib/java"
+    else
+        CLASSPATH="$CLASSPATH:@l_prefix@/lib/java"
+    fi
+    export CLASSPATH
 
     #   pass-through execution to requested tool of particular platform
     if [ -x $JAVA_HOME/bin/$tool ]; then

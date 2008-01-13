@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      OpenPKG
 Version:      0
-Release:      20080101
+Release:      20080113
 
 #   list of sources
 Source0:      java-toolkit.sh
