@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.7a
-Release:      20080112
+Release:      20080113
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
