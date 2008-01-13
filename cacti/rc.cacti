@@ -5,7 +5,6 @@
 
 %config
     cacti_enable="$openpkg_rc_def"
-    cacti_cron="yes"
 
 %status -u @l_susr@ -o
     cacti_usable="no"
@@ -37,10 +36,4 @@
     rcService cacti enable yes || exit 0
     rcService cacti active no  && exit 0
     rc cacti stop start
-
-%quarterly -u @l_rusr@
-    rcService cacti enable yes || exit 0
-    if [ ".$cacti_cron" = .yes ]; then
-        @l_prefix@/sbin/cacti-cron
-    fi
 

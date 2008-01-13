@@ -46,7 +46,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-PreReq:       rrdtool, mysql, snmp, perl, php
+PreReq:       rrdtool, mysql, snmp, perl, php, dcron
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
@@ -83,6 +83,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cacti \
         $RPM_BUILD_ROOT%{l_prefix}/share/cacti \
         $RPM_BUILD_ROOT%{l_prefix}/var/cacti/run
@@ -159,10 +160,20 @@ AutoReqProv:  no
         %{SOURCE cacti-apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cacti/
 
+    #   install custom crontab
+    ( echo "##"
+      echo "##  Cacti crontab"
+      echo "##"
+      echo ""
+      echo "*/5 * * * * su %{l_rusr} -c %{l_prefix}/sbin/cacti-cron"
+      echo ""
+    ) >$RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs/cacti
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/cacti/*' \
+        '%config %{l_prefix}/etc/dcron/crontabs/cacti' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/cacti'
 
 %files -f files
@@ -179,13 +190,9 @@ AutoReqProv:  no
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/cacti-setup"
           echo ""
           echo "2. By default, Cacti is run by the OpenPKG cron jobs only every"
-          echo "   15 minutes. To run Cacti every 5 minutes for more granular"
-          echo "   data gathering, set this variable:"
-          echo "     # $RPM_INSTALL_PREFIX/etc/rc.conf:"
-          echo "     cacti_cron=\"no\""
-          echo "   and insert a new cronjob for user %{l_rusr}"
-          echo "     # system crontab:"
-          echo "     */5 * * * * %{l_rusr} $RPM_INSTALL_PREFIX/sbin/cacti-cron"
+          echo "   5 minutes. To run Cacti every 1 minute for even more granular"
+          echo "   data gathering, edit the following crontab(5) file:"
+          echo "     \$ vi $RPM_INSTALL_PREFIX/etc/dcron/crontabs/cacti"
           echo ""
           echo "3. By default, Cacti runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 8080. Please change this by editing the"
