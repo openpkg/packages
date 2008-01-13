@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080113
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -70,6 +70,7 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;/var/spool/cron/crontabs;%{l_prefix}/var/dcron/crontabs;' \
+        -e 's;/etc/cron.d;%{l_prefix}/etc/dcron/crontabs;' \
         -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
         -e 's;/usr/bin/vi;%{l_prefix}/bin/vim;' \
         -e 's;/var/run/dcron.pid;%{l_prefix}/var/dcron/dcron.pid;' \
@@ -83,6 +84,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
