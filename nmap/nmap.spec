@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      4.52
-Release:      20080102
+Version:      4.53
+Release:      20080113
 
 #   list of sources
 Source0:      http://insecure.org/nmap/dist/nmap-%{version}.tgz
