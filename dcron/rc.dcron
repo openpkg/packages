@@ -30,8 +30,11 @@
 %start -u @l_susr@
     rcService dcron enable yes || exit 0
     rcService dcron active yes && exit 0
-    @l_prefix@/sbin/crond -l${dcron_loglevel} \
-        >>@l_prefix@/var/dcron/dcron.log 2>&1
+    (   PATH="@l_prefix@/bin:@l_prefix@/sbin:/bin:/sbin:/usr/bin:/usr/sbin"
+        export PATH
+        @l_prefix@/sbin/crond -l${dcron_loglevel} \
+            >>@l_prefix@/var/dcron/dcron.log 2>&1
+    ) || exit $?
 
 %stop -u @l_susr@
     rcService dcron enable yes || exit 0
