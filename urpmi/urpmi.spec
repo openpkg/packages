@@ -25,7 +25,7 @@
 %define       V_urpmi               5.0
 %define       V_urpmi_rpm           5.0-1mdv2008.1
 %define       V_urpm                3.07
-%define       V_urpm_rpm            3.07-1mdv2008.1
+%define       V_urpm_rpm            3.07-2mdv2008.1
 %define       V_mdv_distribconf     3.14
 %define       V_mdv_distribconf_rpm 3.14-1mdv2008.1
 %define       V_mdv_packdrakeng     1.13
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Bootstrapping
 License:      GPL
 Version:      %{V_urpmi}
-Release:      20080112
+Release:      20080114
 
 #   package options
 %option       with_wget      no
