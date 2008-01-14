@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.7a
-Release:      20080113
+Release:      20080114
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
@@ -41,7 +41,7 @@ Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, cacti
 BuildPreReq:  mysql, snmp
 PreReq:       mysql, snmp
 AutoReq:      no
