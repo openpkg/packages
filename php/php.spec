@@ -24,7 +24,7 @@
 #   package versions
 %define       V_php                     5.2.5
 %define       V_php_suhosin_p           5.2.5-0.9.6.2
-%define       V_php_suhosin_e           0.9.22
+%define       V_php_suhosin_e           0.9.23
 %define       V_php_hardened            5.1.6-0.4.15
 %define       V_php_kolab               5.2.5
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20080101
+Release:      20080114
 
 #   package options
 %option       with_suhosin              no
@@ -121,10 +121,10 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
-Source1:      http://www.hardened-php.net/suhosin/_media/suhosin-%{V_php_suhosin_e}.tgz
+Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      php.ini
 Patch0:       http://www.hardened-php.net/hardening-patch-%{V_php_hardened}.patch.gz
-Patch1:       http://www.hardened-php.net/suhosin/_media/suhosin-patch-%{V_php_suhosin_p}.patch.gz
+Patch1:       http://download.suhosin.org/suhosin-patch-%{V_php_suhosin_p}.patch.gz
 Patch2:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/php-%{V_php_kolab}/KOLAB_Annotations.patch
 
 #   build information
