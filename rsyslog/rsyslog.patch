@@ -1,6 +1,6 @@
 Index: config.h.in
---- config.h.in.orig	2007-12-27 23:28:51 +0100
-+++ config.h.in	2007-12-29 11:21:50 +0100
+--- config.h.in.orig	2008-01-14 14:00:04 +0100
++++ config.h.in	2008-01-14 19:46:36 +0100
 @@ -1,7 +1,9 @@
  /* config.h.in.  Generated from configure.ac by autoheader.  */
  
@@ -9,12 +9,12 @@ Index: config.h.in
  #undef BSD
 +#endif
  
- /* klogd functionality is integrated. */
- #undef FEATURE_KLOGD
+ /* Regular expressions support enabled. */
+ #undef FEATURE_REGEXP
 Index: net.h
---- net.h.orig	2007-12-26 10:56:07 +0100
-+++ net.h	2007-12-29 11:21:50 +0100
-@@ -22,6 +22,9 @@
+--- net.h.orig	2007-12-26 12:36:15 +0100
++++ net.h	2008-01-14 19:46:36 +0100
+@@ -23,6 +23,9 @@
  #ifndef INCLUDED_NET_H
  #define INCLUDED_NET_H
  
@@ -24,47 +24,38 @@ Index: net.h
  #ifdef SYSLOG_INET
  #include <netinet/in.h>
  
+Index: obj-types.h
+--- obj-types.h.orig	2008-01-13 12:47:46 +0100
++++ obj-types.h	2008-01-14 19:46:36 +0100
+@@ -110,7 +110,7 @@
+ #else /* non-debug mode, no checks but much faster */
+ #	define BEGINobjInstance objInfo_t *pObjInfo; 
+ #	define ISOBJ_TYPE_assert(pObj, objType)
+-#	define ISOBJ_assert(pObj, objType)
++#	define ISOBJ_assert(pObj)
+ #endif
+ 
+ #define DEFpropSetMeth(obj, prop, dataType)\
+Index: queue.c
+--- queue.c.orig	2008-01-14 12:57:03 +0100
++++ queue.c	2008-01-14 19:46:36 +0100
+@@ -37,6 +37,8 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <errno.h>
++#include <sys/types.h>
++#include <sys/stat.h>
+ 
+ #include "rsyslog.h"
+ #include "syslogd.h"
 Index: syslogd.c
---- syslogd.c.orig	2007-12-26 10:56:01 +0100
-+++ syslogd.c	2007-12-29 11:57:58 +0100
-@@ -267,28 +267,9 @@
- #define _PATH_MODDIR	"/lib/rsyslog/"
- #endif
+--- syslogd.c.orig	2008-01-14 19:46:36 +0100
++++ syslogd.c	2008-01-14 19:48:00 +0100
+@@ -134,6 +134,7 @@
+ #include <sys/wait.h>
+ #include <sys/file.h>
+ #include <sys/time.h>
++#include <sys/stat.h>
  
--#if defined(SYSLOGD_PIDNAME)
--#undef _PATH_LOGPID
--#if defined(FSSTND)
--#ifdef BSD
--#define _PATH_VARRUN "/var/run/"
--#endif
--#ifdef __sun
--#define _PATH_VARRUN "/var/run/"
--#endif
--#define _PATH_LOGPID _PATH_VARRUN SYSLOGD_PIDNAME
--#else
--#define _PATH_LOGPID "/etc/" SYSLOGD_PIDNAME
--#endif
--#else
- #ifndef _PATH_LOGPID
--#if defined(FSSTND)
--#define _PATH_LOGPID _PATH_VARRUN "rsyslogd.pid"
--#else
- #define _PATH_LOGPID "/etc/rsyslogd.pid"
- #endif
--#endif
--#endif
- 
- #ifndef _PATH_DEV
- #define _PATH_DEV	"/dev/"
-@@ -303,11 +284,7 @@
- #endif
- 
- #ifndef _PATH_LOG
--#ifdef BSD
- #define _PATH_LOG	"/var/run/log"
--#else
--#define _PATH_LOG	"/dev/log"
--#endif
- #endif
- 
- 
+ #if HAVE_SYS_TIMESPEC_H
+ # include <sys/timespec.h>

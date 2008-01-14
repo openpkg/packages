@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      2.0.0
-Release:      20080103
+Version:      3.10.2
+Release:      20080114
 
 #   package options
 %option       with_kerberos no
@@ -93,7 +93,6 @@ AutoReqProv:  no
         -e 's;/etc/rsyslog.conf;%{l_prefix}/etc/rsyslog.conf;' \
         -e 's;/etc/rsyslogd.pid;%{l_prefix}/var/rsyslog/run/rsyslog.pid;' \
         -e 's;/lib/rsyslog/;%{l_prefix}/lib/rsyslog/;' \
-        -e 's;/var/run/log;%{l_prefix}/var/rsyslog/log;' \
         syslogd.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
