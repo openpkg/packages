@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_module 2.1.4
+%define       V_module 2.1.5
 %define       V_rules  2.1-1.5.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_module}
-Release:      20080101
+Release:      20080116
 
 #   list of sources
 Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_module}.tar.gz
