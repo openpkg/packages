@@ -68,8 +68,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  diffutils, libxml, db, openssl, zlib, libiconv
-PreReq:       diffutils, libxml, db, openssl, zlib, libiconv
+BuildPreReq:  diffutils, libxml, db, openssl, zlib, libiconv, expat
+PreReq:       diffutils, libxml, db, openssl, zlib, libiconv, expat
 %if "%{with_cvs2svn}" == "yes"
 PreReq:       rcs, python, python::with_dbm = yes
 %endif
@@ -250,10 +250,6 @@ AutoReqProv:  no
       for i in libapr*; do
           [ ".$i" = ".libapr*" ] && continue
           mv $i `echo "$i" | sed -e 's;^libapr\(.*\)$;libsvn_apr\1;'`
-      done
-      for i in libexpat*; do
-          [ ".$i" = ".libexpat*" ] && continue
-          mv $i `echo "$i" | sed -e 's;^libexpat\(.*\)$;libsvn_expat\1;'`
       done
     ) || exit $?
     ( cd $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon/lib
