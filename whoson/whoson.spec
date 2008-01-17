@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      2.03
-Release:      20080101
+Version:      2.04
+Release:      20080117
 
 #   package options
 %option       with_fsl  yes
@@ -87,6 +87,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix="%{l_prefix}" \
+        --mandir="%{l_prefix}/man" \
         --with-config="%{l_prefix}/etc/whoson/whoson.conf" \
         --enable-static \
         --disable-shared
