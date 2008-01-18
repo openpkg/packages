@@ -23,7 +23,7 @@
 
 #   packaqge version
 %define       V_groovy 1.5.1
-%define       V_gant   1.0.2_groovy-1.5.0
+%define       V_gant   1.0.3-SNAPSHOT_groovy-1.5.1
 
 #   package information
 Name:         groovy
