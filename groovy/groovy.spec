@@ -62,12 +62,12 @@ AutoReqProv:  no
     prog groovy = {
         version   = %{V_groovy}
         url       = http://dist.codehaus.org/groovy/distributions/
-        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.(zip|tar\.gz)
+        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.(?:zip|tar\.gz)
     }
     prog groovy:gant = {
         version   = %{V_gant}
         url       = http://dist.codehaus.org/gant/distributions/
-        regex     = gant-(\d+\.\d+(\.\d+)*)_groovy-(\d+\.\d+(\.\d+)*)\.(zip|tar\.gz)
+        regex     = gant-(\d+\.\d+(\.\d+)*)_groovy-(\d+\.\d+(\.\d+)*)\.(?:zip|tar\.gz)
     }
 
 %prep
