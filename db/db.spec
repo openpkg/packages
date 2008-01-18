@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20080101
+Release:      20080118
 
 #   package options
 %option       with_pthreads no

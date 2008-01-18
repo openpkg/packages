@@ -1,6 +1,6 @@
 Index: mutex/mut_fcntl.c
 --- mutex/mut_fcntl.c.orig	2007-05-17 17:15:45 +0200
-+++ mutex/mut_fcntl.c	2007-10-11 10:47:14 +0200
++++ mutex/mut_fcntl.c	2008-01-18 07:56:25 +0100
 @@ -79,7 +79,7 @@
  
  		/* Acquire an exclusive kernel lock. */
@@ -19,9 +19,21 @@ Index: mutex/mut_fcntl.c
  			goto err;
  
  		/*
+Index: os/os_handle.c
+--- os/os_handle.c.orig	2007-05-17 17:15:46 +0200
++++ os/os_handle.c	2008-01-18 07:56:25 +0100
+@@ -52,7 +52,7 @@
+ #ifdef HAVE_QNX
+ 	if (LF_ISSET(DB_OSO_REGION)) {
+ 		if ((ret =
+-		    __os_qnx_region_open(dbenv, name, oflags, mode, fhp)) != 0)
++		    __os_qnx_region_open(dbenv, name, flags, mode, fhp)) != 0)
+ 			goto err;
+ 		goto done;
+ 	}
 Index: os/os_open.c
 --- os/os_open.c.orig	2007-05-17 17:15:46 +0200
-+++ os/os_open.c	2007-10-11 10:47:14 +0200
++++ os/os_open.c	2008-01-18 07:56:25 +0100
 @@ -65,7 +65,7 @@
  	if (LF_ISSET(DB_OSO_EXCL))
  		oflags |= O_EXCL;
