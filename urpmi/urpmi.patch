@@ -153,9 +153,9 @@ Index: rpmtools-5.3.5/rpm2header.c
  #include <rpm/rpmts.h>
  
  #define FILENAME_TAG 1000000
-Index: urpmi-5.0/Makefile.PL
---- urpmi-5.0/Makefile.PL.orig	2007-12-04 14:50:05 +0100
-+++ urpmi-5.0/Makefile.PL	2008-01-12 10:38:25 +0100
+Index: urpmi-5.2/Makefile.PL
+--- urpmi-5.2/Makefile.PL.orig	2007-12-04 14:50:05 +0100
++++ urpmi-5.2/Makefile.PL	2008-01-12 10:38:25 +0100
 @@ -60,6 +60,7 @@
      my $po = $with_po ? ' installpo' : '';
      my $gui = $with_gui ? ' installgurpmi2' : '';
@@ -190,9 +190,9 @@ Index: urpmi-5.0/Makefile.PL
      },
      EXE_FILES		=> [ @bin_scripts, @sbin_scripts ],
      PMLIBDIRS		=> [ qw(urpm) ],
-Index: urpmi-5.0/urpm/sys.pm
---- urpmi-5.0/urpm/sys.pm.orig	2007-10-02 14:01:03 +0200
-+++ urpmi-5.0/urpm/sys.pm	2008-01-12 10:38:25 +0100
+Index: urpmi-5.2/urpm/sys.pm
+--- urpmi-5.2/urpm/sys.pm.orig	2007-10-02 14:01:03 +0200
++++ urpmi-5.2/urpm/sys.pm	2008-01-12 10:38:25 +0100
 @@ -114,7 +114,7 @@
  }
  
