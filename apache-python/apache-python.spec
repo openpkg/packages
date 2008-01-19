@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      3.3.1
-Release:      20080118
+Release:      20080119
 
 #   list of sources
 Source0:      http://www.apache.org/dist/httpd/modpython/mod_python-%{version}.tgz
@@ -91,9 +91,14 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE apache-python.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
+    #   create run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache-python
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache-python' \
         '%config %{l_prefix}/etc/apache/apache.d/apache-python.conf'
 
 %files -f files
