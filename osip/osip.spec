@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
-Version:      2.2.3
-Release:      20080101
+Version:      3.0.1
+Release:      20080120
 
 #   list of sources
 Source0:      http://www.antisip.com/download/libosip2-%{version}.tar.gz
@@ -54,10 +54,9 @@ AutoReqProv:  no
 
 %track
     prog osip = {
-        comment   = "rse: 3.0.1: still incompatible with siproxd"
         version   = %{version}
         url       = http://www.antisip.com/download/
-        regex     = libosip2-(2\.\d+\.\d+|3\.0\.[2-9]|3\.[1-9].\d+)\.tar\.gz
+        regex     = libosip2-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
