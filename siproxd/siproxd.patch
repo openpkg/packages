@@ -1,17 +1,17 @@
 Index: src/plugin_shortdial.c
---- src/plugin_shortdial.c.orig	2007-06-08 21:43:20 +0200
-+++ src/plugin_shortdial.c	2008-01-19 21:05:10 +0100
-@@ -22,6 +22,7 @@
- 
+--- src/plugin_shortdial.c.orig	2008-01-19 17:07:14 +0100
++++ src/plugin_shortdial.c	2008-01-20 08:54:32 +0100
+@@ -23,6 +23,7 @@
  #include <stdio.h>
+ #include <stdlib.h>
  #include <string.h>
 +#include <unistd.h>
  #include <netinet/in.h>
  
  #include <osipparser2/osip_parser.h>
 Index: src/proxy.c
---- src/proxy.c.orig	2007-11-22 20:12:47 +0100
-+++ src/proxy.c	2008-01-19 21:05:10 +0100
+--- src/proxy.c.orig	2008-01-19 17:07:14 +0100
++++ src/proxy.c	2008-01-20 08:54:32 +0100
 @@ -1076,6 +1076,7 @@
                 memcpy(&addr_media, &addr_sess, sizeof(addr_sess));
              }
@@ -29,8 +29,8 @@ Index: src/proxy.c
              sts = rtp_start_fwd(osip_message_get_call_id(mymsg),
                                  client_id,
 Index: src/siproxd.c
---- src/siproxd.c.orig	2007-11-28 21:51:45 +0100
-+++ src/siproxd.c	2008-01-19 21:05:10 +0100
+--- src/siproxd.c.orig	2008-01-19 17:07:14 +0100
++++ src/siproxd.c	2008-01-20 08:54:32 +0100
 @@ -29,6 +29,7 @@
  #include <signal.h>
  #include <netinet/in.h>
@@ -67,17 +67,17 @@ Index: src/siproxd.c
        value and not what is in the config file */
     if (cmdline_debuglevel != 0) {
 Index: src/utils.c
---- src/utils.c.orig	2007-12-20 18:42:10 +0100
-+++ src/utils.c	2008-01-19 21:06:40 +0100
-@@ -46,6 +46,11 @@
- #include "siproxd.h"
- #include "log.h"
+--- src/utils.c.orig	2008-01-19 17:07:14 +0100
++++ src/utils.c	2008-01-20 08:55:57 +0100
+@@ -43,6 +43,11 @@
+ 
+ #include <osipparser2/osip_parser.h>
  
 +#ifndef MAXINT
 +#include <sys/limits.h>
 +#define MAXINT INT_MAX
 +#endif
 +
- static char const ident[]="$Id: siproxd.patch,v 1.4 2008/01/19 20:08:08 rse Exp $";
+ #include "siproxd.h"
+ #include "log.h"
  
- /* configuration storage */

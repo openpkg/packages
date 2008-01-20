@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
-Version:      0.6.1
-Release:      20080119
+Version:      0.7.0
+Release:      20080120
 
 #   package options
 %option       with_fsl  yes
@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  osip >= 2.2.3
-PreReq:       osip >= 2.2.3
+BuildPreReq:  osip >= 3.0.0
+PreReq:       osip >= 3.0.0
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
