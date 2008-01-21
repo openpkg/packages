@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_avis_server 1.1.4
-%define       V_avis_client 1.0.6
+%define       V_avis_server 1.2.0
+%define       V_avis_client 1.1.0
 
 #   package information
 Name:         avis
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_avis_server}
-Release:      20080101
+Release:      20080121
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/avis/avis-src-%{V_avis_server}.zip
@@ -91,7 +91,7 @@ AutoReqProv:  no
 
     #   install Java program
     %{l_shtool} install -c -m 644 \
-        avis-%{V_avis_server}/server/lib/avisd.jar \
+        avis-%{V_avis_server}/server/lib/avis-router.jar \
         avis-client-%{V_avis_client}/client/lib/avis-client.jar \
         avis-client-%{V_avis_client}/client/lib/avis-tools.jar \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/avis/

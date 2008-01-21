@@ -17,7 +17,7 @@
     avis_cfgfile="@l_prefix@/etc/avis/avisd.config"
     avis_pidfile="@l_prefix@/var/avis/avisd.pid"
     avis_logfile="@l_prefix@/var/avis/avisd.log"
-    avis_jarfile="@l_prefix@/libexec/avis/avisd.jar"
+    avis_jarfile="@l_prefix@/libexec/avis/avis-router.jar"
     avis_signal () {
         [ -f $avis_pidfile ] && kill -$1 `cat $avis_pidfile`
     }
