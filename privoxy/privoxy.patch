@@ -1,6 +1,6 @@
 Index: GNUmakefile.in
---- GNUmakefile.in.orig	2004-01-31 02:15:33 +0100
-+++ GNUmakefile.in	2005-07-25 11:00:56 +0200
+--- GNUmakefile.in.orig	2007-12-11 22:29:25 +0100
++++ GNUmakefile.in	2008-01-21 18:58:55 +0100
 @@ -62,9 +62,9 @@
  MAN_DIR      = @mandir@
  MAN_DEST     = $(MAN_DIR)/man1
@@ -13,19 +13,10 @@ Index: GNUmakefile.in
  PIDS_DEST    = $(VAR_DEST)/run
  
  # if $prefix = /usr/local then the default CONFDEST change from 
-@@ -246,7 +246,7 @@
- CFLAGS = @CFLAGS@ @CPPFLAGS@ $(OTHER_CFLAGS) $(SPECIAL_CFLAGS) -Wall \
-          @STATIC_PCRE_ONLY@ -Ipcre 
- 
--LDFLAGS = $(DEBUG_CFLAGS) $(SPECIAL_CFLAGS)
-+LDFLAGS = @LDFLAGS@ $(DEBUG_CFLAGS) $(SPECIAL_CFLAGS)
- 
- 
- #############################################################################
 Index: configure.in
---- configure.in.orig	2004-01-30 10:26:03 +0100
-+++ configure.in	2005-07-25 11:12:00 +0200
-@@ -1243,7 +1243,7 @@
+--- configure.in.orig	2008-01-20 15:07:09 +0100
++++ configure.in	2008-01-21 18:58:55 +0100
+@@ -1357,7 +1357,7 @@
    echo "using libpcre"
    pcre_dyn=yes
    STATIC_PCRE_ONLY=#
