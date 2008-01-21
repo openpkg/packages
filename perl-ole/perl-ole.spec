@@ -34,7 +34,7 @@
 %define       V_spreadsheet_basicread          1.10
 %define       V_spreadsheet_convertaa          0.05
 %define       V_spreadsheet_perl               0.08
-%define       V_spreadsheet_engine             0.12
+%define       V_spreadsheet_engine             0.13
 
 #   package information
 Name:         perl-ole
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080119
+Release:      20080121
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
