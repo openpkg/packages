@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_rrdtool        1.2.26
-%define       V_rrdtool_oo     0.19
+%define       V_rrdtool_oo     0.20
 %define       V_rrd_simple     1.43
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20080101
+Release:      20080123
 
 #   package options
 %option       with_perl        no

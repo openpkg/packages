@@ -1,6 +1,6 @@
-Index: RRDTool-OO-0.19/Makefile.PL
---- RRDTool-OO-0.19/Makefile.PL.orig	2006-09-10 19:21:18 +0200
-+++ RRDTool-OO-0.19/Makefile.PL	2007-05-14 10:07:38 +0200
+Index: RRDTool-OO-0.20/Makefile.PL
+--- RRDTool-OO-0.20/Makefile.PL.orig	2008-01-23 08:19:20 +0100
++++ RRDTool-OO-0.20/Makefile.PL	2008-01-23 21:05:33 +0100
 @@ -2,55 +2,12 @@
  use ExtUtils::MakeMaker;
  use File::Basename;
@@ -15,10 +15,10 @@ Index: RRDTool-OO-0.19/Makefile.PL
 -    #     don't need it anyway.
 -    # (2) as of rrdtool-1.2.11, tcl libs didn't compile, so let's
 -    #     leave them out.
--my $CONFIGURE_OPTS = "--prefix=/usr --disable-tcl --disable-rrdcgi";
+-my $CONFIGURE_OPTS = "--enable-perl-site-install --prefix=/usr --disable-tcl --disable-rrdcgi";
 -
 -my $DIST_URL = 
--"http://people.ee.ethz.ch/~oetiker/webtools/rrdtool/pub/rrdtool.tar.gz";
+-"http://oss.oetiker.ch/rrdtool/pub/rrdtool.tar.gz";
 -
 -if($@ or !$v or $v < 1.002011) {
 -    print <<EOT;
@@ -57,16 +57,16 @@ Index: RRDTool-OO-0.19/Makefile.PL
                           RRDs          => 0,
                           }, # e.g., Module::Name => 1.1
      ($] >= 5.005 ?     ## Add these new keywords supported since 5.005
-Index: RRDTool-OO-0.19/lib/RRDTool/OO.pm
---- RRDTool-OO-0.19/lib/RRDTool/OO.pm.orig	2007-05-13 05:59:48 +0200
-+++ RRDTool-OO-0.19/lib/RRDTool/OO.pm	2007-05-14 10:08:51 +0200
+Index: RRDTool-OO-0.20/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.20/lib/RRDTool/OO.pm.orig	2008-01-23 08:23:52 +0100
++++ RRDTool-OO-0.20/lib/RRDTool/OO.pm	2008-01-23 21:02:36 +0100
 @@ -5,7 +5,6 @@
  use warnings;
  use Carp;
  use RRDs;
 -use Log::Log4perl qw(:easy);
  
- our $VERSION = '0.19';
+ our $VERSION = '0.20';
  
 @@ -173,7 +172,7 @@
          # Check if we got all mandatory parameters
@@ -87,8 +87,8 @@ Index: RRDTool-OO-0.19/lib/RRDTool/OO.pm
              }
          }
 Index: bindings/perl-shared/Makefile.PL
---- bindings/perl-shared/Makefile.PL.orig	2007-05-02 20:06:11 +0200
-+++ bindings/perl-shared/Makefile.PL	2007-05-14 10:07:38 +0200
+--- bindings/perl-shared/Makefile.PL.orig	2007-11-20 01:15:10 +0100
++++ bindings/perl-shared/Makefile.PL	2008-01-23 21:02:36 +0100
 @@ -1,30 +1,8 @@
  use ExtUtils::MakeMaker;
  use Config;
@@ -123,8 +123,8 @@ Index: bindings/perl-shared/Makefile.PL
      'NAME'         => 'RRDs',
      'VERSION_FROM' => 'RRDs.pm', # finds $VERSION
 Index: bindings/python/setup.py
---- bindings/python/setup.py.orig	2007-11-13 03:22:56 +0100
-+++ bindings/python/setup.py	2007-11-13 17:42:42 +0100
+--- bindings/python/setup.py.orig	2007-11-20 01:15:10 +0100
++++ bindings/python/setup.py	2008-01-23 21:02:36 +0100
 @@ -47,7 +47,7 @@
            Extension(
              "rrdtoolmodule",
@@ -135,10 +135,10 @@ Index: bindings/python/setup.py
              include_dirs=[include_dir],
            )
 Index: configure
---- configure.orig      2007-05-02 20:07:06 +0200
-+++ configure   2007-08-03 04:37:34 +0200
-@@ -27259,9 +27259,9 @@
- echo $ECHO_N "checking for headers required to compile python extensions... $ECHO_C" >&6
+--- configure.orig	2007-11-20 01:15:34 +0100
++++ configure	2008-01-23 21:02:36 +0100
+@@ -27321,9 +27321,9 @@
+ echo $ECHO_N "checking for headers required to compile python extensions... $ECHO_C" >&6; }
  py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
  py_exec_prefix=`$PYTHON -c "import sys; print sys.exec_prefix"`
 -PYTHON_INCLUDES="-I${py_prefix}/include/python${PYTHON_VERSION}"
@@ -147,11 +147,11 @@ Index: configure
 -  PYTHON_INCLUDES="$PYTHON_INCLUDES -I${py_exec_prefix}/include/python${PYTHON_VERSION}"
 +  PYTHON_INCLUDES="$PYTHON_INCLUDES -I${py_exec_prefix}/include/python${PYTHON_VERSION} -I${py_exec_prefix}/include/python"
  fi
-
+ 
  save_CPPFLAGS="$CPPFLAGS"
 Index: src/rrd_update.c
---- src/rrd_update.c.orig	2007-11-20 01:15:10.000000000 +0100
-+++ src/rrd_update.c	2007-12-03 08:21:28.584206100 +0100
+--- src/rrd_update.c.orig	2007-11-20 01:15:10 +0100
++++ src/rrd_update.c	2008-01-23 21:02:36 +0100
 @@ -427,7 +427,7 @@
          fclose(rrd_file);
  	return(-1);
