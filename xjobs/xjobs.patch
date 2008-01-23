@@ -1,20 +1,35 @@
 Index: Makefile
---- Makefile.orig	2007-11-22 02:02:07 +0100
-+++ Makefile	2007-11-22 08:10:31 +0100
+--- Makefile.orig	2008-01-22 09:39:13 +0100
++++ Makefile	2008-01-23 20:59:34 +0100
 @@ -18,8 +18,8 @@
  CC		= cc
- CFLAGS		= -O $(HAVESPAWN)
- #CFLAGS		= -g $(HAVESPAWN)
+ #CFLAGS		= -O $(HAVESPAWN)
+ CFLAGS		= -g $(HAVESPAWN)
 -LDFLAGS		= -lm
 -LIBS		= $($(OS)-LIBS)
-+LDFLAGS		=
++LDFLAGS		= 
 +LIBS		= $($(OS)-LIBS) -lm
  RM		= rm -f
  MKDIR		= mkdir -p
  CP		= cp
+Index: tokenizer.l
+--- tokenizer.l.orig	2007-11-22 00:38:14 +0100
++++ tokenizer.l	2008-01-23 21:00:10 +0100
+@@ -1,11 +1,4 @@
+ %pointer
+-%e 100
+-%p 200
+-%n 40
+-%k 50
+-%a 100
+-%o 500
+-
+ 
+ %{
+ /*
 Index: xjobs.c
---- xjobs.c.orig	2007-09-15 16:55:50 +0200
-+++ xjobs.c	2007-09-16 09:26:56 +0200
+--- xjobs.c.orig	2008-01-22 16:12:52 +0100
++++ xjobs.c	2008-01-23 20:59:34 +0100
 @@ -6,7 +6,6 @@
  /* To compile, we need SUS/XPG4v2 or later. */
  /*#define _XOPEN_SOURCE 500*/
