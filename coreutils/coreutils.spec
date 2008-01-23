@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      6.9
-Release:      20080101
+Version:      6.10
+Release:      20080123
 
 #   package options
 %option       with_legacy  no
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/gnu/coreutils/coreutils-%{version}.tar.gz
 Patch0:       coreutils.patch
 
 #   build information
