@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.7
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         botan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080123
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/archive/v%{V_major}/Botan-%{version}.tgz
@@ -77,7 +77,7 @@ AutoReqProv:  no
     perl ./configure.pl \
         --prefix=%{l_prefix} \
         --docdir=share/botan \
-        --disable-shared
+        --no-shared
     %{l_make} %{l_mflags -O}
 
 %install
