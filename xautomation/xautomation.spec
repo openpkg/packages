@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      0.99
-Release:      20080101
+Version:      1.01
+Release:      20080124
 
 #   list of sources
 Source0:      http://hoopajoo.net/static/projects/xautomation-%{version}.tar.gz
@@ -73,8 +73,9 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lpng -lz -lm" \
     ./configure \
-        --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
