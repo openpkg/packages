@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  2.4
-%define       V_minor  7
+%define       V_minor  8
 
 #   package information
 Name:         cmake
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080124
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}.tar.gz
