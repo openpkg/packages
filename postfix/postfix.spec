@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.4.6
+%define       V_postfix      2.5.0
 %define       V_pflogsumm    1.1.1
 %define       V_whoson       2.4.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20080101
+Release:      20080125
 
 #   package options
 %option       with_fsl       yes
@@ -165,7 +165,12 @@ Conflicts:    exim, sendmail, ssmtp
     CCARGS=""
     CCARGS="$CCARGS %{l_cflags -O}"
     CCARGS="$CCARGS %{l_cppflags}"
+    CCARGS="$CCARGS -DDEF_COMMAND_DIR=\\\"%{l_prefix}/sbin\\\""
+    CCARGS="$CCARGS -DDEF_SENDMAIL_PATH=\\\"%{l_prefix}/sbin/sendmail\\\""
     CCARGS="$CCARGS -DDEF_CONFIG_DIR=\\\"%{l_prefix}/etc/postfix\\\""
+    CCARGS="$CCARGS -DDEF_DAEMON_DIR=\\\"%{l_prefix}/libexec/postfix\\\""
+    CCARGS="$CCARGS -DDEF_QUEUE_DIR=\\\"%{l_prefix}/var/postfix\\\""
+    CCARGS="$CCARGS -DDEF_DATA_DIR=\\\"%{l_prefix}/var/postfix/data\\\""
     AUXLIBS=""
     AUXLIBS="$AUXLIBS %{l_ldflags}"
     CCARGS="$CCARGS -DHAS_DB"
@@ -232,6 +237,7 @@ Conflicts:    exim, sendmail, ssmtp
         daemon_directory=%{l_prefix}/libexec/postfix \
         command_directory=%{l_prefix}/sbin \
         queue_directory=%{l_prefix}/var/postfix \
+        data_directory=%{l_prefix}/var/postfix/data \
         sendmail_path=%{l_prefix}/sbin/sendmail \
         newaliases_path=%{l_prefix}/sbin/newaliases \
         mailq_path=%{l_prefix}/sbin/mailq \
@@ -274,7 +280,7 @@ Conflicts:    exim, sendmail, ssmtp
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix
       %{l_shtool} mkdir -f -p -m 700 \
           active bounce corrupt defer deferred \
-          flush incoming private saved
+          flush incoming private saved data
       %{l_shtool} mkdir -f -p -m 730 maildrop
       %{l_shtool} mkdir -f -p -m 710 public
       %{l_shtool} mkdir -f -p -m 755 log pid

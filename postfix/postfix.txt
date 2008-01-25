@@ -90,34 +90,35 @@ stop:
 # service type  private unpriv  chroot  wakeup  maxproc command + args
 #               (yes)   (yes)   (yes)   (never) (100)
 # ==========================================================================
-smtp      inet  n       -       n       -       -       smtpd
-#628      inet  n       -       n       -       -       qmqpd
-pickup    fifo  n       -       n       60      1       pickup
-cleanup   unix  n       -       n       -       0       cleanup
-qmgr      fifo  n       -       n       300     1       qmgr
-tlsmgr    unix  -       -       n       1000?   1       tlsmgr
-rewrite   unix  -       -       n       -       -       trivial-rewrite
-bounce    unix  -       -       n       -       0       bounce
-defer     unix  -       -       n       -       0       bounce
-trace     unix  -       -       n       -       0       bounce
-verify    unix  -       -       n       -       1       verify
-flush     unix  n       -       n       1000?   0       flush
-proxymap  unix  -       -       n       -       -       proxymap
-smtp      unix  -       -       n       -       -       smtp
-relay     unix  -       -       n       -       -       smtp -o fallback_relay=
-showq     unix  n       -       n       -       -       showq
-error     unix  -       -       n       -       -       error
-retry     unix  -       -       n       -       -       error
-local     unix  -       n       n       -       -       local
-virtual   unix  -       n       n       -       -       virtual
-lmtp      unix  -       -       n       -       -       lmtp
-anvil     unix  -       -       n       -       1       anvil
-scache    unix  -       -       n       -       1       scache
-#maildrop unix  -       n       n       -       -       pipe flags=DRhu user=vmail argv=@l_prefix@/bin/maildrop -d ${recipient}
-#cyrus    unix  -       n       n       -       -       pipe user=cyrus argv=@l_prefix@/bin/cyrdeliver -e -r ${sender} -m ${extension} ${user}
-#uucp     unix  -       n       n       -       -       pipe flags=Fqhu user=uucp argv=@l_prefix@/bin/uux -r -n -z -a$sender - $nexthop!rmail ($recipient)
-#ifmail   unix  -       n       n       -       -       pipe flags=F user=ftn argv=@l_prefix@/bin/ifmail -r $nexthop ($recipient)
-#bsmtp    unix  -       n       n       -       -       pipe flags=Fq. user=foo argv=@l_prefix@/bin/bsmtp -f $sender $nexthop $recipient
+smtp       inet  n       -       n       -       -       smtpd
+#628       inet  n       -       n       -       -       qmqpd
+pickup     fifo  n       -       n       60      1       pickup
+cleanup    unix  n       -       n       -       0       cleanup
+qmgr       fifo  n       -       n       300     1       qmgr
+tlsmgr     unix  -       -       n       1000?   1       tlsmgr
+rewrite    unix  -       -       n       -       -       trivial-rewrite
+bounce     unix  -       -       n       -       0       bounce
+defer      unix  -       -       n       -       0       bounce
+trace      unix  -       -       n       -       0       bounce
+verify     unix  -       -       n       -       1       verify
+flush      unix  n       -       n       1000?   0       flush
+proxymap   unix  -       -       n       -       -       proxymap
+proxywrite unix  -       -       n       -       -       proxymap
+smtp       unix  -       -       n       -       -       smtp
+relay      unix  -       -       n       -       -       smtp -o fallback_relay=
+showq      unix  n       -       n       -       -       showq
+error      unix  -       -       n       -       -       error
+retry      unix  -       -       n       -       -       error
+local      unix  -       n       n       -       -       local
+virtual    unix  -       n       n       -       -       virtual
+lmtp       unix  -       -       n       -       -       lmtp
+anvil      unix  -       -       n       -       1       anvil
+scache     unix  -       -       n       -       1       scache
+#maildrop  unix  -       n       n       -       -       pipe flags=DRhu user=vmail argv=@l_prefix@/bin/maildrop -d ${recipient}
+#cyrus     unix  -       n       n       -       -       pipe user=cyrus argv=@l_prefix@/bin/cyrdeliver -e -r ${sender} -m ${extension} ${user}
+#uucp      unix  -       n       n       -       -       pipe flags=Fqhu user=uucp argv=@l_prefix@/bin/uux -r -n -z -a$sender - $nexthop!rmail ($recipient)
+#ifmail    unix  -       n       n       -       -       pipe flags=F user=ftn argv=@l_prefix@/bin/ifmail -r $nexthop ($recipient)
+#bsmtp     unix  -       n       n       -       -       pipe flags=Fq. user=foo argv=@l_prefix@/bin/bsmtp -f $sender $nexthop $recipient
 </file>
 <file name="main.cf">
 ##
@@ -131,11 +132,6 @@ scache    unix  -       -       n       -       1       scache
 ##  pickup(8), pipe(8), qmgr(8), showq(8), smtp(8), smtpd(8), spawn(8),
 ##  trivial-rewrite(8).
 ##
-
-#   paths
-command_directory             = @l_prefix@/sbin
-daemon_directory              = @l_prefix@/libexec/postfix
-queue_directory               = @l_prefix@/var/postfix
 
 #   users
 mail_owner                    = @l_musr@
