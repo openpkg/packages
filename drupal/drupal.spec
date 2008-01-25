@@ -49,7 +49,7 @@
 %define       V_module_notify              1.1
 %define       V_module_og                  5.0
 %define       V_module_paypal_framework    1.0
-%define       V_module_print               3.1
+%define       V_module_print               3.2
 %define       V_module_project             0.1
 %define       V_module_quotes              1.1
 %define       V_module_rsvp                1.3
@@ -134,7 +134,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080122
+Release:      20080125
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -307,7 +307,7 @@ AutoReqProv:  no
     prog drupal:freelinking = {
         version   = %{V_module_freelinking}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >freelinking-5.x-(__VER__).tar.gz
+        regex     = >freelinking-5.x-(\d+(\.\d+)+).tar.gz
     }
     prog drupal:front = {
         version   = %{V_module_front}
@@ -682,7 +682,7 @@ AutoReqProv:  no
     prog drupal:zen = {
         version   = %{V_theme_zen}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >zen-5.x-(__VER__).tar.gz
+        regex     = >zen-5.x-(\d+(\.\d+)+).tar.gz
     }
 
 %prep
