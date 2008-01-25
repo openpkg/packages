@@ -24,15 +24,15 @@
 #   package information
 Name:         heimdal
 Summary:      Kerberos Network Authentication System
-URL:          http://www.pdc.kth.se/heimdal/
+URL:          http://www.h5l.org/
 Vendor:       KTH SE
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      1.0.2
-Release:      20080101
+Version:      1.1
+Release:      20080125
 
 #   package options
 %option       with_fsl     yes
@@ -40,7 +40,7 @@ Release:      20080101
 %option       with_ldap    no
 
 #   list of sources
-Source0:      ftp://ftp.pdc.kth.se/pub/heimdal/src/heimdal-%{version}.tar.gz
+Source0:      http://www.h5l.org/dist/src/heimdal-%{version}.tar.gz
 Source1:      rc.heimdal
 Source2:      fsl.heimdal
 Source3:      krb5.conf
@@ -77,7 +77,7 @@ Conflicts:    kerberos
 %track
     prog heimdal = {
         version   = %{version}
-        url       = ftp://ftp.pdc.kth.se/pub/heimdal/src/
+        url       = http://www.h5l.org/dist/src/
         regex     = heimdal-(\d+(\.\d+)+)\.tar\.gz
     }
 
@@ -185,6 +185,10 @@ Conflicts:    kerberos
         rm -f $file >/dev/null 2>&1 || true
     done
 %endif
+
+    #   post-adjust installation
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/heimdal/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
 
     #   install setup script
 %if "%{with_server}" == "yes"
