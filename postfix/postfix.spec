@@ -278,12 +278,8 @@ Conflicts:    exim, sendmail, ssmtp
 
     #   pre-create variable stuff
     ( cd $RPM_BUILD_ROOT%{l_prefix}/var/postfix
-      %{l_shtool} mkdir -f -p -m 700 \
-          active bounce corrupt defer deferred \
-          flush incoming private saved data
-      %{l_shtool} mkdir -f -p -m 730 maildrop
-      %{l_shtool} mkdir -f -p -m 710 public
-      %{l_shtool} mkdir -f -p -m 755 log pid
+      %{l_shtool} mkdir -f -p -m 700 data
+      %{l_shtool} mkdir -f -p -m 755 log
     ) || exit $?
 
     #   install addons
@@ -368,7 +364,7 @@ Conflicts:    exim, sendmail, ssmtp
     #   remove generated configuration files
     ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} clean >/dev/null 2>&1; true ) || true
     #   remove generated run-time files and directories
-    rm -rf $RPM_INSTALL_PREFIX/etc/postfix/prng_exch
+    rm -rf $RPM_INSTALL_PREFIX/etc/postfix/data/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/private/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/public/*
