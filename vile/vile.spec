@@ -26,7 +26,8 @@
 %define       V_patch1  a
 %define       V_patch2  b
 %define       V_patch3  c
-%define       V_patchL  %{V_patch3}
+%define       V_patch4  d
+%define       V_patchL  %{V_patch4}
 
 #   package information
 Name:         vile
@@ -39,7 +40,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20080114
+Release:      20080125
 
 #   package options
 %option       with_x11   no
@@ -50,6 +51,7 @@ Patch0:       vile.patch
 Patch1:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
 Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
 Patch3:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch3}.patch.gz
+Patch4:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,7 +86,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3
+    %patch -p1 -P 1 2 3 4
     %patch -p0 -P 0
     exit 0
     chmod u+w filters/sql-filt.l*
