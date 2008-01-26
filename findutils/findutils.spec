@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      4.2.31
-Release:      20080101
+Version:      4.2.32
+Release:      20080126
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/findutils/findutils-%{version}.tar.gz
