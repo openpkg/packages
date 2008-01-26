@@ -1,7 +1,7 @@
 Index: src/crossroads.h
---- src/crossroads.h.orig	2007-05-21 12:02:32 +0200
-+++ src/crossroads.h	2007-05-21 19:39:33 +0200
-@@ -10,9 +10,6 @@
+--- src/crossroads.h.orig	2008-01-26 01:24:46 +0100
++++ src/crossroads.h	2008-01-26 10:23:23 +0100
+@@ -14,9 +14,6 @@
  #include <errno.h>
  #include <fcntl.h>
  #include <netdb.h>
@@ -10,16 +10,16 @@ Index: src/crossroads.h
 -#endif
  #include <math.h>
  #include <pwd.h>
- #include <setjmp.h>
+ #include <signal.h>
 Index: src/lib/thruputlog.c
---- src/lib/thruputlog.c.orig	2007-05-21 12:02:32 +0200
-+++ src/lib/thruputlog.c	2007-05-21 19:40:19 +0200
-@@ -47,7 +47,7 @@
+--- src/lib/thruputlog.c.orig	2008-01-26 01:24:46 +0100
++++ src/lib/thruputlog.c	2008-01-26 10:29:27 +0100
+@@ -41,7 +41,7 @@
      
      /* Report the activity. */
-     fprintf (f, "%7.7d %15f %c ",
+     fprintf (f, "%7.7d %15f %c %8d ",
 -	     getpid(),
 +	     (int)getpid(),
- 	     (d_now - d_start) / 1000000,
- 	     dir == dir_client_to_server ? 'C' : 'B');
-     for (i = 0; i < 100 && i < len; i++)
+ 	     d_now - d_start,
+ 	     dir == dir_client_to_server ? 'C' : 'B',
+ 	     len);
