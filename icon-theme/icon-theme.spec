@@ -40,14 +40,14 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20080101
+Release:      20080127
 
 #   list of sources
 Source0:      http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-%{V_hicolor_icon_theme}.tar.gz
 Source1:      http://tango.freedesktop.org/releases/icon-naming-utils-%{V_icon_naming_utils}.tar.gz
 Source2:      http://tango.freedesktop.org/releases/tango-icon-theme-%{V_tango_icon_theme}.tar.gz
 Source3:      http://ftp.gnome.org/pub/gnome/sources/gnome-icon-theme/%{V_gnome_icon_theme_major}/gnome-icon-theme-%{V_gnome_icon_theme_major}.%{V_gnome_icon_theme_minor}.tar.gz
-Source4:      http://www.ca-us.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-icon-theme-%{V_xfce_icon_theme}.tar.bz2
+Source4:      http://www.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-icon-theme-%{V_xfce_icon_theme}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,9 +86,9 @@ AutoReqProv:  no
     }
     prog icon-theme:xfce-icon-theme = {
         version   = %{V_xfce_icon_theme}
-        url       = http://www.ca-us.xfce.org/archive/
+        url       = http://www.xfce.org/archive/
         regex     = xfce-(\d+\.\d+(?:\.\d+)*)
-        url       = http://www.ca-us.xfce.org/archive/xfce-__NEWVER__/src/
+        url       = http://www.xfce.org/archive/xfce-__NEWVER__/src/
         regex     = xfce4-icon-theme-(__VER__).tar.bz2
     }
 
