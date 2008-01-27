@@ -23,7 +23,7 @@
 
 #   packaqge version
 %define       V_groovy 1.5.1
-%define       V_gant   1.0.3-SNAPSHOT_groovy-1.5.1
+%define       V_gant   1.1.0-SNAPSHOT_groovy-1.5.2-SNAPSHOT
 
 #   package information
 Name:         groovy
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD-style
 Version:      1.5.1
-Release:      20080118
+Release:      20080127
 
 #   list of sources
 Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{V_groovy}.zip
