@@ -32,10 +32,10 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.8.0
-Release:      20080101
+Release:      20080127
 
 #   list of sources
-Source0:      http://www.zdziarski.com/projects/dspam/sources/dspam-%{version}.tar.gz
+Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog dspam = {
         version   = %{version}
-        url       = http://www.zdziarski.com/projects/dspam/sources/
+        url       = http://dspam.nuclearelephant.com/sources/
         regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
