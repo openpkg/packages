@@ -23,7 +23,7 @@
 
 #   package information
 Name:         wget
-Summary:      Batch Client for HTTP and FTP protocol
+Summary:      Batch Client for HTTP and FTP Protocol
 URL:          http://wget.dotsrc.org/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.10.2
-Release:      20080101
+Version:      1.11
+Release:      20080127
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -76,6 +76,8 @@ AutoReqProv:  no
     MAKEINFO="%{l_prefix}/bin/makeinfo" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/wget \
         --with-ssl=%{l_prefix} \
         --disable-nls
@@ -83,12 +85,8 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} subst \
-        -e "s;^\\(prefix[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^\\(sysconfdir[ 	]*=[ 	]*\\)%{l_prefix}.*$;\\1$RPM_BUILD_ROOT%{l_prefix}/etc/wget;" \
-        Makefile */Makefile
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/wget
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
