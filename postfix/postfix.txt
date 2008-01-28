@@ -114,11 +114,11 @@ virtual    unix  -       n       n       -       -       virtual
 lmtp       unix  -       -       n       -       -       lmtp
 anvil      unix  -       -       n       -       1       anvil
 scache     unix  -       -       n       -       1       scache
-#maildrop  unix  -       n       n       -       -       pipe flags=DRhu user=vmail argv=@l_prefix@/bin/maildrop -d ${recipient}
-#cyrus     unix  -       n       n       -       -       pipe user=cyrus argv=@l_prefix@/bin/cyrdeliver -e -r ${sender} -m ${extension} ${user}
-#uucp      unix  -       n       n       -       -       pipe flags=Fqhu user=uucp argv=@l_prefix@/bin/uux -r -n -z -a$sender - $nexthop!rmail ($recipient)
-#ifmail    unix  -       n       n       -       -       pipe flags=F user=ftn argv=@l_prefix@/bin/ifmail -r $nexthop ($recipient)
-#bsmtp     unix  -       n       n       -       -       pipe flags=Fq. user=foo argv=@l_prefix@/bin/bsmtp -f $sender $nexthop $recipient
+#maildrop  unix  -       n       n       -       -       pipe flags=DRhu user=@l_nusr@ argv=@l_prefix@/bin/maildrop -d ${recipient}
+#cyrus     unix  -       n       n       -       -       pipe user=@l_nusr@ argv=@l_prefix@/bin/cyrdeliver -e -r ${sender} -m ${extension} ${user}
+#uucp      unix  -       n       n       -       -       pipe flags=Fqhu user=@l_nusr@ argv=@l_prefix@/bin/uux -r -n -z -a$sender - $nexthop!rmail ($recipient)
+#ifmail    unix  -       n       n       -       -       pipe flags=F user=@l_nusr@ argv=@l_prefix@/bin/ifmail -r $nexthop ($recipient)
+#bsmtp     unix  -       n       n       -       -       pipe flags=Fq. user=@l_nusr@ argv=@l_prefix@/bin/bsmtp -f $sender $nexthop $recipient
 </file>
 <file name="main.cf">
 ##
