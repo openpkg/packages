@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      LGPL
-Version:      7.5
-Release:      20080110
+Version:      7.6
+Release:      20080128
 
 #   package options
 %option       with_utf8  yes
