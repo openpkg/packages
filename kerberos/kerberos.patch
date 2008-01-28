@@ -208,3 +208,15 @@ Index: src/util/ss/pager.c
  #include <sys/types.h>
  #include <sys/file.h>
  #include <signal.h>
+Index: src/plugins/preauth/pkinit/configure
+--- src/plugins/preauth/pkinit/configure.orig	2007-10-22 05:33:20 +0200
++++ src/plugins/preauth/pkinit/configure	2008-01-28 14:41:36 +0100
+@@ -6255,7 +6255,7 @@
+ fi
+ 
+ 
+-for ac_func in
++for ac_func in dummy
+ do
+ as_ac_var=`echo "ac_cv_func_$ac_func" | $as_tr_sh`
+ echo "$as_me:$LINENO: checking for $ac_func" >&5
