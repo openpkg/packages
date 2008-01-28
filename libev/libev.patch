@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-01-28 13:17:29 +0100
++++ Makefile.in	2008-01-28 19:07:03 +0100
+@@ -194,7 +194,7 @@
+ 
+ @BUILD_WIN32_TRUE@SUBDIRS = . sample
+ 
+-@BUILD_WIN32_FALSE@SUBDIRS = . sample test
++@BUILD_WIN32_FALSE@SUBDIRS = .
+ @BUILD_WIN32_TRUE@SYS_LIBS = -lm  -lws2_32
+ @BUILD_WIN32_FALSE@SYS_LIBS = -lm 
+ @BUILD_WIN32_TRUE@SYS_SRC = WIN32-Code/misc.c WIN32-Code/win32.c

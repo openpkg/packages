@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  2.01
-%define       V_ev    2.01
-%define       V_event 1.4.0-beta
+%define       V_opkg  3.0
+%define       V_ev    3.0
+%define       V_event 1.4.1-beta
 
 #   package information
 Name:         libev
@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        Network
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080128
 
 #   list of sources
 Source0:      http://dist.schmorp.de/libev/libevent-%{V_event}+libev-%{V_ev}.tar.gz
+Patch0:       libev.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,6 +69,7 @@ Conflicts:    libevent
 
 %prep
     %setup -q -n libevent-%{V_event}+libev-%{V_ev}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
