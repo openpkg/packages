@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.18
-%define       V_minor 2
+%define       V_minor 3
 
 #   package information
 Name:         libgnomeprint
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080129
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.gz
+Source0:      http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/%{V_major}/libgnomeprint-%{version}.tar.bz2
 Patch0:       libgnomeprint.patch
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
         url       = http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/
         regex     = (\d+\.\d+(\.\d+)*)/
         url       = http://ftp.gnome.org/pub/gnome/sources/libgnomeprint/__NEWVER__/
-        regex     = libgnomeprint-(__VER__)\.tar\.gz
+        regex     = libgnomeprint-(__VER__)\.tar\.(bz2|gz)
     }
 
 %prep
