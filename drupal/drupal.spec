@@ -342,7 +342,7 @@ AutoReqProv:  no
     prog drupal:nodewords = {
         version   = %{V_module_nodewords}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >nodewords-5.x-(__VER__).tar.gz
+        regex     = >nodewords-5.x-(\d+(\.\d+)+)\.tar\.gz
     }
     prog drupal:notify = {
         version   = %{V_module_notify}
