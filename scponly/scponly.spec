@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SSH
 License:      MIT-style
 Version:      4.6
-Release:      20080101
+Release:      20080129
 
 #   package options
 %option       with_fsl     yes
