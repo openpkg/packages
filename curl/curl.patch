@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2007-09-14 19:17:04 +0200
-+++ configure	2007-09-14 19:21:28 +0200
-@@ -22009,7 +22009,7 @@
+--- configure.orig	2008-01-28 12:59:49 +0100
++++ configure	2008-01-29 14:33:55 +0100
+@@ -22746,7 +22746,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -10,7 +10,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -22070,7 +22070,7 @@
+@@ -22807,7 +22807,7 @@
  #define `echo "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
@@ -19,7 +19,7 @@ Index: configure
  
  else
  
-@@ -22195,7 +22195,7 @@
+@@ -22977,7 +22977,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -28,7 +28,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -22256,7 +22256,7 @@
+@@ -23038,7 +23038,7 @@
  #define `echo "HAVE_LIB"$LBERLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
