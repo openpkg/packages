@@ -22,8 +22,8 @@
 ##
 
 #   packaqge version
-%define       V_groovy 1.5.1
-%define       V_gant   1.1.0-SNAPSHOT_groovy-1.5.2-SNAPSHOT
+%define       V_groovy 1.5.2
+%define       V_gant   1.1.0_groovy-1.5.2
 
 #   package information
 Name:         groovy
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-style
-Version:      1.5.1
-Release:      20080127
+Version:      %{V_groovy}
+Release:      20080130
 
 #   list of sources
 Source0:      http://dist.codehaus.org/groovy/distributions/groovy-binary-%{V_groovy}.zip
