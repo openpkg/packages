@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      MIT-style
-Version:      4.6
-Release:      20080129
+Version:      4.8
+Release:      20080130
 
 #   package options
 %option       with_fsl     yes
 %option       with_chroot  no
 
 #   list of sources
-Source0:      http://sublimation.org/scponly/scponly-%{version}.tgz
+Source0:      http://switch.dl.sourceforge.net/scponly/scponly-%{version}.tgz
 Source1:      rc.scponly
 Source2:      fsl.scponly
 
