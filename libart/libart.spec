@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_major  2.3
-%define       V_minor  19
+%define       V_minor  20
 
 #   package information
 Name:         libart
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080130
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/libart_lgpl/%{V_major}/libart_lgpl-%{version}.tar.bz2
