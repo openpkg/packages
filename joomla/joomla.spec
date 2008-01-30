@@ -34,10 +34,10 @@ Vendor:       Open Source Matters
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Web
+Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20080122
+Release:      20080130
 
 #   list of sources
 Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla-%{V_dist}.tar.gz
