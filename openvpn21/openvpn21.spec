@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.1_rc4
-%define       V_opkg 2.1rc4
+%define       V_dist 2.1_rc7
+%define       V_opkg 2.1rc7
 
 #   package information
 Name:         openvpn21
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080130
 
 #   package options
 %option       with_fsl  yes
