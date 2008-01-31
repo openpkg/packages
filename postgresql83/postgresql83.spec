@@ -29,7 +29,7 @@
 %define       V_perl            5.8.8
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.02.0500
-%define       V_pgjdbc          8.2-507
+%define       V_pgjdbc          8.3-603
 %define       V_slony1          1.2.6
 %define       V_slony1_dir      1215
 %define       V_pgcluster       1.7.0rc7
@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20080123
+Release:      20080131
 
 #   package options
 %option       with_server       yes
