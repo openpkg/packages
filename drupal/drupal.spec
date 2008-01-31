@@ -54,7 +54,7 @@
 %define       V_module_quotes              1.1
 %define       V_module_rsvp                1.3
 %define       V_module_scheduler           1.8
-%define       V_module_securesite          1.0
+%define       V_module_securesite          1.1
 %define       V_module_shoutbox            1.1
 %define       V_module_simplenews          1.2
 %define       V_module_sitemap             1.1
@@ -93,7 +93,7 @@
 %define       V_theme_barron               1.6
 %define       V_theme_bluebreeze           1.2
 %define       V_theme_boxgrey              1.1
-%define       V_theme_channelnine          1.1
+%define       V_theme_channelnine          1.2
 %define       V_theme_combustion           1.0
 %define       V_theme_contented7           2.0
 %define       V_theme_danger4k             1.1
@@ -134,7 +134,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080129
+Release:      20080131
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
