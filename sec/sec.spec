@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.4.1
-%define       V_opkg 2.4.1
+%define       V_dist 2.4.2
+%define       V_opkg 2.4.2
 
 #   package information
 Name:         sec
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080201
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
