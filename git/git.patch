@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24 +0100
-+++ cogito-0.18.2/Makefile	2007-10-05 09:53:14 +0200
++++ cogito-0.18.2/Makefile	2008-02-02 17:12:06 +0100
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -12,20 +12,20 @@ Index: cogito-0.18.2/Makefile
  
  INSTALL?=install
  
-Index: git-1.5.3.8/Makefile
---- git-1.5.3.8/Makefile.orig	2007-10-03 21:44:53 +0200
-+++ git-1.5.3.8/Makefile	2007-10-05 09:53:14 +0200
-@@ -145,7 +145,7 @@
- bindir = $(prefix)/bin
+Index: git-1.5.4/Makefile
+--- git-1.5.4/Makefile.orig	2008-02-02 05:09:01 +0100
++++ git-1.5.4/Makefile	2008-02-02 17:12:28 +0100
+@@ -162,7 +162,7 @@
+ infodir = $(prefix)/share/info
  gitexecdir = $(bindir)
  sharedir = $(prefix)/share
 -template_dir = $(sharedir)/git-core/templates
 +template_dir = $(sharedir)/git/core/templates
+ htmldir=$(sharedir)/doc/git-doc
  ifeq ($(prefix),/usr)
  sysconfdir = /etc
+@@ -551,10 +551,10 @@
  else
-@@ -507,10 +507,10 @@
- ifndef NO_CURL
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
 -		BASIC_CFLAGS += -I$(CURLDIR)/include
@@ -36,23 +36,22 @@ Index: git-1.5.3.8/Makefile
 -		CURL_LIBCURL = -lcurl
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
  	endif
- 	PROGRAMS += git-http-fetch$X
- 	curl_check := $(shell (echo 070908; curl-config --vernum) | sort -r | sed -ne 2p)
-Index: git-1.5.3.8/perl/Makefile.PL
---- git-1.5.3.8/perl/Makefile.PL.orig	2007-10-03 21:44:53 +0200
-+++ git-1.5.3.8/perl/Makefile.PL	2007-10-05 09:56:53 +0200
-@@ -29,6 +29,6 @@
+ 	BUILTIN_OBJS += builtin-http-fetch.o
+ 	EXTLIBS += $(CURL_LIBCURL)
+Index: git-1.5.4/perl/Makefile.PL
+--- git-1.5.4/perl/Makefile.PL.orig	2008-02-02 05:09:01 +0100
++++ git-1.5.4/perl/Makefile.PL	2008-02-02 17:12:53 +0100
+@@ -26,5 +26,5 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
  	MAKEFILE	=> 'perl.mak',
--	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/share/man/man3',
-+	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3',
- 	%extra
+-	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/share/man/man3'
++	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
 Index: stgit-0.14.1/setup.py
---- stgit-0.14.1/setup.py.orig	2007-02-13 23:27:01 +0100
-+++ stgit-0.14.1/setup.py	2007-10-05 09:53:14 +0200
-@@ -15,10 +15,10 @@
+--- stgit-0.14.1/setup.py.orig	2007-12-12 00:54:04 +0100
++++ stgit-0.14.1/setup.py	2008-02-02 17:12:06 +0100
+@@ -58,10 +58,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
        packages = ['stgit', 'stgit.commands'],
@@ -69,7 +68,7 @@ Index: stgit-0.14.1/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.14.1/stg
 --- stgit-0.14.1/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.14.1/stg	2007-10-05 09:53:14 +0200
++++ stgit-0.14.1/stg	2008-02-02 17:12:06 +0100
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
