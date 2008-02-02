@@ -63,3 +63,9 @@
     Publisher: Gavin Graham
     Author:    Gavin Graham
 
+  o Font:      CoreFonts
+    Homepage:  http://corefonts.sourceforge.net/
+               http://web.archive.org/web/20020124085641/www.microsoft.com/typography/fontpack/default.htm
+    Publisher: Microsoft
+    Author:    (various)
+

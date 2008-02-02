@@ -35,6 +35,7 @@
 %define       V_urw        1.41
 %define       V_freefont   20060126
 %define       V_arkpandora 2.04
+%define       V_corefonts  20020815
 
 #   package information
 Name:         fonts-free
@@ -47,7 +48,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080121
+Release:      20080202
 
 #   list of sources
 Source0:      http://www.redhat.com/f/fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -63,13 +64,14 @@ Source9:      http://www.josbuivenga.demon.nl/FontinSans_%{V_fontinsans}.zip
 Source10:     ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/GhostPCL/urwfonts-%{V_urw}.tar.bz2
 Source11:     http://download.savannah.gnu.org/releases/freefont/freefont-ttf-%{V_freefont}.tar.gz
 Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpandora}.tgz
-Source13:     fonts-free.txt
-Source14:     fonts-free.conf
+Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
+Source14:     fonts-free.txt
+Source15:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, cabextract
 PreReq:       OpenPKG, openpkg >= 20060823, fontconfig
 AutoReq:      no
 AutoReqProv:  no
@@ -78,8 +80,8 @@ AutoReqProv:  no
     This is a collection of high-quality fonts which are freely
     available. They provide a basic set of fonts for standard purposes.
     The particular contained fonts are Liberation, Vera, DejaVu, Cardo,
-    Gentium, Lido, Union, Delicious, Fontin, URW++ PS Fonts, FreeFont
-    and ArkPandora.
+    Gentium, Lido, Union, Delicious, Fontin, URW++ PS Fonts, FreeFont,
+    ArkPandora and Microsoft CoreFonts.
 
 %track
     prog fonts-free:liberation = {
@@ -147,6 +149,11 @@ AutoReqProv:  no
         url       = http://www.users.bigpond.net.au/gavindi/
         regex     = ttf-arkpandora-(__VER__)\.tgz
     }
+    prog fonts-free:corefonts = {
+        version   = %{V_corefonts}
+        url       = ftp://ftp.openpkg.org/sources/CPY/corefonts/
+        regex     = corefonts-(__VER__)\.tar
+    }
 
 %prep
     %setup -q -c
@@ -162,6 +169,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
 
 %build
 
@@ -247,6 +255,20 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ArkPandora
     cp  ttf-arkpandora-*/*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ArkPandora/
+
+    #   install fonts: Microsoft CoreFonts
+    ( cd corefonts
+      for exe in *.exe; do
+          %{l_prefix}/bin/cabextract $exe
+      done
+      for ttf in *.TTF; do
+          mv $ttf `echo $ttf | sed -e 's;\.TTF$;.ttf;'`
+      done
+    ) || exit $?
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/CoreFonts
+    cp  corefonts/*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/CoreFonts/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
