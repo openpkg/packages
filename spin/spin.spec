@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_real  5.1.3
-%define       V_dist  513
+%define       V_real  5.1.4
+%define       V_dist  514
 
 #   package information
 Name:         spin
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Freeware
 Version:      %{V_real}
-Release:      20080101
+Release:      20080204
 
 #   package options
 %option       with_x11  no
