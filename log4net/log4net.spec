@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache Software License
 Version:      1.2.10
-Release:      20080125
+Release:      20080204
 
 #   list of sources
 Source0:      http://people.apache.org/dist/incubator/log4net/%{version}/incubating-log4net-%{version}.zip
