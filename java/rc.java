@@ -16,5 +16,5 @@
 
 %env
     rcService java enable yes || exit 0
-    eval `@l_prefix@/bin/java-toolchain --env`
+    eval `@l_prefix@/bin/java-toolkit --env`
 
