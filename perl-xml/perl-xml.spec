@@ -74,7 +74,7 @@
 %define       V_xml_xslt                0.48
 %define       V_xml_xupdate_libxml      0.6.0
 %define       V_xml_dumper              0.81
-%define       V_xml_mini                1.36
+%define       V_xml_mini                1.38
 %define       V_xml_smart               1.6.9
 %define       V_xml_stream              1.22
 %define       V_xml_dt                  0.47
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080203
+Release:      20080205
 
 #   package options
 %option       with_libxml            no
