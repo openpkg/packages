@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2008-01-22 19:42:50 +0100
-+++ Makefile.in	2008-02-01 23:26:04 +0100
++++ Makefile.in	2008-02-07 19:18:34 +0100
 @@ -133,6 +133,24 @@
           vdbe.lo vdbeapi.lo vdbeaux.lo vdbeblob.lo vdbefifo.lo vdbemem.lo \
           where.lo utf.lo legacy.lo vtab.lo
@@ -62,7 +62,7 @@ Index: Makefile.in
                  -DSQLITE_NO_SYNC=1 $(TEMP_STORE) \
 Index: sqlite3.pc.in
 --- sqlite3.pc.in.orig	2007-11-30 02:28:10 +0100
-+++ sqlite3.pc.in	2008-02-01 23:26:04 +0100
++++ sqlite3.pc.in	2008-02-07 19:18:34 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine

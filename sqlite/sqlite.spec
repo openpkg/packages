@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.5.5
+%define       V_sqlite   3.5.6
 %define       V_odbc     0.77
 %define       V_jdbc     20080130
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20080201
+Release:      20080207
 
 #   package options
 %option       with_assert          no
