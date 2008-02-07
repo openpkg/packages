@@ -32,10 +32,11 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      1.1.7
-Release:      20080101
+Release:      20080207
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/shiela/shiela-%{version}.tar.gz
+Patch0:       shiela.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ./configure \
