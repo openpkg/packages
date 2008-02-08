@@ -6,8 +6,8 @@ mirror:
 
 summary:
 	@l_prefix@/bin/mirror-summary \
-	    excerpt='root:root:/e/pub/.welcome:Important mirrors: :Look at' \
-	    full='root:root:/e/pub/MIRRORS:Hosted mirrors:  :End of' \
+	    excerpt='root:root:@l_prefix@/pub/.welcome:Important mirrors: :Look at' \
+	    full='root:root:@l_prefix@/pub/MIRRORS:Hosted mirrors:  :End of' \
 	    rooturl='ftp://ftp.example.com' \
-	    rootdir='/ftp/pub'
+	    rootdir='/pub'
 

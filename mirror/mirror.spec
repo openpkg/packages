@@ -32,7 +32,7 @@ Class:        BASE
 Group:        FTP
 License:      BSD
 Version:      2.9
-Release:      20080101
+Release:      20080208
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/mirror/mirror-%{version}.tar.gz
