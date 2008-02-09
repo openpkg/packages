@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      LGPL
-Version:      0.27.2
-Release:      20080101
+Version:      0.28.0
+Release:      20080209
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libs=%{l_prefix}/lib \
         --with-ssl \
         --with-libxml2 \
