@@ -30,7 +30,7 @@
 %define       V_perl                     5.10.0
 %define       V_extutils_depends         0.205
 %define       V_extutils_pkgconfig       1.09
-%define       V_extutils_modulemaker     0.49
+%define       V_extutils_modulemaker     0.51
 %define       V_extutils_makemaker       6.42
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          0.82
@@ -56,7 +56,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080129
+Release:      20080209
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
