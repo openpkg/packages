@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in	2006-12-28 22:34:36 +0100
-+++ Makefile.in	2006-12-29 08:43:16 +0100
+--- Makefile.in.orig	2007-08-22 14:26:55 +0200
++++ Makefile.in	2008-02-11 19:52:49 +0100
 @@ -33,7 +33,7 @@
  CFLAGS = @CFLAGS@
  ALL_CFLAGS = $(CPPFLAGS) $(INCLUDES) $(CFLAGS)
@@ -11,7 +11,7 @@ Index: Makefile.in
  TARGET = $(PACKAGE)
  SUBDIRS = lib/neon lib/intl
 @@ -55,7 +55,7 @@
- .PHONY: subdirs install again clean
+ .PHONY: subdirs install clean distclean
  
  $(TARGET): $(ALLOBJS) subdirs
 -	$(CC) $(LDFLAGS) -o $(TARGET) $(ALLOBJS) $(LIBS)
@@ -19,3 +19,15 @@ Index: Makefile.in
  
  .c.o:
  	$(CC) $(ALL_CFLAGS) -o $@ -c $<
+Index: src/cadaver.c
+--- src/cadaver.c.orig	2007-08-22 14:17:27 +0200
++++ src/cadaver.c	2008-02-11 19:56:16 +0100
+@@ -838,7 +838,7 @@
+ 
+     progname = argv[0];
+ 
+-#ifdef HAVE_SETLOCALE
++#if defined(HAVE_SETLOCALE) && defined(HAVE_LOCALE_H)
+     setlocale(LC_ALL, "");
+ #endif
+ 

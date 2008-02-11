@@ -37,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.23.0
-Release:      20080101
+Version:      0.23.1
+Release:      20080211
 
 #   list of sources
 Source0:      http://www.webdav.org/cadaver/cadaver-%{version}.tar.gz
@@ -82,6 +82,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libxml2 \
         --with-libs=%{l_prefix} \
         --with-included-neon \
