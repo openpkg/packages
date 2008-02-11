@@ -28,17 +28,18 @@ URL:          http://www.delegate.org/
 Vendor:       Yutaka Sato
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        EVAL
 Group:        Network
-License:      Freely distributable
+License:      Freely distributable via publicly accessible on-line media
 Version:      9.8.1
-Release:      20080101
+Release:      20080211
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
 Source1:      rc.delegate
 Source2:      delegated.cf
 Patch0:       delegate.patch
+%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
