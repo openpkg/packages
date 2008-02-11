@@ -31,7 +31,7 @@
 %define       V_graph_easy              0.60
 %define       V_graph_easy_as_svg       0.21
 %define       V_pdf_api2                0.69
-%define       V_pdf_api2_simple         1.1.3u
+%define       V_pdf_api2_simple         1.1.4u
 %define       V_pdf_extract             3.01
 %define       V_pdf_create              0.08
 %define       V_pdf_reuse               0.33
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080118
+Release:      20080211
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
