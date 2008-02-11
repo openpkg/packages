@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT/X11-style
 Version:      1.0.6
-Release:      20080101
+Release:      20080211
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/ex/ex-%{version}.tar.gz
@@ -76,6 +76,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
