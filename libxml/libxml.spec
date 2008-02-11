@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.6.31
-Release:      20080111
+Release:      20080211
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -77,6 +77,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-iconv=%{l_prefix} \
         --disable-shared \
         --disable-corba \

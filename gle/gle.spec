@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      4.1.1
-Release:      20080105
+Release:      20080211
 
 #   package options
 %option       with_x11  no
@@ -106,6 +106,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_x11}" == "yes"
         --with-x \
 %else

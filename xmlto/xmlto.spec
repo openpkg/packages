@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      0.0.19
-Release:      20080101
+Release:      20080211
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/xmlto/stable/xmlto-%{version}.tar.bz2
@@ -82,6 +82,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-bash=%{l_bash} \
         --with-getopt=%{l_prefix}/bin/getopt \
         --with-mktemp=%{l_prefix}/bin/mktemp
