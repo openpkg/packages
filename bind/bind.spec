@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080211
 
 #   package options
 %option       with_dnssec    yes
@@ -116,6 +116,7 @@ Conflicts:    powerdns
 %endif
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/bind \
         --localstatedir=%{l_prefix}/var/bind \
 %if "%{with_dnssec}" == "yes"
