@@ -26,7 +26,7 @@
 %define       V_re_engine_plugin         0.04_01
 %define       V_re_engine_posix          0.04
 %define       V_re_engine_pcre           0.15
-%define       V_re_engine_tre            0.01
+%define       V_re_engine_tre            0.02
 %define       V_regexp_bind              0.05
 %define       V_regexp_common            2.120
 %define       V_regexp_copy              0.06
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080101
+Release:      20080213
 
 #   package options
 %option       with_posix  no
@@ -104,62 +104,62 @@ AutoReqProv:  no
     - Regexp::Wildcards (%{V_regexp_wildcards})
 
 %track
-    prog perl-util:re-engine-POSIX = {
+    prog perl-regex:re-engine-POSIX = {
         version   = %{V_re_engine_posix}
         url       = http://www.cpan.org/authors/id/A/AV/AVAR/
         regex     = re-engine-POSIX-(__VER__)\.tar\.gz
     }
-    prog perl-util:re-engine-PCRE = {
+    prog perl-regex:re-engine-PCRE = {
         version   = %{V_re_engine_pcre}
         url       = http://www.cpan.org/authors/id/A/AV/AVAR/
         regex     = re-engine-PCRE-(__VER__)\.tar\.gz
     }
-    prog perl-util:re-engine-TRE = {
+    prog perl-regex:re-engine-TRE = {
         version   = %{V_re_engine_tre}
         url       = http://www.cpan.org/authors/id/A/AV/AVAR/
         regex     = re-engine-TRE-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Bind = {
+    prog perl-regex:Regexp-Bind = {
         version   = %{V_regexp_bind}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Bind-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Common = {
+    prog perl-regex:Regexp-Common = {
         version   = %{V_regexp_common}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Common-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Copy = {
+    prog perl-regex:Regexp-Copy = {
         version   = %{V_regexp_copy}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Copy-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Extended = {
+    prog perl-regex:Regexp-Extended = {
         version   = %{V_regexp_extended}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Extended-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Keep = {
+    prog perl-regex:Regexp-Keep = {
         version   = %{V_regexp_keep}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Keep-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Parser = {
+    prog perl-regex:Regexp-Parser = {
         version   = %{V_regexp_parser}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Parser-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Shellish = {
+    prog perl-regex:Regexp-Shellish = {
         version   = %{V_regexp_shellish}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Shellish-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Assemble = {
+    prog perl-regex:Regexp-Assemble = {
         version   = %{V_regexp_assemble}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Assemble-(__VER__)\.tar\.gz
     }
-    prog perl-util:Regexp-Wildcards = {
+    prog perl-regex:Regexp-Wildcards = {
         version   = %{V_regexp_wildcards}
         url       = http://www.cpan.org/modules/by-module/Regexp/
         regex     = Regexp-Wildcards-(__VER__)\.tar\.gz
