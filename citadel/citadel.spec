@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_citadel     7.31
+%define       V_libcitadel  1.05
+
 #   package information
 Name:         citadel
 Summary:      Messaging and Collaboration Platform
@@ -31,25 +35,27 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GNU
-Version:      7.24
-Release:      20080101
+Version:      %{V_citadel}
+Release:      20080213
 
 #   package options
 %option       with_ical   no
 %option       with_ldap   no
 
 #   list of sources
-Source0:      http://easyinstall.citadel.org/citadel-%{version}.tar.gz
+Source0:      http://easyinstall.citadel.org/citadel-%{V_citadel}.tar.gz
+Source1:      http://easyinstall.citadel.org/libcitadel-%{V_libcitadel}.tar.gz
 Patch0:       citadel.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, db >= 4.1, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, ncurses, openssl
-PreReq:       zlib, ncurses, openssl
+BuildPreReq:  zlib, ncurses, openssl, db
+PreReq:       zlib, ncurses, openssl, db
 %if "%{with_ical}" == "yes"
+BuildPreReq:  libical
 PreReq:       libical
 %endif
 %if "%{with_ldap}" == "yes"
@@ -74,15 +80,29 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build
+    ( cd libcitadel-%{V_libcitadel}
+      CC="%{l_cc}" \
+      CXX="%{l_cxx}" \
+      CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
+      CXXFLAGS="%{l_cxxflags -O} %{l_cppflags ncurses}" \
+      CPPFLAGS="%{l_cppflags} %{l_cppflags ncurses}" \
+      LDFLAGS="%{l_ldflags}" \
+      LIBS="-lz" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
     CXXFLAGS="%{l_cxxflags -O} %{l_cppflags ncurses}" \
-    CPPFLAGS="%{l_cppflags} %{l_cppflags ncurses}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags} %{l_cppflags ncurses} -I`pwd`/libcitadel-%{V_libcitadel}/lib" \
+    LDFLAGS="%{l_ldflags} -L`pwd`/libcitadel-%{V_libcitadel}/.libs" \
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -127,7 +147,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/spoolout \
         $RPM_BUILD_ROOT%{l_prefix}/var/citadel/network/systems
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
-        chkpwd $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        citadel citserver citmail getmail userlist chkpwd \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
         help/[a-z]* $RPM_BUILD_ROOT%{l_prefix}/share/citadel/help/
     %{l_shtool} install -c -m 744 %{l_value -s -a} \
