@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.0.2
-Release:      20080101
+Version:      1.0.3
+Release:      20080213
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libksba/libksba-%{version}.tar.bz2
@@ -48,7 +48,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    LibKSBA is the a CMS and X.509 access library used by some GnuPG
+    LibKSBA is the CMS and X.509 access library used by some GnuPG
     related software.
 
 %track
