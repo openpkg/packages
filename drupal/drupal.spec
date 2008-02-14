@@ -121,7 +121,7 @@
 %define       V_theme_spreadfirefox        1.0
 %define       V_theme_stylizedbeauty       1.0
 %define       V_theme_votebob              0.1
-%define       V_theme_zen                  0.8
+%define       V_theme_zen                  1.0
 
 #   package information
 Name:         drupal
