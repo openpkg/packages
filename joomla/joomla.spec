@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist   1.5.0
-%define       V_opkg   1.5.0
-%define       V_subdir 2/1/0/21064
+%define       V_dist   1.5.1
+%define       V_opkg   1.5.1
+%define       V_subdir 2/2/0/22006
 
 #   package information
 Name:         joomla
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20080130
+Release:      20080214
 
 #   list of sources
-Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla-%{V_dist}.tar.gz
+Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.tar.gz
 Source1:      joomla-setup.sh
 Source2:      joomla-apache.conf
 Source3:      rc.joomla
