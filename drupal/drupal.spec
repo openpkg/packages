@@ -106,7 +106,7 @@
 %define       V_theme_goldenhour           2.2
 %define       V_theme_greenhouse           1.1
 %define       V_theme_gutenberg            1.1
-%define       V_theme_internetjobs         1.1
+%define       V_theme_internetjobs         1.2
 %define       V_theme_internetservices     1.2
 %define       V_theme_itheme               1.5
 %define       V_theme_k2                   1.0
@@ -134,7 +134,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080214
+Release:      20080215
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
