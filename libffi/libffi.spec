@@ -23,19 +23,20 @@
 
 #   package information
 Name:         libffi
-Summary:      GCC Foreign Function Interface (FFI) Library
-URL:          http://sources.redhat.com/libffi/
-Vendor:       The GCC Project
+Summary:      Foreign Function Interface (FFI) Library
+URL:          http://sourceware.org/libffi/
+Vendor:       GNU, RedHat
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      20060612
-Release:      20080101
+Version:      3.0.1
+Release:      20080216
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/libffi-%{version}.tar.gz
+Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
+Patch0:       libffi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,35 +74,31 @@ AutoReqProv:  no
 %track
     prog libffi = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libffi/
+        url       = ftp://sourceware.org/pub/libffi/
         regex     = libffi-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -c
+    %setup -q
+    %patch -p0
 
 %build
-    cd gcc/libffi
-    srcdir=. \
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --with-multisrctop=src/ \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
+        --includedir=%{l_prefix}/include \
         --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd gcc/libffi
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/gcc/include/libffi/ffitarget.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/ffitarget.h
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gcc
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
