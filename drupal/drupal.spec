@@ -68,7 +68,7 @@
 %define       V_module_schema              6.x-1.2
 %define       V_module_sections            6.x-1.0
 %define       V_module_services            6.x-1.x-dev
-%define       V_module_trackback           6.x-1.x-dev
+%define       V_module_trackback           6.x-1.0
 %define       V_module_util                6.x-1.1
 
 #   package versions (additional themes)
