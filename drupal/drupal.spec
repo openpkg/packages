@@ -54,7 +54,7 @@
 %define       V_module_lightbox2           6.x-1.4
 %define       V_module_local_menu          6.x-1.1
 %define       V_module_logging_alerts      6.x-1.x-dev
-%define       V_module_marksmarty          6.x-1.0-rc2
+%define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.0
 %define       V_module_menutree            6.x-1.2
 %define       V_module_nice_menus          6.x-1.0
@@ -73,12 +73,12 @@
 
 #   package versions (additional themes)
 %define       V_theme_alek_2_0             6.x-1.x-dev
-%define       V_theme_amadou               6.x-1.0
+%define       V_theme_amadou               6.x-1.1
 %define       V_theme_barlow               6.x-1.0
 %define       V_theme_barron               6.x-1.x-dev
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
-%define       V_theme_fourseasons          6.x-1.0
+%define       V_theme_fourseasons          6.x-1.14
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
 
