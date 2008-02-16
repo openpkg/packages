@@ -21,107 +21,66 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_drupal                     5.7
-%define       V_module_adminblock          1.0
-%define       V_module_adsense             1.6
-%define       V_module_article             2.4
-%define       V_module_buddylist           1.0
-%define       V_module_codefilter          1.x
-%define       V_module_commentcloser       1.1
-%define       V_module_contextlinks        1.2
-%define       V_module_customerror         1.1
-%define       V_module_event               1.0
-%define       V_module_excerpt             1.2
-%define       V_module_feedback            1.x
-%define       V_module_forms               1.x
-%define       V_module_freelinking         1.2
-%define       V_module_front               4.0
-%define       V_module_glossary            1.x
-%define       V_module_hof                 1.1
-%define       V_module_image               1.6
-%define       V_module_interwiki           1.x
-%define       V_module_legal               1.3
-%define       V_module_livediscussions     1.2
-%define       V_module_mailhandler         1.2
-%define       V_module_nodevote            1.x
-%define       V_module_nodewords           1.7
-%define       V_module_notify              1.1
-%define       V_module_og                  5.4
-%define       V_module_paypal_framework    1.0
-%define       V_module_print               3.2
-%define       V_module_project             0.1
-%define       V_module_quotes              1.1
-%define       V_module_rsvp                1.3
-%define       V_module_scheduler           1.11
-%define       V_module_securesite          1.1
-%define       V_module_shoutbox            1.1
-%define       V_module_simplenews          1.2
-%define       V_module_sitemap             1.2
-%define       V_module_sitemenu            1.0
-%define       V_module_smartypants         1.0
-%define       V_module_smileys             1.1
-%define       V_module_subscriptions       1.9
-%define       V_module_survey              1.x
-%define       V_module_syndication         1.x
-%define       V_module_taxonomy_block      1.x
-%define       V_module_taxonomy_context    1.x
-%define       V_module_taxonomy_dhtml      2.2
-%define       V_module_taxonomy_menu       1.x
-%define       V_module_taxonomy_theme      1.1
-%define       V_module_textile             2.1
-%define       V_module_tinymce             1.x
-%define       V_module_trackback           1.4
-%define       V_module_troll               1.1
-%define       V_module_webform             1.9
-%define       V_module_week                1.2
-%define       V_module_wordfilter          1.x
-%define       V_theme_aeon                 1.x
-%define       V_theme_tidy                 1.0
-%define       V_theme_imapact              1.4
-%define       V_theme_universal            1.1
-%define       V_theme_shinobi              1.3
-%define       V_theme_abac                 1.4
-%define       V_theme_aberdeen             1.7
-%define       V_theme_amadou               3.5
-%define       V_theme_andreas09            1.0
-%define       V_theme_antiquemodern        1.2
-%define       V_theme_aquasoft             1.0
-%define       V_theme_arcmateria           1.1
-%define       V_theme_aurora               1.2
-%define       V_theme_barlow               1.3
-%define       V_theme_barron               1.6
-%define       V_theme_bluebreeze           1.2
-%define       V_theme_boxgrey              1.1
-%define       V_theme_channelnine          1.2
-%define       V_theme_combustion           1.0
-%define       V_theme_contented7           2.0
-%define       V_theme_danger4k             1.1
-%define       V_theme_dreamy               1.5
-%define       V_theme_fancy                1.0
-%define       V_theme_foliage              1.1
-%define       V_theme_garamond             1.1
-%define       V_theme_garlandrtl           1.0
-%define       V_theme_glossyblue           1.0
-%define       V_theme_goldenhour           2.2
-%define       V_theme_greenhouse           1.1
-%define       V_theme_gutenberg            1.1
-%define       V_theme_internetjobs         1.2
-%define       V_theme_internetservices     1.2
-%define       V_theme_itheme               1.5
-%define       V_theme_k2                   1.0
-%define       V_theme_mobi                 1.1
-%define       V_theme_nautica09            1.2
-%define       V_theme_nonzero              0.1
-%define       V_theme_ocadia               1.0-1
-%define       V_theme_orchad               1.3
-%define       V_theme_rezina               1.2
-%define       V_theme_sharepointlike       1.0
-%define       V_theme_sinatra              1.0-1
-%define       V_theme_spreadfirefox        1.0
-%define       V_theme_stylizedbeauty       1.0
-%define       V_theme_votebob              0.1
-%define       V_theme_zen                  1.0
+#   package versions (core)
+%define       V_drupal                     6.0
+
+#   package versions (extension modules)
+%define       V_module_archive             6.x-1.0
+%define       V_module_atom                6.x-1.0
+%define       V_module_captcha             6.x-1.0-rc1
+%define       V_module_captcha_pack        6.x-1.0-beta1
+%define       V_module_clickpath           6.x-1.0
+%define       V_module_codefilter          6.x-1.x-dev
+%define       V_module_condition           6.x-2.0
+%define       V_module_countdowntimer      6.x-2.1
+%define       V_module_devel               6.x-1.0
+%define       V_module_dir_listing         6.x-1.0-beta1
+%define       V_module_download_count      6.x-1.x-dev
+%define       V_module_event               6.x-2.x-dev
+%define       V_module_extlink             6.x-1.5
+%define       V_module_faq                 6.x-1.2
+%define       V_module_faq_ask             6.x-1.x-dev
+%define       V_module_fckeditor           6.x-1.1-beta2
+%define       V_module_filebrowser         6.x-1.1-beta1
+%define       V_module_fivestar            6.x-1.11-beta3
+%define       V_module_flashvideo          6.x-1.2-beta
+%define       V_module_footnotes           6.x-1.1
+%define       V_module_geshifilter         6.x-1.0-rc2
+%define       V_module_http_action         6.x-1.x-dev
+%define       V_module_image               6.x-1.x-dev
+%define       V_module_img_filter          6.x-0.1
+%define       V_module_jquery_plugin       6.x-1.0
+%define       V_module_jtooltips           6.x-1.8
+%define       V_module_lightbox2           6.x-1.4
+%define       V_module_local_menu          6.x-1.1
+%define       V_module_logging_alerts      6.x-1.x-dev
+%define       V_module_marksmarty          6.x-1.0-rc2
+%define       V_module_menu_breadcrumb     6.x-1.0
+%define       V_module_menutree            6.x-1.2
+%define       V_module_nice_menus          6.x-1.0
+%define       V_module_nicedit             6.x-1.x-dev
+%define       V_module_node_privacy_byrole 6.x-1.0
+%define       V_module_nodeauthor          6.x-1.2
+%define       V_module_persistent_login    6.x-1.4-beta2
+%define       V_module_pngfix              6.x-1.x-dev
+%define       V_module_print               6.x-1.x-dev
+%define       V_module_scheduler           6.x-1.0
+%define       V_module_schema              6.x-1.2
+%define       V_module_sections            6.x-1.0
+%define       V_module_services            6.x-1.x-dev
+%define       V_module_trackback           6.x-1.x-dev
+%define       V_module_util                6.x-1.1
+
+#   package versions (additional themes)
+%define       V_theme_alek_2_0             6.x-1.x-dev
+%define       V_theme_amadou               6.x-1.0
+%define       V_theme_barlow               6.x-1.0
+%define       V_theme_barron               6.x-1.x-dev
+%define       V_theme_bluebreeze           6.x-1.x-dev
+%define       V_theme_deco                 6.x-1.0
+%define       V_theme_fourseasons          6.x-1.0
+%define       V_theme_sky                  6.x-1.1
+%define       V_theme_zen                  6.x-1.x-dev
 
 #   package information
 Name:         drupal
@@ -130,119 +89,90 @@ URL:          http://www.drupal.org/
 Vendor:       Dries Buytaert et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080215
+Release:      20080216
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
-Source1:      http://ftp.drupal.org/files/projects/adminblock-5.x-%{V_module_adminblock}.tar.gz
-Source2:      http://ftp.drupal.org/files/projects/adsense-5.x-%{V_module_adsense}.tar.gz
-Source3:      http://ftp.drupal.org/files/projects/article-5.x-%{V_module_article}.tar.gz
-Source4:      http://ftp.drupal.org/files/projects/buddylist-5.x-%{V_module_buddylist}.tar.gz
-Source5:      http://ftp.drupal.org/files/projects/commentcloser-5.x-%{V_module_commentcloser}.tar.gz
-Source6:      http://ftp.drupal.org/files/projects/contextlinks-5.x-%{V_module_contextlinks}.tar.gz
-Source7:      http://ftp.drupal.org/files/projects/customerror-5.x-%{V_module_customerror}.tar.gz
-Source8:      http://ftp.drupal.org/files/projects/event-5.x-%{V_module_event}.tar.gz
-Source9:      http://ftp.drupal.org/files/projects/excerpt-5.x-%{V_module_excerpt}.tar.gz
-Source10:     http://ftp.drupal.org/files/projects/freelinking-5.x-%{V_module_freelinking}.tar.gz
-Source11:     http://ftp.drupal.org/files/projects/front-5.x-%{V_module_front}.tar.gz
-Source12:     http://ftp.drupal.org/files/projects/hof-5.x-%{V_module_hof}.tar.gz
-Source13:     http://ftp.drupal.org/files/projects/image-5.x-%{V_module_image}.tar.gz
-Source14:     http://ftp.drupal.org/files/projects/legal-5.x-%{V_module_legal}.tar.gz
-Source15:     http://ftp.drupal.org/files/projects/livediscussions-5.x-%{V_module_livediscussions}.tar.gz
-Source16:     http://ftp.drupal.org/files/projects/mailhandler-5.x-%{V_module_mailhandler}.tar.gz
-Source17:     http://ftp.drupal.org/files/projects/nodewords-5.x-%{V_module_nodewords}.tar.gz
-Source18:     http://ftp.drupal.org/files/projects/notify-5.x-%{V_module_notify}.tar.gz
-Source19:     http://ftp.drupal.org/files/projects/og-5.x-%{V_module_og}.tar.gz
-Source20:     http://ftp.drupal.org/files/projects/paypal_framework-5.x-%{V_module_paypal_framework}.tar.gz
-Source21:     http://ftp.drupal.org/files/projects/print-5.x-%{V_module_print}.tar.gz
-Source22:     http://ftp.drupal.org/files/projects/project-5.x-%{V_module_project}-beta.tar.gz
-Source23:     http://ftp.drupal.org/files/projects/quotes-5.x-%{V_module_quotes}.tar.gz
-Source24:     http://ftp.drupal.org/files/projects/rsvp-5.x-%{V_module_rsvp}.tar.gz
-Source25:     http://ftp.drupal.org/files/projects/scheduler-5.x-%{V_module_scheduler}.tar.gz
-Source26:     http://ftp.drupal.org/files/projects/securesite-5.x-%{V_module_securesite}.tar.gz
-Source27:     http://ftp.drupal.org/files/projects/shoutbox-5.x-%{V_module_shoutbox}.tar.gz
-Source28:     http://ftp.drupal.org/files/projects/simplenews-5.x-%{V_module_simplenews}.tar.gz
-Source29:     http://ftp.drupal.org/files/projects/site_map-5.x-%{V_module_sitemap}.tar.gz
-Source30:     http://ftp.drupal.org/files/projects/sitemenu-5.x-%{V_module_sitemenu}.tar.gz
-Source31:     http://ftp.drupal.org/files/projects/smartypants-5.x-%{V_module_smartypants}.tar.gz
-Source32:     http://ftp.drupal.org/files/projects/smileys-5.x-%{V_module_smileys}.tar.gz
-Source33:     http://ftp.drupal.org/files/projects/subscriptions-5.x-%{V_module_subscriptions}.tar.gz
-Source34:     http://ftp.drupal.org/files/projects/taxonomy_dhtml-5.x-%{V_module_taxonomy_dhtml}.tar.gz
-Source35:     http://ftp.drupal.org/files/projects/taxonomy_theme-5.x-%{V_module_taxonomy_theme}.tar.gz
-Source36:     http://ftp.drupal.org/files/projects/textile-5.x-%{V_module_textile}.tar.gz
-Source37:     http://ftp.drupal.org/files/projects/trackback-5.x-%{V_module_trackback}.tar.gz
-Source38:     http://ftp.drupal.org/files/projects/troll-5.x-%{V_module_troll}.tar.gz
-Source39:     http://ftp.drupal.org/files/projects/webform-5.x-%{V_module_webform}.tar.gz
-Source40:     http://ftp.drupal.org/files/projects/week-5.x-%{V_module_week}.tar.gz
-Source41:     http://ftp.drupal.org/files/projects/MyDrupal-Tidy-5.x-%{V_theme_tidy}.tar.gz
-Source42:     http://ftp.drupal.org/files/projects/MyDrupal_Impact-5.x-%{V_theme_imapact}.tar.gz
-Source43:     http://ftp.drupal.org/files/projects/MyDrupal_Universal-5.x-%{V_theme_universal}.tar.gz
-Source44:     http://ftp.drupal.org/files/projects/SHINOBI-5.x-%{V_theme_shinobi}.tar.gz
-Source45:     http://ftp.drupal.org/files/projects/abac-5.x-%{V_theme_abac}.tar.gz
-Source46:     http://ftp.drupal.org/files/projects/aberdeen-5.x-%{V_theme_aberdeen}.tar.gz
-Source47:     http://ftp.drupal.org/files/projects/amadou-5.x-%{V_theme_amadou}.tar.gz
-Source48:     http://ftp.drupal.org/files/projects/andreas09-5.x-%{V_theme_andreas09}.tar.gz
-Source49:     http://ftp.drupal.org/files/projects/antique_modern-5.x-%{V_theme_antiquemodern}.tar.gz
-Source50:     http://ftp.drupal.org/files/projects/aquasoft-5.x-%{V_theme_aquasoft}.tar.gz
-Source51:     http://ftp.drupal.org/files/projects/arcmateria-5.x-%{V_theme_arcmateria}.tar.gz
-Source52:     http://ftp.drupal.org/files/projects/aurora-5.x-%{V_theme_aurora}.tar.gz
-Source53:     http://ftp.drupal.org/files/projects/barlow-5.x-%{V_theme_barlow}.tar.gz
-Source54:     http://ftp.drupal.org/files/projects/barron-5.x-%{V_theme_barron}.tar.gz
-Source55:     http://ftp.drupal.org/files/projects/bluebreeze-5.x-%{V_theme_bluebreeze}.tar.gz
-Source56:     http://ftp.drupal.org/files/projects/box_grey-5.x-%{V_theme_boxgrey}.tar.gz
-Source57:     http://ftp.drupal.org/files/projects/channel_nine-5.x-%{V_theme_channelnine}.tar.gz
-Source58:     http://ftp.drupal.org/files/projects/combustion-5.x-%{V_theme_combustion}.tar.gz
-Source59:     http://ftp.drupal.org/files/projects/contented7-5.x-%{V_theme_contented7}.tar.gz
-Source60:     http://ftp.drupal.org/files/projects/danger4k-5.x-%{V_theme_danger4k}.tar.gz
-Source61:     http://ftp.drupal.org/files/projects/dreamy-5.x-%{V_theme_dreamy}.tar.gz
-Source62:     http://ftp.drupal.org/files/projects/fancy-5.x-%{V_theme_fancy}.tar.gz
-Source63:     http://ftp.drupal.org/files/projects/foliage-5.x-%{V_theme_foliage}.tar.gz
-Source64:     http://ftp.drupal.org/files/projects/garamond-5.x-%{V_theme_garamond}.tar.gz
-Source65:     http://ftp.drupal.org/files/projects/garlandrtl-5.x-%{V_theme_garlandrtl}.tar.gz
-Source66:     http://ftp.drupal.org/files/projects/glossyblue-5.x-%{V_theme_glossyblue}.tar.gz
-Source67:     http://ftp.drupal.org/files/projects/golden_hour-5.x-%{V_theme_goldenhour}.tar.gz
-Source68:     http://ftp.drupal.org/files/projects/greenhouse-5.x-%{V_theme_greenhouse}.tar.gz
-Source69:     http://ftp.drupal.org/files/projects/gutenberg-5.x-%{V_theme_gutenberg}.tar.gz
-Source70:     http://ftp.drupal.org/files/projects/internet_jobs-5.x-%{V_theme_internetjobs}.tar.gz
-Source71:     http://ftp.drupal.org/files/projects/internet_services-5.x-%{V_theme_internetservices}.tar.gz
-Source72:     http://ftp.drupal.org/files/projects/itheme-5.x-%{V_theme_itheme}.tar.gz
-Source73:     http://ftp.drupal.org/files/projects/k2-5.x-%{V_theme_k2}.tar.gz
-Source74:     http://ftp.drupal.org/files/projects/mobi-5.x-%{V_theme_mobi}.tar.gz
-Source75:     http://ftp.drupal.org/files/projects/nautica09-5.x-%{V_theme_nautica09}.tar.gz
-Source76:     http://ftp.drupal.org/files/projects/nonzero-5.x-%{V_theme_nonzero}.tar.gz
-Source77:     http://ftp.drupal.org/files/projects/ocadia-5.x-%{V_theme_ocadia}.tar.gz
-Source78:     http://ftp.drupal.org/files/projects/orchard-5.x-%{V_theme_orchad}.tar.gz
-Source79:     http://ftp.drupal.org/files/projects/rezina-5.x-%{V_theme_rezina}.tar.gz
-Source80:     http://ftp.drupal.org/files/projects/sharepoint-like-5.x-%{V_theme_sharepointlike}.tar.gz
-Source81:     http://ftp.drupal.org/files/projects/sinatra-5.x-%{V_theme_sinatra}.tar.gz
-Source82:     http://ftp.drupal.org/files/projects/spreadfirefox-5.x-%{V_theme_spreadfirefox}.tar.gz
-Source83:     http://ftp.drupal.org/files/projects/stylized_beauty-5.x-%{V_theme_stylizedbeauty}.tar.gz
-Source84:     http://ftp.drupal.org/files/projects/votebob-5.x-%{V_theme_votebob}.tar.gz
-Source85:     http://ftp.drupal.org/files/projects/zen-5.x-%{V_theme_zen}.tar.gz
-Source86:     drupal-setup.sh
-Source87:     drupal-cron.sh
-Source88:     drupal-apache.conf
-Source89:     rc.drupal
-Patch0:       drupal.patch
+Source1:      http://ftp.drupal.org/files/projects/archive-%{V_module_archive}.tar.gz
+Source2:      http://ftp.drupal.org/files/projects/atom-%{V_module_atom}.tar.gz
+Source3:      http://ftp.drupal.org/files/projects/captcha-%{V_module_captcha}.tar.gz
+Source4:      http://ftp.drupal.org/files/projects/captcha_pack-%{V_module_captcha_pack}.tar.gz
+Source5:      http://ftp.drupal.org/files/projects/clickpath-%{V_module_clickpath}.tar.gz
+Source6:      http://ftp.drupal.org/files/projects/codefilter-%{V_module_codefilter}.tar.gz
+Source7:      http://ftp.drupal.org/files/projects/condition-%{V_module_condition}.tar.gz
+Source8:      http://ftp.drupal.org/files/projects/countdowntimer-%{V_module_countdowntimer}.tar.gz
+Source9:      http://ftp.drupal.org/files/projects/devel-%{V_module_devel}.tar.gz
+Source10:     http://ftp.drupal.org/files/projects/dir_listing-%{V_module_dir_listing}.tar.gz
+Source11:     http://ftp.drupal.org/files/projects/download_count-%{V_module_download_count}.tar.gz
+Source12:     http://ftp.drupal.org/files/projects/event-%{V_module_event}.tar.gz
+Source13:     http://ftp.drupal.org/files/projects/extlink-%{V_module_extlink}.tar.gz
+Source14:     http://ftp.drupal.org/files/projects/faq-%{V_module_faq}.tar.gz
+Source15:     http://ftp.drupal.org/files/projects/faq_ask-%{V_module_faq_ask}.tar.gz
+Source16:     http://ftp.drupal.org/files/projects/fckeditor-%{V_module_fckeditor}.tar.gz
+Source17:     http://ftp.drupal.org/files/projects/filebrowser-%{V_module_filebrowser}.tar.gz
+Source18:     http://ftp.drupal.org/files/projects/fivestar-%{V_module_fivestar}.tar.gz
+Source19:     http://ftp.drupal.org/files/projects/flashvideo-%{V_module_flashvideo}.tar.gz
+Source20:     http://ftp.drupal.org/files/projects/footnotes-%{V_module_footnotes}.tar.gz
+Source21:     http://ftp.drupal.org/files/projects/geshifilter-%{V_module_geshifilter}.tar.gz
+Source22:     http://ftp.drupal.org/files/projects/http_action-%{V_module_http_action}.tar.gz
+Source23:     http://ftp.drupal.org/files/projects/image-%{V_module_image}.tar.gz
+Source24:     http://ftp.drupal.org/files/projects/img_filter-%{V_module_img_filter}.tar.gz
+Source25:     http://ftp.drupal.org/files/projects/jquery_plugin-%{V_module_jquery_plugin}.tar.gz
+Source26:     http://ftp.drupal.org/files/projects/jtooltips-%{V_module_jtooltips}.tar.gz
+Source27:     http://ftp.drupal.org/files/projects/lightbox2-%{V_module_lightbox2}.tar.gz
+Source28:     http://ftp.drupal.org/files/projects/local_menu-%{V_module_local_menu}.tar.gz
+Source29:     http://ftp.drupal.org/files/projects/logging_alerts-%{V_module_logging_alerts}.tar.gz
+Source30:     http://ftp.drupal.org/files/projects/marksmarty-%{V_module_marksmarty}.tar.gz
+Source31:     http://ftp.drupal.org/files/projects/menu_breadcrumb-%{V_module_menu_breadcrumb}.tar.gz
+Source32:     http://ftp.drupal.org/files/projects/menutree-%{V_module_menutree}.tar.gz
+Source33:     http://ftp.drupal.org/files/projects/nice_menus-%{V_module_nice_menus}.tar.gz
+Source34:     http://ftp.drupal.org/files/projects/nicedit-%{V_module_nicedit}.tar.gz
+Source35:     http://ftp.drupal.org/files/projects/node_privacy_byrole-%{V_module_node_privacy_byrole}.tar.gz
+Source36:     http://ftp.drupal.org/files/projects/nodeauthor-%{V_module_nodeauthor}.tar.gz
+Source37:     http://ftp.drupal.org/files/projects/persistent_login-%{V_module_persistent_login}.tar.gz
+Source38:     http://ftp.drupal.org/files/projects/pngfix-%{V_module_pngfix}.tar.gz
+Source39:     http://ftp.drupal.org/files/projects/print-%{V_module_print}.tar.gz
+Source40:     http://ftp.drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
+Source41:     http://ftp.drupal.org/files/projects/schema-%{V_module_schema}.tar.gz
+Source42:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}.tar.gz
+Source43:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
+Source44:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source45:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
+Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
+Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
+Source103:    http://ftp.drupal.org/files/projects/barron-%{V_theme_barron}.tar.gz
+Source104:    http://ftp.drupal.org/files/projects/bluebreeze-%{V_theme_bluebreeze}.tar.gz
+Source105:    http://ftp.drupal.org/files/projects/deco-%{V_theme_deco}.tar.gz
+Source106:    http://ftp.drupal.org/files/projects/fourseasons-%{V_theme_fourseasons}.tar.gz
+Source107:    http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
+Source108:    http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
+Source200:    drupal-setup.sh
+Source201:    drupal-cron.sh
+Source202:    drupal-apache.conf
+Source203:    rc.drupal
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-PreReq:       apache, pcre
+PreReq:       pcre, pcre::with_utf8
+PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_mbstring = yes
+PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
-PreReq:       pcre::with_utf8
+PreReq:       apache-php::with_sendmail = yes
+PreReq:       MTA
 AutoReq:      no
 AutoReqProv:  no
 
@@ -257,528 +187,341 @@ AutoReqProv:  no
     prog drupal = {
         version   = %{V_drupal}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >drupal-(5\.\d+)\.tar\.gz
+        regex     = drupal-(6\.\d+)\.tar\.gz
     }
-    prog drupal:adminblock = {
-        version   = %{V_module_adminblock}
+    prog drupal:module_archive = {
+        version   = %{V_module_archive}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >adminblock-5\.x-(__VER__)\.tar\.gz
+        regex     = archive-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:adsense = {
-        version   = %{V_module_adsense}
+    prog drupal:module_atom = {
+        version   = %{V_module_atom}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >adsense-5\.x-(__VER__)\.tar\.gz
+        regex     = atom-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:article = {
-        version   = %{V_module_article}
+    prog drupal:module_captcha = {
+        version   = %{V_module_captcha}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >article-5\.x-(__VER__)\.tar\.gz
+        regex     = captcha-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:buddylist = {
-        version   = %{V_module_buddylist}
+    prog drupal:module_captcha_pack = {
+        version   = %{V_module_captcha_pack}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >buddylist-5\.x-(\d+(\.\d+)+)\.tar\.gz
+        regex     = captcha_pack-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:commentcloser = {
-        version   = %{V_module_commentcloser}
+    prog drupal:module_clickpath = {
+        version   = %{V_module_clickpath}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >commentcloser-5\.x-(__VER__)\.tar\.gz
+        regex     = clickpath-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:contextlinks = {
-        version   = %{V_module_contextlinks}
+    prog drupal:module_codefilter = {
+        version   = %{V_module_codefilter}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >contextlinks-5\.x-(__VER__)\.tar\.gz
+        regex     = codefilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:customerror = {
-        version   = %{V_module_customerror}
+    prog drupal:module_condition = {
+        version   = %{V_module_condition}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >customerror-5\.x-(__VER__)\.tar\.gz
+        regex     = condition-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:event = {
+    prog drupal:module_countdowntimer = {
+        version   = %{V_module_countdowntimer}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = countdowntimer-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_devel = {
+        version   = %{V_module_devel}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = devel-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_dir_listing = {
+        version   = %{V_module_dir_listing}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = dir_listing-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_download_count = {
+        version   = %{V_module_download_count}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = download_count-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_event = {
         version   = %{V_module_event}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >event-5\.x-(__VER__)\.tar\.gz
+        regex     = event-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:excerpt = {
-        version   = %{V_module_excerpt}
+    prog drupal:module_extlink = {
+        version   = %{V_module_extlink}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >excerpt-5\.x-(__VER__)\.tar\.gz
+        regex     = extlink-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:freelinking = {
-        version   = %{V_module_freelinking}
+    prog drupal:module_faq = {
+        version   = %{V_module_faq}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >freelinking-5\.x-(\d+(\.\d+)+)\.tar\.gz
+        regex     = faq-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:front = {
-        version   = %{V_module_front}
+    prog drupal:module_faq_ask = {
+        version   = %{V_module_faq_ask}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >front-5\.x-(__VER__)\.tar\.gz
+        regex     = faq_ask-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:hof = {
-        version   = %{V_module_hof}
+    prog drupal:module_fckeditor = {
+        version   = %{V_module_fckeditor}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >hof-5\.x-(__VER__)\.tar\.gz
+        regex     = fckeditor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:image = {
+    prog drupal:module_filebrowser = {
+        version   = %{V_module_filebrowser}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = filebrowser-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_fivestar = {
+        version   = %{V_module_fivestar}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = fivestar-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_flashvideo = {
+        version   = %{V_module_flashvideo}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = flashvideo-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_footnotes = {
+        version   = %{V_module_footnotes}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = footnotes-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_geshifilter = {
+        version   = %{V_module_geshifilter}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = geshifilter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_http_action = {
+        version   = %{V_module_http_action}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = http_action-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_image = {
         version   = %{V_module_image}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >image-5\.x-(__VER__)\.tar\.gz
+        regex     = image-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:legal = {
-        version   = %{V_module_legal}
+    prog drupal:module_img_filter = {
+        version   = %{V_module_img_filter}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >legal-5\.x-(__VER__)\.tar\.gz
+        regex     = img_filter-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:livediscussions = {
-        version   = %{V_module_livediscussions}
+    prog drupal:module_jquery_plugin = {
+        version   = %{V_module_jquery_plugin}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >livediscussions-5\.x-(__VER__)\.tar\.gz
+        regex     = jquery_plugin-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:mailhandler = {
-        version   = %{V_module_mailhandler}
+    prog drupal:module_jtooltips = {
+        version   = %{V_module_jtooltips}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >mailhandler-5\.x-(__VER__)\.tar\.gz
+        regex     = jtooltips-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:nodewords = {
-        version   = %{V_module_nodewords}
+    prog drupal:module_lightbox2 = {
+        version   = %{V_module_lightbox2}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >nodewords-5\.x-(\d+(\.\d+)+)\.tar\.gz
+        regex     = lightbox2-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:notify = {
-        version   = %{V_module_notify}
+    prog drupal:module_local_menu = {
+        version   = %{V_module_local_menu}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >notify-5\.x-(__VER__)\.tar\.gz
+        regex     = local_menu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:og = {
-        version   = %{V_module_og}
+    prog drupal:module_logging_alerts = {
+        version   = %{V_module_logging_alerts}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >og-5\.x-(__VER__)\.tar\.gz
+        regex     = logging_alerts-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:paypal_framework = {
-        version   = %{V_module_paypal_framework}
+    prog drupal:module_marksmarty = {
+        version   = %{V_module_marksmarty}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >paypal_framework-5\.x-(__VER__)\.tar\.gz
+        regex     = marksmarty-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:print = {
+    prog drupal:module_menu_breadcrumb = {
+        version   = %{V_module_menu_breadcrumb}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = menu_breadcrumb-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_menutree = {
+        version   = %{V_module_menutree}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = menutree-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_nice_menus = {
+        version   = %{V_module_nice_menus}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = nice_menus-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_nicedit = {
+        version   = %{V_module_nicedit}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = nicedit-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_node_privacy_byrole = {
+        version   = %{V_module_node_privacy_byrole}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = node_privacy_byrole-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_nodeauthor = {
+        version   = %{V_module_nodeauthor}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = nodeauthor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_persistent_login = {
+        version   = %{V_module_persistent_login}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = persistent_login-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_pngfix = {
+        version   = %{V_module_pngfix}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = pngfix-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_print = {
         version   = %{V_module_print}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >print-5\.x-(__VER__)\.tar\.gz
+        regex     = print-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:project = {
-        version   = %{V_module_project}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >project-5\.x-(__VER__)-beta\.tar\.gz
-    }
-    prog drupal:quotes = {
-        version   = %{V_module_quotes}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >quotes-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:rsvp = {
-        version   = %{V_module_rsvp}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >rsvp-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:scheduler = {
+    prog drupal:module_scheduler = {
         version   = %{V_module_scheduler}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >scheduler-5.x-(__VER__)\.tar\.gz
+        regex     = scheduler-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:securesite = {
-        version   = %{V_module_securesite}
+    prog drupal:module_schema = {
+        version   = %{V_module_schema}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >securesite-5\.x-(__VER__)\.tar\.gz
+        regex     = schema-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:shoutbox = {
-        version   = %{V_module_shoutbox}
+    prog drupal:module_sections = {
+        version   = %{V_module_sections}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >shoutbox-5\.x-(__VER__)\.tar\.gz
+        regex     = sections-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:simplenews = {
-        version   = %{V_module_simplenews}
+    prog drupal:module_services = {
+        version   = %{V_module_services}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >simplenews-5\.x-(__VER__)\.tar\.gz
+        regex     = services-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:sitemap = {
-        version   = %{V_module_sitemap}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >site_map-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:sitemenu = {
-        version   = %{V_module_sitemenu}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >sitemenu-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:smartypants = {
-        version   = %{V_module_smartypants}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >smartypants-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:smileys = {
-        version   = %{V_module_smileys}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >smileys-5\.x-(\d+(\.\d+)+)\.tar\.gz
-    }
-    prog drupal:subscriptions = {
-        version   = %{V_module_subscriptions}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >subscriptions-5\.x-(\d+(\.\d+)+)\.tar\.gz
-    }
-    prog drupal:taxonomy_dhtml = {
-        version   = %{V_module_taxonomy_dhtml}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >taxonomy_dhtml-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:taxonomy_theme = {
-        version   = %{V_module_taxonomy_theme}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >taxonomy_theme-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:textile = {
-        version   = %{V_module_textile}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >textile-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:trackback = {
+    prog drupal:module_trackback = {
         version   = %{V_module_trackback}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >trackback-5\.x-(__VER__)\.tar\.gz
+        regex     = trackback-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:troll = {
-        version   = %{V_module_troll}
+    prog drupal:module_util = {
+        version   = %{V_module_util}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >troll-5\.x-(__VER__)\.tar\.gz
+        regex     = util-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:webform = {
-        version   = %{V_module_webform}
+    prog drupal:theme_alek_2_0 = {
+        version   = %{V_theme_alek_2_0}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >webform-5\.x-(__VER__)\.tar\.gz
+        regex     = alek_2_0-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:week = {
-        version   = %{V_module_week}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >week-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:tidy = {
-        version   = %{V_theme_tidy}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >MyDrupal-Tidy-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:imapact = {
-        version   = %{V_theme_imapact}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >MyDrupal_Impact-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:universal = {
-        version   = %{V_theme_universal}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >MyDrupal_Universal-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:shinobi = {
-        version   = %{V_theme_shinobi}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >SHINOBI-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:abac = {
-        version   = %{V_theme_abac}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >abac-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:aberdeen = {
-        version   = %{V_theme_aberdeen}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >aberdeen-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:amadou = {
+    prog drupal:theme_amadou = {
         version   = %{V_theme_amadou}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >amadou-5\.x-(__VER__)\.tar\.gz
+        regex     = amadou-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:andreas09 = {
-        version   = %{V_theme_andreas09}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >andreas09-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:antiquemodern = {
-        version   = %{V_theme_antiquemodern}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >antique_modern-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:aquasoft = {
-        version   = %{V_theme_aquasoft}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >aquasoft-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:arcmateria = {
-        version   = %{V_theme_arcmateria}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >arcmateria-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:aurora = {
-        version   = %{V_theme_aurora}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >aurora-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:barlow = {
+    prog drupal:theme_barlow = {
         version   = %{V_theme_barlow}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >barlow-5\.x-(__VER__)\.tar\.gz
+        regex     = barlow-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:barron = {
+    prog drupal:theme_barron = {
         version   = %{V_theme_barron}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >barron-5\.x-(__VER__)\.tar\.gz
+        regex     = barron-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:bluebreeze = {
+    prog drupal:theme_bluebreeze = {
         version   = %{V_theme_bluebreeze}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >bluebreeze-5\.x-(__VER__)\.tar\.gz
+        regex     = bluebreeze-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:boxgrey = {
-        version   = %{V_theme_boxgrey}
+    prog drupal:theme_deco = {
+        version   = %{V_theme_deco}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >box_grey-5\.x-(__VER__)\.tar\.gz
+        regex     = deco-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:channelnine = {
-        version   = %{V_theme_channelnine}
+    prog drupal:theme_fourseasons = {
+        version   = %{V_theme_fourseasons}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >channel_nine-5\.x-(__VER__)\.tar\.gz
+        regex     = fourseasons-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:combustion = {
-        version   = %{V_theme_combustion}
+    prog drupal:theme_sky = {
+        version   = %{V_theme_sky}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >combustion-5\.x-(__VER__)\.tar\.gz
+        regex     = sky-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:contented7 = {
-        version   = %{V_theme_contented7}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >contented7-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:danger4k = {
-        version   = %{V_theme_danger4k}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >danger4k-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:dreamy = {
-        version   = %{V_theme_dreamy}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >dreamy-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:fancy = {
-        version   = %{V_theme_fancy}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >fancy-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:foliage = {
-        version   = %{V_theme_foliage}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >foliage-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:garamond = {
-        version   = %{V_theme_garamond}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >garamond-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:garlandrtl = {
-        version   = %{V_theme_garlandrtl}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >garlandrtl-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:glossyblue = {
-        version   = %{V_theme_glossyblue}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >glossyblue-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:goldenhour = {
-        version   = %{V_theme_goldenhour}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >golden_hour-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:greenhouse = {
-        version   = %{V_theme_greenhouse}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >greenhouse-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:gutenberg = {
-        version   = %{V_theme_gutenberg}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >gutenberg-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:internetjobs = {
-        version   = %{V_theme_internetjobs}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >internet_jobs-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:internetservices = {
-        version   = %{V_theme_internetservices}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >internet_services-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:itheme = {
-        version   = %{V_theme_itheme}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >itheme-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:k2 = {
-        version   = %{V_theme_k2}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >k2-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:mobi = {
-        version   = %{V_theme_mobi}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >mobi-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:nautica09 = {
-        version   = %{V_theme_nautica09}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >nautica09-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:nonzero = {
-        version   = %{V_theme_nonzero}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >nonzero-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:ocadia = {
-        version   = %{V_theme_ocadia}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >ocadia-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:orchad = {
-        version   = %{V_theme_orchad}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >orchard-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:rezina = {
-        version   = %{V_theme_rezina}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >rezina-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:sharepointlike = {
-        version   = %{V_theme_sharepointlike}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >sharepoint-like-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:sinatra = {
-        version   = %{V_theme_sinatra}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >sinatra-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:spreadfirefox = {
-        version   = %{V_theme_spreadfirefox}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >spreadfirefox-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:stylizedbeauty = {
-        version   = %{V_theme_stylizedbeauty}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >stylized_beauty-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:votebob = {
-        version   = %{V_theme_votebob}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = >votebob-5\.x-(__VER__)\.tar\.gz
-    }
-    prog drupal:zen = {
+    prog drupal:theme_zen = {
         version   = %{V_theme_zen}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = >zen-5\.x-(\d+(\.\d+)+)\.tar\.gz
+        regex     = zen-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
 
 %prep
-    %setup -q -c
-    %patch -p0 -d drupal-%{V_drupal}
-    %{l_shtool} mkdir -f -p -m 755 drupal-%{V_drupal}/sites/all/modules
-    ( cd drupal-%{V_drupal}/sites/all/modules || exit 1
-      %{l_tar} xvfz %{SOURCE1}
-      %{l_tar} xvfz %{SOURCE2}
-      %{l_tar} xvfz %{SOURCE3}
-      %{l_tar} xvfz %{SOURCE4}
-      %{l_tar} xvfz %{SOURCE5}
-      %{l_tar} xvfz %{SOURCE6}
-      %{l_tar} xvfz %{SOURCE7}
-      %{l_tar} xvfz %{SOURCE8}
-      %{l_tar} xvfz %{SOURCE9}
-      %{l_tar} xvfz %{SOURCE10}
-      %{l_tar} xvfz %{SOURCE11}
-      %{l_tar} xvfz %{SOURCE12}
-      %{l_tar} xvfz %{SOURCE13}
-      %{l_tar} xvfz %{SOURCE14}
-      %{l_tar} xvfz %{SOURCE15}
-      %{l_tar} xvfz %{SOURCE16}
-      %{l_tar} xvfz %{SOURCE17}
-      %{l_tar} xvfz %{SOURCE18}
-      %{l_tar} xvfz %{SOURCE19}
-      %{l_tar} xvfz %{SOURCE20}
-      %{l_tar} xvfz %{SOURCE21}
-      %{l_tar} xvfz %{SOURCE22}
-      %{l_tar} xvfz %{SOURCE23}
-      %{l_tar} xvfz %{SOURCE24}
-      %{l_tar} xvfz %{SOURCE25}
-      %{l_tar} xvfz %{SOURCE26}
-      %{l_tar} xvfz %{SOURCE27}
-      %{l_tar} xvfz %{SOURCE28}
-      %{l_tar} xvfz %{SOURCE29}
-      %{l_tar} xvfz %{SOURCE30}
-      %{l_tar} xvfz %{SOURCE31}
-      %{l_tar} xvfz %{SOURCE32}
-      %{l_tar} xvfz %{SOURCE33}
-      %{l_tar} xvfz %{SOURCE34}
-      %{l_tar} xvfz %{SOURCE35}
-      %{l_tar} xvfz %{SOURCE36}
-      %{l_tar} xvfz %{SOURCE37}
-      %{l_tar} xvfz %{SOURCE38}
-      %{l_tar} xvfz %{SOURCE39}
-      %{l_tar} xvfz %{SOURCE40}
+    %setup -q -n drupal-%{version}
+    %{l_shtool} mkdir -f -p -m 755 \
+        sites/all/modules \
+        sites/all/themes
+    ( cd sites/all/modules || exit $?
+      %{l_tar} xfz %{SOURCE1}
+      %{l_tar} xfz %{SOURCE2}
+      %{l_tar} xfz %{SOURCE3}
+      %{l_tar} xfz %{SOURCE4}
+      %{l_tar} xfz %{SOURCE5}
+      %{l_tar} xfz %{SOURCE6}
+      %{l_tar} xfz %{SOURCE7}
+      %{l_tar} xfz %{SOURCE8}
+      %{l_tar} xfz %{SOURCE9}
+      %{l_tar} xfz %{SOURCE10}
+      %{l_tar} xfz %{SOURCE11}
+      %{l_tar} xfz %{SOURCE12}
+      %{l_tar} xfz %{SOURCE13}
+      %{l_tar} xfz %{SOURCE14}
+      %{l_tar} xfz %{SOURCE15}
+      %{l_tar} xfz %{SOURCE16}
+      %{l_tar} xfz %{SOURCE17}
+      %{l_tar} xfz %{SOURCE18}
+      %{l_tar} xfz %{SOURCE19}
+      %{l_tar} xfz %{SOURCE20}
+      %{l_tar} xfz %{SOURCE21}
+      %{l_tar} xfz %{SOURCE22}
+      %{l_tar} xfz %{SOURCE23}
+      %{l_tar} xfz %{SOURCE24}
+      %{l_tar} xfz %{SOURCE25}
+      %{l_tar} xfz %{SOURCE26}
+      %{l_tar} xfz %{SOURCE27}
+      %{l_tar} xfz %{SOURCE28}
+      %{l_tar} xfz %{SOURCE29}
+      %{l_tar} xfz %{SOURCE30}
+      %{l_tar} xfz %{SOURCE31}
+      %{l_tar} xfz %{SOURCE32}
+      %{l_tar} xfz %{SOURCE33}
+      %{l_tar} xfz %{SOURCE34}
+      %{l_tar} xfz %{SOURCE35}
+      %{l_tar} xfz %{SOURCE36}
+      %{l_tar} xfz %{SOURCE37}
+      %{l_tar} xfz %{SOURCE38}
+      %{l_tar} xfz %{SOURCE39}
+      %{l_tar} xfz %{SOURCE40}
+      %{l_tar} xfz %{SOURCE41}
+      %{l_tar} xfz %{SOURCE42}
+      %{l_tar} xfz %{SOURCE43}
+      %{l_tar} xfz %{SOURCE44}
+      %{l_tar} xfz %{SOURCE45}
     ) || exit $?
-    %{l_shtool} mkdir -f -p -m 755 drupal-%{V_drupal}/sites/all/themes
-    ( cd drupal-%{V_drupal}/sites/all/themes || exit 1
-      %{l_tar} xvfz %{SOURCE41}
-      %{l_tar} xvfz %{SOURCE42}
-      %{l_tar} xvfz %{SOURCE43}
-      %{l_tar} xvfz %{SOURCE44}
-      %{l_tar} xvfz %{SOURCE45}
-      %{l_tar} xvfz %{SOURCE46}
-      %{l_tar} xvfz %{SOURCE47}
-      %{l_tar} xvfz %{SOURCE48}
-      %{l_tar} xvfz %{SOURCE49}
-      %{l_tar} xvfz %{SOURCE50}
-      %{l_tar} xvfz %{SOURCE51}
-      %{l_tar} xvfz %{SOURCE52}
-      %{l_tar} xvfz %{SOURCE53}
-      %{l_tar} xvfz %{SOURCE54}
-      %{l_tar} xvfz %{SOURCE54}
-      %{l_tar} xvfz %{SOURCE55}
-      %{l_tar} xvfz %{SOURCE56}
-      %{l_tar} xvfz %{SOURCE57}
-      %{l_tar} xvfz %{SOURCE58}
-      %{l_tar} xvfz %{SOURCE59}
-      %{l_tar} xvfz %{SOURCE60}
-      %{l_tar} xvfz %{SOURCE61}
-      %{l_tar} xvfz %{SOURCE62}
-      %{l_tar} xvfz %{SOURCE63}
-      %{l_tar} xvfz %{SOURCE64}
-      %{l_tar} xvfz %{SOURCE65}
-      %{l_tar} xvfz %{SOURCE66}
-      %{l_tar} xvfz %{SOURCE67}
-      %{l_tar} xvfz %{SOURCE68}
-      %{l_tar} xvfz %{SOURCE69}
-      %{l_tar} xvfz %{SOURCE70}
-      %{l_tar} xvfz %{SOURCE71}
-      %{l_tar} xvfz %{SOURCE72}
-      %{l_tar} xvfz %{SOURCE73}
-      %{l_tar} xvfz %{SOURCE74}
-      %{l_tar} xvfz %{SOURCE75}
-      %{l_tar} xvfz %{SOURCE76}
-      %{l_tar} xvfz %{SOURCE77}
-      %{l_tar} xvfz %{SOURCE78}
-      %{l_tar} xvfz %{SOURCE79}
-      %{l_tar} xvfz %{SOURCE80}
-      %{l_tar} xvfz %{SOURCE81}
-      %{l_tar} xvfz %{SOURCE82}
-      %{l_tar} xvfz %{SOURCE83}
-      %{l_tar} xvfz %{SOURCE84}
-      %{l_tar} xvfz %{SOURCE85}
+    ( cd sites/all/themes || exit $?
+      %{l_tar} xfz %{SOURCE100}
+      %{l_tar} xfz %{SOURCE101}
+      %{l_tar} xfz %{SOURCE102}
+      %{l_tar} xfz %{SOURCE103}
+      %{l_tar} xfz %{SOURCE104}
+      %{l_tar} xfz %{SOURCE105}
+      %{l_tar} xfz %{SOURCE106}
+      %{l_tar} xfz %{SOURCE107}
+      %{l_tar} xfz %{SOURCE108}
     ) || exit $?
 
 %build
@@ -795,24 +538,29 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/log
 
-    #   install all files and strip down installation afterwards
-    cp -rp drupal-%{V_drupal}/* drupal-%{V_drupal}/.htaccess \
+    #   install all files (and strip down installation afterwards)
+    cp -rp * .htaccess \
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal/
+
+    #   pre-configure settings.php
+    %{l_shtool} subst \
+        -e 's|^\( *\$db_url\) *=.*$|\1 = "mysql://drupal:drupal@localhost/drupal";|' \
+        $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/default.settings.php
 
     #   set data location
     %{l_shtool} mkln -s \
        $RPM_BUILD_ROOT%{l_prefix}/var/drupal/files \
-       $RPM_BUILD_ROOT%{l_prefix}/share/drupal/
+       $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.drupal} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install MySQL database setup script
+    #   install database setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE drupal-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/drupal-setup
 
-    #   install Cron job script
+    #   install crond(8) job script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE drupal-cron.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/drupal-cron
 
@@ -829,7 +577,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/drupal' \
-        '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/drupal'
 
 %files -f files
@@ -844,12 +592,18 @@ AutoReqProv:  no
           echo "   initialize the Drupal database like this:"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup"
-          echo "   But remember to configure your MySQL installation first."
-          echo "   At least set a MySQL administrator password in:"
-          echo "     \$ $RPM_INSTALL_PREFIX/bin/mysqladmin -u root password FOO"
-          echo "     \$ $RPM_INSTALL_PREFIX/etc/mysql/my.pwd"
           echo ""
-          echo "2. By default, Drupal is run by the OpenPKG cron jobs only every"
+          echo "2. Now Drupal by running"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc drupal start"
+          echo "   and connect with a browser to:"
+          echo "     http://127.0.0.1:8080/install.php"
+          echo "   Follow the instructions. On the page \"Database configuration\""
+          echo "   use database name \"drupal\", database username \"drupal\" and"
+          echo "   database password \"drupal\". Also create an account and login."
+          echo "   The first account will automatically become the main administrator"
+          echo "   account with total control over your Drupal site."
+          echo ""
+          echo "3. By default, Drupal is run by the OpenPKG cron jobs only every"
           echo "   15 minutes. To run Drupal every 5 minutes for more granular"
           echo "   data gathering, set this variable:"
           echo "     # $RPM_INSTALL_PREFIX/etc/rc.conf:"
@@ -858,20 +612,12 @@ AutoReqProv:  no
           echo "     # system crontab:"
           echo "     */5 * * * * %{l_rusr} $RPM_INSTALL_PREFIX/sbin/drupal-cron"
           echo ""
-          echo "3. By default, Drupal runs its own Apache server on IPv4 address"
+          echo "4. By default, Drupal runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 80. Please change this by editing the"
           echo "   \"Listen 127.0.0.1:80\" directive in"
           echo "   $RPM_INSTALL_PREFIX/etc/drupal/drupal-apache.conf"
           echo "   Also do not forget to adjust the \$base_url variable in:"
           echo "   $RPM_INSTALL_PREFIX/etc/drupal/default/settings.php"
-          echo ""
-          echo "4. After this postinstallation, start Drupal by running"
-          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc drupal start"
-          echo "   and connect with a browser to:"
-          echo "     http://127.0.0.1:80/"
-          echo "   Create an account and login. The first account will"
-          echo "   automatically become the main administrator account"
-          echo "   with total control over your Drupal site."
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then
