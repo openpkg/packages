@@ -70,6 +70,7 @@
 %define       V_module_services            6.x-1.x-dev
 %define       V_module_trackback           6.x-1.0
 %define       V_module_util                6.x-1.1
+%define       V_module_votingapi           6.x-2.x-dev
 
 #   package versions (additional themes)
 %define       V_theme_alek_2_0             6.x-1.x-dev
@@ -142,6 +143,7 @@ Source42:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}
 Source43:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
 Source44:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
 Source45:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source46:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -414,6 +416,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = util-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_votingapi = {
+        version   = %{V_module_votingapi}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = votingapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:theme_alek_2_0 = {
         version   = %{V_theme_alek_2_0}
         url       = http://ftp.drupal.org/files/projects/
@@ -511,6 +518,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE43}
       %{l_tar} xfz %{SOURCE44}
       %{l_tar} xfz %{SOURCE45}
+      %{l_tar} xfz %{SOURCE46}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
