@@ -191,6 +191,9 @@ Conflicts:    exim, sendmail, ssmtp
     if [ -f /usr/lib/libdl.so -o -f /usr/lib/libdl.a ]; then
         AUXLIBS="$AUXLIBS -ldl"
     fi
+    if [ -f /usr/lib64/libdl.so -o -f /usr/lib64/libdl.a ]; then
+        AUXLIBS="$AUXLIBS -ldl"
+    fi
 %endif
 %if "%{with_ssl}" == "yes"
     CCARGS="$CCARGS -DUSE_TLS"
