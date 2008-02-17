@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.10.0
-Release:      20080103
+Release:      20080217
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -154,6 +154,21 @@ AutoReqProv:  no
                 -type f -name ".packlist" -print`
       find $RPM_BUILD_ROOT%{l_prefix}/lib/perl/ \
            -name "*.orig" -print | xargs rm -f
+    ) || exit $?
+
+    #   assume ownership for various arch/site/vendor install dirs
+    ( eval `./perl -V:installarchlib \
+                   -V:installprivlib \
+                   -V:installsitearch \
+                   -V:installsitelib \
+                   -V:installvendorarch \
+                   -V:installvendorlib`
+      %{l_shtool} mkdir -p "$RPM_BUILD_ROOT$installarchlib/auto" \
+                           "$RPM_BUILD_ROOT$installprivlib/auto" \
+                           "$RPM_BUILD_ROOT$installsitearch/auto" \
+                           "$RPM_BUILD_ROOT$installsitelib/auto" \
+                           "$RPM_BUILD_ROOT$installvendorarch/auto" \
+                           "$RPM_BUILD_ROOT$installvendorlib/auto"
     ) || exit $?
 
     #   strip binary files
