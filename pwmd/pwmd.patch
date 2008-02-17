@@ -12,9 +12,9 @@ Index: libpwmd-5.0.2/pwmc.c
  
      while ((opt = getopt(argc, argv, "c:I:XT:N:D:hvP:p:s:Sd:")) != EOF) {
  	switch (opt) {
-Index: pwmd-1.6/src/Makefile.am
---- pwmd-1.6/src/Makefile.am.orig	2008-01-02 01:25:17 +0100
-+++ pwmd-1.6/src/Makefile.am	2008-01-13 09:47:58 +0100
+Index: pwmd-1.7/src/Makefile.am
+--- pwmd-1.7/src/Makefile.am.orig	2008-01-02 01:25:17 +0100
++++ pwmd-1.7/src/Makefile.am	2008-01-13 09:47:58 +0100
 @@ -1,7 +1,7 @@
  bin_PROGRAMS = pwmd
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
