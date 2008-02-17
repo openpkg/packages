@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      2.16.0
-Release:      20080206
+Version:      2.16.1
+Release:      20080217
 
 #   list of sources
 Source0:      http://oss.oetiker.ch/mrtg/pub/mrtg-%{version}.tar.gz
