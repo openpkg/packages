@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20080217
+Release:      20080218
 
 #   package options
 %option       with_perl   no
@@ -163,7 +163,7 @@ AutoReqProv:  no
     }
     prog yaml:java-jvyaml = {
         version   = %{V_java_jvyaml}
-        url       = https://jvyaml.dev.java.net/servlets/ProjectDocumentList
+        url       = http://jvyaml.dev.java.net/servlets/ProjectDocumentList
         regex     = jvyaml-src-(__VER__)\.tar\.gz
     }
     prog yaml:java-jyaml = {
