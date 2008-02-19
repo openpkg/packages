@@ -39,12 +39,12 @@
 %define       V_module_email_registration  6.x-1.0
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_extlink             6.x-1.5
-%define       V_module_faq                 6.x-1.2
+%define       V_module_faq                 6.x-1.3
 %define       V_module_faq_ask             6.x-1.x-dev
 %define       V_module_fckeditor           6.x-1.1-beta2
 %define       V_module_filebrowser         6.x-1.1-beta1
 %define       V_module_fivestar            6.x-1.11-beta3
-%define       V_module_flashvideo          6.x-1.2-x
+%define       V_module_flashvideo          6.x-1.2-beta4
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_geshifilter         6.x-1.0-rc2
 %define       V_module_http_action         6.x-1.x-dev
@@ -76,6 +76,7 @@
 %define       V_module_trackback           6.x-1.0
 %define       V_module_util                6.x-1.1
 %define       V_module_votingapi           6.x-2.x-dev
+%define       V_module_xstandard           6.x-1.0-beta2
 
 #   package versions (additional themes)
 %define       V_theme_alek_2_0             6.x-1.x-dev
@@ -103,7 +104,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080218
+Release:      20080219
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -158,6 +159,7 @@ Source48:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
 Source49:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
 Source50:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
 Source51:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source52:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -462,6 +464,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = votingapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_xstandard = {
+        version   = %{V_module_xstandard}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = xstandard-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:theme_alek_2_0 = {
         version   = %{V_theme_alek_2_0}
         url       = http://ftp.drupal.org/files/projects/
@@ -575,6 +582,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE49}
       %{l_tar} xfz %{SOURCE50}
       %{l_tar} xfz %{SOURCE51}
+      %{l_tar} xfz %{SOURCE52}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
