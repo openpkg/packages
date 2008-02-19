@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      0.3.1
-Release:      20080101
+Release:      20080219
 
 #   package options
 %option       with_fsl  yes
