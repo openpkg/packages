@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      3.11.1
-Release:      20080213
+Version:      3.11.3
+Release:      20080219
 
 #   package options
 %option       with_kerberos no
@@ -118,7 +118,7 @@ AutoReqProv:  no
         --disable-klogd
 
     #   build program
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT

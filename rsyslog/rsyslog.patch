@@ -1,6 +1,6 @@
 Index: config.h.in
---- config.h.in.orig	2008-01-18 19:48:17 +0100
-+++ config.h.in	2008-01-21 18:58:10 +0100
+--- config.h.in.orig	2008-02-18 10:51:24 +0100
++++ config.h.in	2008-02-19 19:34:44 +0100
 @@ -1,7 +1,9 @@
  /* config.h.in.  Generated from configure.ac by autoheader.  */
  
@@ -13,7 +13,7 @@ Index: config.h.in
  #undef FEATURE_REGEXP
 Index: net.h
 --- net.h.orig	2008-01-18 19:47:19 +0100
-+++ net.h	2008-01-21 18:58:10 +0100
++++ net.h	2008-02-19 19:34:44 +0100
 @@ -23,6 +23,9 @@
  #ifndef INCLUDED_NET_H
  #define INCLUDED_NET_H
@@ -25,9 +25,9 @@ Index: net.h
  #include <netinet/in.h>
  
 Index: queue.c
---- queue.c.orig	2008-01-21 00:56:38 +0100
-+++ queue.c	2008-01-21 18:58:10 +0100
-@@ -45,6 +45,8 @@
+--- queue.c.orig	2008-02-15 15:38:22 +0100
++++ queue.c	2008-02-19 19:34:44 +0100
+@@ -38,6 +38,8 @@
  #include <fcntl.h>
  #include <unistd.h>
  #include <errno.h>
@@ -36,10 +36,21 @@ Index: queue.c
  
  #include "rsyslog.h"
  #include "syslogd.h"
+Index: stream.c
+--- stream.c.orig	2008-02-14 10:48:09 +0100
++++ stream.c	2008-02-19 19:34:44 +0100
+@@ -37,6 +37,7 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <errno.h>
++#include <sys/stat.h>
+ 
+ #include "rsyslog.h"
+ #include "syslogd.h"
 Index: syslogd.c
---- syslogd.c.orig	2008-01-20 23:38:09 +0100
-+++ syslogd.c	2008-01-21 18:58:10 +0100
-@@ -135,6 +135,7 @@
+--- syslogd.c.orig	2008-02-19 19:34:44 +0100
++++ syslogd.c	2008-02-19 19:38:18 +0100
+@@ -133,6 +133,7 @@
  #include <sys/wait.h>
  #include <sys/file.h>
  #include <sys/time.h>
