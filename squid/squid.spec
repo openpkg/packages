@@ -37,13 +37,14 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20080101
+Release:      20080220
 
 #   package options
-%option       with_fsl   yes
-%option       with_ssl   no
-%option       with_snmp  no
-%option       with_ntlm  no
+%option       with_fsl        yes
+%option       with_ssl        no
+%option       with_snmp       no
+%option       with_ntlm       no
+%option       with_largefiles no
 
 #   list of sources
 Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.STABLE%{V_rev}.tar.gz
@@ -121,6 +122,9 @@ AutoReqProv:  no
         --enable-external-acl-helpers="wbinfo_group" \
 %else
         --enable-auth="basic digest" \
+%endif
+%if "%{with_largefiles}" == "yes"
+        --with-large-files \
 %endif
         --enable-basic-auth-helpers="NCSA" \
         --enable-digest-auth-helpers="password" \
