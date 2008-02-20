@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20080219
+Release:      20080220
 
 #   package options
 %option       with_x11   no
