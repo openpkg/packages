@@ -39,7 +39,7 @@
 %define       V_module_email_registration  6.x-1.0
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_extlink             6.x-1.5
-%define       V_module_faq                 6.x-1.3
+%define       V_module_faq                 6.x-1.4
 %define       V_module_faq_ask             6.x-1.x-dev
 %define       V_module_fckeditor           6.x-1.1-beta2
 %define       V_module_filebrowser         6.x-1.1-beta1
@@ -49,12 +49,12 @@
 %define       V_module_geshifilter         6.x-1.0-rc2
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
-%define       V_module_img_filter          6.x-0.3
+%define       V_module_img_filter          6.x-0.4
 %define       V_module_jquery_plugin       6.x-1.0
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_lightbox2           6.x-1.4
-%define       V_module_local_menu          6.x-1.1
+%define       V_module_local_menu          6.x-1.2
 %define       V_module_logging_alerts      6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.0
@@ -63,6 +63,7 @@
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_privacy_byrole 6.x-1.0
 %define       V_module_nodeauthor          6.x-1.2
+%define       V_module_nodeupdates         6.x-1.x-dev
 %define       V_module_pathauto            6.x-1.x-dev
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
@@ -72,6 +73,7 @@
 %define       V_module_schema              6.x-1.2
 %define       V_module_sections            6.x-1.0
 %define       V_module_services            6.x-1.x-dev
+%define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_splash              6.x-1.0
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-2.x-dev
@@ -95,6 +97,7 @@
 #   package versions (auxilliary libraries)
 %define       V_aux_fckeditor              2.5.1
 %define       V_aux_geshi                  1.0.7.20
+%define       V_aux_simplepie              1.1
 
 #   package information
 Name:         drupal
@@ -107,7 +110,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080220
+Release:      20080221
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
@@ -149,23 +152,25 @@ Source35:     http://ftp.drupal.org/files/projects/nice_menus-%{V_module_nice_me
 Source36:     http://ftp.drupal.org/files/projects/nicedit-%{V_module_nicedit}.tar.gz
 Source37:     http://ftp.drupal.org/files/projects/node_privacy_byrole-%{V_module_node_privacy_byrole}.tar.gz
 Source38:     http://ftp.drupal.org/files/projects/nodeauthor-%{V_module_nodeauthor}.tar.gz
-Source39:     http://ftp.drupal.org/files/projects/pathauto-%{V_module_pathauto}.tar.gz
-Source40:     http://ftp.drupal.org/files/projects/pathfilter-%{V_module_pathfilter}.tar.gz
-Source41:     http://ftp.drupal.org/files/projects/persistent_login-%{V_module_persistent_login}.tar.gz
-Source42:     http://ftp.drupal.org/files/projects/pngfix-%{V_module_pngfix}.tar.gz
-Source43:     http://ftp.drupal.org/files/projects/print-%{V_module_print}.tar.gz
-Source44:     http://ftp.drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
-Source45:     http://ftp.drupal.org/files/projects/schema-%{V_module_schema}.tar.gz
-Source46:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}.tar.gz
-Source47:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
-Source48:     http://ftp.drupal.org/files/projects/splash-%{V_module_splash}.tar.gz
-Source49:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table_altrow}.tar.gz
-Source50:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
-Source51:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
-Source52:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
-Source53:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
-Source54:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source55:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source39:     http://ftp.drupal.org/files/projects/nodeupdates-%{V_module_nodeupdates}.tar.gz
+Source40:     http://ftp.drupal.org/files/projects/pathauto-%{V_module_pathauto}.tar.gz
+Source41:     http://ftp.drupal.org/files/projects/pathfilter-%{V_module_pathfilter}.tar.gz
+Source42:     http://ftp.drupal.org/files/projects/persistent_login-%{V_module_persistent_login}.tar.gz
+Source43:     http://ftp.drupal.org/files/projects/pngfix-%{V_module_pngfix}.tar.gz
+Source44:     http://ftp.drupal.org/files/projects/print-%{V_module_print}.tar.gz
+Source45:     http://ftp.drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
+Source46:     http://ftp.drupal.org/files/projects/schema-%{V_module_schema}.tar.gz
+Source47:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}.tar.gz
+Source48:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
+Source49:     http://ftp.drupal.org/files/projects/simplefeed-%{V_module_simplefeed}.tar.gz
+Source50:     http://ftp.drupal.org/files/projects/splash-%{V_module_splash}.tar.gz
+Source51:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table_altrow}.tar.gz
+Source52:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
+Source53:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
+Source54:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source55:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source56:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source57:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -177,6 +182,7 @@ Source107:    http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
 Source108:    http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
 Source200:    http://switch.dl.sourceforge.net/fckeditor/FCKeditor_%{V_aux_fckeditor}.tar.gz
 Source201:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
+Source202:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
 Source300:    drupal-setup.sh
 Source301:    drupal-cron.sh
 Source302:    drupal-apache.conf
@@ -185,7 +191,7 @@ Source303:    rc.drupal
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
@@ -405,6 +411,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = nodeauthor-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_nodeupdates = {
+        version   = %{V_module_nodeupdates}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = nodeupdates-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_pathauto = {
         version   = %{V_module_pathauto}
         url       = http://ftp.drupal.org/files/projects/
@@ -449,6 +460,11 @@ AutoReqProv:  no
         version   = %{V_module_services}
         url       = http://ftp.drupal.org/files/projects/
         regex     = services-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_simplefeed = {
+        version   = %{V_module_simplefeed}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = simplefeed-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal:module_splash = {
         version   = %{V_module_splash}
@@ -545,6 +561,11 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/geshi/
         regex     = GeSHi-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
+    prog drupal:aux_simplepie = {
+        version   = %{V_aux_simplepie}
+        url       = http://simplepie.org/downloads/?download
+        regex     = simplepie-(\d+\.\d+(\.\d+)*)\.zip
+    }
 
 %prep
     %setup -q -n drupal-%{version}
@@ -607,6 +628,8 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE53}
       %{l_tar} xfz %{SOURCE54}
       %{l_tar} xfz %{SOURCE55}
+      %{l_tar} xfz %{SOURCE56}
+      %{l_tar} xfz %{SOURCE57}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
@@ -626,6 +649,11 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE201}
       rm -rf gehsi/docs
       rm -rf gehsi/contrib
+    ) || exit $?
+    ( cd sites/all/modules/simplefeed || exit $?
+      unzip -q -x %{SOURCE202}
+      mv "SimplePie %{V_aux_simplepie}/simplepie.inc" .
+      rm -rf "SimplePie %{V_aux_simplepie}"
     ) || exit $?
 
 %build
