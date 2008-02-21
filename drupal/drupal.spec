@@ -91,6 +91,7 @@
 %define       V_theme_barron               6.x-1.x-dev
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
+%define       V_theme_framework            6.x-1.3
 %define       V_theme_fourseasons          6.x-1.14
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
@@ -179,9 +180,10 @@ Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.
 Source103:    http://ftp.drupal.org/files/projects/barron-%{V_theme_barron}.tar.gz
 Source104:    http://ftp.drupal.org/files/projects/bluebreeze-%{V_theme_bluebreeze}.tar.gz
 Source105:    http://ftp.drupal.org/files/projects/deco-%{V_theme_deco}.tar.gz
-Source106:    http://ftp.drupal.org/files/projects/fourseasons-%{V_theme_fourseasons}.tar.gz
-Source107:    http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
-Source108:    http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
+Source106:    http://ftp.drupal.org/files/projects/framework-%{V_theme_framework}.tar.gz
+Source107:    http://ftp.drupal.org/files/projects/fourseasons-%{V_theme_fourseasons}.tar.gz
+Source108:    http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
+Source109:    http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
 Source200:    http://switch.dl.sourceforge.net/fckeditor/FCKeditor_%{V_aux_fckeditor}.tar.gz
 Source201:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
 Source202:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
@@ -543,6 +545,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = deco-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:theme_framework = {
+        version   = %{V_theme_framework}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = framework-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:theme_fourseasons = {
         version   = %{V_theme_fourseasons}
         url       = http://ftp.drupal.org/files/projects/
@@ -649,6 +656,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE106}
       %{l_tar} xfz %{SOURCE107}
       %{l_tar} xfz %{SOURCE108}
+      %{l_tar} xfz %{SOURCE109}
     ) || exit $?
     ( cd sites/all/modules/fckeditor || exit $?
       %{l_tar} xfz %{SOURCE200}
