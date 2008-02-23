@@ -27,14 +27,14 @@
 #   package versions (extension modules)
 %define       V_module_archive             6.x-1.0
 %define       V_module_atom                6.x-1.0
-%define       V_module_autologout          6.x-1.1-beta
+%define       V_module_autologout          6.x-1.1
 %define       V_module_captcha             6.x-1.0-rc1
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_clickpath           6.x-1.0
 %define       V_module_codefilter          6.x-1.x-dev
 %define       V_module_condition           6.x-2.0
 %define       V_module_countdowntimer      6.x-2.4
-%define       V_module_devel               6.x-1.3
+%define       V_module_devel               6.x-1.4
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.x-dev
 %define       V_module_email_registration  6.x-1.0
@@ -50,7 +50,7 @@
 %define       V_module_geshifilter         6.x-1.0-rc2
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
-%define       V_module_img_filter          6.x-0.4
+%define       V_module_img_filter          6.x-0.5
 %define       V_module_jquery_plugin       6.x-1.0
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
@@ -92,7 +92,7 @@
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
 %define       V_theme_framework            6.x-1.3
-%define       V_theme_fourseasons          6.x-1.14
+%define       V_theme_fourseasons          6.x-1.15
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
 
@@ -112,7 +112,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080221
+Release:      20080223
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
