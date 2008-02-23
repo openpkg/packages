@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
-Version:      1.5.6
-Release:      20080101
+Version:      1.5.7
+Release:      20080223
 
 #   package options
 %option       with_fsl  yes
@@ -41,6 +41,7 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/nfdump/nfdump-%{version}.tar.gz
 Source1:      fsl.nfdump
 Source2:      rc.nfdump
+Patch0:       nfdump.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst -e 's;-o root -g bin; ;g' Makefile.in
 
 %build
