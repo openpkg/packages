@@ -30,7 +30,15 @@
     rcService squid enable yes || exit 0
     rcService squid active no  && exit 0
     @l_prefix@/sbin/squid -k shutdown
-    sleep 2
+    i=0
+    while [ $i -lt 40 ]; do
+        @l_prefix@/sbin/squid -k check 2>/dev/null
+        if [ $? -ne 0 ]; then
+            break
+        fi
+        sleep 1
+        i=`expr $i + 1`
+    done
 
 %restart -u @l_susr@
     rcService squid enable yes || exit 0
