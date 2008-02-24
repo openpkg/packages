@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   2.2
-%define       V_subdir 1806
+%define       V_dist   2.3
+%define       V_subdir 2332
 
 #   package information
 Name:         minicom
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Communication
 License:      BSD
 Version:      %{V_dist}
-Release:      20080101
+Release:      20080224
 
 #   list of sources
 Source0:      http://alioth.debian.org/frs/download.php/%{V_subdir}/minicom-%{V_dist}.tar.gz
@@ -72,9 +72,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;wprintf;minicom_wprintf;g' \
-        `find src -name "*.[ch]" -print`
 
 %build
     #   determine default serial device
@@ -94,6 +91,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/minicom \
         --enable-lock-dir=$lockdir \
         --enable-dfl-port=$device \
@@ -116,7 +114,8 @@ AutoReqProv:  no
     #   install programs
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
 
     #   add configuration files
     %{l_shtool} install -c -m 644 \
