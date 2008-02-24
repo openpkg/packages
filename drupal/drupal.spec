@@ -39,7 +39,7 @@
 %define       V_module_download_count      6.x-1.x-dev
 %define       V_module_email_registration  6.x-1.0
 %define       V_module_event               6.x-2.x-dev
-%define       V_module_extlink             6.x-1.5
+%define       V_module_extlink             6.x-1.6
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.x-dev
 %define       V_module_fckeditor           6.x-1.1-beta2
@@ -50,7 +50,7 @@
 %define       V_module_geshifilter         6.x-1.0-rc2
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
-%define       V_module_img_filter          6.x-0.5
+%define       V_module_img_filter          6.x-0.7
 %define       V_module_jquery_plugin       6.x-1.0
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
@@ -92,7 +92,7 @@
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
 %define       V_theme_framework            6.x-1.3
-%define       V_theme_fourseasons          6.x-1.15
+%define       V_theme_fourseasons          6.x-1.16
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
 
@@ -112,7 +112,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080223
+Release:      20080224
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
