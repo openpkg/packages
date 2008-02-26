@@ -24,9 +24,9 @@
 #   versions of individual parts
 %define       V_perl                     5.10.0
 %define       V_re_engine_plugin         0.04_01
-%define       V_re_engine_posix          0.04
+%define       V_re_engine_posix          0.05
 %define       V_re_engine_pcre           0.15
-%define       V_re_engine_tre            0.03
+%define       V_re_engine_tre            0.04
 %define       V_regexp_bind              0.05
 %define       V_regexp_common            2.120
 %define       V_regexp_copy              0.06
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080219
+Release:      20080226
 
 #   package options
 %option       with_posix  no

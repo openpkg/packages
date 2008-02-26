@@ -18,9 +18,9 @@ Index: re-engine-PCRE-0.15/Makefile.PL
 +    INC           => `pcre-config --cflags`,
 +    LIBS          => [ `pcre-config --libs` ],
  );
-Index: re-engine-TRE-0.03/Makefile.PL
---- re-engine-TRE-0.03/Makefile.PL.orig	2008-02-12 02:06:56 +0100
-+++ re-engine-TRE-0.03/Makefile.PL	2008-02-13 19:39:42 +0100
+Index: re-engine-TRE-0.04/Makefile.PL
+--- re-engine-TRE-0.04/Makefile.PL.orig	2008-02-12 02:06:56 +0100
++++ re-engine-TRE-0.04/Makefile.PL	2008-02-13 19:39:42 +0100
 @@ -9,6 +9,6 @@
      LICENSE       => 'perl',
      LIBS          => [ '-lpcre' ],
