@@ -127,9 +127,9 @@ Index: DBI-1.602/Makefile.PL
  
  # end.
 +
-Index: SQL-Translator-0.0899_02/Build.PL
---- SQL-Translator-0.0899_02/Build.PL.orig	2008-01-31 13:06:23 +0100
-+++ SQL-Translator-0.0899_02/Build.PL	2008-02-02 10:58:12 +0100
+Index: SQL-Translator-0.0900/Build.PL
+--- SQL-Translator-0.0900/Build.PL.orig	2008-01-31 13:06:23 +0100
++++ SQL-Translator-0.0900/Build.PL	2008-02-02 10:58:12 +0100
 @@ -25,7 +25,6 @@
          'Class::Data::Inheritable' => 0.02,
          'Class::MakeMethods'       => 0,
@@ -152,9 +152,9 @@ Index: SQL-Translator-0.0899_02/Build.PL
      },
      get_options => {
          # Where to store additional files such as templates.
-Index: SQL-Translator-0.0899_02/lib/SQL/Translator/Schema/Graph.pm
---- SQL-Translator-0.0899_02/lib/SQL/Translator/Schema/Graph.pm.orig	2008-01-31 13:06:23 +0100
-+++ SQL-Translator-0.0899_02/lib/SQL/Translator/Schema/Graph.pm	2008-02-02 10:57:18 +0100
+Index: SQL-Translator-0.0900/lib/SQL/Translator/Schema/Graph.pm
+--- SQL-Translator-0.0900/lib/SQL/Translator/Schema/Graph.pm.orig	2008-01-31 13:06:23 +0100
++++ SQL-Translator-0.0900/lib/SQL/Translator/Schema/Graph.pm	2008-02-02 10:57:18 +0100
 @@ -5,8 +5,6 @@
  use Data::Dumper;
  local $Data::Dumper::Maxdepth = 3;
