@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.69
-Release:      20080111
+Release:      20080226
 
 #   package options
 %option       with_auth_cram_md5  no
+%option       with_auth_dovecot   no
 %option       with_auth_plaintext no
 %option       with_auth_sasl      no
 %option       with_content_scan   no
@@ -192,6 +193,9 @@ Conflicts:    postfix, sendmail, ssmtp
       echo 'SUPPORT_MOVE_FROZEN_MESSAGES=yes'
 
       #   support for external AUTH mechanisms
+%if "%{with_auth_dovecot}" == "yes"
+      echo 'AUTH_DOVECOT=yes'
+%endif
 %if "%{with_auth_sasl}" == "yes"
       echo 'AUTH_CYRUS_SASL=yes'
       echo 'AUTH_LIBS=%{l_ldflags} -lsasl2'
