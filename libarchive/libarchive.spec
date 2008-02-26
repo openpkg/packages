@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      2.4.12
-Release:      20080123
+Version:      2.4.13
+Release:      20080226
 
 #   list of sources
 Source0:      http://people.freebsd.org/~kientzle/libarchive/src/libarchive-%{version}.tar.gz
@@ -71,6 +71,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-bsdtar \
+        --enable-bsdcpio \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
