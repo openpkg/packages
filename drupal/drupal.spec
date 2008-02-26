@@ -52,7 +52,7 @@
 %define       V_module_glossary            6.x-1.0-beta1
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
-%define       V_module_img_filter          6.x-0.9
+%define       V_module_img_filter          6.x-0.10
 %define       V_module_jquery_plugin       6.x-1.0
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
@@ -119,7 +119,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080225
+Release:      20080226
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
