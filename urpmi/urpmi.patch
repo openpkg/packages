@@ -1,6 +1,6 @@
-Index: URPM-3.08/Makefile.PL
---- URPM-3.08/Makefile.PL.orig	2008-02-08 18:00:24 +0100
-+++ URPM-3.08/Makefile.PL	2008-02-25 21:31:56 +0100
+Index: URPM-3.10/Makefile.PL
+--- URPM-3.10/Makefile.PL.orig	2008-02-08 18:00:24 +0100
++++ URPM-3.10/Makefile.PL	2008-02-25 21:31:56 +0100
 @@ -1,74 +1,7 @@
  use strict;
  use ExtUtils::MakeMaker;
@@ -88,9 +88,9 @@ Index: URPM-3.08/Makefile.PL
      dist	=> { COMPRESS => "bzip2", SUFFIX => ".bz2" },
      realclean	=> { FILES => "t/RPMS/noarch/*" },
  );
-Index: URPM-3.08/URPM.xs
---- URPM-3.08/URPM.xs.orig	2008-01-25 16:50:01 +0100
-+++ URPM-3.08/URPM.xs	2008-02-25 21:27:12 +0100
+Index: URPM-3.10/URPM.xs
+--- URPM-3.10/URPM.xs.orig	2008-01-25 16:50:01 +0100
++++ URPM-3.10/URPM.xs	2008-02-25 21:27:12 +0100
 @@ -22,7 +22,7 @@
  #include <fcntl.h>
  #include <unistd.h>
@@ -158,9 +158,9 @@ Index: rpmtools-5.3.6/rpm2header.c
  #include <rpm/rpmts.h>
  
  #define FILENAME_TAG 1000000
-Index: urpmi-5.5/Makefile.PL
---- urpmi-5.5/Makefile.PL.orig	2007-12-04 14:50:05 +0100
-+++ urpmi-5.5/Makefile.PL	2008-02-25 21:27:12 +0100
+Index: urpmi-5.6/Makefile.PL
+--- urpmi-5.6/Makefile.PL.orig	2007-12-04 14:50:05 +0100
++++ urpmi-5.6/Makefile.PL	2008-02-25 21:27:12 +0100
 @@ -60,6 +60,7 @@
      my $po = $with_po ? ' installpo' : '';
      my $gui = $with_gui ? ' installgurpmi2' : '';
@@ -195,9 +195,9 @@ Index: urpmi-5.5/Makefile.PL
      },
      EXE_FILES		=> [ @bin_scripts, @sbin_scripts ],
      PMLIBDIRS		=> [ qw(urpm) ],
-Index: urpmi-5.5/urpm/sys.pm
---- urpmi-5.5/urpm/sys.pm.orig	2007-10-02 14:01:03 +0200
-+++ urpmi-5.5/urpm/sys.pm	2008-02-25 21:27:12 +0100
+Index: urpmi-5.6/urpm/sys.pm
+--- urpmi-5.6/urpm/sys.pm.orig	2007-10-02 14:01:03 +0200
++++ urpmi-5.6/urpm/sys.pm	2008-02-25 21:27:12 +0100
 @@ -114,7 +114,7 @@
  }
  
