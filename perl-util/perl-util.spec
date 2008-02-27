@@ -66,7 +66,7 @@
 %define       V_test                     1.25
 %define       V_test_harness             3.10
 %define       V_test_manifest            1.22
-%define       V_test_simple              0.75
+%define       V_test_simple              0.78
 %define       V_universal_moniker        0.08
 %define       V_universal_require        0.11
 %define       V_fields_aliased           1.05
