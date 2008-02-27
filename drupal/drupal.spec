@@ -106,7 +106,7 @@
 %define       V_theme_barron               6.x-1.x-dev
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
-%define       V_theme_framework            6.x-1.3
+%define       V_theme_framework            6.x-1.4
 %define       V_theme_fourseasons          6.x-1.16
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
@@ -127,7 +127,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080226
+Release:      20080227
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
