@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.0
+%define       V_drupal                     6.1
 
 #   package versions (extension modules)
 %define       V_module_archive             6.x-1.0
@@ -36,7 +36,7 @@
 %define       V_module_countdowntimer      6.x-2.4
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_customfilter        6.x-1.x-dev
-%define       V_module_devel               6.x-1.4
+%define       V_module_devel               6.x-1.5
 %define       V_module_dhtml_menu          6.x-1.0
 %define       V_module_diff                6.x-1.0
 %define       V_module_dir_listing         6.x-1.0-beta1
@@ -127,7 +127,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080227
+Release:      20080228
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
