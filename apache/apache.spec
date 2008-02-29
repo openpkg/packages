@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.8
-Release:      20080118
+Release:      20080229
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -42,6 +42,7 @@ Release:      20080118
 %option       with_suexec_caller        %{l_nusr}
 %option       with_suexec_userdir       public_html
 %option       with_mod_deflate          no
+%option       with_mod_substitute       no
 %option       with_mod_ssl              no
 %option       with_mod_dav              no
 %option       with_mod_ldap             no
@@ -182,6 +183,9 @@ AutoReqProv:  no
 %if "%{with_mod_deflate}" == "yes"
         --enable-deflate \
         --with-z=%{l_prefix} \
+%endif
+%if "%{with_mod_substitute}" == "yes"
+        --enable-substitute \
 %endif
 %if "%{with_mod_ssl}" == "yes"
         --enable-ssl \
