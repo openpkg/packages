@@ -10,7 +10,7 @@
     postgresql_rundir="@l_prefix@/var/postgresql/run"
     postgresql_shut_mode="fast"
     postgresql_socket_inet="127.0.0.1"
-    postgresql_socket_unix="@l_prefix@/var/postgresql/run/"
+    postgresql_socket_unix="@l_prefix@/var/postgresql/run"
     postgresql_log_prolog="true"
     postgresql_log_epilog="true"
     postgresql_log_numfiles="10"
