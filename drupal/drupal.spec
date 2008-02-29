@@ -97,6 +97,7 @@
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_util                6.x-1.1
 %define       V_module_votingapi           6.x-2.x-dev
+%define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
 
 #   package versions (additional themes)
@@ -203,7 +204,8 @@ Source69:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackbac
 Source70:     http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
 Source71:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
 Source72:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source73:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source73:     http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source74:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -615,6 +617,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = votingapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_xmlsitemap = {
+        version   = %{V_module_xmlsitemap}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = xmlsitemap-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_xstandard = {
         version   = %{V_module_xstandard}
         url       = http://ftp.drupal.org/files/projects/
@@ -765,6 +772,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE71}
       %{l_tar} xfz %{SOURCE72}
       %{l_tar} xfz %{SOURCE73}
+      %{l_tar} xfz %{SOURCE74}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
