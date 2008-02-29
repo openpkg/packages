@@ -130,6 +130,19 @@ License:      GPL
 Version:      %{V_drupal}
 Release:      20080229
 
+#   package options
+%option       with_mysql   yes
+%option       with_pgsql   no
+%option       with_dcron   no
+
+#   checking for option conflicts
+%if "%{with_mysql}" == "no" && "%{with_pgsql}" == "no"
+    %{error:one of the build-time options 'with_mysql' or 'with_pgsql' have to be enabled}
+%endif
+%if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
+    %{error:only one of the build-time options 'with_mysql' or 'with_pgsql' can be enabled at a time}
+%endif
+
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
 Source1:      http://ftp.drupal.org/files/projects/archive-%{V_module_archive}.tar.gz
@@ -236,10 +249,18 @@ PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
-PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_sendmail = yes
+%if "%{with_mysql}" == "yes"
+PreReq:       apache-php::with_mysql = yes
+%endif
+%if "%{with_pgsql}" == "yes"
+PreReq:       apache-php::with_pgsql = yes
+%endif
+%if "%{with_dcron}" == "yes"
+PreReq:       dcron
+%endif
 PreReq:       MTA
 AutoReq:      no
 AutoReqProv:  no
@@ -812,7 +833,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/files \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/drupal/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/drupal/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/drupal/db
 
     #   install all files (and strip down installation afterwards)
     cp -rp * .htaccess \
@@ -820,7 +842,12 @@ AutoReqProv:  no
 
     #   pre-configure settings.php
     %{l_shtool} subst \
+%if "%{with_mysql}" == "yes"
         -e 's|^\( *\$db_url\) *=.*$|\1 = "mysql://drupal:drupal@127.0.0.1/drupal";|' \
+%endif
+%if "%{with_pgsql}" == "yes"
+        -e 's|^\( *\$db_url\) *=.*$|\1 = "pgsql://drupal:drupal@127.0.0.1/drupal";|' \
+%endif
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/default.settings.php
 
     #   set data location
@@ -833,12 +860,26 @@ AutoReqProv:  no
         %{SOURCE rc.drupal} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install database setup script
+%if "%{with_mysql}" == "yes"
+    l_dbtype="mysql"
+%endif
+%if "%{with_pgsql}" == "yes"
+    l_dbtype="pgsql"
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@l_dbtype@;$l_dbtype;g" \
+        -e "s;@l_bash@;%{l_bash};g" \
         %{SOURCE drupal-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/drupal-setup
 
     #   install crond(8) job script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE drupal-cron.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/drupal-cron
+%if "%{with_dcron}" == "yes"
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs
+    echo "*/5 * * * * su %{l_rusr} -c %{l_prefix}/sbin/drupal-cron" \
+        >$RPM_BUILD_ROOT%{l_prefix}/etc/dcron/crontabs/drupal
+%endif
 
     #   install custom Apache configuration
     l_hostname=`%{l_shtool} echo -e %h`
@@ -864,10 +905,15 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   display final hints on initial installation
-        ( echo "1. To complete this installation of Drupal please start MySQL and"
-          echo "   initialize the Drupal database like this:"
+        ( echo "1. To complete this installation of Drupal please start the RDMBS"
+          echo "   and initialize the Drupal database like this:"
+%if "%{with_mysql}" == "yes"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
-          echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup"
+%endif
+%if "%{with_pgsql}" == "yes"
+          echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
+%endif
+          echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup install"
           echo ""
           echo "2. Now Drupal by running"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc drupal start"
@@ -879,23 +925,14 @@ AutoReqProv:  no
           echo "   The first account will automatically become the main administrator"
           echo "   account with total control over your Drupal site."
           echo ""
-          echo "3. By default, Drupal is run by the OpenPKG cron jobs only every"
-          echo "   15 minutes. To run Drupal every 5 minutes for more granular"
-          echo "   data gathering, set this variable:"
-          echo "     # $RPM_INSTALL_PREFIX/etc/rc.conf:"
-          echo "     drupal_cron=\"no\""
-          echo "   and insert a new cronjob for user %{l_rusr}"
-          echo "     # system crontab:"
-          echo "     */5 * * * * %{l_rusr} $RPM_INSTALL_PREFIX/sbin/drupal-cron"
-          echo ""
-          echo "4. By default, Drupal runs its own Apache server on IPv4 address"
+          echo "3. By default, Drupal runs its own Apache server on IPv4 address"
           echo "   127.0.0.1, TCP port 80. Please change this by editing the"
           echo "   \"Listen 127.0.0.1:80\" directive in"
           echo "     $RPM_INSTALL_PREFIX/etc/drupal/drupal-apache.conf"
           echo "   Also do not forget to adjust the \$base_url variable in:"
           echo "     $RPM_INSTALL_PREFIX/etc/drupal/default/settings.php"
           echo ""
-          echo "5. access Drupal via:"
+          echo "4. access Drupal via:"
           echo "     http://127.0.0.1:8080/drupal/      (website view)"
           echo "     http://127.0.0.1:8080/drupal/admin (website admin)"
         ) | %{l_rpmtool} msg -b -t notice
@@ -917,8 +954,10 @@ AutoReqProv:  no
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} drupal stop 2>/dev/null
-        rm -f $RPM_INSTALL_PREFIX/var/drupal/log/* >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/drupal/run/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/drupal/files/* >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/drupal/log/*   >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/drupal/run/*   >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/drupal/db/*    >/dev/null 2>&1 || true
     fi
     exit 0
 
