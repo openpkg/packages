@@ -915,9 +915,9 @@ AutoReqProv:  no
 %endif
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/drupal-setup install"
           echo ""
-          echo "2. Now Drupal by running"
+          echo "2. Now start Drupal by running the command"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc drupal start"
-          echo "   and connect with a browser to:"
+          echo "   and connect with a browser to the URL:"
           echo "     http://127.0.0.1:8080/drupal/install.php"
           echo "   Follow the instructions. On the page \"Database configuration\""
           echo "   use database name \"drupal\", database username \"drupal\" and"

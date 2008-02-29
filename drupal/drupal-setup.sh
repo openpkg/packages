@@ -64,7 +64,7 @@ case "$cmd" in
         ;;
     uninstall )
         #   remove the database
-        elif [ ".$db_type" = .mysql ]; then
+        if [ ".$db_type" = .mysql ]; then
             ( echo "DROP DATABASE $db_name;"
             ) | @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_sname"
         elif [ ".$db_type" = .pgsql ]; then
