@@ -5,7 +5,7 @@
 
 %config
     drupal_enable="$openpkg_rc_def"
-    drupal_cron="yes"
+    drupal_cron="@l_drupal_cron@"
 
 %status -u @l_susr@ -o
     drupal_usable="no"
