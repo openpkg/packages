@@ -61,7 +61,7 @@ case "$cmd" in
         elif [ ".$db_type" = .mysql ]; then
             #   FIXME: MySQL doesn't allow easy relocation of tablespaces AFAIK --rse
             @l_prefix@/bin/mysqladmin --user="$db_suser" --password="$db_spass" create "$db_name"
-            ( echo "GRANT ALL ON $db_name.* TO $db_user@localhost IDENTIFIED BY '$db_pass';"
+            ( echo "GRANT ALL PRIVILEGES ON $db_name.* TO $db_user@localhost IDENTIFIED BY '$db_pass';"
               echo "FLUSH PRIVILEGES;"
             ) | @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_sname"
             @l_prefix@/bin/mysql --user="$db_user" --password="$db_pass" "$db_name" <$db_script
