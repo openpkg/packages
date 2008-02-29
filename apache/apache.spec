@@ -42,6 +42,7 @@ Release:      20080229
 %option       with_suexec_caller        %{l_nusr}
 %option       with_suexec_userdir       public_html
 %option       with_mod_deflate          no
+%option       with_mod_ext_filter       no
 %option       with_mod_substitute       no
 %option       with_mod_ssl              no
 %option       with_mod_dav              no
@@ -183,6 +184,9 @@ AutoReqProv:  no
 %if "%{with_mod_deflate}" == "yes"
         --enable-deflate \
         --with-z=%{l_prefix} \
+%endif
+%if "%{with_mod_ext_filter}" == "yes"
+        --enable-ext-filter \
 %endif
 %if "%{with_mod_substitute}" == "yes"
         --enable-substitute \
