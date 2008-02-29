@@ -55,7 +55,7 @@
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_freelinking         6.x-1.0
 %define       V_module_geshifilter         6.x-1.0-rc2
-%define       V_module_glossary            6.x-1.0-beta1
+%define       V_module_glossary            6.x-1.0-beta3
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_img_filter          6.x-0.10
