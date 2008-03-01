@@ -92,6 +92,7 @@
 %define       V_module_tableofcontents     6.x-2.x-dev
 %define       V_module_taxonomy_delegate   6.x-1.0-beta3
 %define       V_module_texy                6.x-1.0-beta1
+%define       V_module_themesettingsapi    6.x-1.3
 %define       V_module_token               6.x-1.10
 %define       V_module_trackback           6.x-1.0
 %define       V_module_trash               6.x-1.x-dev
@@ -128,7 +129,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080229
+Release:      20080301
 
 #   package options
 %option       with_mysql   yes
@@ -212,13 +213,14 @@ Source64:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table
 Source65:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
 Source66:     http://ftp.drupal.org/files/projects/taxonomy_delegate-%{V_module_taxonomy_delegate}.tar.gz
 Source67:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
-Source68:     http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
-Source69:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
-Source70:     http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
-Source71:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
-Source72:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source73:     http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
-Source74:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source68:     http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
+Source69:     http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
+Source70:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source71:     http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
+Source72:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source73:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source74:     http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source75:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -613,6 +615,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = texy-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_themesettingsapi = {
+        version   = %{V_module_themesettingsapi}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = themesettingsapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_token = {
         version   = %{V_module_token}
         url       = http://ftp.drupal.org/files/projects/
@@ -794,6 +801,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE72}
       %{l_tar} xfz %{SOURCE73}
       %{l_tar} xfz %{SOURCE74}
+      %{l_tar} xfz %{SOURCE75}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
