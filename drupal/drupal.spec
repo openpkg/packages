@@ -52,6 +52,7 @@
 %define       V_module_filebrowser         6.x-1.1-beta1
 %define       V_module_fivestar            6.x-1.11-beta4
 %define       V_module_flashvideo          6.x-1.3
+%define       V_module_footermap           6.x-1.1
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_freelinking         6.x-1.0
 %define       V_module_geshifilter         6.x-1.0-rc2
@@ -98,6 +99,7 @@
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_util                6.x-1.1
 %define       V_module_votingapi           6.x-2.x-dev
+%define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
 
@@ -173,54 +175,56 @@ Source24:     http://ftp.drupal.org/files/projects/fckeditor-%{V_module_fckedito
 Source25:     http://ftp.drupal.org/files/projects/filebrowser-%{V_module_filebrowser}.tar.gz
 Source26:     http://ftp.drupal.org/files/projects/fivestar-%{V_module_fivestar}.tar.gz
 Source27:     http://ftp.drupal.org/files/projects/flashvideo-%{V_module_flashvideo}.tar.gz
-Source28:     http://ftp.drupal.org/files/projects/footnotes-%{V_module_footnotes}.tar.gz
-Source29:     http://ftp.drupal.org/files/projects/freelinking-%{V_module_freelinking}.tar.gz
-Source30:     http://ftp.drupal.org/files/projects/geshifilter-%{V_module_geshifilter}.tar.gz
-Source31:     http://ftp.drupal.org/files/projects/glossary-%{V_module_glossary}.tar.gz
-Source32:     http://ftp.drupal.org/files/projects/http_action-%{V_module_http_action}.tar.gz
-Source33:     http://ftp.drupal.org/files/projects/image-%{V_module_image}.tar.gz
-Source34:     http://ftp.drupal.org/files/projects/img_filter-%{V_module_img_filter}.tar.gz
-Source35:     http://ftp.drupal.org/files/projects/jquery_plugin-%{V_module_jquery_plugin}.tar.gz
-Source36:     http://ftp.drupal.org/files/projects/jscrollpane-%{V_module_jscrollpane}.tar.gz
-Source37:     http://ftp.drupal.org/files/projects/jsmath-%{V_module_jsmath}.tar.gz
-Source38:     http://ftp.drupal.org/files/projects/jtooltips-%{V_module_jtooltips}.tar.gz
-Source39:     http://ftp.drupal.org/files/projects/lightbox2-%{V_module_lightbox2}.tar.gz
-Source40:     http://ftp.drupal.org/files/projects/local_menu-%{V_module_local_menu}.tar.gz
-Source41:     http://ftp.drupal.org/files/projects/logging_alerts-%{V_module_logging_alerts}.tar.gz
-Source42:     http://ftp.drupal.org/files/projects/marksmarty-%{V_module_marksmarty}.tar.gz
-Source43:     http://ftp.drupal.org/files/projects/menu_breadcrumb-%{V_module_menu_breadcrumb}.tar.gz
-Source44:     http://ftp.drupal.org/files/projects/menutree-%{V_module_menutree}.tar.gz
-Source45:     http://ftp.drupal.org/files/projects/nice_menus-%{V_module_nice_menus}.tar.gz
-Source46:     http://ftp.drupal.org/files/projects/nicedit-%{V_module_nicedit}.tar.gz
-Source47:     http://ftp.drupal.org/files/projects/node_privacy_byrole-%{V_module_node_privacy_byrole}.tar.gz
-Source48:     http://ftp.drupal.org/files/projects/nodeauthor-%{V_module_nodeauthor}.tar.gz
-Source49:     http://ftp.drupal.org/files/projects/nodeupdates-%{V_module_nodeupdates}.tar.gz
-Source50:     http://ftp.drupal.org/files/projects/pathauto-%{V_module_pathauto}.tar.gz
-Source51:     http://ftp.drupal.org/files/projects/pathfilter-%{V_module_pathfilter}.tar.gz
-Source52:     http://ftp.drupal.org/files/projects/persistent_login-%{V_module_persistent_login}.tar.gz
-Source53:     http://ftp.drupal.org/files/projects/pngfix-%{V_module_pngfix}.tar.gz
-Source54:     http://ftp.drupal.org/files/projects/print-%{V_module_print}.tar.gz
-Source55:     http://ftp.drupal.org/files/projects/qamodules-%{V_module_qamodules}.tar.gz
-Source56:     http://ftp.drupal.org/files/projects/recent_changes-%{V_module_recent_changes}.tar.gz
-Source57:     http://ftp.drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
-Source58:     http://ftp.drupal.org/files/projects/schema-%{V_module_schema}.tar.gz
-Source59:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}.tar.gz
-Source60:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
-Source61:     http://ftp.drupal.org/files/projects/simplefeed-%{V_module_simplefeed}.tar.gz
-Source62:     http://ftp.drupal.org/files/projects/splash-%{V_module_splash}.tar.gz
-Source63:     http://ftp.drupal.org/files/projects/switchtheme-%{V_module_switchtheme}.tar.gz
-Source64:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table_altrow}.tar.gz
-Source65:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
-Source66:     http://ftp.drupal.org/files/projects/taxonomy_delegate-%{V_module_taxonomy_delegate}.tar.gz
-Source67:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
-Source68:     http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
-Source69:     http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
-Source70:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
-Source71:     http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
-Source72:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
-Source73:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source74:     http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
-Source75:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source28:     http://ftp.drupal.org/files/projects/footermap-%{V_module_footermap}.tar.gz
+Source29:     http://ftp.drupal.org/files/projects/footnotes-%{V_module_footnotes}.tar.gz
+Source30:     http://ftp.drupal.org/files/projects/freelinking-%{V_module_freelinking}.tar.gz
+Source31:     http://ftp.drupal.org/files/projects/geshifilter-%{V_module_geshifilter}.tar.gz
+Source32:     http://ftp.drupal.org/files/projects/glossary-%{V_module_glossary}.tar.gz
+Source33:     http://ftp.drupal.org/files/projects/http_action-%{V_module_http_action}.tar.gz
+Source34:     http://ftp.drupal.org/files/projects/image-%{V_module_image}.tar.gz
+Source35:     http://ftp.drupal.org/files/projects/img_filter-%{V_module_img_filter}.tar.gz
+Source36:     http://ftp.drupal.org/files/projects/jquery_plugin-%{V_module_jquery_plugin}.tar.gz
+Source37:     http://ftp.drupal.org/files/projects/jscrollpane-%{V_module_jscrollpane}.tar.gz
+Source38:     http://ftp.drupal.org/files/projects/jsmath-%{V_module_jsmath}.tar.gz
+Source39:     http://ftp.drupal.org/files/projects/jtooltips-%{V_module_jtooltips}.tar.gz
+Source40:     http://ftp.drupal.org/files/projects/lightbox2-%{V_module_lightbox2}.tar.gz
+Source41:     http://ftp.drupal.org/files/projects/local_menu-%{V_module_local_menu}.tar.gz
+Source42:     http://ftp.drupal.org/files/projects/logging_alerts-%{V_module_logging_alerts}.tar.gz
+Source43:     http://ftp.drupal.org/files/projects/marksmarty-%{V_module_marksmarty}.tar.gz
+Source44:     http://ftp.drupal.org/files/projects/menu_breadcrumb-%{V_module_menu_breadcrumb}.tar.gz
+Source45:     http://ftp.drupal.org/files/projects/menutree-%{V_module_menutree}.tar.gz
+Source46:     http://ftp.drupal.org/files/projects/nice_menus-%{V_module_nice_menus}.tar.gz
+Source47:     http://ftp.drupal.org/files/projects/nicedit-%{V_module_nicedit}.tar.gz
+Source48:     http://ftp.drupal.org/files/projects/node_privacy_byrole-%{V_module_node_privacy_byrole}.tar.gz
+Source49:     http://ftp.drupal.org/files/projects/nodeauthor-%{V_module_nodeauthor}.tar.gz
+Source50:     http://ftp.drupal.org/files/projects/nodeupdates-%{V_module_nodeupdates}.tar.gz
+Source51:     http://ftp.drupal.org/files/projects/pathauto-%{V_module_pathauto}.tar.gz
+Source52:     http://ftp.drupal.org/files/projects/pathfilter-%{V_module_pathfilter}.tar.gz
+Source53:     http://ftp.drupal.org/files/projects/persistent_login-%{V_module_persistent_login}.tar.gz
+Source54:     http://ftp.drupal.org/files/projects/pngfix-%{V_module_pngfix}.tar.gz
+Source55:     http://ftp.drupal.org/files/projects/print-%{V_module_print}.tar.gz
+Source56:     http://ftp.drupal.org/files/projects/qamodules-%{V_module_qamodules}.tar.gz
+Source57:     http://ftp.drupal.org/files/projects/recent_changes-%{V_module_recent_changes}.tar.gz
+Source58:     http://ftp.drupal.org/files/projects/scheduler-%{V_module_scheduler}.tar.gz
+Source59:     http://ftp.drupal.org/files/projects/schema-%{V_module_schema}.tar.gz
+Source60:     http://ftp.drupal.org/files/projects/sections-%{V_module_sections}.tar.gz
+Source61:     http://ftp.drupal.org/files/projects/services-%{V_module_services}.tar.gz
+Source62:     http://ftp.drupal.org/files/projects/simplefeed-%{V_module_simplefeed}.tar.gz
+Source63:     http://ftp.drupal.org/files/projects/splash-%{V_module_splash}.tar.gz
+Source64:     http://ftp.drupal.org/files/projects/switchtheme-%{V_module_switchtheme}.tar.gz
+Source65:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table_altrow}.tar.gz
+Source66:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
+Source67:     http://ftp.drupal.org/files/projects/taxonomy_delegate-%{V_module_taxonomy_delegate}.tar.gz
+Source68:     http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
+Source69:     http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
+Source70:     http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
+Source71:     http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source72:     http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
+Source73:     http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source74:     http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source75:     http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
+Source76:     http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source77:     http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
 Source100:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source101:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source102:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -414,6 +418,11 @@ AutoReqProv:  no
         version   = %{V_module_flashvideo}
         url       = http://ftp.drupal.org/files/projects/
         regex     = flashvideo-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_footermap = {
+        version   = %{V_module_footermap}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = footermap-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal:module_footnotes = {
         version   = %{V_module_footnotes}
@@ -645,6 +654,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = votingapi-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_wishlist = {
+        version   = %{V_module_wishlist}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = wishlist-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_xmlsitemap = {
         version   = %{V_module_xmlsitemap}
         url       = http://ftp.drupal.org/files/projects/
@@ -802,6 +816,8 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE73}
       %{l_tar} xfz %{SOURCE74}
       %{l_tar} xfz %{SOURCE75}
+      %{l_tar} xfz %{SOURCE76}
+      %{l_tar} xfz %{SOURCE77}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE100}
