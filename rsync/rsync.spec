@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      2.6.9
-Release:      20080101
+Version:      3.0.0
+Release:      20080302
 
 #   package options
 %option       with_timelimit  no
