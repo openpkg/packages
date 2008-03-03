@@ -36,7 +36,7 @@
 %define       V_module_countdowntimer      6.x-2.4
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_customfilter        6.x-1.x-dev
-%define       V_module_devel               6.x-1.5
+%define       V_module_devel               6.x-1.6
 %define       V_module_dhtml_menu          6.x-1.0
 %define       V_module_diff                6.x-1.0
 %define       V_module_dir_listing         6.x-1.0-beta1
@@ -132,7 +132,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080302
+Release:      20080303
 
 #   package options
 %option       with_mysql   yes
