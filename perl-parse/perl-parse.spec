@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                      5.10.0
 %define       V_config_inifiles           2.38
-%define       V_config_general            2.37
+%define       V_config_general            2.38
 %define       V_config_simple             4.58
 %define       V_config_context            0.10
 %define       V_config_scoped             0.11
@@ -45,7 +45,7 @@
 %define       V_template                  2.19
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
-%define       V_text_csv_xs               0.34
+%define       V_text_csv_xs               0.35
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.37
 %define       V_getopt_attribute          1.44
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080206
+Release:      20080303
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
