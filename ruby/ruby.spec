@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_dst   1.8.6-p111
-%define       V_opkg  1.8.6p111
+%define       V_dst   1.8.6-p114
+%define       V_opkg  1.8.6p114
 
 #   package information
 Name:         ruby
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080303
 
 #   list of sources
 Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dst}.tar.gz
