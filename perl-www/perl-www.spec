@@ -71,7 +71,7 @@
 %define       V_www_mechanize_timed                   0.43
 %define       V_www_search                            2.497
 %define       V_www_search_google                     0.22
-%define       V_www_search_yahoo                      2.409
+%define       V_www_search_yahoo                      2.411
 %define       V_www_search_lycos                      2.221
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_wikipedia                         1.94
