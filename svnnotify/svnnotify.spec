@@ -23,7 +23,8 @@
 
 #   package version
 %define       V_svn_notify        2.70
-%define       V_svn_notify_config 0.0907
+%define       V_svn_notify_config 0.0908
+%define       V_svn_notify_mirror 0.037
 
 #   package information
 Name:         svnnotify
@@ -36,14 +37,16 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20080301
+Release:      20080303
 
 #   package options
 %option       with_config  yes
+%option       with_mirror  yes
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-%{V_svn_notify}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-Config-%{V_svn_notify_config}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-Mirror-%{V_svn_notify_mirror}.tar.gz
 Patch0:       svnnotify.patch
 
 #   build information
@@ -56,6 +59,10 @@ PreReq:       perl, perl-net, perl-xml, perl-module
 %if "%{with_config}" == "yes"
 BuildPreReq:  yaml, yaml::with_perl = yes
 PreReq:       yaml, yaml::with_perl = yes
+%endif
+%if "%{with_mirror}" == "yes"
+BuildPreReq:  perl-ssh, perl-sys, rsync
+PreReq:       perl-ssh, perl-sys, rsync
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -81,11 +88,19 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/SVN/
         regex     = SVN-Notify-Config-(__VER__)\.tar\.gz
     }
+    prog svnnotify:SVN-Notify-Mirror = {
+        version   = %{V_svn_notify_mirror}
+        url       = http://www.cpan.org/modules/by-module/SVN/
+        regex     = SVN-Notify-Mirror-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
 %if "%{with_config}" == "yes"
     %setup -q -D -T -a 1
+%endif
+%if "%{with_mirror}" == "yes"
+    %setup -q -D -T -a 2
 %endif
     %{l_sed} <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
@@ -95,12 +110,18 @@ AutoReqProv:  no
 %if "%{with_config}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build
 %endif
+%if "%{with_mirror}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} install
 %if "%{with_config}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} install
+%endif
+%if "%{with_mirror}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} install
 %endif
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
