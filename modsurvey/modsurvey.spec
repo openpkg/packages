@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      3.2.4
-Release:      20080101
+Version:      3.2.5
+Release:      20080303
 
 #   list of sources
 Source0:      http://www.modsurvey.org/download/tarballs/modsurvey-%{version}.tgz
@@ -80,8 +80,8 @@ AutoReqProv:  no
 
     #   perform standard installation procedure
     %{l_shtool} install -c %{l_value -s -a} \
-        mod_survey/installer.pl mod_survey/installer
-    ( cd mod_survey
+        modsurvey-%{version}/installer.pl modsurvey-%{version}/installer
+    ( cd modsurvey-%{version}
       %{l_prefix}/bin/perl installer </dev/null
     ) || exit $?
 
