@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.8.0
-Release:      20080120
+Version:      1.9.0
+Release:      20080304
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/proxytunnel/proxytunnel-%{version}.tgz

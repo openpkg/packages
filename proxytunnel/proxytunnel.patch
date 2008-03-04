@@ -1,16 +1,16 @@
 Index: Makefile
---- Makefile.orig	2007-12-30 15:15:40 +0100
-+++ Makefile	2008-01-20 17:15:01 +0100
+--- Makefile.orig	2008-02-27 00:31:08 +0100
++++ Makefile	2008-03-04 07:29:45 +0100
 @@ -3,7 +3,7 @@
  # Please uncomment the appropriate settings
  
  CC ?= cc
 -CFLAGS ?= -Wall -O2 -ggdb
 +CFLAGS ?= -Wall -O2
- CFLAGS += -DHAVE_GETOPT_LONG 	# Comment on non-gnu systems
- CFLAGS += -DUSE_SSL 		# Comment if you don't have/want ssl
- # Most systems
-@@ -29,15 +29,6 @@
+ 
+ OPTFLAGS = -DREV=$(shell ./getrev.sh)
+ 
+@@ -37,15 +37,6 @@
  
  # END system dependant block
  
@@ -26,7 +26,7 @@ Index: Makefile
  PREFIX =/usr/local
  BINDIR = $(PREFIX)/bin
  DATADIR = $(PREFIX)/share
-@@ -60,6 +51,9 @@
+@@ -69,6 +60,9 @@
  	ntlm.o		\
  	ptstream.o
  
@@ -34,5 +34,5 @@ Index: Makefile
 +	$(CC) $(CFLAGS) $(CPPFLAGS) -o $@ -c $<
 +
  proxytunnel: $(OBJ)
- 	$(CC) -o $(PROGNAME) $(CFLAGS) $(OBJ) $(LDFLAGS)
+ 	$(CC) -o $(PROGNAME) $(CFLAGS) $(OPTFLAGS) $(OBJ) $(LDFLAGS)
  
