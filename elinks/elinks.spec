@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.11.3
-Release:      20080101
+Version:      0.11.4rc1
+Release:      20080304
 
 #   package options
 %option       with_ssl   yes
@@ -42,7 +42,6 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://elinks.cz/download/elinks-%{version}.tar.gz
-Patch0:       elinks.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -81,7 +80,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     export CC="%{l_cc}"
