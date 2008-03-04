@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_citadel     7.32
-%define       V_libcitadel  1.05
+%define       V_citadel     7.33
+%define       V_libcitadel  1.08
 
 #   package information
 Name:         citadel
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GNU
 Version:      %{V_citadel}
-Release:      20080218
+Release:      20080304
 
 #   package options
 %option       with_ical   no
