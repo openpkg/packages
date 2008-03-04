@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      2.5.2
-Release:      20080225
+Release:      20080304
 
 #   package options
 %option       with_readline      no
@@ -188,7 +188,8 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --with-gcc \
         $disableipv6 \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
 
 %install
