@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL/Commercial
-Version:      7.0
-Release:      20080101
+Version:      7.1
+Release:      20080305
 
 #   list of sources
 Source0:      http://fy.chalmers.se/~appro/linux/DVD+RW/tools/dvd+rw-tools-%{version}.tar.gz
