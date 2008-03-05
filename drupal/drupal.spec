@@ -32,7 +32,7 @@
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_clickpath           6.x-1.0
 %define       V_module_codefilter          6.x-1.x-dev
-%define       V_module_condition           6.x-2.0
+%define       V_module_condition           6.x-2.1
 %define       V_module_countdowntimer      6.x-2.5
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_customfilter        6.x-1.x-dev
@@ -56,10 +56,10 @@
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_freelinking         6.x-1.0
 %define       V_module_geshifilter         6.x-1.0-rc2
-%define       V_module_glossary            6.x-1.0-beta4
+%define       V_module_glossary            6.x-1.0-beta5
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
-%define       V_module_img_filter          6.x-0.11
+%define       V_module_img_filter          6.x-0.12
 %define       V_module_jquery_plugin       6.x-1.0
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.0
@@ -79,7 +79,7 @@
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pngfix              6.x-1.x-dev
-%define       V_module_print               6.x-1.x-dev
+%define       V_module_print               6.x-1.0-rc1
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_scheduler           6.x-1.1
@@ -113,7 +113,7 @@
 %define       V_theme_deco                 6.x-1.0
 %define       V_theme_framework            6.x-1.5
 %define       V_theme_fourseasons          6.x-1.17
-%define       V_theme_nista                6.x-2.3
+%define       V_theme_nista                6.x-2.4
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.x-dev
 
@@ -133,7 +133,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080304
+Release:      20080305
 
 #   package options
 %option       with_mysql   yes
