@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svn_notify        2.70
-%define       V_svn_notify_config 0.0909
+%define       V_svn_notify_config 0.091
 %define       V_svn_notify_mirror 0.037
 
 #   package information
