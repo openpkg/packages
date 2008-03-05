@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svn_notify        2.70
-%define       V_svn_notify_config 0.0908
+%define       V_svn_notify_config 0.0909
 %define       V_svn_notify_mirror 0.037
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20080303
+Release:      20080305
 
 #   package options
 %option       with_config  yes
@@ -105,23 +105,16 @@ AutoReqProv:  no
     %{l_sed} <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
-    %{l_prefix}/bin/perl-openpkg prepare
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build
-%if "%{with_config}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build
-%endif
-%if "%{with_mirror}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build
-%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} install
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
 %if "%{with_config}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
 %endif
 %if "%{with_mirror}" == "yes"
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
 %endif
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
