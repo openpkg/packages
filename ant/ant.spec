@@ -115,6 +115,15 @@ AutoReqProv:  no
               $jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/$newjar
       done
     ) || exit $?
+    ( echo "#!/bin/sh"
+      echo "CP=\"%{l_prefix}/libexec/ant/lib/ivy.jar\""
+      echo "for jar in %{l_prefix}/libexec/ant/lib/ivy-*.jar; do"
+      echo "    CP="\${CP}:\${jar}"
+      echo "done"
+      echo "%{l_prefix}/bin/java -cp \$CP org.apache.ivy.Main \${1+\"\$@\"}"
+    ) >ivy.sh
+    %{l_shtool} install -c -m 755 \
+        ivy.sh $RPM_BUILD_ROOT%{l_prefix}/bin/ivy
     %{l_shtool} install -c -m 644 \
         junit*/junit-%{V_junit}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/junit.jar
     %{l_shtool} install -c -m 644 \
