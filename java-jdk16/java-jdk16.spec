@@ -23,9 +23,9 @@
 
 #   package versions
 %define       V_base    1.6.0
-%define       V_openpkg 1.6.0.3
-%define       V_sundist 6u3
-%define       V_sunfsys 1.6.0_03
+%define       V_openpkg 1.6.0.5
+%define       V_sundist 6u5
+%define       V_sunfsys 1.6.0_05
 %define       V_sunsupp 6
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20080101
+Release:      20080305
 
 #   package options
 %option       with_demo     no
@@ -48,11 +48,11 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://java.sun.com/javase/::/jdk-%{V_sundist}-linux-i586.bin
-Source1:      http://java.sun.com/javase/::/jdk-%{V_sundist}-linux-amd64.bin
+Source1:      http://java.sun.com/javase/::/jdk-%{V_sundist}-linux-x64.bin
 Source2:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-sparc.sh
 Source3:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-sparcv9.sh
 Source4:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-i586.sh
-Source5:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-amd64.sh
+Source5:      http://java.sun.com/javase/::/jdk-%{V_sundist}-solaris-x64.sh
 Source6:      http://java.sun.com/javase/::/jdk-%{V_sunsupp}-doc.zip
 Source7:      http://java.sun.com/javase/::/jce_policy-%{V_sunsupp}.zip
 %NoSource     0
@@ -113,7 +113,7 @@ Provides:     JAVA-JDK
             ;;
         amd64-linux2.[2-6]* | amd64-freebsd[5-8]* )
             pkgfile1="%{SOURCE jdk-%{V_sundist}-linux-i586.bin}"
-            pkgfile2="%{SOURCE jdk-%{V_sundist}-linux-amd64.bin}"
+            pkgfile2="%{SOURCE jdk-%{V_sundist}-linux-x64.bin}"
             pkgdir="jdk%{V_sunfsys}"
             ;;
         sun4u-sunos5.[6-9]* | sun4[uv]-sunos5.10 )
@@ -127,7 +127,7 @@ Provides:     JAVA-JDK
             ;;
         amd64-sunos5.[6-9]* | amd64-sunos5.10 )
             pkgfile1="%{SOURCE jdk-%{V_sundist}-solaris-i586.sh}"
-            pkgfile2="%{SOURCE jdk-%{V_sundist}-solaris-amd64.sh}"
+            pkgfile2="%{SOURCE jdk-%{V_sundist}-solaris-x64.sh}"
             pkgdir="jdk%{V_sunfsys}"
             ;;
     esac
