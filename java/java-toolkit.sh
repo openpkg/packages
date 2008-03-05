@@ -167,6 +167,9 @@ do_execute () {
     else
         CLASSPATH="$CLASSPATH:@l_prefix@/lib/java"
     fi
+    for jar in @l_prefix@/lib/*/*.jar @l_prefix@/lib/*.jar; do
+        CLASSPATH="$CLASSPATH:$jar"
+    done
     export CLASSPATH
 
     #   pass-through execution to requested tool of particular platform
