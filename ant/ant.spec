@@ -118,7 +118,7 @@ AutoReqProv:  no
     ( echo "#!/bin/sh"
       echo "CP=\"%{l_prefix}/libexec/ant/lib/ivy.jar\""
       echo "for jar in %{l_prefix}/libexec/ant/lib/ivy-*.jar; do"
-      echo "    CP="\${CP}:\${jar}"
+      echo "    CP=\"\${CP}:\${jar}\""
       echo "done"
       echo "%{l_prefix}/bin/java -cp \$CP org.apache.ivy.Main \${1+\"\$@\"}"
     ) >ivy.sh
