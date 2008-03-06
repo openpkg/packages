@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      LGPL
 Version:      0.4.2
-Release:      20080305
+Release:      20080306
 
 #   list of sources
 Source0:      http://josefsson.org/libntlm/releases/libntlm-%{version}.tar.gz
@@ -52,7 +52,7 @@ AutoReqProv:  no
     prog libntlm = {
         version   = %{version}
         url       = http://josefsson.org/libntlm/releases/
-        regex     = libntlm-(__VER__)\.tar\.gz
+        regex     = libntlm-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
