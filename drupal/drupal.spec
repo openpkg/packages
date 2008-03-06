@@ -60,7 +60,7 @@
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_img_filter          6.x-0.12
-%define       V_module_jquery_plugin       6.x-1.0
+%define       V_module_jquery_plugin       6.x-1.1
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
