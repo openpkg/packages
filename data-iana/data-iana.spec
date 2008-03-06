@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2.20
-Release:      20080101
+Version:      2.30
+Release:      20080306
 
 #   list of sources
-Source0:      http://sethwklein.net/projects/iana-etc/downloads/iana-etc-%{version}.tar.bz2
+Source0:      http://sethwklein.net/iana-etc-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog data-iana = {
         version   = %{version}
-        url       = http://sethwklein.net/projects/iana-etc/
+        url       = http://sethwklein.net/iana-etc
         regex     = iana-etc-(__VER__)\.tar\.bz2
     }
 
