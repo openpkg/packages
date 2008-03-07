@@ -32,11 +32,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.0
-Release:      20080302
-
-#   package options
-%option       with_timelimit  no
-%option       with_linkbyhash no
+Release:      20080307
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -73,12 +69,6 @@ AutoReqProv:  no
     #   unpack vendor sources
     %setup -q
     %patch -p0
-%if "%{with_timelimit}" == "yes"
-    %{l_patch} -p1 <patches/time-limit.diff
-%endif
-%if "%{with_linkbyhash}" == "yes"
-    %{l_patch} -p1 <patches/link-by-hash.diff
-%endif
 
 %build
     #   configure vendor sources
