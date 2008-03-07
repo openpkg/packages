@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_logic  3.97
-%define       V_real   3.97b3_
-%define       V_opkg   3.97b3
+%define       V_logic  3.98b6
+%define       V_real   3.98b6
+%define       V_opkg   3.98b6
 
 #   package information
 Name:         lame
@@ -37,11 +37,10 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080307
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
-Patch0:       lame.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,7 +70,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n lame-%{V_logic}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -80,6 +78,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-dependency-tracking \
         --with-fileio=lame
     %{l_make} %{l_mflags}
