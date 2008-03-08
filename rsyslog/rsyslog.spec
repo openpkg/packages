@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      3.12.0
-Release:      20080229
+Version:      3.12.2
+Release:      20080308
 
 #   package options
 %option       with_kerberos no
@@ -115,7 +115,7 @@ AutoReqProv:  no
 %if "%{with_pgsql}" == "yes"
         --enable-pgsql \
 %endif
-        --disable-klogd
+        --disable-klog
 
     #   build program
     %{l_make} %{l_mflags}
