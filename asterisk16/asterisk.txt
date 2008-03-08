@@ -113,6 +113,7 @@ allow         = g726
 allow         = ulaw
 allow         = alaw
 allow         = gsm
+videosupport  = no 
 context       = external
 ;register     = NNNNNNN:XXXXXX:NNNNNNN@sipgate.de/s
 
