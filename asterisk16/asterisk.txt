@@ -505,3 +505,14 @@ devices               = 2
 ;dtmf_generate        = yes
 
 </file>
+<file name="features.conf">
+;;
+;;  features.conf -- Asterisk Call Features configuration
+;;
+
+[general]
+;parkext              = 700
+;parkpos              = 701-720
+;context              = parkedcalls
+
+</file>
