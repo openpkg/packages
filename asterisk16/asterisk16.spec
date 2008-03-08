@@ -1,0 +1,369 @@
+##
+##  asterisk16.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package version
+%define       V_opkg             1.6.0b4
+%define       V_asterisk         1.6.0-beta4
+%define       V_asterisk_addons  1.6.0-beta2
+%define       V_asterisk_sounds  1.2.1
+%define       V_asterisk_libiax  0.2.2
+%define       V_app_conference   2.0.1
+%define       V_asterisk_perl    0.10
+%define       V_chan_capi        1_6_1
+
+#   package information
+Name:         asterisk16
+Summary:      Private Branch Exchange (PBX) for VoIP
+URL:          http://www.asterisk.org/
+Vendor:       Mark Spencer et al.
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        VoIP
+License:      GPL
+Version:      %{V_opkg}
+Release:      20080308
+
+#   package options
+%option       with_zaptel  no
+%option       with_capi    no
+%option       with_mp3     no
+
+#   list of sources
+Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
+Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
+Source2:      http://downloads.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
+Source3:      http://downloads.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
+Source4:      http://switch.dl.sourceforge.net/appconference/appconference-%{V_app_conference}.tar.gz
+Source5:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source6:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source7:      asterisk.txt
+Source8:      rc.asterisk
+Patch0:       asterisk16.patch
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite
+PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%if "%{with_mp3}" == "yes"
+PreReq:       mpg123
+%endif
+AutoReq:      no
+AutoReqProv:  no
+Provides:     asterisk = %{version}-%{release}
+
+%description
+    Asterisk is a complete Private Branch Exchange (PBX) in software.
+    It provides all of the features you would expect from a PBX and
+    more. Asterisk does Voice over IP (VoIP) in many protocols. Asterisk
+    provides Voicemail services with Directory, Call Conferencing,
+    Interactive Voice Response and Call Queuing. It has support for
+    three-way calling, caller ID services, ADSI, SIP, etc. Asterisk
+    needs no additional hardware for VoIP.
+
+    NOTICE: This OpenPKG packaging of Asterisk is special according to
+    the following aspects: 1. for full portability this package does
+    NOT include Asterisk support for any telephony hardware, 2. this
+    package uses a stripped down default configuration which provides
+    an out-of-the-box VoIP configuration for a small organisation,
+    3. this package includes the add-on Asterisk application module
+    "app_conference" for hardware-timer independent conferencing, and 4.
+    this package includes the Perl Asterisk::AGI module.
+
+%track
+    prog asterisk16 = {
+        version   = %{V_asterisk}
+        url       = http://downloads.digium.com/pub/asterisk/releases/
+        regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
+    prog asterisk16:addons = {
+        version   = %{V_asterisk_addons}
+        url       = http://downloads.digium.com/pub/asterisk/releases/
+        regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
+    prog asterisk16:sounds = {
+        version   = %{V_asterisk_sounds}
+        url       = http://downloads.digium.com/pub/asterisk/releases/
+        regex     = asterisk-sounds-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
+    prog asterisk16:libiax = {
+        version   = %{V_asterisk_libiax}
+        url       = http://downloads.digium.com/pub/libiax/
+        regex     = iax-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
+    prog asterisk16:agi = {
+        version   = %{V_asterisk_perl}
+        url       = http://asterisk.gnuinter.net/files/
+        regex     = asterisk-perl-(__VER__)\.tar\.gz
+    }
+    prog asterisk16:chan_capi = {
+        version   = %{V_chan_capi}
+        url       = http://www.turbocat.net/~hselasky/capi4pbx/releases/
+        regex     = chan_capi_(__VER__)\.tar\.bz2
+    }
+
+%prep
+    %setup -q -n asterisk-%{V_asterisk}
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 2
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 3
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 6
+    %patch -p0
+
+%build
+    #   sanity check
+%if "%{with_zaptel}" == "yes"
+    zaptel_prefix=""
+    case "%{l_platform -t}" in
+        *-linux* )
+            if [ ! -f /usr/include/linux/zaptel.h ]; then
+                echo "option \"with_zaptel\" requires Zaptel Linux drivers installed" 1>&2; exit 1
+            fi
+            zaptel_prefix=/usr
+            ;;
+        *-freebsd* )
+            if [ ! -f /usr/local/include/zaptel.h ]; then
+                echo "option \"with_zaptel\" requires Zaptel FreeBSD drivers installed" 1>&2; exit 1
+            fi
+            zaptel_prefix=/usr/local
+            ;;
+        * ) echo "option \"with_zaptel\" supported under Linux and FreeBSD only" 1>&2; exit 1 ;;
+    esac
+%endif
+%if "%{with_capi}" == "yes"
+    case "%{l_platform -t}" in
+        *-freebsd* | *-netbsd* )
+            if [ ! -f /usr/include/i4b/include/capi20.h ]; then
+                echo "option \"with_chan_capi\" requires I4B 1.6 or newer installed" 1>&2; exit 1
+            fi
+            ;;
+        * ) echo "option \"with_capi\" supported under FreeBSD and NetBSD only" 1>&2; exit 1 ;;
+    esac
+%endif
+
+    #   re-configure music-on-hold to find mpg123
+%if "%{with_mp3}" == "yes"
+    mpg123="%{l_prefix}/bin/mpg123"
+%else
+    mpg123="`which false`"
+%endif
+    %{l_shtool} subst \
+        -e "s;/usr/local/bin/mpg123;$mpg123;" \
+        -e "s;/usr/bin/mpg123;$mpg123;" \
+        res/res_musiconhold.c apps/app_mp3.c
+
+    #   build program
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses .}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-logg" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --sysconfdir=%{l_prefix}/etc/asterisk \
+        --localstatedir=%{l_prefix}/var/asterisk \
+        --with-curl=%{l_prefix} \
+        --with-ncurses \
+        --with-gsm="internal" \
+        --with-popt=%{l_prefix} \
+        --with-sqlite3=%{l_prefix} \
+        --with-speex=%{l_prefix} \
+        --with-ssl=%{l_prefix} \
+        --with-z=%{l_prefix} \
+        --with-ogg=%{l_prefix} \
+        --with-vorbis=%{l_prefix} \
+%if "%{with_zaptel}" == "yes
+        --with-zaptel=$zaptel_prefix \
+%else
+        --without-zaptel \
+%endif
+        --without-imap \
+        --without-netsnmp \
+        --without-isdnnet \
+        --without-misdn \
+        --without-kde \
+        --without-nbs \
+        --without-newt \
+        --without-asound \
+        --without-oss \
+        --without-qt \
+        --without-odbc \
+        --without-sqlite \
+        --without-postgres \
+        --without-tds \
+        --without-osptk \
+        --without-pri \
+        --without-radius \
+        --without-suppserv \
+        --without-tonezone \
+        --without-vpb \
+        --without-sdl \
+        --without-x11 \
+        --without-gtk \
+        --without-gtk2
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc} %{l_cflags -O} -I. -I./include -I../include -I../../include %{l_cppflags ncurses .}"
+
+    #   build addon modules
+    ( cd appconference-*
+      %{l_make} %{l_mflags} \
+          INSTALL_PREFIX=%{l_prefix}
+    ) || exit $?
+%if "%{with_capi}" == "yes"
+    ( cd chan_capi_*
+      %{l_make} %{l_mflags} \
+          INSTALL_PREFIX=%{l_prefix}
+    ) || exit $?
+%endif
+
+    #   build libiax
+    ( cd iax-%{V_asterisk_libiax}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --disable-shared
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+
+    #   build Perl API
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} configure build
+
+%install
+    #   install program
+    rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install \
+        DESTDIR=$RPM_BUILD_ROOT \
+        INSTALL_PREFIX=%{l_prefix}
+
+    #   install additional sounds
+    ( cd asterisk-sounds-%{V_asterisk_sounds}
+      %{l_make} %{l_mflags} install \
+          DESTDIR=$RPM_BUILD_ROOT \
+          ASTVARLIBDIR=%{l_prefix}/share/asterisk \
+          INSTALL="%{l_shtool} install -c"
+    ) || exit $?
+%if "%{with_mp3}" == "yes"
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        sounds/*.mp3 $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/mohmp3/
+%endif
+
+    #   install addon modules
+    ( cd appconference-*
+      %{l_make} %{l_mflags} install \
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL="%{l_shtool} install -c"
+    ) || exit $?
+%if "%{with_capi}" == "yes"
+    ( cd chan_capi_*
+      %{l_make} %{l_mflags} install \
+          INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
+          INSTALL="%{l_shtool} install -c"
+    ) || exit $?
+%endif
+
+    #   install libiax
+    ( cd iax-%{V_asterisk_libiax}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+
+    #   install Perl API
+    %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} install
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        asterisk-perl-%{V_asterisk_perl}/examples/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin/
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+
+    #   strip down installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/autosupport >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/safe_asterisk >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/autosupport.8 >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/safe_asterisk.8 >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/firmware >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/images >/dev/null 2>&1 || true
+
+    #   post-adjust installation
+    strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    for bin in $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin/*.*; do
+        mv $bin `echo $bin | sed -e 's;\.[^.]*$;;'`
+    done
+
+    #   install default configuration
+    for name in `grep "^<file" %{SOURCE asterisk.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+%if "%{with_zaptel}" == "no"
+        [ ".$name" = ".zapata.conf" ] && continue
+%endif
+%if "%{with_capi}" == "no"
+        [ ".$name" = ".capi.conf" ] && continue
+%endif
+        (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk/
+    done
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.asterisk} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   determine installation files
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%config %attr(640,%{l_mgrp},%{l_rgrp}) %{l_prefix}/etc/asterisk/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk'
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} asterisk status 2>/dev/null`
+    [ ".$asterisk_active" = .yes ] && %{l_rc} asterisk restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} asterisk stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/log/*       >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/log/cdr-*/* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/run/*       >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/spool/*/*   >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/spool/astdb >/dev/null 2>&1 || true
+    exit 0
+
