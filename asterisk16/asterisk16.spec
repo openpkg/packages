@@ -48,6 +48,8 @@ Release:      20080308
 %option       with_zaptel  no
 %option       with_capi    no
 %option       with_mp3     no
+%option       with_avcodec no
+%option       with_ldap    no
 
 #   list of sources
 Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
@@ -66,12 +68,20 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite
-PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
+PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %if "%{with_mp3}" == "yes"
 PreReq:       mpg123
+%endif
+%if "%{with_avcodec}" == "yes"
+BuildPreReq:  ffmpeg
+PreReq:       ffmpeg
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -180,11 +190,23 @@ Provides:     asterisk = %{version}-%{release}
         res/res_musiconhold.c apps/app_mp3.c
 
     #   build program
+    %{l_shtool} subst \
+        -e 's;-llua5.1;-llua;' \
+        -e 's;lua5.1/lua.h;lua/lua.h;' \
+        -e 's;ffmpeg/avcodec.h;libavcodec/avcodec.h;' \
+        configure
+    libs="-logg -lm"
+%if "%{with_avcodec}" == "yes"
+    libs="$libs -lavcodec -lavutil"
+%endif
+%if "%{with_ldap}" == "yes"
+    libs="$libs -lldap -llber -lssl -lcrypto"
+%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses .}" \
+    CPPFLAGS="%{l_cppflags ncurses lua .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-logg" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
@@ -200,10 +222,22 @@ Provides:     asterisk = %{version}-%{release}
         --with-z=%{l_prefix} \
         --with-ogg=%{l_prefix} \
         --with-vorbis=%{l_prefix} \
-%if "%{with_zaptel}" == "yes
+        --with-iksemel=%{l_prefix} \
+        --with-lua=%{l_prefix} \
+%if "%{with_zaptel}" == "yes"
         --with-zaptel=$zaptel_prefix \
 %else
         --without-zaptel \
+%endif
+%if "%{with_avcodec}" == "yes"
+        --with-avcodec=%{l_prefix} \
+%else
+        --without-avcodec \
+%endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap=%{l_prefix} \
+%else
+        --without-ldap \
 %endif
         --without-imap \
         --without-netsnmp \
@@ -230,7 +264,7 @@ Provides:     asterisk = %{version}-%{release}
         --without-gtk \
         --without-gtk2
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O} -I. -I./include -I../include -I../../include %{l_cppflags ncurses .}"
+        CC="%{l_cc} %{l_cflags -O} -I. -I./include -I../include -I../../include %{l_cppflags ncurses lua .}"
 
     #   build addon modules
     ( cd appconference-*

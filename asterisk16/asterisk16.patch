@@ -135,3 +135,18 @@ Index: main/Makefile
  endif
  
  ifneq ($(findstring $(OSARCH), mingw32 cygwin ),)
+Index: channels/console_video.h
+--- channels/console_video.h.orig	2008-01-09 19:03:40 +0100
++++ channels/console_video.h	2008-03-08 23:06:34 +0100
+@@ -28,10 +28,7 @@
+ 		"console {device}"
+ #else
+ 
+-#include <ffmpeg/avcodec.h>
+-#ifndef OLD_FFMPEG
+-#include <ffmpeg/swscale.h>     /* requires a recent ffmpeg */
+-#endif
++#include <libavcoded/avcodec.h>
+ 
+ #define CONSOLE_VIDEO_CMDS			\
+ 	"console {videodevice|videocodec"	\
