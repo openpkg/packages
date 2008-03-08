@@ -21,7 +21,7 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: GCC 4.3 now officially and unconditionally requires gmp/mpfr!
+#   FIXME: rse: GCC since 4.3 now officially and unconditionally requires gmp/mpfr!
 #   FIXME: rse: This requires blessing "gmp" and "mpfr" to CORE or include copies into "gcc"
 #   FIXME: rse: with_cxx=yes fails because of iconv problems
 
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20080307
+Release:      20080308
 
 #   package options
 %option       with_cxx       no
@@ -288,6 +288,7 @@ Provides:     gcc = %{version}-%{release}
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man7   >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/*.la   >/dev/null 2>&1 || true
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libgomp.spec >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-gcc* >/dev/null 2>&1 || true
 %if "%{with_cxx}" == "yes"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/bin/*-c++  >/dev/null 2>&1 || true
