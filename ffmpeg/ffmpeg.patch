@@ -1,0 +1,12 @@
+Index: Makefile
+--- Makefile.orig	2008-03-07 20:27:07 +0100
++++ Makefile	2008-03-08 22:17:19 +0100
+@@ -141,7 +141,7 @@
+ 	mv $(@F) $@
+ 
+ doc/%.pod: doc/%-doc.texi
+-	doc/texi2pod.pl $< $@
++	perl doc/texi2pod.pl $< $@
+ 
+ doc/%.1: doc/%.pod
+ 	pod2man --section=1 --center=" " --release=" " $< > $@
