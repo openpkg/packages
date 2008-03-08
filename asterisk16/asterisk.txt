@@ -44,20 +44,11 @@ execincludes       = no
 
 [modules]
 autoload = yes
-noload   = pbx_gtkconsole.so       ; not wished
-noload   = pbx_kdeconsole.so       ; not wished
-noload   = app_intercom.so         ; obsolete
-noload   = chan_modem.so           ; obsolete
-noload   = chan_modem_aopen.so     ; obsolete
-noload   = chan_modem_bestdata.so  ; obsolete
-noload   = chan_modem_i4l.so       ; obsolete
-noload   = chan_alsa.so            ; not wished
-noload   = chan_oss.so             ; not wished
 noload   = chan_iax2.so            ; not wished
-noload   = pbx_dundi.so            ; not yet wished
 noload   = chan_agent.so           ; not yet wished
 noload   = chan_mgcp.so            ; not yet wished
 noload   = chan_skinny.so          ; not yet wished
+noload   = pbx_dundi.so            ; not yet wished
 noload   = app_queue.so            ; not yet wished
 noload   = cdr_custom.so           ; not yet wished
 noload   = pbx_ael.so              ; not yet wished
