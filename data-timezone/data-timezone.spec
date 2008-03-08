@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Data
 License:      Open Source
-Version:      2007k
-Release:      20080101
+Version:      2008a
+Release:      20080308
 
 #   list of sources
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
