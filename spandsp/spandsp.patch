@@ -1,0 +1,26 @@
+Index: configure
+--- configure.orig	2008-03-05 15:25:55 +0100
++++ configure	2008-03-09 14:17:05 +0100
+@@ -28336,9 +28336,7 @@
+ if test $ac_cv_lib_audiofile_afOpenFile = yes; then
+   TESTLIBS="$TESTLIBS -laudiofile"
+ else
+-  { { echo "$as_me:$LINENO: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&5
+-echo "$as_me: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&2;}
+-   { (exit 1); exit 1; }; }
++    :
+ fi
+ 
+     echo "$as_me:$LINENO: checking for fftw_plan_dft_1d in -lfftw3" >&5
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2008-03-05 15:25:27 +0100
++++ src/Makefile.in	2008-03-09 14:19:24 +0100
+@@ -958,7 +958,7 @@
+ 	./make_modem_filter$(EXEEXT) -m V.29 -t >v29tx_floating_rrc.h
+ 
+ make_modem_filter$(EXEEXT): make_modem_filter.c filter_tools.c filter_tools.h config.h
+-	$(CC_FOR_BUILD) -I. -o $@ make_modem_filter.c filter_tools.c -lm
++	$(CC_FOR_BUILD) $(CPPFLAGS) -I. -o $@ make_modem_filter.c filter_tools.c -lm
+ 
+ $(DSP): msvc/msvcproj.head msvc/msvcproj.foot Makefile.am
+ 	echo "creating $(DSP)"
