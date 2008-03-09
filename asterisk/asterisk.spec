@@ -48,9 +48,15 @@ Release:      20080309
 #   package options
 %option       with_zaptel  no
 %option       with_capi    no
+%option       with_ogg     no
 %option       with_mp3     no
+%option       with_fax     no
 %option       with_avcodec no
 %option       with_ldap    no
+%option       with_sqlite  no
+%option       with_lua     no
+%option       with_jabber  no
+%option       with_imap    no
 
 #   list of sources
 Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
@@ -70,14 +76,32 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep, config
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
-PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
-BuildPreReq:  spandsp, tiff, jpeg, libxml, zlib
-PreReq:       spandsp, tiff, jpeg, libxml, zlib
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt
+PreReq:       zlib, curl, openssl, ncurses, speex, popt
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
+%if "%{with_ogg}" == "yes"
+BuildPreReq:  vorbis-libs
+PreReq:       vorbis-libs
+%endif
 %if "%{with_mp3}" == "yes"
 PreReq:       mpg123
+%endif
+%if "%{with_imap}" == "yes"
+BuildPreReq:  imap
+PreReq:       imap
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
+%endif
+%if "%{with_lua}" == "yes"
+BuildPreReq:  lua
+PreReq:       lua
+%endif
+%if "%{with_fax}" == "yes"
+BuildPreReq:  spandsp, tiff, jpeg, zlib
+PreReq:       spandsp, tiff, jpeg, zlib
 %endif
 %if "%{with_avcodec}" == "yes"
 BuildPreReq:  ffmpeg
@@ -86,6 +110,10 @@ PreReq:       ffmpeg
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
+%endif
+%if "%{with_jabber}" == "yes"
+BuildPreReq:  iksemel
+PreReq:       iksemel
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -228,14 +256,27 @@ AutoReqProv:  no
         --with-ncurses \
         --with-gsm="internal" \
         --with-popt=%{l_prefix} \
+%if "%{with_sqlite}" == "yes"
         --with-sqlite3=%{l_prefix} \
+%else
+        --without-sqlite3 \
+%endif
         --with-speex=%{l_prefix} \
+        --with-speexdsp=%{l_prefix} \
         --with-ssl=%{l_prefix} \
         --with-z=%{l_prefix} \
         --with-ogg=%{l_prefix} \
         --with-vorbis=%{l_prefix} \
+%if "%{with_jabber}" == "yes"
         --with-iksemel=%{l_prefix} \
+%else
+        --without-iksemel \
+%endif
+%if "%{with_lua}" == "yes"
         --with-lua=%{l_prefix} \
+%else
+        --without-lua \
+%endif
 %if "%{with_zaptel}" == "yes"
         --with-zaptel=$zaptel_prefix \
 %else
@@ -251,7 +292,11 @@ AutoReqProv:  no
 %else
         --without-ldap \
 %endif
+%if "%{with_imap}" == "yes"
+        --with-imap=%{l_prefix} \
+%else
         --without-imap \
+%endif
         --without-netsnmp \
         --without-isdnnet \
         --without-misdn \
@@ -294,7 +339,11 @@ AutoReqProv:  no
           --with-ncurses \
           --with-asterisk \
           --without-mysqlclient \
+%if "%{with_fax}" == "yes"
           --with-spandsp=%{l_prefix}
+%else
+          --without-spandsp
+%endif
       %{l_make} %{l_mflags} \
           CC="%{l_cc} %{l_cflags -O} -I. %{l_cppflags ncurses tiff .}"
     ) || exit $?
