@@ -330,7 +330,11 @@ AutoReqProv:  no
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags ncurses tiff .}" \
       LDFLAGS="%{l_ldflags}" \
+%if "%{with_fax}" == "yes"
       LIBS="-ltiff -ljpeg -lz -lm" \
+%else
+      LIBS="-lm" \
+%endif
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
