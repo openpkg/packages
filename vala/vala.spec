@@ -45,7 +45,7 @@ Patch0:       vala.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, flex, bison
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  glib2
 PreReq:       glib2
