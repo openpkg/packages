@@ -1,0 +1,57 @@
+Index: ccode/Makefile.in
+--- ccode/Makefile.in.orig	2008-03-02 00:04:06 +0100
++++ ccode/Makefile.in	2008-03-09 09:30:27 +0100
+@@ -294,7 +294,7 @@
+ 	$(libvalaccode_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+ 
+-ccodeincludedir = $(includedir)/vala-1.0/ccode
++ccodeincludedir = $(includedir)/vala/ccode
+ ccodeinclude_HEADERS = \
+ 	$(libvalaccode_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+Index: gee/Makefile.in
+--- gee/Makefile.in.orig	2008-03-02 00:04:06 +0100
++++ gee/Makefile.in	2008-03-09 09:30:34 +0100
+@@ -237,7 +237,7 @@
+ 	$(libgee_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+ 
+-geeincludedir = $(includedir)/vala-1.0/gee
++geeincludedir = $(includedir)/vala/gee
+ geeinclude_HEADERS = \
+ 	$(libgee_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+Index: gobject/Makefile.in
+--- gobject/Makefile.in.orig	2008-03-02 00:04:06 +0100
++++ gobject/Makefile.in	2008-03-09 09:30:43 +0100
+@@ -261,7 +261,7 @@
+ 	$(libvala_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+ 
+-gobjectincludedir = $(includedir)/vala-1.0/gobject
++gobjectincludedir = $(includedir)/vala/gobject
+ gobjectinclude_HEADERS = \
+ 	$(libvala_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+Index: vala-1.0.pc.in
+--- vala-1.0.pc.in.orig	2008-02-12 16:46:28 +0100
++++ vala-1.0.pc.in	2008-03-09 09:31:06 +0100
+@@ -11,4 +11,4 @@
+ Version: @VERSION@
+ Requires: glib-2.0 gobject-2.0
+ Libs: -L${libdir} -lvala
+-Cflags: -I${includedir}/vala-1.0
++Cflags: -I${includedir}/vala
+Index: vala/Makefile.in
+--- vala/Makefile.in.orig	2008-03-02 00:04:07 +0100
++++ vala/Makefile.in	2008-03-09 09:30:49 +0100
+@@ -407,7 +407,7 @@
+ 	$(libvalacore_la_VALASOURCES:.vala=.h) \
+ 	$(NULL)
+ 
+-valaincludedir = $(includedir)/vala-1.0/vala
++valaincludedir = $(includedir)/vala/vala
+ valainclude_HEADERS = \
+ 	vala.h \
+ 	$(libvalacore_la_VALASOURCES:.vala=.h) \
