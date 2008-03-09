@@ -35,7 +35,7 @@
 %define       V_regexp_parser            0.20
 %define       V_regexp_shellish          0.93
 %define       V_regexp_assemble          0.32
-%define       V_regexp_wildcards         0.07
+%define       V_regexp_wildcards         0.08
 
 #   package information
 Name:         perl-regex
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080226
+Release:      20080309
 
 #   package options
 %option       with_posix  no
