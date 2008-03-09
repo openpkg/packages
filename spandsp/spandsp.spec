@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  tiff, jpeg, libxml, zlib
-PreReq:       tiff, jpeg, libxml, zlib
+BuildPreReq:  tiff, jpeg, zlib
+PreReq:       tiff, jpeg, zlib
 AutoReq:      no
 AutoReqProv:  no
 
