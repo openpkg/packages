@@ -118,6 +118,7 @@ videosupport  = no
 ;allow        = h263p
 context       = external
 ;register     = NNNNNNN:XXXXXX:NNNNNNN@sipgate.de/s
+;tos          = 0x18
 
 ;[sipgate]
 ;type          = peer
@@ -209,6 +210,7 @@ autofallthrough = yes
 MEETME_SPOOLDIR = @l_prefix@/var/asterisk/spool/meetme
 STAFF           = SIP/foo&SIP/bar
 CONSOLE         = Console/dsp
+DOLLAR          = $
 
 ;;
 ;;  SPECIAL CONTEXTS
@@ -256,6 +258,7 @@ exten           = bar,1,Goto(internal,bar,1)
 
 [internal]
 include         = default
+;include        = parkedcalls
 
 ;   internal to external mapping
 exten           = example,1,Goto(external,example,1)
@@ -414,7 +417,7 @@ mailcmd          = @l_prefix@/sbin/sendmail -t
 ;;
 
 [general]
-audiobuffers     = 16
+audiobuffers     = 32
 
 [rooms]
 conf             = 0
@@ -435,8 +438,8 @@ conf             = 9,1234,1234
 ;;
 
 [speex]
-quality            = 4
-complexity         = 3
+quality            = 6
+complexity         = 4
 enhancement        = true
 vad                = true
 vbr                = true
