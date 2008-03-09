@@ -22,11 +22,12 @@
 ##
 
 #   package version
-%define       V_asterisk         1.2.14
-%define       V_asterisk_addons  1.2.5
+%define       V_opkg             1.6.0b4
+%define       V_asterisk         1.6.0-beta4
+%define       V_asterisk_addons  1.6.0-beta2
 %define       V_asterisk_sounds  1.2.1
 %define       V_asterisk_libiax  0.2.2
-%define       V_app_conference   20051216
+%define       V_app_conference   2.0.1
 %define       V_asterisk_perl    0.10
 %define       V_chan_capi        1_6_1
 
@@ -40,20 +41,22 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        VoIP
 License:      GPL
-Version:      %{V_asterisk}
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20080309
 
 #   package options
 %option       with_zaptel  no
 %option       with_capi    no
 %option       with_mp3     no
+%option       with_avcodec no
+%option       with_ldap    no
 
 #   list of sources
-Source0:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
-Source1:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
-Source2:      ftp://ftp.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
-Source3:      ftp://ftp.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
-Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/asterisk/app_conference-%{V_app_conference}.tar.gz
+Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
+Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
+Source2:      http://downloads.digium.com/pub/asterisk/releases/asterisk-sounds-%{V_asterisk_sounds}.tar.gz
+Source3:      http://downloads.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
+Source4:      http://switch.dl.sourceforge.net/appconference/appconference-%{V_app_conference}.tar.gz
 Source5:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
 Source6:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
 Source7:      asterisk.txt
@@ -65,12 +68,20 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, curl, openssl, ncurses, speex
-PreReq:       zlib, curl, openssl, ncurses, speex
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
+PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %if "%{with_mp3}" == "yes"
 PreReq:       mpg123
+%endif
+%if "%{with_avcodec}" == "yes"
+BuildPreReq:  ffmpeg
+PreReq:       ffmpeg
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -94,60 +105,63 @@ AutoReqProv:  no
     this package includes the Perl Asterisk::AGI module.
 
 %track
-    prog asterisk = {
+    prog asterisk16 = {
         version   = %{V_asterisk}
-        url       = ftp://ftp.digium.com/pub/asterisk/releases/
+        url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:addons = {
+    prog asterisk16:addons = {
         version   = %{V_asterisk_addons}
-        url       = ftp://ftp.digium.com/pub/asterisk/releases/
+        url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:sounds = {
+    prog asterisk16:sounds = {
         version   = %{V_asterisk_sounds}
-        url       = ftp://ftp.digium.com/pub/asterisk/releases/
+        url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-sounds-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:libiax = {
+    prog asterisk16:libiax = {
         version   = %{V_asterisk_libiax}
-        url       = ftp://ftp.digium.com/pub/libiax/
+        url       = http://downloads.digium.com/pub/libiax/
         regex     = iax-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:agi = {
+    prog asterisk16:agi = {
         version   = %{V_asterisk_perl}
         url       = http://asterisk.gnuinter.net/files/
         regex     = asterisk-perl-(__VER__)\.tar\.gz
     }
-    prog asterisk:chan_capi = {
+    prog asterisk16:chan_capi = {
         version   = %{V_chan_capi}
         url       = http://www.turbocat.net/~hselasky/capi4pbx/releases/
         regex     = chan_capi_(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
-    %setup -q -D -T -a 1
-    %setup -q -D -T -a 2
-    %setup -q -D -T -a 3
-    %setup -q -D -T -a 4
-    %setup -q -D -T -a 5
-    %setup -q -D -T -a 6
+    %setup -q -n asterisk-%{V_asterisk}
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 2
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 3
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 6
     %patch -p0
 
 %build
     #   sanity check
 %if "%{with_zaptel}" == "yes"
+    zaptel_prefix=""
     case "%{l_platform -t}" in
         *-linux* )
             if [ ! -f /usr/include/linux/zaptel.h ]; then
                 echo "option \"with_zaptel\" requires Zaptel Linux drivers installed" 1>&2; exit 1
             fi
+            zaptel_prefix=/usr
             ;;
         *-freebsd* )
             if [ ! -f /usr/local/include/zaptel.h ]; then
                 echo "option \"with_zaptel\" requires Zaptel FreeBSD drivers installed" 1>&2; exit 1
             fi
+            zaptel_prefix=/usr/local
             ;;
         * ) echo "option \"with_zaptel\" supported under Linux and FreeBSD only" 1>&2; exit 1 ;;
     esac
@@ -175,15 +189,84 @@ AutoReqProv:  no
         res/res_musiconhold.c apps/app_mp3.c
 
     #   build program
-    %{l_make} %{l_mflags} \
-%if "%{with_zaptel}" == "no"
-        WITHOUT_ZAPTEL=1 \
+    %{l_shtool} subst \
+        -e 's;-llua5.1;-llua;' \
+        -e 's;lua5.1/lua.h;lua/lua.h;' \
+        -e 's;ffmpeg/avcodec.h;libavcodec/avcodec.h;' \
+        configure
+    libs="-logg -lm"
+%if "%{with_avcodec}" == "yes"
+    libs="$libs -lavcodec -lavutil"
 %endif
-        CC="%{l_cc}" \
-        INSTALL_PREFIX=%{l_prefix}
+%if "%{with_ldap}" == "yes"
+    libs="$libs -lldap -llber -lssl -lcrypto"
+%endif
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags ncurses lua .}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --sysconfdir=%{l_prefix}/etc/asterisk \
+        --localstatedir=%{l_prefix}/var/asterisk \
+        --with-curl=%{l_prefix} \
+        --with-ncurses \
+        --with-gsm="internal" \
+        --with-popt=%{l_prefix} \
+        --with-sqlite3=%{l_prefix} \
+        --with-speex=%{l_prefix} \
+        --with-ssl=%{l_prefix} \
+        --with-z=%{l_prefix} \
+        --with-ogg=%{l_prefix} \
+        --with-vorbis=%{l_prefix} \
+        --with-iksemel=%{l_prefix} \
+        --with-lua=%{l_prefix} \
+%if "%{with_zaptel}" == "yes"
+        --with-zaptel=$zaptel_prefix \
+%else
+        --without-zaptel \
+%endif
+%if "%{with_avcodec}" == "yes"
+        --with-avcodec=%{l_prefix} \
+%else
+        --without-avcodec \
+%endif
+%if "%{with_ldap}" == "yes"
+        --with-ldap=%{l_prefix} \
+%else
+        --without-ldap \
+%endif
+        --without-imap \
+        --without-netsnmp \
+        --without-isdnnet \
+        --without-misdn \
+        --without-kde \
+        --without-nbs \
+        --without-newt \
+        --without-asound \
+        --without-oss \
+        --without-qt \
+        --without-odbc \
+        --without-sqlite \
+        --without-postgres \
+        --without-tds \
+        --without-osptk \
+        --without-pri \
+        --without-radius \
+        --without-suppserv \
+        --without-tonezone \
+        --without-vpb \
+        --without-sdl \
+        --without-x11 \
+        --without-gtk \
+        --without-gtk2
+    %{l_make} %{l_mflags} \
+        CC="%{l_cc} %{l_cflags -O} -I. -I./include -I../include -I../../include %{l_cppflags ncurses lua .}"
 
     #   build addon modules
-    ( cd app_conference
+    ( cd appconference-*
       %{l_make} %{l_mflags} \
           INSTALL_PREFIX=%{l_prefix}
     ) || exit $?
@@ -228,7 +311,7 @@ AutoReqProv:  no
 %endif
 
     #   install addon modules
-    ( cd app_conference
+    ( cd appconference-*
       %{l_make} %{l_mflags} install \
           INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
           INSTALL="%{l_shtool} install -c"
@@ -251,7 +334,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         asterisk-perl-%{V_asterisk_perl}/examples/* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin/
+        $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin/
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 
     #   strip down installation
@@ -264,7 +347,7 @@ AutoReqProv:  no
 
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    for bin in $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin/*.*; do
+    for bin in $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin/*.*; do
         mv $bin `echo $bin | sed -e 's;\.[^.]*$;;'`
     done
 
@@ -292,8 +375,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
         '%config %attr(640,%{l_mgrp},%{l_rgrp}) %{l_prefix}/etc/asterisk/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/*/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk'
 
 %files -f files
 
