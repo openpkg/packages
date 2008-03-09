@@ -250,7 +250,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --sysconfdir=%{l_prefix}/etc/asterisk \
+        --sysconfdir=%{l_prefix}/etc \
         --localstatedir=%{l_prefix}/var/asterisk \
         --with-curl=%{l_prefix} \
         --with-ncurses \
@@ -338,7 +338,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
-          --sysconfdir=%{l_prefix}/etc/asterisk \
+          --sysconfdir=%{l_prefix}/etc \
           --localstatedir=%{l_prefix}/var/asterisk \
           --with-ncurses \
           --with-asterisk \
@@ -428,7 +428,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/sounds/en/CHANGES* >/dev/null 2>&1 || true
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/sounds/es >/dev/null 2>&1 || true
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/sounds/fr >/dev/null 2>&1 || true
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk/asterisk >/dev/null 2>&1 || true
+
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/asterisk/db
 
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true

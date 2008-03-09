@@ -11,6 +11,7 @@ astvarlibdir       = @l_prefix@/share/asterisk
 astspooldir        = @l_prefix@/var/asterisk/spool
 astrundir          = @l_prefix@/var/asterisk/run
 astlogdir          = @l_prefix@/var/asterisk/log
+astdbdir           = @l_prefix@/var/asterisk/db
 
 [files]
 astctlowner        = @l_rusr@
@@ -44,7 +45,7 @@ execincludes       = no
 
 [modules]
 autoload = yes
-noload   = chan_iax2.so            ; not wished
+noload   = chan_iax2.so            ; not yet wished
 noload   = chan_agent.so           ; not yet wished
 noload   = chan_mgcp.so            ; not yet wished
 noload   = chan_skinny.so          ; not yet wished
@@ -52,6 +53,8 @@ noload   = pbx_dundi.so            ; not yet wished
 noload   = app_queue.so            ; not yet wished
 noload   = cdr_custom.so           ; not yet wished
 noload   = pbx_ael.so              ; not yet wished
+noload   = res_phoneprov.so        ; not yet wished
+noload   = res_smdi.so             ; not yet wished
 noload   = app_meetme.so           ; not yet wished
 load     = app_conference.so       ; wished
 load     = res_musiconhold.so      ; wished
@@ -511,5 +514,29 @@ devices               = 2
 ;parkext              = 700
 ;parkpos              = 701-720
 ;context              = parkedcalls
+
+</file>
+<file name="jabber.conf">
+;;
+;;  jabber.conf -- Asterisk Jabber configuration
+;;
+
+[general]
+;debug                = yes
+;autoprune            = yes
+;autoregister         = yes
+
+;[asterisk]
+;type                 = client
+;serverhost           = jabber.example.com
+;username             = asterisk@example.com/asterisk
+;secret               = asterisk
+;priority             = 1
+;port                 = 5222
+;usetls               = no
+;usesasl              = no
+;buddy                = buddy@example.com
+;status               = available
+;timeout              = 100
 
 </file>
