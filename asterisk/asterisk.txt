@@ -126,7 +126,7 @@ context       = external
 
 ;[sipgate]
 ;type          = peer
-;username      = NNNNNNN
+;defaultuser   = NNNNNNN
 ;host          = sipgate.de
 ;fromuser      = NNNNNNN
 ;fromdomain    = sipgate.de
@@ -141,7 +141,7 @@ context       = external
 
 ;[gw]
 ;type          = friend
-;username      = gw
+;defaultuser   = gw
 ;callerid      = "ISDN-to-SIP" <gw>
 ;fromdomain    = example.com
 ;secret        = asterisk
@@ -159,7 +159,7 @@ context       = external
 
 [foo]
 type          = friend
-username      = foo
+defaultuser   = foo
 callerid      = "Mr. Foo" <foo>
 fromdomain    = example.com
 secret        = asterisk
@@ -175,7 +175,7 @@ context       = internal
 
 [bar]
 type          = friend
-username      = bar
+defaultuser   = bar
 callerid      = "Mr. Bar" <bar>
 fromdomain    = example.com
 secret        = asterisk
