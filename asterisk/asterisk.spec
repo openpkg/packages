@@ -66,7 +66,7 @@ Patch0:       asterisk.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep, config
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
 PreReq:       zlib, curl, openssl, ncurses, speex, vorbis-libs, imap, popt, sqlite, iksemel, lua
@@ -279,6 +279,7 @@ AutoReqProv:  no
 
     #   build libiax
     ( cd iax-%{V_asterisk_libiax}
+      %{l_prefix}/bin/config install .
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
