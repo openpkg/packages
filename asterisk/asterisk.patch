@@ -63,8 +63,8 @@ Index: Makefile
  endif
 Index: appconference-2.0.1/Makefile
 --- appconference-2.0.1/Makefile.orig	2008-02-26 17:05:57 +0100
-+++ appconference-2.0.1/Makefile	2008-03-09 20:33:38 +0100
-@@ -18,9 +18,9 @@
++++ appconference-2.0.1/Makefile	2008-03-09 21:22:16 +0100
+@@ -18,11 +18,11 @@
  #
  
  INSTALL_PREFIX :=
@@ -74,8 +74,11 @@ Index: appconference-2.0.1/Makefile
 -ASTERISK_INCLUDE_DIR ?= ../asterisk/include
 +ASTERISK_INCLUDE_DIR ?= ../include
  
- REVISION = $(shell svnversion -n .)
+-REVISION = $(shell svnversion -n .)
++REVISION = 2.0.1
  
+ # turn app_conference debugging on or off ( 0 == OFF, 1 == ON )
+ APP_CONFERENCE_DEBUG ?= 0
 @@ -48,7 +48,7 @@
  INCLUDE = -I$(ASTERISK_INCLUDE_DIR)
  DEBUG := -g
