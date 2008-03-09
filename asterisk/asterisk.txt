@@ -374,8 +374,8 @@ search   = e164.org
 ;;
 
 [default]
-mode             = quietmp3
-directory        = @l_prefix@/share/asterisk/mohmp3
+mode             = files
+directory        = @l_prefix@/share/asterisk/moh
 
 </file>
 <file name="voicemail.conf">
