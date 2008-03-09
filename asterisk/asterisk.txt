@@ -56,6 +56,7 @@ noload   = pbx_ael.so              ; not yet wished
 noload   = res_phoneprov.so        ; not yet wished
 noload   = res_smdi.so             ; not yet wished
 noload   = app_meetme.so           ; not yet wished
+noload   = chan_ooh323.so          ; not yet wished
 load     = app_conference.so       ; wished
 load     = res_musiconhold.so      ; wished
 
