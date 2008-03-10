@@ -23,9 +23,9 @@
 
 #   package versions
 %define       V_base    1.5.0
-%define       V_openpkg 1.5.0.14
-%define       V_sundist 1_5_0_14
-%define       V_sunfsys 1.5.0_14
+%define       V_openpkg 1.5.0.15
+%define       V_sundist 1_5_0_15
+%define       V_sunfsys 1.5.0_15
 %define       V_sunsupp 1_5_0
 %define       V_bsddist 1.5.0_07-b01
 %define       V_bsdfsys 1.5.0_07
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20080101
+Release:      20080310
 
 #   package options
 %option       with_demo     no
@@ -95,7 +95,7 @@ Provides:     JAVA-JDK
     prog java-jdk15 = {
         version   = %{V_sundist}
         url       = http://java.sun.com/javase/downloads/index_jdk5.jsp
-        regex     = jre-(__VER__)-
+        regex     = jdk-(\d+(\.\d+)+_\d+)-
     }
 
 %prep
