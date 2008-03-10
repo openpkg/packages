@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      4.22
-Release:      20080101
+Version:      4.24
+Release:      20080310
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bison, groff, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml
-PreReq:       zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml
+BuildPreReq:  zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml, openssl
+PreReq:       zlib, bzip2, gettext, libiconv, file, uuid, curl, libxml, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -82,7 +82,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lintl -liconv" \
+    LIBS="-lssl -lcrypto -lintl -liconv" \
     PERL="%{l_prefix}/bin/perl" \
     ./configure -C \
         --prefix=%{l_prefix} \
