@@ -1,6 +1,6 @@
 Index: include/types.h
---- include/types.h.orig	2008-01-23 15:10:39 +0100
-+++ include/types.h	2008-01-23 20:52:30 +0100
+--- include/types.h.orig	2008-03-10 18:27:28 +0100
++++ include/types.h	2008-03-10 22:21:25 +0100
 @@ -20,7 +20,7 @@
     typedef unsigned __int64 u64bit;
  #elif defined(__KCC)
@@ -11,22 +11,22 @@ Index: include/types.h
  #else
     typedef unsigned long long u64bit;
 Index: misc/config/cc/gcc
---- misc/config/cc/gcc.orig	2008-01-23 15:10:39 +0100
-+++ misc/config/cc/gcc	2008-01-23 20:55:53 +0100
+--- misc/config/cc/gcc.orig	2008-03-10 18:27:28 +0100
++++ misc/config/cc/gcc	2008-03-10 22:22:00 +0100
 @@ -10,8 +10,8 @@
  
  lib_opt_flags "-O2 -finline-functions"
  check_opt_flags "-O2"
 -lang_flags "-D_REENTRANT -ansi -Wno-long-long"
--warning_flags "-Wextra -Wall -Wcast-align -Wcast-qual -Wstrict-aliasing=2 -Wold-style-cast -Wundef -Wpointer-arith -Wredundant-decls -Wdisabled-optimization"
-+lang_flags "-D_REENTRANT" 
+-warning_flags "-W -Wall"
++lang_flags "-D_REENTRANT -Wno-long-long"
 +warning_flags ""
  
  so_obj_flags "-fPIC"
  debug_flags "-g"
 Index: misc/config/makefile/unix.in
---- misc/config/makefile/unix.in.orig	2008-01-23 15:10:39 +0100
-+++ misc/config/makefile/unix.in	2008-01-23 20:52:30 +0100
+--- misc/config/makefile/unix.in.orig	2008-03-10 18:27:28 +0100
++++ misc/config/makefile/unix.in	2008-03-10 22:21:25 +0100
 @@ -26,7 +26,7 @@
  BINDIR        = $(INSTALLROOT)/bin
  LIBDIR        = $(INSTALLROOT)/@{var:libdir}
