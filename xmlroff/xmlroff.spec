@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.5.4
-Release:      20080204
+Version:      0.5.5
+Release:      20080310
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
-PreReq:       popt, glib, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+BuildPreReq:  popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
+PreReq:       popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 AutoReq:      no
 AutoReqProv:  no
 
