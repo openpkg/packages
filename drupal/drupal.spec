@@ -63,7 +63,7 @@
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flashnode           6.x-1.1
 %define       V_module_flashvideo          6.x-1.3
-%define       V_module_footermap           6.x-1.1
+%define       V_module_footermap           6.x-1.2
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_freelinking         6.x-1.0
 %define       V_module_geshifilter         6.x-1.0-rc2
@@ -90,7 +90,7 @@
 %define       V_module_nice_menus          6.x-1.0
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_privacy_byrole 6.x-1.0
-%define       V_module_nodeauthor          6.x-1.2
+%define       V_module_nodeauthor          6.x-1.4
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
 %define       V_module_pathauto            6.x-1.x-dev
@@ -114,7 +114,7 @@
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-2.x-dev
 %define       V_module_taxonomy_browser    6.x-1.0
-%define       V_module_taxonomy_delegate   6.x-1.0-beta3
+%define       V_module_taxonomy_delegate   6.x-1.0
 %define       V_module_textsize            6.x-1.x-dev
 %define       V_module_texy                6.x-1.0-beta1
 %define       V_module_themesettingsapi    6.x-1.3
@@ -161,7 +161,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080310
+Release:      20080311
 
 #   package options
 %option       with_mysql   yes
