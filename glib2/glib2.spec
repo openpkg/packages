@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_glib2_major  2.14
-%define       V_glib2_minor  5
+%define       V_glib2_major  2.16
+%define       V_glib2_minor  1
 
 #   package information
 Name:         glib2
@@ -36,13 +36,13 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_glib2_major}.%{V_glib2_minor}
-Release:      20080108
+Release:      20080311
 
 #   package options
 %option       with_threads  yes
 
 #   list of sources
-Source0:      ftp://ftp.gtk.org/pub/glib/%{V_glib2_major}/glib-%{version}.tar.gz
+Source0:      ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%{version}.tar.gz
 Patch0:       glib2.patch
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog glib2 = {
         version   = %{version}
-        url       = ftp://ftp.gtk.org/pub/glib/%{V_glib2_major}/
+        url       = ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/
         regex     = glib-(__VER__)\.tar\.(gz|bz2)
     }
 
@@ -77,10 +77,24 @@ AutoReqProv:  no
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
     %{l_shtool} subst \
+        -e 's;/glib-2\.0\.pc;/glib-x.x.pc;g' \
+        -e 's;/gobject-2\.0\.pc;/gobject-x.x.pc;g' \
+        -e 's;/gthread-2\.0\.pc;/gthread-x.x.pc;g' \
+        -e 's;/gmodule-2\.0\.pc;/gmodule-x.x.pc;g' \
+        -e 's;/gio-unix-2\.0\.pc;/gio-unix-x.x.pc;g' \
+        -e 's;/gio-2\.0\.pc;/gio-x.x.pc;g' \
         -e 's;/glib-2\.0;/glib2;g' \
         -e 's;/gobject-2\.0;/gobject2;g' \
         -e 's;/gthread-2\.0;/gthread2;g' \
         -e 's;/gmodule-2\.0;/gmodule2;g' \
+        -e 's;/gio-unix-2\.0;/gio-unix2;g' \
+        -e 's;/gio-2\.0;/gio2;g' \
+        -e 's;/glib-x\.x\.pc;/glib-2.0.pc;g' \
+        -e 's;/gobject-x\.x\.pc;/gobject-2.0.pc;g' \
+        -e 's;/gthread-x\.x\.pc;/gthread-2.0.pc;g' \
+        -e 's;/gmodule-x\.x\.pc;/gmodule-2.0.pc;g' \
+        -e 's;/gio-unix-x\.x\.pc;/gio-unix-2.0.pc;g' \
+        -e 's;/gio-x\.x\.pc;/gio-2.0.pc;g' \
         -e 's;lib\(g[a-z]*\)-2\.0;lib\12;g' \
         `find . -name Makefile.in -print` \
         m4macros/glib-2.0.m4
@@ -89,6 +103,8 @@ AutoReqProv:  no
         -e 's;/gobject-2\.0;/gobject2;g' \
         -e 's;/gthread-2\.0;/gthread2;g' \
         -e 's;/gmodule-2\.0;/gmodule2;g' \
+        -e 's;/gio-unix-2\.0;/gio-unix2;g' \
+        -e 's;/gio-2\.0;/gio2;g' \
         -e 's;-l\(g[a-z]*\)-2\.0;-l\12;g' \
         *-2.0.pc.in
 
