@@ -32,7 +32,10 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.0
-Release:      20080307
+Release:      20080312
+
+#   package options
+%option       with_iconv  no
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
@@ -45,6 +48,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_iconv}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -73,19 +80,27 @@ AutoReqProv:  no
 %build
     #   configure vendor sources
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --with-rsync-path="rsync" \
         --with-rsyncd-conf=%{l_prefix}/etc/rsync/rsync.conf \
         --disable-debug \
         --disable-locale \
+%if "%{with_iconv}" == "yes"
+        --enable-iconv \
+%else
+        --disable-iconv \
+%endif
         --with-included-popt \
-        --with-rsh=ssh
+        --with-rsh="ssh"
 
     #   build vendor sources
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} PERL="%{l_miniperl}"
 
 %install
     #   perform vendor installation
