@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20080114
+Release:      20080312
 
 #   package options
 %option       with_suhosin              no
@@ -81,6 +81,7 @@ Release:      20080114
 %option       with_snmp                 no
 %option       with_sqlite               no
 %option       with_ssl                  no
+%option       with_tidy                 no
 %option       with_versioning           no
 %option       with_wddx                 no
 %option       with_xml                  no
@@ -253,6 +254,10 @@ PreReq:       MTA
 %if "%{with_simplexml}" == "yes"
 BuildPreReq:  libxml
 PreReq:       libxml
+%endif
+%if "%{with_tidy}" == "yes"
+BuildPreReq:  tidy
+PreReq:       tidy
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -523,6 +528,11 @@ AutoReqProv:  no
 %endif
 %if "%{with_iconv}" == "yes"
         --with-iconv=%{l_prefix} \
+%endif
+%if "%{with_tidy}" == "yes"
+        --with-tidy=%{l_prefix} \
+%else
+        --without-tidy \
 %endif
         --enable-cli \
         --enable-cgi \
