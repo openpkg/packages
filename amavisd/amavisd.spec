@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_amavis  2.5.3
+%define       V_amavis  2.5.4
 %define       V_logsumm 0.6
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_amavis}
-Release:      20080101
+Release:      20080313
 
 #   package options
 %option       with_milter no
