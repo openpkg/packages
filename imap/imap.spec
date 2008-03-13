@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_here   2006k
-%define       V_real   2006k
-%define       V_subdir 2006k
+%define       V_here   2007a
+%define       V_real   2007a
+%define       V_subdir 2007a
 
 #   package information
 Name:         imap
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20080101
+Release:      20080313
 
 #   package options
 %option       with_ssl      yes
@@ -48,7 +48,7 @@ Release:      20080101
 
 #   list of sources
 #   (ping p@rdus.de if the Kolab patches are unavailable for the latest IMAP version)
-Source0:      ftp://ftp.cac.washington.edu/imap/old/imap-%{V_real}.tar.Z
+Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 Patch0:       imap.patch
 Patch1:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/imap/KOLAB_imap-c-client_2006j2_Annotations.patch
 
