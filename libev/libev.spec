@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_opkg  3.0
-%define       V_ev    3.0
-%define       V_event 1.4.1-beta
-
 #   package information
 Name:         libev
 Summary:      Asynchronous Event Notification Library
@@ -36,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      %{V_opkg}
-Release:      20080128
+Version:      3.1
+Release:      20080313
 
 #   list of sources
-Source0:      http://dist.schmorp.de/libev/libevent-%{V_event}+libev-%{V_ev}.tar.gz
-Patch0:       libev.patch
+Source0:      http://dist.schmorp.de/libev/libev-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -50,7 +44,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
-Conflicts:    libevent
 
 %description
     Libev is a full-featured and high-performance event loop that is
@@ -62,14 +55,13 @@ Conflicts:    libevent
 
 %track
     prog libev = {
-        version   = %{V_ev}
+        version   = %{version}
         url       = http://dist.schmorp.de/libev/
         regex     = libev-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n libevent-%{V_event}+libev-%{V_ev}
-    %patch -p0
+    %setup -q
 
 %build
     CC="%{l_cc}" \
