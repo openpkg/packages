@@ -1,37 +1,15 @@
-Index: base/checks.c
---- base/checks.c.orig	2007-10-21 01:18:28 +0200
-+++ base/checks.c	2007-12-14 09:59:28 +0100
-@@ -486,7 +486,8 @@
- 				_exit(STATE_UNKNOWN);
- 
- 			/* default return string in case nothing was returned */
--			strcpy(plugin_output,"(No output!)");
-+			snprintf(plugin_output,sizeof(plugin_output)-1,"(No output from command \"%s\")", processed_command);
-+			plugin_output[sizeof(plugin_output)-1]='\x0';
- 
- 			/* grab the plugin output and clean it */
- 			fgets(plugin_output,sizeof(plugin_output)-1,fp);
-@@ -508,7 +509,7 @@
- 			/* record check result info */
- 			strncpy(svc_msg.output,plugin_output,sizeof(svc_msg.output)-1);
- 			svc_msg.output[sizeof(svc_msg.output)-1]='\x0';
--			svc_msg.return_code=WEXITSTATUS(pclose_result);
-+			svc_msg.return_code=(WIFEXITED(pclose_result) ? WEXITSTATUS(pclose_result) : -1);
- 			svc_msg.exited_ok=TRUE;
- 			svc_msg.check_type=SERVICE_CHECK_ACTIVE;
- 			svc_msg.finish_time=end_time;
 Index: base/logging.c
---- base/logging.c.orig	2005-12-13 01:42:45 +0100
-+++ base/logging.c	2007-12-14 09:59:28 +0100
-@@ -208,6 +208,7 @@
+--- base/logging.c.orig	2007-10-29 00:21:29 +0100
++++ base/logging.c	2008-03-13 18:28:21 +0100
+@@ -204,6 +204,7 @@
  
  /* write something to the syslog facility */
  int write_to_syslog(char *buffer, unsigned long data_type){
 +static int logopen = 0;
  
- #ifdef DEBUG0
- 	printf("write_to_syslog() start\n");
-@@ -225,6 +226,12 @@
+ 	if(buffer==NULL)
+ 		return ERROR;
+@@ -220,6 +221,12 @@
  	if(!(data_type & syslog_options))
  		return OK;
  
@@ -45,9 +23,9 @@ Index: base/logging.c
  	syslog(LOG_USER|LOG_INFO,"%s",buffer);
  
 Index: base/utils.c
---- base/utils.c.orig	2007-04-30 23:22:32 +0200
-+++ base/utils.c	2007-12-14 09:59:28 +0100
-@@ -2811,7 +2811,7 @@
+--- base/utils.c.orig	2008-03-10 21:58:33 +0100
++++ base/utils.c	2008-03-13 18:28:21 +0100
+@@ -499,7 +499,7 @@
  		/* report an error if we couldn't run the command */
  		if(fp==NULL){
  
@@ -56,42 +34,9 @@ Index: base/utils.c
  			buffer[sizeof(buffer)-1]='\x0';
  
  			/* write the error back to the parent process */
-@@ -2822,7 +2822,8 @@
- 		else{
- 
- 			/* default return string in case nothing was returned */
--			strcpy(buffer,"(No output!)");
-+			snprintf(buffer,sizeof(buffer)-1,"(No output from command \"%s\")", cmd);
-+			buffer[sizeof(buffer)-1]='\x0';
- 
- 			/* read in the first line of output from the command */
- 			fgets(buffer,sizeof(buffer)-1,fp);
-@@ -2838,7 +2839,7 @@
- 			if(status==-1)
- 				result=STATE_CRITICAL;
- 			else {
--				result=WEXITSTATUS(status);
-+ 				result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
- 				if(result==0 && WIFSIGNALED(status)){
- 					/* like bash */
- 					result=128+WTERMSIG(status);
-@@ -2882,11 +2883,11 @@
- #endif
- 
- 		/* get the exit code returned from the program */
--		result=WEXITSTATUS(status);
-+		result=(WIFEXITED(status) ? WEXITSTATUS(status) : -1);
- 
- 		/* check for possibly missing scripts/binaries/etc */
- 		if(result==126 || result==127){
--			snprintf(buffer,sizeof(buffer)-1,"Warning: Attempting to execute the command \"%s\" resulted in a return code of %d.  Make sure the script or binary you are trying to execute actually exists...\n",cmd,result);
-+			snprintf(buffer,sizeof(buffer)-1,"Warning: Attempting to execute the command \"%s\" (timeout %ds) resulted in a return code of %d.  Make sure the script or binary you are trying to execute actually exists...\n",cmd,timeout,result);
- 			buffer[sizeof(buffer)-1]='\x0';
- 			write_to_logs_and_console(buffer,NSLOG_RUNTIME_WARNING,TRUE);
- 		        }
 Index: nagios-plugins-1.4.11/configure
 --- nagios-plugins-1.4.11/configure.orig	2007-12-13 23:42:38 +0100
-+++ nagios-plugins-1.4.11/configure	2007-12-14 10:00:14 +0100
++++ nagios-plugins-1.4.11/configure	2008-03-13 18:28:21 +0100
 @@ -21902,8 +21902,8 @@
  fi
  
@@ -123,7 +68,7 @@ Index: nagios-plugins-1.4.11/configure
  	$PATH_TO_PING -n -s 127.0.0.1 56 1 2>/dev/null | \
 Index: nagios-plugins-1.4.11/plugins/common.h
 --- nagios-plugins-1.4.11/plugins/common.h.orig	2007-04-26 00:10:13 +0200
-+++ nagios-plugins-1.4.11/plugins/common.h	2007-12-14 09:59:28 +0100
++++ nagios-plugins-1.4.11/plugins/common.h	2008-03-13 18:28:21 +0100
 @@ -188,7 +188,7 @@
  
  /* Solaris does not have floorf, but floor works. Should probably be in configure */

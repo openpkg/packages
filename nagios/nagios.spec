@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_nagios                   2.11
+%define       V_nagios                   3.0
 %define       V_nagios_plugins           1.4.11
 %define       V_perl_nagios_plugin       0.24
 %define       V_perl_nagios_object       0.20
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20080312
+Release:      20080313
 
 #   package options
 %option       with_perl   yes
@@ -68,8 +68,8 @@ PreReq:       perl, perl-net, perl-util
 %endif
 BuildPreReq:  zlib, jpeg, png, gd
 PreReq:       zlib, jpeg, png, gd
-BuildPreReq:  traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
-PreReq:       traceroute, openssl, openssh, coreutils, inetutils, fping, nail, snmp
+BuildPreReq:  traceroute, openssl, openssh, coreutils, fping, nail, snmp
+PreReq:       traceroute, openssl, openssh, coreutils, fping, nail, snmp
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -243,6 +243,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/nagios/*' \
         '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*/*' \
         '%attr(2775,%{l_rusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'
 
 %files -f files
