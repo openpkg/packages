@@ -82,7 +82,7 @@
 %define       V_module_jsmath              6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_lightbox2           6.x-1.5
-%define       V_module_local_menu          6.x-1.3
+%define       V_module_local_menu          6.x-1.4
 %define       V_module_logging_alerts      6.x-1.0
 %define       V_module_login_destination   6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
@@ -166,7 +166,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080313
+Release:      20080314
 
 #   package options
 %option       with_mysql   yes
