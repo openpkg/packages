@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.2
-%define       V_minor 6
+%define       V_major 1.9
+%define       V_minor %nil
 
 #   package information
 Name:         mono
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Version:      %{V_major}
+Release:      20080314
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
@@ -100,6 +100,7 @@ Conflicts:    pnet
         mcs/class/Mono.Cairo/Samples/png/compile.sh \
         mcs/class/Mono.Cairo/Samples/win32/compile.sh \
         mcs/class/Mono.Cairo/Samples/x11/compile.sh \
+        mcs/class/Mono.Mozilla/build-csproj2k5 \
         mcs/tools/tinderbox/tinderbox.sh
 
     #   configure program
