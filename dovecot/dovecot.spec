@@ -21,15 +21,15 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: run-command stuff still missing
-
 #   package version
-%define       V_major 1.0
-%define       V_minor 13
+%define       V_major        1.0
+%define       V_minor        13
+%define       V_minor_sieve  2
+%define       V_managesieve  9.2
 
 #   package information
 Name:         dovecot
-Summary:      IMAP Server
+Summary:      IMAP4 and POP3 server
 URL:          http://www.dovecot.org/
 Vendor:       Timo Sirainen et al.
 Packager:     OpenPKG Foundation e.V.
@@ -38,74 +38,258 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080310
+Release:      20080314
+
+#   package options
+%option       with_fsl          yes
+%option       with_ldap         no
+%option       with_mysql        no
+%option       with_pam          yes
+%option       with_pgsql        no
+%option       with_pop3d        no
+%option       with_managesieve  no
+%option       with_sieve        yes
 
 #   list of sources
-Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{version}.tar.gz
+Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
+Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V_minor_sieve}.tar.gz
+Source2:      fsl.dovecot
+Source3:      rc.dovecot
+Patch0:       dovecot.patch
+Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor}-MANAGESIEVE-v9.2.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  openssl
-PreReq:       openssl
+PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  libiconv, openssl
+PreReq:       libiconv, openssl
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
+%if "%{with_ldap}" == "yes"
+BuildPreReq:  openldap
+PreReq:       openldap
+%endif
+%if "%{with_managesieve}" == "yes"
+BuildPreReq:  autoconf, automake, gettext, libtool, pkgconfig
+PreReq:       autoconf, automake, gettext, libtool, pkgconfig
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql, zlib
+PreReq:       mysql, zlib
+%endif
+%if "%{with_pam}" == "yes"
+BuildPreReq:  PAM
+PreReq:       PAM
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Dovecot is an IMAP and POP3 server, written with security primarily
-    in mind. Dovecot is an excellent choice for both small and large
-    installations. It's fast, simple to set up, requires no special
-    administration and it uses very little memory.
+    Dovecot is an open source IMAP and POP3 server, written with
+    security primarily in mind. Dovecot is an excellent choice for both
+    small and large installations. It's fast, simple to set up, requires
+    no special administration and it uses very little memory.
 
 %track
     prog dovecot = {
-        version   = %{version}
+        version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(__VER__)\.tar\.gz
+        regex     = dovecot-(\d+\.\d*[02468](\.\d+)+)\.tar\.gz
+    }
+    prog dovecot:sieve = {
+        version   = %{V_major}.%{V_minor_sieve}
+        url       = http://www.dovecot.org/download.html
+        regex     = dovecot-sieve-(%{V_major}(\.\d+)+)\.tar\.gz
+    }
+    prog dovecot:managesieve = {
+        version   = %{V_managesieve}
+        url       = http://www.rename-it.nl/dovecot/%{V_major}/
+        regex     = dovecot-%{V_major}\.%{V_minor}-MANAGESIEVE-v(__VER__)\.diff\.gz
     }
 
 %prep
     %setup -q
+%if "%{with_sieve}" == "yes"
+    %setup -q -T -D -a 1
+%endif
+    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
+%if "%{with_managesieve}" == "yes"
+    sleep 1
+    %{l_gzip} -dc <%{PATCH1} | %{l_patch} -p1
+    sleep 1
+    autoreconf -i --force || true
+%endif
 
 %build
+    cppflags="%{l_cppflags}"
+    ldflags="%{l_ldflags} %{l_fsl_ldflags}"
+    libs="%{l_fsl_libs}"
+    sql_drivers=""
+%if "%{with_ldap}" == "yes"
+    libs="$libs -llber -lssl -lcrypto"
+%endif
+%if "%{with_mysql}" == "yes"
+    cppflags="$cppflags %{l_cppflags mysql}"
+    ldflags="$ldflags %{l_ldflags mysql}"
+    sql_drivers="$sql_drivers,mysql"
+%endif
+%if "%{with_pgsql}" == "yes"
+    libs="$libs -lssl -lcrypto -lcrypt"
+    sql_drivers="$sql_drivers,pgsql"
+%endif
+    sql_drivers=`echo "$sql_drivers" | sed 's;,;;'`
+
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="$cppflags" \
+    LDFLAGS="$ldflags" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/dovecot \
-        --with-libiconv-prefix=%{l_prefix} \
-        --with-ssldir=%{l_prefix}/etc/dovecot \
-        --with-ssl=openssl \
+        --with-ssldir=%{l_prefix}/etc/dovecot/ssl \
+        --datadir=%{l_prefix}/share/dovecot \
         --with-rundir=%{l_prefix}/var/dovecot/run \
-        --with-statedir=%{l_prefix}/var/dovecot/db \
-        --with-storages=maildir,mbox \
-        --without-docs
+        --with-libiconv-prefix=%{l_prefix} \
+        --with-ssl=openssl \
+        --with-deliver \
+%if "%{with_ldap}" == "yes"
+        --with-ldap \
+%else
+        --without-ldap \
+%endif
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes"
+        --with-sql \
+        --with-sql-drivers="$sql_drivers" \
+%if "%{with_mysql}" == "yes"
+        --with-mysql \
+%else
+        --without-mysql \
+%endif
+%if "%{with_pgsql}" == "yes"
+        --with-pgsql \
+%else
+        --without-pgsql \
+%endif
+%else
+        --without-sql \
+        --without-sql-drivers \
+%endif
+%if "%{with_pam}" == "yes"
+        --with-pam \
+%else
+        --without-pam \
+%endif
+%if "%{with_pop3d}" == "yes"
+        --with-pop3d \
+%else
+        --without-pop3d \
+%endif
+        --without-sqlite \
+        --enable-shared \
+        --disable-static
     %{l_make} %{l_mflags -O}
+
+%if "%{with_sieve}" == "yes"
+    #   build optional Dovecot LDA sieve plugin
+    ( cd dovecot-sieve-%{V_major}.%{V_minor_sieve}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --with-dovecot=..
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/*/*.la >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/dovecot
-    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot-example.conf \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot.conf
+
+%if "%{with_sieve}" == "yes"
+    #   install optional Dovecot LDA sieve plugin
+    ( cd dovecot-sieve-%{V_major}.%{V_minor_sieve}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+%endif
+
+    #   adjust file names of configuration files
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot
+      for i in dovecot dovecot-ldap dovecot-sql; do
+          mv ${i}{-example,}.conf
+      done
+    ) || exit $?
+
+    #   create additional dirctories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dovecot/run \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/ssl \
         $RPM_BUILD_ROOT%{l_prefix}/var/dovecot/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/dovecot/db
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%config %{l_prefix}/etc/dovecot/dovecot.conf' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/dovecot'
+        $RPM_BUILD_ROOT%{l_prefix}/var/dovecot/run/login
+
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+%if "%{with_pop3d}" == "yes"
+        -e '/<\/\{0,1\}with_pop3d>/d' \
+%else
+        -e '/<with_pop3d>/,/<\/with_pop3d>/d' \
+%endif
+        %{SOURCE rc.dovecot} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.dovecot} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   strip installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.la \
+        >/dev/null 2>&1 || true
+    strip \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/* \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/dovecot/* \
+        >/dev/null 2>&1 || true
+
+    #   generate file list
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
+        '%not %dir %{l_prefix}/etc/fsl' \
+        '%config %{l_prefix}/etc/fsl/fsl.dovecot' \
+        '%config %attr(0600,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/dovecot/*' \
+        '%config %attr(0640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/dovecot/dovecot.conf' \
+        '%dir %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dovecot/ssl' \
+        '%dir %attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot' \
+        '%dir %attr(0770,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot/log' \
+        '%dir %attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot/run' \
+        '%dir %attr(0750,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot/run/login'
 
 %files -f files
 
 %clean
     rm -rf $RPM_BUILD_ROOT
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} dovecot status 2>/dev/null`
+    [ ".$dovecot_active" = .yes ] && %{l_rc} dovecot restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} dovecot stop 2>/dev/null
+    rm -f $RPM_INSTALL_PREFIX/var/dovecot/* >/dev/null 2>&1 || true
+    exit 0
 

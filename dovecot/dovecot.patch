@@ -1,0 +1,361 @@
+#Index: configure.in
+--- configure.in.orig	2008-03-09 11:45:25.000000000 +0100
++++ configure.in	2008-03-11 12:46:18.000000000 +0100
+@@ -1529,14 +1529,14 @@
+ 
+ if test $want_pgsql = yes; then
+ 	# based on code from PHP
+-	for i in /usr /usr/local /usr/local/pgsql; do
+-		for j in include include/pgsql include/postgres include/postgresql ""; do
++	for i in @l_prefix@; do
++		for j in include/postgresql; do
+ 			if test -r "$i/$j/libpq-fe.h"; then
+ 				PGSQL_INCLUDE=$i/$j
+ 			fi
+ 		done
+-		for lib in lib lib64; do
+-		  for j in $lib $lib/pgsql $lib/postgres $lib/postgresql ""; do
++		for lib in lib; do
++		  for j in $lib; do
+ 			if test -f "$i/$j/libpq.so" || test -f "$i/$j/libpq.a"; then
+ 				PGSQL_LIBDIR=$i/$j
+ 			fi
+Index: configure
+--- configure.orig	2008-03-09 11:45:36.000000000 +0100
++++ configure	2008-03-11 11:35:24.000000000 +0100
+@@ -30183,14 +30183,14 @@
+ 
+ if test $want_pgsql = yes; then
+ 	# based on code from PHP
+-	for i in /usr /usr/local /usr/local/pgsql; do
+-		for j in include include/pgsql include/postgres include/postgresql ""; do
++	for i in @l_prefix@; do
++		for j in include/postgresql; do
+ 			if test -r "$i/$j/libpq-fe.h"; then
+ 				PGSQL_INCLUDE=$i/$j
+ 			fi
+ 		done
+-		for lib in lib lib64; do
+-		  for j in $lib $lib/pgsql $lib/postgres $lib/postgresql ""; do
++		for lib in lib; do
++		  for j in $lib; do
+ 			if test -f "$i/$j/libpq.so" || test -f "$i/$j/libpq.a"; then
+ 				PGSQL_LIBDIR=$i/$j
+ 			fi
+Index: doc/Makefile.am
+--- doc/Makefile.am.orig	2007-12-11 19:52:08.000000000 +0100
++++ doc/Makefile.am	2008-03-11 12:47:20.000000000 +0100
+@@ -1,6 +1,6 @@
+ SUBDIRS = wiki
+ 
+-docdir = $(datadir)/doc/dovecot
++docdir = $(datadir)/doc
+ 
+ confdir = $(sysconfdir)
+ conf_DATA = \
+Index: doc/Makefile.in
+--- doc/Makefile.in.orig	2008-03-09 11:45:36.000000000 +0100
++++ doc/Makefile.in	2008-03-11 11:35:24.000000000 +0100
+@@ -168,7 +168,7 @@
+ build_vendor = @build_vendor@
+ datadir = @datadir@
+ datarootdir = @datarootdir@
+-docdir = $(datadir)/doc/dovecot
++docdir = $(datadir)/doc
+ dvidir = @dvidir@
+ exec_prefix = @exec_prefix@
+ host = @host@
+Index: doc/dovecot-sql-example.conf
+--- doc/dovecot-sql-example.conf.orig	2007-12-11 19:52:08.000000000 +0100
++++ doc/dovecot-sql-example.conf	2008-03-11 11:35:24.000000000 +0100
+@@ -52,7 +52,7 @@
+ # Examples:
+ #   connect = host=192.168.1.1 dbname=users
+ #   connect = host=sql.example.com dbname=virtual user=virtual password=blarg
+-#   connect = /etc/dovecot/authdb.sqlite
++#   connect = @l_prefix@/etc/dovecot/authdb.sqlite
+ #
+ #connect = dbname=virtual user=virtual
+ 
+Index: doc/wiki/Makefile.am
+--- doc/wiki/Makefile.am.orig	2007-12-29 07:06:37.000000000 +0100
++++ doc/wiki/Makefile.am	2008-03-11 12:48:40.000000000 +0100
+@@ -1,4 +1,4 @@
+-docdir = $(datadir)/doc/dovecot
++docdir = $(datadir)
+ wikidir = $(docdir)/wiki
+ 
+ EXTRA_DIST = \
+Index: doc/wiki/Makefile.in
+--- doc/wiki/Makefile.in.orig	2008-03-09 11:45:36.000000000 +0100
++++ doc/wiki/Makefile.in	2008-03-11 11:35:24.000000000 +0100
+@@ -158,7 +158,7 @@
+ build_vendor = @build_vendor@
+ datadir = @datadir@
+ datarootdir = @datarootdir@
+-docdir = $(datadir)/doc/dovecot
++docdir = $(datadir)
+ dvidir = @dvidir@
+ exec_prefix = @exec_prefix@
+ host = @host@
+Index: dovecot-example.conf
+--- dovecot-example.conf.orig	2008-03-04 06:48:12.000000000 +0100
++++ dovecot-example.conf	2008-03-11 11:35:24.000000000 +0100
+@@ -11,12 +11,10 @@
+ 
+ # Default values are shown for each setting, it's not required to uncomment
+ # any of the lines. Exception to this are paths, they're just examples with
+-# the real defaults being based on configure options. The paths listed here
+-# are for configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var
+-# --with-ssldir=/etc/ssl
++# the real defaults being based on configure options.
+ 
+ # Base directory where to store runtime data.
+-#base_dir = /var/run/dovecot/
++#base_dir = @l_prefix@/var/dovecot/run
+ 
+ # Protocols we want to be serving: imap imaps pop3 pop3s
+ # If you only want to use dovecot-auth, you can set this to "none".
+@@ -39,7 +37,7 @@
+ #     listen = *:10100
+ #     ..
+ #   }
+-#listen = *
++#listen = 127.0.0.1
+ 
+ # Disable LOGIN command and all other plaintext authentications unless
+ # SSL/TLS is used (LOGINDISABLED capability). Note that if the remote IP
+@@ -85,14 +83,14 @@
+ #ssl_listen =
+ 
+ # Disable SSL/TLS support.
+-#ssl_disable = no
++#ssl_disable = yes
+ 
+ # PEM encoded X.509 SSL/TLS certificate and private key. They're opened before
+ # dropping root privileges, so keep the key file unreadable by anyone but
+ # root. Included doc/mkcert.sh can be used to easily generate self-signed
+ # certificate, just make sure to update the domains in dovecot-openssl.cnf
+-#ssl_cert_file = /etc/ssl/certs/dovecot.pem
+-#ssl_key_file = /etc/ssl/private/dovecot.pem
++#ssl_cert_file = @l_prefix@/etc/dovecot/ssl/dovecot.crt
++#ssl_key_file = @l_prefix@/etc/dovecot/ssl/dovecot.key
+ 
+ # If key file is password protected, give the password here. Alternatively
+ # give it when starting dovecot with -p parameter.
+@@ -128,7 +126,7 @@
+ # which login needs to be able to connect to. The sockets are created when
+ # running as root, so you don't have to worry about permissions. Note that
+ # everything in this directory is deleted when Dovecot is started.
+-#login_dir = /var/run/dovecot/login
++#login_dir = @l_prefix@/var/dovecot/run/login
+ 
+ # chroot login process to the login_dir. Only reason not to do this is if you
+ # wish to run the whole Dovecot without roots. <doc/wiki/Rootless.txt>
+@@ -138,7 +136,7 @@
+ # and don't use it anywhere else. The user must also belong to a group where
+ # only it has access, it's used to control access for authentication process.
+ # Note that this user is NOT used to access mails. <doc/wiki/UserIds.txt>
+-#login_user = dovecot
++#login_user = @l_musr@
+ 
+ # Set max. process size in megabytes. If you don't use
+ # login_process_per_connection you might need to grow this.
+@@ -506,7 +504,7 @@
+ 
+ protocol imap {
+   # Login executable location.
+-  #login_executable = /usr/libexec/dovecot/imap-login
++  #login_executable = @l_prefix@/libexec/dovecot/imap-login
+ 
+   # IMAP executable location. Changing this allows you to execute other
+   # binaries before the imap process is executed.
+@@ -518,7 +516,7 @@
+   # /tmp/gdbhelper.* files:
+   #   mail_executable = /usr/libexec/dovecot/gdbhelper /usr/libexec/dovecot/imap
+   #
+-  #mail_executable = /usr/libexec/dovecot/imap
++  #mail_executable = @l_prefix@/libexec/dovecot/imap-login
+ 
+   # Maximum IMAP command line length in bytes. Some clients generate very long
+   # command lines with huge mailboxes, so you may need to raise this if you get
+@@ -528,7 +526,7 @@
+   # Support for dynamically loadable plugins. mail_plugins is a space separated
+   # list of plugins to load.
+   #mail_plugins = 
+-  #mail_plugin_dir = /usr/lib/dovecot/imap
++  #mail_plugin_dir = @l_prefix@/lib/dovecot/imap
+ 
+   # Send IMAP capabilities in greeting message. This makes it unnecessary for
+   # clients to request it with CAPABILITY command, so it saves one round-trip.
+@@ -571,11 +569,11 @@
+ 
+ protocol pop3 {
+   # Login executable location.
+-  #login_executable = /usr/libexec/dovecot/pop3-login
++  #login_executable = @l_prefix@/libexec/dovecot/pop3-login
+ 
+   # POP3 executable location. See IMAP's mail_executable above for examples
+   # how this could be changed.
+-  #mail_executable = /usr/libexec/dovecot/pop3
++  #mail_executable = @l_prefix@/libexec/dovecot/pop3
+ 
+   # Don't try to set mails non-recent or seen with POP3 sessions. This is
+   # mostly intended to reduce disk I/O. With maildir it doesn't move files
+@@ -635,7 +633,7 @@
+   # Support for dynamically loadable plugins. mail_plugins is a space separated
+   # list of plugins to load.
+   #mail_plugins = 
+-  #mail_plugin_dir = /usr/lib/dovecot/pop3
++  #mail_plugin_dir = @l_prefix@/lib/dovecot/pop3
+ 
+   # Workarounds for various client bugs:
+   #   outlook-no-nuls:
+@@ -663,13 +661,13 @@
+   # Support for dynamically loadable plugins. mail_plugins is a space separated
+   # list of plugins to load.
+   #mail_plugins = 
+-  #mail_plugin_dir = /usr/lib/dovecot/lda
++  #mail_plugin_dir = @l_prefix@/lib/dovecot/lda
+ 
+   # Binary to use for sending mails.
+-  #sendmail_path = /usr/lib/sendmail
++  #sendmail_path = @l_prefix@/sbin/sendmail
+ 
+   # UNIX socket path to master authentication server to find users.
+-  #auth_socket_path = /var/run/dovecot/auth-master
++  #auth_socket_path = @l_prefix@/var/dovecot/run/auth-master
+ }
+ 
+ ##
+@@ -677,7 +675,7 @@
+ ##
+ 
+ # Executable location
+-#auth_executable = /usr/libexec/dovecot/dovecot-auth
++#auth_executable = @l_prefix@/libexec/dovecot/dovecot-auth
+ 
+ # Set max. process size in megabytes.
+ #auth_process_size = 256
+@@ -783,7 +781,7 @@
+ 
+   #passdb passwd-file {
+     # File contains a list of usernames, one per line
+-    #args = /etc/dovecot.deny
++    #args = @l_prefix@/etc/dovecot/dovecot.deny
+     #deny = yes
+   #}
+ 
+@@ -869,13 +867,13 @@
+   # SQL database <doc/wiki/AuthDatabase.SQL.txt>
+   #passdb sql {
+     # Path for SQL configuration file, see doc/dovecot-sql-example.conf
+-    #args = 
++    #args = @l_prefix@/etc/dovecot/dovecot-sql.conf
+   #}
+ 
+   # LDAP database <doc/wiki/AuthDatabase.LDAP.txt>
+   #passdb ldap {
+     # Path for LDAP configuration file, see doc/dovecot-ldap-example.conf
+-    #args = 
++    #args = @l_prefix@/etc/dovecot/dovecot-ldap.conf
+   #}
+ 
+   # vpopmail authentication <doc/wiki/AuthDatabase.VPopMail.txt>
+@@ -981,7 +979,7 @@
+       # Master socket provides access to userdb information. It's typically
+       # used to give Dovecot's local delivery agent access to userdb so it
+       # can find mailbox locations.
+-      #path = /var/run/dovecot/auth-master
++      #path = @l_prefix@/dovecot/run/auth-master
+       #mode = 0600
+       # Default user/group is the one who started dovecot-auth (root)
+       #user = 
+@@ -991,7 +989,7 @@
+       # The client socket is generally safe to export to everyone. Typical use
+       # is to export it to your SMTP server so it can do SMTP AUTH lookups
+       # using it.
+-      #path = /var/run/dovecot/auth-client
++      #path = @l_prefix@/var/dovecot/run/auth-client
+       #mode = 0660
+     #}
+   #}
+@@ -1005,7 +1003,7 @@
+ #auth external {
+ #  socket connect {
+ #    master {
+-#      path = /var/run/dovecot/auth-master
++#      path = @l_prefix@/dovecot/run/auth-master
+ #    }
+ #  }
+ #}
+@@ -1021,7 +1019,7 @@
+ # referenced using URIs in format "proxy:<name>".
+ 
+ dict {
+-  #quota = mysql:/etc/dovecot-dict-quota.conf 
++  #quota = mysql:@l_prefix@//etc/dovecot-dict-quota.conf 
+ }
+ 
+ ##
+@@ -1045,7 +1043,7 @@
+   # directory. You can also optionally give a global ACL directory path where
+   # ACLs are applied to all users' mailboxes. The global ACL directory contains
+   # one file for each mailbox, eg. INBOX or sub.mailbox.
+-  #acl = vfile:/etc/dovecot-acls
++  #acl = vfile:@l_prefix@/etc/dovecot/dovecot-acls
+ 
+   # Convert plugin. If set, specifies the source storage path which is
+   # converted to destination storage (mail_location) when the user logs in.
+@@ -1059,7 +1057,7 @@
+   # until the message can be saved within quota limits. The configuration file
+   # is a text file where each line is in format: <priority> <mailbox name>
+   # Mails are first deleted in lowest -> highest priority number order
+-  #trash = /etc/dovecot-trash.conf
++  #trash = @l_prefix@/etc/dovecot/dovecot-trash.conf
+ 
+   # Lazy expunge plugin. Currently works only with maildirs. When a user
+   # expunges mails, the mails are moved to a mailbox in another namespace
+Index: src/deliver/deliver.c
+--- src/deliver/deliver.c.orig	2008-02-29 10:17:05.000000000 +0100
++++ src/deliver/deliver.c	2008-03-11 11:35:24.000000000 +0100
+@@ -38,7 +38,7 @@
+ 
+ #define DEFAULT_CONFIG_FILE SYSCONFDIR"/dovecot.conf"
+ #define DEFAULT_AUTH_SOCKET_PATH PKG_RUNDIR"/auth-master"
+-#define DEFAULT_SENDMAIL_PATH "/usr/lib/sendmail"
++#define DEFAULT_SENDMAIL_PATH "@l_prefix@/sbin/sendmail"
+ #define DEFAULT_ENVELOPE_SENDER "MAILER-DAEMON"
+ 
+ /* After buffer grows larger than this, create a temporary file to /tmp
+Index: src/master/master-settings.c
+--- src/master/master-settings.c.orig	2008-03-04 06:50:37.000000000 +0100
++++ src/master/master-settings.c	2008-03-11 11:35:24.000000000 +0100
+@@ -163,13 +163,13 @@
+ 
+ 	/* general */
+ 	MEMBER(protocols) "imap imaps",
+-	MEMBER(listen) "*",
+-	MEMBER(ssl_listen) "",
++	MEMBER(listen) "127.0.0.1",
++	MEMBER(ssl_listen) "127.0.0.1",
+ 
+-	MEMBER(ssl_disable) FALSE,
++	MEMBER(ssl_disable) TRUE,
+ 	MEMBER(ssl_ca_file) "",
+-	MEMBER(ssl_cert_file) SSLDIR"/certs/dovecot.pem",
+-	MEMBER(ssl_key_file) SSLDIR"/private/dovecot.pem",
++	MEMBER(ssl_cert_file) "@l_prefix@/etc/dovecot/ssl/dovecot.crt",
++	MEMBER(ssl_key_file) "@l_prefix@/etc/dovecot/ssl/dovecot.key",
+ 	MEMBER(ssl_key_password) "",
+ 	MEMBER(ssl_parameters_regenerate) 168,
+ 	MEMBER(ssl_cipher_list) "",
+@@ -183,7 +183,7 @@
+ 	/* login */
+ 	MEMBER(login_dir) "login",
+ 	MEMBER(login_executable) NULL,
+-	MEMBER(login_user) "dovecot",
++	MEMBER(login_user) "@l_musr@",
+ 	MEMBER(login_greeting) "Dovecot ready.",
+ 	MEMBER(login_log_format_elements) "user=<%u> method=%m rip=%r lip=%l %c",
+ 	MEMBER(login_log_format) "%$: %s",
