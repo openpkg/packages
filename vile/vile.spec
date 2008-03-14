@@ -31,7 +31,8 @@
 %define       V_patch6  f
 %define       V_patch7  g
 %define       V_patch8  h
-%define       V_patchL  %{V_patch8}
+%define       V_patch9  i
+%define       V_patchL  %{V_patch9}
 
 #   package information
 Name:         vile
@@ -44,7 +45,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20080312
+Release:      20080314
 
 #   package options
 %option       with_x11   no
