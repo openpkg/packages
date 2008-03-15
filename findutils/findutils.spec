@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      4.2.33
-Release:      20080221
+Version:      4.4.0
+Release:      20080315
 
 #   package options
 %option       with_largefile  no
