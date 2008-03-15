@@ -24,23 +24,23 @@
 #   package information
 Name:         nmap
 Summary:      Network Mapping Tool
-URL:          http://insecure.org/nmap/
+URL:          http://nmap.org/
 Vendor:       Fyodor
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      4.53
-Release:      20080113
+Version:      4.60
+Release:      20080315
 
 #   list of sources
-Source0:      http://insecure.org/nmap/dist/nmap-%{version}.tgz
+Source0:      http://nmap.org/dist/nmap-%{version}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc, bison, flex
+BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc, gcc::with_cxx = yes, bison, flex
 PreReq:       OpenPKG, openpkg >= 20050615
 BuildPreReq:  libpcap, openssl, getopt, pcre
 PreReq:       libpcap, openssl, getopt, pcre
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog nmap = {
         version   = %{version}
-        url       = http://insecure.org/nmap/dist/
+        url       = http://nmap.org/dist/
         regex     = nmap-(\d+\.\d+)\.tgz
     }
 
@@ -91,6 +91,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libpcap=%{l_prefix} \
         --with-libpcre=%{l_prefix} \
         --with-openssl=%{l_prefix} \
@@ -100,7 +101,10 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install \
+        prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/icons
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gnome
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
