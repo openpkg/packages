@@ -29,7 +29,7 @@
 %define       V_encode_registry              0.13
 %define       V_libintl_perl                 1.16
 %define       V_gettext                      1.05
-%define       V_locale_po                    0.18
+%define       V_locale_po                    0.19
 %define       V_locale_maketext              1.12
 %define       V_locale_maketext_fuzzy        0.10
 %define       V_locale_maketext_lexicon      0.66
