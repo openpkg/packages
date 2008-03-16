@@ -30,12 +30,12 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
-License:      LGPL
-Version:      0.8
-Release:      20080101
+License:      GPL
+Version:      0.9
+Release:      20080316
 
 #   list of sources
-Source0:      http://xyssl.org/code/download/xyssl-%{version}-lgpl.tgz
+Source0:      http://xyssl.org/code/download/xyssl-%{version}-gpl.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
     prog xyssl = {
         version   = %{version}
         url       = http://xyssl.org/code/
-        regex     = xyssl-(__VER__)-lgpl\.tgz
+        regex     = xyssl-(__VER__)-gpl\.tgz
     }
 
 %prep
