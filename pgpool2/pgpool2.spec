@@ -22,8 +22,9 @@
 ##
 
 #   package versions
-%define       V_pgpool       2.0.1
-%define       V_pgpool_dir   1521
+%define       V_openpkg      2.1b1
+%define       V_pgpool       2.1-beta1
+%define       V_pgpool_dir   1715
 
 #   package information
 Name:         pgpool2
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      %{V_pgpool}
-Release:      20080101
+Version:      %{V_openpkg}
+Release:      20080317
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-II-%{V_pgpool}.tar.gz
@@ -84,6 +85,7 @@ AutoReqProv:  no
     LIBS="-lgetopt -lssl -lcrypto -lcrypt" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/pgpool \
         --with-pgsrc=/dummy \
         --disable-shared
