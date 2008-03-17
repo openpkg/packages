@@ -53,6 +53,7 @@ Release:      20080317
 %option       with_fax     no
 %option       with_avcodec no
 %option       with_ldap    no
+%option       with_radius  no
 %option       with_sqlite  no
 %option       with_lua     no
 %option       with_jabber  no
@@ -111,6 +112,10 @@ PreReq:       ffmpeg
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
 PreReq:       openldap
+%endif
+%if "%{with_radius}" == "yes"
+BuildPreReq:  radiusclient
+PreReq:       radiusclient
 %endif
 %if "%{with_jabber}" == "yes"
 BuildPreReq:  iksemel
@@ -187,6 +192,10 @@ AutoReqProv:  no
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
         -e 's;\(EXTRA_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_extra};' \
         sounds/Makefile
+    %{l_shtool} subst \
+        -e 's;-lradiusclient-ng;-lradiusclient;g' \
+        -e 's;radiusclient-ng\.h;radiusclient.h;g' \
+        configure cdr/cdr_radius.c
 
 %build
     #   sanity check
@@ -301,6 +310,11 @@ AutoReqProv:  no
 %else
         --without-ldap \
 %endif
+%if "%{with_radius}" == "yes"
+        --with-radius=%{l_prefix} \
+%else
+        --without-radius \
+%endif
 %if "%{with_imap}" == "yes"
         --with-imap=%{l_prefix} \
 %else
@@ -321,7 +335,6 @@ AutoReqProv:  no
         --without-tds \
         --without-osptk \
         --without-pri \
-        --without-radius \
         --without-suppserv \
         --without-tonezone \
         --without-vpb \
