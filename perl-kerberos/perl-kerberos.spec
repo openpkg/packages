@@ -23,9 +23,9 @@
 
 #   versions of individual parts
 %define       V_perl                     5.10.0
-%define       V_authen_krb5              1.7
-%define       V_authen_krb5_admin        0.09
-%define       V_authen_krb5_simple       0.32
+%define       V_authen_krb5              1.8
+%define       V_authen_krb5_admin        0.11
+%define       V_authen_krb5_simple       0.40
 %define       V_authen_krb5_easy         0.90
 %define       V_authen_krb5password      1.03
 
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080103
+Release:      20080317
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JH/JHORWITZ/Krb5-%{V_authen_krb5}.tar.gz
@@ -112,6 +112,8 @@ AutoReqProv:  no
     kerberos_libs="`%{l_prefix}/bin/krb5-config --libs`"
     ( cd Krb5-%{V_authen_krb5}
       %{l_shtool} subst \
+          -e 's;/usr/include;%{l_prefix}/include/kerberos;g' \
+          -e 's;/usr/lib;%{l_prefix}/lib/kerberos;g' \
           -e 's;/usr/local/krb5/lib;%{l_prefix}/lib/kerberos;g' \
           -e 's;/usr/local/krb5/include;%{l_prefix}/include/kerberos;g' \
           -e "s;-lresolv;$kerberos_libs -lresolv;g" \

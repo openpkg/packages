@@ -1,16 +1,19 @@
-Index: Authen-Krb5-Admin-0.09/Makefile.PL
---- Authen-Krb5-Admin-0.09/Makefile.PL.orig	2007-01-06 02:00:21 +0100
-+++ Authen-Krb5-Admin-0.09/Makefile.PL	2007-01-20 15:56:08 +0100
-@@ -31,14 +31,14 @@
+Index: Authen-Krb5-Admin-0.11/Makefile.PL
+--- Authen-Krb5-Admin-0.11/Makefile.PL.orig	2008-02-25 14:43:46 +0100
++++ Authen-Krb5-Admin-0.11/Makefile.PL	2008-03-17 08:08:40 +0100
+@@ -31,8 +31,8 @@
  # location of Kerberos 5 libraries and header files
  
  print 'checking for Kerberos 5 prefix ... ';
 -my ($PREFIX) = grep { -r "$_/include/krb5.h" }
--                    qw(/opt/krb5 /usr/local /usr /usr/kerberos)
+-                    qw(/opt/krb5 /usr/local /usr /usr/kerberos);
 +my ($PREFIX) = grep { -r "$_/include/kerberos/krb5.h" }
-+                    qw(@l_prefix@)
-              or die 'Cannot find Kerberos 5';
- print "$PREFIX\n";
++                    qw(@l_prefix@);
+ if ($PREFIX) {
+     print "$PREFIX\n";
+ } else {
+@@ -41,8 +41,8 @@
+ }
  
  my $KRB5_BINDIR = "$PREFIX/bin"    ;
 -my $KRB5_LIBDIR = "$PREFIX/lib"    ;
@@ -20,14 +23,14 @@ Index: Authen-Krb5-Admin-0.09/Makefile.PL
  
  # any extra libraries or include flags
  
-@@ -134,3 +134,4 @@
+@@ -139,3 +139,4 @@
      PREREQ_PM    => {'Authen::Krb5' => 1.2},
      VERSION_FROM => 'Admin.pm',
  );
 +
 Index: Authen-Krb5-Easy-0.90/Makefile.PL
 --- Authen-Krb5-Easy-0.90/Makefile.PL.orig	2002-04-17 01:24:52 +0200
-+++ Authen-Krb5-Easy-0.90/Makefile.PL	2007-01-20 15:57:09 +0100
++++ Authen-Krb5-Easy-0.90/Makefile.PL	2008-03-17 08:08:40 +0100
 @@ -4,10 +4,10 @@
  
  # get some stuff we need to know
@@ -41,9 +44,21 @@ Index: Authen-Krb5-Easy-0.90/Makefile.PL
  chomp($krbincs);
  
  WriteMakefile(
-Index: Krb5-1.7/Makefile.PL
---- Krb5-1.7/Makefile.PL.orig	2006-06-11 18:37:01 +0200
-+++ Krb5-1.7/Makefile.PL	2007-01-20 15:56:08 +0100
+Index: Authen-Krb5-Simple-0.40/Makefile.PL
+--- Authen-Krb5-Simple-0.40/Makefile.PL.orig	2008-02-24 20:19:38 +0100
++++ Authen-Krb5-Simple-0.40/Makefile.PL	2008-03-17 08:09:02 +0100
+@@ -57,7 +57,7 @@
+ #
+ check_lib_or_exit(
+     lib     => [qw( krb5 k5crypto com_err )],
+-    libpath => \@kr_lib_dirs
++    libpath => \@krb_lib_dirs
+ );
+ 
+ # Write out the Makefile
+Index: Krb5-1.8/Makefile.PL
+--- Krb5-1.8/Makefile.PL.orig	2008-03-16 15:59:50 +0100
++++ Krb5-1.8/Makefile.PL	2008-03-17 08:08:40 +0100
 @@ -37,3 +37,4 @@
      'DEFINE'	=> '',
      'INC'	=> "-I${KRB5_INCDIR} $KRB5_EXTRAINCS"
