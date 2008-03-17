@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20080308
-%define       V_subdir  2008-03-08
+%define       V_tarball 20080317
+%define       V_subdir  2008-03-17
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20080308
+Release:      20080317
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
