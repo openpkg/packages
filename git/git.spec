@@ -26,6 +26,7 @@
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.1
 %define       V_guilt     0.28
+%define       V_tig       0.10
 
 #   package information
 Name:         git
@@ -38,18 +39,20 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20080309
+Release:      20080317
 
 #   package options
 %option       with_cogito yes
 %option       with_stgit  yes
 %option       with_guilt  yes
+%option       with_tig    yes
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
 Source1:      http://www.kernel.org/pub/software/scm/cogito/cogito-%{V_cogito}.tar.gz
 Source2:      http://homepage.ntlworld.com/cmarinas/stgit/stgit-%{V_stgit}.tar.gz
 Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%{V_guilt}.tar.gz
+Source4:      http://jonas.nitro.dk/tig/releases/tig-%{V_tig}.tar.gz
 Patch0:       git.patch
 
 #   build information
@@ -59,6 +62,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, python, perl, gcc, make, perl-
 PreReq:       OpenPKG, openpkg >= 20040130, bash, python, perl, diffutils, rcs
 BuildPreReq:  zlib, openssl, curl, expat, libiconv
 PreReq:       zlib, openssl, curl, expat, libiconv
+%if "%{with_tig}" == "yes"
+BuildPreReq:  ncurses
+PreReq:       ncurses
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -94,12 +101,18 @@ AutoReqProv:  no
         url       = http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/
         regex     = guilt-(__VER__)\.tar\.gz
     }
+    prog git:tig = {
+        version   = %{V_tig}
+        url       = http://jonas.nitro.dk/tig/releases/
+        regex     = tig-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
+    %setup -q -T -D -a 4
     %patch -p0
 
 %build
@@ -138,12 +151,27 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
-    #   install Guilt add-on
+    #   build Guilt add-on
 %if "%{with_guilt}" == "yes"
     ( cd guilt-%{V_guilt}
       %{l_shtool} subst \
          -e 's;/bin/bash;%{l_prefix}/bin/bash;g' \
          guilt*
+    ) || exit $?
+%endif
+
+    #   build Tig add-on
+%if "%{with_guilt}" == "yes"
+    ( cd tig-%{V_tig}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags ncurses .}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --with-libiconv=%{l_prefix}
+      %{l_make} %{l_mflags}
     ) || exit $?
 %endif
 
@@ -207,6 +235,13 @@ AutoReqProv:  no
     ( cd guilt-%{V_guilt}
       %{l_make} %{l_mflags} install \
           PREFIX=$RPM_BUILD_ROOT%{l_prefix}
+    ) || exit $?
+%endif
+
+    #   install Tig add-on
+%if "%{with_tig}" == "yes"
+    ( cd tig-%{V_tig}
+      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
 %endif
 
