@@ -17,7 +17,7 @@ astdbdir           = @l_prefix@/var/asterisk/db
 astctlowner        = @l_rusr@
 astctlgroup        = @l_rgrp@
 astctlpermissions  = 700
-astctl             = asterisk.ctl 
+astctl             = asterisk.ctl
 
 [options]
 systemname         = openpkg-pbx
@@ -105,8 +105,15 @@ write           = system,call,log,verbose,command,agent,user
 [general]
 useragent     = OpenPKG Asterisk PBX
 realm         = example
-bindport      = 5060
 bindaddr      = 127.0.0.1
+bindport      = 5060
+tcpenable     = yes
+tcpbindaddr   = 127.0.0.1:5060
+tlsenable     = no
+tlsbindaddr   = 127.0.0.1:5061
+tlscipher     = ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP:+eNULL
+tlscertfile   = ssl-server.pem
+tlscafile     = ssl-ca.pem
 srvlookup     = yes
 useclientcode = yes
 allowguest    = yes
@@ -118,7 +125,7 @@ allow         = g726
 allow         = ulaw
 allow         = alaw
 allow         = gsm
-videosupport  = no 
+videosupport  = no
 ;allow        = h263
 ;allow        = h263p
 context       = external
@@ -237,7 +244,7 @@ exten           = s-CHANUNAVAIL,1,Hangup
 exten           = _s-.,1,Goto(s-NOANSWER,1)
 
 [default]
-;   currently empty    
+;   currently empty
 
 ;;
 ;;  EXTERNAL DIAL CONTEXT
@@ -318,7 +325,7 @@ exten           = voicemail,1,Goto(80,1)
 exten           = 80,1,VoicemailMain(s${CALLERIDNUM})
 exten           = 80,n,Hangup
 exten           = _*XX,1,Voicemail(u${EXTEN:1})
-exten           = _*XX,n,Hangup 
+exten           = _*XX,n,Hangup
 
 ;   internal service <echo> #81
 exten           = echo,1,Goto(81,1)
