@@ -111,6 +111,7 @@ srvlookup     = yes
 useclientcode = yes
 allowguest    = yes
 canreinvite   = no
+nat           = no
 disallow      = all
 allow         = speex
 allow         = g726
@@ -156,6 +157,7 @@ context       = external
 ;qualify       = yes
 ;insecure      = yes
 ;context       = external
+;nat           = no
 
 [foo]
 type          = friend
@@ -172,6 +174,7 @@ allow         = alaw
 dtmfmode      = rfc2833
 qualify       = yes
 context       = internal
+nat           = no
 
 [bar]
 type          = friend
@@ -188,6 +191,7 @@ allow         = alaw
 dtmfmode      = rfc2833
 qualify       = yes
 context       = internal
+nat           = no
 
 </file>
 <file name="rtp.conf">
