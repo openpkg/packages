@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      BSD-style
-Version:      0.5.5
-Release:      20080101
+Version:      0.5.6
+Release:      20080317
 
 #   list of sources
-Source0:      ftp://ftp.iptel.org/pub/radiusclient-ng/radiusclient-ng-%{version}.tar.gz
+Source0:      http://download.berlios.de/radiusclient-ng/radiusclient-ng-%{version}.tar.gz
 Patch0:       radiusclient.patch
 
 #   build information
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog radiusclient = {
         version   = %{version}
-        url       = ftp://ftp.iptel.org/pub/radiusclient-ng/
+        url       = http://prdownload.berlios.de/radiusclient-ng/
         regex     = radiusclient-ng-(__VER__)\.tar\.gz
     }
 
