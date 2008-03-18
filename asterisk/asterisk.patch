@@ -244,3 +244,14 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="EXTRA-SOUNDS-EN-G729" displayname="English, G.729 format">
  		</member>
+Index: main/tcptls.c
+--- main/tcptls.c.orig	2008-02-06 00:00:15 +0100
++++ main/tcptls.c	2008-03-18 21:29:51 +0100
+@@ -189,6 +189,7 @@
+ 	if (!ast_strlen_zero(cfg->cafile) || !ast_strlen_zero(cfg->capath)) {
+ 		if (SSL_CTX_load_verify_locations(cfg->ssl_ctx, S_OR(cfg->cafile, NULL), S_OR(cfg->capath,NULL)) == 0)
+ 			ast_verb(0, "SSL CA file(%s)/path(%s) error\n", cfg->cafile, cfg->capath);
++        SSL_CTX_set_client_CA_list(cfg->ssl_ctx, S_OR(cfg->cafile, NULL));
+ 	}
+ 
+ 	ast_verb(0, "SSL certificate ok\n");
