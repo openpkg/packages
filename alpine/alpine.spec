@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      ASF
-Version:      1.00
-Release:      20080101
+Version:      1.10
+Release:      20080318
 
 #   package options
 %option       with_ssl   no
