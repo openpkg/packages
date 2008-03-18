@@ -64,13 +64,12 @@ Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_ast
 Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
 Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core}.tar.gz
 Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra}.tar.gz
-Source4:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-gsm-%{V_asterisk_sounds_extra}.tar.gz
-Source5:      http://downloads.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
-Source6:      http://switch.dl.sourceforge.net/appconference/appconference-%{V_app_conference}.tar.gz
-Source7:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
-Source8:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
-Source9:      asterisk.txt
-Source10:     rc.asterisk
+Source4:      http://downloads.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
+Source5:      http://switch.dl.sourceforge.net/appconference/appconference-%{V_app_conference}.tar.gz
+Source6:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source7:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source8:      asterisk.txt
+Source9:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
@@ -182,12 +181,12 @@ AutoReqProv:  no
 %prep
     %setup -q -n asterisk-%{V_asterisk}
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 6
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 7
-    %setup -q -n asterisk-%{V_asterisk} -D -T -a 8
     %patch -p0
-    cp %{SOURCE2} %{SOURCE3} %{SOURCE4} sounds/
+    cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
         -e 's;\(EXTRA_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_extra};' \
