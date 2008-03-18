@@ -1,9 +1,9 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-01-22 19:42:50 +0100
-+++ Makefile.in	2008-02-07 19:18:34 +0100
-@@ -133,6 +133,24 @@
-          vdbe.lo vdbeapi.lo vdbeaux.lo vdbeblob.lo vdbefifo.lo vdbemem.lo \
-          where.lo utf.lo legacy.lo vtab.lo
+--- Makefile.in.orig	2008-03-14 19:01:53 +0100
++++ Makefile.in	2008-03-18 21:49:33 +0100
+@@ -149,6 +149,24 @@
+ LIBOBJ = $(OBJS$(USE_AMALGAMATION))
+ 
  
 +# FTS1 support
 +ifdef FTS1
@@ -26,10 +26,11 @@ Index: Makefile.in
  # All of the source code files.
  #
  SRC = \
-@@ -554,6 +572,33 @@
- 	$(LTLINK) -o tclsqlite3 tclsqlite-shell.lo \
- 		 libsqlite3.la $(LIBTCL)
- 
+@@ -712,3 +730,31 @@
+ sqlite3.dll: $(REAL_LIBOBJ) sqlite3.def
+ 	$(TCC) -shared -o $@ sqlite3.def \
+ 		-Wl,"--strip-all" $(REAL_LIBOBJ)
++
 +fts1.lo:	$(TOP)/ext/fts1/fts1.c $(HDR)
 +	$(LTCOMPILE) -c $(TOP)/ext/fts1/fts1.c
 +fts1_hash.lo:	$(TOP)/ext/fts1/fts1_hash.c $(HDR)
@@ -57,12 +58,9 @@ Index: Makefile.in
 +fts3_tokenizer1.lo:	$(TOP)/ext/fts3/fts3_tokenizer1.c $(HDR)
 +	$(LTCOMPILE) -c $(TOP)/ext/fts3/fts3_tokenizer1.c
 +
- testfixture$(TEXE):	$(TOP)/src/tclsqlite.c libsqlite3.la $(TESTSRC)
- 	$(LTLINK) -DTCLSH=1 -DSQLITE_TEST=1 -DSQLITE_CRASH_TEST=1 \
-                 -DSQLITE_NO_SYNC=1 $(TEMP_STORE) \
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2007-11-30 02:28:10 +0100
-+++ sqlite3.pc.in	2008-02-07 19:18:34 +0100
+--- sqlite3.pc.in.orig	2008-03-14 19:01:53 +0100
++++ sqlite3.pc.in	2008-03-18 21:45:30 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
