@@ -67,7 +67,7 @@
 %define       V_module_footermap           6.x-1.2
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
-%define       V_module_freelinking         6.x-1.0
+%define       V_module_freelinking         6.x-1.2
 %define       V_module_geshifilter         6.x-1.0-rc2
 %define       V_module_glossary            6.x-1.0
 %define       V_module_helpers             6.x-1.1-beta1
@@ -114,7 +114,7 @@
 %define       V_module_services            6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.x-dev
 %define       V_module_simplefeed          6.x-1.x-dev
-%define       V_module_splash              6.x-1.0
+%define       V_module_splash              6.x-2.1
 %define       V_module_subscriptions       6.x-1.x-dev
 %define       V_module_supernav            6.x-1.x-dev
 %define       V_module_switchtheme         6.x-1.x-dev
@@ -168,7 +168,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080317
+Release:      20080318
 
 #   package options
 %option       with_mysql   yes
