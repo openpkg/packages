@@ -38,7 +38,7 @@
 %define       V_module_corelist          2.14
 %define       V_module_info              0.31
 %define       V_module_locate            1.7
-%define       V_module_pluggable         3.7
+%define       V_module_pluggable         3.8
 %define       V_module_pluggable_ordered 1.5
 %define       V_class_inspector          1.22
 %define       V_cpan                     1.9205
