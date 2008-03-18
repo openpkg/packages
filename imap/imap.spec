@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_here   2007a
-%define       V_real   2007a
+%define       V_here   2007a1
+%define       V_real   2007a1
 %define       V_subdir 2007a
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      University of Washington's Free-Fork License
 Version:      %{V_here}
-Release:      20080313
+Release:      20080318
 
 #   package options
 %option       with_ssl      yes
@@ -78,7 +78,7 @@ Conflicts:    imaputils
 %track
     prog imap = {
         version   = %{V_real}
-        url       = ftp://ftp.cac.washington.edu/imap/old/
+        url       = ftp://ftp.cac.washington.edu/imap/
         regex     = imap-(\d+[a-z]?\d?)\.tar\.Z
     }
 
