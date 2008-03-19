@@ -336,7 +336,8 @@ exten           = 81,n,Playback(beep)
 exten           = 81,n,Echo
 exten           = 81,n,Wait(1)
 exten           = 81,n,Playback(demo-echodone)
-exten           = 81,n,Playback(demo-thanks)
+exten           = 81,n,Wait(1)
+exten           = 81,n,Playback(vm-goodbye)
 exten           = 81,n,Hangup
 
 ;   internal service <reload> #82
