@@ -61,44 +61,6 @@ Index: Makefile
  ifeq ($(OSARCH),NetBSD)
    ASTCFLAGS+=-pthread -I/usr/pkg/include
  endif
-Index: appconference-2.0.1/Makefile
---- appconference-2.0.1/Makefile.orig	2008-02-26 17:05:57 +0100
-+++ appconference-2.0.1/Makefile	2008-03-18 22:06:58 +0100
-@@ -18,11 +18,11 @@
- #
- 
- INSTALL_PREFIX :=
--INSTALL_MODULES_DIR := $(INSTALL_PREFIX)/usr/lib/asterisk/modules
-+INSTALL_MODULES_DIR := $(INSTALL_PREFIX)/lib/asterisk/modules
- 
--ASTERISK_INCLUDE_DIR ?= ../asterisk/include
-+ASTERISK_INCLUDE_DIR ?= ../include
- 
--REVISION = $(shell svnversion -n .)
-+REVISION = 2.0.1
- 
- # turn app_conference debugging on or off ( 0 == OFF, 1 == ON )
- APP_CONFERENCE_DEBUG ?= 0
-@@ -48,7 +48,7 @@
- INCLUDE = -I$(ASTERISK_INCLUDE_DIR)
- DEBUG := -g
- 
--CFLAGS = -pipe -Wall -Wmissing-prototypes -Wmissing-declarations -MD -MP $(DEBUG)
-+CFLAGS = -pipe -MD -MP $(DEBUG)
- CPPFLAGS = $(INCLUDE) -D_REENTRANT -D_GNU_SOURCE -DREVISION=\"$(REVISION)\"
- #CFLAGS += -O2
- #CFLAGS += -O3 -march=pentium3 -msse -mfpmath=sse,387 -ffast-math
-Index: appconference-2.0.1/app_conference.h
---- appconference-2.0.1/app_conference.h.orig	2008-02-26 17:05:57 +0100
-+++ appconference-2.0.1/app_conference.h	2008-03-18 22:06:58 +0100
-@@ -44,6 +44,7 @@
- #include <pthread.h>
- 
- /* asterisk includes */
-+#include <asterisk.h>
- #include <asterisk/utils.h>
- #include <asterisk/pbx.h>
- #include <asterisk/module.h>
 Index: asterisk-perl-0.10/Makefile.PL
 --- asterisk-perl-0.10/Makefile.PL.orig	2003-06-13 07:52:12 +0200
 +++ asterisk-perl-0.10/Makefile.PL	2008-03-18 22:06:58 +0100
@@ -255,3 +217,15 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
+Index: include/asterisk/module.h
+--- include/asterisk/module.h.orig	2008-02-27 09:20:15 +0100
++++ include/asterisk/module.h	2008-03-18 23:31:42 +0100
+@@ -271,7 +271,7 @@
+ /* forward declare this pointer in modules, so that macro/function
+    calls that need it can get it, since it will actually be declared
+    and populated at the end of the module's source file... */
+-const static __attribute__((unused)) struct ast_module_info *ast_module_info;
++static const __attribute__((unused)) struct ast_module_info *ast_module_info;
+ 
+ #if !defined(EMBEDDED_MODULE)
+ #define __MODULE_INFO_SECTION

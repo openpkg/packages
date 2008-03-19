@@ -43,7 +43,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080318
+Release:      20080319
 
 #   package options
 %option       with_zaptel  no
@@ -71,6 +71,7 @@ Source7:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_
 Source8:      asterisk.txt
 Source9:      rc.asterisk
 Patch0:       asterisk.patch
+Patch1:       asterisk.patch.appconference
 
 #   build information
 Prefix:       %{l_prefix}
@@ -186,6 +187,9 @@ AutoReqProv:  no
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 6
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 7
     %patch -p0
+    ( cd appconference-*
+    %patch -p0 -P 1
+    ) || exit $?
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
