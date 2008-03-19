@@ -212,7 +212,7 @@ AutoReqProv:  no
             zaptel_prefix=/usr
             ;;
         *-freebsd* )
-            if [ ! -f /usr/local/include/zaptel.h ]; then
+            if [ ! -f /usr/local/include/zaptel/zaptel.h ]; then
                 echo "option \"with_zaptel\" requires Zaptel FreeBSD drivers installed" 1>&2; exit 1
             fi
             zaptel_prefix=/usr/local
