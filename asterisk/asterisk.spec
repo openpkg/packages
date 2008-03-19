@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg                  1.6.0b5
-%define       V_asterisk              1.6.0-beta5
+%define       V_opkg                  1.6.0b6
+%define       V_asterisk              1.6.0-beta6
 %define       V_asterisk_addons       1.6.0-beta2
 %define       V_asterisk_sounds_core  1.4.9
 %define       V_asterisk_sounds_extra 1.4.7
