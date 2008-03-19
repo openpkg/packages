@@ -174,9 +174,17 @@ Index: main/tcptls.c
  
  	ast_verb(0, "SSL certificate ok\n");
 Index: menuselect-tree
---- menuselect-tree.orig	2008-03-04 18:52:08 +0100
-+++ menuselect-tree	2008-03-18 22:07:33 +0100
-@@ -612,9 +612,9 @@
+--- menuselect-tree.orig	2008-03-18 18:05:36 +0100
++++ menuselect-tree	2008-03-19 21:04:40 +0100
+@@ -262,7 +262,6 @@
+ </member>
+ <member name="chan_zap" displayname="Zapata Telephony" remove_on_change="channels/chan_zap.o channels/chan_zap.so">
+ 	<depend>res_smdi</depend>
+-	<depend>zaptel_vldtmf</depend>
+ 	<depend>zaptel</depend>
+ 	<depend>tonezone</depend>
+ 	<use>pri</use>
+@@ -616,9 +615,9 @@
  		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
  		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
@@ -187,7 +195,7 @@ Index: menuselect-tree
  		</member>
  		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
  		</member>
-@@ -666,6 +666,7 @@
+@@ -676,6 +675,7 @@
  		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
  		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">

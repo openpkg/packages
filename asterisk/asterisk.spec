@@ -248,6 +248,9 @@ AutoReqProv:  no
         -e 's;lua5.1/lua.h;lua/lua.h;' \
         -e 's;ffmpeg/avcodec.h;libavcodec/avcodec.h;' \
         configure
+    cflags="%{l_cflags -O}"
+    cppflags="%{l_cppflags ncurses lua .}"
+    ldflags="%{l_ldflags}"
     libs=""
 %if "%{with_ogg}" == "yes"
     libs="$libs -logg -lm"
@@ -258,10 +261,14 @@ AutoReqProv:  no
 %if "%{with_ldap}" == "yes"
     libs="$libs -lldap -llber -lssl -lcrypto"
 %endif
+%if "%{with_zaptel}" == "yes"
+    cppflags="$cppflags -I$zaptel_prefix/include"
+    ldflags="$ldflags -L$zaptel_prefix/lib"
+%endif
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags ncurses lua .}" \
-    LDFLAGS="%{l_ldflags}" \
+    CFLAGS="$cflags" \
+    CPPFLAGS="$cppflags" \
+    LDFLAGS="$ldflags" \
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -300,8 +307,10 @@ AutoReqProv:  no
 %endif
 %if "%{with_zaptel}" == "yes"
         --with-zaptel=$zaptel_prefix \
+        --with-tonezone=$zaptel_prefix \
 %else
         --without-zaptel \
+        --without-tonezone \
 %endif
 %if "%{with_avcodec}" == "yes"
         --with-avcodec=%{l_prefix} \
@@ -339,14 +348,13 @@ AutoReqProv:  no
         --without-osptk \
         --without-pri \
         --without-suppserv \
-        --without-tonezone \
         --without-vpb \
         --without-sdl \
         --without-x11 \
         --without-gtk \
         --without-gtk2
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O} -I. -I./include -I../include -I../../include %{l_cppflags ncurses lua .}"
+        CC="%{l_cc} $cflags -I. -I./include -I../include -I../../include $cppflags"
 
     #   build addon modules
     ( cd asterisk-addons-*
