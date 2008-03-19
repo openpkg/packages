@@ -5,6 +5,7 @@
 
 %config
     asterisk_enable="$openpkg_rc_def"
+    asterisk_nice="-5"
     asterisk_flags=""
     asterisk_log_prolog="true"
     asterisk_log_epilog="true"
@@ -25,7 +26,7 @@
 %start -u @l_susr@
     rcService asterisk enable yes || exit 0
     rcService asterisk active yes && exit 0
-    @l_prefix@/sbin/asterisk ${asterisk_flags}
+    nice -n $asterisk_nice @l_prefix@/sbin/asterisk ${asterisk_flags}
 
 %stop -u @l_susr@
     rcService asterisk enable yes || exit 0
