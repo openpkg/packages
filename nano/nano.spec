@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.0.7
-%define       V_dist   2.0.7
-%define       V_subdir 2.0
+%define       V_opkg   2.1.0
+%define       V_dist   2.1.0
+%define       V_subdir 2.1
 
 #   package information
 Name:         nano
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080319
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.gz
@@ -76,7 +76,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
-        --datarootdir=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-slang=%{l_prefix} \
         --enable-utf8 \
         --disable-nls
