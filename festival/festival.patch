@@ -44,7 +44,7 @@ Index: festival/lib/init.scm
  
 +;;;  OpenPKG configuration hook 1
 +(if (probe_file "@l_prefix@/etc/festival/festival-vars.scm")
-+    (load "@l_prefix@/etc/festival/festival-vars.scm")))
++    (load "@l_prefix@/etc/festival/festival-vars.scm"))
 +
  ;;; CSTR siod extensions
  (require 'cstr)
@@ -55,7 +55,7 @@ Index: festival/lib/init.scm
  
 +;;;  OpenPKG configuration hook 2
 +(if (probe_file "@l_prefix@/etc/festival/festival-init.scm")
-+    (load "@l_prefix@/etc/festival/festival-init.scm")))
++    (load "@l_prefix@/etc/festival/festival-init.scm"))
 +
  ;;;  User initialization, if a user has a personal customization
  ;;;  file loaded it

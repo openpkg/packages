@@ -4,7 +4,7 @@
 
 ;;  server configuration
 (set! server_log_file      '@l_prefix@/var/festival/festival.log)
-(set! server_port          '12345)
+(set! server_port          '1314)
 (set! server_access_list   '("localhost\\.example\\.com" "localhost"))
 (set! server_deny_list     nil)
 (set! server_passwd        nil)
