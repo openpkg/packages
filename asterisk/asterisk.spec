@@ -43,7 +43,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080319
+Release:      20080320
 
 #   package options
 %option       with_zaptel  no

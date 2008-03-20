@@ -302,15 +302,17 @@ exten           = 7,n,Goto(repeat)
 exten           = 7,n(enter),Playback(conf-placeintoconf)
 exten           = 7,n,SayNumber(${confno})
 exten           = 7,n,Set(SPYGROUP=conference-${confno})
-exten           = 7,n,Set(confopt=cps)
+exten           = 7,n,Set(confopt=cCpsMvio)
 exten           = 7,n,GotoIf($[${confno} >= 4 & ${confno} <= 9]?l1:l2)
 exten           = 7,n(l1),Set(confopt=${confopt}i)
 exten           = 7,n(l2),GotoIf($[${confno} >= 7 & ${confno} <= 9]?l3:l4)
 exten           = 7,n(l3),Set(confopt=${confopt}r)
-exten           = 7,n,Set(MEETME_RECORDINGFILE=${MEETME_SPOOLDIR}/meetme-conference-${confno}-${TIMESTAMP})
+exten           = 7,n,Set(MEETME_RECORDINGFILE=${MEETME_SPOOLDIR}/meetme-conference-${confno}-${STRFTIME(${EPOCH},UTC,%Y%m%d%H%M)})
 exten           = 7,n,Set(MEETME_RECORDINGFORMAT=wav49)
 exten           = 7,n,Playback(this-call-may-be-monitored-or-recorded)
 exten           = 7,n(l4),MeetMe(${confno},${confopt})
+exten           = 7,n,Playback(beep)
+exten           = 7,n,Wait(1)
 exten           = 7,n,Playback(vm-goodbye)
 exten           = 7,n,Hangup
 
@@ -432,6 +434,11 @@ mailcmd          = @l_prefix@/sbin/sendmail -t
 
 [general]
 audiobuffers     = 32
+;schedule        = yes
+;logmembercount  = yes
+;fuzzystart      = 300
+;earlyalert      = 3600
+;endalert        = 120
 
 [rooms]
 conf             = 0
