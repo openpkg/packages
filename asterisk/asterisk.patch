@@ -61,14 +61,6 @@ Index: Makefile
  ifeq ($(OSARCH),NetBSD)
    ASTCFLAGS+=-pthread -I/usr/pkg/include
  endif
-Index: asterisk-perl-0.10/Makefile.PL
---- asterisk-perl-0.10/Makefile.PL.orig	2003-06-13 07:52:12 +0200
-+++ asterisk-perl-0.10/Makefile.PL	2008-03-18 22:06:58 +0100
-@@ -14,3 +14,4 @@
- 			   },
- );
- 
-+
 Index: channels/console_video.h
 --- channels/console_video.h.orig	2008-01-09 19:03:40 +0100
 +++ channels/console_video.h	2008-03-18 22:06:58 +0100
