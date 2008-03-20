@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Audio
 License:      X11-style
 Version:      %{V_festival}
-Release:      20080320
+Release:      20080321
 
 #   list of sources
 Source0:      http://festvox.org/packed/festival/%{V_festival}/festival-%{V_festival}-beta.tar.gz
@@ -47,16 +47,13 @@ Source4:      http://festvox.org/packed/festival/%{V_festival}/festlex_OALD.tar.
 Source5:      http://festvox.org/packed/festival/%{V_festival}/festvox_kallpc16k.tar.gz
 Source6:      http://festvox.org/packed/festival/%{V_festival}/festvox_kedlpc16k.tar.gz
 Source7:      http://festvox.org/packed/festival/%{V_festival}/festvox_kedlpc8k.tar.gz
-Source8:      http://festvox.org/packed/festival/%{V_festival}/festvox_us1.tar.gz
-Source9:      http://festvox.org/packed/festival/%{V_festival}/festvox_us2.tar.gz
-Source10:     http://festvox.org/packed/festival/%{V_festival}/festvox_us3.tar.gz
-Source11:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_awb_arctic_hts.tar.gz
-Source12:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_bdl_arctic_hts.tar.gz
-Source13:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_jmk_arctic_hts.tar.gz
-Source14:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_slt_arctic_hts.tar.gz
-Source15:     rc.festival
-Source16:     festival-init.scm
-Source17:     festival-vars.scm
+Source8:      http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_awb_arctic_hts.tar.gz
+Source9:      http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_bdl_arctic_hts.tar.gz
+Source10:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_jmk_arctic_hts.tar.gz
+Source11:     http://festvox.org/packed/festival/%{V_festival}/festvox_cmu_us_slt_arctic_hts.tar.gz
+Source12:     rc.festival
+Source13:     festival-init.scm
+Source14:     festival-vars.scm
 Patch0:       festival.patch
 
 #   build information
@@ -96,15 +93,14 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
-    %setup -q -T -D -a 12
-    %setup -q -T -D -a 13
-    %setup -q -T -D -a 14
     %patch -p0
 
 %build
     #   expand variables in patched sources
     %{l_shtool} subst %{l_value -s -a} \
-        festival/lib/init.scm
+        festival/lib/init.scm \
+        festival/lib/tts.scm \
+        festival/lib/voices.scm
 
     #   build speech tools
     (   cd speech_tools
@@ -153,16 +149,17 @@ AutoReqProv:  no
         festival/src/main/festival \
         festival/src/main/festival_client \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        festival/doc/festival.1 \
-        festival/doc/festival_client.1 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_shtool} install -c -m 755 \
         -e 's;\(exec \).*\(/bin/festival --script\);\1%{l_prefix}\2;' \
         festival/examples/saytime \
         festival/examples/text2pos \
         festival/examples/text2wave \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        festival/doc/festival.1 \
+        festival/doc/festival_client.1 \
+        festival/doc/text2wave.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install library files
     chmod -R u+w,a+r,og-w festival/lib
