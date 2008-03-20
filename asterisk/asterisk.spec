@@ -25,7 +25,7 @@
 %define       V_opkg                  1.6.0b6
 %define       V_asterisk              1.6.0-beta6
 %define       V_asterisk_addons       1.6.0-beta2
-%define       V_asterisk_sounds_core  1.4.9
+%define       V_asterisk_sounds_core  1.4.10
 %define       V_asterisk_sounds_extra 1.4.7
 %define       V_asterisk_libiax       0.2.2
 %define       V_app_conference        2.0.1
