@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_memcached}
-Release:      20080318
+Release:      20080320
 
 #   list of sources
 Source0:      http://www.danga.com/memcached/dist/memcached-%{V_memcached}.tar.gz
@@ -96,10 +96,15 @@ AutoReqProv:  no
 %build
     #   build daemon
     ( cd memcached-%{V_memcached}
+      libs=""
+      case "%{l_platform -t}" in
+          *-linux* ) libs="$libs -lrt" ;;
+      esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
+      LIBS="$libs" \
       ./configure \
           --prefix=%{l_prefix} \
           --with-libevent=%{l_prefix}
