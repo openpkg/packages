@@ -73,3 +73,15 @@ Index: festival/lib/init.scm
  ; if next seg is not silence insert one.
    (if (or (not (item.next seg))
  	  (not (string-equal (item.name (item.next seg)) silence)))
+Index: festival/src/arch/festival/audspio.cc
+--- festival/src/arch/festival/audspio.cc.orig	2004-09-30 15:04:17 +0200
++++ festival/src/arch/festival/audspio.cc	2008-03-20 23:41:13 +0100
+@@ -108,7 +108,7 @@
+ 	{
+ 	    audio = ft_get_param("Audio_Method");
+ 	    command = ft_get_param("Audio_Command");
+-	    audfds = pipe_open("audsp");
++	    audfds = pipe_open("festival_audsp");
+ 	    if (audio != NIL)
+ 		audsp_send(EST_String("method ")+get_c_string(audio));
+ 	    if (command != NIL)

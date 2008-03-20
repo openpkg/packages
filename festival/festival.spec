@@ -121,6 +121,8 @@ AutoReqProv:  no
 
     #   build festival toolkit
     (   cd festival
+        ( echo "FTLIBDIR=%{l_prefix}/lib/festival"
+        ) >>config/config.in
         CC="%{l_cc}" \
         CXX="%{l_cxx}" \
         CFLAGS="%{l_cflags -O}" \
@@ -140,33 +142,17 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/festival \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/festival \
         $RPM_BUILD_ROOT%{l_prefix}/lib/festival \
         $RPM_BUILD_ROOT%{l_prefix}/var/festival
 
     #   install program files
     %{l_shtool} install -c -m 755 \
         festival/lib/etc/*/audsp \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/festival/
+        $RPM_BUILD_ROOT%{l_prefix}/bin/festival_audsp
     %{l_shtool} install -c -m 755 \
         festival/src/main/festival \
         festival/src/main/festival_client \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/festival/
-    (   echo "#!/bin/sh"
-        echo "PATH=%{l_prefix}/libexec/festival:\$PATH"
-        echo "export PATH"
-        echo "exec %{l_prefix}/libexec/festival/festival \\"
-        echo "    --libdir %{l_prefix}/lib/festival \$*"
-    ) >festival.sh
-    (   echo "#!/bin/sh"
-        echo "PATH=%{l_prefix}/libexec/festival:\$PATH"
-        echo "export PATH"
-        echo "exec %{l_prefix}/libexec/festival/festival_client \$*"
-    ) >festival_client.sh
-    %{l_shtool} install -c -m 755 \
-        festival.sh $RPM_BUILD_ROOT%{l_prefix}/bin/festival
-    %{l_shtool} install -c -m 755 \
-        festival_client.sh $RPM_BUILD_ROOT%{l_prefix}/bin/festival_client
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         festival/doc/festival.1 \
         festival/doc/festival_client.1 \
