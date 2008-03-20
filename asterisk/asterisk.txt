@@ -615,6 +615,19 @@ info         = 950/330,1400/330,1800/330,0/1000
 stutter      = 425+400
 
 </file>
+<file name="festival.conf">
+;;
+;;  festival.conf -- Asterisk Festival Configuration
+;;
+
+[general]
+host            = 127.0.0.1
+port            = 1314
+festivalcommand = (tts_textasterisk "%s" 'file)(quit)\n
+usecache        = no
+cachedir        = @l_prefix@/var/asterisk/spool/festival/
+
+</file>
 <file name="asterisk.pem">
 -----BEGIN CERTIFICATE-----
 MIIDNjCCAp+gAwIBAgIBATANBgkqhkiG9w0BAQQFADCBqTELMAkGA1UEBhMCWFkx
