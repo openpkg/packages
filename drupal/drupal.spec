@@ -58,7 +58,7 @@
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.0
 %define       V_module_fasttoggle          6.x-1.0-dev
-%define       V_module_fckeditor           6.x-1.1-beta2
+%define       V_module_fckeditor           6.x-1.1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_filebrowser         6.x-1.1-beta1
 %define       V_module_fivestar            6.x-1.11-beta5
@@ -138,6 +138,9 @@
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
+%define       V_module_yui                 6.x-1.x-dev
+%define       V_module_yui_calendar        6.x-1.x-dev
+%define       V_module_yuimenu             6.x-1.0
 %define       V_module_zeitgeist           6.x-1.x-dev
 
 #   package versions (additional themes)
@@ -169,7 +172,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080319
+Release:      20080320
 
 #   package options
 %option       with_mysql   yes
@@ -299,7 +302,10 @@ Source110:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.t
 Source111:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
 Source112:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
 Source113:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
-Source114:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
+Source114:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
+Source115:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
+Source116:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
+Source117:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
 Source200:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source201:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source202:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -925,6 +931,21 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = xstandard-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_yui = {
+        version   = %{V_module_yui}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = yui-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_yui_calendar = {
+        version   = %{V_module_yui_calendar}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = yui_calendar-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
+    prog drupal:module_yuimenu = {
+        version   = %{V_module_yuimenu}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = yuimenu-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_zeitgeist = {
         version   = %{V_module_zeitgeist}
         url       = http://ftp.drupal.org/files/projects/
@@ -1122,6 +1143,9 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE112}
       %{l_tar} xfz %{SOURCE113}
       %{l_tar} xfz %{SOURCE114}
+      %{l_tar} xfz %{SOURCE115}
+      %{l_tar} xfz %{SOURCE116}
+      %{l_tar} xfz %{SOURCE117}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE200}
