@@ -21,7 +21,7 @@
     }
 
 %status -u @l_susr@ -o
-    memcached_usable="no"
+    memcached_usable="unknown"
     memcached_active="no"
     rcService memcached enable yes && \
         memcached_signal 0 && memcached_active="yes"
