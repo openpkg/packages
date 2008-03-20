@@ -35,3 +35,41 @@
 -EST_TVector<int> size = 20 bytes.
 -EST_TMatrix<int> size = 28 bytes.
  Initial Matrix
+Index: festival/lib/init.scm
+--- festival/lib/init.scm.orig	2004-07-16 01:03:04 +0200
++++ festival/lib/init.scm	2008-03-20 16:18:56 +0100
+@@ -55,6 +55,10 @@
+ (if (probe_file (path-append libdir "sitevars.scm"))
+     (load (path-append libdir "sitevars.scm")))
+ 
++;;;  OpenPKG configuration hook 1
++(if (probe_file "@l_prefix@/etc/festival/festival-vars.scm")
++    (load "@l_prefix@/etc/festival/festival-vars.scm")))
++
+ ;;; CSTR siod extensions
+ (require 'cstr)
+ 
+@@ -138,6 +142,10 @@
+ (if (probe_file (path-append libdir "siteinit.scm"))
+     (load (path-append libdir "siteinit.scm")))
+ 
++;;;  OpenPKG configuration hook 2
++(if (probe_file "@l_prefix@/etc/festival/festival-init.scm")
++    (load "@l_prefix@/etc/festival/festival-init.scm")))
++
+ ;;;  User initialization, if a user has a personal customization
+ ;;;  file loaded it
+ (if (probe_file (path-append home-directory ".siodrc"))
+--- festival/lib/multisyn/multisyn_pauses.scm	2004-06-21 08:19:30.000000000 -0600
++++ festival/lib/multisyn/multisyn_pauses.scm	2005-01-12 18:53:27.000000000 -0700
+@@ -85,8 +85,8 @@
+ (let ((silence (car (cadr (car (PhoneSet.description '(silences))))))
+       (seg (item.relation (find_last_seg word) 'Segment))
+       pause_item)
+-  (format t "  inserting pause after: %s.\n" (item.name seg))
+-  (format t "  Inserting pause\n")
++;  (format t "  inserting pause after: %s.\n" (item.name seg))
++;  (format t "  Inserting pause\n")
+ ; if next seg is not silence insert one.
+   (if (or (not (item.next seg))
+ 	  (not (string-equal (item.name (item.next seg)) silence)))
