@@ -5,9 +5,7 @@
 
 %config
     memcached_enable="$openpkg_rc_def"
-    memcached_bind="127.0.0.1"
-    memcached_port="11211"
-    memcached_flags=""
+    memcached_flags="-l 127.0.0.1 -p 11211"
     memcached_log_prolog="true"
     memcached_log_epilog="true"
     memcached_log_numfiles="10"
