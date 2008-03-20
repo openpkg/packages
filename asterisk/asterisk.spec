@@ -136,32 +136,32 @@ AutoReqProv:  no
     this package includes the Perl Asterisk::AGI module.
 
 %track
-    prog asterisk16 = {
+    prog asterisk = {
         version   = %{V_asterisk}
         url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk16:addons = {
+    prog asterisk:addons = {
         version   = %{V_asterisk_addons}
         url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk16:sounds_core = {
+    prog asterisk:sounds_core = {
         version   = %{V_asterisk_sounds_core}
         url       = http://downloads.digium.com/pub/telephony/sounds/releases/
         regex     = asterisk-core-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk16:sounds_extra = {
+    prog asterisk:sounds_extra = {
         version   = %{V_asterisk_sounds_extra}
         url       = http://downloads.digium.com/pub/telephony/sounds/releases/
         regex     = asterisk-extra-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk16:agi = {
+    prog asterisk:agi = {
         version   = %{V_asterisk_perl}
         url       = http://asterisk.gnuinter.net/files/
         regex     = asterisk-perl-(__VER__)\.tar\.gz
     }
-    prog asterisk16:chan_capi = {
+    prog asterisk:chan_capi = {
         version   = %{V_chan_capi}
         url       = http://www.turbocat.net/~hselasky/capi4pbx/releases/
         regex     = chan_capi_(__VER__)\.tar\.bz2
