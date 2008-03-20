@@ -67,15 +67,11 @@ AutoReqProv:  no
 %description
     Festival offers a general framework for building speech synthesis
     systems as well as including examples of various modules. As a whole
-    it offers full text to speech through a number APIs: from shell
-    level, though a Scheme command interpreter, as a C++ library, from
-    Java, and an Emacs interface. Festival is multi-lingual (currently
-    English (British and American), and Spanish) though English is the
-    most advanced. The system is written in C++ and uses the Edinburgh
-    Speech Tools Library for low level architecture and has a Scheme
-    (SIOD) based command interpreter for control. Documentation is given
-    in the FSF texinfo format which can generate, a printed manual, info
-    files and HTML.
+    it offers full text to speech through a number APIs. Festival is
+    multi-lingual though English is the most advanced language. The
+    system is written in C++ and uses the Edinburgh Speech Tools Library
+    (EST) for low level architecture and has a Scheme (SIOD) based
+    command interpreter for control.
 
 %track
     prog festival = {
