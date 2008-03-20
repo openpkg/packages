@@ -27,7 +27,6 @@
 %define       V_asterisk_addons       1.6.0-beta2
 %define       V_asterisk_sounds_core  1.4.10
 %define       V_asterisk_sounds_extra 1.4.7
-%define       V_asterisk_libiax       0.2.2
 %define       V_asterisk_perl         0.10
 %define       V_chan_capi             1_6_1
 
@@ -63,17 +62,16 @@ Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_ast
 Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
 Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core}.tar.gz
 Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra}.tar.gz
-Source4:      http://downloads.digium.com/pub/libiax/iax-%{V_asterisk_libiax}.tar.gz
-Source5:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
-Source6:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
-Source7:      asterisk.txt
-Source8:      rc.asterisk
+Source4:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source5:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source6:      asterisk.txt
+Source7:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep, config
+BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt
 PreReq:       zlib, curl, openssl, ncurses, speex, popt
@@ -158,11 +156,6 @@ AutoReqProv:  no
         url       = http://downloads.digium.com/pub/telephony/sounds/releases/
         regex     = asterisk-extra-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk16:libiax = {
-        version   = %{V_asterisk_libiax}
-        url       = http://downloads.digium.com/pub/libiax/
-        regex     = iax-(\d+\.\d+(\.\d+)+)\.tar\.gz
-    }
     prog asterisk16:agi = {
         version   = %{V_asterisk_perl}
         url       = http://asterisk.gnuinter.net/files/
@@ -179,7 +172,6 @@ AutoReqProv:  no
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
-    %setup -q -n asterisk-%{V_asterisk} -D -T -a 6
     %patch -p0
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
@@ -382,17 +374,6 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
-    #   build libiax
-    ( cd iax-%{V_asterisk_libiax}
-      %{l_prefix}/bin/config install .
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-
     #   build Perl API
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} configure build
@@ -417,11 +398,6 @@ AutoReqProv:  no
           INSTALL="%{l_shtool} install -c"
     ) || exit $?
 %endif
-
-    #   install libiax
-    ( cd iax-%{V_asterisk_libiax}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
 
     #   install Perl API
     %{l_prefix}/bin/perl-openpkg -d asterisk-perl-%{V_asterisk_perl} install
