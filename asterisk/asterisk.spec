@@ -40,7 +40,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080320
+Release:      20080321
 
 #   package options
 %option       with_zaptel  no
