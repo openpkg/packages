@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.18
-Release:      20080101
+Version:      0.5.20
+Release:      20080321
 
 #   list of sources
 Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
@@ -80,10 +80,12 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib \
         --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --enable-shared \
         --enable-static \
         --enable-ltdl-install \
         --with-libintl-prefix=%{l_prefix} \
+        --without-qt \
         --disable-xpdf \
         --disable-exiv2 \
         --disable-gsf \
@@ -107,6 +109,7 @@ AutoReqProv:  no
            $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_ltdl.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/ltdl.h
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
