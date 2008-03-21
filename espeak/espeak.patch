@@ -1,0 +1,64 @@
+Index: src/Makefile
+--- src/Makefile.orig	2008-03-09 20:22:06 +0100
++++ src/Makefile	2008-03-21 13:58:43 +0100
+@@ -25,7 +25,7 @@
+ MKDIR = mkdir -p
+ 
+ #AUDIO = pulseaudio
+-AUDIO = portaudio
++#AUDIO = portaudio
+ 
+ 
+ ifeq ($(AUDIO),pulseaudio)
+@@ -53,29 +53,29 @@
+ 
+ SRCS1=$(speak_SOURCES)
+ OBJS1=$(patsubst %.cpp,%.o,$(SRCS1))
+-LIBS1=-lstdc++ $(LIB_AUDIO) -lpthread $(EXTRA_LIBS)
++LIBS1=-lstdc++ $(LIB_AUDIO) -pthread $(EXTRA_LIBS)
+ 
+ SRCS2=$(libespeak_SOURCES)
+ OBJS2=$(patsubst %.cpp,x_%.o,$(SRCS2))
+-LIBS2=-lstdc++ $(LIB_AUDIO) -lpthread
++LIBS2=-lstdc++ $(LIB_AUDIO) -pthread
+ 
+ SRCS3 = espeak.cpp
+ OBJS3=$(patsubst %.cpp,%.o,$(SRCS3))
+-LIBS3=-lstdc++ -L . -lespeak
++LIBS3=-lstdc++ -L . -lespeak -pthread
+ 
+-CXXFLAGS=-O2
++CXX = g++
++CXXFLAGS=-O2 -pthread
+ 
+ 
+-all: $(BIN_NAME) $(LIB_NAME) $(STATIC_LIB_NAME) $(BIN2_NAME)
+-	mv $(LIB_NAME) $(LIB_NAME).$(LIBTAG)
++all: $(BIN_NAME) $(STATIC_LIB_NAME) $(BIN2_NAME)
+ 
+ .cpp.o:
+-	$(CXX) $(CXXFLAGS) $(USE_AUDIO) -D PATH_ESPEAK_DATA=\"$(DATADIR)\" -Wall -pedantic -I. -c -fno-exceptions  $<
++	$(CXX) $(CXXFLAGS) $(USE_AUDIO) -D PATH_ESPEAK_DATA=\"$(DATADIR)\" -I. -c -fno-exceptions  $<
+ 
+ $(BIN_NAME): $(OBJS1)
+ 	$(CXX) -o $@ $(OBJS1) $(LIBS1)
+ 
+-$(BIN2_NAME): $(OBJS3) $(LIB_NAME)
++$(BIN2_NAME): $(OBJS3) $(STATIC_LIB_NAME)
+ 	$(CXX) -o $@ $(OBJS3) $(LIBS3)
+ 
+ 
+Index: src/espeak.cpp
+--- src/espeak.cpp.orig	2008-03-13 02:08:03 +0100
++++ src/espeak.cpp	2008-03-21 13:58:37 +0100
+@@ -26,6 +26,10 @@
+ 
+ #include "speak_lib.h"
+ 
++#define GetFileLength my_GetFileLength
++#define strncpy0 my_strncpy0
++#define samplerate my_samplerate
++
+ // This version of the command-line speak program uses the
+ // libespeak.so.1  library
+ 
