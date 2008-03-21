@@ -1,6 +1,6 @@
 Index: src/Makefile
 --- src/Makefile.orig	2008-03-09 20:22:06 +0100
-+++ src/Makefile	2008-03-21 13:58:43 +0100
++++ src/Makefile	2008-03-21 15:19:43 +0100
 @@ -25,7 +25,7 @@
  MKDIR = mkdir -p
  
@@ -10,7 +10,7 @@ Index: src/Makefile
  
  
  ifeq ($(AUDIO),pulseaudio)
-@@ -53,29 +53,29 @@
+@@ -53,36 +53,35 @@
  
  SRCS1=$(speak_SOURCES)
  OBJS1=$(patsubst %.cpp,%.o,$(SRCS1))
@@ -34,7 +34,7 @@ Index: src/Makefile
  
 -all: $(BIN_NAME) $(LIB_NAME) $(STATIC_LIB_NAME) $(BIN2_NAME)
 -	mv $(LIB_NAME) $(LIB_NAME).$(LIBTAG)
-+all: $(BIN_NAME) $(STATIC_LIB_NAME) $(BIN2_NAME)
++all: $(STATIC_LIB_NAME) $(BIN2_NAME)
  
  .cpp.o:
 -	$(CXX) $(CXXFLAGS) $(USE_AUDIO) -D PATH_ESPEAK_DATA=\"$(DATADIR)\" -Wall -pedantic -I. -c -fno-exceptions  $<
@@ -48,9 +48,17 @@ Index: src/Makefile
  	$(CXX) -o $@ $(OBJS3) $(LIBS3)
  
  
+ 
+ x_%.o: %.cpp
+-	$(CXX) $(CXXFLAGS) $(USE_AUDIO) -Wall -fpic -pedantic \
+-	-I. -D LIBRARY -c -fno-exceptions  $<  -o x_$*.o
++	$(CXX) $(CXXFLAGS) $(USE_AUDIO) -D PATH_ESPEAK_DATA=\"$(DATADIR)\" -fPIC -I. -D LIBRARY -c -fno-exceptions  $<  -o x_$*.o
+ 
+ $(LIB_NAME): $(OBJS2)
+ 	$(CXX) -shared $(SONAME_OPT)$(LIB_NAME).$(LIB_VERSION) -o $@ $(OBJS2) $(LIBS2)
 Index: src/espeak.cpp
 --- src/espeak.cpp.orig	2008-03-13 02:08:03 +0100
-+++ src/espeak.cpp	2008-03-21 13:58:37 +0100
++++ src/espeak.cpp	2008-03-21 15:19:10 +0100
 @@ -26,6 +26,10 @@
  
  #include "speak_lib.h"
