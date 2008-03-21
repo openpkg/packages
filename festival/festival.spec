@@ -141,6 +141,10 @@ AutoReqProv:  no
 %endif
 
     #   support additional platforms
+    cp  speech_tools/config/systems/ix86_FreeBSD.mak \
+        speech_tools/config/systems/unknown_FreeBSD.mak
+    cp  speech_tools/config/systems/ix86_SunOS5.mak \
+        speech_tools/config/systems/unknown_SunOS5.mak
     cp  festival/config/systems/ix86_FreeBSD.mak \
         festival/config/systems/unknown_FreeBSD.mak
     cp  festival/config/systems/ix86_SunOS5.mak \
