@@ -69,6 +69,7 @@ AutoReqProv:  no
         %{SOURCE festival.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %attr(640,%{l_mgrp},%{l_rgrp}) %{l_prefix}/etc/asterisk/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/spool/festival'
 
 %files -f files

@@ -82,6 +82,7 @@ AutoReqProv:  no
         app_espeak.so $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/modules/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %attr(640,%{l_mgrp},%{l_rgrp}) %{l_prefix}/etc/asterisk/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/spool/espeak'
 
 %files -f files

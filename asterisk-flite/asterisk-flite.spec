@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.5
-Release:      20080320
+Release:      20080321
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asterisk-flite/asterisk-flite-%{version}.tar.gz
@@ -82,6 +82,7 @@ AutoReqProv:  no
         app_flite.so $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/modules/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
+        '%config %attr(640,%{l_mgrp},%{l_rgrp}) %{l_prefix}/etc/asterisk/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/asterisk/spool/flite'
 
 %files -f files
