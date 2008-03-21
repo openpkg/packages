@@ -140,6 +140,12 @@ AutoReqProv:  no
         festival/src/modules/Makefile
 %endif
 
+    #   support AMD64 platforms
+    cp  festival/config/systems/ix86_FreeBSD.mak \
+        festival/config/systems/amd64_FreeBSD.mak
+    cp  festival/config/systems/ix86_SunOS5.mak \
+        festival/config/systems/amd64_SunOS5.mak
+
     #   build speech tools
     (   cd speech_tools
         CC="%{l_cc}" \
