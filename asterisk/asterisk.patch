@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2008-02-26 21:19:03 +0100
-+++ Makefile	2008-03-18 22:06:58 +0100
+--- Makefile.orig	2008-03-18 16:58:50 +0100
++++ Makefile	2008-03-22 16:56:21 +0100
 @@ -121,42 +121,20 @@
  
  # Define standard directories for various platforms
@@ -61,9 +61,43 @@ Index: Makefile
  ifeq ($(OSARCH),NetBSD)
    ASTCFLAGS+=-pthread -I/usr/pkg/include
  endif
+@@ -524,8 +496,7 @@
+ 	if [ -n "$(OLDHEADERS)" ]; then \
+ 		rm -f $(addprefix $(DESTDIR)$(ASTHEADERDIR)/,$(OLDHEADERS)) ;\
+ 	fi
+-	mkdir -p $(DESTDIR)$(ASTLOGDIR)/cdr-csv
+-	mkdir -p $(DESTDIR)$(ASTLOGDIR)/cdr-custom
++	mkdir -p $(DESTDIR)$(ASTLOGDIR)/cdr
+ 	mkdir -p $(DESTDIR)$(ASTDATADIR)/keys
+ 	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware
+ 	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware/iax
+Index: cdr/cdr_custom.c
+--- cdr/cdr_custom.c.orig	2007-11-21 00:16:15 +0100
++++ cdr/cdr_custom.c	2008-03-22 16:56:03 +0100
+@@ -78,7 +78,7 @@
+ 					ast_log(LOG_WARNING, "Format string too long, will be truncated, at line %d\n", var->lineno);
+ 				ast_copy_string(format, var->value, sizeof(format) - 1);
+ 				strcat(format,"\n");
+-				snprintf(master, sizeof(master),"%s/%s/%s", ast_config_AST_LOG_DIR, name, var->name);
++				snprintf(master, sizeof(master),"%s/cdr/%s", ast_config_AST_LOG_DIR, var->name);
+ 				if (var->next) {
+ 					ast_log(LOG_NOTICE, "Sorry, only one mapping is supported at this time, mapping '%s' will be ignored at line %d.\n", var->next->name, var->next->lineno); 
+ 					break;
+Index: cdr/cdr_sqlite3_custom.c
+--- cdr/cdr_sqlite3_custom.c.orig	2008-03-18 16:58:50 +0100
++++ cdr/cdr_sqlite3_custom.c	2008-03-22 16:56:03 +0100
+@@ -317,7 +317,7 @@
+ 		return AST_MODULE_LOAD_DECLINE;
+ 
+ 	/* is the database there? */
+-	snprintf(filename, sizeof(filename), "%s/master.db", ast_config_AST_LOG_DIR);
++	snprintf(filename, sizeof(filename), "%s/cdr/master.db", ast_config_AST_LOG_DIR);
+ 	res = sqlite3_open(filename, &db);
+ 	if (res != SQLITE_OK) {
+ 		ast_log(LOG_ERROR, "Could not open database %s.\n", filename);
 Index: channels/console_video.h
 --- channels/console_video.h.orig	2008-01-09 19:03:40 +0100
-+++ channels/console_video.h	2008-03-18 22:06:58 +0100
++++ channels/console_video.h	2008-03-22 16:56:03 +0100
 @@ -28,10 +28,7 @@
  		"console {device}"
  #else
@@ -77,9 +111,9 @@ Index: channels/console_video.h
  #define CONSOLE_VIDEO_CMDS			\
  	"console {videodevice|videocodec"	\
 Index: configure
---- configure.orig	2008-02-23 00:56:55 +0100
-+++ configure	2008-03-18 22:06:58 +0100
-@@ -4049,12 +4049,6 @@
+--- configure.orig	2008-03-18 16:50:53 +0100
++++ configure	2008-03-22 16:56:03 +0100
+@@ -4026,12 +4026,6 @@
  	# note- does not work on FreeBSD
  
  case "${host_os}" in
@@ -92,9 +126,21 @@ Index: configure
       *)
       ac_default_prefix=/usr
       if test ${sysconfdir} = '${prefix}/etc'; then
+Index: include/asterisk/module.h
+--- include/asterisk/module.h.orig	2008-02-27 09:20:15 +0100
++++ include/asterisk/module.h	2008-03-22 16:56:03 +0100
+@@ -271,7 +271,7 @@
+ /* forward declare this pointer in modules, so that macro/function
+    calls that need it can get it, since it will actually be declared
+    and populated at the end of the module's source file... */
+-const static __attribute__((unused)) struct ast_module_info *ast_module_info;
++static const __attribute__((unused)) struct ast_module_info *ast_module_info;
+ 
+ #if !defined(EMBEDDED_MODULE)
+ #define __MODULE_INFO_SECTION
 Index: main/Makefile
---- main/Makefile.orig	2008-02-28 01:11:31 +0100
-+++ main/Makefile	2008-03-18 22:06:58 +0100
+--- main/Makefile.orig	2008-03-17 23:24:46 +0100
++++ main/Makefile	2008-03-22 16:56:03 +0100
 @@ -82,10 +82,7 @@
  endif
  
@@ -108,8 +154,8 @@ Index: main/Makefile
  
  ifneq ($(findstring $(OSARCH), mingw32 cygwin ),)
 Index: main/tcptls.c
---- main/tcptls.c.orig	2008-02-06 00:00:15 +0100
-+++ main/tcptls.c	2008-03-18 22:06:58 +0100
+--- main/tcptls.c.orig	2008-03-12 23:50:14 +0100
++++ main/tcptls.c	2008-03-22 16:56:03 +0100
 @@ -189,6 +189,7 @@
  	if (!ast_strlen_zero(cfg->cafile) || !ast_strlen_zero(cfg->capath)) {
  		if (SSL_CTX_load_verify_locations(cfg->ssl_ctx, S_OR(cfg->cafile, NULL), S_OR(cfg->capath,NULL)) == 0)
@@ -120,7 +166,7 @@ Index: main/tcptls.c
  	ast_verb(0, "SSL certificate ok\n");
 Index: menuselect-tree
 --- menuselect-tree.orig	2008-03-18 18:05:36 +0100
-+++ menuselect-tree	2008-03-19 21:04:40 +0100
++++ menuselect-tree	2008-03-22 16:56:03 +0100
 @@ -262,7 +262,6 @@
  </member>
  <member name="chan_zap" displayname="Zapata Telephony" remove_on_change="channels/chan_zap.o channels/chan_zap.so">
@@ -149,8 +195,8 @@ Index: menuselect-tree
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
 Index: sounds/sounds.xml
---- sounds/sounds.xml.orig	2006-10-25 19:12:59 +0200
-+++ sounds/sounds.xml	2008-03-18 22:07:44 +0100
+--- sounds/sounds.xml.orig	2008-03-06 05:46:17 +0100
++++ sounds/sounds.xml	2008-03-22 16:56:03 +0100
 @@ -4,9 +4,9 @@
  		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
@@ -162,7 +208,7 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
  		</member>
-@@ -58,6 +58,7 @@
+@@ -64,6 +64,7 @@
  		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
  		</member>
  		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
@@ -170,15 +216,3 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
-Index: include/asterisk/module.h
---- include/asterisk/module.h.orig	2008-02-27 09:20:15 +0100
-+++ include/asterisk/module.h	2008-03-18 23:31:42 +0100
-@@ -271,7 +271,7 @@
- /* forward declare this pointer in modules, so that macro/function
-    calls that need it can get it, since it will actually be declared
-    and populated at the end of the module's source file... */
--const static __attribute__((unused)) struct ast_module_info *ast_module_info;
-+static const __attribute__((unused)) struct ast_module_info *ast_module_info;
- 
- #if !defined(EMBEDDED_MODULE)
- #define __MODULE_INFO_SECTION

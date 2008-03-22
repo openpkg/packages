@@ -75,17 +75,45 @@ asterisk.log = error,warning,notice ; verbose,debug
 ;;
 
 [general]
-enabled         = no
-port            = 5038
-bindaddr        = 10.10.0.1
-displayconnects = yes
+enabled            = yes
+webenabled         = no
+bindaddr           = 127.0.0.1
+port               = 5038
+sslenable          = no
+sslbindaddr        = 127.0.0.1
+sslbindport        = 5039
+sslcert            = @l_prefix@/etc/asterisk/asterisk.pem
+displayconnects    = yes
+allowmultiplelogin = yes
+timestampevents    = yes
 
 [asterisk]
-secret          = asterisk
-deny            = 0.0.0.0/0.0.0.0
-permit          = 10.10.0.0/255.255.0.0
-read            = system,call,log,verbose,command,agent,user
-write           = system,call,log,verbose,command,agent,user
+secret             = asterisk
+deny               = 0.0.0.0/0.0.0.0
+permit             = 127.0.0.1/255.0.0.0
+read               = system,call,agent,user,config,log,verbose,dtmf,reporting,cdr,dialplan
+write              = system,call,agent,user,config,command,reporting
+
+</file>
+<file name="http.conf">
+;;
+;;  http.conf -- Asterisk HTTP Server Interface
+;;
+
+[general]
+enabled            = no
+bindaddr           = 127.0.0.1
+bindport           = 8088
+sslenable          = no
+slbindport         = 8089
+sslbindaddr        = 127.0.0.1
+sslcert            = @l_prefix@/etc/asterisk/asterisk.pem
+enablestatic       = yes
+prefix             = asterisk
+redirect           = / /asterisk/static/docs/index.html
+
+[post_mappings]
+uploads            = @l_prefix@/var/asterisk/spool/uploads/
 
 </file>
 <file name="sip.conf">
@@ -422,6 +450,51 @@ mailcmd          = @l_prefix@/sbin/sendmail -t
 
 [default]
 1                = 1,Example,example@example.com,,|delete=yes
+
+</file>
+<file name="cdr.conf">
+;;
+;;  cdr.conf -- Asterisk Call Detail Record (CDR) configuration
+;;
+
+[general]
+enable             = yes
+unanswered         = no
+batch              = no
+size               = 100
+time               = 300
+scheduleronly      = no
+safeshutdown       = yes
+endbeforehexten    = yes
+
+</file>
+<file name="cdr_custom.conf">
+;;
+;;  cdr_custom.conf -- Asterisk Call Detail Record (CDR) via Comma Separated Value (CSV) format configuration
+;;
+
+[mappings]
+master.csv         = "${CDR(start)}", "${CDR(answer)}", "${CDR(end)}", "${CDR(duration)}", "${CDR(billsec)}", "${CDR(clid)}", "${CDR(src)}", "${CDR(dst)}", "${CDR(dcontext)}", "${CDR(channel)}", "${CDR(dstchannel)}", "${CDR(lastapp)}", "${CDR(lastdata)}", "${CDR(disposition)}", "${CDR(amaflags)}", "${CDR(accountcode)}", "${CDR(uniqueid)}", "${CDR(userfield)}"
+
+</file>
+<file name="cdr_sqlite3_custom.conf">
+;;
+;;  cdr_sqlite3_custom.conf -- Asterisk Call Detail Record (CDR) via SQLite RDBMS format configuration
+;;
+
+[master]
+table              = cdr
+columns            = start, answer, end, duration, billsec, clid, src, dst, dcontext, channel, dstchannel, lastapp, lastdata, disposition, amaflags, accountcode, uniqueid, userfield
+values             = "${CDR(start)}", "${CDR(answer)}", "${CDR(end)}", "${CDR(duration)}", "${CDR(billsec)}", "${CDR(clid)}", "${CDR(src)}", "${CDR(dst)}", "${CDR(dcontext)}", "${CDR(channel)}", "${CDR(dstchannel)}", "${CDR(lastapp)}", "${CDR(lastdata)}", "${CDR(disposition)}", "${CDR(amaflags)}", "${CDR(accountcode)}", "${CDR(uniqueid)}", "${CDR(userfield)}"
+
+</file>
+<file name="cdr_manager.conf">
+;;
+;;  cdr_manager.conf -- Asterisk Call Detail Record (CDR) via Asterisk Manager Interface (AMI) configuration
+;;
+
+[general]
+enabled            = yes
 
 </file>
 <file name="meetme.conf">

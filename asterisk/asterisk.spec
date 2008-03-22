@@ -71,8 +71,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt
-PreReq:       zlib, curl, openssl, ncurses, speex, popt
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime
+PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime
 %if "%{with_ogg}" == "yes"
 BuildPreReq:  vorbis-libs
 PreReq:       vorbis-libs
@@ -156,6 +156,7 @@ AutoReqProv:  no
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
     %patch -p0
+    exit 0
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
@@ -253,6 +254,7 @@ AutoReqProv:  no
         --with-speex=%{l_prefix} \
         --with-speexdsp=%{l_prefix} \
         --with-ssl=%{l_prefix} \
+        --with-gmime=%{l_prefix} \
         --with-z=%{l_prefix} \
 %if "%{with_ogg}" == "yes"
         --with-ogg=%{l_prefix} \
@@ -408,6 +410,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_capi}" == "no"
         [ ".$name" = ".capi.conf" ] && continue
+%endif
+%if "%{with_sqlite}" == "no"
+        [ ".$name" = ".cdr_sqlite3_custom.conf" ] && continue
 %endif
         (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
