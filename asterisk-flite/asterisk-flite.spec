@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.5
-Release:      20080321
+Release:      20080322
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asterisk-flite/asterisk-flite-%{version}.tar.gz
