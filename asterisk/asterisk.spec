@@ -156,7 +156,6 @@ AutoReqProv:  no
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
     %patch -p0
-    exit 0
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
