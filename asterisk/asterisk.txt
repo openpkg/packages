@@ -45,14 +45,11 @@ execincludes       = no
 
 [modules]
 autoload = yes
-noload   = chan_iax2.so            ; not yet wished
-noload   = chan_mgcp.so            ; not yet wished
-noload   = chan_skinny.so          ; not yet wished
-noload   = chan_ooh323.so          ; not yet wished
-noload   = chan_gtalk.so           ; not yet wished
-noload   = app_conference.so       ; not yet wished
-load     = app_meetme.so           ; wished
-load     = res_musiconhold.so      ; wished
+noload   = chan_iax2.so
+noload   = chan_mgcp.so
+noload   = chan_skinny.so
+noload   = chan_gtalk.so
+noload   = chan_ooh323.so
 
 [global]
 
