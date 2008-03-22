@@ -28,11 +28,11 @@ URL:          http://en.nothingisreal.com/wiki/GPP
 Vendor:       Denis Auroux
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        BASE
 Group:        MacroProcessor
 License:      LGPL
 Version:      2.24
-Release:      20080101
+Release:      20080322
 
 #   list of sources
 Source0:      http://files.nothingisreal.com/software/gpp/gpp-%{version}.tar.bz2
