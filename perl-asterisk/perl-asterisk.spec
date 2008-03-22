@@ -24,6 +24,7 @@
 #   versions of individual parts
 %define       V_perl                     5.10.0
 %define       V_asterisk_perl            0.10
+%define       V_asterisk_config          0.95
 
 #   package information
 Name:         perl-asterisk
@@ -36,10 +37,11 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080320
+Release:      20080322
 
 #   list of sources
 Source0:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
+Source1:      http://www.cpan.org/authors/id/H/HO/HOOWA/Asterisk-config-%{V_asterisk_config}.tar.gz
 Patch0:       perl-asterisk.patch
 
 #   build information
@@ -53,6 +55,7 @@ AutoReqProv:  no
 %description
     Perl modules for use with Asterisk PBX:
     - Asterisk::* (%{V_asterisk_perl})
+    - Asterisk::config (%{V_asterisk_config})
 
 %track
     prog perl-asterisk:Asterisk-Perl = {
@@ -60,9 +63,15 @@ AutoReqProv:  no
         url       = http://asterisk.gnuinter.net/files/
         regex     = asterisk-perl-(__VER__)\.tar\.gz
     }
+    prog perl-asterisk:Asterisk-config = {
+        version   = %{V_asterisk_config}
+        url       = http://www.cpan.org/authors/id/H/HO/HOOWA/
+        regex     = Asterisk-config-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
+    %setup -q -T -D -a 1
     %patch -p0
 
 %build
@@ -71,6 +80,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
