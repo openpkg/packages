@@ -55,6 +55,7 @@ Release:      20080322
 %option       with_lua     no
 %option       with_jabber  no
 %option       with_imap    no
+%option       with_odbc    no
 
 #   list of sources
 Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
@@ -111,6 +112,10 @@ PreReq:       radiusclient
 %if "%{with_jabber}" == "yes"
 BuildPreReq:  iksemel
 PreReq:       iksemel
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  unixodbc, sqlite, sqlite::with_odbc = yes
+PreReq:       unixodbc, sqlite, sqlite::with_odbc = yes
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -299,6 +304,11 @@ AutoReqProv:  no
 %else
         --without-imap \
 %endif
+%if "%{with_odbc}" == "yes"
+        --with-odbc=%{l_prefix} \
+%else
+        --without-odbc \
+%endif
         --without-netsnmp \
         --without-isdnnet \
         --without-misdn \
@@ -308,7 +318,6 @@ AutoReqProv:  no
         --without-asound \
         --without-oss \
         --without-qt \
-        --without-odbc \
         --without-sqlite \
         --without-postgres \
         --without-tds \
@@ -413,6 +422,10 @@ AutoReqProv:  no
 %if "%{with_sqlite}" == "no"
         [ ".$name" = ".cdr_sqlite3_custom.conf" ] && continue
 %endif
+%if "%{with_odbc}" == "no"
+        [ ".$name" = ".res_odbc.conf" ] && continue
+        [ ".$name" = ".func_odbc.conf" ] && continue
+%endif
         (echo ""; cat %{SOURCE asterisk.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
         %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -437,6 +450,26 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+%if "%{with_odbc}" == "yes"
+    #   after install, optionally link into ODBC and create database
+    if $RPM_INSTALL_PREFIX/bin/odbcinst -q -s -n "asterisk-sqlite" >/dev/null 2>&1; then
+        :
+    else
+        ( echo "[asterisk-sqlite]"
+          echo "Description = Asterisk SQLite Database"
+          echo "Driver      = SQLite3"
+          echo "Database    = $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db"
+          echo "Timeout     = 2000"
+        ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -s -l -n "asterisk-sqlite" -r >/dev/null 2>&1 || true
+    fi
+    if [ ! -f $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db ]; then
+        ( umask 007
+          echo "CREATE TABLE map (key STRING, val STRING);" |\
+          $RPM_INSTALL_PREFIX/bin/sqlite3 $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db
+          chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db >/dev/null 2>&1 || true
+        ) || exit $?
+    fi
+%endif
     #   after upgrade, restart service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} asterisk status 2>/dev/null`
@@ -444,6 +477,11 @@ AutoReqProv:  no
     exit 0
 
 %preun
+%if "%{with_odbc}" == "yes"
+    #   before erase, optionally unlink from ODBC and destroy database
+    $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "asterisk-sqlite" >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db >/dev/null 2>&1 || true
+%endif
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} asterisk stop 2>/dev/null

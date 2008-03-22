@@ -685,6 +685,46 @@ info         = 950/330,1400/330,1800/330,0/1000
 stutter      = 425+400
 
 </file>
+<file name="res_odbc.conf">
+;;
+;;  res_odbc.conf -- Asterisk ODBC resource configuration
+;;
+
+[ENV]
+
+[asterisk-sqlite]
+enabled             = no
+dsn                 = asterisk-sqlite
+username            =
+password            =
+pre-connect         = no
+sanitysql           = SELECT 1
+;idlecheck          = 3600
+backslash_is_escape = yes
+share_connections   = yes
+limit               = 10
+
+</file>
+<file name="func_odbc.conf">
+;;
+;;  func_odbc.conf -- Asterisk ODBC dialplan function configuration
+;;
+
+[SQL]
+prefix              = ODBC
+dsn                 = asterisk-sqlite
+readsql             = ${ARG1}
+
+[MAP]
+prefix              = ODBC
+dsn                 = asterisk-sqlite
+                    ; Set(<variable_name>=${ODBC_MAP(<key>)})
+readsql             = SELECT val FROM map WHERE key='${SQL_ESC(${ARG1})}'
+                    ; Set(ODBC_MAP(<key>)=<value>)
+writesql            = UPDATE map SET val='${SQL_ESC(${VAL1})}' WHERE key='${SQL_ESC(${ARG1})}'
+escapecommas        = no
+
+</file>
 <file name="asterisk.pem">
 -----BEGIN CERTIFICATE-----
 MIIDNjCCAp+gAwIBAgIBATANBgkqhkiG9w0BAQQFADCBqTELMAkGA1UEBhMCWFkx
