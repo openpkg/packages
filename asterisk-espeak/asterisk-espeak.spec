@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      0.4
-Release:      20080321
+Release:      20080322
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asterisk-espeak/asterisk-espeak-%{version}.tar.gz
