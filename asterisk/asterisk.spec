@@ -40,7 +40,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080322
+Release:      20080323
 
 #   package options
 %option       with_zaptel  no
@@ -464,8 +464,7 @@ AutoReqProv:  no
     fi
     if [ ! -f $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db ]; then
         ( umask 007
-          echo "CREATE TABLE map (key STRING, val STRING);" |\
-          $RPM_INSTALL_PREFIX/bin/sqlite3 $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db
+          echo "CREATE TABLE map (key TEXT, val TEXT);" | $RPM_INSTALL_PREFIX/bin/isql "asterisk-sqlite" -b
           chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db >/dev/null 2>&1 || true
         ) || exit $?
     fi
