@@ -28,7 +28,7 @@
 #   package information
 Name:         openvpn21
 Summary:      Virtual Private Network Facility
-URL:          http://openvpn.sourceforge.net/
+URL:          http://openvpn.net/
 Vendor:       James Yonan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080130
+Release:      20080323
 
 #   package options
 %option       with_fsl  yes
@@ -72,7 +72,7 @@ Conflicts:    openvpn
 %track
     prog openvpn21 = {
         version   = %{V_dist}
-        url       = http://openvpn.net/release/
+        url       = http://openvpn.net/index.php/downloads.html
         regex     = openvpn-(2\.1(?:\.\d+|_rc\d+))\.tar\.gz
     }
 

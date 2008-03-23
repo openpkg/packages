@@ -28,7 +28,7 @@
 #   package information
 Name:         openvpn
 Summary:      Virtual Private Network Facility
-URL:          http://openvpn.sourceforge.net/
+URL:          http://openvpn.net/
 Vendor:       James Yonan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080323
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog openvpn = {
         version   = %{V_dist}
-        url       = http://openvpn.net/release/
+        url       = http://openvpn.net/index.php/downloads.html
         regex     = openvpn-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
