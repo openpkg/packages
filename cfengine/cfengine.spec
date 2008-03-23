@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        System
 License:      GPL
-Version:      2.2.3
-Release:      20080101
+Version:      2.2.5
+Release:      20080323
 
 #   package options
 %option       with_fsl  yes
@@ -105,13 +105,10 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/cfengine \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/info
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} install -c -m 644 \
         doc/*.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    %{l_shtool} install -c -m 644 \
-        doc/*.info* $RPM_BUILD_ROOT%{l_prefix}/info/
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
     #   install run-command script
