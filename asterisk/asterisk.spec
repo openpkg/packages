@@ -458,14 +458,14 @@ AutoReqProv:  no
         ( echo "[asterisk-sqlite]"
           echo "Description = Asterisk SQLite Database"
           echo "Driver      = SQLite3"
-          echo "Database    = $RPM_INSTALL_PREFIX/var/asterisk/db/astdb.sqlite"
+          echo "Database    = $RPM_INSTALL_PREFIX/var/asterisk/db/asterisk.sqlite"
           echo "Timeout     = 2000"
         ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -s -l -n "asterisk-sqlite" -r >/dev/null 2>&1 || true
     fi
     if [ ! -f $RPM_INSTALL_PREFIX/var/asterisk/run/asterisk.db ]; then
         ( umask 007
           echo "CREATE TABLE map (key TEXT, val TEXT);" | $RPM_INSTALL_PREFIX/bin/isql "asterisk-sqlite" -b
-          chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/asterisk/db/astdb.sqlite >/dev/null 2>&1 || true
+          chown %{l_rusr}:%{l_rgrp} $RPM_INSTALL_PREFIX/var/asterisk/db/asterisk.sqlite >/dev/null 2>&1 || true
         ) || exit $?
     fi
 %endif
@@ -476,11 +476,6 @@ AutoReqProv:  no
     exit 0
 
 %preun
-%if "%{with_odbc}" == "yes"
-    #   before erase, optionally unlink from ODBC and destroy database
-    $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "asterisk-sqlite" >/dev/null 2>&1 || true
-    rm -f $RPM_INSTALL_PREFIX/var/asterisk/db/astdb.sqlite >/dev/null 2>&1 || true
-%endif
     #   before erase, stop service and remove log files
     [ $1 -eq 0 ] || exit 0
     %{l_rc} asterisk stop 2>/dev/null
@@ -489,5 +484,9 @@ AutoReqProv:  no
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/run/*       >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/spool/*/*   >/dev/null 2>&1 || true
     rm -f $RPM_INSTALL_PREFIX/var/asterisk/db/*        >/dev/null 2>&1 || true
+%if "%{with_odbc}" == "yes"
+    #   before erase, optionally unlink from ODBC and destroy database
+    $RPM_INSTALL_PREFIX/bin/odbcinst -u -s -l -n "asterisk-sqlite" >/dev/null 2>&1 || true
+%endif
     exit 0
 

@@ -710,6 +710,7 @@ limit               = 10
 ;;  func_odbc.conf -- Asterisk ODBC dialplan function configuration
 ;;
 
+;   SQLite-based Asterisk Database Access (random SQL access)
 ;   Set(<variable_name>=${ASTDB_SQL(SELECT [...])})
 ;   Set(ASTDB_SQL(UPDATE [...]))
 [SQL]
@@ -718,6 +719,7 @@ dsn                 = asterisk-sqlite
 readsql             = ${ARG1}
 writesql            = ${ARG1}
 
+;   SQLite-based Asterisk Database Access (fixed key/value access)
 ;   Set(<variable_name>=${ASTDB_MAP(<key>)})
 ;   Set(ASTDB_MAP(<key>)=<value>)
 [MAP]
