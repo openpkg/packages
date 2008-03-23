@@ -450,6 +450,21 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
 
 %post
+%if "%{with_zaptel}" == "yes"
+    if [ $1 -eq 1 ]; then
+        case "%{l_platform -t}" in
+            *-freebsd* )
+                ( echo "To allow Asterisk to use the Zaptel /dev/zap/pseudo device(s)"
+                  echo "you have add the following entry to /etc/devfs.rules:"
+                  echo ""
+                  echo "[openpkg_asterisk=10]"
+                  echo "add path 'zap/pseudo*' mode 0664 user %{l_rusr} group %{l_rgrp}"
+                  echo ""
+                ) | %{l_rpmtool} msg -b -t notice
+                ;;
+        esac
+    fi
+%endif
 %if "%{with_odbc}" == "yes"
     #   after install, optionally link into ODBC and create database
     if $RPM_INSTALL_PREFIX/bin/odbcinst -q -s -n "asterisk-sqlite" >/dev/null 2>&1; then
