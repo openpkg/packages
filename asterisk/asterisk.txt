@@ -710,18 +710,18 @@ limit               = 10
 ;;  func_odbc.conf -- Asterisk ODBC dialplan function configuration
 ;;
 
-;   Set(<variable_name>=${ODBC_SQL(SELECT [...])})
-;   Set(ODBC_SQL(UPDATE [...]))
+;   Set(<variable_name>=${ASTDB_SQL(SELECT [...])})
+;   Set(ASTDB_SQL(UPDATE [...]))
 [SQL]
-prefix              = ODBC
+prefix              = ASTDB
 dsn                 = asterisk-sqlite
 readsql             = ${ARG1}
 writesql            = ${ARG1}
 
-;   Set(<variable_name>=${ODBC_MAP(<key>)})
-;   Set(ODBC_MAP(<key>)=<value>)
+;   Set(<variable_name>=${ASTDB_MAP(<key>)})
+;   Set(ASTDB_MAP(<key>)=<value>)
 [MAP]
-prefix              = ODBC
+prefix              = ASTDB
 dsn                 = asterisk-sqlite
 readsql             = SELECT val FROM map WHERE key='${SQL_ESC(${ARG1})}'
 writesql            = UPDATE map SET val='${SQL_ESC(${VAL1})}' WHERE key='${SQL_ESC(${ARG1})}'
