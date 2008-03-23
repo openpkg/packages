@@ -346,9 +346,17 @@ exten              = 7,n,Hangup
 
 ;   internal service <voicemail> #80/#*80<n>
 exten              = voicemail,1,Goto(80,1)
-exten              = 80,1,VoiceMailMain(${CALLERID(num)}@internal,s)
+exten              = 80,1,MailboxExists(${CALLERID(num)}@internal)
+exten              = 80,n,GotoIf($["${VMBOXEXISTSSTATUS}" != "SUCCESS"]?novm)
+exten              = 80,n,VoiceMailMain(${CALLERID(num)}@internal,s)
 exten              = 80,n,Hangup
-exten              = _*80.,1,VoiceMailMain(${EXTEN:3}@internal)
+exten              = 80,n(novm),Playback(invalid)
+exten              = 80,n,Hangup
+exten              = _*80.,1,MailboxExists(${EXTEN:3}@internal)
+exten              = _*80.,n,GotoIf($["${VMBOXEXISTSSTATUS}" != "SUCCESS"]?novm)
+exten              = _*80.,n,VoiceMailMain(${EXTEN:3}@internal)
+exten              = _*80.,n,Hangup
+exten              = _*80.,n(novm),Playback(invalid)
 exten              = _*80.,n,Hangup
 
 ;   internal service <echo> #81
