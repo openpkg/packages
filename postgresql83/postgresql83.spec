@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20080318
+Release:      20080323
 
 #   package options
 %option       with_server       yes
@@ -709,16 +709,19 @@ Conflicts:    postgresql
           echo "After this the user <user> will be able to connect to his RDBMS with:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/psql"
         ) | %{l_rpmtool} msg -b -t notice
+    fi
 
-        #   optionally link into ODBC
 %if "%{with_odbc}" == "yes"
+    #   optionally link into ODBC
+    if ! $RPM_INSTALL_PREFIX/bin/odbcinst -q -d -n "PostgreSQL" >/dev/null 2>&1; then
         ( echo "[PostgreSQL]"
           echo "Description     = PostgreSQL ODBC driver"
           echo "Driver          = $RPM_INSTALL_PREFIX/lib/psqlodbc.so"
           echo "Threading       = 2"
         ) | $RPM_INSTALL_PREFIX/bin/odbcinst -i -d -r -n "PostgreSQL"
-%endif
     fi
+%endif
+
     if [ $1 -eq 2 ]; then
         #   after upgrade, restore status
         { eval `cat %{l_tmpfile}`; rm -f %{l_tmpfile}; true; } >/dev/null 2>&1
