@@ -185,39 +185,36 @@ context            = external
 ;context           = external
 ;nat               = no
 
-[foo]
+[std-user](!)
 type               = friend
-defaultuser        = foo
-callerid           = "Mr. Foo" <foo>
-fromdomain         = example.com
-secret             = asterisk
+context            = internal
 host               = dynamic
+dtmfmode           = rfc2833
+qualify            = yes
 disallow           = all
 allow              = speex
 allow              = g726
 allow              = ulaw
 allow              = alaw
-dtmfmode           = rfc2833
-qualify            = yes
-context            = internal
-nat                = no
 
-[bar]
-type               = friend
-defaultuser        = bar
-callerid           = "Mr. Bar" <bar>
-fromdomain         = example.com
+[behind-nat](!)
+nat                = yes
+
+[with-mailbox](!)
+hasvoicemail       = yes
+subscribemwi       = yes
+subscribecontext   = internal
+vmexten            = voicemail
+
+[foo](std-user,with-mailbox)
 secret             = asterisk
-host               = dynamic
-disallow           = all
-allow              = speex
-allow              = g726
-allow              = ulaw
-allow              = alaw
-dtmfmode           = rfc2833
-qualify            = yes
-context            = internal
-nat                = no
+callerid           = "Mr. Foo" <11>
+mailbox            = 11@internal
+
+[bar](std-user,with-mailbox)
+secret             = asterisk
+callerid           = "Mr. Bar" <12>
+mailbox            = 12@internal
 
 </file>
 <file name="rtp.conf">
@@ -251,15 +248,17 @@ DOLLAR             = $
 ;;
 
 [macro-dial]
-exten              = s,1,Dial(${ARG1},${ARG2},j${ARG3})
+exten              = s,1,Dial(${ARG1},${ARG2},${ARG3})
 exten              = s,n,Goto(s-${DIALSTATUS},1)
-exten              = s-BUSY,1,Voicemail(u${ARG1})
-exten              = s-BUSY,2,Busy
-exten              = s-CONGESTION,1,Busy
-exten              = s-CANCEL,1,Busy
 exten              = s-ANSWER,1,Hangup
-exten              = s-NOANSWER,1,Hangup
-exten              = s-CHANUNAVAIL,1,Hangup
+exten              = s-BUSY,1,GotoIf($["${ARG4}" == ""]?novm)
+exten              = s-BUSY,n,VoiceMail(${ARG4},b)
+exten              = s-BUSY,n,Playback(vm-goodbye)
+exten              = s-BUSY,n(novm),Hangup
+exten              = s-NOANSWER,1,GotoIf($["${ARG4}" == ""]?novm)
+exten              = s-NOANSWER,n,VoiceMail(${ARG4},u)
+exten              = s-NOANSWER,n,Playback(vm-goodbye)
+exten              = s-NOANSWER,n(novm),Hangup
 exten              = _s-.,1,Goto(s-NOANSWER,1)
 
 [default]
@@ -278,7 +277,7 @@ exten              = example,1,Goto(s,1)
 exten              = s,n,Ringing
 exten              = s,n,Wait(1)
 exten              = s,n,Answer
-exten              = s,n,Macro(dial,${STAFF},30,gTtr)
+exten              = s,n,Macro(dial,${STAFF},30,gTtr,1@external)
 
 ;   external to internal mapping
 exten              = foo,hint,SIP/foo
@@ -301,18 +300,18 @@ exten              = example,1,Goto(external,example,1)
 exten              = foo,hint,SIP/foo
 exten              = foo,1,Goto(11,1)
 exten              = 11,hint,SIP/foo
-exten              = 11,1,Macro(dial,SIP/foo,30,gTtr)
+exten              = 11,1,Macro(dial,SIP/foo,30,gTtr,11@internal)
 
 ;   internal user <bar> #12
 exten              = bar,hint,SIP/bar
 exten              = bar,1,Goto(12,1)
 exten              = 12,hint,SIP/bar
-exten              = 12,1,Macro(dial,SIP/bar,30,gTtr)
+exten              = 12,1,Macro(dial,SIP/bar,30,gTtr,12@internal)
 
 ;   internal group <all> #20
 exten              = all,1,Goto(20,1)
-exten              = 20/foo,1,Macro(dial,SIP/bar,60)
-exten              = 20/bar,1,Macro(dial,SIP/foo,60)
+exten              = 20/foo,1,Macro(dial,SIP/bar,60,)
+exten              = 20/bar,1,Macro(dial,SIP/foo,60,)
 
 ;   internal service <conference> #7<n>
 exten              = conference,1,Goto(70,1)
@@ -343,9 +342,9 @@ exten              = 7,n,Hangup
 
 ;   internal service <voicemail> #80/#*<n>
 exten              = voicemail,1,Goto(80,1)
-exten              = 80,1,VoicemailMain(s${CALLERIDNUM})
+exten              = 80,1,VoiceMailMain(${CALLERID(num)}@internal,s)
 exten              = 80,n,Hangup
-exten              = _*XX,1,Voicemail(u${EXTEN:1})
+exten              = _*XX,1,VoiceMail(${EXTEN:1}@internal,u)
 exten              = _*XX,n,Hangup
 
 ;   internal service <echo> #81
@@ -449,7 +448,13 @@ emaildateformat    = %A, %d %B %Y %H:%M:%S %r
 mailcmd            = @l_prefix@/sbin/sendmail -t
 
 [default]
-1                  = 1,Example,example@example.com,,|delete=yes
+
+[external]
+1                  = 1234,Example,example@example.com,,delete=yes
+
+[internal]
+11                 = 1234,Mr. Foo,foo@example.com,,delete=no
+12                 = 1234,Mr. Bar,bar@example.com,,delete=no
 
 </file>
 <file name="cdr.conf">
