@@ -252,10 +252,14 @@ exten              = s,1,Dial(${ARG1},${ARG2},${ARG3})
 exten              = s,n,Goto(s-${DIALSTATUS},1)
 exten              = s-ANSWER,1,Hangup
 exten              = s-BUSY,1,GotoIf($["${ARG4}" == ""]?novm)
+exten              = s-BUSY,n,MailboxExists(${ARG4})
+exten              = s-BUSY,n,GotoIf($["${VMBOXEXISTSSTATUS}" != "SUCCESS"]?novm)
 exten              = s-BUSY,n,VoiceMail(${ARG4},b)
 exten              = s-BUSY,n,Playback(vm-goodbye)
 exten              = s-BUSY,n(novm),Hangup
 exten              = s-NOANSWER,1,GotoIf($["${ARG4}" == ""]?novm)
+exten              = s-NOANSWER,n,MailboxExists(${ARG4})
+exten              = s-NOANSWER,n,GotoIf($["${VMBOXEXISTSSTATUS}" != "SUCCESS"]?novm)
 exten              = s-NOANSWER,n,VoiceMail(${ARG4},u)
 exten              = s-NOANSWER,n,Playback(vm-goodbye)
 exten              = s-NOANSWER,n(novm),Hangup
@@ -340,12 +344,12 @@ exten              = 7,n,Wait(1)
 exten              = 7,n,Playback(vm-goodbye)
 exten              = 7,n,Hangup
 
-;   internal service <voicemail> #80/#*<n>
+;   internal service <voicemail> #80/#*80<n>
 exten              = voicemail,1,Goto(80,1)
 exten              = 80,1,VoiceMailMain(${CALLERID(num)}@internal,s)
 exten              = 80,n,Hangup
-exten              = _*XX,1,VoiceMail(${EXTEN:1}@internal,u)
-exten              = _*XX,n,Hangup
+exten              = _*80.,1,VoiceMailMain(${EXTEN:3}@internal)
+exten              = _*80.,n,Hangup
 
 ;   internal service <echo> #81
 exten              = echo,1,Goto(81,1)
