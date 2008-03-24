@@ -40,7 +40,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080323
+Release:      20080324
 
 #   package options
 %option       with_zaptel  no
@@ -71,7 +71,7 @@ Patch0:       asterisk.patch
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
-PreReq:       OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130, MTA
 BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime
 PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime
 %if "%{with_ogg}" == "yes"
@@ -407,7 +407,9 @@ AutoReqProv:  no
 
     #   post-adjust installation
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    for bin in $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin/*.*; do
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/agi-bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin
+    for bin in $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin/*.*; do
         mv $bin `echo $bin | sed -e 's;\.[^.]*$;;'`
     done
 

@@ -6,7 +6,7 @@
 [directories]
 astetcdir          = @l_prefix@/etc/asterisk
 astmoddir          = @l_prefix@/lib/asterisk/modules
-astagidir          = @l_prefix@/share/asterisk/agi-bin
+astagidir          = @l_prefix@/lib/asterisk/agi-bin
 astvarlibdir       = @l_prefix@/share/asterisk
 astspooldir        = @l_prefix@/var/asterisk/spool
 astrundir          = @l_prefix@/var/asterisk/run
@@ -147,6 +147,11 @@ allow              = gsm
 videosupport       = no
 ;allow             = h263
 ;allow             = h263p
+notifyhold         = yes
+notifyringing      = yes
+limitonpeer        = yes
+call-limit         = 1
+incominglimit      = 1
 context            = external
 ;register          = NNNNNNN:XXXXXX:NNNNNNN@sipgate.de/s
 ;tos               = 0x18
