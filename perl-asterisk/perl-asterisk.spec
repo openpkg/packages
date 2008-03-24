@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080322
+Release:      20080324
 
 #   list of sources
 Source0:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
