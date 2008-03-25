@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_api_c   1.4.4
-%define       V_api_pl  1.30
+%define       V_api_pl  1.31
 
 #   package information
 Name:         geoip
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20080122
+Release:      20080325
 
 #   package options
 %option       with_perl   no
@@ -113,7 +113,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Geo-IP-%{V_api_pl} install
-    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files install fixate cleanup
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
     >perl-openpkg-files
 %endif
