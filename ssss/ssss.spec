@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_ssss     0.5
-%define       V_xmltoman 0.3
+%define       V_xmltoman 0.4
 
 #   package information
 Name:         ssss
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      %{V_ssss}
-Release:      20080101
+Release:      20080325
 
 #   list of sources
 Source0:      http://point-at-infinity.org/ssss/ssss-%{V_ssss}.tar.gz
