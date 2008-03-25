@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Building
 License:      BSD
-Version:      0.10.3
-Release:      20080101
+Version:      0.10.4
+Release:      20080325
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pmk/pmk-%{version}.tar.gz
