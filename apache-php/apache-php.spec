@@ -123,7 +123,7 @@ Release:      20080325
 %endif
 
 #   list of sources
-Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
+Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.bz2
 Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      apache-php.ini
 Source3:      apache-php.conf
@@ -286,7 +286,7 @@ AutoReqProv:  no
     prog apache-php = {
         version   = %{V_php}
         url       = http://www.php.net/downloads.php
-        regex     = php-(5.\d+\.\d+)\.tar\.gz
+        regex     = php-(5\.\d+\.\d+)\.tar\.(bz2|gz)
     }
     prog apache-php:hardened = {
         version   = %{V_php_hardened}
@@ -581,9 +581,11 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE apache-php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
+        %{SOURCE apache-php.ini} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE apache-php.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
+        %{SOURCE apache-php.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
     #   create session storage directory
 %if "%{with_mm}" == "yes"

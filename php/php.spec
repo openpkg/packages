@@ -123,7 +123,7 @@ Release:      20080325
 %endif
 
 #   list of sources
-Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.gz
+Source0:      http://static.php.net/www.php.net/distributions/php-%{V_php}.tar.bz2
 Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      php.ini
 Source3:      http://pecl.php.net/get/memcache-%{V_php_pecl_memcache}.tgz
@@ -285,7 +285,7 @@ AutoReqProv:  no
     prog php = {
         version   = %{V_php}
         url       = http://www.php.net/downloads.php
-        regex     = php-(5.\d+\.\d+)\.tar\.gz
+        regex     = php-(5\.\d+\.\d+)\.tar\.(bz2|gz)
     }
     prog php:hardened = {
         version   = %{V_php_hardened}
@@ -580,7 +580,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/php
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE php.ini} $RPM_BUILD_ROOT%{l_prefix}/etc/php/
+        %{SOURCE php.ini} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/php/
 
     #   strip down installation
     rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/php >/dev/null 2>&1 || true
