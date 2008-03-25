@@ -45,7 +45,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.0
-%define       V_module_devel               6.x-1.6
+%define       V_module_devel               6.x-1.7
 %define       V_module_dhtml_menu          6.x-1.02
 %define       V_module_diff                6.x-2.x-dev
 %define       V_module_dir_listing         6.x-1.0-beta1
@@ -57,7 +57,7 @@
 %define       V_module_extlink             6.x-1.6
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.0
-%define       V_module_fasttoggle          6.x-1.0
+%define       V_module_fasttoggle          6.x-1.2
 %define       V_module_fckeditor           6.x-1.1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_filebrowser         6.x-1.1-beta1
@@ -78,7 +78,7 @@
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_img_filter          6.x-1.4
 %define       V_module_int_meta            6.x-1.0-beta
-%define       V_module_jquery_plugin       6.x-1.1
+%define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
@@ -139,7 +139,7 @@
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1
-%define       V_module_yui_calendar        6.x-1.1-2
+%define       V_module_yui_calendar        6.x-1.1-3
 %define       V_module_yui_editor          6.x-1.1-2
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
@@ -173,7 +173,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080323
+Release:      20080325
 
 #   package options
 %option       with_mysql   yes
