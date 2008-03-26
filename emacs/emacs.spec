@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20080101
+Release:      20080326
 
 #   package options
 %option       with_x11       no
@@ -206,6 +206,9 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/[ce]tags
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/[ce]tags.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/b2m
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/var
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/emacs/* >/dev/null 2>&1 || true
 
     #   rearrange and strip down info pages
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
