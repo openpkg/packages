@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Meta
 License:      PD
 Version:      0
-Release:      20080101
+Release:      20080327
 
 #   list of sources
 Source0:      pamtool
@@ -122,24 +122,26 @@ Provides:     PAM
     if [ ".$pam_cfgloc" = . ] ||\
        [ ".$pam_incdir" = . ] ||\
        [ ".$pam_libdir" = . ]; then
+       set +x
+       ( echo "************************************************************"
+         echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
+         echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
+         echo "**"
+         echo "**  We found out:"
+         echo "**    PAM Config  Location:  \"${pam_cfgloc}\""
+         echo "**    PAM Module  Prefix:    \"${pam_modpfx}\""
+         echo "**    PAM Include Directory: \"${pam_incdir}\""
+         echo "**    PAM Library Directory: \"${pam_libdir}\""
+         echo "**"
+         echo "**  Unfortunately, some information is missing here."
+         echo "**"
+         echo "**  Be sure to have all system PAM components installed"
+         echo "**  in standard locations before building this package!"
+         echo "**"
+         echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
+         echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
        echo "************************************************************"
-       echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**"
-       echo "**  We found out:"
-       echo "**    PAM Config  Location:  \"${pam_cfgloc}\""
-       echo "**    PAM Module  Prefix:    \"${pam_modpfx}\""
-       echo "**    PAM Include Directory: \"${pam_incdir}\""
-       echo "**    PAM Library Directory: \"${pam_libdir}\""
-       echo "**"
-       echo "**  Unfortunately, some information is missing here."
-       echo "**"
-       echo "**  Be sure to have all system PAM components installed"
-       echo "**  in standard locations before building this package!"
-       echo "**"
-       echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
-       echo "**  ERROR: SOME PAM INFORMATION COULD NOT BE DETERMINED!!"
-       echo "************************************************************"
+       ) | %{l_rpmtool} msg -b -t error
        exit 1
     fi
 
