@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.4.0.0RC1
-Release:      20080113
+Version:      0.4.0.0RC2
+Release:      20080327
 
 #   list of sources
 Source0:      http://download.soebes.de/SupoSE-%{version}.tar.gz
