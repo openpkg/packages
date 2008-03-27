@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.69
-Release:      20080226
+Release:      20080327
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -41,6 +41,7 @@ Release:      20080226
 %option       with_auth_sasl      no
 %option       with_content_scan   no
 %option       with_dlfunc         no
+%option       with_dsearch        no
 %option       with_ipv6           no
 %option       with_maildir        no
 %option       with_mailstore      no
@@ -212,6 +213,11 @@ Conflicts:    postfix, sendmail, ssmtp
       #   IPv6 support
 %if "%{with_ipv6}" == "yes"
       echo 'HAVE_IPV6=YES'
+%endif
+
+      #   support for dsearch lookups
+%if "%{with_dsearch}" == "yes"
+      echo 'LOOKUP_DSEARCH=yes'
 %endif
 
       #   support for MySQL lookups
