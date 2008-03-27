@@ -42,7 +42,7 @@ Release:      20080327
 
 #   package options
 %option       with_fsl          yes
-%option       with_pam          no
+%option       with_pam          yes
 %option       with_ldap         no
 %option       with_mysql        no
 %option       with_pgsql        no
