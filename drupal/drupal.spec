@@ -76,7 +76,7 @@
 %define       V_module_iconizer            6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_image_caption       6.x-2.x-dev
-%define       V_module_img_filter          6.x-1.4
+%define       V_module_img_filter          6.x-1.5
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
@@ -121,6 +121,7 @@
 %define       V_module_switchtheme         6.x-1.x-dev
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-2.x-dev
+%define       V_module_tabs                6.x-1.x-dev
 %define       V_module_taxonomy_browser    6.x-1.0
 %define       V_module_taxonomy_delegate   6.x-1.1
 %define       V_module_textsize            6.x-1.x-dev
@@ -134,7 +135,7 @@
 %define       V_module_views               6.x-2.0-alpha3
 %define       V_module_virtual_site        6.x-1.2
 %define       V_module_votingapi           6.x-2.x-dev
-%define       V_module_weather             6.x-2.0-beta1
+%define       V_module_weather             6.x-2.0
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
@@ -173,7 +174,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080325
+Release:      20080327
 
 #   package options
 %option       with_mysql   yes
@@ -285,29 +286,30 @@ Source92:     http://ftp.drupal.org/files/projects/subscriptions-%{V_module_subs
 Source93:     http://ftp.drupal.org/files/projects/supernav-%{V_module_supernav}.tar.gz
 Source94:     http://ftp.drupal.org/files/projects/switchtheme-%{V_module_switchtheme}.tar.gz
 Source95:     http://ftp.drupal.org/files/projects/table_altrow-%{V_module_table_altrow}.tar.gz
-Source96:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
-Source97:     http://ftp.drupal.org/files/projects/taxonomy_browser-%{V_module_taxonomy_browser}.tar.gz
-Source98:     http://ftp.drupal.org/files/projects/taxonomy_delegate-%{V_module_taxonomy_delegate}.tar.gz
-Source99:     http://ftp.drupal.org/files/projects/textsize-%{V_module_textsize}.tar.gz
-Source100:    http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
-Source101:    http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
-Source102:    http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
-Source103:    http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
-Source104:    http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
-Source105:    http://ftp.drupal.org/files/projects/twikifilter-%{V_module_twikifilter}.tar.gz
-Source106:    http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
-Source107:    http://ftp.drupal.org/files/projects/views-%{V_module_views}.tar.gz
-Source108:    http://ftp.drupal.org/files/projects/virtual_site-%{V_module_virtual_site}.tar.gz
-Source109:    http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source110:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.tar.gz
-Source111:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
-Source112:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
-Source113:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
-Source114:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
-Source115:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
-Source116:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
-Source117:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
-Source118:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
+Source96:     http://ftp.drupal.org/files/projects/tabs-%{V_module_tabs}.tar.gz
+Source97:     http://ftp.drupal.org/files/projects/tableofcontents-%{V_module_tableofcontents}.tar.gz
+Source98:     http://ftp.drupal.org/files/projects/taxonomy_browser-%{V_module_taxonomy_browser}.tar.gz
+Source99:     http://ftp.drupal.org/files/projects/taxonomy_delegate-%{V_module_taxonomy_delegate}.tar.gz
+Source100:    http://ftp.drupal.org/files/projects/textsize-%{V_module_textsize}.tar.gz
+Source101:    http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
+Source102:    http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
+Source103:    http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
+Source104:    http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source105:    http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
+Source106:    http://ftp.drupal.org/files/projects/twikifilter-%{V_module_twikifilter}.tar.gz
+Source107:    http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source108:    http://ftp.drupal.org/files/projects/views-%{V_module_views}.tar.gz
+Source109:    http://ftp.drupal.org/files/projects/virtual_site-%{V_module_virtual_site}.tar.gz
+Source110:    http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source111:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.tar.gz
+Source112:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
+Source113:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source114:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source115:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
+Source116:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
+Source117:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
+Source118:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
+Source119:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
 Source200:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source201:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source202:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -848,6 +850,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = tableofcontents-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_tabs = {
+        version   = %{V_module_tabs}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = tabs-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_taxonomy_browser = {
         version   = %{V_module_taxonomy_browser}
         url       = http://ftp.drupal.org/files/projects/
@@ -1154,6 +1161,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE116}
       %{l_tar} xfz %{SOURCE117}
       %{l_tar} xfz %{SOURCE118}
+      %{l_tar} xfz %{SOURCE119}
     ) || exit $?
     ( cd sites/all/themes || exit $?
       %{l_tar} xfz %{SOURCE200}
