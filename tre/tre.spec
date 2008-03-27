@@ -32,11 +32,11 @@ Class:        BASE
 Group:        Libraries
 License:      GPL
 Version:      0.7.5
-Release:      20080101
+Release:      20080327
 
 #   package options
 %option       with_agrep  no
-%option       with_utf8   no
+%option       with_utf8   yes
 
 #   list of sources
 Source0:      http://laurikari.net/tre/tre-%{version}.tar.bz2
