@@ -5,7 +5,7 @@
 
 %config
     rsyslog_enable="$openpkg_rc_def"
-    rsyslog_flags="-o"
+    rsyslog_flags=""
     rsyslog_log_prolog="true"
     rsyslog_log_epilog="true"
     rsyslog_log_numfiles="10"
@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService rsyslog enable yes || exit 0
     rcService rsyslog active yes && exit 0
-    @l_prefix@/sbin/rsyslog ${rsyslog_flags}
+    @l_prefix@/sbin/rsyslogd ${rsyslog_flags}
 
 %stop -u @l_susr@
     rcService rsyslog enable yes || exit 0

@@ -47,3 +47,50 @@ Index: stream.c
  
  #include "rsyslog.h"
  #include "syslogd.h"
+Index: syslogd.c	2008-03-25 10:08:25.000000000 +0100
+--- syslogd.c.orig	2008-03-25 10:08:25.000000000 +0100
++++ syslogd.c	2008-03-26 11:01:38.000000000 +0100
+@@ -208,37 +208,19 @@
+ #endif
+ 
+ #ifndef _PATH_LOGCONF 
+-#define _PATH_LOGCONF	"/etc/rsyslog.conf"
++#define _PATH_LOGCONF	"@l_prefix@/etc/rsyslog/rsyslog.conf"
+ #endif
+ 
+ #ifndef _PATH_MODDIR
+-#define _PATH_MODDIR	"/lib/rsyslog/"
++#define _PATH_MODDIR	"@l_prefix@/lib/rsyslog/"
+ #endif
+ 
+-#if defined(SYSLOGD_PIDNAME)
+-#	undef _PATH_LOGPID
+-#	if defined(FSSTND)
+-#		ifdef BSD
+-#			define _PATH_VARRUN "/var/run/"
++#ifndef _PATH_VARRUN
++#define _PATH_VARRUN	"@l_prefix@/var/rsyslog/run/"
+ #		endif
+-#		if defined(__sun) || defined(__hpux)
+-#			define _PATH_VARRUN "/var/run/"
+-#		endif
+-#		define _PATH_LOGPID _PATH_VARRUN SYSLOGD_PIDNAME
+-#	else
+-#		define _PATH_LOGPID "/etc/" SYSLOGD_PIDNAME
+-#	endif
+-#else
++
+ #	ifndef _PATH_LOGPID
+-#		if defined(__sun) || defined(__hpux)
+-#			define _PATH_VARRUN "/var/run/"
+-#		endif
+-#		if defined(FSSTND)
+-#			define _PATH_LOGPID _PATH_VARRUN "rsyslogd.pid"
+-#		else
+-#			define _PATH_LOGPID "/etc/rsyslogd.pid"
+-#		endif
+-#	endif
++#define _PATH_LOGPID	"@l_prefix@/var/rsyslog/run/rsyslog.pid"
+ #endif
+ 
+ #ifndef _PATH_DEV

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      3.13.0
-Release:      20080326
+Release:      20080327
 
 #   package options
 %option       with_kerberos no
@@ -80,20 +80,15 @@ AutoReqProv:  no
     prog rsyslog = {
         version   = %{version}
         url       = http://download.rsyslog.com/rsyslog/
-        regex     = rsyslog-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = rsyslog-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
+    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 
 %build
     #   configure program
-    %{l_shtool} subst \
-        -e 's;/etc/rsyslog.conf;%{l_prefix}/etc/rsyslog.conf;' \
-        -e 's;/etc/rsyslogd.pid;%{l_prefix}/var/rsyslog/run/rsyslog.pid;' \
-        -e 's;/lib/rsyslog/;%{l_prefix}/lib/rsyslog/;' \
-        syslogd.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -143,7 +138,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.rsyslog} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   create run-time directories
