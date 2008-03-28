@@ -70,13 +70,13 @@
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_freelinking         6.x-1.2
 %define       V_module_geshifilter         6.x-1.0-rc2
-%define       V_module_glossary            6.x-1.0
+%define       V_module_glossary            6.x-1.1
 %define       V_module_helpers             6.x-1.1-beta1
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_iconizer            6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_image_caption       6.x-2.x-dev
-%define       V_module_img_filter          6.x-1.5
+%define       V_module_img_filter          6.x-1.6
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
@@ -174,7 +174,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080327
+Release:      20080328
 
 #   package options
 %option       with_mysql   yes
