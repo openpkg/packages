@@ -10,14 +10,14 @@ Index: configure
  #include <sys/types.h>
  #include <sys/socket.h>
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2006-11-01 13:48:13 +0100
-+++ tools/Makefile.in	2006-11-12 11:18:48 +0100
-@@ -390,7 +390,7 @@
+--- tools/Makefile.in.orig	2007-11-01 18:45:14.000000000 +0100
++++ tools/Makefile.in	2008-03-28 18:04:57.000000000 +0100
+@@ -395,7 +395,7 @@
  		${INSTALL} -m 600 stunnel.pem $(DESTDIR)$(confdir)/stunnel.pem; \
  		rm stunnel.pem; \
  	fi
--	${INSTALL} -d -m 1770 $(DESTDIR)$(prefix)/var/lib/stunnel
-+	${INSTALL} -d -m 0770 $(DESTDIR)$(prefix)/var/lib/stunnel
- 	-chgrp $(DEFAULT_GROUP) $(DESTDIR)$(prefix)/var/lib/stunnel
+-	${INSTALL} -d -m 1770 $(DESTDIR)$(localstatedir)/lib/stunnel
++	${INSTALL} -d -m 0770 $(DESTDIR)$(localstatedir)/lib/stunnel
+ 	-chgrp $(DEFAULT_GROUP) $(DESTDIR)$(localstatedir)/lib/stunnel
  	if uname | grep SunOS; then \
- 		${INSTALL} -d -m 755 $(DESTDIR)$(prefix)/var/lib/stunnel/dev; \
+ 		${INSTALL} -d -m 755 $(DESTDIR)$(localstatedir)/lib/stunnel/dev; \
