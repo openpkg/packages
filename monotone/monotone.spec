@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.39
-Release:      20080307
+Release:      20080328
 
 #   package options
 %option       with_rse  yes
