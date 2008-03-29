@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_libevent     1.3e
+%define       V_openpkg      1.4.2
+%define       V_libevent     1.4.2-rc
 %define       V_libeventxx   1.0
 
 #   package information
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      BSD
-Version:      %{V_libevent}
-Release:      20080118
+Version:      %{V_openpkg}
+Release:      20080329
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{V_libevent}.tar.gz
@@ -69,8 +70,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
+    %setup -q -n libevent-%{V_libevent}
+    %setup -q -n libevent-%{V_libevent} -T -D -a 1
     %patch -p0
 
 %build
