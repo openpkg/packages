@@ -184,7 +184,7 @@ Conflicts:    postgresql
     %setup -q -n postgresql-%{V_postgresql_dist}
     %patch -p0
 %if "%{with_cxx}" == "yes"
-    %setup -q -T -D -a 1
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 1
     case "%{l_platform -t}" in
         *-sunos* )
             %{l_shtool} subst \
@@ -205,24 +205,24 @@ Conflicts:    postgresql
         libpqxx-%{V_libpqxx}/configure
 %endif
 %if "%{with_perl}" == "yes"
-    %setup -q -T -D -a 2
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 2
 %endif
 %if "%{with_odbc}" == "yes"
-    %setup -q -T -D -a 3
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 3
 %endif
 %if "%{with_slony1}" == "yes"
-    %setup -q -T -D -a 4
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 4
 %endif
 %if "%{with_pgcluster}" == "yes"
-    %setup -q -T -D -a 5
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 5
     sed -e '/^diff.*libpq\.rc/,/^diff/d' pgcluster-*-patch |\
     %{l_patch} -p1
 %endif
 %if "%{with_mysqlcompat}" == "yes"
-    %setup -q -T -D -a 6
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 6
 %endif
 %if "%{with_jdbc}" == "yes"
-    %setup -q -T -D -a 7
+    %setup -q -n postgresql-%{V_postgresql_dist} -T -D -a 7
 %endif
 
     #   adjust source tree
