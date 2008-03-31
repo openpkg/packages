@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2008-03-31 00:18:35 +0200
-+++ Makefile.in	2008-03-31 08:30:58 +0200
++++ Makefile.in	2008-03-31 19:43:38 +0200
 @@ -458,7 +458,7 @@
  #
  lib_LTLIBRARIES = libarchive.la
@@ -10,3 +10,16 @@ Index: Makefile.in
  TESTS_ENVIRONMENT = $(libarchive_TESTS_ENVIRONMENT) $(bsdtar_TESTS_ENVIRONMENT) $(bsdcpio_TESTS_ENVIRONMENT)
  # Always build and test both bsdtar and bsdcpio as part of 'distcheck'
  DISTCHECK_CONFIGURE_FLAGS = --enable-bsdtar --enable-bsdcpio
+Index: cpio/cpio.c
+--- cpio/cpio.c.orig	2008-03-29 19:09:21 +0100
++++ cpio/cpio.c	2008-03-31 19:44:13 +0200
+@@ -54,6 +54,9 @@
+ #ifdef HAVE_UNISTD_H
+ #include <unistd.h>
+ #endif
++#ifdef HAVE_SYS_TIME_H
++#include <sys/time.h>
++#endif
+ 
+ #include "cpio.h"
+ #include "matching.h"
