@@ -1,6 +1,6 @@
 Index: auth1.c
---- auth1.c.orig	2006-09-01 07:38:36 +0200
-+++ auth1.c	2007-09-05 08:40:36 +0200
+--- auth1.c.orig	2007-10-26 06:25:13 +0200
++++ auth1.c	2008-03-31 08:34:25 +0200
 @@ -39,6 +39,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2007-05-20 06:58:41 +0200
-+++ auth2.c	2007-09-05 08:40:36 +0200
+--- auth2.c.orig	2007-10-26 06:26:16 +0200
++++ auth2.c	2008-03-31 08:34:25 +0200
 @@ -44,6 +44,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -61,7 +61,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -143,6 +146,10 @@
+@@ -142,6 +145,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -72,7 +72,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -156,6 +163,25 @@
+@@ -155,6 +162,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -99,21 +99,21 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2007-05-20 07:03:16 +0200
-+++ servconf.c	2007-09-05 08:40:36 +0200
-@@ -122,6 +122,9 @@
- 	options->permit_tun = -1;
+--- servconf.c.orig	2008-02-10 12:48:55 +0100
++++ servconf.c	2008-03-31 08:35:14 +0200
+@@ -123,6 +123,9 @@
  	options->num_permitted_opens = -1;
  	options->adm_forced_command = NULL;
+ 	options->chroot_directory = NULL;
 +#ifdef USE_ALIAS
 + 	options->num_alias = 0;
 +#endif
  }
  
  void
-@@ -293,6 +296,9 @@
+@@ -294,6 +297,9 @@
  	sGssAuthentication, sGssCleanupCreds, sAcceptEnv, sPermitTunnel,
- 	sMatch, sPermitOpen, sForceCommand,
+ 	sMatch, sPermitOpen, sForceCommand, sChrootDirectory,
  	sUsePrivilegeSeparation,
 +#ifdef USE_ALIAS
 +	sAlias,
@@ -121,17 +121,17 @@ Index: servconf.c
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -403,6 +409,9 @@
-  	{ "match", sMatch, SSHCFG_ALL },
+@@ -405,6 +411,9 @@
  	{ "permitopen", sPermitOpen, SSHCFG_ALL },
  	{ "forcecommand", sForceCommand, SSHCFG_ALL },
+ 	{ "chrootdirectory", sChrootDirectory, SSHCFG_ALL },
 +#ifdef USE_ALIAS
 + 	{ "alias", sAlias },
 +#endif
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1260,6 +1269,26 @@
+@@ -1276,6 +1285,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,12 +159,12 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2007-02-19 12:25:38 +0100
-+++ servconf.h	2007-09-05 08:40:36 +0200
-@@ -141,6 +141,14 @@
- 	int	permit_tun;
- 
+--- servconf.h.orig	2008-03-07 08:31:24 +0100
++++ servconf.h	2008-03-31 08:34:49 +0200
+@@ -146,6 +146,14 @@
  	int	num_permitted_opens;
+ 
+ 	char   *chroot_directory;
 +#ifdef USE_ALIAS
 +#define MAX_ALIAS 256
 +	u_int num_alias;
@@ -177,8 +177,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2007-06-11 06:07:13 +0200
-+++ sshd_config.5	2007-09-05 08:40:36 +0200
+--- sshd_config.5.orig	2008-03-27 01:02:02 +0100
++++ sshd_config.5	2008-03-31 08:34:25 +0200
 @@ -95,6 +95,15 @@
  (use IPv6 only).
  The default is

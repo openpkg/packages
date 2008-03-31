@@ -1,7 +1,7 @@
 Index: scp.c
---- scp.c.orig	2007-08-08 06:29:58 +0200
-+++ scp.c	2007-09-05 08:41:00 +0200
-@@ -131,6 +131,11 @@
+--- scp.c.orig	2008-03-14 01:59:50 +0100
++++ scp.c	2008-03-31 08:37:01 +0200
+@@ -140,6 +140,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
  
@@ -13,7 +13,7 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -313,7 +318,11 @@
+@@ -323,7 +328,11 @@
  	addargs(&args, "-oClearAllForwardings yes");
  
  	fflag = tflag = 0;
@@ -25,7 +25,7 @@ Index: scp.c
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -374,6 +383,11 @@
+@@ -384,6 +393,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -389,6 +403,19 @@
+@@ -399,6 +413,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,12 +58,12 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2007-08-16 15:28:04 +0200
-+++ session.c	2007-09-05 08:41:00 +0200
-@@ -1337,6 +1337,26 @@
- 			exit(1);
+--- session.c.orig	2008-03-27 01:03:05 +0100
++++ session.c	2008-03-31 08:39:07 +0200
+@@ -1426,6 +1426,25 @@
+ 			free(tmp);
+ 			free(chroot_path);
  		}
- 		endgrent();
 +# ifdef USE_CHROOT
 +		{
 +			char *user_dir;
@@ -75,8 +75,7 @@ Index: session.c
 +			    if (strncmp(new_root, "/./", 3) == 0) {
 +			        *new_root = '\0';
 +			        new_root += 2;
-+			        if (chroot(user_dir) == -1)
-+			            fatal("Couldn't chroot to user directory \"%s\"", user_dir);
++			        safe_chroot(user_dir, pw->pw_uid);
 +			        pw->pw_dir = new_root;
 +			        break;
 +			    }
@@ -84,15 +83,15 @@ Index: session.c
 +			}
 +		}
 +# endif /* USE_CHROOT */
- #ifdef GSSAPI
- 		if (options.gss_authentication) {
- 			temporarily_use_uid(pw);
-Index: sftp-server.c
---- sftp-server.c.orig	2007-05-20 07:09:05 +0200
-+++ sftp-server.c	2007-09-05 08:41:00 +0200
-@@ -1273,6 +1273,38 @@
  
- 	handle_init();
+ #ifdef HAVE_LOGIN_CAP
+ 		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
+Index: sftp-server.c
+--- sftp-server.c.orig	2008-03-07 08:33:53 +0100
++++ sftp-server.c	2008-03-31 08:37:01 +0200
+@@ -1302,6 +1302,38 @@
+ 	logit("session opened for local user %s from [%s]",
+ 	    pw->pw_name, client_addr);
  
 +#ifdef USE_CHROOT
 +{

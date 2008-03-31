@@ -1,7 +1,7 @@
 Index: session.c
---- session.c.orig	2007-08-16 15:28:04 +0200
-+++ session.c	2007-09-05 08:41:17 +0200
-@@ -92,6 +92,10 @@
+--- session.c.orig	2008-03-27 01:03:05 +0100
++++ session.c	2008-03-31 08:56:59 +0200
+@@ -94,6 +94,10 @@
  #include <kafs.h>
  #endif
  
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -680,6 +684,21 @@
+@@ -673,6 +677,21 @@
  void
  do_exec(Session *s, const char *command)
  {
