@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl           5.10.0
-%define       V_berkeleydb     0.33
-%define       V_db_file        1.816
+%define       V_berkeleydb     0.34
+%define       V_db_file        1.817
 %define       V_db_file_lock   0.05
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080118
+Release:      20080331
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/BerkeleyDB/BerkeleyDB-%{V_berkeleydb}.tar.gz
