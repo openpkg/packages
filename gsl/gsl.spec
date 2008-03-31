@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      1.10
-Release:      20080101
+Version:      1.11
+Release:      20080331
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/gsl/gsl-%{version}.tar.gz
