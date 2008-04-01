@@ -39,8 +39,8 @@
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_comment_subject     6.x-1.3
 %define       V_module_comment_subscribe   6.x-1.0
-%define       V_module_condition           6.x-2.2
-%define       V_module_countdowntimer      6.x-2.7
+%define       V_module_condition           6.x-2.3
+%define       V_module_countdowntimer      6.x-2.8
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
@@ -76,7 +76,7 @@
 %define       V_module_iconizer            6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_image_caption       6.x-2.x-dev
-%define       V_module_img_filter          6.x-1.6
+%define       V_module_img_filter          6.x-1.8
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
@@ -117,7 +117,7 @@
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_splash              6.x-2.3
 %define       V_module_subscriptions       6.x-1.x-dev
-%define       V_module_supernav            6.x-1.x-dev
+%define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.x-dev
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-2.x-dev
@@ -127,7 +127,7 @@
 %define       V_module_textsize            6.x-1.x-dev
 %define       V_module_texy                6.x-1.0-beta1
 %define       V_module_themesettingsapi    6.x-1.3
-%define       V_module_tinymce             6.x-1.x-dev
+%define       V_module_tinymce             6.x-1.1-dev
 %define       V_module_token               6.x-1.10
 %define       V_module_trackback           6.x-1.0
 %define       V_module_trash               6.x-1.x-dev
@@ -176,7 +176,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080331
+Release:      20080401
 
 #   package options
 %option       with_mysql   yes
