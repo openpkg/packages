@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      3.13.0
-Release:      20080327
+Version:      3.15.0
+Release:      20080401
 
 #   package options
 %option       with_kerberos no
@@ -50,8 +50,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, librelp
+PreReq:       zlib, librelp
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
@@ -99,6 +99,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-relp \
         --enable-regexp \
         --enable-zlib \
 %if "%{with_kerberos}" == "yes"
