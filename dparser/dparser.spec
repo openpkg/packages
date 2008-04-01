@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      BSD
-Version:      1.18
-Release:      20080305
+Version:      1.19
+Release:      20080401
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dparser/d-%{version}-src.tar.gz
