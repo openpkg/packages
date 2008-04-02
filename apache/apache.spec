@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.8
-Release:      20080229
+Release:      20080402
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -73,7 +73,7 @@ Release:      20080229
 %endif
 
 #   list of sources
-Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/httpd/httpd-%{version}.tar.bz2
 Source1:      rc.apache
 Source2:      apache.base
 Source3:      apache.conf
@@ -121,7 +121,7 @@ AutoReqProv:  no
     prog apache = {
         version   = %{version}
         url       = http://www.apache.org/dist/httpd/
-        regex     = httpd-(2\.\d*[02468]\.\d+)\.tar\.gz
+        regex     = httpd-(2\.\d*[02468]\.\d+)\.tar\.(bz2|gz)
     }
 
 %prep
