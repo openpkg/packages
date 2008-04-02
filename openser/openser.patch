@@ -63,30 +63,6 @@ Index: rtpproxy/main.c
  }
  
  static void
-@@ -370,10 +374,9 @@
- 
-     rtpp_log_write(RTPP_LOG_DBUG, cf->glog, "received command \"%s\"", buf);
- 
--    cp = buf;
-     argc = 0;
-     memset(argv, 0, sizeof(argv));
--    for (ap = argv; (*ap = strsep(&cp, "\r\n\t ")) != NULL;)
-+    for (ap = argv, cp = strtok(buf, "\r\n\t "); (cp = strtok(NULL, "\r\n\t ")) != NULL;)
- 	if (**ap != '\0') {
- 	    argc++;
- 	    if (++ap >= &argv[10])
-@@ -665,7 +668,11 @@
- 		}
- 	    } else {
- 		rtpp_log_write(RTPP_LOG_ERR, cf->glog, "getaddrinfo: %s",
-+#if defined(__sun__)
-+		  "unknown");
-+#else
- 		  gai_strerror(n));
-+#endif
- 	    }
- 	}
-     }
 @@ -1265,7 +1272,7 @@
      if (cf->umode == 0) {
  	unlink(cmd_sock);
