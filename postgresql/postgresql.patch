@@ -1,19 +1,24 @@
-Index: src/template/freebsd
---- src/template/freebsd.orig	2006-03-11 05:38:41 +0100
-+++ src/template/freebsd	2006-11-20 20:54:27 +0100
-@@ -1,5 +1,5 @@
- # $PostgreSQL: pgsql/src/template/freebsd,v 1.35 2006/03/11 04:38:41 momjian Exp $
+Index: src/backend/Makefile
+--- src/backend/Makefile.orig	2007-08-21 03:11:12 +0200
++++ src/backend/Makefile	2007-10-09 12:37:14 +0200
+@@ -30,7 +30,7 @@
+ LIBS := $(filter-out -lpgport, $(LIBS)) $(LDAP_LIBS_BE)
  
- case $host_cpu in
--  alpha*)   CFLAGS="-O";;  # alpha has problems with -O2
-+  alpha*)   CFLAGS=`echo "x$CFLAGS" | sed -e 's;^x;;' -e 's;-O2;-O;'`;;  # alpha has problems with -O2
- esac
-Index: src/template/linux
---- src/template/linux.orig	2006-03-11 05:38:41 +0100
-+++ src/template/linux	2006-11-20 20:54:27 +0100
-@@ -1,4 +1,4 @@
- # $PostgreSQL: pgsql/src/template/linux,v 1.28 2006/03/11 04:38:41 momjian Exp $
+ # The backend doesn't need everything that's in LIBS, however
+-LIBS := $(filter-out -lz -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
++LIBS := $(filter-out -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
  
- # Force _GNU_SOURCE on; plperl is broken with Perl 5.8.0 otherwise
--CPPFLAGS="-D_GNU_SOURCE"
-+CPPFLAGS="$CPPFLAGS -D_GNU_SOURCE"
+ ##########################################################################
+ 
+Index: src/include/port.h
+--- src/include/port.h.orig	2007-09-29 00:25:49 +0200
++++ src/include/port.h	2007-10-09 12:30:19 +0200
+@@ -329,7 +329,7 @@
+ extern int	getopt(int nargc, char *const * nargv, const char *ostr);
+ #endif
+ 
+-#ifndef HAVE_ISINF
++#if !defined(HAVE_ISINF) && !defined(__FreeBSD__)
+ extern int	isinf(double x);
+ #endif
+ 
