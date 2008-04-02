@@ -39,14 +39,14 @@
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_comment_subject     6.x-1.3
 %define       V_module_comment_subscribe   6.x-1.0
-%define       V_module_condition           6.x-2.3
+%define       V_module_condition           6.x-2.4
 %define       V_module_countdowntimer      6.x-2.8
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.0
 %define       V_module_devel               6.x-1.7
-%define       V_module_dhtml_menu          6.x-1.02
+%define       V_module_dhtml_menu          6.x-1.03
 %define       V_module_diff                6.x-2.x-dev
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.0
@@ -176,7 +176,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080401
+Release:      20080402
 
 #   package options
 %option       with_mysql   yes
