@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      1.2.1
-Release:      20080315
+Version:      1.2.2
+Release:      20080402
 
 #   list of sources
 Source0:      http://web.taranis.org/shush/dist/shush-%{version}.tgz
