@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.17
-Release:      20080101
+Version:      3.18
+Release:      20080402
 
 #   list of sources
 Source0:      http://www.clex.sk/download/clex-%{version}.tar.gz
