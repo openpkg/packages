@@ -112,8 +112,6 @@ PreReq:       libxml, libxslt, zlib
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Provides:     postgresql = %{version}-%{release}
-Conflicts:    postgresql
 
 %description
     PostgreSQL is a sophisticated Object-Relational Database Management
