@@ -46,7 +46,7 @@
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.0
 %define       V_module_devel               6.x-1.7
-%define       V_module_dhtml_menu          6.x-1.03
+%define       V_module_dhtml_menu          6.x-1.04
 %define       V_module_diff                6.x-2.x-dev
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.0
@@ -58,7 +58,7 @@
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.0
 %define       V_module_fasttoggle          6.x-1.2
-%define       V_module_fckeditor           6.x-1.1
+%define       V_module_fckeditor           6.x-1.2
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_filebrowser         6.x-1.1-beta1
 %define       V_module_fivestar            6.x-1.11-beta5
@@ -176,7 +176,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080402
+Release:      20080403
 
 #   package options
 %option       with_mysql   yes
