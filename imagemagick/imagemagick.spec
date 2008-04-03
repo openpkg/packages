@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080402
+Release:      20080403
 
 #   package options
 %option       with_perl   no
