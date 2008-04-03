@@ -1,0 +1,19 @@
+##
+##  subversion.conf -- Apache configuration for Subversion modules
+##
+
+LoadModule dav_svn_module   @l_prefix@/libexec/apache/mod_dav_svn.so
+LoadModule authz_svn_module @l_prefix@/libexec/apache/mod_authz_svn.so
+
+#<Location /svn/default>
+#    DAV                 svn
+#    SVNParentPath       @l_prefix@/var/subversion/default
+#    AuthzSVNAccessFile  @l_prefix@/var/subversion/default/conf/authz
+#    AuthUserFile        @l_prefix@/var/subversion/default/conf/htpasswd
+#    AuthName            "Subversion Default Repository"
+#    AuthType            Basic
+#    <LimitExcept GET PROPFIND OPTIONS REPORT>
+#        Require         valid-user
+#    </LimitExcept>
+#</Location>
+
