@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      3.1
-Release:      20080313
+Version:      3.2
+Release:      20080403
 
 #   list of sources
 Source0:      http://dist.schmorp.de/libev/libev-%{version}.tar.gz
