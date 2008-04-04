@@ -90,11 +90,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_make} %{l_mflags} \
+        VER_SUFFIX="114" \
         prefix="$RPM_BUILD_ROOT%{l_prefix}" \
-        install
-    %{l_shtool} mkln -s \
-        crm \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/crm114
+        install_binary_only
     %{l_shtool} install -c -m 644 \
         crm114.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
