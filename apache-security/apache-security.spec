@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_module 2.1.5
-%define       V_rules  2.1-1.5.1
+%define       V_major  2.1
+%define       V_minor  7
+%define       V_rules  1.5.1
 
 #   package information
 Name:         apache-security
@@ -35,12 +36,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      %{V_module}
-Release:      20080116
+Version:      %{V_major}.%{V_minor}
+Release:      20080404
 
 #   list of sources
-Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_module}.tar.gz
-Source1:      http://www.modsecurity.org/download/modsecurity-core-rules_%{V_rules}.tar.gz
+Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_major}.%{V_minor}.tar.gz
+Source1:      http://www.modsecurity.org/download/modsecurity-core-rules_%{V_major}-%{V_rules}.tar.gz
 Source2:      apache-security.conf
 Patch0:       apache-security.patch
 
@@ -59,20 +60,20 @@ AutoReqProv:  no
 
 %track
     prog apache-security:module = {
-        version   = %{V_module}
+        version   = %{V_major}.%{V_minor}
         url       = http://www.modsecurity.org/download/direct.html
-        regex     = modsecurity-apache_(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = modsecurity-apache_(%{V_major}(\.\d+)+)\.tar\.gz
     }
     prog apache-security:rules = {
         version   = %{V_rules}
         url       = http://www.modsecurity.org/download/direct.html
-        regex     = modsecurity-core-rules_(\d+\.\d+(\.\d+)?-\d+\.\d+(\.\d+)?)\.tar\.gz
+        regex     = modsecurity-core-rules_%{V_major}-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n modsecurity-apache_%{V_module}
+    %setup -q -n modsecurity-apache_%{V_major}.%{V_minor}
     ( cd rules
-      %{l_gzip} -dc %{SOURCE modsecurity-core-rules_%{V_rules}.tar.gz} | %{l_tar} xf -
+      %{l_gzip} -dc %{SOURCE modsecurity-core-rules_%{V_major}-%{V_rules}.tar.gz} | %{l_tar} xf -
 
       #   remove config rule set of the ModSecurity core rule set as
       #   we handle those setting in our default configuration file
