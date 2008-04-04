@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      2.25
-Release:      20080101
+Version:      2.26
+Release:      20080404
 
 #   list of sources
 Source0:      http://billposer.org/Software/Downloads/uniutils-%{version}.tar.gz
