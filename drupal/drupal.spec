@@ -58,7 +58,7 @@
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.0
 %define       V_module_fasttoggle          6.x-1.2
-%define       V_module_fckeditor           6.x-1.2
+%define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_filebrowser         6.x-1.1-beta1
 %define       V_module_fivestar            6.x-1.11-beta5
@@ -104,7 +104,7 @@
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.x-dev
 %define       V_module_popups              6.x-1.0-beta3
-%define       V_module_print               6.x-1.0-rc1
+%define       V_module_print               6.x-1.0-rc2
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
