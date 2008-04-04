@@ -1293,7 +1293,7 @@ AutoReqProv:  no
 %post
     if [ $1 -eq 1 ]; then
         #   display final hints on initial installation
-        ( echo "1. To complete this installation of Drupal please start the RDMBS"
+        ( echo "1. To complete this installation of Drupal please start the RDBMS"
           echo "   and initialize the Drupal database like this:"
 %if "%{with_mysql}" == "yes"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc mysql start"
@@ -1323,7 +1323,7 @@ AutoReqProv:  no
           echo "   \"Listen 127.0.0.1:80\" directive in"
           echo "     $RPM_INSTALL_PREFIX/etc/drupal/drupal-apache.conf"
           echo "   Also do not forget to adjust the \$base_url variable in:"
-          echo "     $RPM_INSTALL_PREFIX/etc/drupal/default/settings.php"
+          echo "     $RPM_INSTALL_PREFIX/share/drupal/sites/default/settings.php"
           echo ""
           echo "4. access Drupal via:"
           echo "     http://127.0.0.1:8080/drupal/      (website view)"
