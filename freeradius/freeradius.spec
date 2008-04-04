@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      1.1.7
-Release:      20080101
+Version:      2.0.3
+Release:      20080404
 
 #   package options
 %option       with_mysql     no
@@ -44,7 +44,7 @@ Release:      20080101
 %option       with_snmp      no
 
 #   list of sources
-Source0:      ftp://ftp.freeradius.org/pub/radius/freeradius-%{version}.tar.gz
+Source0:      ftp://ftp.freeradius.org/pub/freeradius/freeradius-server-%{version}.tar.gz
 Source1:      rc.freeradius
 Patch0:       freeradius.patch
 
@@ -84,12 +84,12 @@ AutoReqProv:  no
 %track
     prog freeradius = {
         version   = %{version}
-        url       = ftp://ftp.freeradius.org/pub/radius/
-        regex     = freeradius-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        url       = ftp://ftp.freeradius.org/pub/freeradius/
+        regex     = freeradius-server-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n freeradius-server-%{version}
     %patch -p0
     %{l_shtool} subst \
         -e 's;\(LIBS *=.*  *-lldap\);\1 -llber -lssl -lcrypto;' \
@@ -151,6 +151,7 @@ AutoReqProv:  no
 %else
         --without-snmp \
 %endif
+        --without-rlm_eap_ikev2 \
         --without-rlm_eap_sim \
         --without-rlm_eap_tls \
         --without-rlm_eap_peap \
@@ -160,6 +161,7 @@ AutoReqProv:  no
         --without-rlm_otp \
         --without-rlm_pam \
         --without-rlm_perl \
+        --without-rlm_python \
         --enable-strict-dependencies \
         --with-ltdl-lib=%{l_prefix}/lib \
         --with-ltdl-include=%{l_prefix}/include \

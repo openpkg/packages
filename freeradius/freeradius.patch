@@ -1,16 +1,16 @@
 Index: Make.inc.in
---- Make.inc.in.orig	2006-01-24 22:02:20 +0100
-+++ Make.inc.in	2006-05-29 08:26:38 +0200
-@@ -14,7 +14,7 @@
- sbindir		= @sbindir@
+--- Make.inc.in.orig	2007-11-24 09:28:43 +0100
++++ Make.inc.in	2008-04-04 18:45:54 +0200
+@@ -15,7 +15,7 @@
+ docdir		= @docdir@
  mandir		= @mandir@
  datadir		= @datadir@
 -dictdir		= $(datadir)/freeradius
 +dictdir		= $(datadir)
  logdir		= @logdir@
+ includedir	= @includedir@
  raddbdir	= @raddbdir@
- radacctdir	= @radacctdir@
-@@ -46,7 +46,7 @@
+@@ -48,7 +48,7 @@
  
  LOGDIR		= ${logdir}
  RADDBDIR	= ${raddbdir}
@@ -18,23 +18,36 @@ Index: Make.inc.in
 +RUNDIR		= ${localstatedir}
  SBINDIR		= ${sbindir}
  RADIR		= ${radacctdir}
- 
+ LIBRADIUS	= $(top_builddir)/src/lib/$(LIBPREFIX)freeradius-radius.la
 Index: raddb/radiusd.conf.in
---- raddb/radiusd.conf.in.orig	2006-04-20 20:40:29 +0200
-+++ raddb/radiusd.conf.in	2006-05-29 08:26:38 +0200
-@@ -31,7 +31,7 @@
+--- raddb/radiusd.conf.in.orig	2008-03-04 17:53:02 +0100
++++ raddb/radiusd.conf.in	2008-04-04 18:45:54 +0200
+@@ -62,7 +62,7 @@
  
  #  Location of config and logfiles.
  confdir = ${raddbdir}
 -run_dir = ${localstatedir}/run/radiusd
 +run_dir = ${localstatedir}
  
- #
- #  The logging messages for the server are appended to the
+ # Should likely be ${localstatedir}/lib/radiusd
+ db_dir = $(raddbdir)
+Index: src/main/event.c
+--- src/main/event.c.orig	2008-03-15 13:04:28 +0100
++++ src/main/event.c	2008-04-04 20:06:14 +0200
+@@ -2284,6 +2284,9 @@
+ 	rad_listen_t *listener = ctx;
+ 	RAD_REQUEST_FUNP fun;
+ 	REQUEST *request;
++#if !defined(HAVE_PTHREAD_H) && defined(WNOHANG)
++    int argval;
++#endif
+ 
+ 	rad_assert(xel == el);
+ 
 Index: src/modules/rlm_sql/drivers/Makefile.in
---- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-05-25 18:24:42 +0200
-+++ src/modules/rlm_sql/drivers/Makefile.in	2006-05-29 08:29:22 +0200
-@@ -13,7 +13,7 @@
+--- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-07-06 18:54:27 +0200
++++ src/modules/rlm_sql/drivers/Makefile.in	2008-04-04 18:45:54 +0200
+@@ -16,7 +16,7 @@
  
  common:
  	@[ -d lib/ ] || mkdir lib
