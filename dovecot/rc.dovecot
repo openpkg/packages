@@ -63,7 +63,7 @@
     hintfile=`rcTmp -f -n hint`
     shtool rotate -f \
         -n ${dovecot_log_numfiles} -s ${dovecot_log_minsize} -d \
-        -z ${dovecot_log_complevel} -m 600 -o @l_susr@ -g @l_mgrp@ \
+        -z ${dovecot_log_complevel} -m 600 -o @l_susr@ -g @l_sgrp@ \
         -P "${dovecot_log_prolog}" \
         -E "${dovecot_log_epilog}; echo 1 >$hintfile" \
         @l_prefix@/var/dovecot/log/dovecot.log
@@ -73,7 +73,7 @@
     rcTmp -k
     shtool rotate -f \
         -n ${dovecot_deliver_log_numfiles} -s ${dovecot_deliver_log_minsize} -d \
-        -z ${dovecot_deliver_log_complevel} -m 600 -o @l_musr@ -g @l_mgrp@ \
+        -z ${dovecot_deliver_log_complevel} -m 600 -o @l_rusr@ -g @l_rgrp@ \
         -P "${dovecot_deliver_log_prolog}" \
         -E "${dovecot_deliver_log_epilog}" \
         @l_prefix@/var/dovecot/log/deliver.log
