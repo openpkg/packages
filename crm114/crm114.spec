@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080326
+Release:      20080404
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -85,13 +85,20 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+
     %{l_shtool} mkdir -p -f -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
-    %{l_shtool} install -c -s -m 755 \
-        crm114 $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_make} %{l_mflags} \
+        prefix="$RPM_BUILD_ROOT%{l_prefix}" \
+        install
+    %{l_shtool} mkln -s \
+        crm \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/crm114
     %{l_shtool} install -c -m 644 \
-        crm114.1 $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+        crm114.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1/
+
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
