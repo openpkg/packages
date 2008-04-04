@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20080101
+Release:      20080404
 
 #   build options
 %option       with_pop       no
@@ -134,7 +134,7 @@ AutoReqProv:  no
     }
     prog mutt:patch_sidebar = {
         version   = %{V_mutt_patches_sidebar}
-        url       = http://lunar-linux.org/index.php?page=mutt-sidebar
+        url       = http://www.lunar-linux.org/index.php?option=com_content&task=view&id=44
         regex     = patch-(__VER__\.sidebar\.__VER__)\.txt
     }
 

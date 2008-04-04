@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      Freely distributable
 Version:      %{V_perforce}
-Release:      20080101
+Release:      20080404
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{V_perforce}.tar
@@ -74,7 +74,7 @@ AutoReqProv:  no
     }
     prog jam:bjam = {
         version   = %{V_boost}
-        url       = http://www.boost.org/tools/build/v2/index.html
+        url       = http://www.boost.org/doc/tools/build/index.html
         regex     = boost-build-(__VER__)\.tar\.bz2
     }
     prog jam:ftjam = {
