@@ -1,7 +1,7 @@
-Index: atool.in
---- atool.in.orig	2005-07-25 09:33:40 +0200
-+++ atool.in	2005-07-25 21:51:47 +0200
-@@ -83,8 +83,8 @@
+Index: atool
+--- atool.orig	2008-04-03 19:21:32.000000000 +0200
++++ atool	2008-04-04 08:22:29.000000000 +0200
+@@ -93,8 +93,8 @@
  $::cfg_path_nomarch         = 'nomarch';          # nomarch program
  $::cfg_path_pager           = 'pager';            # pager program
  $::cfg_path_rar             = 'rar';              # rar program

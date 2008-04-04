@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      0.33.0
-Release:      20080211
+Version:      0.34.0
+Release:      20080404
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/atool/atool-%{version}.tar.gz
