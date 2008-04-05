@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        News
 License:      Public Domain
-Version:      0.5.12
-Release:      20080101
+Version:      0.5.13
+Release:      20080405
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/g/gup/gup_%{version}.tar.gz
