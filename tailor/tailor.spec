@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.9.30
-Release:      20080101
+Version:      0.9.31
+Release:      20080405
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
@@ -88,7 +88,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         README.html $RPM_BUILD_ROOT%{l_prefix}/share/tailor/tailor.html
     %{l_shtool} install -c -m 644 \
-        README $RPM_BUILD_ROOT%{l_prefix}/man/cat1/tailor.1
+        README.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat1/tailor.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%doc %{l_prefix}/share/tailor/tailor.html'
