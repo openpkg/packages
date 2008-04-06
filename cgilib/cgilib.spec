@@ -31,13 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.5
-Release:      20080101
+Version:      0.6
+Release:      20080406
 
 #   list of sources
 Source0:      http://www.infodrom.org/projects/cgilib/download/cgilib-%{version}.tar.gz
 Source1:      cgilib.pc
-Patch0:       cgilib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
