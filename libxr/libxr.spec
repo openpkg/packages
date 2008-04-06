@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      LGPL
-Version:      0.9.92
-Release:      20080124
+Version:      0.9.93
+Release:      20080406
 
 #   list of sources
 Source0:      http://oss.zonio.net/releases/libxr/libxr-%{version}.tar.bz2
