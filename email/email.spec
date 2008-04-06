@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.5.1
-Release:      20080101
+Version:      3.0.0
+Release:      20080406
 
 #   list of sources
 Source0:      http://www.cleancode.org/downloads/email/email-%{version}.tar.gz
@@ -43,6 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,6 +70,9 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix}
     %{l_make} %{l_mflags -O}
