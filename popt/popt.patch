@@ -1,7 +1,7 @@
 Index: popt.c
---- popt.c.orig	2007-12-11 19:04:06 +0100
-+++ popt.c	2007-12-13 19:30:59 +0100
-@@ -404,6 +404,11 @@
+--- popt.c.orig	2008-03-10 09:05:06 +0100
++++ popt.c	2008-04-06 19:29:34 +0200
+@@ -479,6 +479,11 @@
      }
  
      if (con->leftovers != NULL && con->numLeftovers > 0) {
@@ -13,7 +13,7 @@ Index: popt.c
  	memcpy(argv + argc, con->leftovers, sizeof(*argv) * con->numLeftovers);
  	argc += con->numLeftovers;
      }
-@@ -587,10 +592,19 @@
+@@ -656,10 +661,19 @@
  	    /*@switchbreak@*/ break;
  #endif
  	case '!':
@@ -35,8 +35,8 @@ Index: popt.c
  		    /*@switchbreak@*/ break;
  	    }
 Index: popthelp.c
---- popthelp.c.orig	2007-11-04 16:46:25 +0100
-+++ popthelp.c	2007-12-13 19:30:59 +0100
+--- popthelp.c.orig	2008-03-27 18:33:08 +0100
++++ popthelp.c	2008-04-06 19:29:34 +0200
 @@ -15,7 +15,9 @@
  #include <sys/ioctl.h>
  #endif
