@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        InstantMessaging
 License:      BSD
-Version:      20060725
-Release:      20080101
+Version:      20080314
+Release:      20080408
 
 #   list of sources
-Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.gz
+Source0:      ftp://ircii.warped.com/pub/ircII/ircii-%{version}.tar.bz2
 Source1:      ircii.pl
 Source2:      openpkg.rc
 Source3:      rse.rc
