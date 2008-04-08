@@ -1,7 +1,7 @@
 Index: leo
---- leo.orig	2007-02-14 09:20:42 +0100
-+++ leo	2007-10-20 10:06:00 +0200
-@@ -34,8 +34,8 @@
+--- leo.orig	2008-04-07 15:28:59 +0200
++++ leo	2008-04-08 08:44:13 +0200
+@@ -31,8 +31,8 @@
  #
  my $highlight = 1;
  my $default_c = "\033[0m";    # reset default terminal color
@@ -10,29 +10,9 @@ Index: leo
 +my $bold_c    = "\033[0;1m";  # bold text
 +my $blue_c    = "\033[0;34m"; # blue color
  
- my $ip        = "dict.leo.org";
- my $port      = "80";
-@@ -378,6 +378,9 @@
-   # remove hard whitespaces
-   $site =~ s/&nbsp;//gs;
- 
-+  # remove special characters
-+  $site =~ s/&#160;//gs;
-+
-   # remove remaining tags (beside td and tr)
-   $site =~ s/<\/*(i|a|b|font|small|strong)>//gsi;
- 
-@@ -399,6 +402,9 @@
-   # remove javascript links
-   $site =~ s/<a onclick[^>]*>//gsi;
- 
-+  # remove sub/super-script word annotations
-+  $site =~ s/<(sub|sup)>.*?<\/\1>//gsi;
-+
-   # make single line per entry
-   my @segments = split /<\/TR>\s*<TR>/i, $site;
-   my $progress;
-@@ -517,18 +523,13 @@
+ my $version   = "1.31";
+ my $config    = $ENV{HOME} . "/.leo";
+@@ -267,18 +267,13 @@
      # dict entry
      $entry->{left} =~ s/^(.*)$/$1 . " " x ($maxsize - length($1))/e;
      if ($highlight) {
@@ -47,8 +27,8 @@ Index: leo
  
 -print "$copy_c" if $highlight;
 -print "\n     Fetched by leo $version via http://dict.leo.org/";
--print "\n     Copyright  ©  LEO  Dictionary Team 1995-2007";
--print "\n     [leo] GPL Copyleft © Thomas Linden 2000-2007\n\n";
+-print "\n     Copyright  ©  LEO  Dictionary Team 1995-2008";
+-print "\n     [leo] GPL Copyleft © Thomas Linden 2000-2008\n\n";
 -print "$default_c" if $highlight;
  
  
