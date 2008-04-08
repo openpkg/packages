@@ -85,7 +85,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ssl=%{l_prefix} \
         --without-kerberos \
         --without-kerberos5 \
