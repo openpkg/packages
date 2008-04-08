@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.3.8
-Release:      20080101
+Release:      20080408
 
 #   package options
 %option       with_conf  no
@@ -85,6 +85,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix} \
         --with-ssl=%{l_prefix} \
         --without-kerberos \
         --without-kerberos5 \
