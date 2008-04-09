@@ -360,6 +360,7 @@ Source400:    drupal-setup.sh
 Source401:    drupal-cron.sh
 Source402:    drupal-apache.conf
 Source403:    rc.drupal
+Patch0:       drupal.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -1145,6 +1146,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n drupal-%{version}
+    %patch -p0
     %{l_shtool} mkdir -f -p -m 755 \
         sites/all/modules \
         sites/all/themes
