@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20080128
+Release:      20080409
 
 #   package options
 %option       with_fsl     yes
@@ -190,10 +190,10 @@ Conflicts:    heimdal
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/kerberos/db \
-        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
 %endif
+        $RPM_BUILD_ROOT%{l_prefix}/share/kerberos \
         $RPM_BUILD_ROOT%{l_prefix}/info \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kerberos
 
