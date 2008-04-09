@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      3.5
-Release:      20080101
+Release:      20080409
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
@@ -85,6 +85,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/ru
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%config %{l_prefix}/etc/joe/*'
 
