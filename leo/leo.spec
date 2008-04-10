@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      1.31
-Release:      20080408
+Release:      20080410
 
 #   list of sources
 Source0:      http://www.daemon.de/files/mirror/ftp.daemon.de/scip/PerlModules/WWW-Dict-Leo-Org-%{version}.tar.gz
