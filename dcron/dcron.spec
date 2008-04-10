@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080113
+Release:      20080410
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -77,7 +77,7 @@ AutoReqProv:  no
         defs.h
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags}"
+        CFLAGS="%{l_cflags} -I."
 
 %install
     rm -rf $RPM_BUILD_ROOT
