@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      %{V_nagios}
-Release:      20080402
+Release:      20080410
 
 #   package options
 %option       with_perl   yes
@@ -242,6 +242,7 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/fsl/fsl.nagios' \
         '%config %{l_prefix}/etc/nagios/*' \
         '%config %attr(600,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/nagios/resource.cfg' \
+        '%attr(555,%{l_musr},%{l_mgrp}) %{l_prefix}/bin/nagios*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/nagios/*/*' \
         '%attr(2775,%{l_rusr},%{l_ngrp}) %{l_prefix}/var/nagios/cmd'

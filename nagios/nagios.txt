@@ -88,7 +88,7 @@ ping_syntax=@l_prefix@/bin/gping -n -c 5 $HOSTADDRESS$
 #   Global
 #
 nagios_user=@l_rusr@
-nagios_group=@l_rgrp@
+nagios_group=@l_ngrp@
 use_syslog=0
 daemon_dumps_core=0
 status_file=@l_prefix@/var/nagios/run/nagios.status
