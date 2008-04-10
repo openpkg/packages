@@ -52,9 +52,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    A multiuser cron written from scratch, dcron is follows concepts of
-    vixie-cron but has significant differences. Less attention is paid
-    to feature development in favor of usability and reliability.
+    Dillon Cron (dcron) is a portable multi-user crond(8) replacement.
 
 %track
     prog dcron = {
