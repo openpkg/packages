@@ -1333,6 +1333,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/db
 
     #   install all files (and strip down installation afterwards)
+    rm -f CHANGELOG.txt COPYRIGHT.txt INSTALL.*.txt INSTALL.txt
+    rm -f LICENSE.txt MAINTAINERS.txt UPGRADE.txt
     cp -rp * .htaccess \
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal/
 
