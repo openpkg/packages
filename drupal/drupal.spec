@@ -143,7 +143,7 @@
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinymce             6.x-1.1-dev
 %define       V_module_token               6.x-1.10
-%define       V_module_trackback           6.x-1.0
+%define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_util                6.x-1.1
