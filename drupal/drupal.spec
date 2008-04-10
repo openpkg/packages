@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.1
+%define       V_drupal                     6.2
 
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.x-dev
@@ -190,7 +190,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080409
+Release:      20080410
 
 #   package options
 %option       with_mysql   yes
