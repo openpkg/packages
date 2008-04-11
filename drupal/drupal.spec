@@ -87,7 +87,7 @@
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_img_assist          6.x-1.x-dev
-%define       V_module_img_filter          6.x-1.10
+%define       V_module_img_filter          6.x-1.11
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
