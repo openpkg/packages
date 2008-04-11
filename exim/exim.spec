@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      4.69
-Release:      20080327
+Release:      20080411
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -70,7 +70,7 @@ PreReq:       db >= 4.1.24, libiconv
 BuildPreReq:  sasl
 PreReq:       sasl
 %endif
-%if "%{with_dlfunc}" == "yes"
+%if "%{with_dlfunc}" == "yes" || "%{with_spf}" == "yes"
 BuildPreReq:  gcc
 %endif
 %if "%{with_mysql}" == "yes"
@@ -267,7 +267,8 @@ Conflicts:    postfix, sendmail, ssmtp
       #   experimental extensions
 %if "%{with_spf}" == "yes"
       echo 'EXPERIMENTAL_SPF=yes'
-      echo 'LDFLAGS+=-lspf2'
+      echo 'CFLAGS+=-DSPF'
+      echo 'EXTRALIBS_EXIM+=-lspf2 -pthread'
 %endif
     ) >Local/Makefile
 
