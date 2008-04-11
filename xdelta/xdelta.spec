@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_v1   1.1.3
-%define       V_v3   3.0t
+%define       V_v3   30r
 
 #   package information
 Name:         xdelta
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20080410
+Release:      20080411
 
 #   package options
 %option       with_v3  yes
