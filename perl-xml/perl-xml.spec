@@ -69,7 +69,7 @@
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
-%define       V_xml_xpathengine         0.08
+%define       V_xml_xpathengine         0.09
 %define       V_xml_xsh2                2.1.1
 %define       V_xml_xslt                0.48
 %define       V_xml_xupdate_libxml      0.6.0
