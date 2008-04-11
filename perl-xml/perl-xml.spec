@@ -25,7 +25,7 @@
 %define       V_perl                    5.10.0
 %define       V_html_parser             3.56
 %define       V_html_simpleparse        0.12
-%define       V_html_table              2.06
+%define       V_html_table              2.08
 %define       V_html_tagreader          1.08
 %define       V_html_tagset             3.20
 %define       V_html_tree               3.23
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080409
+Release:      20080411
 
 #   package options
 %option       with_libxml            no
