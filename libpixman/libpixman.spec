@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.1.6
-Release:      20080101
+Version:      0.10.0
+Release:      20080412
 
 #   list of sources
-Source0:      http://cairographics.org/snapshots/libpixman-%{version}.tar.gz
+Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -46,21 +46,18 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Libpixman is the pixel manipulation library of the Cairo project.
+    pixman is the pixel manipulation library of the Cairo project.
     It provides pixel region and image compositing APIs.
 
 %track
     prog libpixman = {
         version   = %{version}
-        url       = http://cairographics.org/snapshots/
-        regex     = libpixman-(__VER__)\.tar\.gz
+        url       = http://cairographics.org/releases/
+        regex     = pixman-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %{l_shtool} subst \
-        -e 's;\(# if defined (__OpenBSD__)\);\1 || defined (__FreeBSD__);' \
-        src/pixman.h
+    %setup -q -n pixman-%{version}
 
 %build
     CC="%{l_cc}" \
