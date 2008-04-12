@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
-Version:      4.0rc2
-Release:      20080101
+Version:      4.1.1
+Release:      20080412
 
 #   package options
 %option       with_fsl  yes
@@ -113,7 +113,8 @@ AutoReqProv:  no
         --with-libspf2=%{l_prefix} \
 %endif
         --with-user=%{l_rusr} \
-        --enable-dnsrbl
+        --enable-dnsrbl \
+        --enable-postfix
 
     #   build program
     %{l_make} %{l_mflags}
