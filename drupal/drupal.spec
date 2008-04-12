@@ -36,7 +36,7 @@
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.x-dev
 %define       V_module_biblio              6.x-1.0-beta3
-%define       V_module_captcha             6.x-1.0-rc1
+%define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_citation_filter     6.x-2.0
 %define       V_module_clickpath           6.x-1.0
@@ -86,7 +86,7 @@
 %define       V_module_iconizer            6.x-1.x-dev
 %define       V_module_image               6.x-1.x-dev
 %define       V_module_image_caption       6.x-2.x-dev
-%define       V_module_img_assist          6.x-1.x-dev
+%define       V_module_img_assist          6.x-1.0-beta1
 %define       V_module_img_filter          6.x-1.11
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
@@ -190,7 +190,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080411
+Release:      20080412
 
 #   package options
 %option       with_mysql   yes
