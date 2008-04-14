@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major  1.5
-%define       V_minor  a89
-
 #   package information
 Name:         star
 Summary:      Fast Tape Archiver (TAR)
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      CDDL
-Version:      %{V_major}%{V_minor}
-Release:      20080321
+Version:      1.5
+Release:      20080414
 
 #   list of sources
-Source0:      ftp://ftp.berlios.de/pub/star/alpha/star-%{version}.tar.bz2
+Source0:      ftp://ftp.berlios.de/pub/star/star-%{version}.tar.bz2
 Patch0:       star.patch
 
 #   build information
@@ -71,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n star-%{V_major}
+    %setup -q
     %patch -p0
 
 %build
