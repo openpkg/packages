@@ -1,3 +1,27 @@
+Index: crontab.1
+--- crontab.1.orig	1999-02-10 07:22:37 +0100
++++ crontab.1	2008-04-14 13:57:33 +0200
+@@ -26,7 +26,7 @@
+ manipulates the crontab for a particular user.  Only the superuser may 
+ specify a different user and/or crontab directory.  Generally the -e
+ option is used to edit your crontab.  crontab will use /usr/bin/vi or
+-the editor specified by your VISUAL environment variable to edit the
++the editor specified by your EDITOR environment variable to edit the
+ crontab.
+ .PP
+ Unlike other crond/crontabs, this crontab does not try to do everything
+Index: crontab.c
+--- crontab.c.orig	2006-04-27 19:29:56 +0200
++++ crontab.c	2008-04-14 13:57:23 +0200
+@@ -302,7 +302,7 @@
+ 
+ 	if (ChangeUser(user, 1) < 0)
+ 	    exit(0);
+-	if ((ptr = getenv("VISUAL")) == NULL || strlen(ptr) > 256)
++	if ((ptr = getenv("EDITOR")) == NULL || strlen(ptr) > 256)
+ 	    ptr = PATH_VI;
+ 
+ 	snprintf(visual, sizeof(visual), "%s %s", ptr, file);
 Index: database.c
 --- database.c.orig	2006-05-16 18:20:01.000000000 +0200
 +++ database.c	2006-10-24 09:04:26.497144006 +0200
@@ -103,7 +127,7 @@ Index: subs.c
  
  #endif
 +
-+void errx(int eval, const char *fmt, ...)
++void my_errx(int eval, const char *fmt, ...)
 +{
 +    va_list ap;
 +
@@ -113,7 +137,7 @@ Index: subs.c
 +    exit(eval);
 +}
 +
-+int asprintf(char **ret, const char *fmt, ...)
++int my_asprintf(char **ret, const char *fmt, ...)
 +{
 +    va_list ap;
 +    int l;
