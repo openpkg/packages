@@ -51,7 +51,7 @@
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.0
 %define       V_module_devel               6.x-1.7
-%define       V_module_dhtml_menu          6.x-1.04
+%define       V_module_dhtml_menu          6.x-1.05
 %define       V_module_diff                6.x-2.x-dev
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.0
@@ -84,7 +84,7 @@
 %define       V_module_helpers             6.x-1.1-beta1
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_iconizer            6.x-1.x-dev
-%define       V_module_image               6.x-1.x-dev
+%define       V_module_image               6.x-1.0-alpha1
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_img_assist          6.x-1.0-beta1
 %define       V_module_img_filter          6.x-1.11
@@ -92,16 +92,16 @@
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.0
-%define       V_module_jstools             6.x-1.x-dev
+%define       V_module_jstools             6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_lightbox2           6.x-1.5
 %define       V_module_local_menu          6.x-1.5
-%define       V_module_logging_alerts      6.x-1.0
+%define       V_module_logging_alerts      6.x-1.1
 %define       V_module_login_destination   6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
 %define       V_module_menutree            6.x-1.2
-%define       V_module_modr8               6.x-1.0-beta1
+%define       V_module_modr8               6.x-1.0-beta2
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.x-dev
 %define       V_module_nice_menus          6.x-1.1
@@ -155,7 +155,7 @@
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1
-%define       V_module_yui_calendar        6.x-1.1-3
+%define       V_module_yui_calendar        6.x-1.1-4
 %define       V_module_yui_editor          6.x-1.1-2
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
@@ -190,7 +190,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080412
+Release:      20080415
 
 #   package options
 %option       with_mysql   yes
