@@ -9,9 +9,9 @@ Index: compilers/imcc/imcc.l
  
  LETTER          [a-zA-Z_@]
  DIGIT           [0-9]
-Index: config/gen/icu.pm
---- config/gen/icu.pm.orig	2007-01-16 20:55:44 +0100
-+++ config/gen/icu.pm	2007-01-19 20:28:35 +0100
+Index: config/auto/icu.pm
+--- config/auto/icu.pm.orig	2007-01-16 20:55:44 +0100
++++ config/auto/icu.pm	2007-01-19 20:28:35 +0100
 @@ -75,7 +75,7 @@
              if ( defined $icuheaders ) {
                  chomp $icuheaders;
