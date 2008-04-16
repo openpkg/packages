@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Network
 License:      BSD-style
 Version:      1.1.2.1
-Release:      20080101
+Release:      20080416
 
 #   list of sources
 Source0:      http://www.packetfactory.net/libnet/dist/libnet-%{version}.tar.gz
@@ -57,6 +57,7 @@ AutoReqProv:  no
 
 %track
     prog libnet = {
+        comment   = "rse: packetfactory.net expired, no new homepage known"
         version   = %{version}
         url       = http://www.packetfactory.net/libnet/
         regex     = Stable\s+Version:\s+<a\s+href=".*?">(\d+\.\d+\.\d+(\.\d+)?)</a>
