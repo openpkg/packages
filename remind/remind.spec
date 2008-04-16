@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.1.4
-%define       V_dist  03.01.04
+%define       V_opkg  3.1.5
+%define       V_dist  03.01.05
 
 #   package information
 Name:         remind
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Calendar
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080204
+Release:      20080416
 
 #   list of sources
 Source0:      http://www.roaringpenguin.com/files/download/remind-%{V_dist}.tar.gz
@@ -74,14 +74,16 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/rem
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/cm2rem.tcl
