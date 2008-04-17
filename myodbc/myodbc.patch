@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2007-05-04 04:55:25 +0200
-+++ configure	2007-05-08 09:33:10 +0200
-@@ -20846,7 +20846,7 @@
+--- configure.orig	2008-04-15 18:20:29 +0200
++++ configure	2008-04-17 08:08:03 +0200
+@@ -20226,7 +20226,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -11,8 +11,8 @@ Index: configure
  /* confdefs.h.  */
  _ACEOF
 Index: util/Makefile.in
---- util/Makefile.in.orig	2007-07-13 21:48:15 +0200
-+++ util/Makefile.in	2007-07-18 07:07:36 +0200
+--- util/Makefile.in.orig	2008-04-15 18:20:26 +0200
++++ util/Makefile.in	2008-04-17 08:09:36 +0200
 @@ -49,7 +49,8 @@
  @ODBCINSTLINK_TRUE@	MYODBCUtilReadDriver.c \
  @ODBCINSTLINK_TRUE@	MYODBCUtilWriteDataSource.c \
@@ -23,27 +23,36 @@ Index: util/Makefile.in
  
  subdir = util
  DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
-@@ -83,7 +84,8 @@
+@@ -74,7 +75,7 @@
+ 	MYODBCUtilDSNExists.c MYODBCUtilReadDataSource.c \
+ 	MYODBCUtilReadDataSourceStr.c MYODBCUtilReadDriver.c \
+ 	MYODBCUtilWriteDataSource.c MYODBCUtilWriteDataSourceStr.c \
+-	MYODBCUtilWriteDriver.c
++	MYODBCUtilWriteDriver.c strndup.c
+ @ODBCINSTLINK_TRUE@am__objects_1 = MYODBCUtilGetDataSourceNames.lo \
+ @ODBCINSTLINK_TRUE@	MYODBCUtilGetDriverNames.lo \
+ @ODBCINSTLINK_TRUE@	MYODBCUtilGetIniFileName.lo \
+@@ -84,7 +85,8 @@
  @ODBCINSTLINK_TRUE@	MYODBCUtilReadDriver.lo \
  @ODBCINSTLINK_TRUE@	MYODBCUtilWriteDataSource.lo \
  @ODBCINSTLINK_TRUE@	MYODBCUtilWriteDataSourceStr.lo \
 -@ODBCINSTLINK_TRUE@	MYODBCUtilWriteDriver.lo
 +@ODBCINSTLINK_TRUE@	MYODBCUtilWriteDriver.lo \
 +@ODBCINSTLINK_TRUE@	strndup.lo
- am_libmyodbc3u_la_OBJECTS = MYODBCUtilAllocDataSource.lo \
+ am_libmyodbc3u_la_OBJECTS = stringutil.lo installer.lo odbcinstw.lo \
+ 	unicode_transcode.lo MYODBCUtilAllocDataSource.lo \
  	MYODBCUtilAllocDriver.lo MYODBCUtilClearDataSource.lo \
- 	MYODBCUtilClearDriver.lo MYODBCUtilDefaultDataSource.lo \
-@@ -348,6 +350,7 @@
+@@ -340,6 +342,7 @@
  @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MYODBCUtilWriteDataSource.Plo@am__quote@
  @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MYODBCUtilWriteDataSourceStr.Plo@am__quote@
  @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/MYODBCUtilWriteDriver.Plo@am__quote@
 +@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/strndup.Plo@am__quote@
- 
- .c.o:
- @am__fastdepCC_TRUE@	if $(COMPILE) -MT $@ -MD -MP -MF "$(DEPDIR)/$*.Tpo" -c -o $@ $<; \
+ @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/installer.Plo@am__quote@
+ @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/odbcinstw.Plo@am__quote@
+ @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/stringutil.Plo@am__quote@
 Index: util/strndup.c
---- /dev/null	2007-05-08 09:33:33 +0200
-+++ util/strndup.c	2007-05-08 09:28:45 +0200
+--- /dev/null	2008-04-17 08:08:44 +0200
++++ util/strndup.c	2008-04-17 08:08:03 +0200
 @@ -0,0 +1,15 @@
 +
 +#include <stdio.h>
