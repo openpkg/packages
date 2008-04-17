@@ -44,7 +44,7 @@
 %define       V_module_collapsiblock       6.x-1.x-dev
 %define       V_module_comment_subject     6.x-1.3
 %define       V_module_comment_subscribe   6.x-1.0
-%define       V_module_condition           6.x-2.4
+%define       V_module_condition           6.x-2.5
 %define       V_module_countdowntimer      6.x-2.14
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_custom_breadcrumbs  6.x-1.3
@@ -149,7 +149,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_util                6.x-1.1
 %define       V_module_views               6.x-2.0-alpha3
-%define       V_module_virtual_site        6.x-1.2
+%define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
 %define       V_module_weather             6.x-2.1
 %define       V_module_wishlist            6.x-2.2
@@ -191,7 +191,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080416
+Release:      20080417
 
 #   package options
 %option       with_mysql   yes
