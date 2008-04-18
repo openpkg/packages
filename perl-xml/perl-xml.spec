@@ -78,7 +78,7 @@
 %define       V_xml_smart               1.6.9
 %define       V_xml_stream              1.22
 %define       V_xml_dt                  0.51
-%define       V_svg                     2.40
+%define       V_svg                     2.41
 %define       V_xml_elemental           2.0
 %define       V_xml_rss_parser          4.0
 %define       V_xml_rai                 1.301
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080416
+Release:      20080418
 
 #   package options
 %option       with_libxml            no
