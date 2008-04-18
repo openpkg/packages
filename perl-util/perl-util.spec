@@ -50,7 +50,7 @@
 %define       V_class_singleton          1.4
 %define       V_data_locations           5.4
 %define       V_data_swap                0.07
-%define       V_data_flow                1.00
+%define       V_data_flow                1.01
 %define       V_data_table               1.54
 %define       V_data_compare             1.18
 %define       V_data_dumper_simple       0.11
