@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg      1.4.2
-%define       V_libevent     1.4.2-rc
+%define       V_openpkg      1.4.3
+%define       V_libevent     1.4.3-stable
 %define       V_libeventxx   1.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Network
 License:      BSD
 Version:      %{V_openpkg}
-Release:      20080329
+Release:      20080419
 
 #   list of sources
 Source0:      http://monkey.org/~provos/libevent-%{V_libevent}.tar.gz
