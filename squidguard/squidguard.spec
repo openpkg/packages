@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  1.3-beta
-%define       V_opkg  1.3beta
+%define       V_dist  1.4-alpha
+%define       V_opkg  1.4alpha
 
 #   package information
 Name:         squidguard
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080419
 
 #   list of sources
 Source0:      http://www.squidguard.org/Downloads/Devel/squidGuard-%{V_dist}.tar.gz
