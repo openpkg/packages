@@ -1,6 +1,6 @@
-Index: JavaScript-1.05/Makefile.PL
---- JavaScript-1.05/Makefile.PL.orig	2008-03-27 17:08:05 +0100
-+++ JavaScript-1.05/Makefile.PL	2008-04-03 09:36:31 +0200
+Index: JavaScript-1.06/Makefile.PL
+--- JavaScript-1.06/Makefile.PL.orig	2008-03-27 17:08:05 +0100
++++ JavaScript-1.06/Makefile.PL	2008-04-03 09:36:31 +0200
 @@ -92,7 +92,7 @@
  # Override with $ENV{JS_LIB} and $ENV{JS_INC}
  if (exists $ENV{JS_LIB}) {
