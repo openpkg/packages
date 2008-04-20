@@ -31,7 +31,7 @@
 %define       V_module_alt_login           6.x-1.0
 %define       V_module_archive             6.x-1.0
 %define       V_module_atom                6.x-1.0
-%define       V_module_autologout          6.x-1.4
+%define       V_module_autologout          6.x-1.5
 %define       V_module_avatar_selection    6.x-1.2
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.x-dev
@@ -62,11 +62,11 @@
 %define       V_module_extlink             6.x-1.6
 %define       V_module_faq                 6.x-1.5
 %define       V_module_faq_ask             6.x-1.0
-%define       V_module_fasttoggle          6.x-1.2
+%define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_filebrowser         6.x-1.1-beta1
-%define       V_module_fivestar            6.x-1.12-beta1
+%define       V_module_fivestar            6.x-1.12
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-1.1
@@ -77,7 +77,7 @@
 %define       V_module_freelinking         6.x-1.2
 %define       V_module_front               6.x-1.0
 %define       V_module_g2                  6.x-1.x-dev
-%define       V_module_geshifilter         6.x-1.0-rc2
+%define       V_module_geshifilter         6.x-1.0-rc3
 %define       V_module_globalredirect      6.x-1.x-dev
 %define       V_module_glossary            6.x-1.1
 %define       V_module_headerimage         6.x-1.x-dev
@@ -191,7 +191,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080417
+Release:      20080420
 
 #   package options
 %option       with_mysql   yes
