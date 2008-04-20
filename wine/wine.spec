@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      0.9.60
-Release:      20080419
+Release:      20080420
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{version}.tar.bz2
@@ -111,6 +111,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/function_grep
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3w
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/de.*
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/fr.*
     %{l_shtool} subst \
         -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/winemaker
