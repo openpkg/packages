@@ -1,6 +1,6 @@
-Index: Net-Packet-3.25/Makefile.PL
---- Net-Packet-3.25/Makefile.PL.orig	2006-12-16 16:26:26 +0100
-+++ Net-Packet-3.25/Makefile.PL	2008-01-01 22:05:18 +0100
+Index: Net-Packet-3.26/Makefile.PL
+--- Net-Packet-3.26/Makefile.PL.orig	2006-12-16 16:26:26 +0100
++++ Net-Packet-3.26/Makefile.PL	2008-01-01 22:05:18 +0100
 @@ -14,7 +14,6 @@
        Net::Libdnet  => 0,
        Time::HiRes   => 0,

@@ -43,7 +43,7 @@
 %define       V_net_radius            1.56
 %define       V_net_ip                1.25
 %define       V_class_gomor           1.01
-%define       V_net_packet            3.25
+%define       V_net_packet            3.26
 %define       V_net_xmpp              1.02
 %define       V_net_jabber            2.0
 %define       V_net_patricia          1.014
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080305
+Release:      20080420
 
 #   package options
 %option       with_pcap   no
