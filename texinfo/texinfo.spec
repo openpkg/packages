@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      4.11
-Release:      20080101
+Version:      4.12
+Release:      20080421
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/pub/gnu/texinfo/texinfo-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
