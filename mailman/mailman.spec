@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.1.9
-Release:      20080101
+Version:      2.1.10
+Release:      20080422
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mailman/mailman-%{version}.tgz
