@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.9
-%define       V_minor %nil
+%define       V_minor 1
 
 #   package information
 Name:         mono
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      %{V_major}
-Release:      20080314
+Version:      %{V_major}.%{V_minor}
+Release:      20080422
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
