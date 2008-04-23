@@ -81,7 +81,7 @@
 %define       V_module_globalredirect      6.x-1.x-dev
 %define       V_module_glossary            6.x-1.1
 %define       V_module_headerimage         6.x-1.x-dev
-%define       V_module_helpers             6.x-1.1-beta1
+%define       V_module_helpers             6.x-1.1
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_iconizer            6.x-1.x-dev
 %define       V_module_image               6.x-1.0-alpha1
