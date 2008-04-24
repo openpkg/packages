@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080414
+Release:      20080424
 
 #   list of sources
 Source0:      http://apollo.backplane.com/FreeSrc/dcron%{V_major}%{V_minor}.tgz
@@ -95,7 +95,8 @@ AutoReqProv:  no
         %{SOURCE rc.dcron} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/crontab'
+        '%attr(4755,%{l_susr},%{l_mgrp}) %{l_prefix}/bin/crontab' \
+        '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dcron/crontabs'
 
 %files -f files
 
