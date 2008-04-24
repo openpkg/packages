@@ -1416,6 +1416,9 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/drupal' \
+%if "%{with_dcron}" == "yes"
+        '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dcron/crontabs/drupal' \
+%endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/drupal'
 
