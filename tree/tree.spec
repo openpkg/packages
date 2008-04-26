@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_tree}.%{V_pl}
-Release:      20080101
+Release:      20080426
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n tree-%{V_tree}
+    %setup -q
     %patch -p0
 
 %build
