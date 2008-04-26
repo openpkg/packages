@@ -1,0 +1,28 @@
+Index: configure
+--- configure.orig	2008-04-25 14:50:51 +0200
++++ configure	2008-04-26 17:49:17 +0200
+@@ -27683,24 +27683,6 @@
+ 	# The flags are in reverse order below so they end up in "beautiful"
+ 	# order on the actual command line.
+ 	for NEW_FLAG in \
+-			-Wredundant-decls \
+-			-Wmissing-noreturn \
+-			-Wmissing-declarations \
+-			-Wmissing-prototypes \
+-			-Wold-style-definition \
+-			-Wstrict-prototypes \
+-			-Waggregate-return \
+-			-Wwrite-strings \
+-			-Wbad-function-cast \
+-			-Wpointer-arith \
+-			-Wshadow \
+-			-Wfloat-equal \
+-			-Wstrict-aliasing=2 \
+-			-Winit-self \
+-			-Wformat=2 \
+-			-Wextra \
+-			-Wall \
+-			-pedantic \
+ 			-std=c99
+ 	do
+ 		{ $as_echo "$as_me:$LINENO: checking if $CC accepts $NEW_FLAG" >&5
