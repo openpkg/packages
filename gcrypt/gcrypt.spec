@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.4.0
-Release:      20080101
+Version:      1.4.1
+Release:      20080426
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
