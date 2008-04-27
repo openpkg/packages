@@ -108,7 +108,7 @@
 %define       V_module_nice_menus          6.x-1.1
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_privacy_byrole 6.x-1.0
-%define       V_module_nodeauthor          6.x-1.5
+%define       V_module_nodeauthor          6.x-1.6
 %define       V_module_nodehierarchy       6.x-1.x-dev
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
