@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.0rc1
-Release:      20080101
+Version:      3.0
+Release:      20080428
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
