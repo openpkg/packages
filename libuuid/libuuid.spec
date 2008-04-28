@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 1.40
-%define       V_minor 1114
+%define       V_major 1.41
+%define       V_minor 0427
 
 #   package information
 Name:         libuuid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}
-Release:      20080101
+Release:      20080428
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}-WIP-%{V_minor}.tar.gz
