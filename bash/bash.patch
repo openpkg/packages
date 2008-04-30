@@ -90,6 +90,29 @@ Index: Makefile.in
 
 -----------------------------------------------------------------------------
 
+Fix Bash getcwd(3) run-time issue seen on Solaris where size argument
+of 0 does not malloc buffer as expected by Bash code.
+
+Index: builtins/common.c
+--- builtins/common.c.orig	2008-04-30 20:08:34 +0200
++++ builtins/common.c	2008-04-30 20:09:18 +0200
+@@ -475,10 +479,11 @@
+ 
+   if (the_current_working_directory == 0)
+     {
++      char *t = xmalloc(PATH_MAX);
+ #if defined (GETCWD_BROKEN)
+-      the_current_working_directory = getcwd (0, PATH_MAX);
++      the_current_working_directory = getcwd (t, PATH_MAX);
+ #else
+-      the_current_working_directory = getcwd (0, 0);
++      the_current_working_directory = getcwd (t, PATH_MAX);
+ #endif
+       if (the_current_working_directory == 0)
+ 	{
+
+-----------------------------------------------------------------------------
+
 Provide the y.tab.[ch] patches corresponding to what Bash 3.2 patches
 001-039 apply to parse.y in order to not require that this package has
 dependencies to the GNU bison package.
