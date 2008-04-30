@@ -61,7 +61,7 @@
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.x-dev
 %define       V_module_extlink             6.x-1.6
-%define       V_module_faq                 6.x-1.5
+%define       V_module_faq                 6.x-1.6
 %define       V_module_faq_ask             6.x-1.0
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.2-1
@@ -76,7 +76,7 @@
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_freelinking         6.x-1.2
-%define       V_module_front               6.x-1.1
+%define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.0
 %define       V_module_globalredirect      6.x-1.x-dev
@@ -88,7 +88,7 @@
 %define       V_module_image               6.x-1.0-alpha1
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_img_assist          6.x-1.0-beta1
-%define       V_module_img_filter          6.x-2.1
+%define       V_module_img_filter          6.x-2.2
 %define       V_module_int_meta            6.x-1.0-beta
 %define       V_module_jquery_plugin       6.x-1.2
 %define       V_module_jscrollpane         6.x-1.0
@@ -112,7 +112,7 @@
 %define       V_module_nodehierarchy       6.x-1.x-dev
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
-%define       V_module_pathauto            6.x-1.x-dev
+%define       V_module_pathauto            6.x-1.0
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pingback            6.x-1.0
@@ -192,7 +192,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080429
+Release:      20080430
 
 #   package options
 %option       with_mysql   yes
