@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                     5.10.0
 %define       V_asterisk_perl            0.10
-%define       V_asterisk_config          0.95
+%define       V_asterisk_config          0.96
 
 #   package information
 Name:         perl-asterisk
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080324
+Release:      20080430
 
 #   list of sources
 Source0:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
