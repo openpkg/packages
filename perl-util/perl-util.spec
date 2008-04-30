@@ -88,7 +88,7 @@
 %define       V_data_optlist             0.103
 %define       V_sub_uplevel              0.1901
 %define       V_sub_install              0.924
-%define       V_sub_exporter             0.978
+%define       V_sub_exporter             0.979
 %define       V_class_base               0.03
 %define       V_self                     0.15
 %define       V_capitalization           0.03
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080418
+Release:      20080430
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
