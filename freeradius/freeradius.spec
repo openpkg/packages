@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      2.0.3
-Release:      20080404
+Version:      2.0.4
+Release:      20080501
 
 #   package options
 %option       with_mysql     no
@@ -156,6 +156,7 @@ AutoReqProv:  no
         --without-rlm_eap_tls \
         --without-rlm_eap_peap \
         --without-rlm_eap_ttls \
+        --without-rlm_eap_tnc \
         --without-rlm_krb5 \
         --without-rlm_dbm \
         --without-rlm_otp \
