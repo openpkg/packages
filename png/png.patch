@@ -1,6 +1,28 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-04-30 19:36:25 +0200
++++ Makefile.in	2008-05-01 09:33:24 +0200
+@@ -165,6 +165,7 @@
+ DLLTOOL = @DLLTOOL@
+ DSYMUTIL = @DSYMUTIL@
+ DUMPBIN = @DUMPBIN@
++ECHO = echo
+ ECHO_C = @ECHO_C@
+ ECHO_N = @ECHO_N@
+ ECHO_T = @ECHO_T@
+Index: configure
+--- configure.orig	2008-04-29 02:38:47 +0200
++++ configure	2008-04-29 08:17:18 +0200
+@@ -14405,6 +14405,7 @@
+ 
+ # An echo program that does not interpret backslashes.
+ ECHO=$lt_ECHO
++echo=$lt_ECHO
+ 
+ # Used to examine libraries when file_magic_cmd begins with "file".
+ MAGIC_CMD=$MAGIC_CMD
 Index: pngconf.h
---- pngconf.h.orig	2007-12-14 17:22:25 +0100
-+++ pngconf.h	2007-12-14 23:56:51 +0100
+--- pngconf.h.orig	2008-04-29 02:38:18 +0200
++++ pngconf.h	2008-04-29 08:12:44 +0200
 @@ -322,9 +322,9 @@
  #    ifdef _SETJMP_H
       /* If you encounter a compiler error here, see the explanation
@@ -13,23 +35,23 @@ Index: pngconf.h
  #  endif /* __linux__ */
  
 Index: scripts/libpng.pc-configure.in
---- scripts/libpng.pc-configure.in.orig	2007-12-14 17:22:43 +0100
-+++ scripts/libpng.pc-configure.in	2007-12-14 23:55:52 +0100
+--- scripts/libpng.pc-configure.in.orig	2008-04-29 02:38:24 +0200
++++ scripts/libpng.pc-configure.in	2008-04-29 08:12:44 +0200
 @@ -6,5 +6,6 @@
  Name: libpng
  Description: Loads and saves PNG files
- Version: 1.2.26
+ Version: 1.2.28
 -Libs: -L${libdir} -lpng12
 +Libs: -L${libdir} -lpng
 +Libs.private: -lz
  Cflags: -I${includedir} @LIBPNG_NO_MMX@
 Index: scripts/libpng.pc.in
---- scripts/libpng.pc.in.orig	2007-12-14 17:22:43 +0100
-+++ scripts/libpng.pc.in	2007-12-14 23:55:52 +0100
+--- scripts/libpng.pc.in.orig	2008-04-29 02:38:24 +0200
++++ scripts/libpng.pc.in	2008-04-29 08:12:44 +0200
 @@ -6,5 +6,6 @@
  Name: libpng
  Description: Loads and saves PNG files
- Version: 1.2.26
+ Version: 1.2.28
 -Libs: -L${libdir} -lpng12
 +Libs: -L${libdir} -lpng
 +Libs.private: -lz
