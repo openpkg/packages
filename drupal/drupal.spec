@@ -84,7 +84,7 @@
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
 %define       V_module_http_action         6.x-1.x-dev
-%define       V_module_iconizer            6.x-1.x-dev
+%define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-alpha1
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_img_assist          6.x-1.0-beta1
@@ -192,7 +192,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080430
+Release:      20080501
 
 #   package options
 %option       with_mysql   yes
