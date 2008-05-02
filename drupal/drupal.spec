@@ -1266,8 +1266,8 @@ AutoReqProv:  no
     }
 
 %prep
+    #   unpack core distribution
     %setup -q -n drupal-%{version}
-    %patch -p0
 
     #   create additional sub-trees
     %{l_shtool} mkdir -f -p -m 755 \
@@ -1462,20 +1462,6 @@ AutoReqProv:  no
     ( cd sites/all/modules/tinymce || exit $?
       unzip -q -x %{SOURCE303}
       mv ../img_assist/drupalimage tinymce/jscripts/tiny_mce/plugins/
-      ( echo "Index: plugin_reg.php"
-        echo "--- plugin_reg.php.orig	2008-03-27 21:11:17 +0100"
-        echo "+++ plugin_reg.php	2008-05-02 20:36:47 +0200"
-        echo "@@ -102,5 +102,9 @@"
-        echo " \$plugins['zoom'] = array();"
-        echo " \$plugins['zoom']['theme_advanced_buttons2'] = array('zoom');"
-        echo " "
-        echo "+\$plugins['drupalimage'] = array();"
-        echo "+\$plugins['drupalimage']['theme_advanced_buttons1'] = array('drupalimage');"
-        echo "+\$plugins['drupalimage']['extended_valid_elements'] = array('img[class|src|border=0|alt|title|width|height|align|name]');"
-        echo "+"
-        echo " return \$plugins;"
-        echo " }"
-      ) | %{l_patch} -p0
     ) || exit $?
     ( cd sites/all/modules/print || exit $?
       %{l_tar} xfz %{SOURCE304}
@@ -1483,6 +1469,9 @@ AutoReqProv:  no
       rm -f dompdf/dompdf.php
       echo "Disallow: /print/" >>../../../../robots.txt
     ) || exit $?
+
+    #   apply local patches
+    %patch -p0
 
 %build
 
