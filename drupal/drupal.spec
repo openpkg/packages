@@ -62,7 +62,7 @@
 %define       V_module_exhibit             6.x-1.x-dev
 %define       V_module_extlink             6.x-1.6
 %define       V_module_faq                 6.x-1.6
-%define       V_module_faq_ask             6.x-1.0
+%define       V_module_faq_ask             6.x-1.1
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
@@ -148,7 +148,7 @@
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
-%define       V_module_util                6.x-1.1
+%define       V_module_util                6.x-1.2
 %define       V_module_views               6.x-2.0-beta2
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
@@ -192,7 +192,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080501
+Release:      20080502
 
 #   package options
 %option       with_mysql   yes
