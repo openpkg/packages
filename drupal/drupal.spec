@@ -191,7 +191,7 @@
 %define       V_theme_zen                  6.x-1.x-dev
 
 #   package versions (auxilliary libraries)
-%define       V_aux_fckeditor              2.5.1
+%define       V_aux_fckeditor              2.6
 %define       V_aux_geshi                  1.0.7.20
 %define       V_aux_simplepie              1.1
 %define       V_aux_tinymce                2_1_3
