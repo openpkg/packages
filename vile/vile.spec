@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20080427
+Release:      20080502
 
 #   package options
 %option       with_x11   no
@@ -102,9 +102,19 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n vile-%{V_base}
-    %patch -p1 -P 1 2 3 4 5 6 7 8 9 10 11 12
+    %patch -p1 -P 1
+    %patch -p1 -P 2
+    %patch -p1 -P 3
+    %patch -p1 -P 4
+    %patch -p1 -P 5
+    %patch -p1 -P 6
+    %patch -p1 -P 7
+    %patch -p1 -P 8
+    %patch -p1 -P 9
+    %patch -p1 -P 10
+    %patch -p1 -P 11
+    %patch -p1 -P 12
     %patch -p0 -P 0
-    exit 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
         -e 's;= LEAD;= 0;' \

@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20080101
+Release:      20080502
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -81,7 +81,18 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n readline-%{V_base_real}
-    %patch -p0 -P 1 2 3 4 5 6 7 8 9 10 11 12
+    %patch -p0 -P 1
+    %patch -p0 -P 2
+    %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
+    %patch -p0 -P 7
+    %patch -p0 -P 8
+    %patch -p0 -P 9
+    %patch -p0 -P 10
+    %patch -p0 -P 11
+    %patch -p0 -P 12
 
 %build
     #   configure package

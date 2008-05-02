@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20080405
+Release:      20080502
 
 #   package options
 %option       with_pthreads no
@@ -83,7 +83,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch -p0 -P 0 1
+    %patch -p0 -P 0
+    %patch -p0 -P 1
     %{l_shtool} subst \
         -e 's;\($(ar) cr .*\);\1 _udivdi3.o _muldi3.o _clz.o;' \
         -e 's;install_utilities install_docs;install_utilities;' \

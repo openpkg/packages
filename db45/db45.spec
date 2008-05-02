@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20080101
+Release:      20080502
 
 #   list of sources
 Source0:      http://download-uk.oracle.com/berkeley-db/db-%{V_version}.tar.gz
@@ -76,7 +76,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n db-%{V_version}
-    %patch -p0 -P 0 1 2
+    %patch -p0 -P 0
+    %patch -p0 -P 1
+    %patch -p0 -P 2
     %{l_shtool} subst \
         -e 's;\($(ar) cr .*\);\1 _udivdi3.o _muldi3.o _clz.o;' \
         -e 's;install_utilities install_docs;install_utilities;' \

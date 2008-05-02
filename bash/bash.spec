@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20080430
+Release:      20080502
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -115,7 +115,45 @@ AutoReqProv:  no
 %prep
     #   unpack and patch distribution
     %setup -q -n bash-%{V_base_real}
-    %patch -p0 -P 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39
+    %patch -p0 -P 1
+    %patch -p0 -P 2
+    %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
+    %patch -p0 -P 7
+    %patch -p0 -P 8
+    %patch -p0 -P 9
+    %patch -p0 -P 10
+    %patch -p0 -P 11
+    %patch -p0 -P 12
+    %patch -p0 -P 13
+    %patch -p0 -P 14
+    %patch -p0 -P 15
+    %patch -p0 -P 16
+    %patch -p0 -P 17
+    %patch -p0 -P 18
+    %patch -p0 -P 19
+    %patch -p0 -P 20
+    %patch -p0 -P 21
+    %patch -p0 -P 22
+    %patch -p0 -P 23
+    %patch -p0 -P 24
+    %patch -p0 -P 25
+    %patch -p0 -P 26
+    %patch -p0 -P 27
+    %patch -p0 -P 28
+    %patch -p0 -P 29
+    %patch -p0 -P 30
+    %patch -p0 -P 31
+    %patch -p0 -P 32
+    %patch -p0 -P 33
+    %patch -p0 -P 34
+    %patch -p0 -P 35
+    %patch -p0 -P 36
+    %patch -p0 -P 37
+    %patch -p0 -P 38
+    %patch -p0 -P 39
     %patch -p0 -P 0
     sleep 1
     touch y.tab.[ch]
