@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_php                     5.2.5
-%define       V_php_suhosin_p           5.2.5-0.9.6.2
+%define       V_php                     5.2.6
+%define       V_php_suhosin_p           5.2.6-0.9.6.2
 %define       V_php_suhosin_e           0.9.23
 %define       V_php_hardened            5.1.6-0.4.15
 %define       V_php_kolab               5.2.5
