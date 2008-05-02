@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Logfile
 License:      GPL
 Version:      1.6.2
-Release:      20080101
+Release:      20080502
 
 #   list of sources
 Source0:      http://www.cronolog.org/download/cronolog-%{version}.tar.gz
@@ -57,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog cronolog = {
-        comment   = "rse: cronolog.org disappeared?"
         version   = %{version}
         url       = http://www.cronolog.org/download/
         regex     = cronolog-(__VER__)\.tar\.gz
