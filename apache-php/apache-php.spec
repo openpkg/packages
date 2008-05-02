@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20080327
+Release:      20080502
 
 #   package options
 %option       with_suhosin              no
@@ -63,6 +63,7 @@ Release:      20080327
 %option       with_iconv                no
 %option       with_imap                 no
 %option       with_imap_annotate        no
+%option       with_json                 no
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
@@ -482,6 +483,11 @@ AutoReqProv:  no
 %if "%{with_imap}" == "yes"
         --with-imap=%{l_prefix} \
         --with-imap-ssl=%{l_prefix} \
+%endif
+%if "%{with_json}" == "yes"
+        --enable-json \
+%else
+        --disable-json \
 %endif
 %if "%{with_xml}" == "yes"
         --enable-xml \
