@@ -194,7 +194,7 @@
 %define       V_aux_fckeditor              2.5.1
 %define       V_aux_geshi                  1.0.7.20
 %define       V_aux_simplepie              1.1
-%define       V_aux_tinymce                3_0_5
+%define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 
 #   package information
