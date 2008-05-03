@@ -149,7 +149,7 @@
 %define       V_module_tablemanager        6.x-1.x-dev
 %define       V_module_tableofcontents     6.x-2.1
 %define       V_module_tabs                6.x-1.x-dev
-%define       V_module_taxonomy_browser    6.x-1.0
+%define       V_module_taxonomy_browser    6.x-1.1
 %define       V_module_taxonomy_delegate   6.x-1.1
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.0-beta4
