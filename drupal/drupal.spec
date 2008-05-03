@@ -101,7 +101,7 @@
 %define       V_module_jstools             6.x-1.0
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_jq_maphilight       6.x-1.0-beta1
-%define       V_module_lightbox2           6.x-1.5
+%define       V_module_lightbox2           6.x-1.6
 %define       V_module_link                6.x-2.1-beta4
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.1
@@ -144,7 +144,7 @@
 %define       V_module_stringoverrides     6.x-1.4
 %define       V_module_subscriptions       6.x-1.x-dev
 %define       V_module_supernav            6.x-1.0
-%define       V_module_switchtheme         6.x-1.x-dev
+%define       V_module_switchtheme         6.x-1.0
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tablemanager        6.x-1.x-dev
 %define       V_module_tableofcontents     6.x-2.1
@@ -208,7 +208,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080502
+Release:      20080503
 
 #   package options
 %option       with_mysql   yes
