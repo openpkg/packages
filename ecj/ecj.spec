@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4M6a
-%define       V_dist S-3.4M6a-200804091425
+%define       V_opkg 3.4M7
+%define       V_dist S-3.4M7-200805020100
 
 #   package information
 Name:         ecj
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_opkg}
-Release:      20080411
+Release:      20080503
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj-%{V_opkg}.jar
