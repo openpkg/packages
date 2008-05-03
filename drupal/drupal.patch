@@ -330,7 +330,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.6 2008/05/02 21:16:00 rse Exp $ */
++/* $Id: drupal.patch,v 1.7 2008/05/03 08:46:37 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -386,4 +386,25 @@ Index: sites/all/modules/fckeditor/fckeditor/editor/filemanager/connectors/php/c
  // Due to security issues with Apache modules, it is recommended to leave the
  // following setting enabled.
  $Config['ForceSingleExtension'] = true ;
+
+-----------------------------------------------------------------------------
+
+Degrade the "Update notification" check from ERROR to WARNING severity
+as for a packaged Drupal as in OpenPKG the Update notification is less
+important and actually confusing anyway. With WARNING one at least still
+sees the issue, but under "Administer" one doesn't get the confusing red
+error message and longer.
+
+Index: modules/system/system.install
+--- modules/system/system.install.orig	2008-02-08 18:07:55 +0100
++++ modules/system/system.install	2008-05-03 10:42:23 +0200
+@@ -273,7 +273,7 @@
+     if (!module_exists('update')) {
+       $requirements['update status'] = array(
+         'value' => $t('Not enabled'),
+-        'severity' => REQUIREMENT_ERROR,
++        'severity' => REQUIREMENT_WARNING,
+         'description' => $t('Update notifications are not enabled. It is <strong>highly recommended</strong> that you enable the update status module from the <a href="@module">module administration page</a> in order to stay up-to-date on new releases. For more information please read the <a href="@update">Update status handbook page</a>.', array('@update' => 'http://drupal.org/handbook/modules/update', '@module' => url('admin/build/modules'))),
+       );
+     }
 
