@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libmilter        8.14.2
+%define       V_libmilter        8.14.3
 %define       V_sendmail_pmilter 0.95
 %define       V_mail_milter      0.07
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20080101
+Release:      20080504
 
 #   package options
 %option       with_perl  no

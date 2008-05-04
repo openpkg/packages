@@ -14,9 +14,9 @@ Index: Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm
  				$this->call_hooks('eom');
  			} elsif ($cmd eq SMFIC_HELO) {
  				my $helo = &$split_buf;
-Index: sendmail-8.14.2/include/libmilter/mfapi.h
---- sendmail-8.14.2/include/libmilter/mfapi.h.orig	2006-11-02 03:44:07 +0100
-+++ sendmail-8.14.2/include/libmilter/mfapi.h	2007-02-13 22:37:32 +0100
+Index: sendmail-8.14.3/include/libmilter/mfapi.h
+--- sendmail-8.14.3/include/libmilter/mfapi.h.orig	2006-11-02 03:44:07 +0100
++++ sendmail-8.14.3/include/libmilter/mfapi.h	2007-02-13 22:37:32 +0100
 @@ -28,7 +28,7 @@
  # include <sys/types.h>
  # include <sys/socket.h>
@@ -26,9 +26,9 @@ Index: sendmail-8.14.2/include/libmilter/mfapi.h
  
  # define LIBMILTER_API		extern
  
-Index: sendmail-8.14.2/include/libmilter/milter.h
---- sendmail-8.14.2/include/libmilter/milter.h.orig	2006-05-23 01:23:55 +0200
-+++ sendmail-8.14.2/include/libmilter/milter.h	2007-02-13 22:37:42 +0100
+Index: sendmail-8.14.3/include/libmilter/milter.h
+--- sendmail-8.14.3/include/libmilter/milter.h.orig	2006-05-23 01:23:55 +0200
++++ sendmail-8.14.3/include/libmilter/milter.h	2007-02-13 22:37:42 +0100
 @@ -18,7 +18,7 @@
  # define _LIBMILTER_MILTER_H	1
  
