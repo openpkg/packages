@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      1.33
-Release:      20080423
+Version:      1.34
+Release:      20080504
 
 #   list of sources
-Source0:      http://www.daemon.de/files/mirror/ftp.daemon.de/scip/PerlModules/WWW-Dict-Leo-Org-%{version}.tar.gz
+Source0:      http://search.cpan.org/CPAN/authors/id/T/TL/TLINDEN/WWW-Dict-Leo-Org-%{version}.tar.gz
 Patch0:       leo.patch
 
 #   build information
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog leo = {
         version   = %{version}
-        url       = http://www.daemon.de/ScriptsLeo
+        url       = http://search.cpan.org/CPAN/authors/id/T/TL/TLINDEN/
         regex     = WWW-Dict-Leo-Org-(__VER__)\.tar\.gz
     }
 
