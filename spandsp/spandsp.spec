@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major 0.0.4
-%define       V_minor pre18
+%define       V_major  0.0.5
+%define       V_minor  pre2
+%define       V_subdir 0.0.4
 
 #   package information
 Name:         spandsp
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20080309
+Release:      20080505
 
 #   list of sources
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
@@ -64,7 +65,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n spandsp-%{V_major}
+    %setup -q -n spandsp-%{V_subdir}
     %patch -p0
 
 %build
