@@ -32,7 +32,7 @@
 %define       V_plugin_ban           120
 %define       V_plugin_ela           0.10
 %define       V_plugin_stats         1.2.1
-%define       V_plugin_peterantispam 3.0.3
+%define       V_plugin_peterantispam 3.0.4
 %define       V_plugin_hashcash      4.1
 
 #   package information
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20080426
+Release:      20080505
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -63,7 +63,7 @@ Source15:     http://lesterchan.net/others/downloads/wp-relativedate%{V_plugin_r
 Source16:     http://lesterchan.net/others/downloads/wp-ban%{V_plugin_ban}.zip
 Source17:     http://www.sonsofskadi.net/wp-content/upload/af-extended-live-archive-%{V_plugin_ela}.zip
 Source18:     http://downloads.wordpress.org/plugin/stats.%{V_plugin_stats}.zip
-Source19:     http://www.theblog.ca/wp-content/uploads/2008/04/peterantispam%{V_plugin_peterantispam}.zip
+Source19:     http://www.theblog.ca/wp-content/uploads/2008/05/peterantispam%{V_plugin_peterantispam}.zip
 Source20:     http://downloads.wordpress.org/plugin/wp-hashcash.%{V_plugin_hashcash}.zip
 Patch0:       wordpress.patch
 Patch1:       wordpress.patch.ela
