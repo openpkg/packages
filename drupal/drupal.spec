@@ -48,7 +48,7 @@
 %define       V_module_comment_subject     6.x-1.3
 %define       V_module_comment_subscribe   6.x-1.0
 %define       V_module_condition           6.x-2.5
-%define       V_module_contemplate         6.x-0.8
+%define       V_module_contemplate         6.x-0.9
 %define       V_module_countdowntimer      6.x-2.17
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_custom_breadcrumbs  6.x-1.3
@@ -58,7 +58,7 @@
 %define       V_module_dhtml_menu          6.x-1.05
 %define       V_module_diff                6.x-2.x-dev
 %define       V_module_dir_listing         6.x-1.0-beta1
-%define       V_module_download_count      6.x-1.0
+%define       V_module_download_count      6.x-1.1
 %define       V_module_email_registration  6.x-1.0
 %define       V_module_epublish            6.x-1.x-dev
 %define       V_module_event               6.x-2.x-dev
@@ -90,7 +90,7 @@
 %define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-alpha1
 %define       V_module_image_caption       6.x-2.x-dev
-%define       V_module_imce                6.x-1.x-dev
+%define       V_module_imce                6.x-1.0
 %define       V_module_imceimage           6.x-1.x-dev
 %define       V_module_img_assist          6.x-1.0-beta1
 %define       V_module_img_filter          6.x-2.2
@@ -108,7 +108,7 @@
 %define       V_module_login_destination   6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
-%define       V_module_menutree            6.x-1.2
+%define       V_module_menutree            6.x-1.3
 %define       V_module_modr8               6.x-1.0-beta2
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.x-dev
@@ -163,7 +163,7 @@
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
-%define       V_module_util                6.x-1.2
+%define       V_module_util                6.x-2.0
 %define       V_module_views               6.x-2.0-beta2
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
@@ -208,7 +208,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080503
+Release:      20080505
 
 #   package options
 %option       with_mysql   yes
