@@ -1,6 +1,6 @@
 Index: include/types.h
---- include/types.h.orig	2008-03-10 18:27:28 +0100
-+++ include/types.h	2008-03-10 22:21:25 +0100
+--- include/types.h.orig	2008-05-05 15:09:54 +0200
++++ include/types.h	2008-05-05 19:53:59 +0200
 @@ -20,7 +20,7 @@
     typedef unsigned __int64 u64bit;
  #elif defined(__KCC)
@@ -11,22 +11,22 @@ Index: include/types.h
  #else
     typedef unsigned long long u64bit;
 Index: misc/config/cc/gcc
---- misc/config/cc/gcc.orig	2008-03-10 18:27:28 +0100
-+++ misc/config/cc/gcc	2008-03-10 22:22:00 +0100
-@@ -10,8 +10,8 @@
+--- misc/config/cc/gcc.orig	2008-05-05 15:09:54 +0200
++++ misc/config/cc/gcc	2008-05-05 19:55:07 +0200
+@@ -8,8 +8,8 @@
+ add_lib_dir_option "-L"
+ add_lib_option "-l"
  
- lib_opt_flags "-O2 -finline-functions"
- check_opt_flags "-O2"
 -lang_flags "-D_REENTRANT -ansi -Wno-long-long"
 -warning_flags "-W -Wall"
 +lang_flags "-D_REENTRANT -Wno-long-long"
 +warning_flags ""
  
- so_obj_flags "-fPIC"
- debug_flags "-g"
+ lib_opt_flags "-O2 -finline-functions"
+ check_opt_flags "-O2"
 Index: misc/config/makefile/unix.in
---- misc/config/makefile/unix.in.orig	2008-03-10 18:27:28 +0100
-+++ misc/config/makefile/unix.in	2008-03-10 22:21:25 +0100
+--- misc/config/makefile/unix.in.orig	2008-05-05 15:09:54 +0200
++++ misc/config/makefile/unix.in	2008-05-05 19:53:59 +0200
 @@ -26,7 +26,7 @@
  BINDIR        = $(INSTALLROOT)/bin
  LIBDIR        = $(INSTALLROOT)/@{var:libdir}
@@ -34,5 +34,5 @@ Index: misc/config/makefile/unix.in
 -DOCDIR        = $(INSTALLROOT)/@{var:docdir}/Botan-$(VERSION)
 +DOCDIR        = $(INSTALLROOT)/@{var:docdir}
  
- OWNER         = @{var:install_user}
- GROUP         = @{var:install_group}
+ CONFIG_SCRIPT = @{var:botan-config}
+ 
