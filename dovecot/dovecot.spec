@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080404
+Release:      20080505
 
 #   package options
 %option       with_fsl          yes
@@ -57,7 +57,7 @@ Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Patch0:       dovecot.patch
-Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor}-MANAGESIEVE-v9.2.diff.gz
+Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor}-MANAGESIEVE-v%{V_managesieve}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -108,7 +108,7 @@ AutoReqProv:  no
     prog dovecot = {
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(\d+\.\d*[02468](\.\d+)+)\.tar\.gz
+        regex     = dovecot-(1\.0(\.\d+)+)\.tar\.gz
     }
     prog dovecot:sieve = {
         version   = %{V_major}.%{V_minor_sieve}
