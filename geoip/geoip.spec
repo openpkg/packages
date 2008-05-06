@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_api_c   1.4.4
-%define       V_api_pl  1.32
+%define       V_api_pl  1.33
 
 #   package information
 Name:         geoip
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20080505
+Release:      20080506
 
 #   package options
 %option       with_perl   no
