@@ -32,7 +32,7 @@
 %define       V_business_paypal                          0.02
 %define       V_business_paypal_ewp                      1.00
 %define       V_business_paypal_ipn                      1.94
-%define       V_business_paypal_api                      0.52
+%define       V_business_paypal_api                      0.61
 %define       V_google_checkout                          1.1.1
 %define       V_business_onlinepayment                   2.01
 %define       V_business_onlinepayment_storedtransaction 0.01
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080101
+Release:      20080506
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Business/Business-Hours-%{V_business_hours}.tar.gz
