@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      5.99.12
+Version:      5.99.13
 Release:      20080506
 
 #   list of sources
