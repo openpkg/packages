@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      5.99.11
-Release:      20080418
+Version:      5.99.12
+Release:      20080506
 
 #   list of sources
 Source0:      http://software.complete.org/offlineimap/static/download_area/%{version}/offlineimap_%{version}.tar.gz
