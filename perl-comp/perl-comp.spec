@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                 5.10.0
 %define       V_compress_raw_zlib    2.010
-%define       V_compress_raw_bzip2   2.009
+%define       V_compress_raw_bzip2   2.010
 %define       V_compress_lzo         1.08
 %define       V_compress_lzf         3.11
 %define       V_io_compress_base     2.010
