@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      BSD
-Version:      0.7.0
-Release:      20080416
+Version:      0.7.1
+Release:      20080506
 
 #   list of sources
 Source0:      http://download.rsyslog.com/liblogging/liblogging-%{version}.tar.gz
@@ -46,7 +46,19 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    liblogging is the most badly packaged program in the OpenPKG world.
+    RFC 3195 offers reliable connections between syslog clients and
+    collectors (servers, daemons). This is highly desirable in todays
+    networking world. However, RFC 3195 was initially not implemented
+    because many implementors thought it was too complex. The reason for
+    this is that 3195 is a BEEP profile (see RFC 3080 and 3081). BEEP
+    itself is a very powerful, yet relatively complex protocol. Full
+    BEEP libraries are hard to find and often place restrictions on the
+    developer, especially in regard to threading models and such.
+
+    Liblogging takes a different approach. It is a library specifcally
+    created to talk syslog, NOT general BEEP. It provides just the bare
+    functionality needed for syslog, nothing else. Consequently it is
+    very slim.
 
 %track
     prog liblogging = {
