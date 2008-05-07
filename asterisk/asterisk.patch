@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2008-03-18 16:58:50 +0100
-+++ Makefile	2008-03-24 20:45:38 +0100
+--- Makefile.orig	2008-04-18 22:02:05 +0200
++++ Makefile	2008-05-07 08:25:13 +0200
 @@ -121,42 +121,20 @@
  
  # Define standard directories for various platforms
@@ -61,7 +61,7 @@ Index: Makefile
  ifeq ($(OSARCH),NetBSD)
    ASTCFLAGS+=-pthread -I/usr/pkg/include
  endif
-@@ -524,8 +496,7 @@
+@@ -526,8 +498,7 @@
  	if [ -n "$(OLDHEADERS)" ]; then \
  		rm -f $(addprefix $(DESTDIR)$(ASTHEADERDIR)/,$(OLDHEADERS)) ;\
  	fi
@@ -72,13 +72,13 @@ Index: Makefile
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware
  	mkdir -p $(DESTDIR)$(ASTDATADIR)/firmware/iax
 Index: apps/app_backticks.c
---- /dev/null	2008-03-24 20:46:16 +0100
-+++ apps/app_backticks.c	2008-03-24 20:45:38 +0100
+--- /dev/null	2008-05-07 08:38:19 +0200
++++ apps/app_backticks.c	2008-05-07 08:25:13 +0200
 @@ -0,0 +1,129 @@
 +
 +#include "asterisk.h"
 +
-+ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.39 $")
++ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.40 $")
 +
 +#include <stdio.h> 
 +#include <asterisk/file.h>
@@ -204,187 +204,9 @@ Index: apps/app_backticks.c
 +
 +AST_MODULE_INFO_STANDARD(ASTERISK_GPL_KEY, "BACKTICKS() dialplan function");
 +
-Index: build_tools/make_defaults_h
---- build_tools/make_defaults_h.orig	2008-01-24 23:58:10 +0100
-+++ build_tools/make_defaults_h	2008-03-24 20:45:38 +0100
-@@ -17,7 +17,7 @@
- #define DEFAULT_PID        "${INSTALL_PATH}${ASTVARRUNDIR}/asterisk.pid"
- 
- #define DEFAULT_VAR_DIR    "${INSTALL_PATH}${ASTVARLIBDIR}"
--#define DEFAULT_DB         "${INSTALL_PATH}${ASTDBDIR}/astdb"
-+#define DEFAULT_DB         "${INSTALL_PATH}${ASTDBDIR}/asterisk.db"
- 
- #define DEFAULT_DATA_DIR   "${INSTALL_PATH}${ASTDATADIR}"
- #define DEFAULT_KEY_DIR    "${INSTALL_PATH}${ASTDATADIR}/keys"
-Index: cdr/cdr_custom.c
---- cdr/cdr_custom.c.orig	2007-11-21 00:16:15 +0100
-+++ cdr/cdr_custom.c	2008-03-24 20:45:38 +0100
-@@ -78,7 +78,7 @@
- 					ast_log(LOG_WARNING, "Format string too long, will be truncated, at line %d\n", var->lineno);
- 				ast_copy_string(format, var->value, sizeof(format) - 1);
- 				strcat(format,"\n");
--				snprintf(master, sizeof(master),"%s/%s/%s", ast_config_AST_LOG_DIR, name, var->name);
-+				snprintf(master, sizeof(master),"%s/cdr/%s", ast_config_AST_LOG_DIR, var->name);
- 				if (var->next) {
- 					ast_log(LOG_NOTICE, "Sorry, only one mapping is supported at this time, mapping '%s' will be ignored at line %d.\n", var->next->name, var->next->lineno); 
- 					break;
-Index: cdr/cdr_sqlite3_custom.c
---- cdr/cdr_sqlite3_custom.c.orig	2008-03-18 16:58:50 +0100
-+++ cdr/cdr_sqlite3_custom.c	2008-03-24 20:45:38 +0100
-@@ -317,7 +317,7 @@
- 		return AST_MODULE_LOAD_DECLINE;
- 
- 	/* is the database there? */
--	snprintf(filename, sizeof(filename), "%s/master.db", ast_config_AST_LOG_DIR);
-+	snprintf(filename, sizeof(filename), "%s/cdr/master.db", ast_config_AST_LOG_DIR);
- 	res = sqlite3_open(filename, &db);
- 	if (res != SQLITE_OK) {
- 		ast_log(LOG_ERROR, "Could not open database %s.\n", filename);
-Index: channels/console_video.h
---- channels/console_video.h.orig	2008-01-09 19:03:40 +0100
-+++ channels/console_video.h	2008-03-24 20:45:38 +0100
-@@ -28,10 +28,7 @@
- 		"console {device}"
- #else
- 
--#include <ffmpeg/avcodec.h>
--#ifndef OLD_FFMPEG
--#include <ffmpeg/swscale.h>     /* requires a recent ffmpeg */
--#endif
-+#include <libavcoded/avcodec.h>
- 
- #define CONSOLE_VIDEO_CMDS			\
- 	"console {videodevice|videocodec"	\
-Index: configure
---- configure.orig	2008-03-18 16:50:53 +0100
-+++ configure	2008-03-24 20:45:38 +0100
-@@ -4026,12 +4026,6 @@
- 	# note- does not work on FreeBSD
- 
- case "${host_os}" in
--     freebsd*)
--     ac_default_prefix=/usr/local
--     CPPFLAGS=-I/usr/local/include
--     LDFLAGS=-L/usr/local/lib
--     ;;
--
-      *)
-      ac_default_prefix=/usr
-      if test ${sysconfdir} = '${prefix}/etc'; then
-Index: include/asterisk/module.h
---- include/asterisk/module.h.orig	2008-02-27 09:20:15 +0100
-+++ include/asterisk/module.h	2008-03-24 20:45:38 +0100
-@@ -271,7 +271,7 @@
- /* forward declare this pointer in modules, so that macro/function
-    calls that need it can get it, since it will actually be declared
-    and populated at the end of the module's source file... */
--const static __attribute__((unused)) struct ast_module_info *ast_module_info;
-+static const __attribute__((unused)) struct ast_module_info *ast_module_info;
- 
- #if !defined(EMBEDDED_MODULE)
- #define __MODULE_INFO_SECTION
-Index: main/Makefile
---- main/Makefile.orig	2008-03-17 23:24:46 +0100
-+++ main/Makefile	2008-03-24 20:45:38 +0100
-@@ -82,10 +82,7 @@
- endif
- 
- ifeq ($(OSARCH),FreeBSD)
--  # -V is understood by BSD Make, not by GNU make.
--  BSDVERSION=$(shell make -V OSVERSION -f /usr/share/mk/bsd.port.subdir.mk)
--  AST_LIBS+=$(shell if test $(BSDVERSION) -lt 502102 ; then echo "-lc_r"; else echo "-pthread"; fi)
--  AST_LIBS+=-lcrypto
-+  AST_LIBS+=-lpthread -lcrypto
- endif
- 
- ifneq ($(findstring $(OSARCH), mingw32 cygwin ),)
-Index: main/file.c
---- main/file.c.orig	2008-03-07 01:25:48 +0100
-+++ main/file.c	2008-03-24 20:45:38 +0100
-@@ -246,7 +246,7 @@
- 	char *fn = NULL;
- 
- 	if (!strcmp(ext, "wav49"))
--		ext = "WAV";
-+		ext = "wav";
- 
- 	if (filename[0] == '/')
- 		asprintf(&fn, "%s.%s", filename, ext);
-Index: main/tcptls.c
---- main/tcptls.c.orig	2008-03-12 23:50:14 +0100
-+++ main/tcptls.c	2008-03-24 20:45:38 +0100
-@@ -189,6 +189,7 @@
- 	if (!ast_strlen_zero(cfg->cafile) || !ast_strlen_zero(cfg->capath)) {
- 		if (SSL_CTX_load_verify_locations(cfg->ssl_ctx, S_OR(cfg->cafile, NULL), S_OR(cfg->capath,NULL)) == 0)
- 			ast_verb(0, "SSL CA file(%s)/path(%s) error\n", cfg->cafile, cfg->capath);
-+        SSL_CTX_set_client_CA_list(cfg->ssl_ctx, S_OR(cfg->cafile, NULL));
- 	}
- 
- 	ast_verb(0, "SSL certificate ok\n");
-Index: menuselect-tree
---- menuselect-tree.orig	2008-03-18 18:05:36 +0100
-+++ menuselect-tree	2008-03-24 20:45:38 +0100
-@@ -134,6 +134,8 @@
- </member>
- <member name="app_system" displayname="Generic System() application" remove_on_change="apps/app_system.o apps/app_system.so">
- </member>
-+<member name="app_backticks" displayname="Generic Backticks() application" remove_on_change="apps/app_backticks.o apps/app_backticks.so">
-+</member>
- <member name="app_talkdetect" displayname="Playback with Talk Detection" remove_on_change="apps/app_talkdetect.o apps/app_talkdetect.so">
- </member>
- <member name="app_test" displayname="Interface Test Application" remove_on_change="apps/app_test.o apps/app_test.so">
-@@ -262,7 +264,6 @@
- </member>
- <member name="chan_zap" displayname="Zapata Telephony" remove_on_change="channels/chan_zap.o channels/chan_zap.so">
- 	<depend>res_smdi</depend>
--	<depend>zaptel_vldtmf</depend>
- 	<depend>zaptel</depend>
- 	<depend>tonezone</depend>
- 	<use>pri</use>
-@@ -616,9 +617,9 @@
- 		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
- 		</member>
- 		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
-+			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="CORE-SOUNDS-EN-GSM" displayname="English, GSM format" >
--			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
- 		</member>
-@@ -676,6 +677,7 @@
- 		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
- 		</member>
- 		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
-+			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
- 		</member>
-Index: sounds/sounds.xml
---- sounds/sounds.xml.orig	2008-03-06 05:46:17 +0100
-+++ sounds/sounds.xml	2008-03-24 20:45:38 +0100
-@@ -4,9 +4,9 @@
- 		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
- 		</member>
- 		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
-+			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="CORE-SOUNDS-EN-GSM" displayname="English, GSM format" >
--			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
- 		</member>
-@@ -64,6 +64,7 @@
- 		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
- 		</member>
- 		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
-+			<defaultenabled>yes</defaultenabled>
- 		</member>
- 		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
- 		</member>
 Index: apps/app_meetme.c
---- apps/app_meetme.c.orig	2008-03-18 16:58:50 +0100
-+++ apps/app_meetme.c	2008-03-25 21:41:52 +0100
+--- apps/app_meetme.c.orig	2008-04-13 16:38:35 +0200
++++ apps/app_meetme.c	2008-05-07 08:40:11 +0200
 @@ -159,6 +159,7 @@
  	CONFFLAG_KICK_CONTINUE = (1 << 28),
  	CONFFLAG_DURATION_STOP = (1 << 29),
@@ -409,19 +231,20 @@ Index: apps/app_meetme.c
  END_OPTIONS );
  
  static const char *app = "MeetMe";
-@@ -1695,6 +1698,11 @@
- 	ast_mutex_unlock(&conf->playlock);
- 
+@@ -1697,6 +1700,12 @@
  	if (!(confflags & CONFFLAG_QUIET) && ((confflags & CONFFLAG_INTROUSER) || (confflags & CONFFLAG_INTROUSERNOREVIEW))) {
-+	    if (   (confflags & CONFFLAG_USERNAME)
-+		&& !ast_strlen_zero(optargs[OPT_ARG_USERNAME]) 
-+		&& ast_fileexists(optargs[OPT_ARG_USERNAME], NULL, NULL))
-+		snprintf(user->namerecloc, sizeof(user->namerecloc), "%s", optargs[OPT_ARG_USERNAME]);
-+	    else {
- 		snprintf(user->namerecloc, sizeof(user->namerecloc),
- 			 "%s/meetme/meetme-username-%s-%d", ast_config_AST_SPOOL_DIR,
- 			 conf->confno, user->user_no);
-@@ -1704,6 +1712,7 @@
+ 		char destdir[PATH_MAX];
+ 
++ 	    if (   (confflags & CONFFLAG_USERNAME)
++ 		&& !ast_strlen_zero(optargs[OPT_ARG_USERNAME]) 
++ 		&& ast_fileexists(optargs[OPT_ARG_USERNAME], NULL, NULL))
++ 		snprintf(destdir, sizeof(destdir), "%s", optargs[OPT_ARG_USERNAME]);
++ 	    else {
++
+ 		snprintf(destdir, sizeof(destdir), "%s/meetme", ast_config_AST_SPOOL_DIR);
+ 
+ 		if (ast_mkdir(destdir, 0777) != 0) {
+@@ -1713,6 +1722,7 @@
  			res = ast_record_review(chan, "vm-rec-name", user->namerecloc, 10, "sln", &duration, NULL);
  		if (res == -1)
  			goto outrun;
@@ -429,3 +252,181 @@ Index: apps/app_meetme.c
  	}
  
  	ast_mutex_lock(&conf->playlock);
+Index: build_tools/make_defaults_h
+--- build_tools/make_defaults_h.orig	2008-01-24 23:58:10 +0100
++++ build_tools/make_defaults_h	2008-05-07 08:25:13 +0200
+@@ -17,7 +17,7 @@
+ #define DEFAULT_PID        "${INSTALL_PATH}${ASTVARRUNDIR}/asterisk.pid"
+ 
+ #define DEFAULT_VAR_DIR    "${INSTALL_PATH}${ASTVARLIBDIR}"
+-#define DEFAULT_DB         "${INSTALL_PATH}${ASTDBDIR}/astdb"
++#define DEFAULT_DB         "${INSTALL_PATH}${ASTDBDIR}/asterisk.db"
+ 
+ #define DEFAULT_DATA_DIR   "${INSTALL_PATH}${ASTDATADIR}"
+ #define DEFAULT_KEY_DIR    "${INSTALL_PATH}${ASTDATADIR}/keys"
+Index: cdr/cdr_custom.c
+--- cdr/cdr_custom.c.orig	2008-03-25 23:52:24 +0100
++++ cdr/cdr_custom.c	2008-05-07 08:25:13 +0200
+@@ -78,7 +78,7 @@
+ 					ast_log(LOG_WARNING, "Format string too long, will be truncated, at line %d\n", var->lineno);
+ 				ast_copy_string(format, var->value, sizeof(format) - 1);
+ 				strcat(format,"\n");
+-				snprintf(master, sizeof(master),"%s/%s/%s", ast_config_AST_LOG_DIR, name, var->name);
++				snprintf(master, sizeof(master),"%s/cdr/%s", ast_config_AST_LOG_DIR, var->name);
+ 				if (var->next) {
+ 					ast_log(LOG_NOTICE, "Sorry, only one mapping is supported at this time, mapping '%s' will be ignored at line %d.\n", var->next->name, var->next->lineno); 
+ 					break;
+Index: cdr/cdr_sqlite3_custom.c
+--- cdr/cdr_sqlite3_custom.c.orig	2008-03-18 16:58:50 +0100
++++ cdr/cdr_sqlite3_custom.c	2008-05-07 08:25:13 +0200
+@@ -317,7 +317,7 @@
+ 		return AST_MODULE_LOAD_DECLINE;
+ 
+ 	/* is the database there? */
+-	snprintf(filename, sizeof(filename), "%s/master.db", ast_config_AST_LOG_DIR);
++	snprintf(filename, sizeof(filename), "%s/cdr/master.db", ast_config_AST_LOG_DIR);
+ 	res = sqlite3_open(filename, &db);
+ 	if (res != SQLITE_OK) {
+ 		ast_log(LOG_ERROR, "Could not open database %s.\n", filename);
+Index: channels/console_video.h
+--- channels/console_video.h.orig	2008-01-09 19:03:40 +0100
++++ channels/console_video.h	2008-05-07 08:25:13 +0200
+@@ -28,10 +28,7 @@
+ 		"console {device}"
+ #else
+ 
+-#include <ffmpeg/avcodec.h>
+-#ifndef OLD_FFMPEG
+-#include <ffmpeg/swscale.h>     /* requires a recent ffmpeg */
+-#endif
++#include <libavcoded/avcodec.h>
+ 
+ #define CONSOLE_VIDEO_CMDS			\
+ 	"console {videodevice|videocodec"	\
+Index: configure
+--- configure.orig	2008-03-18 16:50:53 +0100
++++ configure	2008-05-07 08:25:13 +0200
+@@ -4026,12 +4026,6 @@
+ 	# note- does not work on FreeBSD
+ 
+ case "${host_os}" in
+-     freebsd*)
+-     ac_default_prefix=/usr/local
+-     CPPFLAGS=-I/usr/local/include
+-     LDFLAGS=-L/usr/local/lib
+-     ;;
+-
+      *)
+      ac_default_prefix=/usr
+      if test ${sysconfdir} = '${prefix}/etc'; then
+Index: include/asterisk/module.h
+--- include/asterisk/module.h.orig	2008-02-27 09:20:15 +0100
++++ include/asterisk/module.h	2008-05-07 08:25:13 +0200
+@@ -271,7 +271,7 @@
+ /* forward declare this pointer in modules, so that macro/function
+    calls that need it can get it, since it will actually be declared
+    and populated at the end of the module's source file... */
+-const static __attribute__((unused)) struct ast_module_info *ast_module_info;
++static const __attribute__((unused)) struct ast_module_info *ast_module_info;
+ 
+ #if !defined(EMBEDDED_MODULE)
+ #define __MODULE_INFO_SECTION
+Index: main/Makefile
+--- main/Makefile.orig	2008-04-04 02:54:22 +0200
++++ main/Makefile	2008-05-07 08:25:13 +0200
+@@ -82,10 +82,7 @@
+ endif
+ 
+ ifeq ($(OSARCH),FreeBSD)
+-  # -V is understood by BSD Make, not by GNU make.
+-  BSDVERSION=$(shell make -V OSVERSION -f /usr/share/mk/bsd.port.subdir.mk)
+-  AST_LIBS+=$(shell if test $(BSDVERSION) -lt 502102 ; then echo "-lc_r"; else echo "-pthread"; fi)
+-  AST_LIBS+=-lcrypto
++  AST_LIBS+=-lpthread -lcrypto
+ endif
+ 
+ ifneq ($(findstring $(OSARCH), mingw32 cygwin ),)
+Index: main/file.c
+--- main/file.c.orig	2008-04-10 19:27:35 +0200
++++ main/file.c	2008-05-07 08:25:13 +0200
+@@ -246,7 +246,7 @@
+ 	char *fn = NULL;
+ 
+ 	if (!strcmp(ext, "wav49"))
+-		ext = "WAV";
++		ext = "wav";
+ 
+ 	if (filename[0] == '/')
+ 		asprintf(&fn, "%s.%s", filename, ext);
+Index: main/tcptls.c
+--- main/tcptls.c.orig	2008-03-12 23:50:14 +0100
++++ main/tcptls.c	2008-05-07 08:25:13 +0200
+@@ -189,6 +189,7 @@
+ 	if (!ast_strlen_zero(cfg->cafile) || !ast_strlen_zero(cfg->capath)) {
+ 		if (SSL_CTX_load_verify_locations(cfg->ssl_ctx, S_OR(cfg->cafile, NULL), S_OR(cfg->capath,NULL)) == 0)
+ 			ast_verb(0, "SSL CA file(%s)/path(%s) error\n", cfg->cafile, cfg->capath);
++        SSL_CTX_set_client_CA_list(cfg->ssl_ctx, S_OR(cfg->cafile, NULL));
+ 	}
+ 
+ 	ast_verb(0, "SSL certificate ok\n");
+Index: menuselect-tree
+--- menuselect-tree.orig	2008-04-23 00:30:52 +0200
++++ menuselect-tree	2008-05-07 08:25:13 +0200
+@@ -134,6 +134,8 @@
+ </member>
+ <member name="app_system" displayname="Generic System() application" remove_on_change="apps/app_system.o apps/app_system.so">
+ </member>
++<member name="app_backticks" displayname="Generic Backticks() application" remove_on_change="apps/app_backticks.o apps/app_backticks.so">
++</member>
+ <member name="app_talkdetect" displayname="Playback with Talk Detection" remove_on_change="apps/app_talkdetect.o apps/app_talkdetect.so">
+ </member>
+ <member name="app_test" displayname="Interface Test Application" remove_on_change="apps/app_test.o apps/app_test.so">
+@@ -262,7 +264,6 @@
+ </member>
+ <member name="chan_zap" displayname="Zapata Telephony" remove_on_change="channels/chan_zap.o channels/chan_zap.so">
+ 	<depend>res_smdi</depend>
+-	<depend>zaptel_vldtmf</depend>
+ 	<depend>zaptel</depend>
+ 	<depend>tonezone</depend>
+ 	<use>pri</use>
+@@ -598,9 +599,9 @@
+ 		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
++			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-GSM" displayname="English, GSM format" >
+-			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
+ 		</member>
+@@ -658,6 +659,7 @@
+ 		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
+ 		</member>
+ 		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
++			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
+ 		</member>
+Index: sounds/sounds.xml
+--- sounds/sounds.xml.orig	2008-03-06 05:46:17 +0100
++++ sounds/sounds.xml	2008-05-07 08:25:13 +0200
+@@ -4,9 +4,9 @@
+ 		<member name="CORE-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-ALAW" displayname="English, a-Law format">
++			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-GSM" displayname="English, GSM format" >
+-			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="CORE-SOUNDS-EN-G729" displayname="English, G.729 format">
+ 		</member>
+@@ -64,6 +64,7 @@
+ 		<member name="EXTRA-SOUNDS-EN-ULAW" displayname="English, mu-Law format">
+ 		</member>
+ 		<member name="EXTRA-SOUNDS-EN-ALAW" displayname="English, a-Law format">
++			<defaultenabled>yes</defaultenabled>
+ 		</member>
+ 		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
+ 		</member>
