@@ -1,6 +1,6 @@
-Index: JavaScript-1.06/Makefile.PL
---- JavaScript-1.06/Makefile.PL.orig	2008-03-27 17:08:05 +0100
-+++ JavaScript-1.06/Makefile.PL	2008-04-03 09:36:31 +0200
+Index: JavaScript-1.07/Makefile.PL
+--- JavaScript-1.07/Makefile.PL.orig	2008-04-19 18:59:06 +0200
++++ JavaScript-1.07/Makefile.PL	2008-05-07 09:08:08 +0200
 @@ -92,7 +92,7 @@
  # Override with $ENV{JS_LIB} and $ENV{JS_INC}
  if (exists $ENV{JS_LIB}) {
@@ -45,14 +45,14 @@ Index: JavaScript-1.06/Makefile.PL
 +system($Config{cc}, @ccflags, (map { "-I$_" } @incs), "-o", $exe, "test_js.c", $libs, split(/\s+/, "-l${lib}"));
  if ($?) {
      print "Failed compiling test_js.c. ABORTING\n";
-     exit 1;
+     exit 0;
 @@ -174,11 +174,6 @@
  # Get js version and require 1.7 or later
  my ($engine, $version, $date) = split/\s+/, qx($exe);
  my ($v2) = $version =~ /^(\d+\.\d+)/;
 -if ($v2 < 1.7) {
 -    if (prompt("I require SpiderMonkey version 1.7 or later but found ${version}. Try anyways? [y/N]", "N") ne "y") {
--        exit 1;
+-        exit 0;
 -    }
 -}
  
@@ -60,7 +60,7 @@ Index: JavaScript-1.06/Makefile.PL
  unlink($exe);
 Index: JavaScript-SpiderMonkey-0.19/Makefile.PL
 --- JavaScript-SpiderMonkey-0.19/Makefile.PL.orig	2007-06-08 21:03:08 +0200
-+++ JavaScript-SpiderMonkey-0.19/Makefile.PL	2008-04-03 09:36:11 +0200
++++ JavaScript-SpiderMonkey-0.19/Makefile.PL	2008-05-07 09:06:01 +0200
 @@ -31,6 +31,7 @@
  );
  
@@ -79,7 +79,7 @@ Index: JavaScript-SpiderMonkey-0.19/Makefile.PL
      ($] >= 5.005 ?    ## Add these new keywords supported since 5.005
 Index: JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm
 --- JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm.orig	2007-09-05 14:00:17 +0200
-+++ JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm	2008-04-03 09:36:11 +0200
++++ JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm	2008-05-07 09:06:01 +0200
 @@ -75,7 +75,6 @@
  use strict;
  use warnings;
