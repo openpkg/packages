@@ -39,13 +39,14 @@ Index: git-1.5.5.1/Makefile
  	BUILTIN_OBJS += builtin-http-fetch.o
  	EXTLIBS += $(CURL_LIBCURL)
 Index: git-1.5.5.1/perl/Makefile.PL
---- git-1.5.5.1/perl/Makefile.PL.orig	2008-02-02 05:09:01 +0100
-+++ git-1.5.5.1/perl/Makefile.PL	2008-02-02 17:12:53 +0100
-@@ -26,5 +26,5 @@
+--- git-1.5.5.1/perl/Makefile.PL.orig	2008-04-21 00:17:13 +0200
++++ git-1.5.5.1/perl/Makefile.PL	2008-05-08 13:50:08 +0200
+@@ -26,5 +26,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
  	MAKEFILE	=> 'perl.mak',
 -	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/share/man/man3'
++	INSTALLDIRS	=> 'vendor',
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
 Index: stgit-0.14.2/setup.py

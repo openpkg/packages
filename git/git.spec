@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20080421
+Release:      20080508
 
 #   package options
 %option       with_cogito yes
