@@ -1,0 +1,15 @@
+Index: bin/named/unix/os.c
+--- bin/named/unix/os.c.orig	2006-02-04 00:51:38 +0100
++++ bin/named/unix/os.c	2008-05-02 17:25:33 +0200
+@@ -212,6 +212,11 @@
+ 	caps |= (1 << CAP_SETGID);
+ 
+ 	/*
++	 * Since we call chown, we need this.
++	 */
++	caps |= (1 << CAP_CHOWN);
++
++	/*
+ 	 * Without this, we run into problems reading a configuration file
+ 	 * owned by a non-root user and non-world-readable on startup.
+ 	 */

@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20080229
+Release:      20080508
 
 #   package options
 %option       with_dnssec    yes
@@ -50,6 +50,7 @@ Release:      20080229
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
 Source1:      bind.txt
 Source2:      rc.bind
+Patch0:       bind.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -98,6 +99,7 @@ Conflicts:    powerdns
 
 %prep
     %setup -q -n bind-%{V_dist}
+    %patch -p0
 
 %build
     #   configure program
@@ -199,7 +201,7 @@ Conflicts:    powerdns
         '%config %attr(640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/*.conf' \
         '%config %attr(775,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/named.db' \
         '%config %attr(644,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/bind/named.db/*' \
-        '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind'
+        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/bind'
 
 %files -f files
 
