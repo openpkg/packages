@@ -593,7 +593,7 @@ Index: roster_merge.cc
 ===================================================================
 Index: std_hooks.lua
 --- std_hooks.lua	9fd3160c435eff59acc8622875047304e3472b9c
-+++ std_hooks.lua	2f74359039d3ecc4b13d8b9cc9c561413323fb56
++++ std_hooks.lua	daa4c14ed6e56a68a145b8a0baf6e28ae5230940
 @@ -284,6 +284,15 @@ function edit_comment(basetext, user_log
     if user_log_message == "" or string.sub(user_log_message, -1) ~= "\n" then
        tmp:write("\n")
@@ -610,7 +610,7 @@ Index: std_hooks.lua
     tmp:write(basetext)
     io.close(tmp)
  
-@@ -1257,3 +1266,164 @@ end
+@@ -1257,3 +1266,201 @@ end
        return push_hook_functions(notifier)
     end
  end
@@ -771,6 +771,43 @@ Index: std_hooks.lua
 +        end
 +    end
 +    return
++end
++
++--  extra command: "mtn setup-local"
++register_command(
++    "setup-local", "BRANCH",
++    "Place local directory under local version control.",
++    "Creates a new _MTN/mtn.db database and places the local " ..
++    "directory tree under version control using this database.",
++    "command_setup_local"
++)   
++function command_setup_local(branch)
++    --  sanity check command line
++    if branch == nil then
++        io.stderr:write("mtn: setup-local: ERROR: no branch specified\n")
++        return
++    end
++
++    --  create new database 
++    execute("mtn", "--db=mtn.db", "db", "init")
++
++    --  place current directory under version control
++    execute("mtn", "--db=mtn.db", "setup", "-b", branch)
++
++    --  use alternative book-keeping directory name
++    execute("mv", "_MTN", ".mtn")
++
++    --  place database into book-keeping directory
++    execute("mv", "mtn.db", ".mtn/mtn.db")
++    local txt = read_contents_of_file(".mtn/options")
++    txt = string.gsub(txt, "database \"[^\"]*\"", "database \".mtn/mtn.db\"")
++    options = io.open(".mtn/options", "w")
++    options:write(txt)
++    io.close(options)
++
++    --  perform a simple operation so that Monotone
++    --  updates the book-keeping directory
++    execute("sh", "-c", "mtn stat >/dev/null 2>&1")
 +end
 +
 +--  #endif
