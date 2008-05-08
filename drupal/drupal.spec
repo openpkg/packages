@@ -132,7 +132,7 @@
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.1
-%define       V_module_schema              6.x-1.2
+%define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
 %define       V_module_sections            6.x-1.0
 %define       V_module_services            6.x-1.x-dev
@@ -208,7 +208,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080507
+Release:      20080508
 
 #   package options
 %option       with_mysql   yes
