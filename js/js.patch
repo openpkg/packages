@@ -104,3 +104,13 @@ Index: JavaScript-SpiderMonkey-0.19/SpiderMonkey.pm
  }
  
  1;
+Index: js-1.6.20070208/src/perlconnect/Makefile.PL.in
+--- js-1.6.20070208/src/perlconnect/Makefile.PL.in.orig	2006-07-24 21:53:02 +0200
++++ js-1.6.20070208/src/perlconnect/Makefile.PL.in	2008-05-08 13:58:18 +0200
+@@ -7,5 +7,6 @@
+ 	INC          => "-I..",
+ 	LIBS         => "-L../../.libs -ljs @LIBS@",
+ 	VERSION_FROM => 'JS.pm',
++	INSTALLDIRS  => 'vendor',
+ );
+ 

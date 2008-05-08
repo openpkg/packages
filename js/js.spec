@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20080507
+Release:      20080508
 
 #   package options
 %option       with_file        yes
