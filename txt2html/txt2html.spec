@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL/Artistic
-Version:      2.50
-Release:      20080101
+Version:      2.51
+Release:      20080508
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/txt2html/txt2html-%{version}.tar.gz
