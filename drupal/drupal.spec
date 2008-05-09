@@ -1566,6 +1566,7 @@ AutoReqProv:  no
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dcron/crontabs/drupal' \
 %endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal' \
+        '%attr(555,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal/sites/default' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/drupal'
 
 %files -f files
