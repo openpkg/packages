@@ -1561,6 +1561,8 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/drupal' \
 %if "%{with_dcron}" == "yes"
+        '%not %dir %{l_prefix}/etc/dcron' \
+        '%not %dir %{l_prefix}/etc/dcron/crontabs' \
         '%attr(-,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dcron/crontabs/drupal' \
 %endif
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/share/drupal' \
