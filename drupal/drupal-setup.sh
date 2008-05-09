@@ -158,15 +158,15 @@ case "$cmd" in
         #   restore database content from dumpfile (compressed plain SQL format)
         if [ ".$db_type" = .mysql ]; then
             @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
-            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_name"
+            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_name" >/dev/null
         elif [ ".$db_type" = .pgsql ]; then
             @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
-            PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_name" -f-
+            PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_name" -f- >/dev/null
         fi
 
         #   optionally restart Drupal
         if [ ".$drupal_active" = .yes ]; then
-            @l_prefix@/bin/openpkg rc drupal start
+            @l_prefix@/bin/openpkg rc drupal start >/dev/null 2>&1 || true
         fi
         ;;
 esac
