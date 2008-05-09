@@ -208,7 +208,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080508
+Release:      20080509
 
 #   package options
 %option       with_mysql   yes
@@ -1488,6 +1488,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/files \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/drupal/dump \
         $RPM_BUILD_ROOT%{l_prefix}/var/drupal/db
 
     #   avoid copying unnecessary text files
@@ -1630,6 +1631,7 @@ AutoReqProv:  no
         rm -f $RPM_INSTALL_PREFIX/var/drupal/files/* >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/drupal/log/*   >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/drupal/run/*   >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/drupal/dump/*  >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/drupal/db/*    >/dev/null 2>&1 || true
     fi
     exit 0

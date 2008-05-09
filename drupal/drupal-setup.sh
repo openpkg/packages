@@ -4,15 +4,19 @@
 ##
 
 #   command line argument sanity check
+prg="$0"
 if [ $# -eq 0 ]; then
-    echo "$0:ERROR: invalid command line" 1>&2
-    echo "$0:USAGE: $0 install [<database-directory>]" 1>&2
-    echo "$0:USAGE: $0 uninstall" 1>&2
+    echo "$prg:ERROR: invalid command line" 1>&2
+    echo "$prg:USAGE: $prg install [<database-directory>]" 1>&2
+    echo "$prg:USAGE: $prg uninstall" 1>&2
+    echo "$prg:USAGE: $prg backup [<dump-file>]" 1>&2
+    echo "$prg:USAGE: $prg restore [<dump-file>|<dump-number>]" 1>&2
     exit 1
 fi
 
 #   database configuration
 db_dir="@l_prefix@/var/drupal/db"
+db_dump="@l_prefix@/var/drupal/dump"
 db_type="@l_dbtype@"
 db_name="drupal"
 db_user="drupal"
@@ -75,6 +79,53 @@ case "$cmd" in
 
         #   remove the generated configuration
         rm -f @l_prefix@/share/drupal/sites/default/settings.php
+        ;;
+    backup )
+        #   backup the database
+        if [ $# -gt 0 ]; then
+            dumpfile="$1"
+        else
+            rm -f $db_dump/drupal-dump-9.sql.gz >/dev/null 2>&1 || true
+            i=8
+            while [ $i -ge 0 ]; do
+                if [ -f $db_dump/drupal-dump-$i.sql.bz2 ]; then
+                    mv $db_dump/drupal-dump-$i.sql.bz2 $db_dump/drupal-dump-`expr $i + 1`.sql.bz2
+                fi
+                i=`expr $i - 1`
+            done
+            dumpfile="$db_dump/drupal-dump-0.sql.bz2"
+        fi
+        if [ ".$db_type" = .mysql ]; then
+            @l_prefix@/bin/mysqldump --user="$db_suser" --password="$db_spass" "$db_name" | \
+            @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
+        elif [ ".$db_type" = .pgsql ]; then
+            PGPASSWORD="$db_spass" @l_prefix@/bin/pq_dump -U "$db_suser" "$db_sname" -f- | \
+            @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
+        fi
+        ;;
+    restore )
+        #   restore the database
+        if [ $# -gt 0 ]; then
+            dumpfile="$1"
+        else
+            dumpfile="0"
+        fi
+        case "$dumpfile" in
+            [0-9] ) dumpfile="$db_dump/drupal-dump-$dumpfile.sql.bz2" ;;
+        esac
+        if [ ! -f $dumpfile ]; then
+            echo "drupal-setup:restore:ERROR: no dump such dump file: $dumpfile" 1>&2
+            exit 1
+        fi
+        $prg uninstall || exit $?
+        $prg install   || exit $?
+        if [ ".$db_type" = .mysql ]; then
+            @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
+            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_sname" 
+        elif [ ".$db_type" = .pgsql ]; then
+            @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
+            PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_sname" -f-
+        fi
         ;;
 esac
 
