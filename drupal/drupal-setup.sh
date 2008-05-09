@@ -123,6 +123,8 @@ case "$cmd" in
             PGPASSWORD="$db_spass" @l_prefix@/bin/pg_dump -U "$db_suser" -S "$db_suser" "$db_name" | \
             @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
         fi
+        chown @l_rusr@:@l_rgrp@ $dumpfile >/dev/null 2>&1 || true
+        chmod 640 $dumpfile >/dev/null 2>&1 || true
         ;;
 
     restore )
