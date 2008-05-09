@@ -61,7 +61,7 @@ case "$cmd" in
             ) | PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_sname" -f-
         fi
 
-        #   activate configuration directory 
+        #   activate configuration directory
         #   (is automatically deactivated by installer afterwards)
         if [ ".$DRUPAL_SETUP_RESTORE" = . ]; then
             chmod 777 @l_prefix@/share/drupal/sites/default
@@ -127,7 +127,7 @@ case "$cmd" in
         $prg install   || exit $?
         if [ ".$db_type" = .mysql ]; then
             @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
-            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_sname" 
+            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_sname"
         elif [ ".$db_type" = .pgsql ]; then
             @l_prefix@/lib/openpkg/bzip2 -d -c $dumpfile | \
             PGPASSWORD="$db_spass" @l_prefix@/bin/psql -q -U "$db_suser" -d "$db_sname" -f-
