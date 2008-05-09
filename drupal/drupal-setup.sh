@@ -114,7 +114,7 @@ case "$cmd" in
             [0-9] ) dumpfile="$db_dump/drupal-dump-$dumpfile.sql.bz2" ;;
         esac
         if [ ! -f $dumpfile ]; then
-            echo "drupal-setup:restore:ERROR: no dump such dump file: $dumpfile" 1>&2
+            echo "drupal-setup:restore:ERROR: no such dump file: $dumpfile" 1>&2
             exit 1
         fi
         $prg uninstall || exit $?
