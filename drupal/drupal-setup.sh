@@ -63,7 +63,9 @@ case "$cmd" in
 
         #   activate configuration directory 
         #   (is automatically deactivated by installer afterwards)
-        chmod 777 @l_prefix@/share/drupal/sites/default
+        if [ ".$DRUPAL_SETUP_RESTORE" = . ]; then
+            chmod 777 @l_prefix@/share/drupal/sites/default
+        fi
         ;;
     uninstall )
         #   remove the database
@@ -78,7 +80,9 @@ case "$cmd" in
         fi
 
         #   remove the generated configuration
-        rm -f @l_prefix@/share/drupal/sites/default/settings.php
+        if [ ".$DRUPAL_SETUP_RESTORE" = . ]; then
+            rm -f @l_prefix@/share/drupal/sites/default/settings.php
+        fi
         ;;
     backup )
         #   backup the database
@@ -117,6 +121,8 @@ case "$cmd" in
             echo "drupal-setup:restore:ERROR: no such dump file: $dumpfile" 1>&2
             exit 1
         fi
+        DRUPAL_SETUP_RESTORE=1
+        export DRUPAL_SETUP_RESTORE
         $prg uninstall || exit $?
         $prg install   || exit $?
         if [ ".$db_type" = .mysql ]; then
