@@ -110,9 +110,9 @@ Index: ctalk-0.0.50/src/Makefile.in
  LIBTOOL = @LIBTOOL@
  LIB_MAJOR_VERSION = @LIB_MAJOR_VERSION@
  LIB_MINOR_VERSION = @LIB_MINOR_VERSION@
-Index: ctpp-1.0.31/ctpp/Makefile.in
---- ctpp-1.0.31/ctpp/Makefile.in.orig	2008-04-27 06:26:34 +0200
-+++ ctpp-1.0.31/ctpp/Makefile.in	2008-04-28 08:14:42 +0200
+Index: ctpp-1.0.32/ctpp/Makefile.in
+--- ctpp-1.0.32/ctpp/Makefile.in.orig	2008-04-27 06:26:34 +0200
++++ ctpp-1.0.32/ctpp/Makefile.in	2008-04-28 08:14:42 +0200
 @@ -120,7 +120,7 @@
  LD = @LD@
  LDFLAGS = @LDFLAGS@
@@ -122,9 +122,9 @@ Index: ctpp-1.0.31/ctpp/Makefile.in
  LIBTOOL = @LIBTOOL@
  LIB_MAJOR_VERSION = @LIB_MAJOR_VERSION@
  LIB_MINOR_VERSION = @LIB_MINOR_VERSION@
-Index: ctpp-1.0.31/ctpp/builtins.c
---- ctpp-1.0.31/ctpp/builtins.c.orig	2008-03-25 21:32:00 +0100
-+++ ctpp-1.0.31/ctpp/builtins.c	2008-04-28 08:14:42 +0200
+Index: ctpp-1.0.32/ctpp/builtins.c
+--- ctpp-1.0.32/ctpp/builtins.c.orig	2008-03-25 21:32:00 +0100
++++ ctpp-1.0.32/ctpp/builtins.c	2008-04-28 08:14:42 +0200
 @@ -102,11 +102,12 @@
     *  config file included above.  See the comments in 
     *  config/linux-gnu-x86.c
@@ -151,9 +151,9 @@ Index: ctpp-1.0.31/ctpp/builtins.c
 +#endif
    return FALSE;
  }
-Index: ctpp-1.0.31/ctpp/ccompat.c
---- ctpp-1.0.31/ctpp/ccompat.c.orig	2008-03-26 08:53:09 +0100
-+++ ctpp-1.0.31/ctpp/ccompat.c	2008-04-28 08:14:42 +0200
+Index: ctpp-1.0.32/ctpp/ccompat.c
+--- ctpp-1.0.32/ctpp/ccompat.c.orig	2008-03-26 08:53:09 +0100
++++ ctpp-1.0.32/ctpp/ccompat.c	2008-04-28 08:14:42 +0200
 @@ -55,8 +55,10 @@
  
  char cpp_subdir[FILENAME_MAX];
@@ -174,9 +174,9 @@ Index: ctpp-1.0.31/ctpp/ccompat.c
  
    strcpy (cc_path, which ("cc"));
    cc_include_paths[1] = strdup ("/usr/include");
-Index: ctpp-1.0.31/ctpp/i_opt.c
---- ctpp-1.0.31/ctpp/i_opt.c.orig	2008-04-26 08:20:51 +0200
-+++ ctpp-1.0.31/ctpp/i_opt.c	2008-04-28 08:14:42 +0200
+Index: ctpp-1.0.32/ctpp/i_opt.c
+--- ctpp-1.0.32/ctpp/i_opt.c.orig	2008-04-26 08:20:51 +0200
++++ ctpp-1.0.32/ctpp/i_opt.c	2008-04-28 08:14:42 +0200
 @@ -30,6 +30,8 @@
  #include <stdlib.h>
  #include <string.h>
@@ -186,9 +186,9 @@ Index: ctpp-1.0.31/ctpp/i_opt.c
  #include "ctpp.h"
  
  extern char source_file[FILENAME_MAX];  /* Declared in rtinfo.c. */
-Index: ctpp-1.0.31/libctpp/lex.c
---- ctpp-1.0.31/libctpp/lex.c.orig	2008-01-01 16:05:53 +0100
-+++ ctpp-1.0.31/libctpp/lex.c	2008-04-28 08:14:42 +0200
+Index: ctpp-1.0.32/libctpp/lex.c
+--- ctpp-1.0.32/libctpp/lex.c.orig	2008-01-01 16:05:53 +0100
++++ ctpp-1.0.32/libctpp/lex.c	2008-04-28 08:14:42 +0200
 @@ -26,6 +26,8 @@
  #include <string.h>
  #include <ctype.h>
