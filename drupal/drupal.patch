@@ -330,7 +330,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.7 2008/05/03 08:46:37 rse Exp $ */
++/* $Id: drupal.patch,v 1.8 2008/05/09 12:12:24 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -407,4 +407,21 @@ Index: modules/system/system.install
          'description' => $t('Update notifications are not enabled. It is <strong>highly recommended</strong> that you enable the update status module from the <a href="@module">module administration page</a> in order to stay up-to-date on new releases. For more information please read the <a href="@update">Update status handbook page</a>.', array('@update' => 'http://drupal.org/handbook/modules/update', '@module' => url('admin/build/modules'))),
        );
      }
+
+-----------------------------------------------------------------------------
+
+Disable "Update notifications" check by default during installation.
+
+Index: install.php
+--- install.php.orig	2008-02-08 23:00:45 +0100
++++ install.php	2008-05-09 13:18:09 +0200
+@@ -1069,7 +1069,7 @@
+     '#type' => 'checkboxes',
+     '#title' => st('Update notifications'),
+     '#options' => array(1 => st('Check for updates automatically')),
+-    '#default_value' => array(1),
++    '#default_value' => array(),
+     '#description' => st('With this option enabled, Drupal will notify you when new releases are available. This will significantly enhance your site\'s security and is <strong>highly recommended</strong>. This requires your site to periodically send anonymous information on its installed components to <a href="@drupal">drupal.org</a>. For more information please see the <a href="@update">update notification information</a>.', array('@drupal' => 'http://drupal.org', '@update' => 'http://drupal.org/handbook/modules/update')),
+     '#weight' => 15,
+   );
 
