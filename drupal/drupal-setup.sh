@@ -145,7 +145,7 @@ case "$cmd" in
         fi
 
         #   optionally stop Drupal
-        eval `@l_prefix@/bin/openpkg rc drupal status >/dev/null 2>&1 || true`
+        eval `@l_prefix@/bin/openpkg rc drupal status 2>/dev/null || true`
         if [ ".$drupal_active" = .yes ]; then
             @l_prefix@/bin/openpkg rc drupal stop >/dev/null 2>&1 || true
         fi
