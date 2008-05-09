@@ -103,7 +103,7 @@ case "$cmd" in
             @l_prefix@/bin/mysqldump --user="$db_suser" --password="$db_spass" "$db_name" | \
             @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
         elif [ ".$db_type" = .pgsql ]; then
-            PGPASSWORD="$db_spass" @l_prefix@/bin/pg_dump -U "$db_suser" "$db_sname" -f- | \
+            PGPASSWORD="$db_spass" @l_prefix@/bin/pg_dump -U "$db_suser" -S "$db_suser" "$db_name" | \
             @l_prefix@/lib/openpkg/bzip2 -9 >$dumpfile
         fi
         ;;
