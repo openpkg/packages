@@ -152,7 +152,7 @@
 %define       V_module_taxonomy_browser    6.x-1.1
 %define       V_module_taxonomy_delegate   6.x-1.1
 %define       V_module_taxonomy_manager    6.x-1.x-dev
-%define       V_module_taxonomy_vtn        6.x-1.0-beta4
+%define       V_module_taxonomy_vtn        6.x-1.0-beta5
 %define       V_module_teleport            6.x-1.0-beta1
 %define       V_module_textsize            6.x-1.x-dev
 %define       V_module_texy                6.x-1.0-beta1
@@ -184,7 +184,7 @@
 %define       V_theme_barron               6.x-1.x-dev
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
-%define       V_theme_framework            6.x-1.6
+%define       V_theme_framework            6.x-1.7
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
@@ -208,7 +208,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080509
+Release:      20080510
 
 #   package options
 %option       with_mysql   yes
