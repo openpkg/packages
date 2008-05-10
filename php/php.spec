@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20080503
+Release:      20080510
 
 #   package options
 %option       with_suhosin              no
@@ -112,6 +112,14 @@ Release:      20080503
 %if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_pecl_memcache}" == "yes"
 %undefine     with_zlib
 %define       with_zlib          yes
+%endif
+%if "%{with_xslt}" == "yes"
+%undefine     with_dom
+%define       with_dom           yes
+%endif
+%if "%{with_dom}" == "yes"
+%undefine     with_xml
+%define       with_xml           yes
 %endif
 %if "%{with_pgsql}" == "yes"
 %undefine     with_ssl
@@ -484,7 +492,6 @@ AutoReqProv:  no
 %endif
 %if "%{with_dom}" == "yes"
         --enable-dom \
-        --with-libxml-dir=%{l_prefix} \
 %else
         --disable-dom \
 %endif
