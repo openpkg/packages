@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.12.3.2
+Version:      2.12.3.3
 Release:      20080510
 
 #   list of sources
