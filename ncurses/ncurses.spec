@@ -55,7 +55,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20080504
+Release:      20080510
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -141,6 +141,9 @@ AutoReqProv:  no
     %patch -p0 -P 100
 
 %build
+    %{l_shtool} subst \
+        -e 's;SRC_SUBDIRS test;SRC_SUBDIRS;' \
+        configure
     CC="%{l_cc}" \
     CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags}" \
