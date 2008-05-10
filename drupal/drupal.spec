@@ -171,6 +171,7 @@
 %define       V_module_votingapi           6.x-2.0-beta3
 %define       V_module_weather             6.x-2.1
 %define       V_module_wishlist            6.x-2.2
+%define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1
@@ -373,13 +374,14 @@ Source143:    http://ftp.drupal.org/files/projects/virtual_site-%{V_module_virtu
 Source144:    http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
 Source145:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.tar.gz
 Source146:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
-Source147:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
-Source148:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
-Source149:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
-Source150:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
-Source151:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
-Source152:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
-Source153:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
+Source147:    http://ftp.drupal.org/files/projects/xmlcontent-%{V_module_xmlcontent}.tar.gz
+Source148:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source149:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source150:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
+Source151:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
+Source152:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
+Source153:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
+Source154:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
 Source200:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source201:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source202:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -1173,6 +1175,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = wishlist-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_xmlcontent = {
+        version   = %{V_module_xmlcontent}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = xmlcontent-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_xmlsitemap = {
         version   = %{V_module_xmlsitemap}
         url       = http://ftp.drupal.org/files/projects/
@@ -1444,6 +1451,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE151}
       %{l_tar} xfz %{SOURCE152}
       %{l_tar} xfz %{SOURCE153}
+      %{l_tar} xfz %{SOURCE154}
     ) || exit $?
 
     #   install additional themes
