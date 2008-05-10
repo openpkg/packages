@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      1.1.23
-Release:      20080409
+Release:      20080510
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
@@ -40,8 +40,10 @@ Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml >= 2.6.32, make
-PreReq:       OpenPKG, openpkg >= 20040130, libxml >= 2.6.32
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libxml >= 2.6.32
+PreReq:       libxml >= 2.6.32
 AutoReq:      no
 AutoReqProv:  no
 
@@ -75,9 +77,10 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-libxml-prefix=%{l_prefix} \
-        --disable-shared \
+        --without-crypto \
         --without-debug \
-        --without-python
+        --without-python \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
