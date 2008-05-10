@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080423
+Release:      20080510
 
 #   package options
 %option       with_libxml            no
@@ -583,7 +583,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
+    ( # FIXME: upstream tarball in version 2.08 contains broken GID
     %setup -q -T -D -a 23
+    ) || true
     %setup -q -T -D -a 24
     %setup -q -T -D -a 25
     %setup -q -T -D -a 26
