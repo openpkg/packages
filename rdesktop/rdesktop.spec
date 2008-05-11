@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.5.0
-Release:      20080101
+Version:      1.6.0
+Release:      20080511
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
-Patch0:       rdesktop.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
