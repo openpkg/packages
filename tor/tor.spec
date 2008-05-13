@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.0.25-rc
-%define       V_opkg  0.2.0.25
+%define       V_dist  0.2.0.26-rc
+%define       V_opkg  0.2.0.26
 
 #   package information
 Name:         tor
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20080424
+Release:      20080513
 
 #   list of sources
 Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz
@@ -78,10 +78,15 @@ AutoReqProv:  no
     %setup -q -n tor-%{V_dist}
 
 %build
+    libs=""
+    case "%{l_platform -t}" in
+        *-linux* ) libs="$libs -lrt" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
