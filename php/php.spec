@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20080511
+Release:      20080514
 
 #   package options
 %option       with_suhosin              no
@@ -81,6 +81,7 @@ Release:      20080511
 %option       with_simplexml            no
 %option       with_snmp                 no
 %option       with_sqlite               no
+%option       with_spl                  no
 %option       with_ssl                  no
 %option       with_tidy                 no
 %option       with_versioning           no
@@ -550,6 +551,11 @@ AutoReqProv:  no
 %endif
 %if "%{with_iconv}" == "yes"
         --with-iconv=%{l_prefix} \
+%endif
+%if "%{with_spl}" == "yes"
+        --enable-spl \
+%else
+        --disable-spl \
 %endif
 %if "%{with_tidy}" == "yes"
         --with-tidy=%{l_prefix} \
