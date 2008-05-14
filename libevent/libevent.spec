@@ -22,8 +22,7 @@
 ##
 
 #   package version
-%define       V_openpkg      1.4.3
-%define       V_libevent     1.4.3-stable
+%define       V_libevent     1.4.4
 %define       V_libeventxx   1.0
 
 #   package information
@@ -36,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      BSD
-Version:      %{V_openpkg}
-Release:      20080419
+Version:      %{V_libevent}
+Release:      20080514
 
 #   list of sources
-Source0:      http://monkey.org/~provos/libevent-%{V_libevent}.tar.gz
+Source0:      http://monkey.org/~provos/libevent-%{V_libevent}-stable.tar.gz
 Source1:      http://www.llucax.com.ar/~luca/eventxx/releases/eventxx-%{V_libeventxx}.tar.gz
 Patch0:       libevent.patch
 
@@ -61,7 +60,7 @@ AutoReqProv:  no
     prog libevent = {
         version   = %{V_libevent}
         url       = http://monkey.org/~provos/libevent/
-        regex     = libevent-(\d+(\.\d+)+[a-z]?)\.tar\.gz
+        regex     = libevent-(\d+(\.\d+)+)-stable\.tar\.gz
     }
     prog libevent:libeventxx = {
         version   = %{V_libeventxx}
@@ -70,8 +69,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n libevent-%{V_libevent}
-    %setup -q -n libevent-%{V_libevent} -T -D -a 1
+    %setup -q -n libevent-%{V_libevent}-stable
+    %setup -q -n libevent-%{V_libevent}-stable -T -D -a 1
     %patch -p0
 
 %build
