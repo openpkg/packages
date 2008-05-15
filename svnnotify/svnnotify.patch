@@ -1,6 +1,6 @@
-Index: SVN-Notify-2.73/lib/SVN/Notify.pm
---- SVN-Notify-2.73/lib/SVN/Notify.pm.orig	2008-02-29 18:03:27 +0100
-+++ SVN-Notify-2.73/lib/SVN/Notify.pm	2008-03-03 07:42:18 +0100
+Index: SVN-Notify-2.74/lib/SVN/Notify.pm
+--- SVN-Notify-2.74/lib/SVN/Notify.pm.orig	2008-02-29 18:03:27 +0100
++++ SVN-Notify-2.74/lib/SVN/Notify.pm	2008-03-03 07:42:18 +0100
 @@ -938,7 +938,7 @@
    my $exe = SVN::Notify->find_exe($exe_name);
  
