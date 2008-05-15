@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      1.1
-Release:      20080125
+Release:      20080515
 
 #   package options
 %option       with_fsl     yes
@@ -114,7 +114,7 @@ Conflicts:    kerberos
     ( echo "ac_cv_prog_COMPILE_ET="
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
