@@ -1,4 +1,4 @@
-#Index: configure.in
+Index: configure.in
 --- configure.in.orig	2008-03-09 11:45:25.000000000 +0100
 +++ configure.in	2008-03-11 12:46:18.000000000 +0100
 @@ -1529,14 +1529,14 @@
@@ -175,7 +175,7 @@ Index: dovecot-example.conf
    #   mail_executable = /usr/libexec/dovecot/gdbhelper /usr/libexec/dovecot/imap
    #
 -  #mail_executable = /usr/libexec/dovecot/imap
-+  #mail_executable = @l_prefix@/libexec/dovecot/imap-login
++  #mail_executable = @l_prefix@/libexec/dovecot/imap
  
    # Maximum IMAP command line length in bytes. Some clients generate very long
    # command lines with huge mailboxes, so you may need to raise this if you get
