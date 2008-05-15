@@ -69,5 +69,3 @@ Index: sqlite3.pc.in
 -Libs.private: @LIBS@
 +Libs: -L${libdir} -lsqlite3 @LIBS@
  Cflags: -I${includedir}
-Index: test/sqllimits1
-sed: -e expression #1, char 30: unknown option to `s'
