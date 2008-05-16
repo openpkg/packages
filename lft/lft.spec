@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      Open Source
-Version:      3.0
-Release:      20080101
+Version:      3.1
+Release:      20080516
 
 #   list of sources
 Source0:      http://pwhois.org/dl/index.who?file=lft-%{version}.tar.gz
@@ -76,6 +76,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-pcap=%{l_prefix}
     %{l_make} %{l_mflags -O}
 
