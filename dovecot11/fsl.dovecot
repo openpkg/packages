@@ -1,0 +1,28 @@
+##
+##  fsl.dovecot -- OSSP fsl configuration
+##
+
+ident (dovecot.*)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dovecot/log/dovecot.log",
+            perm=0600
+        )
+    }
+};
+
+ident (deliver(.*))/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/dovecot/log/deliver.log",
+            perm=0600
+        )
+    }
+};
+
