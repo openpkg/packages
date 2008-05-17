@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.28a
-Release:      20080309
+Release:      20080517
 
 #   package options
 %option       with_pam   no
@@ -163,6 +163,7 @@ AutoReqProv:  no
 %endif
         --with-vfs \
         --disable-pie \
+        --disable-cups \
         $options
     %{l_make} %{l_mflags}
 
