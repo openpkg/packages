@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Debugging
 License:      BSD
 Version:      4.80
-Release:      20080513
+Release:      20080518
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
@@ -67,8 +67,9 @@ AutoReqProv:  no
     cd lsof_%{version}_src
     export PATH="/bin:/usr/bin:$PATH"
     export LSOF_CC="%{l_cc}"
+    export LSOF_MAKE="%{l_make} %{l_mflags}"
     case "%{l_platform -t}" in
-        *-freebsd* ) platform="freebsd"; LSOF_CC="/usr/bin/cc" ;;
+        *-freebsd* ) platform="freebsd"; LSOF_CC="/usr/bin/cc"; LSOF_MAKE="/usr/bin/make" ;;
         *-linux*   ) platform="linux"   ;;
         *-sunos*   ) platform="solaris" ;;
         *-netbsd*  ) platform="netbsd"  ;;
@@ -77,7 +78,7 @@ AutoReqProv:  no
         * ) echo "Platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     ./Configure -n $platform
-    %{l_make} %{l_mflags}
+    eval $LSOF_MAKE
 
 %install
     rm -rf $RPM_BUILD_ROOT
