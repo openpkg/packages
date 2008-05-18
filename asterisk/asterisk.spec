@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg                  1.6.0b8
-%define       V_asterisk              1.6.0-beta8
+%define       V_opkg                  1.6.0b9
+%define       V_asterisk              1.6.0-beta9
 %define       V_asterisk_addons       1.6.0-beta3
 %define       V_asterisk_sounds_core  1.4.12
 %define       V_asterisk_sounds_extra 1.4.7
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080507
+Release:      20080518
 
 #   package options
 %option       with_zaptel  no
