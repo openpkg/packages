@@ -24,7 +24,7 @@
 #   package version
 %define       V_svn_notify        2.74
 %define       V_svn_notify_config 0.0911
-%define       V_svn_notify_mirror 0.037
+%define       V_svn_notify_mirror 0.038
 
 #   package information
 Name:         svnnotify
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20080515
+Release:      20080518
 
 #   package options
 %option       with_config  yes
