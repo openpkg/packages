@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.9.5.2
-Release:      20080101
+Version:      0.9.5.3
+Release:      20080518
 
 #   package options
 %option       with_apache  yes
@@ -66,9 +66,9 @@ AutoReqProv:  no
 %track
     prog php-eaccelerator = {
         version   = %{version}
-        url       = http://bart.eaccelerator.net/source/
+        url       = http://eaccelerator.net/source/
         regex     = (\d+(\.\d+)+)/
-        url       = http://bart.eaccelerator.net/source/__NEWVER__/
+        url       = http://eaccelerator.net/source/__NEWVER__/
         regex     = eaccelerator-(\d+(\.\d+)+)\.tar\.bz2
     }
 
