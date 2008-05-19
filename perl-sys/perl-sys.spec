@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                5.10.0
-%define       V_unix_syslog         1.0
+%define       V_unix_syslog         1.1
 %define       V_archive_tar         1.38
 %define       V_archive_zip         1.23
 %define       V_archive_cpio        0.07
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080422
+Release:      20080519
 
 #   package options
 %option       with_pam   no
