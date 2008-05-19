@@ -24,7 +24,7 @@
 #   package version
 %define       V_liberation 3
 %define       V_vera       1.10
-%define       V_dejavu     2.24
+%define       V_dejavu     2.25
 %define       V_cardo      98
 %define       V_gentium    102_W
 %define       V_lido       20050821
@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080310
+Release:      20080519
 
 #   list of sources
 Source0:      http://www.redhat.com/f/fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
