@@ -24,7 +24,7 @@
 #   package information
 Name:         unhash
 Summary:      MD5/SHA1 Brute-Force Cracking Utility
-URL:          http://www.unhash.org/
+URL:          http://www.geocities.com/dxp2532/
 Vendor:       DXP
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
