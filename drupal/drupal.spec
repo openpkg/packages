@@ -195,7 +195,7 @@
 %define       V_theme_zen                  6.x-1.0-beta1
 
 #   package versions (auxilliary libraries)
-%define       V_aux_jquery                 1.2.4
+%define       V_aux_jquery                 1.2.5
 %define       V_aux_fckeditor              2.5.1
 %define       V_aux_geshi                  1.0.7.20
 %define       V_aux_simplepie              1.1
@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080519
+Release:      20080521
 
 #   package options
 %option       with_mysql   yes
