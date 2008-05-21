@@ -11,6 +11,18 @@ Index: config.h.in
  
  /* Name of package */
  #undef PACKAGE
+Index: runtime/Makefile.in
+--- runtime/Makefile.in.orig	2008-05-21 12:31:41 +0200
++++ runtime/Makefile.in	2008-05-21 20:26:02 +0200
+@@ -361,7 +361,7 @@
+ 
+ librsyslog_la_CPPFLAGS = -D_PATH_MODDIR=\"$(pkglibdir)/\" -I$(top_srcdir) $(pthreads_cflags)
+ #librsyslog_la_LDFLAGS = -module -avoid-version
+-librsyslog_la_LIBADD = -ldl -lrt
++librsyslog_la_LIBADD =
+ @ENABLE_REGEXP_TRUE@lmregexp_la_SOURCES = regexp.c regexp.h
+ @ENABLE_REGEXP_TRUE@lmregexp_la_CPPFLAGS = $(pthreads_cflags) $(rsrt_cflags)
+ @ENABLE_REGEXP_TRUE@lmregexp_la_LDFLAGS = -module -avoid-version
 Index: tools/syslogd.c
 --- tools/syslogd.c.orig	2008-04-15 14:24:00 +0200
 +++ tools/syslogd.c	2008-04-15 21:07:54 +0200
