@@ -24,15 +24,15 @@
 #   package information
 Name:         offlineimap
 Summary:      Offline IMAP Client
-URL:          http://software.complete.org/offlineimap
+URL:          http://software.complete.org/software/projects/show/offlineimap
 Vendor:       John Goerzen
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      5.99.15
-Release:      20080512
+Version:      6.0.0
+Release:      20080521
 
 #   list of sources
 Source0:      http://software.complete.org/offlineimap/static/download_area/%{version}/offlineimap_%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog offlineimap = {
         version   = %{version}
-        url       = http://software.complete.org/offlineimap/downloads
+        url       = http://software.complete.org/software/projects/list_files/offlineimap
         regex     = offlineimap_(__VER__)\.tar\.gz
     }
 
