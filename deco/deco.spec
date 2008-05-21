@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      1.0
-Release:      20080515
+Version:      1.0.0.1
+Release:      20080521
 
 #   list of sources
 Source0:      http://hartlich.com/deco/download/deco-%{version}.tar.gz
