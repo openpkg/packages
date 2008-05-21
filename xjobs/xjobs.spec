@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20080322
-Release:      20080323
+Version:      20080520
+Release:      20080521
 
 #   list of sources
 Source0:      http://www.maier-komor.de/xjobs/xjobs-%{version}.tgz
@@ -74,16 +74,16 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        LEX="flex"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-        MKDIR="%{l_shtool} mkdir -p"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

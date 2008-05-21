@@ -1,20 +1,25 @@
-Index: Makefile
---- Makefile.orig	2008-02-13 15:51:44 +0100
-+++ Makefile	2008-02-14 09:20:29 +0100
-@@ -25,8 +25,8 @@
- CC		= cc
- CFLAGS		= -O $(LFS_CFLAGS) $(HAVESPAWN)
- #CFLAGS		= -g $(LFS_CFLAGS) #$(HAVESPAWN) -DDEBUGLEX
--LDFLAGS		= -lm $(LFS_LDFLAGS) 
--LIBS		= $($(OS)-LIBS) $(LFS_LIBS)
-+LDFLAGS		= $(LFS_LDFLAGS) 
-+LIBS		= $($(OS)-LIBS) $(LFS_LIBS) -lm
- RM		= rm -f
- MKDIR		= mkdir -p
- CP		= cp
+Index: Makefile.in
+--- Makefile.in.orig	2008-05-20 21:31:54 +0200
++++ Makefile.in	2008-05-21 20:24:20 +0200
+@@ -25,7 +25,7 @@
+ $(OBJECTS): config.h Makefile
+ 
+ $(TARGET): $(OBJECTS)
+-	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) $(LIBS) -o $@
++	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) -o $@ $(LIBS)
+ 
+ %.o: %.c
+ 	$(CC) $(CFLAGS) -c $< -o $@
+@@ -43,4 +43,5 @@
+ install: $(TARGET)
+ 	-$(INSTALL) -d $(DESTDIR)$(bindir)
+ 	$(INSTALL) $(TARGET) $(DESTDIR)$(bindir)
+-	$(INSTALL) xjobs.1 $(mandir)
++	-$(INSTALL) -d $(DESTDIR)$(mandir)
++	$(INSTALL) xjobs.1 $(DESTDIR)$(mandir)
 Index: tokenizer.l
---- tokenizer.l.orig	2008-02-13 11:30:47 +0100
-+++ tokenizer.l	2008-02-14 09:20:40 +0100
+--- tokenizer.l.orig	2008-05-20 21:31:54 +0200
++++ tokenizer.l	2008-05-21 20:23:53 +0200
 @@ -1,11 +1,4 @@
  %pointer
 -%e 150
@@ -28,11 +33,11 @@ Index: tokenizer.l
  %{
  /*
 Index: xjobs.c
---- xjobs.c.orig	2008-02-13 15:51:38 +0100
-+++ xjobs.c	2008-02-14 09:16:21 +0100
-@@ -6,7 +6,6 @@
- /* To compile, we need SUS/XPG4v2 or later. */
- /*#define _XOPEN_SOURCE 500*/
+--- xjobs.c.orig	2008-05-20 21:31:54 +0200
++++ xjobs.c	2008-05-21 20:23:53 +0200
+@@ -7,7 +7,6 @@
+ #include "config.h"
+ #endif
  
 -#include <alloca.h>
  #include <assert.h>
