@@ -49,7 +49,7 @@
 %define       V_module_comment_subscribe   6.x-1.0
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-0.13
-%define       V_module_countdowntimer      6.x-2.17
+%define       V_module_countdowntimer      6.x-2.18
 %define       V_module_css_injector        6.x-1.1
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
@@ -167,10 +167,10 @@
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_util                6.x-2.1
-%define       V_module_views               6.x-2.0-beta2
+%define       V_module_views               6.x-2.0-beta3
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
-%define       V_module_weather             6.x-2.1
+%define       V_module_weather             6.x-2.2
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -192,7 +192,7 @@
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
-%define       V_theme_zen                  6.x-1.0-beta1
+%define       V_theme_zen                  6.x-1.0-beta2
 
 #   package versions (auxilliary libraries)
 %define       V_aux_jquery                 1.2.5
@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080521
+Release:      20080522
 
 #   package options
 %option       with_mysql   yes
