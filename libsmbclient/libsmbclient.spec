@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.0.28a
-Release:      20080309
+Version:      3.0.29
+Release:      20080522
 
 #   list of sources
 Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -69,7 +69,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-libsmbclient \
-        --without-pam
+        --without-pam \
+        --disable-pie \
+        --disable-cups
     %{l_make} %{l_mflags} \
         all libsmbclient
 
