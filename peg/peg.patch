@@ -1,0 +1,32 @@
+Index: Makefile
+--- Makefile.orig	2007-05-15 19:36:52 +0200
++++ Makefile	2008-05-22 17:18:01 +0200
+@@ -1,4 +1,4 @@
+-CFLAGS = -g -Wall $(OFLAGS) $(XFLAGS)
++CFLAGS = $(OFLAGS) $(XFLAGS)
+ OFLAGS = -O3 -DNDEBUG
+ #OFLAGS = -pg
+ 
+@@ -31,12 +31,12 @@
+ peg.o : peg.c peg.peg-c
+ 
+ %.peg-c : %.peg
+-#	./peg -o $@ $<
++	./peg -o $@ $<
+ 
+ leg.o : leg.c
+ 
+ leg.c : leg.leg
+-#	./leg -o $@ $<
++	./leg -o $@ $<
+ 
+ check : peg .FORCE
+ 	./peg < peg.peg > peg.out
+Index: version.h
+--- version.h.orig	2007-08-31 23:06:46 +0200
++++ version.h	2008-05-22 17:17:39 +0200
+@@ -1,3 +1,3 @@
+ #define PEG_MAJOR	0
+ #define PEG_MINOR	1
+-#define PEG_LEVEL	2
++#define PEG_LEVEL	4
