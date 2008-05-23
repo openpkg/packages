@@ -330,7 +330,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.12 2008/05/23 15:11:55 rse Exp $ */
++/* $Id: drupal.patch,v 1.13 2008/05/23 16:28:33 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -569,3 +569,22 @@ Index: modules/user/user.admin.inc
    drupal_set_message(t('The access rule has been deleted.'));
    $form_state['redirect'] = 'admin/user/rules';
    return;
+ 
+-----------------------------------------------------------------------------
+
+Fix content validation in "xmlcontent" module in case
+one has enabled multiple filters on a particular input format.
+ 
+Index: sites/all/modules/xmlcontent/xmlcontent.module
+--- sites/all/modules/xmlcontent/xmlcontent.module.orig	2007-03-14 22:59:59 +0100
++++ sites/all/modules/xmlcontent/xmlcontent.module	2008-05-23 18:22:29 +0200
+@@ -72,7 +72,7 @@
+       }
+       // Does the input format of this node use XML Content filter?
+       $format = filter_resolve_format($node->format);
+-      $module = db_result(db_query('SELECT module FROM {filters} WHERE format = %d', $format));
++      $module = db_result(db_query("SELECT module FROM {filters} WHERE format = %d AND module = 'xmlcontent'", $format));
+       if ($module != 'xmlcontent') {
+         return;
+       }
+
