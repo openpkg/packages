@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 2.1
-%define       V_minor 24.1
+%define       V_major 2.2
+%define       V_minor 0
 
 #   package information
 Name:         jabberd
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080427
+Release:      20080523
 
 #   package options
 %option       with_sqlite no
@@ -54,8 +54,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make
 PreReq:       OpenPKG, openpkg >= 20060823, perl
-BuildPreReq:  db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl
-PreReq:       db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl
+BuildPreReq:  db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl, udns
+PreReq:       db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl, udns
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
@@ -122,8 +122,6 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --enable-db \
         --enable-fs \
-        --enable-gsasl \
-        --enable-idn \
         --enable-pipe \
         --enable-ssl \
 %if "%{with_sqlite}" == "yes"
@@ -146,7 +144,6 @@ AutoReqProv:  no
 %else
         --disable-pam \
 %endif
-        --disable-cyrus \
         --disable-oracle \
         --enable-static \
         --enable-shared

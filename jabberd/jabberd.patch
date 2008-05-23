@@ -1,6 +1,6 @@
 Index: etc/c2s.xml.dist.in
---- etc/c2s.xml.dist.in.orig	2008-01-21 16:17:03 +0100
-+++ etc/c2s.xml.dist.in	2008-01-22 16:57:57 +0100
+--- etc/c2s.xml.dist.in.orig	2008-05-22 17:36:32 +0200
++++ etc/c2s.xml.dist.in	2008-05-23 08:29:23 +0200
 @@ -50,18 +50,16 @@
    </router>
  
@@ -23,7 +23,7 @@ Index: etc/c2s.xml.dist.in
    </log>
  
    <!-- Local network configuration -->
-@@ -128,7 +126,7 @@
+@@ -130,7 +128,7 @@
      <id password-change='true' /> -->
  
      <!-- IP address to bind to (default: 0.0.0.0) -->
@@ -32,7 +32,7 @@ Index: etc/c2s.xml.dist.in
  
      <!-- Port to bind to, or 0 to disable unencrypted access to the
           server (default: 5222) -->
-@@ -292,7 +290,7 @@
+@@ -294,7 +292,7 @@
      <path>@pkglibdir@</path>
  
      <!-- Backend module to use -->
@@ -41,34 +41,9 @@ Index: etc/c2s.xml.dist.in
  
      <!-- Available authentication mechanisms -->
      <mechanisms>
-Index: etc/resolver.xml.dist.in
---- etc/resolver.xml.dist.in.orig	2008-01-21 16:17:03 +0100
-+++ etc/resolver.xml.dist.in	2008-01-22 16:57:57 +0100
-@@ -50,18 +50,16 @@
-   </router>
- 
-   <!-- Log configuration - type is "syslog", "file" or "stdout" -->
--  <log type='syslog'>
-+  <log type='file'>
-     <!-- If logging to syslog, this is the log ident -->
--    <ident>jabberd/resolver</ident>
-+    <!-- <ident>jabberd/resolver</ident> -->
- 
-     <!-- If logging to syslog, this is the log facility
-          (local0 - local7)                        [default: local3] -->
--    <facility>local3</facility>
-+    <!-- <facility>local3</facility> -->
- 
-     <!-- If logging to file, this is the filename of the logfile -->
--    <!--
-     <file>@localstatedir@/jabberd/log/resolver.log</file>
--    -->
-   </log>
- 
-   <!-- SRV records will be resolved in the following order. The first
 Index: etc/router.xml.dist.in
---- etc/router.xml.dist.in.orig	2008-01-21 16:17:03 +0100
-+++ etc/router.xml.dist.in	2008-01-22 16:57:57 +0100
+--- etc/router.xml.dist.in.orig	2008-05-22 17:36:32 +0200
++++ etc/router.xml.dist.in	2008-05-23 08:29:23 +0200
 @@ -8,24 +8,22 @@
    <pidfile>@localstatedir@/jabberd/pid/router.pid</pidfile>
  
@@ -99,8 +74,8 @@ Index: etc/router.xml.dist.in
      <!-- Port to bind to (default: 5347) -->
      <port>5347</port>
 Index: etc/s2s.xml.dist.in
---- etc/s2s.xml.dist.in.orig	2008-01-21 16:17:03 +0100
-+++ etc/s2s.xml.dist.in	2008-01-22 16:57:57 +0100
+--- etc/s2s.xml.dist.in.orig	2008-05-22 17:36:32 +0200
++++ etc/s2s.xml.dist.in	2008-05-23 08:29:23 +0200
 @@ -60,25 +60,23 @@
    </router>
  
@@ -130,11 +105,11 @@ Index: etc/s2s.xml.dist.in
 +    <ip>127.0.0.1</ip>
      <port>5269</port>
  
-     <!-- Helper DNS resolver component - if this component is not
+     <!-- Secret used to generate dialback keys. If you have more than
 Index: etc/sm.xml.dist.in
---- etc/sm.xml.dist.in.orig	2008-01-21 16:17:03 +0100
-+++ etc/sm.xml.dist.in	2008-01-22 16:57:57 +0100
-@@ -53,13 +53,13 @@
+--- etc/sm.xml.dist.in.orig	2008-05-22 17:36:32 +0200
++++ etc/sm.xml.dist.in	2008-05-23 08:29:23 +0200
+@@ -52,13 +52,13 @@
    </router>
  
    <!-- Log configuration - type is "syslog", "file" or "stdout" -->
@@ -151,7 +126,7 @@ Index: etc/sm.xml.dist.in
  
      <!-- If logging to file, this is the filename of the logfile -->
      <!--
-@@ -73,7 +73,7 @@
+@@ -72,7 +72,7 @@
      <path>@pkglibdir@</path>
  
      <!-- By default, we use the MySQL driver for all storage -->
@@ -161,8 +136,8 @@ Index: etc/sm.xml.dist.in
      <!-- Its also possible to explicitly list alternate drivers for
           specific data types. -->
 Index: sm/mod_iq_time.c
---- sm/mod_iq_time.c.orig	2008-01-21 16:16:56 +0100
-+++ sm/mod_iq_time.c	2008-01-22 16:57:57 +0100
+--- sm/mod_iq_time.c.orig	2008-05-22 17:36:28 +0200
++++ sm/mod_iq_time.c	2008-05-23 08:29:23 +0200
 @@ -39,6 +39,7 @@
  static mod_ret_t _iq_time_pkt_sm(mod_instance_t mi, pkt_t pkt)
  {
@@ -182,8 +157,8 @@ Index: sm/mod_iq_time.c
      snprintf(buf, 64, "%+03d:%02d", (int) tm->tm_gmtoff/(60*60), (int) tm->tm_gmtoff%(60*60));
  #endif
 Index: sm/mod_roster.c
---- sm/mod_roster.c.orig	2008-01-21 16:16:56 +0100
-+++ sm/mod_roster.c	2008-01-22 16:57:57 +0100
+--- sm/mod_roster.c.orig	2008-05-22 17:36:28 +0200
++++ sm/mod_roster.c	2008-05-23 08:29:23 +0200
 @@ -639,6 +639,9 @@
      if(user->sessions == NULL)
          return mod_PASS;
@@ -195,8 +170,8 @@ Index: sm/mod_roster.c
      pkt = pkt_create(user->sm, "iq", "set", NULL, NULL);
      pkt_id_new(pkt);
 Index: util/util.h
---- util/util.h.orig	2008-01-21 16:17:04 +0100
-+++ util/util.h	2008-01-22 16:57:57 +0100
+--- util/util.h.orig	2008-05-22 17:36:32 +0200
++++ util/util.h	2008-05-23 08:29:23 +0200
 @@ -30,6 +30,8 @@
  #include <time.h>
  #include <errno.h>
