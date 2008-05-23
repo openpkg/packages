@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      1.1.24
-Release:      20080514
+Release:      20080523
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
@@ -64,9 +64,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
-    %{l_shtool} subst \
-        -e 's;^\(	$(mkinstalldirs) "\)\($(libdir).*\)$;\1$(DESTDIR)\2;' \
-        libxslt/Makefile.{am,in}
 
 %build
     CC="%{l_cc}" \
@@ -76,6 +73,7 @@ AutoReqProv:  no
     LIBS="-lz -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-libxml-prefix=%{l_prefix} \
         --without-crypto \
         --without-debug \
