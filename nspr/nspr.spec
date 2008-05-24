@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MPL
 Version:      4.7.1
-Release:      20080516
+Release:      20080524
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
@@ -78,11 +78,18 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr \
+        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/obsolete \
+        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        mozilla/nsprpub/dist/include/nspr/* \
+        mozilla/nsprpub/dist/include/nspr/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/nspr/
+    %{l_shtool} install -c -m 644 \
+        mozilla/nsprpub/dist/include/nspr/obsolete/*.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/obsolete/
+    %{l_shtool} install -c -m 644 \
+        mozilla/nsprpub/dist/include/nspr/private/*.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private/
     %{l_shtool} install -c -m 644 \
         mozilla/nsprpub/dist/lib/*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
