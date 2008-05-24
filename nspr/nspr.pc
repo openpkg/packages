@@ -1,0 +1,10 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: Mozilla NSPR
+Description: Mozilla Netscape Portable Runtime (NSPR)
+Version: @version@
+Libs: -L${libdir}/nspr -lplds4 -lplc4 -lnspr4
+Cflags: -I${includedir}/nspr -I${includedir}

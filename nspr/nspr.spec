@@ -36,6 +36,7 @@ Release:      20080524
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
+Source1:      nspr.pc
 Patch0:       nspr.patch
 
 #   build information
@@ -80,7 +81,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/nspr/obsolete \
         $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/lib/nspr \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -m 644 \
         mozilla/nsprpub/dist/include/nspr/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/nspr/
@@ -92,7 +94,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private/
     %{l_shtool} install -c -m 644 \
         mozilla/nsprpub/dist/lib/*.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/nspr/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@version@;%{version};g' \
+        %{SOURCE nspr.pc} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
