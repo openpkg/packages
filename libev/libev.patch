@@ -1,0 +1,36 @@
+Index: EV-3.41/Makefile.PL
+--- EV-3.41/Makefile.PL.orig	2008-04-14 13:31:02 +0200
++++ EV-3.41/Makefile.PL	2008-05-24 10:47:08 +0200
+@@ -3,7 +3,9 @@
+ use Config;
+ use ExtUtils::MakeMaker;
+ 
+-unless (-e "libev/ev_epoll.c") {
++$ENV{PERL_MM_USE_DEFAULT} = 1;
++
++unless (-e "../ev_epoll.c") {
+    print <<EOF;
+ 
+ ***
+@@ -239,10 +241,10 @@
+                . "libev/ev.c libev/ev.h libev/ev_epoll.c libev/ev_select.c libev/ev_kqueue.c libev/ev_poll.c "
+                . "libev/ev_vars.h libev/ev_wrap.h",
+     },
+-    INC       => "-Ilibev",
++    INC       => "-I..",
+     DEFINE    => "$DEFINE",
+     NAME => "EV",
+-    LIBS => [$LIBS],
++    LIBS => ["-L../.libs -lev", $LIBS],
+     PREREQ_PM => {
+        @anyevent,
+     },
+@@ -251,7 +253,7 @@
+     		    'EV.pm'		=> '$(INST_LIBDIR)/EV.pm',
+     		    'EV/EVAPI.h'	=> '$(INST_LIBDIR)/EV/EVAPI.h',
+     		    'EV/MakeMaker.pm'	=> '$(INST_LIBDIR)/EV/MakeMaker.pm',
+-    		    'libev/ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
++    		    '../ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
+                  },
+ );
+ 

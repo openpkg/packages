@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_libev 3.41
+%define       V_perl  3.41
+
 #   package information
 Name:         libev
 Summary:      Asynchronous Event Notification Library
@@ -31,17 +35,26 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      MIT-style
-Version:      3.41
+Version:      %{V_libev}
 Release:      20080524
 
+#   package options
+%option       with_perl  yes
+
 #   list of sources
-Source0:      http://dist.schmorp.de/libev/libev-%{version}.tar.gz
+Source0:      http://dist.schmorp.de/libev/libev-%{V_libev}.tar.gz
+Source1:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/EV-%{V_perl}.tar.gz
+Patch0:       libev.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_perl}" == "yes"
+BuildPreReq:  perl, perl-openpkg
+PreReq:       perl
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,6 +75,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %setup -q -D -T -a 1
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -74,12 +89,23 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg prepare
+    %{l_prefix}/bin/perl-openpkg -d EV-%{V_perl} configure build
+%endif
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+%if "%{with_perl}" == "yes"
+    %{l_prefix}/bin/perl-openpkg -d EV-%{V_perl} install
+    %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
+%else
+    >perl-openpkg-files
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} `cat perl-openpkg-files`
 
 %files -f files
 
