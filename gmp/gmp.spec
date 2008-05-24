@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Algorithm
 License:      LGPL
 Version:      4.2.2
-Release:      20080101
+Release:      20080524
 
 #   package options
 %option       with_cxx  no
@@ -44,7 +44,7 @@ Patch0:       gmp.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, m4, binutils
+BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
