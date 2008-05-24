@@ -58,7 +58,7 @@
 %define       V_module_dhtml_menu          6.x-2.0
 %define       V_module_diff                6.x-2.0
 %define       V_module_dir_listing         6.x-1.0-beta1
-%define       V_module_download_count      6.x-1.1
+%define       V_module_download_count      6.x-1.2
 %define       V_module_email_registration  6.x-1.0
 %define       V_module_epublish            6.x-1.x-dev
 %define       V_module_event               6.x-2.x-dev
@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080523
+Release:      20080524
 
 #   package options
 %option       with_mysql   yes
