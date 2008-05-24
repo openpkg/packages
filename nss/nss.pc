@@ -1,0 +1,11 @@
+prefix=@prefix@
+exec_prefix=@prefix@
+libdir=@prefix@/lib
+includedir=@prefix@/include
+
+Name: Mozilla NSS
+Description: Mozilla Network Security Services (NSS)
+Version: @version@
+Requires: nspr
+Libs: -L${libdir}/nss -lnss -lsmime -lssl
+Cflags: -I${includedir}/nss -I${includedir}

@@ -1,0 +1,135 @@
+Index: mozilla/security/nss/Makefile
+--- mozilla/security/nss/Makefile.orig	2006-04-15 00:48:17 +0200
++++ mozilla/security/nss/Makefile	2007-03-01 22:31:52 +0100
+@@ -78,7 +78,7 @@
+ # (7) Execute "local" rules. (OPTIONAL).                              #
+ #######################################################################
+ 
+-nss_build_all: build_coreconf build_nspr build_dbm all
++nss_build_all: build_coreconf build_dbm all
+ 
+ nss_clean_all: clobber_coreconf clobber_nspr clobber_dbm clobber
+ 
+Index: mozilla/dbm/src/Makefile.in
+--- mozilla/dbm/src/Makefile.in.orig	2005-09-22 12:38:07 +0200
++++ mozilla/dbm/src/Makefile.in	2008-05-24 20:35:58 +0200
+@@ -59,7 +59,6 @@
+ 		hash_buf.c \
+ 		hsearch.c \
+ 		mktemp.c \
+-		ndbm.c \
+ 		strerror.c \
+ 		nsres.c \
+ 		$(NULL)
+Index: mozilla/security/dbm/src/manifest.mn
+--- mozilla/security/dbm/src/manifest.mn.orig	2006-05-13 02:38:59 +0200
++++ mozilla/security/dbm/src/manifest.mn	2008-05-24 20:37:59 +0200
+@@ -53,7 +53,6 @@
+ 	hash_buf.c \
+ 	hsearch.c  \
+ 	mktemp.c   \
+-	ndbm.c	   \
+ 	dirent.c   \
+ 	$(NULL)
+ 
+Index: mozilla/security/nss/cmd/certutil/keystuff.c
+--- mozilla/security/nss/cmd/certutil/keystuff.c.orig	2004-06-24 00:23:00 +0200
++++ mozilla/security/nss/cmd/certutil/keystuff.c	2008-05-24 23:21:12 +0200
+@@ -70,7 +70,7 @@
+ 
+ #define ERROR_BREAK rv = SECFailure;break;
+ 
+-const SEC_ASN1Template SECKEY_PQGParamsTemplate[] = {
++const SEC_ASN1Template my_SECKEY_PQGParamsTemplate[] = {
+     { SEC_ASN1_SEQUENCE, 0, NULL, sizeof(SECKEYPQGParams) },
+     { SEC_ASN1_INTEGER, offsetof(SECKEYPQGParams,prime) },
+     { SEC_ASN1_INTEGER, offsetof(SECKEYPQGParams,subPrime) },
+@@ -230,7 +230,7 @@
+     if ((buf == NULL) || (len == 0))
+         goto loser;
+  
+-    status = SEC_ASN1Decode(arena, params, SECKEY_PQGParamsTemplate, buf, len);
++    status = SEC_ASN1Decode(arena, params, my_SECKEY_PQGParamsTemplate, buf, len);
+     if (status != SECSuccess)
+         goto loser;
+  
+Index: mozilla/security/nss/cmd/certutil/certutil.c
+--- mozilla/security/nss/cmd/certutil/certutil.c.orig	2007-07-25 20:12:57 +0200
++++ mozilla/security/nss/cmd/certutil/certutil.c	2008-05-24 23:22:36 +0200
+@@ -1577,7 +1577,7 @@
+ 
+ SEC_ASN1_MKSUB(SEC_ObjectIDTemplate)
+ 
+-const SEC_ASN1Template CERT_OidSeqTemplate[] = {
++const SEC_ASN1Template my_CERT_OidSeqTemplate[] = {
+     { SEC_ASN1_SEQUENCE_OF | SEC_ASN1_XTRN,
+ 	  offsetof(CERTOidSequence, oids),
+ 	  SEC_ASN1_SUB(SEC_ObjectIDTemplate) }
+@@ -1594,7 +1594,7 @@
+     goto loser;
+   }
+ 
+-  if( !SEC_ASN1EncodeItem(os->arena, rv, os, CERT_OidSeqTemplate) ) {
++  if( !SEC_ASN1EncodeItem(os->arena, rv, os, my_CERT_OidSeqTemplate) ) {
+     goto loser;
+   }
+ 
+Index: mozilla/security/nss/cmd/crlutil/crlgen.c
+--- mozilla/security/nss/cmd/crlutil/crlgen.c.orig	2006-05-21 22:56:11 +0200
++++ mozilla/security/nss/cmd/crlutil/crlgen.c	2008-05-24 23:24:52 +0200
+@@ -65,7 +65,7 @@
+  * inclined student.
+  */
+ PLHashNumber PR_CALLBACK
+-SECITEM_Hash ( const void *key)
++my_SECITEM_Hash ( const void *key)
+ {
+     const SECItem *item = (const SECItem *)key;
+     PLHashNumber rv = 0;
+@@ -89,7 +89,7 @@
+  * but heck it's only used internally by the hash table anyway.
+  */
+ PRIntn PR_CALLBACK
+-SECITEM_HashCompare ( const void *k1, const void *k2)
++my_SECITEM_HashCompare ( const void *k1, const void *k2)
+ {
+     const SECItem *i1 = (const SECItem *)k1;
+     const SECItem *i2 = (const SECItem *)k2;
+@@ -1597,7 +1597,7 @@
+     }
+ 
+     crlGenData->entryDataHashTable = 
+-        PL_NewHashTable(0, SECITEM_Hash, SECITEM_HashCompare,
++        PL_NewHashTable(0, my_SECITEM_Hash, my_SECITEM_HashCompare,
+                         PL_CompareValues, NULL, NULL);
+     if (!crlGenData->entryDataHashTable) {
+         PORT_Free(crlGenData);
+Index: mozilla/security/nss/cmd/shlibsign/Makefile
+--- mozilla/security/nss/cmd/shlibsign/Makefile.orig	2006-12-07 02:59:40 +0100
++++ mozilla/security/nss/cmd/shlibsign/Makefile	2008-05-24 23:30:20 +0200
+@@ -60,9 +60,10 @@
+ 
+ # sign any and all shared libraries that contain the word freebl
+ 
+-CHECKLIBS = $(DIST)/lib/$(DLL_PREFIX)softokn3.$(DLL_SUFFIX)
+-CHECKLIBS += $(wildcard $(DIST)/lib/$(DLL_PREFIX)freebl*3.$(DLL_SUFFIX))
+-CHECKLOC = $(CHECKLIBS:.$(DLL_SUFFIX)=.chk)
++# CHECKLIBS = $(DIST)/lib/$(DLL_PREFIX)softokn3.$(DLL_SUFFIX)
++# CHECKLIBS += $(wildcard $(DIST)/lib/$(DLL_PREFIX)freebl*3.$(DLL_SUFFIX))
++# CHECKLOC = $(CHECKLIBS:.$(DLL_SUFFIX)=.chk)
++CHECKLOC =
+ 
+ MD_LIB_RELEASE_FILES = $(CHECKLOC)
+ ALL_TRASH += $(CHECKLOC)
+Index: mozilla/security/nss/cmd/zlib/manifest.mn
+--- mozilla/security/nss/cmd/zlib/manifest.mn.orig	2004-11-04 17:23:19 +0100
++++ mozilla/security/nss/cmd/zlib/manifest.mn	2008-05-24 23:33:47 +0200
+@@ -57,7 +57,7 @@
+ 
+ LIBRARY_NAME = zlib
+ 
+-PROGRAMS = example minigzip
++PROGRAMS =
+ 
+ # REQUIRES = nss
+ 
