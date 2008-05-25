@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MPL
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20080524
+Release:      20080525
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_%{V_major}_%{V_minor}_%{V_micro}_RTM/src/nss-%{version}.tar.gz
@@ -76,21 +76,21 @@ AutoReqProv:  no
 %build
     ( cd mozilla/security/coreconf
       %{l_make} %{l_mflags} \
-          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr}" \
+          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr} %{l_ldflags nspr}" \
           TARGETS='$(LIBRARY) $(PROGRAM)' \
           USE_STATIC_LIBS=1 \
           BUILD_OPT=1
     ) || exit $?
     ( cd mozilla/security/dbm
       %{l_make} %{l_mflags} \
-          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr}" \
+          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr} %{l_ldflags nspr}" \
           TARGETS='$(LIBRARY) $(PROGRAM)' \
           USE_STATIC_LIBS=1 \
           BUILD_OPT=1
     ) || exit $?
     ( cd mozilla/security/nss
       %{l_make} %{l_mflags} \
-          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr}" \
+          CC="%{l_cc} %{l_cflags} %{l_cppflags nspr} %{l_ldflags nspr}" \
           TARGETS='$(LIBRARY) $(PROGRAM)' \
           USE_STATIC_LIBS=1 \
           BUILD_OPT=1
