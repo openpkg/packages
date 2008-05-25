@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.13.3
-Release:      20080522
+Release:      20080525
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/rats/xtc-%{version}.jar
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog rats = {
         version   = %{version}
         url       = http://www.cs.nyu.edu/rgrimm/xtc/rats.html
-        regex     = current\s+distribution\s+is\s+(__VER__)
+        regex     = current\s+distribution</strong>\s+is\s+(__VER__)
     }
 
 %prep
