@@ -32,7 +32,7 @@
 %define       V_plugin_ban           120
 %define       V_plugin_ela           0.10
 %define       V_plugin_stats         1.2.1
-%define       V_plugin_peterantispam 3.0.4
+%define       V_plugin_peterantispam 3.0.5
 %define       V_plugin_hashcash      4.1
 
 #   package information
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20080513
+Release:      20080525
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
