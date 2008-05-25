@@ -110,6 +110,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         mozilla/dist/*.OBJ/lib/*.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/nss/
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/nss/libssl.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/nss/libnssl.a
     %{l_shtool} install -c -s -m 755 \
         mozilla/dist/*.OBJ/bin/* \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/nss/

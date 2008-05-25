@@ -7,5 +7,5 @@ Name: Mozilla NSS
 Description: Mozilla Network Security Services (NSS)
 Version: @version@
 Requires: nspr
-Libs: -L${libdir}/nss -lnss -lsmime -lssl -lcertdb -lcerthi -lpk11wrap -lsoftokn -lfreebl -lnsspki -lnssdev -lnssb -lcryptohi -lsecutil
+Libs: -L${libdir}/nss -lnss -lsmime -lnssl -lcertdb -lcerthi -lpk11wrap -lsoftokn -lfreebl -lnsspki -lnssdev -lnssb -lcryptohi -lsecutil
 Cflags: -I${includedir}/nss -I${includedir}
