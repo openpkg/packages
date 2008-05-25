@@ -6,5 +6,5 @@ includedir=@l_prefix@/include
 Name: Mozilla NSPR
 Description: Mozilla Netscape Portable Runtime (NSPR)
 Version: @version@
-Libs: -L${libdir}/nspr -lplds4 -lplc4 -lnspr4
+Libs: -pthread -L${libdir}/nspr -lplds4 -lplc4 -lnspr4
 Cflags: -I${includedir}/nspr -I${includedir}

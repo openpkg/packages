@@ -73,6 +73,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --with-pthreads \
         --disable-debug
     %{l_make} %{l_mflags -O}
 
