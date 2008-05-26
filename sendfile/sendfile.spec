@@ -24,7 +24,7 @@
 #   package information
 Name:         sendfile
 Summary:      Simple Asynchronous File Transfer (SAFT)
-URL:          http://www.belwue.de/projekte/saft/sendfile.html
+URL:          http://fex.rus.uni-stuttgart.de/saft/sendfile.html
 Vendor:       Ulli Horlacher
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Network
 License:      GPL
 Version:      2.1b
-Release:      20080101
+Release:      20080526
 
 #   list of sources
-Source0:      http://www.belwue.de/projekte/saft/download/sendfile-%{version}.tar.gz
+Source0:      http://fex.rus.uni-stuttgart.de/download/sendfile-%{version}.tar.gz
 Source1:      sendfiledx.tar.gz
 Source2:      sendfile.cf
 Source3:      rc.sendfile
@@ -58,9 +58,8 @@ AutoReqProv:  no
 
 %track
     prog sendfile = {
-        comment   = "rse: attention, vendor symlinks releases to snapshots and sometimes even moves releases"
         version   = %{version}
-        url       = http://www.belwue.de/projekte/saft/download/
+        url       = http://fex.rus.uni-stuttgart.de/saft/sendfile.html
         regex     = sendfile-(\d+\.\d+[a-z]?)\.tar\.gz
     }
 
