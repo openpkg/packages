@@ -1,28 +1,28 @@
 Index: mutex/mut_fcntl.c
---- mutex/mut_fcntl.c.orig	2007-05-17 17:15:45 +0200
-+++ mutex/mut_fcntl.c	2008-01-18 07:56:25 +0100
-@@ -79,7 +79,7 @@
+--- mutex/mut_fcntl.c.orig	2008-01-08 21:58:43 +0100
++++ mutex/mut_fcntl.c	2008-05-26 22:36:45 +0200
+@@ -84,7 +84,7 @@
  
  		/* Acquire an exclusive kernel lock. */
  		k_lock.l_type = F_WRLCK;
--		if (fcntl(dbenv->lockfhp->fd, F_SETLKW, &k_lock))
-+		if (fcntl(dbenv->lockfhp->fd, F_SETLKW, &k_lock) == -1)
+-		if (fcntl(env->lockfhp->fd, F_SETLKW, &k_lock))
++		if (fcntl(env->lockfhp->fd, F_SETLKW, &k_lock) == -1)
  			goto err;
  
  		/* If the resource is still available, it's ours. */
-@@ -93,7 +93,7 @@
+@@ -97,7 +97,7 @@
  
  		/* Release the kernel lock. */
  		k_lock.l_type = F_UNLCK;
--		if (fcntl(dbenv->lockfhp->fd, F_SETLK, &k_lock))
-+		if (fcntl(dbenv->lockfhp->fd, F_SETLK, &k_lock) == -1)
+-		if (fcntl(env->lockfhp->fd, F_SETLK, &k_lock))
++		if (fcntl(env->lockfhp->fd, F_SETLK, &k_lock) == -1)
  			goto err;
  
  		/*
 Index: os/os_open.c
---- os/os_open.c.orig	2007-05-17 17:15:46 +0200
-+++ os/os_open.c	2008-01-18 07:56:25 +0100
-@@ -65,7 +65,7 @@
+--- os/os_open.c.orig	2008-03-26 05:11:35 +0100
++++ os/os_open.c	2008-05-26 22:36:05 +0200
+@@ -67,7 +67,7 @@
  	if (LF_ISSET(DB_OSO_EXCL))
  		oflags |= O_EXCL;
  
