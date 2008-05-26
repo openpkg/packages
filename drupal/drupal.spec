@@ -152,7 +152,7 @@
 %define       V_module_tablemanager        6.x-1.x-dev
 %define       V_module_tableofcontents     6.x-2.1
 %define       V_module_tabs                6.x-1.x-dev
-%define       V_module_taxonomy_browser    6.x-1.1
+%define       V_module_taxonomy_browser    6.x-1.2
 %define       V_module_taxonomy_delegate   6.x-1.2
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.0-rc3
@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080525
+Release:      20080526
 
 #   package options
 %option       with_mysql   yes
