@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      GPL/LGPL
-Version:      1.0.4
-Release:      20080101
+Version:      1.0.5
+Release:      20080526
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libassuan/libassuan-%{version}.tar.bz2
