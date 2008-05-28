@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080527
+Release:      20080528
 
 #   package options
 %option       with_mysql   yes
