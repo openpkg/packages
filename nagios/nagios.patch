@@ -1,6 +1,6 @@
 Index: base/logging.c
 --- base/logging.c.orig	2007-10-29 00:21:29 +0100
-+++ base/logging.c	2008-03-13 18:28:21 +0100
++++ base/logging.c	2008-05-28 08:27:03 +0200
 @@ -204,6 +204,7 @@
  
  /* write something to the syslog facility */
@@ -24,7 +24,7 @@ Index: base/logging.c
  
 Index: base/utils.c
 --- base/utils.c.orig	2008-03-10 21:58:33 +0100
-+++ base/utils.c	2008-03-13 18:28:21 +0100
++++ base/utils.c	2008-05-28 08:27:03 +0200
 @@ -499,7 +499,7 @@
  		/* report an error if we couldn't run the command */
  		if(fp==NULL){
@@ -34,10 +34,10 @@ Index: base/utils.c
  			buffer[sizeof(buffer)-1]='\x0';
  
  			/* write the error back to the parent process */
-Index: nagios-plugins-1.4.11/configure
---- nagios-plugins-1.4.11/configure.orig	2007-12-13 23:42:38 +0100
-+++ nagios-plugins-1.4.11/configure	2008-03-13 18:28:21 +0100
-@@ -21902,8 +21902,8 @@
+Index: nagios-plugins-1.4.12/configure
+--- nagios-plugins-1.4.12/configure.orig	2008-05-28 00:05:10 +0200
++++ nagios-plugins-1.4.12/configure	2008-05-28 08:27:03 +0200
+@@ -22427,8 +22427,8 @@
  fi
  
  if test "$ac_cv_lib_ldap_main" = "yes"; then
@@ -48,7 +48,7 @@ Index: nagios-plugins-1.4.11/configure
  
  
  
-@@ -25319,17 +25319,10 @@
+@@ -26074,17 +26074,10 @@
  
  { echo "$as_me:$LINENO: checking for ICMP ping syntax" >&5
  echo $ECHO_N "checking for ICMP ping syntax... $ECHO_C" >&6; }
@@ -66,15 +66,3 @@ Index: nagios-plugins-1.4.11/configure
  
  elif [ "z$ac_cv_uname_s" = "zUnixWare" ] && \
  	$PATH_TO_PING -n -s 127.0.0.1 56 1 2>/dev/null | \
-Index: nagios-plugins-1.4.11/plugins/common.h
---- nagios-plugins-1.4.11/plugins/common.h.orig	2007-04-26 00:10:13 +0200
-+++ nagios-plugins-1.4.11/plugins/common.h	2008-03-13 18:28:21 +0100
-@@ -188,7 +188,7 @@
- 
- /* Solaris does not have floorf, but floor works. Should probably be in configure */
- #if defined(__sun) || defined(__sun__)
--static inline float floorf (float x) { return floor(x); }
-+#define floorf(x) (float)floor((double)(x))
- #endif
- 
- enum {
