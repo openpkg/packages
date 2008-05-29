@@ -201,6 +201,7 @@
 %define       V_aux_simplepie              1.1.1
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
+%define       V_aux_shadowbox              1.0
 
 #   package information
 Name:         drupal
@@ -402,6 +403,7 @@ Source302:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
 Source303:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
 Source304:    http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_aux_tinymce}.zip
 Source305:    http://switch.dl.sourceforge.net/dompdf/dompdf-%{V_aux_dompdf}.tar.gz
+Source306:    http://michaeljackson.googlecode.com/files/shadowbox-%{V_aux_shadowbox}-code.zip
 Source400:    drupal-setup.sh
 Source401:    drupal-cron.sh
 Source402:    drupal-apache.conf
@@ -1509,9 +1511,13 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/print || exit $?
       %{l_tar} xfz %{SOURCE305}
-      mv dompdf-0.5.1 dompdf
+      mv dompdf-%{V_aux_dompdf} dompdf
       rm -f dompdf/dompdf.php
       echo "Disallow: /print/" >>../../../../robots.txt
+    ) || exit $?
+    ( cd sites/all/modules/shadowbox || exit $?
+      unzip -q -x %{SOURCE306}
+      mv shadowbox-%{V_aux_shadowbox}-code shadowbox
     ) || exit $?
 
     #   apply local patches
