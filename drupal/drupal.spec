@@ -27,7 +27,7 @@
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.x-dev
 %define       V_module_activemenu          6.x-1.x-dev
-%define       V_module_akismet             6.x-1.x-dev
+%define       V_module_akismet             6.x-1.0-beta1
 %define       V_module_alt_login           6.x-1.0
 %define       V_module_archive             6.x-1.2
 %define       V_module_atom                6.x-1.0
@@ -213,7 +213,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080528
+Release:      20080529
 
 #   package options
 %option       with_mysql   yes
