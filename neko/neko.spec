@@ -90,13 +90,14 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/neko \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
-    for tool in neko nekoc nekotools; do
+    for tool in neko nekoc nekoml nekotools; do
         %{l_shtool} install -c -m 755 %{l_value -s -a} \
             -e "s;@tool@;$tool;" \
             %{SOURCE neko.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
     done
-    %{l_shtool} install -c -s -m 755 \
-        bin/neko bin/nekoc bin/nekotools $RPM_BUILD_ROOT%{l_prefix}/libexec/neko/
+    %{l_shtool} install -c -m 755 \
+        bin/neko bin/nekoc bin/nekoml bin/nekotools \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/neko/
     %{l_shtool} install -c -m 644 \
         bin/*.ndll $RPM_BUILD_ROOT%{l_prefix}/lib/neko/
     %{l_shtool} install -c -m 644 \
