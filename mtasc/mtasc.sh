@@ -1,2 +1,2 @@
 #!/bin/sh
-@l_prefix@/libexec/mtasc/@tool@ ${1+"$@"}
+@l_prefix@/lib/mtasc/@tool@ ${1+"$@"}
