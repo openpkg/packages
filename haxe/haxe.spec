@@ -29,12 +29,12 @@
 Name:         haxe
 Summary:      Haxe Programming Language
 URL:          http://haxe.org/
-Vendor:       Motion Twin
+Vendor:       Nicolas Cannasse, Motion Twin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
-License:      GPL
+License:      GPL/BSD
 Version:      %{V_release}.%{V_snapshot}
 Release:      20080530
 
