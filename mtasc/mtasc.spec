@@ -28,7 +28,7 @@
 #   package information
 Name:         mtasc
 Summary:      Motion-Twin ActionScript Compiler
-URL:          http://tech.motion-twin.com/mtasc.html
+URL:          http://mtasc.org/
 Vendor:       Nicolas Cannasse, Motion Twin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -51,15 +51,15 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    MTASC is a free ActionScript 2 compiler. It can compile large number
-    of ActionScript .as class files in a very short time and generate
-    directly the corresponding .swf bytecode files without relying on
-    Macromedia Flash or other tools.
+    MTASC is a free ActionScript 2 compiler and the predecessor to
+    haXe. It can compile large number of ActionScript .as class files
+    in a very short time and generate directly the corresponding .swf
+    bytecode files without relying on Macromedia Flash or other tools.
 
 %track
     prog mtasc = {
         version   = %{V_release}
-        url       = http://tech.motion-twin.com/mtasc.html#download
+        url       = http://mtasc.org/
         regex     = mtasc-(__VER__)\.zip
     }
 
