@@ -41,6 +41,7 @@ Release:      20080530
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/haxe/haxe-%{V_snapshot}.tar.bz2
 Source1:      haxe.sh
+Source2:      haxe.vim
 Patch0:       haxe.patch
 
 #   build information
@@ -77,13 +78,16 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/haxe \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/haxe
+        $RPM_BUILD_ROOT%{l_prefix}/lib/haxe \
+        $RPM_BUILD_ROOT%{l_prefix}/share/vim/syntax
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE haxe.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/haxe
     %{l_shtool} install -c -s -m 755 \
         bin/haxe $RPM_BUILD_ROOT%{l_prefix}/libexec/haxe/
     find haxe/std -name CVS -type d -print | xargs rm -rf
     cp -rp haxe/std/* $RPM_BUILD_ROOT%{l_prefix}/lib/haxe/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE haxe.vim} $RPM_BUILD_ROOT%{l_prefix}/share/vim/syntax/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
