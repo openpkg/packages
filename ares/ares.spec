@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT
-Version:      1.5.1
-Release:      20080101
+Version:      1.5.2
+Release:      20080530
 
 #   list of sources
 Source0:      http://daniel.haxx.se/projects/c-ares/c-ares-%{version}.tar.gz
