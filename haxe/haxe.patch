@@ -1,7 +1,7 @@
-Index: install.ml
---- install.ml.orig	2008-05-26 12:49:40 +0200
-+++ install.ml	2008-05-30 11:43:14 +0200
-@@ -161,10 +161,10 @@
+Index: haxe/doc/install.ml
+--- haxe/doc/install.ml.orig	2007-12-16 14:37:46 +0100
++++ haxe/doc/install.ml	2008-05-30 14:06:45 +0200
+@@ -144,10 +144,10 @@
  in
  let startdir = Sys.getcwd() in
  try

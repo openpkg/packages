@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_release  2.00
+%define       V_release  1.19
 %define       V_snapshot 20080530
 
 #   package information
@@ -70,8 +70,8 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's%"/usr/lib/libz.dylib".*"/lib/libz.so.1"%"%{l_prefix}/lib/libz.a"%' \
-        install.ml
-    %{l_prefix}/bin/ocaml install.ml
+        haxe/doc/install.ml
+    %{l_prefix}/bin/ocaml haxe/doc/install.ml
 
 %install
     rm -rf $RPM_BUILD_ROOT
