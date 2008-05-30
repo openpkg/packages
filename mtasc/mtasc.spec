@@ -40,6 +40,7 @@ Release:      20080530
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/mtasc/mtasc-%{V_snapshot}.tar.bz2
+Source1:      mtasc.sh
 Patch0:       mtasc.patch
 
 #   build information
@@ -73,10 +74,18 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mtasc
+    for tool in mtasc mtasc-byte; do
+        %{l_shtool} install -c -m 755 %{l_value -s -a} \
+            -e "s;@tool@;$tool;" \
+            %{SOURCE mtasc.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
+    done
     %{l_shtool} install -c -s -m 755 \
         bin/mtasc bin/mtasc-byte \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/mtasc/
+    find ocaml/mtasc -name CVS -type d -print | xargs rm -rf
+    cp -rp ocaml/mtasc/std* $RPM_BUILD_ROOT%{l_prefix}/lib/mtasc/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
