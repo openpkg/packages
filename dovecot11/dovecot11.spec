@@ -107,7 +107,7 @@ Provides:     dovecot = %{version}-%{release}
 
 %track
     prog dovecot11 = {
-        commet    = "cs: delay upgrade to 1.1.rc6 til managesieve patch will be available"
+        comment   = "cs: delay upgrade to 1.1.rc6 til managesieve patch will be available"
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
         regex     = dovecot-(1\.1(\.(?:rc)\d+)+)\.tar\.gz
