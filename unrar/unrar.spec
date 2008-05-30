@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      3.7.8
-Release:      20080101
+Version:      3.8.1
+Release:      20080530
 
 #   list of sources
-Source0:      http://files6.rarlab.com/rar/unrarsrc-%{version}.tar.gz
+Source0:      http://www.rarlab.com/rar/unrarsrc-%{version}.tar.gz
 Patch0:       unrar.patch
 
 #   build information
