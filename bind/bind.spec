@@ -144,6 +144,7 @@ Conflicts:    powerdns
         --with-dlz-ldap=%{l_prefix} \
 %endif
         --without-libbind \
+        --without-libxml2 \
         --with-libtool \
         --disable-shared \
         --disable-nls
