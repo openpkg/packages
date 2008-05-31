@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.9.33
-Release:      20080521
+Version:      0.9.34
+Release:      20080531
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
+Patch0:       tailor.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
 
@@ -68,8 +70,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/tailor \
         $RPM_BUILD_ROOT%{l_prefix}/lib/tailor \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/tailor
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;g' \
         tailor
@@ -86,12 +87,8 @@ AutoReqProv:  no
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     %{l_shtool} install -c -m 644 \
-        README.html $RPM_BUILD_ROOT%{l_prefix}/share/tailor/tailor.html
-    %{l_shtool} install -c -m 644 \
         README.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat1/tailor.1
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/tailor/tailor.html'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 

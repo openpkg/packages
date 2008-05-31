@@ -1,0 +1,15 @@
+Index: setup.py
+--- setup.py.orig	2008-05-31 11:44:53 +0200
++++ setup.py	2008-05-31 21:05:11 +0200
+@@ -5,10 +5,9 @@
+ 	from setuptools import setup
+ except ImportError:
+ 	from distutils.core import setup
+-from vcpx.tailor import __version__ as VERSION
+ 
+ setup(name='tailor',
+-      version=VERSION,
++      version="0.9.34",
+       author='Lele Gaifax',
+       author_email='lele@nautilus.homeip.net',
+       packages=[dirpath for dirpath, dirnames, filenames in walk('vcpx')
