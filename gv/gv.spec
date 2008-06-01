@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.6.3
-Release:      20080101
+Version:      3.6.4
+Release:      20080601
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gv/gv-%{version}.tar.gz
