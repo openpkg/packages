@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1877
-Release:      20080409
+Version:      1972
+Release:      20080602
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/maatkit/maatkit-%{version}.tar.gz
+Source0:      http://heanet.dl.sourceforge.net/maatkit/maatkit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
