@@ -22,10 +22,11 @@
 ##
 
 #   package version
-%define       V_major        1.1
-%define       V_minor        rc5
-%define       V_minor_sieve  5
-%define       V_managesieve  0.10.2
+%define       V_major             1.1
+%define       V_minor             rc7
+%define       V_minor_sieve       5
+%define       V_minor_managesieve rc6
+%define       V_managesieve       0.10.2
 
 #   package information
 Name:         dovecot11
@@ -38,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080530
+Release:      20080602
 
 #   package options
 %option       with_fsl          yes
@@ -57,7 +58,7 @@ Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Patch0:       dovecot11.patch
-Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor}-managesieve-%{V_managesieve}.diff.gz
+Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor_managesieve}-managesieve-%{V_managesieve}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -107,7 +108,6 @@ Provides:     dovecot = %{version}-%{release}
 
 %track
     prog dovecot11 = {
-        comment   = "cs: delay upgrade to 1.1.rc6 til managesieve patch will be available"
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
         regex     = dovecot-(1\.1(\.(?:rc)\d+)+)\.tar\.gz
@@ -120,7 +120,7 @@ Provides:     dovecot = %{version}-%{release}
     prog dovecot11:managesieve = {
         version   = %{V_managesieve}
         url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_major}\.%{V_minor}-managesieve-(__VER__)\.diff\.gz
+        regex     = dovecot-%{V_major}\.%{V_minor_managesieve}-managesieve-(__VER__)\.diff\.gz
     }
 
 %prep
