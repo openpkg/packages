@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.9.34
-Release:      20080531
+Version:      0.9.35
+Release:      20080602
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
-Patch0:       tailor.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
 
