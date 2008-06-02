@@ -65,7 +65,7 @@
 %define       V_module_exhibit             6.x-1.x-dev
 %define       V_module_extlink             6.x-1.6
 %define       V_module_faq                 6.x-1.6
-%define       V_module_faq_ask             6.x-1.1
+%define       V_module_faq_ask             6.x-1.2
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
@@ -185,7 +185,7 @@
 %define       V_theme_alek_2_0             6.x-1.x-dev
 %define       V_theme_amadou               6.x-1.1
 %define       V_theme_barlow               6.x-1.0
-%define       V_theme_barron               6.x-1.x-dev
+%define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
 %define       V_theme_framework            6.x-1.7
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080530
+Release:      20080602
 
 #   package options
 %option       with_mysql   yes
