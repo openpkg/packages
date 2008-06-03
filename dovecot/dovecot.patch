@@ -294,7 +294,7 @@ Index: dovecot-example.conf
  
  dict {
 -  #quota = mysql:/etc/dovecot-dict-quota.conf 
-+  #quota = mysql:@l_prefix@//etc/dovecot-dict-quota.conf 
++  #quota = mysql:@l_prefix@/etc/dovecot/dovecot-dict-quota.conf 
  }
  
  ##
