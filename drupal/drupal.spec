@@ -38,7 +38,7 @@
 %define       V_module_biblio              6.x-1.0-beta3
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
-%define       V_module_cck                 6.x-1.x-dev
+%define       V_module_cck                 6.x-2.0-beta
 %define       V_module_cck_blocks          6.x-1.1
 %define       V_module_cck_fieldgroup_tabs 6.x-1.x-dev
 %define       V_module_citation_filter     6.x-2.0
@@ -70,7 +70,7 @@
 %define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_feedapi             6.x-1.2
-%define       V_module_filebrowser         6.x-1.2
+%define       V_module_filebrowser         6.x-1.4
 %define       V_module_fivestar            6.x-1.12
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
@@ -137,7 +137,7 @@
 %define       V_module_scheduler           6.x-1.1
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
-%define       V_module_sections            6.x-1.0
+%define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-1.x-dev
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.x-dev
@@ -166,7 +166,7 @@
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
-%define       V_module_util                6.x-2.1
+%define       V_module_util                6.x-2.2
 %define       V_module_views               6.x-2.0-beta3
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
@@ -177,7 +177,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-1.2-93
+%define       V_module_yui_editor          6.x-1.2-94
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080602
+Release:      20080604
 
 #   package options
 %option       with_mysql   yes
