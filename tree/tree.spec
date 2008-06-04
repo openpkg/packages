@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tree  1.5.1
-%define       V_pl    1
+%define       V_pl    2
 
 #   package information
 Name:         tree
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_tree}.%{V_pl}
-Release:      20080426
+Release:      20080604
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz

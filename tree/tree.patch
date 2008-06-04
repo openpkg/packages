@@ -1,6 +1,6 @@
 Index: man/tree.1
---- man/tree.1.orig	2007-01-09 21:53:30 +0100
-+++ man/tree.1	2007-01-10 19:42:01 +0100
+--- man/tree.1.orig	2007-06-11 15:22:14 +0200
++++ man/tree.1	2008-06-04 22:20:33 +0200
 @@ -25,8 +25,8 @@
  .br
  .SH DESCRIPTION
@@ -22,19 +22,9 @@ Index: man/tree.1
  .TP
  .B -r
 Index: tree.c
---- tree.c.orig	2007-01-09 22:07:16 +0100
-+++ tree.c	2007-01-10 19:42:47 +0100
-@@ -17,7 +17,9 @@
-  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
-  */
- 
-+#if defined(__linux__)
- #include <features.h>
-+#endif
- #include <stdlib.h>
- #include <stdio.h>
- #include <time.h>
-@@ -32,6 +34,12 @@
+--- tree.c.orig	2008-06-04 16:15:11 +0200
++++ tree.c	2008-06-04 22:20:33 +0200
+@@ -31,6 +31,12 @@
  #include <limits.h>
  #include <pwd.h>
  #include <grp.h>
@@ -47,16 +37,7 @@ Index: tree.c
  #ifdef __EMX__  /* for OS/2 systems */
  #  define INCL_DOSFILEMGR
  #  define INCL_DOSNLS
-@@ -181,7 +189,7 @@
- 
- #ifdef CYGWIN
- extern int MB_CUR_MAX;
--#else
-+#elif defined(__linux__)
- extern size_t MB_CUR_MAX;
- #endif
- 
-@@ -194,7 +202,8 @@
+@@ -196,7 +202,8 @@
    q = p = dtotal = ftotal = 0;
    aflag = dflag = fflag = lflag = pflag = sflag = Fflag = uflag = gflag = FALSE;
    Dflag = qflag = Nflag = Hflag = Rflag = hflag = FALSE;
@@ -66,7 +47,7 @@ Index: tree.c
    inodeflag = devflag = FALSE;
    dirs = xmalloc(sizeof(int) * (maxdirs=4096));
    dirs[0] = 0;
-@@ -624,7 +633,7 @@
+@@ -624,7 +631,7 @@
  #ifdef __USE_FILE_OFFSET64
      if (inodeflag) sprintf(path," %7lld",(*dir)->inode);
  #else
