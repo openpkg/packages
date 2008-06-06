@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_bzr      1.5
-%define       V_bzrtools 1.5.0
+%define       V_bzrtools 1.6.0
 
 #   package information
 Name:         bazaar
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr}
-Release:      20080526
+Release:      20080606
 
 #   list of sources
 Source0:      http://bazaar-vcs.org/releases/src/bzr-%{V_bzr}.tar.gz
