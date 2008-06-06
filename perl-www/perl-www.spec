@@ -58,7 +58,7 @@
 %define       V_cgi_pathrequest                       1.18
 %define       V_fcgi                                  0.67
 %define       V_rpc_xml                               0.60
-%define       V_soap_lite                             0.710.05
+%define       V_soap_lite                             0.710.06
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080506
+Release:      20080606
 
 #   package options
 %option       with_curl  no
