@@ -166,7 +166,7 @@
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
 %define       V_module_twikifilter         6.x-1.x-dev
-%define       V_module_util                6.x-2.2
+%define       V_module_util                6.x-2.3
 %define       V_module_views               6.x-2.0-beta3
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta3
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080605
+Release:      20080606
 
 #   package options
 %option       with_mysql   yes
