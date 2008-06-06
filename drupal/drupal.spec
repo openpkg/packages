@@ -104,7 +104,7 @@
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_jq_maphilight       6.x-1.0-beta1
 %define       V_module_lightbox2           6.x-1.7
-%define       V_module_link                6.x-2.1-beta4
+%define       V_module_link                6.x-2.2
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.1
 %define       V_module_login_destination   6.x-1.x-dev
@@ -169,7 +169,7 @@
 %define       V_module_util                6.x-2.3
 %define       V_module_views               6.x-2.0-beta3
 %define       V_module_virtual_site        6.x-1.3
-%define       V_module_votingapi           6.x-2.0-beta3
+%define       V_module_votingapi           6.x-2.0-beta5
 %define       V_module_weather             6.x-2.2
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
