@@ -1,0 +1,33 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-05-12 15:44:01 +0200
++++ Makefile.in	2008-06-06 16:45:08 +0200
+@@ -128,7 +128,7 @@
+ CONFIG_CLEAN_FILES = rvm.1
+ am__installdirs = "$(DESTDIR)$(bindir)" "$(DESTDIR)$(man1dir)"
+ binPROGRAMS_INSTALL = $(INSTALL_PROGRAM)
+-PROGRAMS = $(bin_PROGRAMS) $(noinst_PROGRAMS)
++PROGRAMS = $(bin_PROGRAMS)
+ am_rvm_OBJECTS = error.$(OBJEXT) estring.$(OBJEXT) fs.$(OBJEXT) \
+ 	tstamp.$(OBJEXT) rconfig.$(OBJEXT) timer.$(OBJEXT) \
+ 	logger.$(OBJEXT) estat.$(OBJEXT) vaulter.$(OBJEXT) \
+@@ -665,7 +665,7 @@
+ CXX = @CXX@
+ CXXCPP = @CXXCPP@
+ CXXDEPMODE = @CXXDEPMODE@
+-CXXFLAGS = 
++CXXFLAGS = @CXXFLAGS@
+ CYGPATH_W = @CYGPATH_W@
+ DEFS = @DEFS@
+ DEPDIR = @DEPDIR@
+@@ -2482,11 +2482,6 @@
+ 	ln -s debian/changelog ./ChangeLog
+ 
+ install: $(BUILT_SOURCES)
+-	@echo
+-	@echo "If you haven't typed \"make check\", you should do so"
+-	@echo "before installing."
+-	@echo
+-	@sleep 10
+ 	$(MAKE) $(AM_MAKEFLAGS) install-am
+ 
+ update: update-dist update-web
