@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  2.5
-%define       V_minor  4
+%define       V_minor  5
 %define       V_rules  1.6.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20080509
+Release:      20080606
 
 #   list of sources
 Source0:      http://www.modsecurity.org/download/modsecurity-apache_%{V_major}.%{V_minor}.tar.gz
