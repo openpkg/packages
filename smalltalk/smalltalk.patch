@@ -1,7 +1,7 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2008-01-07 16:56:52 +0100
-+++ doc/Makefile.in	2008-01-08 20:11:33 +0100
-@@ -742,7 +742,7 @@
+--- doc/Makefile.in.orig	2008-05-14 12:04:44 +0200
++++ doc/Makefile.in	2008-05-15 13:29:33 +0200
+@@ -747,7 +747,7 @@
  
  install-data-local: install-man
  	rm -f $(DESTDIR)$(man1dir)/gst-reload.1
@@ -9,10 +9,10 @@ Index: doc/Makefile.in
 +	$(LN_S) $(man1dir)/gst-load.1 $(DESTDIR)$(man1dir)/gst-reload.1
  
  $(srcdir)/blox.texi: $(top_srcdir)/packages/blox/tk/stamp-classes
- 	$(GST_DOC) -p BloxTK -o $(srcdir)/blox.texi BLOX.* || \
+ 	$(GST_PACKAGE) $(patsubst %, %/package.xml, $(^D)) \
 Index: lib-src/sincosl.c
---- lib-src/sincosl.c.orig	2005-06-21 16:10:43 +0200
-+++ lib-src/sincosl.c	2008-01-08 20:11:33 +0100
+--- lib-src/sincosl.c.orig	2008-01-09 18:20:46 +0100
++++ lib-src/sincosl.c	2008-05-15 13:29:33 +0200
 @@ -228,7 +228,7 @@
     Computed using gmp.
   */
@@ -22,29 +22,9 @@ Index: lib-src/sincosl.c
  
  /* x =  1.48437500000000000000000000000000000e-01L 3ffc3000000000000000000000000000 */
  /* cos(x) = 0.fd2f5320e1b790209b4dda2f98f79caaa7b873aff1014b0fbc5243766d03cb006bc837c4358 */
-Index: lib-src/trigl.c
---- lib-src/trigl.c.orig	2005-06-21 16:10:44 +0200
-+++ lib-src/trigl.c	2008-01-08 20:11:33 +0100
-@@ -214,7 +214,7 @@
-     }
- 
-   if (x >= 2.35619449019234492884698253745962716314787704953131
--      && x < 2.35619449019234492884698253745962716314787704953131)
-+      && x < 2.35619449019234492884698253745962716314787704953131) {
-     if (x > 0)
-       {
- 	/* 113 + 93 bit PI is ok */
-@@ -231,6 +231,7 @@
- 	y[1] = (z - y[0]) + PI_2_1t;
- 	return -1;
-       }
-+  }
- 
-   if (x + x == x || x != x)	/* x is +=oo or NaN */
-     {
 Index: libgst/prims.def
---- libgst/prims.def.orig	2008-01-06 17:36:03 +0100
-+++ libgst/prims.def	2008-01-08 20:11:33 +0100
+--- libgst/prims.def.orig	2008-05-14 12:02:33 +0200
++++ libgst/prims.def	2008-05-15 13:29:33 +0200
 @@ -1929,7 +1929,11 @@
        long double oopValue = FLOATQ_OOP_VALUE (oop1);
        if COMMON (oopValue >= MIN_ST_INT && oopValue <= MAX_ST_INT)
@@ -58,8 +38,8 @@ Index: libgst/prims.def
  	}
      }
 Index: snprintfv/snprintfv/format.c
---- snprintfv/snprintfv/format.c.orig	2007-08-22 13:43:55 +0200
-+++ snprintfv/snprintfv/format.c	2008-01-08 20:11:33 +0100
+--- snprintfv/snprintfv/format.c.orig	2008-01-09 18:20:48 +0100
++++ snprintfv/snprintfv/format.c	2008-05-15 13:29:33 +0200
 @@ -54,7 +54,7 @@
  #   define isinfl(x) isnanl ((x) - (x))
  #  endif
