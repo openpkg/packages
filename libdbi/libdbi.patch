@@ -1,7 +1,19 @@
-Index: libdbi-0.8.2/configure
---- libdbi-0.8.2/configure.orig	2005-09-28 21:01:35 +0200
-+++ libdbi-0.8.2/configure	2005-10-11 08:43:10 +0200
-@@ -19221,41 +19221,6 @@
+Index: libdbi-0.8.3/Makefile.in
+--- libdbi-0.8.3/Makefile.in.orig	2008-02-06 20:40:10 +0100
++++ libdbi-0.8.3/Makefile.in	2008-02-07 19:55:51 +0100
+@@ -180,7 +180,7 @@
+ sysconfdir = @sysconfdir@
+ target_alias = @target_alias@
+ AUTOMAKE_OPTIONS = foreign dist-zip
+-SUBDIRS = src include @docs_subdirs@
++SUBDIRS = src include
+ EXTRA_DIST = AUTHORS COPYING ChangeLog INSTALL README README.win32 README.osx TODO NEWS libdbi.spec.in config.h.in Makefile.w32 autogen.sh drivers/example/AUTHORS drivers/example/Makefile.am drivers/example/README drivers/example/TODO drivers/example/.cvsignore drivers/example/dbd_example.c drivers/example/dbd_example.h drivers/example/dbd_example.sgml
+ all: config.h
+ 	$(MAKE) $(AM_MAKEFLAGS) all-recursive
+Index: libdbi-0.8.3/configure
+--- libdbi-0.8.3/configure.orig	2008-02-06 20:40:11 +0100
++++ libdbi-0.8.3/configure	2008-02-07 19:29:13 +0100
+@@ -19234,41 +19234,6 @@
  
  
  
@@ -43,10 +55,10 @@ Index: libdbi-0.8.2/configure
  
  
  
-Index: libdbi-drivers-0.8.2-1/configure
---- libdbi-drivers-0.8.2-1/configure.orig	2005-09-20 20:45:26 +0200
-+++ libdbi-drivers-0.8.2-1/configure	2005-10-11 08:42:04 +0200
-@@ -19247,42 +19247,6 @@
+Index: libdbi-drivers-0.8.3-1/configure
+--- libdbi-drivers-0.8.3-1/configure.orig	2008-02-06 20:41:47 +0100
++++ libdbi-drivers-0.8.3-1/configure	2008-02-07 19:29:13 +0100
+@@ -19509,42 +19509,6 @@
  
  
  

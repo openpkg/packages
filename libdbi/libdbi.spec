@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dbi         0.8.2
-%define       V_dbi_drivers 0.8.2-1
+%define       V_dbi         0.8.3
+%define       V_dbi_drivers 0.8.3-1
 
 #   package information
 Name:         libdbi
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      %{V_dbi}
-Release:      20080101
+Release:      20080607
 
 #   package options
 %option       with_sqlite  yes
@@ -120,6 +120,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --with-dbi-incdir=`pwd`/../libdbi-%{V_dbi}/include \
+          --with-dbi-libdir=`pwd`/../libdbi-%{V_dbi}/src \
 %if "%{with_sqlite}" == "yes"
           --with-sqlite3 \
           --with-sqlite3-dir=%{l_prefix} \
@@ -149,15 +150,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/libdbi
     ( cd libdbi-[0-9]*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-*/*.pdf \
-         $RPM_BUILD_ROOT%{l_prefix}/share/libdbi/
     ) || exit $?
     ( cd libdbi-drivers-*
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-      mv $RPM_BUILD_ROOT%{l_prefix}/share/doc/libdbi-drivers/*.pdf \
-         $RPM_BUILD_ROOT%{l_prefix}/share/libdbi/
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/libdbi
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
