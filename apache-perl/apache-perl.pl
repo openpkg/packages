@@ -2,7 +2,8 @@
 ##  apache-perl.pl -- Apache Perl/mod_perl Startup Script
 ##
 
-$ENV{MOD_PERL} or die "you are not running mod_perl";
+#   sanity check run-time environment
+$ENV{MOD_PERL} or die "you are not running Apache/mod_perl";
 
 #   strict run-time environment
 use strict;

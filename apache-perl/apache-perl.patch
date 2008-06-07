@@ -1,24 +1,23 @@
-Index: ModPerl-Registry/lib/ModPerl/RegistryCooker.pm
---- ModPerl-Registry/lib/ModPerl/RegistryCooker.pm.orig	2006-11-20 00:31:41 +0100
-+++ ModPerl-Registry/lib/ModPerl/RegistryCooker.pm	2007-06-28 09:07:22 +0200
-@@ -337,7 +337,7 @@
-     my $self = shift;
+Index: lib/ModPerl/BuildMM.pm
+--- lib/ModPerl/BuildMM.pm.orig	2007-12-31 08:50:47 +0100
++++ lib/ModPerl/BuildMM.pm	2008-06-07 19:02:20 +0200
+@@ -359,7 +359,7 @@
  
-     my $path_info = $self->{REQ}->path_info;
--    my $script_name = $path_info && $self->{URI} =~ /$path_info$/
-+    my $script_name = $path_info && $self->{URI} =~ /\Q$path_info\E$/
-         ? substr($self->{URI}, 0, length($self->{URI}) - length($path_info))
-         : $self->{URI};
+     $apr_config ||= $build->get_apr_config();
  
-Index: xs/APR/APR/Makefile.PL
---- xs/APR/APR/Makefile.PL.orig	2006-11-20 00:31:02 +0100
-+++ xs/APR/APR/Makefile.PL	2007-06-28 09:07:22 +0200
-@@ -15,7 +15,7 @@
+-    if ($path =~ m/(Thread|Global)Mutex/) {
++    if ($path =~ m/(Thread|Global)(Mutex|RWLock)/) { 
+         return unless $apr_config->{HAS_THREADS};
+     }
  
- my %args;
+Index: src/modules/perl/modperl_apache_compat.h
+--- src/modules/perl/modperl_apache_compat.h.orig	2007-12-31 08:23:36 +0100
++++ src/modules/perl/modperl_apache_compat.h	2008-06-07 19:02:20 +0200
+@@ -22,6 +22,7 @@
+ #if !APR_HAS_THREADS
+ typedef unsigned long apr_os_thread_t;
+ typedef void * apr_thread_mutex_t;
++typedef void * apr_thread_rwlock_t;
+ #endif
  
--%args = map { split /=/, $_ } @ARGV;
-+%args = map { split /=/, $_, 2 } @ARGV;
- 
- $args{NAME}         = 'APR';
- $args{VERSION_FROM} = 'APR.pm';
+ /* back compat adjustements for older Apache versions
