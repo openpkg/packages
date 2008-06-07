@@ -129,7 +129,7 @@
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.0-beta3
 %define       V_module_porterstemmer       6.x-1.0
-%define       V_module_print               6.x-1.0-rc2
+%define       V_module_print               6.x-1.0-rc3
 %define       V_module_protected_node      6.x-1.3
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_recent_changes      6.x-1.x-dev
