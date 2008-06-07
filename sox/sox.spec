@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      14.0.0
-Release:      20080101
+Version:      14.0.1
+Release:      20080608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
@@ -42,8 +42,6 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  getopt
-PreReq:       getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,10 +64,10 @@ AutoReqProv:  no
 
 %build
     export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O} %{l_cppflags getopt}"
-    export CPPFLAGS="%{l_cppflags getopt}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
-    export LIBS="-lgetopt"
+    export LIBS=""
     case "%{l_platform -p}" in
         *-netbsd* ) LIBS="$LIBS -lossaudio" ;;
     esac
