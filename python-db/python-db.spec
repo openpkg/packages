@@ -43,7 +43,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20080414
+Release:      20080607
 
 #   package options
 %option       with_sqlite     yes
