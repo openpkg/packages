@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      MIT
 Version:      5.1.3
-Release:      20080125
+Release:      20080608
 
 #   package options
 %option       with_readline  no
@@ -41,6 +41,7 @@ Release:      20080125
 Source0:      http://www.lua.org/ftp/lua-%{version}.tar.gz
 Source1:      lua.pc
 Patch0:       lua.patch
+Patch1:       http://www.lua.org/ftp/patch-lua-%{version}
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +75,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
+    %patch -p0 -d src -P 1
 
 %build
     platform="posix"
