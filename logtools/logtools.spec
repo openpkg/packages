@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Logfile
 License:      Open Source
 Version:      0.13d
-Release:      20080606
+Release:      20080608
 
 #   list of sources
 Source0:      http://www.coker.com.au/logtools/logtools-%{version}.tgz
@@ -65,8 +65,8 @@ AutoReqProv:  no
 %track
     prog logtools = {
         version   = %{version}
-        url       = ftp://ftp.logtools.org/pub/logtools/
-        regex     = logtools-(__VER__)\.tar\.gz
+        url       = http://doc.coker.com.au/projects/logtools/
+        regex     = logtools-(__VER__)\.tgz
     }
 
 %prep
