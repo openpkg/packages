@@ -62,7 +62,7 @@ AutoReqProv:  no
         url       = http://luaforge.net/frs/?group_id=344
         regex     = luaposix-(__VER__)\.tar\.gz
     }
-    prog lua-regex:subdir = {
+    prog lua-posix:subdir = {
         version   = %{V_subdir}
         url       = http://luaforge.net/frs/?group_id=344
         regex     = download\.php/(\d+)/luaposix-(__VER__)\.tar\.gz
