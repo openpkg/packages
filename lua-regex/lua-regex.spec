@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_rexlib 2.3
+%define       V_rexlib 2.3.0
 %define       V_subdir 3439
 
 #   package information
