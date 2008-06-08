@@ -78,6 +78,9 @@ AutoReqProv:  no
     %patch -p0 -d src -P 1
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/local;%{l_prefix};g' \
+        src/luaconf.h
     platform="posix"
     case "%{l_platform -t}" in
         *-linux*   ) platform="linux"   ;;
