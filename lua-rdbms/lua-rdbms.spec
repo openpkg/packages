@@ -71,7 +71,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the Lua extension package for binding the Unix Socket API.
+    This is the Lua extension package for RDBMS access.
 
 %track
     prog lua-rdbms = {
