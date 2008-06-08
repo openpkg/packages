@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      0.34.0
-Release:      20080404
+Version:      0.35.0
+Release:      20080608
 
 #   list of sources
-Source0:      http://download.savannah.nongnu.org/releases/atool/atool-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/atool/atool-%{version}.tar.gz
 Patch0:       atool.patch
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog atool = {
         version   = %{version}
-        url       = http://savannah.nongnu.org/download/atool/
+        url       = http://download.savannah.gnu.org/releases/atool/
         regex     = atool-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
