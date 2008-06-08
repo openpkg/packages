@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.0b0
-%define       V_dist  1.0.0.Beta0
+%define       V_opkg  1.0.0
+%define       V_dist  1.0.0
 
 #   package information
 Name:         milter-sid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20080528
+Release:      20080608
 
 #   package options
 %option       with_fsl  yes
