@@ -1,7 +1,7 @@
 Index: atool
---- atool.orig	2008-04-03 19:21:32.000000000 +0200
-+++ atool	2008-04-04 08:22:29.000000000 +0200
-@@ -93,8 +93,8 @@
+--- atool.orig	2008-06-08 18:20:09 +0200
++++ atool	2008-06-08 21:43:41 +0200
+@@ -95,8 +95,8 @@
  $::cfg_path_nomarch         = 'nomarch';          # nomarch program
  $::cfg_path_pager           = 'pager';            # pager program
  $::cfg_path_rar             = 'rar';              # rar program
@@ -9,6 +9,6 @@ Index: atool
 -$::cfg_path_rpm2cpio        = 'rpm2cpio';         # rpm2cpio program
 +$::cfg_path_rpm             = 'openpkg rpm';      # rpm program
 +$::cfg_path_rpm2cpio        = 'openpkg rpm2cpio'; # rpm2cpio program
+ $::cfg_path_rzip	    = 'rzip';		  # rzip program
+ $::cfg_path_lrzip	    = 'lrzip';		  # lrzip program
  $::cfg_path_dpkg_deb        = 'dpkg-deb';         # dpkg-deb program
- $::cfg_path_tar             = 'tar';              # tar program
- $::cfg_path_unace           = 'unace';            # unace program
