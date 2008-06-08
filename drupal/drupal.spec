@@ -83,7 +83,7 @@
 %define       V_module_freelinking         6.x-1.2
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
-%define       V_module_geshifilter         6.x-1.0
+%define       V_module_geshifilter         6.x-1.1
 %define       V_module_globalredirect      6.x-1.x-dev
 %define       V_module_glossary            6.x-1.5
 %define       V_module_headerimage         6.x-1.x-dev
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080607
+Release:      20080608
 
 #   package options
 %option       with_mysql   yes
