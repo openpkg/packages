@@ -1,6 +1,6 @@
 Index: Make.inc.in
---- Make.inc.in.orig	2007-11-24 09:28:43 +0100
-+++ Make.inc.in	2008-04-04 18:45:54 +0200
+--- Make.inc.in.orig	2008-06-05 14:38:12 +0200
++++ Make.inc.in	2008-06-08 09:59:39 +0200
 @@ -15,7 +15,7 @@
  docdir		= @docdir@
  mandir		= @mandir@
@@ -20,8 +20,8 @@ Index: Make.inc.in
  RADIR		= ${radacctdir}
  LIBRADIUS	= $(top_builddir)/src/lib/$(LIBPREFIX)freeradius-radius.la
 Index: raddb/radiusd.conf.in
---- raddb/radiusd.conf.in.orig	2008-03-04 17:53:02 +0100
-+++ raddb/radiusd.conf.in	2008-04-04 18:45:54 +0200
+--- raddb/radiusd.conf.in.orig	2008-05-30 11:18:43 +0200
++++ raddb/radiusd.conf.in	2008-06-08 09:59:39 +0200
 @@ -62,7 +62,7 @@
  
  #  Location of config and logfiles.
@@ -32,9 +32,18 @@ Index: raddb/radiusd.conf.in
  # Should likely be ${localstatedir}/lib/radiusd
  db_dir = $(raddbdir)
 Index: src/main/event.c
---- src/main/event.c.orig	2008-03-15 13:04:28 +0100
-+++ src/main/event.c	2008-04-04 20:06:14 +0200
-@@ -2284,6 +2284,9 @@
+--- src/main/event.c.orig	2008-06-06 15:10:27 +0200
++++ src/main/event.c	2008-06-08 10:04:40 +0200
+@@ -982,7 +982,7 @@
+ 			break;
+ 		}
+ 
+-#if defined(HAVE_PTHREAD_H) || defined(WITH_PROXY)
++#if defined(HAVE_PTHREAD_H)
+ 		/*
+ 		 *	A child thread MAY still be running on the
+ 		 *	request.  Ask the thread to stop working on
+@@ -2532,6 +2532,9 @@
  	rad_listen_t *listener = ctx;
  	RAD_REQUEST_FUNP fun;
  	REQUEST *request;
@@ -46,7 +55,7 @@ Index: src/main/event.c
  
 Index: src/modules/rlm_sql/drivers/Makefile.in
 --- src/modules/rlm_sql/drivers/Makefile.in.orig	2006-07-06 18:54:27 +0200
-+++ src/modules/rlm_sql/drivers/Makefile.in	2008-04-04 18:45:54 +0200
++++ src/modules/rlm_sql/drivers/Makefile.in	2008-06-08 09:59:39 +0200
 @@ -16,7 +16,7 @@
  
  common:
