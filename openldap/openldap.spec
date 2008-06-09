@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      GPL
-Version:      2.4.9
-Release:      20080508
+Version:      2.4.10
+Release:      20080609
 
 #   package options
 %option       with_server   yes
