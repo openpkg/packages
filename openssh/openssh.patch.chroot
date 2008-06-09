@@ -75,7 +75,7 @@ Index: session.c
 +			    if (strncmp(new_root, "/./", 3) == 0) {
 +			        *new_root = '\0';
 +			        new_root += 2;
-+			        safe_chroot(user_dir, pw->pw_uid);
++			        safely_chroot(user_dir, pw->pw_uid);
 +			        pw->pw_dir = new_root;
 +			        break;
 +			    }
