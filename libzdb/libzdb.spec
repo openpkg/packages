@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
-Version:      2.2.1
-Release:      20080602
+Version:      2.2.2
+Release:      20080609
 
 #   package options
 %option       with_mysql          no
