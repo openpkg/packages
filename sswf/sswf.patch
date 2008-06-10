@@ -1,0 +1,48 @@
+Index: include/sswf/libsswf.h
+--- include/sswf/libsswf.h.orig	2007-12-26 23:17:00 +0100
++++ include/sswf/libsswf.h	2008-06-10 22:37:53 +0200
+@@ -71,7 +71,7 @@
+ typedef	unsigned __int32	uint32_t;
+ typedef	__int64			int64_t;
+ typedef	unsigned __int64	uint64_t;
+-#elif IRIX
++#elif IRIX || defined(__FreeBSD__)
+ #include	<inttypes.h>
+ #else
+ #include	<stdint.h>
+@@ -86,12 +86,14 @@
+ /* wint_t is an "equivalent" to wchar_t without being limited to 16 bits as on MS-Windows */
+ #ifndef _MSVC
+ #ifndef __APPLE_CC__
++#ifndef __FreeBSD__
+ #ifndef _WINT_T
+ #define _WINT_T
+ typedef unsigned int	wint_t;
+ #endif
+ #endif
+ #endif
++#endif
+ 
+ #ifndef	M_PI
+ #define	M_PI		3.14159265358979323846
+@@ -103,7 +105,7 @@
+ #define	rint(x)		((double) (long) floor(x + 0.5))
+ #endif
+ 
+-#ifdef _LIBICONV_H
++#if defined(_LIBICONV_H) && !defined(__FreeBSD__)
+ #define	ICONV_INPUT_CAST
+ #else
+ /* older versions of iconv() were broken in regard to the
+Index: include/sswf/libsswf_c.h
+--- include/sswf/libsswf_c.h.orig	2007-12-26 23:17:00 +0100
++++ include/sswf/libsswf_c.h	2008-06-10 22:38:11 +0200
+@@ -38,7 +38,7 @@
+ 
+ #include <stdlib.h>
+ #include <stdarg.h>
+-#if IRIX
++#if IRIX || defined(__FreeBSD__)
+ #include <inttypes.h>
+ #endif
+ 
