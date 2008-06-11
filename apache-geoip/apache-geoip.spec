@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      1.2.3
-Release:      20080427
+Version:      1.2.4
+Release:      20080611
 
 #   list of sources
 Source0:      http://www.maxmind.com/download/geoip/api/mod_geoip2/mod_geoip2_%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n mod_geoip2_%{version}
+    %setup -q -n mod_geoip2-%{version}
 
 %build
     #   build module
