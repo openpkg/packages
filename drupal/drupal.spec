@@ -134,7 +134,7 @@
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
-%define       V_module_scheduler           6.x-1.1
+%define       V_module_scheduler           6.x-1.2-rc1
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
 %define       V_module_sections            6.x-1.2
@@ -188,7 +188,7 @@
 %define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
-%define       V_theme_framework            6.x-1.8
+%define       V_theme_framework            6.x-1.9
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
