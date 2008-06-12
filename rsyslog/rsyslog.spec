@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Logfile
 License:      GPL
 Version:      3.19.7
-Release:      20080611
+Release:      20080612
 
 #   package options
 %option       with_kerberos no
@@ -85,10 +85,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
+    %patch -p0
 
 %build
     #   configure program
+    %{l_shtool} subst %{l_value -s -a} \
+         tools/syslogd.c
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
