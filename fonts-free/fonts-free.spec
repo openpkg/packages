@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_liberation 3
+%define       V_liberation 1.0-1
 %define       V_vera       1.10
 %define       V_dejavu     2.25
 %define       V_cardo      98
@@ -48,10 +48,10 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080519
+Release:      20080612
 
 #   list of sources
-Source0:      http://www.redhat.com/f/fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
 Source1:      http://ftp.gnome.org/pub/GNOME/sources/ttf-bitstream-vera/%{V_vera}/ttf-bitstream-vera-%{V_vera}.tar.bz2
 Source2:      http://switch.dl.sourceforge.net/dejavu/dejavu-fonts-ttf-%{V_dejavu}.tar.bz2
 Source3:      http://scholarsfonts.net/cardo%{V_cardo}.zip
@@ -86,8 +86,8 @@ AutoReqProv:  no
 %track
     prog fonts-free:liberation = {
         version   = %{V_liberation}
-        url       = http://www.redhat.com/promo/fonts/
-        regex     = liberation-fonts-ttf-(\d+)\.tar\.gz
+        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        regex     = liberation-fonts-(__VER__)\.zip
     }
     prog fonts-free:vera = {
         version   = %{V_vera}
@@ -156,7 +156,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
+    %setup -q -T -c
+    %{l_prefix}/bin/unzip -q -x %{SOURCE0}
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %{l_prefix}/bin/unzip -q -x %{SOURCE3}
@@ -185,7 +186,7 @@ AutoReqProv:  no
     #   install font: Liberation
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Liberation
-    cp  liberation-fonts-*/Liberation*.ttf \
+    cp  liberation-fonts/Liberation*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Liberation
 
     #   install font: Vera
