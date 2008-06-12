@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_openpkg   9.27
-%define       V_bsd_comp  927
-%define       V_bsd_real  9.27-20080331.1
-%define       V_lnx_comp  927
-%define       V_lnx_real  9.27-20080331.1
-%define       V_sol_comp  927
-%define       V_sol_real  9.27-20080331.1
+%define       V_openpkg   9.50
+%define       V_bsd_comp  950
+%define       V_bsd_real  9.50
+%define       V_lnx_comp  950
+%define       V_lnx_real  9.50
+%define       V_sol_comp  950
+%define       V_sol_real  9.50
 
 #   package information
 Name:         opera
@@ -41,12 +41,12 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20080402
+Release:      20080612
 
 #   list of sources
-Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/static/opera-%{V_bsd_real}-static-qt.i386.freebsd-en.tar.bz2
-Source1:      ftp://ftp.opera.com/pub/opera/linux/%{V_lnx_comp}/final/en/i386/static/opera-%{V_lnx_real}-static-qt.i386-en.tar.bz2
-Source2:      ftp://ftp.opera.com/pub/opera/unix/solaris/%{V_sol_comp}/final/en/sparc/static/opera-%{V_sol_real}-static-qt-sol8-sparc-en.tar.bz2
+Source0:      ftp://ftp.opera.com/pub/opera/unix/freebsd/%{V_bsd_comp}/final/en/shared/opera-%{V_bsd_real}-freebsd6-shared-qt3.i386.tar.bz2
+Source1:      ftp://ftp.opera.com/pub/opera/linux/%{V_lnx_comp}/final/en/i386/static/opera-%{V_lnx_real}.gcc4-static-qt3.i386.tar.bz2
+Source2:      ftp://ftp.opera.com/pub/opera/unix/solaris/%{V_sol_comp}/final/en/intel/static/opera-%{V_sol_real}.gcc3-static-qt3.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
