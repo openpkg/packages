@@ -77,7 +77,7 @@
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-1.1
 %define       V_module_flashvideo          6.x-1.3
-%define       V_module_flexifilter         6.x-1.1-rc1
+%define       V_module_flexifilter         6.x-1.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.2
 %define       V_module_footnotes           6.x-1.1
