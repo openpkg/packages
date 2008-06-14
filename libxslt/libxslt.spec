@@ -32,10 +32,11 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      1.1.24
-Release:      20080523
+Release:      20080614
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
+Patch0:       libxslt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
