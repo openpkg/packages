@@ -172,5 +172,17 @@ case "$cmd" in
             @l_prefix@/bin/openpkg rc drupal start >/dev/null 2>&1 || true
         fi
         ;;
+
+    edit )
+        ##
+        ##  interactively edit the database
+        ##
+
+        if [ ".$db_type" = .mysql ]; then
+            @l_prefix@/bin/mysql --user="$db_suser" --password="$db_spass" "$db_name"
+        elif [ ".$db_type" = .pgsql ]; then
+            PGPASSWORD="$db_spass" @l_prefix@/bin/psql -U "$db_suser" -d "$db_name"
+        fi
+        ;;
 esac
 
