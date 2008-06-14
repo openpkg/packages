@@ -34,6 +34,10 @@ License:      MIT-style
 Version:      1.1.24
 Release:      20080614
 
+#   package options
+%option       with_regexp  no
+%option       with_crypto  no
+
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
 Patch0:       libxslt.patch
@@ -45,6 +49,14 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  libxml >= 2.6.32
 PreReq:       libxml >= 2.6.32
+%if "%{with_regexp}" == "yes"
+BuildPreReq:  pcre
+PreReq:       pcre
+%endif
+%if "%{with_crypto}" == "yes"
+BuildPreReq:  gcrypt
+PreReq:       gcrypt
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,16 +80,27 @@ AutoReqProv:  no
         configure
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    LIBS="-lz -liconv" \
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export LIBS="-lz -liconv"
+%if "%{with_regexp}" == "yes"
+    CPPFLAGS="$CPPFLAGS -DEXSLT_REGEXP_ENABLED"
+    LIBS="$LIBS -lpcre"
+    %{l_shtool} subst \
+        -e 's;\(@EXSLT_LIBS@\);\1 -lpcre;g' \
+        libexslt.pc.in
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-libxml-prefix=%{l_prefix} \
+%if "%{with_crypto}" == "yes"
+        --with-crypto \
+%else
         --without-crypto \
+%endif
         --without-debug \
         --without-python \
         --disable-shared
