@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      2.6.32
-Release:      20080409
+Release:      20080615
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
@@ -41,8 +41,10 @@ Patch0:       libxml.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, zlib, libiconv, make
-PreReq:       OpenPKG, openpkg >= 20040130, zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  zlib, libiconv
+PreReq:       zlib, libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -79,8 +81,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-iconv=%{l_prefix} \
+        --with-zlib=%{l_prefix} \
         --disable-shared \
-        --disable-corba \
         --without-threads \
         --without-python
     %{l_make} %{l_mflags -O}
@@ -91,8 +93,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
