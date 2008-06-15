@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg  3.0.5
-%define       V_dist  3.0.5
+%define       V_opkg  3.0.7
+%define       V_dist  3.0.7
 
 #   package information
 Name:         ctrlproxy
 Summary:      Internet Relay Chat (IRC) Client Proxy
-URL:          http://ctrlproxy.vernstok.nl/
+URL:          http://www.ctrlproxy.org/
 Vendor:       J. Vernooij & D. Poelzleithner
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080615
 
 #   list of sources
-Source0:      http://ctrlproxy.vernstok.nl/releases/ctrlproxy-%{V_dist}.tar.gz
+Source0:      http://www.ctrlproxy.org/releases/ctrlproxy-%{V_dist}.tar.gz
 Patch0:       ctrlproxy.patch
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog ctrlproxy = {
         version   = %{V_dist}
-        url       = http://ctrlproxy.vernstok.nl/
+        url       = http://www.ctrlproxy.org/
         regex     = ctrlproxy-(__VER__)\.tar\.gz
     }
 
@@ -79,7 +79,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
