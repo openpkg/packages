@@ -446,6 +446,7 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
+PreReq:       apache-php::with_xslt = yes
 PreReq:       apache-php::with_sendmail = yes
 %if "%{with_mysql}" == "yes"
 PreReq:       apache-php::with_mysql = yes
