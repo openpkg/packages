@@ -50,7 +50,7 @@
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-0.13
 %define       V_module_countdowntimer      6.x-2.18
-%define       V_module_css_injector        6.x-1.1
+%define       V_module_css_injector        6.x-1.2
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.0
@@ -64,14 +64,14 @@
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.x-dev
 %define       V_module_extlink             6.x-1.6
-%define       V_module_faq                 6.x-1.6
+%define       V_module_faq                 6.x-1.7
 %define       V_module_faq_ask             6.x-1.2
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.2-1
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_feedapi             6.x-1.2
 %define       V_module_filebrowser         6.x-1.4
-%define       V_module_fileframework       6.x-1.0-alpha1
+%define       V_module_fileframework       6.x-1.0-alpha2
 %define       V_module_fivestar            6.x-1.12
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
@@ -178,7 +178,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.0-beta3
+%define       V_module_views               6.x-2.0-beta4
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta5
 %define       V_module_weather             6.x-2.2
