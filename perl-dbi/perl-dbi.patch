@@ -119,9 +119,9 @@ Index: DBD-mysql-4.007/dbdimp.h
  #include <mysql.h>  /* Comes with MySQL-devel */
  #include <mysqld_error.h>  /* Comes MySQL */
  
-Index: DBI-1.602/Makefile.PL
---- DBI-1.602/Makefile.PL.orig	2007-06-28 15:12:27 +0200
-+++ DBI-1.602/Makefile.PL	2008-02-02 10:57:18 +0100
+Index: DBI-1.605/Makefile.PL
+--- DBI-1.605/Makefile.PL.orig	2007-06-28 15:12:27 +0200
++++ DBI-1.605/Makefile.PL	2008-02-02 10:57:18 +0100
 @@ -343,3 +343,4 @@
  }
  
