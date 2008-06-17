@@ -1,6 +1,6 @@
-Index: EV-3.41/Makefile.PL
---- EV-3.41/Makefile.PL.orig	2008-04-14 13:31:02 +0200
-+++ EV-3.41/Makefile.PL	2008-05-24 10:47:08 +0200
+Index: EV-3.42/Makefile.PL
+--- EV-3.42/Makefile.PL.orig	2008-04-14 13:31:02 +0200
++++ EV-3.42/Makefile.PL	2008-05-24 10:47:08 +0200
 @@ -3,7 +3,9 @@
  use Config;
  use ExtUtils::MakeMaker;
