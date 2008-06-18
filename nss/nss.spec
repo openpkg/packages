@@ -23,8 +23,7 @@
 
 #   package version
 %define       V_major 3
-%define       V_minor 11
-%define       V_micro 9
+%define       V_minor 12
 
 #   package information
 Name:         nss
@@ -36,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MPL
-Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20080525
+Version:      %{V_major}.%{V_minor}
+Release:      20080618
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_%{V_major}_%{V_minor}_%{V_micro}_RTM/src/nss-%{version}.tar.gz
+Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_%{V_major}_%{V_minor}_RTM/src/nss-%{version}.tar.gz
 Source1:      nss.pc
 Source2:      nss.sh
 Patch0:       nss.patch
@@ -64,7 +63,7 @@ AutoReqProv:  no
 
 %track
     prog nss = {
-        version   = %{V_major}_%{V_minor}_%{V_micro}
+        version   = %{V_major}_%{V_minor}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/
         regex     = NSS_(__VER__)
     }
