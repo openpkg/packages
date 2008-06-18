@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.812
+%define       V_libwww_perl                           5.813
 %define       V_uri                                   1.37
 %define       V_uri_fetch                             0.08
 %define       V_cgi                                   3.37
@@ -45,7 +45,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.30
+%define       V_cgi_session                           4.32
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080616
+Release:      20080618
 
 #   package options
 %option       with_curl  no
