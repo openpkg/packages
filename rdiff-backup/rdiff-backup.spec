@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      1.1.15
-Release:      20080104
+Version:      1.1.16
+Release:      20080618
 
 #   list of sources
-Source0:      http://download.savannah.nongnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
