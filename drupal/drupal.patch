@@ -330,7 +330,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.24 2008/06/16 16:11:13 rse Exp $ */
++/* $Id: drupal.patch,v 1.25 2008/06/18 16:03:06 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -844,3 +844,25 @@ Index: sites/all/modules/helpers/includes/dra_pgsql.inc
 +  }
 +  return $array;
 +}
+
+-----------------------------------------------------------------------------
+
+Fix PostgreSQL usage.
+
+Index: sites/all/modules/nodeupdates/nodeupdates.install
+--- sites/all/modules/nodeupdates/nodeupdates.install.orig	2007-12-31 15:11:57 +0100
++++ sites/all/modules/nodeupdates/nodeupdates.install	2008-06-18 18:00:08 +0200
+@@ -15,10 +15,10 @@
+ 
+     case 'pgsql':
+       db_query("CREATE TABLE {nodeupdates} (
+-        nid integer(10) NOT NULL default '0',
++        nid integer NOT NULL default '0',
+         title varchar(128) NOT NULL default '',
+-        message longtext NOT NULL default '',
+-        timestamp integer(11) NOT NULL default '0'
++        message text NOT NULL default '',
++        timestamp integer NOT NULL default '0'
+       )");
+       break;
+   }
