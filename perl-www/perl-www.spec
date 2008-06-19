@@ -33,7 +33,7 @@
 %define       V_cgi_echo                              1.05
 %define       V_cgi_lite                              2.02
 %define       V_cgi_panel                             0.97
-%define       V_cgi_application                       4.06
+%define       V_cgi_application                       4.10
 %define       V_cgi_application_plugin_autorunmode    0.15
 %define       V_cgi_application_plugin_forward        1.06
 %define       V_cgi_application_plugin_anytemplate    0.17
@@ -62,7 +62,7 @@
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
-%define       V_www_curl                              4.00
+%define       V_www_curl                              4.02
 %define       V_www_mechanize                         1.34
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.08
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080618
+Release:      20080619
 
 #   package options
 %option       with_curl  no
