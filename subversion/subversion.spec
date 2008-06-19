@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.4.6
-%define       V_opkg      1.4.6
+%define       V_dist      1.5.0
+%define       V_opkg      1.5.0
 %define       V_cvs2svn   2.1.1
 %define       V_svn2cvs   20080504
 %define       V_book_html 20080504
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20080504
+Release:      20080619
 
 #   package options
 %option       with_cvs2svn  no
@@ -98,6 +98,7 @@ PreReq:       ruby
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Provides:     subversion = %{version}-%{release}
 
 %description
     Subversion is a modern Version Control System (VCS) providing most
@@ -110,7 +111,7 @@ AutoReqProv:  no
     prog subversion = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
-        regex     = subversion-(\d+\.\d+\.\d+)\.tar\.bz2
+        regex     = subversion-(1\.5\.\d+)\.tar\.bz2
     }
     prog subversion:cvs2svn = {
         version   = %{V_cvs2svn}
@@ -161,10 +162,11 @@ AutoReqProv:  no
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-berkeley-db=%{l_prefix} \
         --with-dbm=db45 \
         --with-ssl=openssl \
-        --with-zlib \
+        --with-zlib=%{l_prefix} \
         --without-libxml2 \
         --without-gssapi \
 %if "%{with_apache}" == "yes"
@@ -194,8 +196,8 @@ AutoReqProv:  no
 
     #   build Perl bindings
 %if "%{with_perl}" == "yes"
-    ( cd apr;      ln -s .libs/libapr-0.a .     ) || exit $?
-    ( cd apr-util; ln -s .libs/libaprutil-0.a . ) || exit $?
+    ( cd apr;      ln -s .libs/libapr-1.a .     ) || exit $?
+    ( cd apr-util; ln -s .libs/libaprutil-1.a . ) || exit $?
     %{l_make} %{l_mflags} swig-pl
 %endif
 
@@ -238,7 +240,7 @@ AutoReqProv:  no
 %endif
 
     #   adjust APR installation for SVN local namespace
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/include/apr-0
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
       for i in *; do
           mv $i ../subversion-1/svn_$i
       done
@@ -274,18 +276,18 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libexpat.*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion/neon
     rmdir  $RPM_BUILD_ROOT%{l_prefix}/libexec/subversion >/dev/null 2>&1 || true
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/apr-0
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/apr-1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/svn-revision.txt
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/subversion-1/mod_dav_svn.h
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/build
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/build-1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/neon*
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   install svn_load_dirs(1) tool
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
-        contrib/client-side/svn_load_dirs.pl \
+        contrib/client-side/svn_load_dirs/svn_load_dirs.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/svn_load_dirs
 
     #   install Subversion default global configuration files
