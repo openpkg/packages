@@ -77,7 +77,7 @@
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-1.1
 %define       V_module_flashvideo          6.x-1.3
-%define       V_module_flexifilter         6.x-1.x-dev
+%define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.2
 %define       V_module_footnotes           6.x-1.1
@@ -97,7 +97,7 @@
 %define       V_module_httpauth            6.x-1.0
 %define       V_module_i18n                6.x-1.0-beta1
 %define       V_module_iconizer            6.x-1.1
-%define       V_module_image               6.x-1.0-alpha1
+%define       V_module_image               6.x-1.0-alpha2
 %define       V_module_image_caption       6.x-2.x-dev
 %define       V_module_imce                6.x-1.0
 %define       V_module_imceimage           6.x-1.x-dev
@@ -148,7 +148,7 @@
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
 %define       V_module_sections            6.x-1.2
-%define       V_module_services            6.x-1.x-dev
+%define       V_module_services            6.x-0.9
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.x-dev
 %define       V_module_simplefeed          6.x-1.x-dev
@@ -225,7 +225,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080618
+Release:      20080619
 
 #   package options
 %option       with_mysql   yes
