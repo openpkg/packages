@@ -25,7 +25,7 @@
 %define       V_major             1.1
 %define       V_minor             rc12
 %define       V_minor_sieve       5
-%define       V_minor_managesieve rc10
+%define       V_minor_managesieve rc12
 %define       V_managesieve       0.10.2
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080619
+Release:      20080620
 
 #   package options
 %option       with_fsl          yes
