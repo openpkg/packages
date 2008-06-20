@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.12.1
-Release:      20080211
+Version:      0.14.0
+Release:      20080620
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/aria2/aria2c-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,11 +57,11 @@ AutoReqProv:  no
     prog aria2 = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/aria2/
-        regex     = aria2-(\d(\.\d+)+)\.tar\.bz2
+        regex     = aria2c?-(\d(\.\d+)+)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n aria2c-%{version}
 
 %build
     CC="%{l_cc}" \
@@ -89,6 +89,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
