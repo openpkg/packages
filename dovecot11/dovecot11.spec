@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major             1.1
-%define       V_minor             rc12
+%define       V_minor             rc13
 %define       V_minor_sieve       5
 %define       V_minor_managesieve rc12
 %define       V_managesieve       0.10.2
