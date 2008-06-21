@@ -127,7 +127,7 @@
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_clone          6.x-1.0-beta2
 %define       V_module_node_privacy_byrole 6.x-1.2
-%define       V_module_nodeauthor          6.x-1.6
+%define       V_module_nodeauthor          6.x-1.7
 %define       V_module_nodehierarchy       6.x-1.0
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
@@ -225,7 +225,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080619
+Release:      20080621
 
 #   package options
 %option       with_mysql   yes
