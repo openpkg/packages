@@ -79,7 +79,7 @@
 %define       V_module_flashvideo          6.x-1.3
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
-%define       V_module_footermap           6.x-1.2
+%define       V_module_footermap           6.x-1.3
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.0-beta1
@@ -144,7 +144,7 @@
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
-%define       V_module_scheduler           6.x-1.2-rc1
+%define       V_module_scheduler           6.x-1.2-rc2
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
 %define       V_module_sections            6.x-1.2
@@ -188,7 +188,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-1.2-95
+%define       V_module_yui_editor          6.x-1.2-97
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -225,7 +225,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080621
+Release:      20080623
 
 #   package options
 %option       with_mysql   yes
