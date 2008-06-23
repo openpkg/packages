@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      BSD
-Version:      2.1pre36
-Release:      20080513
+Version:      2.1pre37
+Release:      20080623
 
 #   list of sources
 Source0:      http://links.twibright.com/download/links-%{version}.tar.gz
