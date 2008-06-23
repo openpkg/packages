@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.16
-Release:      20080429
+Version:      1.17
+Release:      20080623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
