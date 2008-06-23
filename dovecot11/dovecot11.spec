@@ -23,9 +23,9 @@
 
 #   package version
 %define       V_major             1.1
-%define       V_minor             rc13
+%define       V_minor             1
 %define       V_minor_sieve       5
-%define       V_minor_managesieve rc12
+%define       V_minor_managesieve 1
 %define       V_managesieve       0.10.2
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080620
+Release:      20080623
 
 #   package options
 %option       with_fsl          yes
@@ -53,7 +53,7 @@ Release:      20080620
 %option       with_sieve        yes
 
 #   list of sources
-Source0:      http://www.dovecot.org/releases/%{V_major}/rc/dovecot-%{V_major}.%{V_minor}.tar.gz
+Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
 Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V_minor_sieve}.tar.gz
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
@@ -110,7 +110,7 @@ Provides:     dovecot = %{version}-%{release}
     prog dovecot11 = {
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(1\.1(\.(?:rc)\d+)+)\.tar\.gz
+        regex     = dovecot-(1\.1(\.\d+)+)\.tar\.gz
     }
     prog dovecot11:sieve = {
         version   = %{V_major}.%{V_minor_sieve}
