@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_spring_framework  2.5.4
+%define       V_spring_framework  2.5.5
 
 #   package information
 Name:         spring
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Library
 License:      ASF
 Version:      %{V_spring_framework}
-Release:      20080428
+Release:      20080623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/springframework/spring-framework-%{V_spring_framework}.zip
