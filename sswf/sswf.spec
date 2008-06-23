@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.8.2
-Release:      20080610
+Version:      1.8.3
+Release:      20080623
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sswf/sswf-%{version}-src.tar.bz2
