@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 6.4.2
-%define       V_minor 0
+%define       V_minor 1
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -81,7 +81,7 @@ AutoReqProv:  no
     prog imagemagick = {
         version   = %{V_dist}
         url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
-        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
+        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.(bz2|gz)
     }
 
 %prep
