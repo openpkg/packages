@@ -131,6 +131,7 @@ AutoReqProv:  no
         --with-png \
         --with-xml \
         --with-lcms \
+        --with-freetype \
         --without-gvc \
         --without-perl \
 %if "%{with_x11}" == "yes"
