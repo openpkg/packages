@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4RC4
-%define       V_dist S-3.4RC4-200806091311
+%define       V_opkg 3.4
+%define       V_dist R-3.4-200806172000
 
 #   package information
 Name:         ecj
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_opkg}
-Release:      20080610
+Release:      20080625
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/ecj-%{V_opkg}.jar
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog ecj = {
         version   = %{version}
         url       = http://download.eclipse.org/eclipse/downloads/
-        regex     = Stream\s+Stable\sBuild.+?drops/S-(__VER__)-
+        regex     = Latest\s+Release.+?drops/R-(__VER__)-
     }
 
 %prep
