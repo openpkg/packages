@@ -26,7 +26,7 @@ Index: filters/conffilt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/imakeflt.l
 --- filters/imakeflt.l.orig	2006-05-21 21:50:19 +0200
 +++ filters/imakeflt.l	2008-01-07 18:53:31 +0100
@@ -61,7 +61,7 @@ Index: filters/latexflt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/lex-filt.l
 --- filters/lex-filt.l.orig	2006-05-21 21:50:19 +0200
 +++ filters/lex-filt.l	2008-01-07 18:57:13 +0100
@@ -75,7 +75,7 @@ Index: filters/lex-filt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/mailfilt.l
 --- filters/mailfilt.l.orig	2006-05-21 21:50:19 +0200
 +++ filters/mailfilt.l	2008-01-07 18:57:24 +0100
@@ -130,18 +130,7 @@ Index: filters/ps-filt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
-Index: filters/rb-filt.l
---- filters/rb-filt.l.orig	2007-11-25 21:04:46 +0100
-+++ filters/rb-filt.l	2008-01-07 19:11:08 +0100
-@@ -1,7 +1,5 @@
- %s CODE HERE SSTRING DSTRING RD SUBST
- 
--%o 6000
--
- %{
- 
- /*
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/rpm-filt.l
 --- filters/rpm-filt.l.orig	2007-05-26 16:51:13 +0200
 +++ filters/rpm-filt.l	2008-01-07 19:11:29 +0100
@@ -153,7 +142,7 @@ Index: filters/rpm-filt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/sccsfilt.l
 --- filters/sccsfilt.l.orig	2007-11-26 13:00:06 +0100
 +++ filters/sccsfilt.l	2008-01-07 19:11:53 +0100
@@ -177,7 +166,7 @@ Index: filters/sh-filt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/tcl-filt.l
 --- filters/tcl-filt.l.orig	2006-05-21 21:50:48 +0200
 +++ filters/tcl-filt.l	2008-01-07 19:12:29 +0100
@@ -188,7 +177,7 @@ Index: filters/tcl-filt.l
 -
  %{
  /*
-  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.6 2008/01/14 18:38:48 rse Exp $
+  * $Header: /v/openpkg/cvs/openpkg-src/vile/vile.patch,v 1.7 2008/06/25 06:48:28 rse Exp $
 Index: filters/txt-filt.l
 --- filters/txt-filt.l.orig	2007-11-26 13:08:36 +0100
 +++ filters/txt-filt.l	2008-01-07 19:12:42 +0100
@@ -213,3 +202,53 @@ Index: filters/vilefilt.l
  %{
  
  /*
+Index: filters/sql-filt.l
+--- filters/sql-filt.l.orig	2008-06-25 08:44:31 +0200
++++ filters/sql-filt.l	2008-06-25 08:44:58 +0200
+@@ -33,21 +33,8 @@
+ static int began_state;
+ static int saved_state;
+ 
+-static void
+-begin_oneliner(void)
+-{
+-    new_state(ONE_LINE);
+-    next_line = LEAD;
+-    flt_bfr_begin(String_attr);
+-}
+-
+-static void
+-finish_oneliner(void)
+-{
+-    flt_bfr_finish();
+-    new_state(next_line);
+-    next_line = LEAD;
+-}
++static void begin_oneliner(void);
++static void finish_oneliner(void);
+ 
+ /******************************************************************************/
+ 
+@@ -221,6 +208,22 @@
+ %%
+ 
+ static void
++begin_oneliner(void)
++{
++    new_state(ONE_LINE);
++    next_line = 0;
++    flt_bfr_begin(String_attr);
++}
++
++static void
++finish_oneliner(void)
++{
++    flt_bfr_finish();
++    new_state(next_line);
++    next_line = 0;
++}
++
++static void
+ init_filter(int before GCC_UNUSED)
+ {
+     (void) before;

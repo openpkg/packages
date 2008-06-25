@@ -22,23 +22,9 @@
 ##
 
 #   package version
-%define       V_base    9.6
+%define       V_base    9.7
 %define       V_patch1  a
-%define       V_patch2  b
-%define       V_patch3  c
-%define       V_patch4  d
-%define       V_patch5  e
-%define       V_patch6  f
-%define       V_patch7  g
-%define       V_patch8  h
-%define       V_patch9  i
-%define       V_patch10 j
-%define       V_patch11 k
-%define       V_patch12 l
-%define       V_patch13 m
-%define       V_patch14 n
-%define       V_patch15 o
-%define       V_patchL  %{V_patch15}
+%define       V_patchL  %{V_patch1}
 
 #   package information
 Name:         vile
@@ -51,7 +37,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20080602
+Release:      20080625
 
 #   package options
 %option       with_x11   no
@@ -60,20 +46,6 @@ Release:      20080602
 Source0:      ftp://invisible-island.net/vile/vile-%{V_base}.tgz
 Patch0:       vile.patch
 Patch1:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch1}.patch.gz
-Patch2:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch2}.patch.gz
-Patch3:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch3}.patch.gz
-Patch4:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch4}.patch.gz
-Patch5:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch5}.patch.gz
-Patch6:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch6}.patch.gz
-Patch7:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch7}.patch.gz
-Patch8:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch8}.patch.gz
-Patch9:       ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch9}.patch.gz
-Patch10:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch10}.patch.gz
-Patch11:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch11}.patch.gz
-Patch12:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch12}.patch.gz
-Patch13:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch13}.patch.gz
-Patch14:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch14}.patch.gz
-Patch15:      ftp://invisible-island.net/vile/patches/vile-%{V_base}%{V_patch15}.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -109,20 +81,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n vile-%{V_base}
     %patch -p1 -P 1
-    %patch -p1 -P 2
-    %patch -p1 -P 3
-    %patch -p1 -P 4
-    %patch -p1 -P 5
-    %patch -p1 -P 6
-    %patch -p1 -P 7
-    %patch -p1 -P 8
-    %patch -p1 -P 9
-    %patch -p1 -P 10
-    %patch -p1 -P 11
-    %patch -p1 -P 12
-    %patch -p1 -P 13
-    %patch -p1 -P 14
-    %patch -p1 -P 15
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
     %{l_shtool} subst \
