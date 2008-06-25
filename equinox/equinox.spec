@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4RC4
-%define       V_dist S-3.4RC4-200806091311
+%define       V_opkg 3.4
+%define       V_dist R-3.4-200806172000
 
 #   package information
 Name:         equinox
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      EPL
 Version:      %{V_opkg}
-Release:      20080624
+Release:      20080625
 
 #   list of sources
 Source0:      http://download.eclipse.org/eclipse/equinox/drops/%{V_dist}/eclipse-equinox-%{V_opkg}.zip
