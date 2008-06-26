@@ -53,7 +53,7 @@
     cmd="$cmd $milter_dkim_flags"
     ( umask 002
       export DK_TMPDIR="$milter_dkim_tmpdir"
-      rm -f $milter_dkim_socket >/dev/null 2>&2 || true
+      rm -f $milter_dkim_socket >/dev/null 2>&1 || true
       eval $cmd
     ) || exit $?
 
