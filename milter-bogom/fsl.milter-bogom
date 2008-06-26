@@ -1,0 +1,16 @@
+##
+##  fsl.milter-bogom -- OSSP fsl configuration
+##
+
+ident (bogom)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/milter-bogom/milter-bogom.log",
+            perm=0644
+        )
+    }
+};
+

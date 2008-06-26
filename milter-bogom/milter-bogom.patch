@@ -1,0 +1,12 @@
+Index: milter.c
+--- milter.c.orig	2008-06-25 23:47:40 +0200
++++ milter.c	2008-06-26 08:32:58 +0200
+@@ -41,7 +41,7 @@
+ #include <fcntl.h>
+ #endif
+ 
+-#include "libmilter/mfapi.h"
++#include "milter/mfapi.h"
+ #include "conf.h"
+ 
+ /* defaults */
