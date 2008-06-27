@@ -131,7 +131,7 @@
 %define       V_module_nodehierarchy       6.x-1.0
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
-%define       V_module_pathauto            6.x-1.0
+%define       V_module_pathauto            6.x-1.1
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pingback            6.x-1.0
@@ -225,7 +225,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080626
+Release:      20080627
 
 #   package options
 %option       with_mysql   yes
