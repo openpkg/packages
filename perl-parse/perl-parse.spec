@@ -35,7 +35,7 @@
 %define       V_parse_recdescent_consumer 1.03
 %define       V_parse_recdescent_topiary  0.05
 %define       V_parse_yapp                1.05
-%define       V_parse_eyapp               1.110
+%define       V_parse_eyapp               1.111
 %define       V_parse_earley              0.15
 %define       V_parse_lex                 2.15
 %define       V_parse_flex                0.11
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080619
+Release:      20080627
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
