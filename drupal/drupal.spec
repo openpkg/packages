@@ -172,6 +172,7 @@
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinymce             6.x-1.1-dev
+%define       V_module_tinytinymce         6.x-1.7
 %define       V_module_token               6.x-1.10
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
@@ -389,25 +390,26 @@ Source144:    http://ftp.drupal.org/files/projects/texy-%{V_module_texy}.tar.gz
 Source145:    http://ftp.drupal.org/files/projects/themebuilder-%{V_module_themebuilder}.tar.gz
 Source146:    http://ftp.drupal.org/files/projects/themesettingsapi-%{V_module_themesettingsapi}.tar.gz
 Source147:    http://ftp.drupal.org/files/projects/tinymce-%{V_module_tinymce}.tar.gz
-Source148:    http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
-Source149:    http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
-Source150:    http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
-Source151:    http://ftp.drupal.org/files/projects/twikifilter-%{V_module_twikifilter}.tar.gz
-Source152:    http://ftp.drupal.org/files/projects/upload_image-%{V_module_upload_image}.tar.gz
-Source153:    http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
-Source154:    http://ftp.drupal.org/files/projects/views-%{V_module_views}.tar.gz
-Source155:    http://ftp.drupal.org/files/projects/virtual_site-%{V_module_virtual_site}.tar.gz
-Source156:    http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
-Source157:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.tar.gz
-Source158:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
-Source159:    http://ftp.drupal.org/files/projects/xmlcontent-%{V_module_xmlcontent}.tar.gz
-Source160:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
-Source161:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
-Source162:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
-Source163:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
-Source164:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
-Source165:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
-Source166:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
+Source148:    http://ftp.drupal.org/files/projects/tinytinymce-%{V_module_tinytinymce}.tar.gz
+Source149:    http://ftp.drupal.org/files/projects/token-%{V_module_token}.tar.gz
+Source150:    http://ftp.drupal.org/files/projects/trackback-%{V_module_trackback}.tar.gz
+Source151:    http://ftp.drupal.org/files/projects/trash-%{V_module_trash}.tar.gz
+Source152:    http://ftp.drupal.org/files/projects/twikifilter-%{V_module_twikifilter}.tar.gz
+Source153:    http://ftp.drupal.org/files/projects/upload_image-%{V_module_upload_image}.tar.gz
+Source154:    http://ftp.drupal.org/files/projects/util-%{V_module_util}.tar.gz
+Source155:    http://ftp.drupal.org/files/projects/views-%{V_module_views}.tar.gz
+Source156:    http://ftp.drupal.org/files/projects/virtual_site-%{V_module_virtual_site}.tar.gz
+Source157:    http://ftp.drupal.org/files/projects/votingapi-%{V_module_votingapi}.tar.gz
+Source158:    http://ftp.drupal.org/files/projects/weather-%{V_module_weather}.tar.gz
+Source159:    http://ftp.drupal.org/files/projects/wishlist-%{V_module_wishlist}.tar.gz
+Source160:    http://ftp.drupal.org/files/projects/xmlcontent-%{V_module_xmlcontent}.tar.gz
+Source161:    http://ftp.drupal.org/files/projects/xmlsitemap-%{V_module_xmlsitemap}.tar.gz
+Source162:    http://ftp.drupal.org/files/projects/xstandard-%{V_module_xstandard}.tar.gz
+Source163:    http://ftp.drupal.org/files/projects/yui-%{V_module_yui}.tar.gz
+Source164:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_calendar}.tar.gz
+Source165:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
+Source166:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
+Source167:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
 Source200:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
 Source201:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
 Source202:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
@@ -1209,6 +1211,11 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = tinymce-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
+    prog drupal:module_tinytinymce = {
+        version   = %{V_module_tinytinymce}
+        url       = http://ftp.drupal.org/files/projects/
+        regex     = tinytinymce-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+    }
     prog drupal:module_token = {
         version   = %{V_module_token}
         url       = http://ftp.drupal.org/files/projects/
@@ -1553,6 +1560,7 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE164}
       %{l_tar} xfz %{SOURCE165}
       %{l_tar} xfz %{SOURCE166}
+      %{l_tar} xfz %{SOURCE167}
     ) || exit $?
 
     #   install additional themes
@@ -1596,7 +1604,12 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/tinymce || exit $?
       unzip -q -x %{SOURCE304}
-      mv ../img_assist/drupalimage tinymce/jscripts/tiny_mce/plugins/
+      cp -r ../img_assist/drupalimage tinymce/jscripts/tiny_mce/plugins/
+    ) || exit $?
+    ( cd sites/all/modules/tinytinymce || exit $?
+      unzip -q -x %{SOURCE304}
+      mv tinymce-jscripts-tiny_mce-plugins-pagebreak tinymce/jscripts/tiny_mce/plugins/pagebreak
+      cp -r ../img_assist/drupalimage tinymce/jscripts/tiny_mce/plugins/
     ) || exit $?
     ( cd sites/all/modules/print || exit $?
       %{l_tar} xfz %{SOURCE305}
