@@ -144,7 +144,7 @@
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
-%define       V_module_scheduler           6.x-1.2-rc2
+%define       V_module_scheduler           6.x-1.2
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.0
 %define       V_module_sections            6.x-1.2
@@ -180,7 +180,7 @@
 %define       V_module_util                6.x-2.3
 %define       V_module_views               6.x-2.0-beta4
 %define       V_module_virtual_site        6.x-1.3
-%define       V_module_votingapi           6.x-2.0-beta5
+%define       V_module_votingapi           6.x-2.0-beta6
 %define       V_module_weather             6.x-2.2
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
@@ -225,7 +225,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080627
+Release:      20080629
 
 #   package options
 %option       with_mysql   yes
