@@ -111,8 +111,8 @@
 %define       V_module_jtooltips           6.x-1.8
 %define       V_module_jq_maphilight       6.x-1.0-beta1
 %define       V_module_jump                6.x-1.x-dev
-%define       V_module_lightbox2           6.x-1.7
-%define       V_module_link                6.x-2.2
+%define       V_module_lightbox2           6.x-1.8
+%define       V_module_link                6.x-2.3
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.1
 %define       V_module_login_destination   6.x-1.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080629
+Release:      20080630
 
 #   package options
 %option       with_mysql   yes
