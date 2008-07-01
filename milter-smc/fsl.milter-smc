@@ -1,0 +1,16 @@
+##
+##  fsl.milter-smc -- OSSP fsl configuration
+##
+
+ident (smc-milter)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/milter-smc/milter-smc.log",
+            perm=0644
+        )
+    }
+};
+

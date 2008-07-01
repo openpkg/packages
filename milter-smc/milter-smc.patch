@@ -1,0 +1,33 @@
+Index: configure
+--- configure.orig	2008-06-29 16:18:15 +0200
++++ configure	2008-07-01 21:15:59 +0200
+@@ -2198,7 +2198,7 @@
+ 
+ 
+ CFLAGS="-O2 -Wall -D_GNU_SOURCE -D_REENTRANT -Wextra"
+-LIBS="-pthread"
++LIBS="$LIBS -pthread"
+ 
+ # Checks for programs.
+ ac_ext=c
+@@ -7410,13 +7410,13 @@
+ 
+ 
+ if test "$prefix" = "NONE"; then prefix=""; fi
+-eval CONFIG_FILE="${sysconfdir}/smc-milter.conf"
+-eval USERS_FILE="${sysconfdir}/smc-milter.users"
+-eval HOSTS_FILE="${sysconfdir}/smc-milter.hosts"
+-eval SOCKET_FILE="${localstatedir}/lib/smc-milter/smc-milter.sock"
+-eval CACHE_FILE="${localstatedir}/lib/smc-milter/smc-milter.dat"
+-eval PID_FILE="${localstatedir}/run/smc-milter/smc-milter.pid"
+-eval TMP_FILE="${localstatedir}/tmp/smc-file.XXXXXX"
++eval CONFIG_FILE="${sysconfdir}/milter-smc.conf"
++eval USERS_FILE="${sysconfdir}/milter-smc.users"
++eval HOSTS_FILE="${sysconfdir}/milter-smc.hosts"
++eval SOCKET_FILE="${localstatedir}/milter-smc.sock"
++eval CACHE_FILE="${localstatedir}/milter-smc.dat"
++eval PID_FILE="${localstatedir}/milter-smc.pid"
++eval TMP_FILE="${localstatedir}/milter-smc.tmp.XXXXXX"
+ eval CLAMD_SOCKET_FILE="/var/lib/clamav/clamd.socket"
+ 
+ 
