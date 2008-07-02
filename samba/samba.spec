@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.0.30
-Release:      20080530
+Version:      3.2.0
+Release:      20080702
 
 #   package options
 %option       with_pam   no
@@ -99,7 +99,9 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/.winbindd;' \
-        source/nsswitch/winbindd_nss.h
+        source/nsswitch/winbind_struct_protocol.h
+    perl -e '$txt = join("", <STDIN>); $txt =~ s/(\$\(LIBS\))((?:[^\n]*\\\n)*[^\n]*)(\n)/$2 $1$3/sg; print STDOUT $txt;' \
+        <source/Makefile.in >source/Makefile.in.new && mv source/Makefile.in.new source/Makefile.in
 
 %build
     cd source
