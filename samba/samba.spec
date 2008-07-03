@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.2.0
-Release:      20080702
+Release:      20080703
 
 #   package options
 %option       with_pam   no
@@ -140,6 +140,7 @@ AutoReqProv:  no
         --with-piddir=%{l_prefix}/var/samba/run \
         --with-privatedir=%{l_prefix}/var/samba/run/private \
         --with-swatdir=%{l_prefix}/share/samba \
+        --with-static-libs=libtalloc,libtdb,libnetapi,libaddns,libsmbclient,libsmbsharemodes \
         --without-included-popt \
         --with-winbind \
 %if "%{with_acl}" == "yes"
