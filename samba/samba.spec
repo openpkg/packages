@@ -140,8 +140,15 @@ AutoReqProv:  no
         --with-piddir=%{l_prefix}/var/samba/run \
         --with-privatedir=%{l_prefix}/var/samba/run/private \
         --with-swatdir=%{l_prefix}/share/samba \
+        --disable-shared-libs \
         --with-static-libs=libtalloc,libtdb,libnetapi,libaddns,libsmbclient,libsmbsharemodes,libwbclient \
         --without-included-popt \
+        --without-libtalloc \
+        --without-libtdb \
+        --without-libnetapi \
+        --without-libaddns \
+        --without-libsmbclient \
+        --without-libsmbsharemodes \
         --with-winbind \
 %if "%{with_acl}" == "yes"
         --with-acl-support \

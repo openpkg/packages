@@ -1,6 +1,18 @@
+Index: source/configure
+--- source/configure.orig	2008-07-01 14:39:06 +0200
++++ source/configure	2008-07-03 22:10:38 +0200
+@@ -70080,6 +70080,8 @@
+ else
+ 	LIBWBCLIENT_STATIC=$LIBWBCLIENT_STATIC_TARGET
+ fi
++LIBWBCLIENT_STATIC=$LIBWBCLIENT_STATIC_TARGET
++LIBWBCLIENT_SHARED=$LIBWBCLIENT_STATIC_TARGET
+ 
+ if test x"$HAVE_WINBIND" = x"yes"; then
+         { echo "$as_me:$LINENO: result: yes" >&5
 Index: source/lib/sysquotas_4A.c
 --- source/lib/sysquotas_4A.c.orig	2008-07-01 14:33:07 +0200
-+++ source/lib/sysquotas_4A.c	2008-07-01 21:00:55 +0200
++++ source/lib/sysquotas_4A.c	2008-07-03 22:09:34 +0200
 @@ -71,6 +71,10 @@
  #define dqb_curinodes	dqb_curfiles
  #endif
@@ -14,7 +26,7 @@ Index: source/lib/sysquotas_4A.c
  #else
 Index: source/smbd/uid.c
 --- source/smbd/uid.c.orig	2008-07-01 14:33:07 +0200
-+++ source/smbd/uid.c	2008-07-01 21:00:55 +0200
++++ source/smbd/uid.c	2008-07-03 22:09:34 +0200
 @@ -157,7 +157,11 @@
  	NT_USER_TOKEN *token = NULL;
  	int num_groups = 0;
