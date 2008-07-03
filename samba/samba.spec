@@ -140,7 +140,7 @@ AutoReqProv:  no
         --with-piddir=%{l_prefix}/var/samba/run \
         --with-privatedir=%{l_prefix}/var/samba/run/private \
         --with-swatdir=%{l_prefix}/share/samba \
-        --with-static-libs=libtalloc,libtdb,libnetapi,libaddns,libsmbclient,libsmbsharemodes \
+        --with-static-libs=libtalloc,libtdb,libnetapi,libaddns,libsmbclient,libsmbsharemodes,libwbclient \
         --without-included-popt \
         --with-winbind \
 %if "%{with_acl}" == "yes"
@@ -165,6 +165,7 @@ AutoReqProv:  no
         --without-ads \
 %endif
         --with-vfs \
+        --disable-dnssd \
         --disable-pie \
         --disable-cups \
         $options
