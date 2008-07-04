@@ -34,7 +34,7 @@
 %define       V_pdf_api2_simple         1.1.4u
 %define       V_pdf_extract             3.03
 %define       V_pdf_create              1.01
-%define       V_pdf_reuse               0.33
+%define       V_pdf_reuse               0.35
 %define       V_pdf_table               0.9.3
 
 #   package information
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080628
+Release:      20080704
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
