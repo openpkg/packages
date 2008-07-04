@@ -83,7 +83,7 @@
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.0-beta1
-%define       V_module_freelinking         6.x-1.2
+%define       V_module_freelinking         6.x-1.3
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.1
@@ -92,7 +92,7 @@
 %define       V_module_gotwo               6.x-1.0
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
-%define       V_module_htmlawed            6.x-2.1
+%define       V_module_htmlawed            6.x-2.3
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_httpauth            6.x-1.0
 %define       V_module_i18n                6.x-1.0-beta1
@@ -104,7 +104,7 @@
 %define       V_module_img_assist          6.x-1.0-beta1
 %define       V_module_img_filter          6.x-2.2
 %define       V_module_int_meta            6.x-1.0-beta
-%define       V_module_jquery_plugin       6.x-1.3
+%define       V_module_jquery_plugin       6.x-1.4
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.0
 %define       V_module_jstools             6.x-1.0
@@ -179,10 +179,10 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.0-beta4
+%define       V_module_views               6.x-2.0-rc1
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta6
-%define       V_module_weather             6.x-2.2
+%define       V_module_weather             6.x-2.3
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080630
+Release:      20080704
 
 #   package options
 %option       with_mysql   yes
