@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.6.1
-Release:      20080416
+Version:      0.6.2
+Release:      20080704
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/P/PA/PARTICLE/parrot-%{version}.tar.gz
+Source0:      http://www.cpan.org/authors/id/C/CH/CHROMATIC/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = http://www.cpan.org/authors/id/P/PA/PARTICLE/
+        url       = http://www.cpan.org/authors/id/C/CH/CHROMATIC/
         regex     = parrot-(__VER__)\.tar\.gz
     }
 

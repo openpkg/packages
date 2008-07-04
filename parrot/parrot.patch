@@ -45,3 +45,16 @@ Index: config/init/hints/linux.pm
          libparrot_shared       => 'libparrot$(SHARE_EXT).$(SOVERSION)',
          libparrot_shared_alias => 'libparrot$(SHARE_EXT)',
          libparrot_soname       => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
+Index: src/packdump.c
+--- src/packdump.c.orig	2008-07-04 11:46:26 +0200
++++ src/packdump.c	2008-07-04 11:47:27 +0200
+@@ -36,8 +36,7 @@
+         __attribute__nonnull__(3);
+ 
+ static void pobj_flag_dump(PARROT_INTERP, ARGIN(long flags))
+-        __attribute__nonnull__(1)
+-        __attribute__nonnull__(2);
++        __attribute__nonnull__(1);
+ 
+ /* Don't modify between HEADERIZER BEGIN / HEADERIZER END.  Your changes will be lost. */
+ /* HEADERIZER END: static */
