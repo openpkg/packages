@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-07-03 19:31:07 +0200
++++ Makefile.in	2008-07-04 18:10:37 +0200
+@@ -492,7 +492,7 @@
+ 
+ mod_auth_openid.la: libmodauthopenid.la
+ 	${APXS} -c -o $@ $< ${APACHE_CFLAGS} ${OPKELE_CFLAGS} ${OPKELE_LIBS} \
+-			    ${SQLITE3_CFLAGS} ${PCRE_LIBS} ${CURL_LIBS}
++			    ${SQLITE3_CFLAGS} ${PCRE_LIBS} ${CURL_LIBS} ${LIBS}
+ # Tell versions [3.59,3.63) of GNU make to not export all variables.
+ # Otherwise a system limit (for SysV at least) may be exceeded.
+ .NOEXPORT:

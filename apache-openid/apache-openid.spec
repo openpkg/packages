@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: DSO still has obscure unresolved symbol "_ZNSsC1ERKSs"
-
 #   package information
 Name:         apache-openid
 Summary:      Apache Extension: OpenID Authentication
@@ -39,14 +37,15 @@ Release:      20080704
 #   list of sources
 Source0:      http://butterfat.net/releases/mod_auth_openid/mod_auth_openid-%{version}.tar.gz
 Source1:      apache-openid.conf
+Patch0:       apache-openid.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823, apache
-BuildPreReq:  libopkele, sqlite, pcre, curl
-PreReq:       libopkele, sqlite, pcre, curl
+BuildPreReq:  libopkele, sqlite, pcre, curl, tidy
+PreReq:       libopkele, sqlite, pcre, curl, tidy
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,13 +61,14 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mod_auth_openid-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lopkele -lsqlite3 -lstdc++" \
+    LIBS="-lopkele -lsqlite3 -ltidy -lcrypto -lstdc++" \
     AUTOCONF="true" \
     ACLOCAL="true" \
     AUTOHEADER="true" \
