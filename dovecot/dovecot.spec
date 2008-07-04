@@ -22,10 +22,11 @@
 ##
 
 #   package version
-%define       V_major        1.0
-%define       V_minor        15
-%define       V_minor_sieve  3
-%define       V_managesieve  9.3
+%define       V_major             1.1
+%define       V_minor             1
+%define       V_minor_sieve       5
+%define       V_minor_managesieve 1
+%define       V_managesieve       0.10.3
 
 #   package information
 Name:         dovecot
@@ -57,7 +58,7 @@ Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Patch0:       dovecot.patch
-Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor}-MANAGESIEVE-v%{V_managesieve}.diff.gz
+Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor_managesieve}-managesieve-%{V_managesieve}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -108,7 +109,7 @@ AutoReqProv:  no
     prog dovecot = {
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(1\.0(\.\d+)+)\.tar\.gz
+        regex     = dovecot-(1\.1(\.\d+)+)\.tar\.gz
     }
     prog dovecot:sieve = {
         version   = %{V_major}.%{V_minor_sieve}
@@ -118,7 +119,7 @@ AutoReqProv:  no
     prog dovecot:managesieve = {
         version   = %{V_managesieve}
         url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_major}\.%{V_minor}-MANAGESIEVE-v(__VER__)\.diff\.gz
+        regex     = dovecot-%{V_major}\.%{V_minor_managesieve}-managesieve-(__VER__)\.diff\.gz
     }
 
 %prep
@@ -166,10 +167,12 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/dovecot \
         --with-ssldir=%{l_prefix}/etc/dovecot/ssl \
         --datadir=%{l_prefix}/share/dovecot \
+        --docdir=%{l_prefix}/share/dovecot/doc \
         --with-rundir=%{l_prefix}/var/dovecot/run \
         --with-libiconv-prefix=%{l_prefix} \
         --with-ssl=openssl \
         --with-deliver \
+        --with-docs \
 %if "%{with_ldap}" == "yes"
         --with-ldap \
 %else
@@ -210,6 +213,10 @@ AutoReqProv:  no
 %else
         --without-pop3d \
 %endif
+        --without-gc \
+        --without-gssapi \
+        --without-lucene \
+        --without-vpopmail \
         --enable-shared \
         --disable-static
     %{l_make} %{l_mflags -O}
@@ -291,7 +298,7 @@ AutoReqProv:  no
         '%dir %attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot/run' \
         '%dir %attr(0750,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot/run/login' \
         '%doc %{l_prefix}/share/dovecot/doc' \
-        '%doc %{l_prefix}/share/dovecot/wiki'
+        '%doc %{l_prefix}/share/dovecot/doc/wiki'
 
 %files -f files
 
