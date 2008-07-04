@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT-style
 Version:      1.6.4
-Release:      20080412
+Release:      20080704
 
 #   package options
 %option       with_pdf      yes
@@ -83,7 +83,7 @@ AutoReqProv:  no
     prog cairo = {
         version   = %{version}
         url       = http://cairographics.org/releases/
-        regex     = \bcairo-(__VER__)\.tar\.gz
+        regex     = \bcairo-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
