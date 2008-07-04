@@ -26,7 +26,7 @@
 %define       V_minor             1
 %define       V_minor_sieve       5
 %define       V_minor_managesieve 1
-%define       V_managesieve       0.10.2
+%define       V_managesieve       0.10.3
 
 #   package information
 Name:         dovecot11
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080623
+Release:      20080704
 
 #   package options
 %option       with_fsl          yes
