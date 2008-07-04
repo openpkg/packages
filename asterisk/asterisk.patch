@@ -78,7 +78,7 @@ Index: apps/app_backticks.c
 +
 +#include "asterisk.h"
 +
-+ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.40 $")
++ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.41 $")
 +
 +#include <stdio.h> 
 +#include <asterisk/file.h>
@@ -430,3 +430,22 @@ Index: sounds/sounds.xml
  		</member>
  		<member name="EXTRA-SOUNDS-EN-GSM" displayname="English, GSM format" >
  		</member>
+Index: main/http.c
+--- main/http.c.orig	2008-04-24 00:54:41 +0200
++++ main/http.c	2008-07-04 19:41:01 +0200
+@@ -417,14 +417,8 @@
+ 		ast_log(LOG_WARNING, "Got unexpected GMIME_IS_MESSAGE_PARTIAL\n");
+ 		return;
+ 	} else if (GMIME_IS_MULTIPART(part)) {
+-		GList *l;
+-		
+ 		ast_log(LOG_WARNING, "Got unexpected GMIME_IS_MULTIPART, trying to process subparts\n");
+-		l = GMIME_MULTIPART (part)->subparts;
+-		while (l) {
+-			process_message_callback(l->data, cbinfo);
+-			l = l->next;
+-		}
++		g_mime_multipart_foreach(GMIME_MULTIPART(part), process_message_callback, cbinfo);
+ 	} else if (GMIME_IS_PART(part)) {
+ 		const char *filename;
+ 

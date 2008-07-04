@@ -219,6 +219,8 @@ AutoReqProv:  no
         -e 's;lua5.1/lua.h;lua/lua.h;' \
         -e 's;ffmpeg/avcodec.h;libavcodec/avcodec.h;' \
         configure
+    ( echo "ac_cv_prog_CONFIG_GMIME='pkg-config gmime-2.4'"
+    ) >config.cache
     cflags="%{l_cflags -O}"
     cppflags="%{l_cppflags ncurses lua .}"
     ldflags="%{l_ldflags}"
@@ -242,6 +244,7 @@ AutoReqProv:  no
     LDFLAGS="$ldflags" \
     LIBS="$libs" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc \
