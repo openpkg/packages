@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.1
-Release:      20080701
+Release:      20080705
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog milter-smc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/smc-milter/
+        url       = http://prdownloads.sourceforge.net/milter/
         regex     = smc-milter-(\d+(\.\d+)+)\.tar\.gz
     }
 
