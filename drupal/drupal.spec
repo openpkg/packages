@@ -53,7 +53,7 @@
 %define       V_module_css_injector        6.x-1.2
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
-%define       V_module_daily               6.x-1.0
+%define       V_module_daily               6.x-1.1
 %define       V_module_devel               6.x-1.9
 %define       V_module_dhtml_menu          6.x-2.1
 %define       V_module_diff                6.x-2.0
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080704
+Release:      20080705
 
 #   package options
 %option       with_mysql   yes
