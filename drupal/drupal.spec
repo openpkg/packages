@@ -83,7 +83,7 @@
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.0-beta1
-%define       V_module_freelinking         6.x-1.3
+%define       V_module_freelinking         6.x-1.4
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.1
