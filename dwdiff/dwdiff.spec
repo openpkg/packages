@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      GPL
-Version:      1.3
-Release:      20080101
+Version:      1.4
+Release:      20080706
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tgz
@@ -73,7 +73,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --without-gettext
+        --without-gettext \
+        --without-unicode
     %{l_make} %{l_mflags -O}
 
 %install
