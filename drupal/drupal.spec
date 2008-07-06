@@ -152,7 +152,7 @@
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.x-dev
 %define       V_module_simplefeed          6.x-1.x-dev
-%define       V_module_slideshow_creator   6.x-1.27
+%define       V_module_slideshow_creator   6.x-1.28
 %define       V_module_splash              6.x-2.3
 %define       V_module_stringoverrides     6.x-1.6
 %define       V_module_subscriptions       6.x-1.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080705
+Release:      20080706
 
 #   package options
 %option       with_mysql   yes
