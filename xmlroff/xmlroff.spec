@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
-License:      GPL
-Version:      0.5.5
-Release:      20080310
+License:      BSD
+Version:      0.6.0
+Release:      20080707
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
