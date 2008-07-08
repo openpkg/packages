@@ -32,7 +32,7 @@
 %define       V_module_archive             6.x-1.2
 %define       V_module_atom                6.x-1.0
 %define       V_module_autologout          6.x-1.5
-%define       V_module_avatar_selection    6.x-1.3
+%define       V_module_avatar_selection    6.x-1.4
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.x-dev
 %define       V_module_biblio              6.x-1.0-beta3
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080706
+Release:      20080708
 
 #   package options
 %option       with_mysql   yes
