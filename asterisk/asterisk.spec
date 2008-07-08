@@ -22,12 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg                  1.6.0b9
-%define       V_asterisk              1.6.0-beta9
-%define       V_asterisk_addons       1.6.0-beta4
-%define       V_asterisk_sounds_core  1.4.12
-%define       V_asterisk_sounds_extra 1.4.7
-%define       V_chan_capi             1_6_1
+%define       V_opkg                     1.6.0b9
+%define       V_asterisk                 1.6.0-beta9
+%define       V_asterisk_addons          1.6.0-beta4
+%define       V_asterisk_sounds_core_en  1.4.12
+%define       V_asterisk_sounds_core_de  20080705
+%define       V_asterisk_sounds_extra_en 1.4.7
+%define       V_chan_capi                1_6_1
 
 #   package information
 Name:         asterisk
@@ -40,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080704
+Release:      20080708
 
 #   package options
 %option       with_zaptel  no
@@ -60,11 +61,12 @@ Release:      20080704
 #   list of sources
 Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
 Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
-Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core}.tar.gz
-Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra}.tar.gz
-Source4:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
-Source5:      asterisk.txt
-Source6:      rc.asterisk
+Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core_en}.tar.gz
+Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra_en}.tar.gz
+Source4:      http://www.amooma.de/asterisk/sprachbausteine/asterisk-core-sounds-de-gsm-%{V_asterisk_sounds_core_de}.tar.gz
+Source5:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source6:      asterisk.txt
+Source7:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
@@ -140,15 +142,20 @@ AutoReqProv:  no
         url       = http://downloads.digium.com/pub/asterisk/releases/
         regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:sounds_core = {
-        version   = %{V_asterisk_sounds_core}
+    prog asterisk:sounds_core_en = {
+        version   = %{V_asterisk_sounds_core_en}
         url       = http://downloads.digium.com/pub/telephony/sounds/releases/
         regex     = asterisk-core-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
-    prog asterisk:sounds_extra = {
-        version   = %{V_asterisk_sounds_extra}
+    prog asterisk:sounds_extra_en = {
+        version   = %{V_asterisk_sounds_extra_en}
         url       = http://downloads.digium.com/pub/telephony/sounds/releases/
         regex     = asterisk-extra-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
+    }
+    prog asterisk:sounds_core_de = {
+        version   = %{V_asterisk_sounds_core_de}
+        url       = http://www.amooma.de/asterisk/sprachbausteine/
+        regex     = asterisk-core-sounds-de-gsm-(__VER__)\.tar\.gz
     }
     prog asterisk:chan_capi = {
         version   = %{V_chan_capi}
@@ -159,12 +166,12 @@ AutoReqProv:  no
 %prep
     %setup -q -n asterisk-%{V_asterisk}
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
-    %setup -q -n asterisk-%{V_asterisk} -D -T -a 4
+    %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
     %patch -p0
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
-        -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core};' \
-        -e 's;\(EXTRA_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_extra};' \
+        -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core_en};' \
+        -e 's;\(EXTRA_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_extra_en};' \
         sounds/Makefile
     %{l_shtool} subst \
         -e 's;-lradiusclient-ng;-lradiusclient;g' \
@@ -390,6 +397,13 @@ AutoReqProv:  no
           INSTALL="%{l_shtool} install -c"
     ) || exit $?
 %endif
+
+    #   install addon sounds
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/sounds/de
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/share/asterisk/sounds/de
+      %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
+    ) || exit $?
 
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/autosupport >/dev/null 2>&1 || true
