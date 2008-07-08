@@ -25,7 +25,7 @@
 %define       V_avis          1.2.1
 %define       V_avis_server   1.2.1
 %define       V_avis_client   1.1.0
-%define       V_avis_client_c 0.1.0
+%define       V_avis_client_c 0.2.0
 
 #   package information
 Name:         avis
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_avis}
-Release:      20080628
+Release:      20080708
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/avis/avis-src-%{V_avis_server}.zip
@@ -91,6 +91,7 @@ AutoReqProv:  no
     ( cd avis-client-%{V_avis_client_c}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      LIBS="-lm" \
       ./configure \
           --prefix=%{l_prefix} \
           --disable-shared
