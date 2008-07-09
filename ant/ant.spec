@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_ant   1.7.0
+%define       V_ant   1.7.1
 %define       V_ivy   2.0.0-beta2
 %define       V_junit 4.4
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20080305
+Release:      20080709
 
 #   package options
 %option       with_docs  no
