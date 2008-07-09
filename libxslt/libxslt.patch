@@ -428,6 +428,15 @@ Index: libexslt/strings.c
 Index: libxslt/extra.c
 --- libxslt/extra.c.orig	2007-01-03 16:11:57 +0100
 +++ libxslt/extra.c	2008-06-14 22:39:04 +0200
+@@ -154,7 +154,7 @@ xsltFunctionNodeSet(xmlXPathParserContex
+  * Okay the following really seems unportable and since it's not
+  * part of any standard I'm not too ashamed to do this
+  */
+-#if defined(linux) || defined(__sun)
++#if defined(linux)
+ #if defined(HAVE_MKTIME) && defined(HAVE_LOCALTIME) && defined(HAVE_ASCTIME)
+ #define WITH_LOCALTIME
+ 
 @@ -244,7 +244,12 @@
       * Calling localtime() has the side-effect of setting timezone.
       * After we know the timezone, we can adjust for it

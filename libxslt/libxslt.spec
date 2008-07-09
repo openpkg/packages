@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XML
 License:      MIT-style
 Version:      1.1.24
-Release:      20080614
+Release:      20080709
 
 #   package options
 %option       with_regexp  no
