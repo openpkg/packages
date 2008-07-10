@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080419
+Release:      20080710
 
 #   list of sources
 Source0:      http://www.squidguard.org/Downloads/Devel/squidGuard-%{V_dist}.tar.gz
