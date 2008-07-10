@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.2
+%define       V_drupal                     6.3
 
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.x-dev
@@ -163,7 +163,7 @@
 %define       V_module_tableofcontents     6.x-2.1
 %define       V_module_tabs                6.x-1.x-dev
 %define       V_module_taxonomy_browser    6.x-1.3
-%define       V_module_taxonomy_delegate   6.x-1.2
+%define       V_module_taxonomy_delegate   6.x-1.3
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.0-rc3
 %define       V_module_teleport            6.x-1.0
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080708
+Release:      20080710
 
 #   package options
 %option       with_mysql   yes
