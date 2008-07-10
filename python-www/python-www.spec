@@ -25,7 +25,7 @@
 %define       V_python        2.5
 %define       V_webpy         0.23
 %define       V_cheetah       2.0.1
-%define       V_genshi        0.5
+%define       V_genshi        0.5.1
 
 #   package information
 Name:         python-www
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20080610
+Release:      20080710
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
