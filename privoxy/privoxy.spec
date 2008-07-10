@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      3.0.9
-Release:      20080709
+Release:      20080710
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-beta-src.tar.gz
@@ -105,6 +105,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/privoxy/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/var/privoxy/log/*
     %{l_shtool} subst \
+        -e 's;^\(user-manual\).*;\1 %{l_prefix}/share/privoxy/doc/user-manual/;' \
         -e 's;^\(confdir\).*;\1 %{l_prefix}/etc/privoxy;' \
         -e 's;^\(logdir\).*;\1 %{l_prefix}/var/privoxy/log;' \
         -e 's;logfile logfile;logfile privoxy.log;' \
