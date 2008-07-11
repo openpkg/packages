@@ -1,17 +1,3 @@
-Index: data/yacc.c
---- data/yacc.c.orig	2006-05-27 02:28:17 +0200
-+++ data/yacc.c	2008-07-11 14:38:26 +0200
-@@ -1255,7 +1255,10 @@
-      users should not rely upon it.  Assigning to YYVAL
-      unconditionally makes the parser a bit smaller, and it avoids a
-      GCC warning that YYVAL may be used uninitialized.  */
-+if (yylen > 0)
-   yyval = yyvsp[1-yylen];
-+else
-+  memset(&yyval, 0, sizeof(yyval));
- 
- ]b4_locations_if(
- [[  /* Default location.  */
 Index: lib/timevar.c
 --- lib/timevar.c.orig	2006-01-22 08:38:49 +0100
 +++ lib/timevar.c	2008-07-11 14:23:48 +0200
@@ -23,3 +9,22 @@ Index: lib/timevar.c
  #include <sys/resource.h>
  #endif
  
+----------------------------------------------------------------------------
+
+Security Fix:
+http://undeadly.org/cgi?action=article&sid=20080708155228&mode=flat&count=13
+
+Index: data/yacc.c
+--- data/yacc.c.orig	2006-05-27 02:28:17 +0200
++++ data/yacc.c	2008-07-11 14:38:26 +0200
+@@ -1255,7 +1255,10 @@
+      users should not rely upon it.  Assigning to YYVAL
+      unconditionally makes the parser a bit smaller, and it avoids a
+      GCC warning that YYVAL may be used uninitialized.  */
++if (yylen)
+   yyval = yyvsp[1-yylen];
++else
++  memset(&yyval, 0, sizeof(yyval));
+ 
+ ]b4_locations_if(
+ [[  /* Default location.  */
