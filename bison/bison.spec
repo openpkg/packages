@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20080101
+Release:      20080711
 
 #   package options
 %option       with_old   no
