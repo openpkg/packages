@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Perl
 License:      GPL/Artistic
 Version:      5.10.0
-Release:      20080612
+Release:      20080712
 
 #   list of sources
 Source0:      ftp://ftp.cpan.org/pub/CPAN/src/perl-%{version}.tar.gz
@@ -124,13 +124,15 @@ AutoReqProv:  no
     #   install the Perl package via standard procedure
     %{l_make} %{l_mflags} -f Makefile install DESTDIR=$RPM_BUILD_ROOT
 
+    #   allow us to already use the temporary install perl(1)
+    PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl
+    export PERL5LIB
+
     #   install Perl versions of system header files
     ( case "%{l_platform -t}" in
           *-darwin* ) export DYLD_LIBRARY_PATH="`pwd`" ;;
       esac
       cd /usr/include
-      PERL5LIB=$RPM_BUILD_ROOT%{l_prefix}/lib/perl
-      export PERL5LIB
       eval `$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installarchlib`
       echo *.h sys/*.h |\
       xargs $RPM_BUILD_ROOT%{l_prefix}/bin/perl \
@@ -163,12 +165,12 @@ AutoReqProv:  no
     ) || exit $?
 
     #   assume ownership for various arch/site/vendor install dirs
-    ( eval "`./perl -V:installarchlib`"
-      eval "`./perl -V:installprivlib`"
-      eval "`./perl -V:installsitearch`"
-      eval "`./perl -V:installsitelib`"
-      eval "`./perl -V:installvendorarch`"
-      eval "`./perl -V:installvendorlib`"
+    ( eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installarchlib`"
+      eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installprivlib`"
+      eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitearch`"
+      eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installsitelib`"
+      eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installvendorarch`"
+      eval "`$RPM_BUILD_ROOT%{l_prefix}/bin/perl -V:installvendorlib`"
       %{l_shtool} mkdir -f -p -m 755 \
           $RPM_BUILD_ROOT$installarchlib/auto \
           $RPM_BUILD_ROOT$installprivlib/auto \
