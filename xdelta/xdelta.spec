@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20080411
+Release:      20080712
 
 #   package options
 %option       with_v3  yes
@@ -73,11 +73,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %patch -p0 -d xdelta-%{V_v1}
-    %{l_prefix}/bin/config install xdelta-%{V_v1}/
-%if "%{with_v3}" == "yes"
     %setup -q -D -T -a 1
-%endif
+    %patch -p0
+    %{l_prefix}/bin/config install xdelta-%{V_v1}/
 
 %build
     ( cd xdelta-%{V_v1}
@@ -92,11 +90,6 @@ AutoReqProv:  no
     ) || exit $?
 %if "%{with_v3}" == "yes"
     ( cd xdelta%{V_v3}
-      %{l_shtool} subst \
-          -e 's;ulong;unsigned long;g' \
-          -e 's;EBADR;EBADF;g' \
-          -e 's;trunc;my_trunc;g' \
-          *.[ch]
       %{l_shtool} subst \
           -e 's;gcc;%{l_cc};g' \
           Makefile
