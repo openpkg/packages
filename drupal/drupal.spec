@@ -182,7 +182,7 @@
 %define       V_module_views               6.x-2.0-rc1
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta6
-%define       V_module_weather             6.x-2.3
+%define       V_module_weather             6.x-3.0
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080712
+Release:      20080713
 
 #   package options
 %option       with_mysql   yes
