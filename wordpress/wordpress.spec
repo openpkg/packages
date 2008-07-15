@@ -23,13 +23,13 @@
 
 #   package versions
 %define       V_wordpress            2.6
-%define       V_plugin_dbmanager     2.30
-%define       V_plugin_pagenavi      2.30
-%define       V_plugin_polls         2.30
-%define       V_plugin_postviews     1.30
-%define       V_plugin_print         2.30
-%define       V_plugin_relativedate  1.30
-%define       V_plugin_ban           1.30
+%define       V_plugin_dbmanager     2.31
+%define       V_plugin_pagenavi      2.31
+%define       V_plugin_polls         2.31
+%define       V_plugin_postviews     1.31
+%define       V_plugin_print         2.31
+%define       V_plugin_relativedate  1.31
+%define       V_plugin_ban           1.31
 %define       V_plugin_ela           0.10
 %define       V_plugin_stats         1.2.2
 %define       V_plugin_peterantispam 3.0.6
