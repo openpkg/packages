@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Network
 License:      BSD
-Version:      5.4.1.2
+Version:      5.2.5
 Release:      20080715
 
 #   package options
