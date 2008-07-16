@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.9.20
-Release:      20080101
+Version:      0.9.21
+Release:      20080716
 
 #   package options
 %option       with_fsl  yes
