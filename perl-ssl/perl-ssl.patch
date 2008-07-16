@@ -1,6 +1,6 @@
 Index: Crypt-SSLeay-0.57/Makefile.PL
 --- Crypt-SSLeay-0.57/Makefile.PL.orig	2007-09-17 22:36:59 +0200
-+++ Crypt-SSLeay-0.57/Makefile.PL	2007-09-18 08:28:09 +0200
++++ Crypt-SSLeay-0.57/Makefile.PL	2008-07-16 22:39:05 +0200
 @@ -35,15 +35,7 @@
  }
  else {
@@ -18,32 +18,32 @@ Index: Crypt-SSLeay-0.57/Makefile.PL
  }
  
  my @CANDIDATE = do {
-Index: IO-Socket-SSL-1.13/Makefile.PL
---- IO-Socket-SSL-1.13/Makefile.PL.orig	2007-08-10 10:54:23 +0200
-+++ IO-Socket-SSL-1.13/Makefile.PL	2007-09-18 08:28:09 +0200
-@@ -71,3 +71,4 @@
-   'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
-   'NO_META' => 1,
+Index: IO-Socket-SSL-1.14/Makefile.PL
+--- IO-Socket-SSL-1.14/Makefile.PL.orig	2008-02-22 08:10:38 +0100
++++ IO-Socket-SSL-1.14/Makefile.PL	2008-07-16 22:39:05 +0200
+@@ -97,3 +97,4 @@
+ 	'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
+ 	'NO_META' => 1,
  );
 +
-Index: IO-Socket-SSL-1.13/SSL.pm
---- IO-Socket-SSL-1.13/SSL.pm.orig	2007-09-13 21:19:34 +0200
-+++ IO-Socket-SSL-1.13/SSL.pm	2007-09-18 08:28:09 +0200
-@@ -388,10 +388,7 @@
+Index: IO-Socket-SSL-1.14/SSL.pm
+--- IO-Socket-SSL-1.14/SSL.pm.orig	2008-07-16 11:13:58 +0200
++++ IO-Socket-SSL-1.14/SSL.pm	2008-07-16 22:42:23 +0200
+@@ -563,10 +563,7 @@
  
  sub read {
-     my $self = shift;
--    return $self->generic_read( 
--	$self->blocking ? \&Net::SSLeay::ssl_read_all : \&Net::SSLeay::read, 
--	@_ 
--    );
+ 	my $self = shift;
+-	return $self->generic_read( 
+-		$self->blocking ? \&Net::SSLeay::ssl_read_all : \&Net::SSLeay::read, 
+-		@_ 
+-	);
 +    return $self->generic_read(\&Net::SSLeay::read, @_);
  }
  
  # contrary to the behavior of read sysread can read partial data
 Index: Net-SSLeay-1.32/Makefile.PL
---- Net-SSLeay-1.32/Makefile.PL.orig	2007-09-18 08:28:10 +0200
-+++ Net-SSLeay-1.32/Makefile.PL	2007-09-18 08:28:40 +0200
+--- Net-SSLeay-1.32/Makefile.PL.orig	2007-07-14 22:01:26 +0200
++++ Net-SSLeay-1.32/Makefile.PL	2008-07-16 22:39:05 +0200
 @@ -11,10 +11,8 @@
  ssleay();
  
