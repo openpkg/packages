@@ -45,7 +45,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.34
+%define       V_cgi_session                           4.35
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -69,7 +69,7 @@
 %define       V_www_mechanize_shell                   0.46
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.44
-%define       V_www_search                            2.502
+%define       V_www_search                            2.503
 %define       V_www_search_google                     0.23
 %define       V_www_search_yahoo                      2.413
 %define       V_www_search_lycos                      2.221
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080715
+Release:      20080716
 
 #   package options
 %option       with_curl  no
