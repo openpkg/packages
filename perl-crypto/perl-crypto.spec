@@ -46,7 +46,7 @@
 %define       V_crypt_twofish         2.12
 %define       V_crypt_rot13           0.6
 %define       V_crypt_null            1.02
-%define       V_crypt_ecb             1.40
+%define       V_crypt_ecb             1.45
 %define       V_crypt_cbc             2.29
 %define       V_crypt_openssl_bignum  0.04
 %define       V_crypt_openssl_dsa     0.13
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080518
+Release:      20080717
 
 #   package options
 %option       with_pari  no
@@ -101,7 +101,7 @@ Source17:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Blowfish-%{V_cry
 Source18:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Twofish-%{V_crypt_twofish}.tar.gz
 Source19:     http://www.cpan.org/modules/by-authors/id/A/AY/AYRNIEU/Crypt-Rot13-%{V_crypt_rot13}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Crypt/Crypt-NULL-%{V_crypt_null}.tar.gz
-Source21:     ftp://ftp.openpkg.org/sources/CPY/perl-crypto/Crypt-ECB-%{V_crypt_ecb}-FIXED.tar.gz
+Source21:     http://www.cpan.org/modules/by-module/Crypt/Crypt-ECB-%{V_crypt_ecb}.tar.gz
 Source22:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CBC-%{V_crypt_cbc}.tar.gz
 Source23:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-Bignum-%{V_crypt_openssl_bignum}.tar.gz
 Source24:     http://www.cpan.org/modules/by-module/Crypt/Crypt-OpenSSL-Random-%{V_crypt_openssl_random}.tar.gz
