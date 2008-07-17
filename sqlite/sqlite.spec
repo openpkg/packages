@@ -43,9 +43,8 @@ Release:      20080717
 %option       with_debug           no
 %option       with_readline        no
 %option       with_threads         no
-%option       with_fts1            no
-%option       with_fts2            no
 %option       with_fts3            no
+%option       with_rtree           no
 %option       with_odbc            no
 %option       with_jdbc            no
 
@@ -155,11 +154,11 @@ AutoReqProv:  no
         --disable-amalgamation \
         --disable-shared
     MFLAGS=""
-%if "%{with_fts1}" == "yes"
-    MFLAGS="$MFLAGS FTS1=1"
+%if "%{with_fts3}" == "yes"
+    MFLAGS="$MFLAGS FTS3=1"
 %endif
-%if "%{with_fts2}" == "yes"
-    MFLAGS="$MFLAGS FTS2=1"
+%if "%{with_rtree}" == "yes"
+    MFLAGS="$MFLAGS RTREE=1"
 %endif
     %{l_make} %{l_mflags -O} $MFLAGS
 
