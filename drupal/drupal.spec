@@ -79,7 +79,7 @@
 %define       V_module_flashvideo          6.x-1.3
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
-%define       V_module_footermap           6.x-1.3
+%define       V_module_footermap           6.x-1.4
 %define       V_module_footnotes           6.x-1.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.0-beta1
@@ -138,7 +138,7 @@
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.0-beta3
 %define       V_module_porterstemmer       6.x-1.0
-%define       V_module_print               6.x-1.0-rc4
+%define       V_module_print               6.x-1.0-rc5
 %define       V_module_protected_node      6.x-1.3
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_recent_changes      6.x-1.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080716
+Release:      20080718
 
 #   package options
 %option       with_mysql   yes
