@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_ctalk 0.0.62a
-%define       V_ctpp  1.0.36
+%define       V_ctpp  1.0.37
 
 #   package information
 Name:         ctalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_ctalk}
-Release:      20080714
+Release:      20080718
 
 #   list of sources
 Source0:      http://www.ctalklang.org/files/ctalk-%{V_ctalk}.tar.gz
