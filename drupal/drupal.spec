@@ -115,7 +115,7 @@
 %define       V_module_link                6.x-2.3
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.1
-%define       V_module_login_destination   6.x-1.x-dev
+%define       V_module_login_destination   6.x-1.1
 %define       V_module_markitup            6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080718
+Release:      20080719
 
 #   package options
 %option       with_mysql   yes
