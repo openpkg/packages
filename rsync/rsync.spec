@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Filesystem
 License:      GPL
 Version:      3.0.3
-Release:      20080630
+Release:      20080719
 
 #   package options
 %option       with_iconv  no
