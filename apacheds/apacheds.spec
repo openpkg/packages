@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.5
-%define       V_minor 1
+%define       V_minor 3
 
 #   package information
 Name:         apacheds
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        LDAP
 License:      Apache
 Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Release:      20080719
 
 #   list of sources
-Source0:      http://www.apache.org/dist/directory/apacheds/unstable/%{V_major}/%{V_major}.%{V_minor}/apacheds-noarch-%{V_major}.%{V_minor}.tar.gz
-Source1:      apacheds-setup.sh
-Source2:      rc.apacheds
+Source0:      http://www.apache.org/dist/directory/apacheds/unstable/%{V_major}/%{V_major}.%{V_minor}/apacheds-%{V_major}.%{V_minor}.tar.gz
+Source1:      apacheds-tools.sh
+Source2:      apacheds-passwd.sh
+Source3:      rc.apacheds
 Patch0:       apacheds.patch
 
 #   build information
@@ -66,7 +67,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n apacheds-noarch
+    %setup -q -c
     %patch -p0
 
 %build
@@ -88,20 +89,26 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         -e 's;WARN, stdout, R;WARN, R;' \
         -e 's;MaxBackupIndex=5;MaxBackupIndex=10;' \
-        -e 's;apacheds-rolling\.log;%{l_prefix}/var/apacheds/log/apacheds-daemon.log;' \
-        log4j.properties $RPM_BUILD_ROOT%{l_prefix}/etc/apacheds/
+        -e 's;apacheds-rolling\.log;%{l_prefix}/var/apacheds/log/apacheds.daemon.log;' \
+        conf/log4j.properties $RPM_BUILD_ROOT%{l_prefix}/etc/apacheds/
     %{l_shtool} install -c -m 644 \
-        -e 's;\(<property name="workingDirectory" value="\)example\.com;\1%{l_prefix}/var/apacheds/db;' \
+        -e 's;\(workingDirectory="\)example\.com;\1%{l_prefix}/var/apacheds/db;' \
         -e 's;<value>ldif</value>;<value>%{l_prefix}/etc/apacheds/ldif</value>;' \
-        server.xml $RPM_BUILD_ROOT%{l_prefix}/etc/apacheds/
+        conf/server.xml $RPM_BUILD_ROOT%{l_prefix}/etc/apacheds/
+    %{l_shtool} install -c -m 644 \
+        conf/apacheds.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apacheds/
 
     #   install program
     %{l_shtool} install -c -m 755 \
-        target/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/apacheds/apacheds.jar
+        bin/*.jar lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/apacheds/
 
-    #   install setup scripts
+    #   install tools script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        %{SOURCE apacheds-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/apacheds-setup
+        %{SOURCE apacheds-tools.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/apacheds-tools
+
+    #   install passwd script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE apacheds-passwd.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/apacheds-passwd
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -128,13 +135,12 @@ AutoReqProv:  no
           echo ""
           echo "For this connect to ApacheDS at 127.0.0.1:10389 and modify the"
           echo "\"userPassword\" field of the DN \"uid=admin,ou=system\" with"
-          echo "your preferred LDAP client. Additionally, store this password"
-          echo "into the file $RPM_INSTALL_PREFIX/etc/apacheds/server.xml"
-          echo "under the poperty \"java.naming.security.credentials\"."
+          echo "your preferred LDAP client."
           echo ""
           echo "If you have OpenLDAP installed (even with \"with_server=no\")"
           echo "you can run the following command for an automated procedure:"
-          echo "    \$ $RPM_INSTALL_PREFIX/sbin/apacheds-setup <new-admin-password>"
+          echo "    \$ $RPM_INSTALL_PREFIX/sbin/apacheds-passwd \\"
+          echo "      \"setup\" \"<new-admin-password>\""
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
@@ -147,9 +153,9 @@ AutoReqProv:  no
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
         %{l_rc} apacheds stop 2>/dev/null
-        rm -f $RPM_INSTALL_PREFIX/var/apacheds/log/* >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/apacheds/run/* >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/apacheds/db/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/apacheds/log/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/var/apacheds/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/apacheds/db/*  >/dev/null 2>&1 || true
     fi
     exit 0
 

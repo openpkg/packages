@@ -15,7 +15,7 @@
 
 %common
     apacheds_pidfile="@l_prefix@/var/apacheds/run/apacheds.pid"
-    apacheds_logfile="@l_prefix@/var/apacheds/run/apacheds.console.log"
+    apacheds_logfile="@l_prefix@/var/apacheds/log/apacheds.console.log"
     apacheds_signal () {
         [ -f $apacheds_pidfile ] && kill -$1 `cat $apacheds_pidfile`
     }
@@ -37,7 +37,14 @@
     cmd="$cmd -server"
     cmd="$cmd -Dlog4j.debug"
     cmd="$cmd -Dlog4j.configuration=file:@l_prefix@/etc/apacheds/log4j.properties"
-    cmd="$cmd -jar @l_prefix@/libexec/apacheds/apacheds.jar"
+    cp=""
+    for jar in @l_prefix@/libexec/apacheds/*.jar; do
+        if [ ".$jar" = ".@l_prefix@/libexec/apacheds/apacheds-tools.jar" ]; then continue; fi
+        if [ ".$cp" != . ]; then cp="$cp:"; fi
+        cp="$cp$jar"
+    done
+    cmd="$cmd -cp $cp"
+    cmd="$cmd org.apache.directory.server.UberjarMain"
     cmd="$cmd $apacheds_flags"
     cmd="$cmd @l_prefix@/etc/apacheds/server.xml"
     ( eval `JAVA_PLATFORM="sun-jdk" @l_prefix@/bin/java-toolkit -e`

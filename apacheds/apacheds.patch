@@ -1,51 +1,43 @@
-Index: server.xml
---- server.xml.orig	2007-09-01 09:46:04 +0200
-+++ server.xml	2007-09-16 20:01:40 +0200
-@@ -32,6 +32,7 @@
-     <property name="enabled" value="false" />
-     <!-- The port to run the Change Password protocol on.                   -->
-     <property name="ipPort" value="464" />
-+    <property name="ipAddress" value="127.0.0.1" />
-   </bean>
-   
-   <bean id="ntpConfiguration" class="org.apache.directory.server.ntp.NtpConfiguration">
-@@ -39,6 +40,7 @@
-     <property name="enabled" value="false" />
-     <!-- The port to run the NTP protocol on.                               -->
-     <property name="ipPort" value="123" />
-+    <property name="ipAddress" value="127.0.0.1" />
-   </bean>
-   
-   <bean id="dnsConfiguration" class="org.apache.directory.server.dns.DnsConfiguration">
-@@ -46,6 +48,7 @@
-     <property name="enabled" value="false" />
-     <!-- The port to run the DNS protocol on.                               -->
-     <property name="ipPort" value="53" />
-+    <property name="ipAddress" value="127.0.0.1" />
-   </bean>
-   
-   <bean id="kdcConfiguration" class="org.apache.directory.server.kerberos.kdc.KdcConfiguration">
-@@ -53,6 +56,7 @@
-     <property name="enabled" value="false" />
-     <!-- The port to run the Kerberos protocol on.                          -->
-     <property name="ipPort" value="88" />
-+    <property name="ipAddress" value="127.0.0.1" />
-   </bean>
-   
-   <bean id="ldapsConfiguration" class="org.apache.directory.server.ldap.LdapConfiguration">
-@@ -60,6 +64,7 @@
-     <property name="enabled" value="false" />
-     <!-- The port to run the LDAPS protocol on.                              -->
-     <property name="ipPort" value="636" />
-+    <property name="ipAddress" value="127.0.0.1" />
+Index: conf/server.xml
+--- conf/server.xml.orig	2008-07-13 22:10:54 +0200
++++ conf/server.xml	2008-07-19 21:28:30 +0200
+@@ -128,20 +128,20 @@
+   <socketAcceptor id="socketAcceptor" logicExecutor="#standardThreadPool"/>
  
-     <property name="enableLdaps" value="true" />
-   </bean>
-@@ -67,6 +72,7 @@
-   <bean id="ldapConfiguration" class="org.apache.directory.server.ldap.LdapConfiguration">
-     <!-- The port to run the LDAP protocol on.                              -->
-     <property name="ipPort" value="10389" />
-+    <property name="ipAddress" value="127.0.0.1" />
-     <!-- Whether to allow anonymous access.                                 -->
-     <property name="allowAnonymousAccess" value="false" />
-     
+ <!--  missing  atou=users,dc=example,dc=com
+-  <changePasswordServer ipPort="60464">
++  <changePasswordServer ipPort="60464" ipAddress="127.0.0.1">
+     <directoryService>#directoryService</directoryService>
+     <datagramAcceptor>#datagramAcceptor</datagramAcceptor>
+     <socketAcceptor>#socketAcceptor</socketAcceptor>
+   </changePasswordServer>
+ -->
+ <!--  missing atou=users,dc=example,dc=com
+-  <kdcServer ipPort="60088">
++  <kdcServer ipPort="60088" ipAddress="127.0.0.1">
+     <directoryService>#directoryService</directoryService>
+     <datagramAcceptor>#datagramAcceptor</datagramAcceptor>
+     <socketAcceptor>#socketAcceptor</socketAcceptor>
+   </kdcServer>
+ -->
+-  <ntpServer ipPort="60123">
++  <ntpServer ipPort="60123" ipAddress="127.0.0.1">
+     <datagramAcceptor>#datagramAcceptor</datagramAcceptor>
+     <socketAcceptor>#socketAcceptor</socketAcceptor>
+   </ntpServer>
+@@ -156,6 +156,7 @@
+   <ldapServer id="ldapsServer"
+               enabled="true"
+               ipPort="10636"
++              ipAddress="127.0.0.1"
+               enableLdaps="true">
+     <directoryService>#directoryService</directoryService>
+     <socketAcceptor>#socketAcceptor</socketAcceptor>
+@@ -164,6 +165,7 @@
+ 
+   <ldapServer id="ldapServer"
+               ipPort="10389"
++              ipAddress="127.0.0.1"
+               allowAnonymousAccess="false"
+               saslHost="ldap.example.com"
+               saslPrincipal="ldap/ldap.example.com@EXAMPLE.COM"
