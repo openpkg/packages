@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_posix  5.1.3
-%define       V_subdir 3449
+%define       V_posix  5.1.4
+%define       V_subdir 3572
 
 #   package information
 Name:         lua-posix
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_posix}
-Release:      20080608
+Release:      20080719
 
 #   list of sources
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/luaposix-%{V_posix}.tar.gz
