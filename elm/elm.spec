@@ -24,7 +24,7 @@
 #   package version
 %define       V_base 2.4
 %define       V_me   124
-%define       V_pl   b
+%define       V_pl   c
 
 #   package information
 Name:         elm
@@ -37,13 +37,14 @@ Class:        BASE
 Group:        Mail
 License:      ELM License
 Version:      %{V_base}.%{V_me}%{V_pl}
-Release:      20080510
+Release:      20080720
 
 #   list of sources
 Source0:      http://www.elmme-mailer.org/elm-%{V_base}ME+%{V_me}.tar.gz
 Patch0:       elm.patch
 Patch1:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}a.patch.gz
 Patch2:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}b.patch.gz
+Patch3:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}c.patch.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
     %patch -p0
     %patch -p1 -P 1
     %patch -p1 -P 2
+    %patch -p1 -P 3
     rm -f *.orig
 
 %build
