@@ -1,7 +1,7 @@
 Index: auth1.c
---- auth1.c.orig	2007-10-26 06:25:13 +0200
-+++ auth1.c	2008-03-31 08:34:25 +0200
-@@ -39,6 +39,9 @@
+--- auth1.c.orig	2008-07-09 12:54:05 +0200
++++ auth1.c	2008-07-22 08:31:42 +0200
+@@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
  #include "buffer.h"
@@ -11,7 +11,7 @@ Index: auth1.c
  
  /* import */
  extern ServerOptions options;
-@@ -389,6 +392,10 @@
+@@ -392,6 +395,10 @@
  {
  	u_int ulen;
  	char *user, *style = NULL;
@@ -22,7 +22,7 @@ Index: auth1.c
  
  	/* Get the name of the user that we wish to log in as. */
  	packet_read_expect(SSH_CMSG_USER);
-@@ -400,6 +407,25 @@
+@@ -403,6 +410,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = '\0';
  
@@ -49,9 +49,9 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2007-10-26 06:26:16 +0200
-+++ auth2.c	2008-03-31 08:34:25 +0200
-@@ -44,6 +44,9 @@
+--- auth2.c.orig	2008-07-05 01:44:53 +0200
++++ auth2.c	2008-07-22 08:31:42 +0200
+@@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
  #include "buffer.h"
@@ -61,7 +61,7 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -142,6 +145,10 @@
+@@ -211,6 +214,10 @@
  	Authmethod *m = NULL;
  	char *user, *service, *method, *style = NULL;
  	int authenticated = 0;
@@ -72,7 +72,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -155,6 +162,25 @@
+@@ -224,6 +231,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -99,9 +99,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2008-02-10 12:48:55 +0100
-+++ servconf.c	2008-03-31 08:35:14 +0200
-@@ -123,6 +123,9 @@
+--- servconf.c.orig	2008-07-04 05:51:12 +0200
++++ servconf.c	2008-07-22 08:32:07 +0200
+@@ -127,6 +127,9 @@
  	options->num_permitted_opens = -1;
  	options->adm_forced_command = NULL;
  	options->chroot_directory = NULL;
@@ -111,17 +111,17 @@ Index: servconf.c
  }
  
  void
-@@ -294,6 +297,9 @@
+@@ -302,6 +305,9 @@
  	sGssAuthentication, sGssCleanupCreds, sAcceptEnv, sPermitTunnel,
  	sMatch, sPermitOpen, sForceCommand, sChrootDirectory,
- 	sUsePrivilegeSeparation,
+ 	sUsePrivilegeSeparation, sAllowAgentForwarding,
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
  	sDeprecated, sUnsupported
  } ServerOpCodes;
  
-@@ -405,6 +411,9 @@
+@@ -415,6 +421,9 @@
  	{ "permitopen", sPermitOpen, SSHCFG_ALL },
  	{ "forcecommand", sForceCommand, SSHCFG_ALL },
  	{ "chrootdirectory", sChrootDirectory, SSHCFG_ALL },
@@ -131,7 +131,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -1276,6 +1285,26 @@
+@@ -1288,6 +1297,26 @@
  		    arg = strdelim(&cp);
  		break;
  
@@ -159,9 +159,9 @@ Index: servconf.c
  		logit("%s line %d: Unsupported option %s",
  		    filename, linenum, arg);
 Index: servconf.h
---- servconf.h.orig	2008-03-07 08:31:24 +0100
-+++ servconf.h	2008-03-31 08:34:49 +0200
-@@ -146,6 +146,14 @@
+--- servconf.h.orig	2008-06-10 15:01:51 +0200
++++ servconf.h	2008-07-22 08:31:42 +0200
+@@ -149,6 +149,14 @@
  	int	num_permitted_opens;
  
  	char   *chroot_directory;
@@ -177,12 +177,12 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2008-03-27 01:02:02 +0100
-+++ sshd_config.5	2008-03-31 08:34:25 +0200
-@@ -95,6 +95,15 @@
- (use IPv6 only).
- The default is
- .Dq any .
+--- sshd_config.5.orig	2008-07-02 14:35:43 +0200
++++ sshd_config.5	2008-07-22 08:32:30 +0200
+@@ -104,6 +104,15 @@
+ Note that disabling agent forwarding does not improve security
+ unless users are also denied shell access, as they can always install
+ their own forwarders.
 +.It Cm Alias
 +Specifies an optional mapping of a list of user name aliases onto
 +real user names.  The first argument is a comma separated list of

@@ -1,7 +1,7 @@
 Index: session.c
---- session.c.orig	2008-03-27 01:03:05 +0100
-+++ session.c	2008-03-31 08:56:59 +0200
-@@ -94,6 +94,10 @@
+--- session.c.orig	2008-06-16 15:29:18 +0200
++++ session.c	2008-07-22 08:31:23 +0200
+@@ -95,6 +95,10 @@
  #include <kafs.h>
  #endif
  
@@ -12,10 +12,10 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -673,6 +677,21 @@
- void
+@@ -777,6 +781,20 @@
  do_exec(Session *s, const char *command)
  {
+ 	int ret;
 +	char *scp_command = NULL;
 +
 +	if (   command != NULL
@@ -30,12 +30,11 @@ Index: session.c
 +		command = (const char *)scp_command;
 +		debug("Forced SCP command '%.900s'", command);
 +	}
-+
+ 
  	if (options.adm_forced_command) {
  		original_command = command;
- 		command = options.adm_forced_command;
-@@ -708,6 +727,8 @@
- 		do_exec_no_pty(s, command);
+@@ -813,6 +831,8 @@
+ 		ret = do_exec_no_pty(s, command);
  
  	original_command = NULL;
 +	if (scp_command != NULL)
