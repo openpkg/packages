@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      1.31
-Release:      20080101
+Version:      1.32
+Release:      20080723
 
 #   list of sources
 Source0:      http://postgrey.schweikert.ch/pub/postgrey-%{version}.tar.gz
