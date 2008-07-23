@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080722
+Release:      20080723
 
 #   package options
 %option       with_pgsql   yes
@@ -85,7 +85,7 @@ AutoReqProv:  no
 
 %track
     prog limesurvey = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/limesurvey/
         regex     = limesurvey(.+?)\.tar\.gz
     }
