@@ -1,0 +1,18 @@
+Index: Aspect-0.13/Makefile.PL
+--- Aspect-0.13/Makefile.PL.orig	2008-07-24 22:55:20 +0200
++++ Aspect-0.13/Makefile.PL	2008-07-24 22:55:39 +0200
+@@ -5,13 +5,9 @@
+ all_from 'lib/Aspect.pm';
+ perl_version '5.008002';
+ 
+-requires 'Benchmark::Timer';
+ requires 'Devel::Symdump';
+-requires 'Test::Class';
+-
+-build_requires 'Test::More' => '0.70';
+-build_requires 'Test::Compile';
+ 
+ auto_install;
+ auto_include;
+ WriteAll;
++
