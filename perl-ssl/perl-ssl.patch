@@ -1,6 +1,6 @@
 Index: Crypt-SSLeay-0.57/Makefile.PL
 --- Crypt-SSLeay-0.57/Makefile.PL.orig	2007-09-17 22:36:59 +0200
-+++ Crypt-SSLeay-0.57/Makefile.PL	2008-07-16 22:39:05 +0200
++++ Crypt-SSLeay-0.57/Makefile.PL	2008-07-24 20:02:48 +0200
 @@ -35,15 +35,7 @@
  }
  else {
@@ -20,7 +20,7 @@ Index: Crypt-SSLeay-0.57/Makefile.PL
  my @CANDIDATE = do {
 Index: IO-Socket-SSL-1.14/Makefile.PL
 --- IO-Socket-SSL-1.14/Makefile.PL.orig	2008-02-22 08:10:38 +0100
-+++ IO-Socket-SSL-1.14/Makefile.PL	2008-07-16 22:39:05 +0200
++++ IO-Socket-SSL-1.14/Makefile.PL	2008-07-24 20:02:48 +0200
 @@ -97,3 +97,4 @@
  	'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
  	'NO_META' => 1,
@@ -28,7 +28,7 @@ Index: IO-Socket-SSL-1.14/Makefile.PL
 +
 Index: IO-Socket-SSL-1.14/SSL.pm
 --- IO-Socket-SSL-1.14/SSL.pm.orig	2008-07-16 11:13:58 +0200
-+++ IO-Socket-SSL-1.14/SSL.pm	2008-07-16 22:42:23 +0200
++++ IO-Socket-SSL-1.14/SSL.pm	2008-07-24 20:02:48 +0200
 @@ -563,10 +563,7 @@
  
  sub read {
@@ -41,22 +41,3 @@ Index: IO-Socket-SSL-1.14/SSL.pm
  }
  
  # contrary to the behavior of read sysread can read partial data
-Index: Net-SSLeay-1.32/Makefile.PL
---- Net-SSLeay-1.32/Makefile.PL.orig	2007-07-14 22:01:26 +0200
-+++ Net-SSLeay-1.32/Makefile.PL	2008-07-16 22:39:05 +0200
-@@ -11,10 +11,8 @@
- ssleay();
- 
- build_requires('Sub::Uplevel');
--build_requires('Test::Exception');
- build_requires('Array::Compare');
- build_requires('Tree::DAG_Node');
--build_requires('Test::Warn');
- requires('MIME::Base64');
- 
- clean_files(map { fixpath($_) } qw(
-@@ -33,3 +31,4 @@
- 
- auto_install();
- WriteAll();
-+
