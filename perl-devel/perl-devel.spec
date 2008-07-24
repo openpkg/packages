@@ -29,6 +29,7 @@
 %define       V_devel_size_report               0.13
 %define       V_devel_trace                     0.10
 %define       V_devel_dumpvar                   0.04
+%define       V_devel_symdump                   2.08
 %define       V_data_treedumper                 0.33
 %define       V_data_treedumper_oo              0.07
 %define       V_data_treedumper_renderer_ascii  0.03
@@ -45,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080717
+Release:      20080724
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Devel/Devel-CallStack-%{V_devel_callstack}.tar.gz
@@ -54,10 +55,11 @@ Source2:      http://www.cpan.org/modules/by-module/Devel/Devel-Size-%{V_devel_s
 Source3:      http://www.cpan.org/modules/by-module/Devel/Devel-Size-Report-%{V_devel_size_report}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Devel/Devel-Trace-%{V_devel_trace}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Devel/Devel-Dumpvar-%{V_devel_dumpvar}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-%{V_data_treedumper}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-OO-%{V_data_treedumper_oo}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-ASCII-%{V_data_treedumper_renderer_ascii}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-DHTML-%{V_data_treedumper_renderer_dhtml}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/Devel/Devel-Symdump-%{V_devel_symdump}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-%{V_data_treedumper}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-OO-%{V_data_treedumper_oo}.tar.gz
+Source9:      http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-ASCII-%{V_data_treedumper_renderer_ascii}.tar.gz
+Source10:     http://www.cpan.org/modules/by-module/Data/Data-TreeDumper-Renderer-DHTML-%{V_data_treedumper_renderer_dhtml}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -113,6 +115,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Devel/
         regex     = Devel-Dumpvar-(__VER__)\.tar\.gz
     }
+    prog perl-devel:Devel-Symdump = {
+        version   = %{V_devel_symdump}
+        url       = http://www.cpan.org/modules/by-module/Devel/
+        regex     = Devel-Symdump-(__VER__)\.tar\.gz
+    }
     prog perl-devel:Data-TreeDumper = {
         version   = %{V_data_treedumper}
         url       = http://www.cpan.org/modules/by-module/Data/
@@ -145,6 +152,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
 
 %build
 
@@ -161,6 +169,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
