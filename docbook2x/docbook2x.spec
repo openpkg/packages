@@ -42,8 +42,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  perl, perl-xml, libxslt, libxml, tidy, groff, texinfo
-PreReq:       perl, perl-xml, libxslt, libxml, tidy, groff, texinfo
+BuildPreReq:  perl, perl-xml, libxslt, libxml, libiconv, tidy, groff, texinfo
+PreReq:       perl, perl-xml, libxslt, libxml, libiconv, tidy, groff, texinfo
 AutoReq:      no
 AutoReqProv:  no
 
