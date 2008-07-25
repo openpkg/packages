@@ -70,7 +70,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yuicompressor \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
-    %{l_shtool} install -c -m 755 \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE yuicompressor.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/yuicompressor
     %{l_shtool} install -c -m 644 \

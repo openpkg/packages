@@ -5,6 +5,6 @@
 
 @l_prefix@/bin/java \
    -Vsun-jdk \
-   -jar @l_prefix@/libexec/yuicompressor/yuicompressor.jar \
+   -jar @l_prefix@/lib/yuicompressor/yuicompressor.jar \
    ${1+"$@"}
 
