@@ -1,13 +1,15 @@
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2006-02-04 00:51:38 +0100
-+++ bin/named/unix/os.c	2008-05-02 17:25:33 +0200
-@@ -212,6 +212,11 @@
- 	caps |= (1 << CAP_SETGID);
+--- bin/named/unix/os.c.orig	2008-05-06 03:32:51 +0200
++++ bin/named/unix/os.c	2008-07-25 07:47:14 +0200
+@@ -261,6 +261,13 @@
+ 	SET_CAP(CAP_SETGID);
  
  	/*
 +	 * Since we call chown, we need this.
 +	 */
-+	caps |= (1 << CAP_CHOWN);
++#if defined(CAP_CHOWN)
++	SET_CAP(CAP_CHOWN);
++#endif
 +
 +	/*
  	 * Without this, we run into problems reading a configuration file

@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20080709
+Release:      20080725
 
 #   package options
 %option       with_dnssec    yes
