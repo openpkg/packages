@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_here  20080202
-%define       V_init  2008-02-02
-%define       V_base  2008-02-02
+%define       V_here  20080725
+%define       V_init  2008-07-25
+%define       V_base  2008-07-25
 
 #   package information
 Name:         pax
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Archiver
 License:      CPL
 Version:      %{V_here}
-Release:      20080207
+Release:      20080727
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
