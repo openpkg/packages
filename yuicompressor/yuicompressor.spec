@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog yuicompressor = {
         version   = %{version}
         url       = http://www.julienlecomte.net/yuicompressor/
-        regex     = yuicompressor-(__VER__)\.tar\.gz
+        regex     = yuicompressor-(__VER__)\.zip
     }
 
 %prep
