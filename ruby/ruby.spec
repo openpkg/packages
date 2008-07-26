@@ -22,8 +22,9 @@
 ##
 
 #   package versions
-%define       V_dst   1.9.0-2
-%define       V_opkg  1.9.0.2
+%define       V_dist   1.9.0-3
+%define       V_subdir 1.9.0-r18217
+%define       V_opkg   1.9.0.3
 
 #   package information
 Name:         ruby
@@ -36,10 +37,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080620
+Release:      20080726
 
 #   list of sources
-Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dst}.tar.gz
+Source0:      ftp://ftp.ruby-lang.org/pub/ruby/ruby-%{V_dist}.tar.gz
 Patch0:       ruby.patch
 
 #   build information
@@ -60,13 +61,13 @@ AutoReqProv:  no
 
 %track
     prog ruby = {
-        version   = %{V_dst}
+        version   = %{V_dist}
         url       = ftp://ftp.ruby-lang.org/pub/ruby/
         regex     = ruby-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n ruby-%{V_dst}
+    %setup -q -n ruby-%{V_subdir}
     %patch -p0
 
 %build
