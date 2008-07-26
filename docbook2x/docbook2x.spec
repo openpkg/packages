@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XML
 License:      MIT-style
 Version:      0.8.8
-Release:      20080725
+Release:      20080726
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/docbook2x/docbook2X-%{version}.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog docbook2x = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/docbook2x/
-        regex     = docbook2x-(__VER__)\.tar\.gz
+        regex     = docbook2X-(__VER__)\.tar\.gz
     }
 
 %prep

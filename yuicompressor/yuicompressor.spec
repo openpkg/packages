@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      2.3.5
-Release:      20080725
+Release:      20080726
 
 #   list of sources
 Source0:      http://www.julienlecomte.net/yuicompressor/yuicompressor-%{version}.zip
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog yuicompressor = {
         version   = %{version}
-        url       = ftp://ftp.yuicompressor.org/pub/yuicompressor/
+        url       = http://www.julienlecomte.net/yuicompressor/
         regex     = yuicompressor-(__VER__)\.tar\.gz
     }
 
