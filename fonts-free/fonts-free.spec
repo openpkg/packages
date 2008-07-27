@@ -24,7 +24,7 @@
 #   package version
 %define       V_liberation 1.0-1
 %define       V_vera       1.10
-%define       V_dejavu     2.25
+%define       V_dejavu     2.26
 %define       V_cardo      98
 %define       V_gentium    102_W
 %define       V_lido       20050821
@@ -48,7 +48,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080612
+Release:      20080727
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
