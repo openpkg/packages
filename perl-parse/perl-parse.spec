@@ -38,7 +38,7 @@
 %define       V_parse_eyapp               1.111
 %define       V_parse_earley              0.15
 %define       V_parse_lex                 2.15
-%define       V_parse_flex                0.11
+%define       V_parse_flex                0.12
 %define       V_c_scan                    0.74
 %define       V_appconfig                 1.66
 %define       V_appconfig_std             1.07
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080629
+Release:      20080727
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
