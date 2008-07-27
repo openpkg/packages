@@ -182,7 +182,7 @@
 %define       V_module_views               6.x-2.0-rc1
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta6
-%define       V_module_weather             6.x-3.0
+%define       V_module_weather             6.x-4.0
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -200,7 +200,7 @@
 %define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.0
-%define       V_theme_framework            6.x-1.9
+%define       V_theme_framework            6.x-1.10
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080724
+Release:      20080727
 
 #   package options
 %option       with_mysql   yes
