@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.3.5
-Release:      20080726
+Version:      2.3.6
+Release:      20080727
 
 #   list of sources
 Source0:      http://www.julienlecomte.net/yuicompressor/yuicompressor-%{version}.zip
