@@ -1,12 +1,12 @@
 Index: gsoap/stdsoap2.h
---- gsoap/stdsoap2.h.orig	2008-01-27 22:02:36 +0100
-+++ gsoap/stdsoap2.h	2008-01-28 19:20:19 +0100
+--- gsoap/stdsoap2.h.orig	2008-07-26 20:39:37 +0200
++++ gsoap/stdsoap2.h	2008-07-27 09:22:05 +0200
 @@ -465,7 +465,7 @@
  # endif
  #endif
  
--#if defined(HAVE_XLOCALE_H) || defined(HAVE_STRTOD_L) || defined(HAVE_STRTOF_L) || defined(HAVE_SSCANF_L) || defined(HAVE_SPRINTF_L)
+-#ifdef WITH_C_LOCALE
 +#if defined(HAVE_XLOCALE_H)
  # include <xlocale.h>
- #endif
- 
+ #else
+ # undef HAVE_STRTOF_L
