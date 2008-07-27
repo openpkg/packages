@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      2.4
-Release:      20080101
+Version:      2.5
+Release:      20080727
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/txt2tags/txt2tags-%{version}.tgz
