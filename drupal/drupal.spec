@@ -46,7 +46,7 @@
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_collapsiblock       6.x-1.x-dev
 %define       V_module_comment_subject     6.x-1.3
-%define       V_module_comment_subscribe   6.x-1.0
+%define       V_module_comment_subscribe   6.x-1.1
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-0.13
 %define       V_module_countdowntimer      6.x-2.18
@@ -76,7 +76,7 @@
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-1.1
-%define       V_module_flashvideo          6.x-1.3
+%define       V_module_flashvideo          6.x-1.4-beta
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.4
@@ -146,7 +146,7 @@
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.2
 %define       V_module_schema              6.x-1.3
-%define       V_module_search404           6.x-1.0
+%define       V_module_search404           6.x-1.1
 %define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-0.9
 %define       V_module_shadowbox           6.x-1.x-dev
@@ -182,7 +182,7 @@
 %define       V_module_views               6.x-2.0-rc1
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_votingapi           6.x-2.0-beta6
-%define       V_module_weather             6.x-4.0
+%define       V_module_weather             6.x-4.1
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
