@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      12.3
-Release:      20080101
+Version:      12.4
+Release:      20080729
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
