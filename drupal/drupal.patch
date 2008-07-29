@@ -344,7 +344,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.27 2008/06/26 18:27:23 rse Exp $ */
++/* $Id: drupal.patch,v 1.28 2008/07/29 19:23:45 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -887,9 +887,9 @@ Avoid incorrect ordering of BLOG entries by removing the
 db_rewrite_sql() calls which seem to introduce a wrong ordering.
 
 Index: modules/blog/blog.module
---- modules/blog/blog.module.orig	2008-04-09 23:11:45 +0200
-+++ modules/blog/blog.module	2008-06-26 17:20:15 +0200
-@@ -182,7 +182,7 @@
+--- modules/blog/blog.module.orig	2008-05-19 09:27:35 +0200
++++ modules/blog/blog.module	2008-07-29 21:20:42 +0200
+@@ -182,13 +182,13 @@
   * Helper function to determine if a user has blog posts already.
   */
  function _blog_post_exists($account) {
@@ -898,12 +898,19 @@ Index: modules/blog/blog.module
  }
  
  /**
+  * Implementation of hook_block().
+  *
+- * Displays the most recent 10 blog titles.
++ * Displays the most recent 5 blog titles.
+  */
+ function blog_block($op = 'list', $delta = 0) {
+   global $user;
 @@ -198,7 +198,7 @@
    }
    else if ($op == 'view') {
      if (user_access('access content')) {
 -      $result = db_query_range(db_rewrite_sql("SELECT n.nid, n.title, n.created FROM {node} n WHERE n.type = 'blog' AND n.status = 1 ORDER BY n.created DESC"), 0, 10);
-+      $result = db_query_range("SELECT n.nid, n.title, n.created FROM {node} n WHERE n.type = 'blog' AND n.status = 1 ORDER BY n.created DESC", 0, 10);
++      $result = db_query_range("SELECT n.nid, n.title, n.created FROM {node} n WHERE n.type = 'blog' AND n.status = 1 ORDER BY n.created DESC", 0, 5);
        if ($node_title_list = node_title_list($result)) {
          $block['content'] = $node_title_list;
          $block['content'] .= theme('more_link', url('blog'), t('Read the latest blog entries.'));
