@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      1.2
-Release:      20080523
+Version:      1.2.1
+Release:      20080730
 
 #   package options
 %option       with_fsl     yes
@@ -46,6 +46,7 @@ Source2:      fsl.heimdal
 Source3:      krb5.conf
 Source4:      kdc.conf
 Source5:      heimdal-setup.sh
+Patch0:       heimdal.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -83,6 +84,7 @@ Conflicts:    kerberos
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure toolkit
