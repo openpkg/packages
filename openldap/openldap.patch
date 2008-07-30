@@ -111,3 +111,14 @@ Index: servers/slapd/back-perl/config.c
  		snprintf( eval_str, EVAL_BUF_SIZE, "use %s;", argv[1] );
  		eval_pv( eval_str, 0 );
  
+Index: include/ldap_int_thread.h
+--- include/ldap_int_thread.h.orig	2008-02-12 00:26:40 +0100
++++ include/ldap_int_thread.h	2008-07-30 21:07:22 +0200
+@@ -100,6 +100,7 @@
+  *                                 *
+  ***********************************/
+ 
++#define _POSIX_PTHREAD_SEMANTICS
+ #define PTH_SYSCALL_SOFT 1
+ #include <pth.h>
+ 
