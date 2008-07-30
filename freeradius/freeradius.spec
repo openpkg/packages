@@ -35,11 +35,11 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      2.0.5
-Release:      20080608
+Release:      20080730
 
 #   package options
 %option       with_mysql     no
-%option       with_openldap  yes
+%option       with_openldap  no
 %option       with_pgsql     no
 %option       with_snmp      no
 
@@ -91,9 +91,11 @@ AutoReqProv:  no
 %prep
     %setup -q -n freeradius-server-%{version}
     %patch -p0
+%if "%{with_openldap}" == "yes"
     %{l_shtool} subst \
         -e 's;\(LIBS *=.*  *-lldap\);\1 -llber -lssl -lcrypto;' \
         src/modules/rlm_ldap/configure
+%endif
 
 %build
     #   configure package
@@ -101,7 +103,9 @@ AutoReqProv:  no
     CFLAGS="-I`pwd`/src/include %{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_openldap}" == "yes"
     LIBS="-llber -lssl -lcrypto" \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --libdir=%{l_prefix}/lib/freeradius \
