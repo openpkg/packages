@@ -122,6 +122,7 @@ AutoReqProv:  no
         --without-threads \
         --with-openssl-includes=%{l_prefix}/include/openssl \
         --with-openssl-libraries=%{l_prefix}/lib/ \
+        --with-rlm_perl \
 %if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes"
         --with-rlm_sql \
         --with-rlm_sqlippool \
@@ -162,7 +163,6 @@ AutoReqProv:  no
         --without-rlm_dbm \
         --without-rlm_otp \
         --without-rlm_pam \
-        --without-rlm_perl \
         --without-rlm_python \
 %if "%{with_snmp}" == "yes"
         --with-snmp \
