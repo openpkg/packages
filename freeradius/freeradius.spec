@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        RADIUS
 License:      GPL
 Version:      2.0.5
-Release:      20080730
+Release:      20080731
 
 #   package options
 %option       with_mysql     no
@@ -113,6 +113,7 @@ AutoReqProv:  no
         --localstatedir=%{l_prefix}/var/freeradius \
         --datadir=%{l_prefix}/share/freeradius \
         --sysconfdir=%{l_prefix}/etc \
+        --with-system-libtool \
         --disable-shared \
         --enable-static \
         --with-logdir=%{l_prefix}/var/freeradius \
