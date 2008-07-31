@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_version}.%{V_revision}
-Release:      20080526
+Release:      20080731
 
 #   package options
 %option       with_pthreads no
@@ -156,7 +156,7 @@ AutoReqProv:  no
     #   install pkg-config configuration
     libs="-ldb"
     case "%{l_platform -t}" in
-        *-sunos* ) libs="$libs -lrt" ;;
+        *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
