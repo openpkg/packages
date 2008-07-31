@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20080101
+Release:      20080731
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
@@ -136,6 +136,7 @@ AutoReqProv:  no
           -e 's;munchlist;../munchlist;g' \
           Makefile
       %{l_make} %{l_mflags} \
+          SHELL="%{l_bash}" \
           UNSQ=cat RM_OR_NOT=rm BUILDHASH=`pwd`/../buildhash \
           ispell/de_DE.aff ispell/de_DE.hash 2>/dev/null
     ) || exit $?
