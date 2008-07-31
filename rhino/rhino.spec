@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog rhino = {
         version   = %{V_dist}
         url       = ftp://ftp.mozilla.org/pub/mozilla.org/js/
-        regex     = rhino(__VER__R\d+)\.zip
+        regex     = rhino(\d+_\d+R\d+)\.zip
     }
 
 %prep
