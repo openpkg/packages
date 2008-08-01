@@ -27,6 +27,7 @@
 %define       V_stgit     0.14.3
 %define       V_guilt     0.30
 %define       V_tig       0.11
+%define       V_gcutils   0.2.3
 
 #   package information
 Name:         git
@@ -39,13 +40,15 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20080720
+Release:      20080801
 
 #   package options
-%option       with_cogito yes
-%option       with_stgit  yes
-%option       with_guilt  yes
-%option       with_tig    yes
+%option       with_cogito  yes
+%option       with_stgit   yes
+%option       with_guilt   yes
+%option       with_tig     yes
+%option       with_gcutils yes
+%option       with_doc     no
 
 #   list of sources
 Source0:      http://www.kernel.org/pub/software/scm/git/git-%{V_git}.tar.gz
@@ -53,6 +56,7 @@ Source1:      http://www.kernel.org/pub/software/scm/cogito/cogito-%{V_cogito}.t
 Source2:      http://homepage.ntlworld.com/cmarinas/stgit/stgit-%{V_stgit}.tar.gz
 Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%{V_guilt}.tar.gz
 Source4:      http://jonas.nitro.dk/tig/releases/tig-%{V_tig}.tar.gz
+Source5:      http://switch.dl.sourceforge.net/gcutils/gcutils-v%{V_gcutils}.tar.gz
 Patch0:       git.patch
 
 #   build information
@@ -65,6 +69,12 @@ PreReq:       zlib, openssl, curl, expat, libiconv
 %if "%{with_tig}" == "yes"
 BuildPreReq:  ncurses
 PreReq:       ncurses
+%endif
+%if "%{with_gcutils}" == "yes"
+BuildPreReq:  gzip
+%endif
+%if "%{with_doc}" == "yes"
+BuildPreReq:  asciidoc, docbook2x
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -106,6 +116,11 @@ AutoReqProv:  no
         url       = http://jonas.nitro.dk/tig/releases/
         regex     = tig-(__VER__)\.tar\.gz
     }
+    prog git:gcutils = {
+        version   = %{V_gcutils}
+        url       = http://prdownloads.sourceforge.net/gcutils/
+        regex     = gcutils-v(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -113,6 +128,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %setup -q -T -D -a 5
     %patch -p0
 
 %build
@@ -141,6 +157,9 @@ AutoReqProv:  no
         echo "prefix             = %{l_prefix}"
       ) >config.mak
       %{l_make} %{l_mflags}
+%if "%{with_doc}" == "yes"
+      %{l_make} %{l_mflags} doc
+%endif
     ) || exit $?
 
     #   build Cogito frontend
@@ -172,6 +191,15 @@ AutoReqProv:  no
           --mandir=%{l_prefix}/man \
           --with-libiconv=%{l_prefix}
       %{l_make} %{l_mflags}
+    ) || exit $?
+%endif
+
+    #   build GC-Utils add-on
+%if "%{with_gcutils}" == "yes"
+    ( cd gc-utils
+      %{l_make} %{l_mflags} \
+          prefix=%{l_prefix} \
+          mandir=%{l_prefix}/man
     ) || exit $?
 %endif
 
@@ -242,6 +270,16 @@ AutoReqProv:  no
 %if "%{with_tig}" == "yes"
     ( cd tig-%{V_tig}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+%endif
+
+    #   install GC-Utils add-on
+%if "%{with_gcutils}" == "yes"
+    ( cd gc-utils
+      %{l_make} %{l_mflags} \
+          prefix=$RPM_BUILD_ROOT%{l_prefix} \
+          mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
+          install
     ) || exit $?
 %endif
 

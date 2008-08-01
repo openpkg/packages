@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24 +0100
-+++ cogito-0.18.2/Makefile	2008-02-02 17:12:06 +0100
++++ cogito-0.18.2/Makefile	2008-08-01 21:05:21 +0200
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -12,10 +12,50 @@ Index: cogito-0.18.2/Makefile
  
  INSTALL?=install
  
+Index: gc-utils/doc/Makefile
+--- gc-utils/doc/Makefile.orig	2008-08-01 17:39:15 +0200
++++ gc-utils/doc/Makefile	2008-08-01 21:05:37 +0200
+@@ -29,17 +29,17 @@
+ 
+ .PHONY: gen install clean uninstall
+ 
+-gen:: $(manpagesgz)
++gen:: $(manpages)
+ 
+ $(manpagesgz):
+ 	$(QUIET_GEN) cat $(@:../build/%.1.gz=%.1) | sed -e 's,\$$VERSION\$$,$(VERSION_SQ),' | gzip -9 > $@
+ 
+-install: $(manpagesgz)
++install: $(manpages)
+ 	@$(MKINSTALLDIRS) $(DESTDIR)$(man1dir)
+ ifndef V
+-	@$(foreach f, $(manpagesgz), $(QUIET_INSTALL) $(INSTALL) -m644 $f "$(DESTDIR)$(man1dir)/$(f:../build/%=%)" ;)
++	@$(foreach f, $(manpages), $(QUIET_INSTALL) $(INSTALL) -m644 $f "$(DESTDIR)$(man1dir)/$(f:../build/%=%)" ;)
+ else
+-	$(foreach f, $(manpagesgz), $(INSTALL) -m644 $f "$(DESTDIR)$(man1dir)/$(f:../build/%=%)" ;)
++	$(foreach f, $(manpages), $(INSTALL) -m644 $f "$(DESTDIR)$(man1dir)/$(f:../build/%=%)" ;)
+ endif
+ 
+ uninstall:
+Index: git-1.5.6.4/Documentation/Makefile
+--- git-1.5.6.4/Documentation/Makefile.orig	2008-07-20 02:23:11 +0200
++++ git-1.5.6.4/Documentation/Makefile	2008-08-01 21:05:21 +0200
+@@ -48,9 +48,9 @@
+ infodir?=$(prefix)/share/info
+ MAKEINFO=makeinfo
+ INSTALL_INFO=install-info
+-DOCBOOK2X_TEXI=docbook2x-texi
++DOCBOOK2X_TEXI=docbook2texi
+ ifndef PERL_PATH
+-	PERL_PATH = /usr/bin/perl
++	PERL_PATH = perl
+ endif
+ 
+ -include ../config.mak.autogen
 Index: git-1.5.6.4/Makefile
---- git-1.5.6.4/Makefile.orig	2008-02-02 05:09:01 +0100
-+++ git-1.5.6.4/Makefile	2008-02-02 17:12:28 +0100
-@@ -162,7 +162,7 @@
+--- git-1.5.6.4/Makefile.orig	2008-07-20 02:23:11 +0200
++++ git-1.5.6.4/Makefile	2008-08-01 21:05:21 +0200
+@@ -176,7 +176,7 @@
  infodir = $(prefix)/share/info
  gitexecdir = $(bindir)
  sharedir = $(prefix)/share
@@ -24,7 +64,7 @@ Index: git-1.5.6.4/Makefile
  htmldir=$(sharedir)/doc/git-doc
  ifeq ($(prefix),/usr)
  sysconfdir = /etc
-@@ -551,10 +551,10 @@
+@@ -748,10 +748,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -39,8 +79,8 @@ Index: git-1.5.6.4/Makefile
  	BUILTIN_OBJS += builtin-http-fetch.o
  	EXTLIBS += $(CURL_LIBCURL)
 Index: git-1.5.6.4/perl/Makefile.PL
---- git-1.5.6.4/perl/Makefile.PL.orig	2008-04-21 00:17:13 +0200
-+++ git-1.5.6.4/perl/Makefile.PL	2008-05-08 13:50:08 +0200
+--- git-1.5.6.4/perl/Makefile.PL.orig	2008-07-20 02:23:11 +0200
++++ git-1.5.6.4/perl/Makefile.PL	2008-08-01 21:05:21 +0200
 @@ -26,5 +26,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
@@ -50,9 +90,9 @@ Index: git-1.5.6.4/perl/Makefile.PL
 +	INSTALLSITEMAN3DIR => '$(SITEPREFIX)/man/man3'
  );
 Index: stgit-0.14.3/setup.py
---- stgit-0.14.3/setup.py.orig	2007-12-12 00:54:04 +0100
-+++ stgit-0.14.3/setup.py	2008-02-02 17:12:06 +0100
-@@ -58,10 +58,10 @@
+--- stgit-0.14.3/setup.py.orig	2008-06-09 00:26:03 +0200
++++ stgit-0.14.3/setup.py	2008-08-01 21:05:21 +0200
+@@ -61,10 +61,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
        packages = ['stgit', 'stgit.commands'],
@@ -69,7 +109,7 @@ Index: stgit-0.14.3/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.14.3/stg
 --- stgit-0.14.3/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.14.3/stg	2008-02-02 17:12:06 +0100
++++ stgit-0.14.3/stg	2008-08-01 21:05:21 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
