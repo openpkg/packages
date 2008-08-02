@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20080621
+Release:      20080802
 
 #   package options
 %option       with_x11        no
@@ -457,6 +457,13 @@ AutoReqProv:  no
         -e 's;^/\* \(#define SYS_GVIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/gvimrc";' \
         vim%{V_vs}/src/feature.h
 
+%if "%{with_python}" == "yes"
+    #   fix Python includes
+    %{l_shtool} subst \
+        -e 's;PYTHON_CFLAGS=.*$;PYTHON_CFLAGS="`python-config --includes`";' \
+        vim%{V_vs}/src/auto/configure
+%endif
+
 %build
     #   configure package
     cd vim%{V_vs}/src
@@ -501,6 +508,7 @@ AutoReqProv:  no
 %endif
 %if "%{with_python}" == "yes"
         --enable-pythoninterp \
+        --with-python-config-dir=%{l_prefix}/lib/python/config \
 %endif
 %if "%{with_tcl}" == "yes"
         --enable-tclinterp \
