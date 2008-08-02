@@ -1,18 +1,20 @@
 Index: src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java
 --- src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java.orig	2008-07-10 14:38:00 +0200
-+++ src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java	2008-08-02 10:04:52 +0200
-@@ -902,7 +902,7 @@
++++ src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java	2008-08-02 11:48:31 +0200
+@@ -901,10 +901,6 @@
+ 
                  case Token.VAR:
  
-                     if (mode == BUILDING_SYMBOL_TREE && scope.incrementVarCount() > 1) {
+-                    if (mode == BUILDING_SYMBOL_TREE && scope.incrementVarCount() > 1) {
 -                        warn("Try to use a single 'var' statement per scope.", true);
-+                        System.err.println("[INFO] Try to use a single 'var' statement per scope.");
-                     }
- 
+-                    }
+-
                      /* FALLSTHROUGH */
+ 
+                 case Token.CONST:
 Index: src/com/yahoo/platform/yui/compressor/YUICompressor.java
 --- src/com/yahoo/platform/yui/compressor/YUICompressor.java.orig	2008-07-10 14:38:00 +0200
-+++ src/com/yahoo/platform/yui/compressor/YUICompressor.java	2008-08-02 10:04:22 +0200
++++ src/com/yahoo/platform/yui/compressor/YUICompressor.java	2008-08-02 11:48:07 +0200
 @@ -49,7 +49,7 @@
              if (verbose) {
                  String jvmVendor = System.getProperty("java.vendor");

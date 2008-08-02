@@ -67,21 +67,17 @@ AutoReqProv:  no
 %build
     ( cd src
       jar -x <../build/yuicompressor-%{version}.jar
-      for java in \
-          org/mozilla/javascript/Token.java \
-          org/mozilla/javascript/TokenStream.java \
-          org/mozilla/javascript/Parser.java \
-          org/mozilla/javascript/Decompiler.java \
-          com/yahoo/platform/yui/compressor/JavaScriptToken.java \
-          com/yahoo/platform/yui/compressor/ScriptOrFnScope.java \
-          com/yahoo/platform/yui/compressor/JavaScriptCompressor.java \
-          com/yahoo/platform/yui/compressor/JavaScriptIdentifier.java \
-          com/yahoo/platform/yui/compressor/CssCompressor.java \
-          com/yahoo/platform/yui/compressor/YUICompressor.java \
-      ; do
-          javac -Vsun-jdk -cp . $java || exit $?
-      done
       find . -name "*.orig" -print | xargs rm -f
+      javac -Vsun-jdk -cp . org/mozilla/javascript/Token.java
+      javac -Vsun-jdk -cp . org/mozilla/javascript/TokenStream.java
+      javac -Vsun-jdk -cp . org/mozilla/javascript/Parser.java
+      javac -Vsun-jdk -cp . org/mozilla/javascript/Decompiler.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/JavaScriptToken.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/ScriptOrFnScope.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/JavaScriptCompressor.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/JavaScriptIdentifier.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/CssCompressor.java
+      javac -Vsun-jdk -cp . com/yahoo/platform/yui/compressor/YUICompressor.java
     ) || exit $?
     mv src/META-INF .
     jar -cfm build/yuicompressor-%{version}.jar META-INF/MANIFEST.MF -C src/ .
