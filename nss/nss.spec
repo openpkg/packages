@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080618
+Release:      20080802
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/security/nss/releases/NSS_%{V_major}_%{V_minor}_RTM/src/nss-%{version}.tar.gz
