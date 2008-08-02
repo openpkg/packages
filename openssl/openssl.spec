@@ -32,7 +32,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      0.9.8h
-Release:      20080528
+Release:      20080802
 
 #   package options
 %option       with_zlib     no
@@ -146,6 +146,7 @@ AutoReqProv:  no
       rm -rf etc/openssl/misc
       rm -rf etc/openssl/lib
       mv etc/openssl/man man
+      mv bin/c_rehash bin/openssl-crehash
       cd man
       for dir in man[1-9]; do
           for file in `cd $dir; echo *`; do
