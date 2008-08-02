@@ -32,16 +32,17 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      2.3.6
-Release:      20080727
+Release:      20080802
 
 #   list of sources
 Source0:      http://www.julienlecomte.net/yuicompressor/yuicompressor-%{version}.zip
 Source1:      yuicompressor.sh
+Patch0:       yuicompressor.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20060823, java, JAVA-JDK, infozip
 PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
@@ -59,10 +60,31 @@ AutoReqProv:  no
 
 %prep
     %setup -q -T -c
-    cd ..
-    unzip -q -x %{SOURCE0}
+    ( cd .. && unzip -q -x %{SOURCE0} ) || exit $?
+    find . -name "*.orig" -print | xargs rm -f
+    %patch -p0
 
 %build
+    ( cd src
+      jar -x <../build/yuicompressor-%{version}.jar
+      for java in \
+          org/mozilla/javascript/Token.java \
+          org/mozilla/javascript/TokenStream.java \
+          org/mozilla/javascript/Parser.java \
+          org/mozilla/javascript/Decompiler.java \
+          com/yahoo/platform/yui/compressor/JavaScriptToken.java \
+          com/yahoo/platform/yui/compressor/ScriptOrFnScope.java \
+          com/yahoo/platform/yui/compressor/JavaScriptCompressor.java \
+          com/yahoo/platform/yui/compressor/JavaScriptIdentifier.java \
+          com/yahoo/platform/yui/compressor/CssCompressor.java \
+          com/yahoo/platform/yui/compressor/YUICompressor.java \
+      ; do
+          javac -Vsun-jdk -cp . $java || exit $?
+      done
+      find . -name "*.orig" -print | xargs rm -f
+    ) || exit $?
+    mv src/META-INF .
+    jar -cfm build/yuicompressor-%{version}.jar META-INF/MANIFEST.MF -C src/ .
 
 %install
     rm -rf $RPM_BUILD_ROOT

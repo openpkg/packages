@@ -1,0 +1,56 @@
+Index: src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java
+--- src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java.orig	2008-07-10 14:38:00 +0200
++++ src/com/yahoo/platform/yui/compressor/JavaScriptCompressor.java	2008-08-02 10:04:52 +0200
+@@ -902,7 +902,7 @@
+                 case Token.VAR:
+ 
+                     if (mode == BUILDING_SYMBOL_TREE && scope.incrementVarCount() > 1) {
+-                        warn("Try to use a single 'var' statement per scope.", true);
++                        System.err.println("[INFO] Try to use a single 'var' statement per scope.");
+                     }
+ 
+                     /* FALLSTHROUGH */
+Index: src/com/yahoo/platform/yui/compressor/YUICompressor.java
+--- src/com/yahoo/platform/yui/compressor/YUICompressor.java.orig	2008-07-10 14:38:00 +0200
++++ src/com/yahoo/platform/yui/compressor/YUICompressor.java	2008-08-02 10:04:22 +0200
+@@ -49,7 +49,7 @@
+             if (verbose) {
+                 String jvmVendor = System.getProperty("java.vendor");
+                 if (!jvmVendor.equalsIgnoreCase("Sun Microsystems Inc.")) {
+-                    System.err.println("\n[INFO] It is recommended to use Sun Microsystems' JVM [java.vendor = " + jvmVendor + "]");
++                    System.err.println("[INFO] It is recommended to use Sun Microsystems' JVM [java.vendor = " + jvmVendor + "]");
+                 }
+             }
+ 
+@@ -60,7 +60,7 @@
+                     charset = "UTF-8";
+                 }
+                 if (verbose) {
+-                    System.err.println("\n[INFO] Using charset " + charset);
++                    System.err.println("[INFO] Using charset " + charset);
+                 }
+             }
+ 
+@@ -122,18 +122,18 @@
+                         public void warning(String message, String sourceName,
+                                 int line, String lineSource, int lineOffset) {
+                             if (line < 0) {
+-                                System.err.println("\n[WARNING] " + message);
++                                System.err.println("[WARNING] " + message);
+                             } else {
+-                                System.err.println("\n[WARNING] " + line + ':' + lineOffset + ':' + message);
++                                System.err.println("[WARNING] " + line + ':' + lineOffset + ':' + message);
+                             }
+                         }
+ 
+                         public void error(String message, String sourceName,
+                                 int line, String lineSource, int lineOffset) {
+                             if (line < 0) {
+-                                System.err.println("\n[ERROR] " + message);
++                                System.err.println("[ERROR] " + message);
+                             } else {
+-                                System.err.println("\n[ERROR] " + line + ':' + lineOffset + ':' + message);
++                                System.err.println("[ERROR] " + line + ':' + lineOffset + ':' + message);
+                             }
+                         }
+ 
