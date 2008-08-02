@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20080730
+Release:      20080802
 
 #   package options
 %option       with_file        yes
@@ -238,7 +238,10 @@ AutoReqProv:  no
       %{l_prefix}/bin/perl-openpkg install
     ) || exit $?
     ( cd JavaScript-JSLint-%{V_javascript_jslint}
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-orig
       %{l_prefix}/bin/perl-openpkg install
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-perl
+      mv $RPM_BUILD_ROOT%{l_prefix}/bin/jslint-orig $RPM_BUILD_ROOT%{l_prefix}/bin/jslint
     ) || exit $?
     ( cd JE-%{V_javascript_engine}
       %{l_prefix}/bin/perl-openpkg install
