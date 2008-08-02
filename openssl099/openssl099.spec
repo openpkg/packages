@@ -158,6 +158,8 @@ AutoReqProv:  no
               mv $dir/$file $dir/openssl099_$file
           done
       done
+    ) || exit $?
+    ( cd $RPM_BUILD_ROOT%{l_prefix}
       mv bin/openssl bin/openssl099
       mv lib/libssl.a lib/libssl099.a
       mv lib/libcrypto.a lib/libcrypto099.a
