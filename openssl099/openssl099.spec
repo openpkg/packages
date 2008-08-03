@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        SSL
 License:      BSD-style
 Version:      0.9.9.%{V_snapshot}
-Release:      20080802
+Release:      20080803
 
 #   package options
 %option       with_zlib     no
@@ -74,7 +74,7 @@ AutoReqProv:  no
     documentation.
 
 %track
-    prog openssl = {
+    prog openssl099 = {
         disabled
         comment   = "rse: snapshots change daily"
         version   = %{version}
