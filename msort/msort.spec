@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      8.47
-Release:      20080702
+Release:      20080803
 
 #   list of sources
 Source0:      http://billposer.org/Software/Downloads/msort-%{version}.tar.gz
