@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-03-22 17:27:26 +0100
-+++ configure	2006-03-27 09:23:28 +0200
-@@ -3189,189 +3189,6 @@
+--- configure.orig	2008-08-02 15:51:49 +0200
++++ configure	2008-08-04 19:09:01 +0200
+@@ -3199,184 +3199,6 @@
    sh2-*-*)  path="sh/sh2 sh" ;;
  
  
@@ -163,18 +163,12 @@ Index: configure
 -          *-*-solaris*)
 -            # Sun cc.
 -            #
--            # -fast enables different optimizations depending on compiler
--            # version.  Unfortunately it does things according to the native
--            # system, which may not be optimal when cross compiling (to a
--            # different sparc).  -xchip from cc_cflags_cpu will override at
--            # least that part of its selections.
--            #
--            # -fns=no and -fsimple=1 disable some transformations that
--            # conflict with IEEE 754, which some compiler versions perform
--            # under -fast.
+-            # We used to have -fast and some fixup options here, but it
+-            # recurrently caused problems with miscompilation.  Of course,
+-            # -fast is documented as miscompiling things for the sake of speed.
 -            #
 -            cclist_64="$cclist_64 cc"
--            cc_64_cflags="-fast -fns=no -fsimple=1 -xarch=v9"
+-            cc_64_cflags="-O3 -xarch=v9"
 -            cc_64_cflags_optlist="cpu"
 -            ;;
 -        esac
@@ -188,6 +182,7 @@ Index: configure
 -    esac
 -    ;;
 -
- 
+-
    # VAX
    vax*-*-*)
+     # Currently gcc (version 3.0) on vax always uses a frame pointer
