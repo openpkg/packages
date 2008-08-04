@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      1.13.0
-Release:      20080802
+Release:      20080804
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libfirm/libfirm-%{version}.tar.bz2
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog libfirm = {
         version   = %{version}
-        url       = http://prdownload.sourceforge.net/libfirm/
+        url       = http://prdownloads.sourceforge.net/libfirm/
         regex     = libfirm-(__VER__)\.tar\.bz2
     }
 

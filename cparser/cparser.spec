@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      0.9.5
-Release:      20080802
+Release:      20080804
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog cparser = {
         version   = %{version}
-        url       = http://prdownload.sourceforge.net/cparser/
+        url       = http://prdownloads.sourceforge.net/cparser/
         regex     = cparser-(__VER__)\.tar\.bz2
     }
 
