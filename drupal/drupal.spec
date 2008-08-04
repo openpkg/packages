@@ -92,7 +92,7 @@
 %define       V_module_gotwo               6.x-1.0
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
-%define       V_module_htmlawed            6.x-2.3
+%define       V_module_htmlawed            6.x-2.4
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_httpauth            6.x-1.1
 %define       V_module_i18n                6.x-1.0-beta1
@@ -115,7 +115,7 @@
 %define       V_module_link                6.x-2.3.1
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.1
-%define       V_module_login_destination   6.x-2.0
+%define       V_module_login_destination   6.x-2.1
 %define       V_module_markitup            6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
@@ -127,7 +127,7 @@
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_clone          6.x-1.0-beta2
 %define       V_module_node_privacy_byrole 6.x-1.3
-%define       V_module_nodeauthor          6.x-1.7
+%define       V_module_nodeauthor          6.x-1.8
 %define       V_module_nodehierarchy       6.x-1.0
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.x-dev
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080803
+Release:      20080804
 
 #   package options
 %option       with_mysql   yes
