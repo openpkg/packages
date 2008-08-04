@@ -1,6 +1,6 @@
-Index: JavaScript-1.08/Makefile.PL
---- JavaScript-1.08/Makefile.PL.orig	2008-05-08 15:23:20 +0200
-+++ JavaScript-1.08/Makefile.PL	2008-08-02 11:57:11 +0200
+Index: JavaScript-1.09/Makefile.PL
+--- JavaScript-1.09/Makefile.PL.orig	2008-05-08 15:23:20 +0200
++++ JavaScript-1.09/Makefile.PL	2008-08-02 11:57:11 +0200
 @@ -93,7 +93,7 @@
  if (exists $ENV{JS_LIB}) {
      @libs = get_paths($ENV{JS_LIB});
