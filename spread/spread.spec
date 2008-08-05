@@ -22,8 +22,10 @@
 ##
 
 #   package version
-%define       V_spread        4.0.0
-%define       V_spread_perl   3.17.3_108
+%define       V_spread                      4.0.0
+%define       V_spread_perl                 3.17.3_108
+%define       V_spread_perl_client_constant 0.02
+%define       V_spread_perl_client          0.03_02
 
 #   package information
 Name:         spread
@@ -36,7 +38,7 @@ Class:        PLUS
 Group:        RPC
 License:      BSD-style
 Version:      %{V_spread}
-Release:      20080101
+Release:      20080805
 
 #   package options
 %option       with_perl   no
@@ -45,7 +47,9 @@ Release:      20080101
 #   list of sources
 Source0:      http://www.spread.org/download/::/spread-src-%{V_spread}.tar.gz
 Source1:      http://www.cpan.org/authors/id/J/JE/JESUS/Spread-%{V_spread_perl}.tar.gz
-Source2:      rc.spread
+Source2:      http://www.cpan.org/authors/id/M/MB/MBAILEY/Spread-Client-Constant-%{V_spread_perl_client_constant}.tar.gz
+Source3:      http://www.cpan.org/authors/id/M/MB/MBAILEY/Spread-Client-%{V_spread_perl_client}.tar.gz
+Source4:      rc.spread
 
 #   build information
 Prefix:       %{l_prefix}
@@ -86,6 +90,8 @@ AutoReqProv:  no
     %setup -q -n spread-src-%{version}
 %if "%{with_perl}" == "yes"
     %setup -q -n spread-src-%{version} -D -T -a 1
+    %setup -q -n spread-src-%{version} -D -T -a 2
+    %setup -q -n spread-src-%{version} -D -T -a 3
 %endif
 
     #   adjust paths in toolkit
@@ -101,8 +107,13 @@ AutoReqProv:  no
         daemon/auth-ip.c
 %if "%{with_perl}" == "yes"
     %{l_shtool} subst \
-        -e 's;\.\./spread-src-3.17.0/;../include;' \
+        -e 's;\(SPLIB_LIB.*\)\.\./spread-src-3.17.0/;\1../libspread;' \
+        -e 's;\(SPLIB_INCLUDE.*\)\.\./spread-src-3.17.0/;\1../include;' \
         Spread-%{V_spread_perl}/Makefile.PL
+    %{l_shtool} subst \
+        -e 's;\(LIBS.*\[.\)\(.\);\1-L../libspread -lspread\2;' \
+        -e 's;-I\.;-I../include;' \
+        Spread-Client-Constant-%{V_spread_perl_client_constant}/Makefile.PL
 %endif
 
 %build
@@ -130,6 +141,8 @@ AutoReqProv:  no
     #   build Perl extension
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Spread-%{V_spread_perl} prepare configure build
+    %{l_prefix}/bin/perl-openpkg -d Spread-Client-Constant-%{V_spread_perl_client_constant} prepare configure build
+    %{l_prefix}/bin/perl-openpkg -d Spread-Client-%{V_spread_perl_client} prepare configure build
 %endif
 
     #   build Java extension
@@ -145,6 +158,8 @@ AutoReqProv:  no
     #   install Perl extension
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d Spread-%{V_spread_perl} install
+    %{l_prefix}/bin/perl-openpkg -d Spread-Client-Constant-%{V_spread_perl_client_constant} install
+    %{l_prefix}/bin/perl-openpkg -d Spread-Client-%{V_spread_perl_client} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
     >perl-openpkg-files
