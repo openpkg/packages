@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      MLdonkey/GPL
-Version:      2.9.5
-Release:      20080505
+Version:      2.9.6
+Release:      20080805
 
 #   package options
 %option       with_gui  no
