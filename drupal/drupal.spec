@@ -87,7 +87,7 @@
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.1
-%define       V_module_globalredirect      6.x-1.x-dev
+%define       V_module_globalredirect      6.x-1.0
 %define       V_module_glossary            6.x-1.5
 %define       V_module_gotwo               6.x-1.0
 %define       V_module_headerimage         6.x-1.x-dev
@@ -150,7 +150,7 @@
 %define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-0.9
 %define       V_module_shadowbox           6.x-1.x-dev
-%define       V_module_shoutbox            6.x-1.x-dev
+%define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.29
 %define       V_module_splash              6.x-2.3
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080804
+Release:      20080805
 
 #   package options
 %option       with_mysql   yes
