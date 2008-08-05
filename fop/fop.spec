@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      0.94
-Release:      20080328
+Version:      0.95
+Release:      20080805
 
 #   list of sources
-Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}-bin-jdk1.4.tar.gz
+Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}-bin.tar.gz
 Source1:      fop.sh
 
 #   build information
