@@ -65,7 +65,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20080317
 %define       V_oat                      2.8
-%define       V_extjs                    2.1
+%define       V_extjs                    2.2
 
 #   package information
 Name:         dhtml
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20080623
+Release:      20080805
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
