@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_rexlib 2.3.0
-%define       V_subdir 3439
+%define       V_rexlib 2.4.0
+%define       V_subdir 3599
 
 #   package information
 Name:         lua-regex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_rexlib}
-Release:      20080608
+Release:      20080805
 
 #   list of sources
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lrexlib-%{V_rexlib}.zip
@@ -73,15 +73,18 @@ AutoReqProv:  no
     unzip -q -x %{SOURCE0}
 
 %build
-    cd lrexlib-*/src
-    %{l_make} %{l_mflags} -f rex_pcre.mak \
-        CC="%{l_cc} %{l_cflags -O}" \
-        INC_LUA="%{l_cppflags lua .}" \
-        LIB_LUA="%{l_ldflags} -llua"
-    %{l_make} %{l_mflags} -f rex_posix.mak \
-        CC="%{l_cc} %{l_cflags -O}" \
-        INC_LUA="%{l_cppflags lua .}" \
-        LIB_LUA="%{l_ldflags} -llua"
+    (   cd lrexlib-*/src/pcre
+        %{l_make} %{l_mflags} -f rex_pcre.mak \
+            CC="%{l_cc} %{l_cflags -O}" \
+            INC_LUA="%{l_cppflags lua .}" \
+            LIB_LUA="%{l_ldflags} -llua"
+    ) || exit $?
+    (   cd lrexlib-*/src/posix
+        %{l_make} %{l_mflags} -f rex_posix.mak \
+            CC="%{l_cc} %{l_cflags -O}" \
+            INC_LUA="%{l_cppflags lua .}" \
+            LIB_LUA="%{l_ldflags} -llua"
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -89,9 +92,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua} \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex
     %{l_shtool} install -c -m 644 \
-        lrexlib-*/src/rex_pcre.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_pcre.so
+        lrexlib-*/src/pcre/rex_pcre.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_pcre.so
     %{l_shtool} install -c -m 644 \
-        lrexlib-*/src/rex_posix.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_posix.so
+        lrexlib-*/src/posix/rex_posix.so.* $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}/rex_posix.so
     %{l_shtool} install -c -m 644 \
         lrexlib-*/doc/* $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
