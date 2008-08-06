@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080805
+Release:      20080806
 
 #   list of sources
 Source0:      http://www.mod-xslt2.com/software/archive/%{V_dist}/modxslt-%{V_dist}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog apache-xslt = {
         version   = %{V_dist}
         url       = http://www.mod-xslt2.com/software/snapshots.xml
-        regex     = modxslt-%{V_dist}\.tar\.gz
+        regex     = modxslt-(__VER__)\.tar\.gz
     }
 
 %prep
