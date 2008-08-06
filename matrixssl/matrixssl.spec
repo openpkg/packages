@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.8.3
-%define       V_dist  1-8-3
+%define       V_opkg  1.8.5
+%define       V_dist  1-8-5
 
 #   package information
 Name:         matrixssl
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080806
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/matrixssl/matrixssl-%{V_dist}-open.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/matrixssl/matrixssl-%{V_dist}-open.tgz
 Patch0:       matrixssl.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog matrixssl = {
         version   = %{V_dist}
         url       = http://www.matrixssl.org/download.html
-        regex     = matrixssl-(__VER__)-open\.tar\.gz
+        regex     = matrixssl-(__VER__)-open\.tgz
     }
 
 %prep
