@@ -44,14 +44,14 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache
 Version:      0
-Release:      20080121
+Release:      20080806
 
 #   list of sources
 Source0:      http://www.apache.org/dist/commons/beanutils/binaries/commons-beanutils-%{V_beanutils}.tar.gz
 Source1:      http://www.apache.org/dist/commons/cli/binaries/commons-cli-%{V_cli}.tar.gz
 Source2:      http://www.apache.org/dist/commons/collections/binaries/commons-collections-%{V_collections}.tar.gz
 Source3:      http://www.apache.org/dist/commons/configuration/binaries/commons-configuration-%{V_configuration}.tar.gz
-Source4:      http://www.apache.org/dist/jakarta/httpcomponents/commons-httpclient-3.x/binary/commons-httpclient-%{V_httpclient}.tar.gz
+Source4:      http://www.apache.org/dist/httpcomponents/commons-httpclient/binary/commons-httpclient-%{V_httpclient}.tar.gz
 Source5:      http://www.apache.org/dist/commons/io/binaries/commons-io-%{V_io}-bin.tar.gz
 Source6:      http://www.apache.org/dist/commons/lang/binaries/commons-lang-%{V_lang}.tar.gz
 Source7:      http://www.apache.org/dist/commons/launcher/binaries/commons-launcher-%{V_launcher}.tar.gz
@@ -92,7 +92,7 @@ AutoReqProv:  no
     }
     prog commons:httpclient = {
         version   = %{V_httpclient}
-        url       = http://www.apache.org/dist/jakarta/httpcomponents/commons-httpclient-3.x/binary/
+        url       = http://www.apache.org/dist/httpcomponents/commons-httpclient/binary/
         regex     = commons-httpclient-(__VER__)\.tar\.gz
     }
     prog commons:io = {
