@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      2.9.21
-Release:      20080101
+Version:      2.9.21.1
+Release:      20080806
 
 #   package options
 %option       with_fsl    yes
@@ -68,8 +68,8 @@ BuildPreReq:  postgresql, postgresql::with_cxx = yes
 PreReq:       postgresql, postgresql::with_cxx = yes
 %endif
 %if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite, sqlite::with_v2 = yes
-PreReq:       sqlite, sqlite::with_v2 = yes
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 AutoReq:      no
 AutoReqProv:  no
