@@ -28,7 +28,7 @@
 #   package information
 Name:         figlet
 Summary:      ASCII Figure Fonts
-URL:          http://st-www.cs.uiuc.edu/~chai/figlet.html
+URL:          http://www.figlet.org/
 Vendor:       John Cowan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        BASE
 Group:        Typesetting
 License:      BSD
 Version:      %{V_here}
-Release:      20080101
+Release:      20080806
 
 #   list of sources
-Source0:      ftp://ftp.plig.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
+Source0:      ftp://ftp.figlet.org/pub/figlet/program/unix/figlet%{V_orig}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
