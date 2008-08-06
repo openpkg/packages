@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.4
-Release:      20080623
+Release:      20080806
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/parchive/par2cmdline-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog par2cmdline = {
         version   = %{version}
-        url       = ftp://ftp.par2cmdline.org/pub/par2cmdline/
+        url       = http://prdownloads.sourceforge.net/parchive/
         regex     = par2cmdline-(__VER__)\.tar\.gz
     }
 
