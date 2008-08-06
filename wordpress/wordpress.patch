@@ -1,6 +1,6 @@
 Index: wordpress/wp-includes/canonical.php
 --- wordpress/wp-includes/canonical.php.orig	2008-05-25 17:45:05 +0200
-+++ wordpress/wp-includes/canonical.php	2008-07-15 17:39:28 +0200
++++ wordpress/wp-includes/canonical.php	2008-08-06 09:26:50 +0200
 @@ -144,6 +144,12 @@
  	if ( isset($user_home['host']) )
  		$redirect['host'] = $user_home['host'];
@@ -16,7 +16,7 @@ Index: wordpress/wp-includes/canonical.php
  		$redirect['port'] = $user_home['port'];
 Index: wordpress/wp-login.php
 --- wordpress/wp-login.php.orig	2008-07-11 22:14:44 +0200
-+++ wordpress/wp-login.php	2008-07-15 17:39:28 +0200
++++ wordpress/wp-login.php	2008-08-06 09:26:50 +0200
 @@ -138,7 +138,7 @@
  		$wpdb->query($wpdb->prepare("UPDATE $wpdb->users SET user_activation_key = %s WHERE user_login = %s", $key, $user_login));
  	}
@@ -28,7 +28,7 @@ Index: wordpress/wp-login.php
  	$message .= site_url("wp-login.php?action=rp&key=$key", 'login') . "\r\n";
 Index: wordpress/wp-mail.php
 --- wordpress/wp-mail.php.orig	2008-05-25 17:50:15 +0200
-+++ wordpress/wp-mail.php	2008-07-15 17:39:28 +0200
++++ wordpress/wp-mail.php	2008-08-06 09:26:50 +0200
 @@ -143,6 +143,7 @@
  		// Author not found in DB, set status to pending.  Author already set to admin.
  		$post_status = 'pending';
@@ -38,15 +38,13 @@ Index: wordpress/wp-mail.php
  	$subject = trim($subject);
  
 Index: wp-hashcash/wp-hashcash.php
---- wp-hashcash/wp-hashcash.php.orig	2008-03-29 20:07:10 +0100
-+++ wp-hashcash/wp-hashcash.php	2008-07-15 17:39:28 +0200
-@@ -448,8 +448,7 @@
+--- wp-hashcash/wp-hashcash.php.orig	2008-07-30 10:07:02 +0200
++++ wp-hashcash/wp-hashcash.php	2008-08-06 09:27:21 +0200
+@@ -521,7 +521,6 @@
  	}
  	
- 	echo '<input type="hidden" id="wphc_value" name="wphc_value" value=""/>';
+ 	echo '<div><input type="hidden" id="wphc_value" name="wphc_value" value=""/></div>';
 -	echo '<p>' . __('Powered by', 'wp-hashcash') . ' <a href="http://wordpress-plugins.feifei.us/hashcash/">WP Hashcash</a></p>';
--	echo '<noscript><small>Wordpress Hashcash needs javascript to work, but your browser has javascript disabled. Your comment will be '.$verb.'!</small></noscript>';
-+	echo '<noscript><small>Wordpress Hashcash needs JavaScript to work, but your browser has JavaScript disabled. Your comment will be '.$verb.'!</small></noscript>';
+ 	echo '<noscript><div><small>Wordpress Hashcash needs javascript to work, but your browser has javascript disabled. Your comment will be '.$verb.'!</small></div></noscript>';
  }
  
- add_action('comment_form', 'wphc_addform');

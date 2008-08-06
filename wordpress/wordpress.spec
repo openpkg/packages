@@ -33,7 +33,7 @@
 %define       V_plugin_ela           0.10
 %define       V_plugin_stats         1.3.2
 %define       V_plugin_peterantispam 3.0.7
-%define       V_plugin_hashcash      4.2
+%define       V_plugin_hashcash      4.3
 
 #   package information
 Name:         wordpress
@@ -46,7 +46,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20080802
+Release:      20080806
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -145,7 +145,7 @@ AutoReqProv:  no
     }
     prog wordpress:plugin-hashcash = {
         version   = %{V_plugin_hashcash}
-        url       = http://wordpress-plugins.feifei.us/hashcash/
+        url       = http://wordpress.org/extend/plugins/wp-hashcash/
         regex     = wp-hashcash\.(__VER__)\.zip
     }
 
