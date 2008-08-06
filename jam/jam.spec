@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_perforce  2.5
-%define       V_boost     2.0-m12
+%define       V_boost     3.1.16
 %define       V_freetype  2.5.3rc2
 
 #   package information
@@ -37,11 +37,11 @@ Class:        PLUS
 Group:        Building
 License:      Freely distributable
 Version:      %{V_perforce}
-Release:      20080404
+Release:      20080806
 
 #   list of sources
-Source0:      ftp://ftp.perforce.com/pub/jam/jam-%{V_perforce}.tar
-Source1:      http://switch.dl.sourceforge.net/boost/boost-build-%{V_boost}.tar.bz2
+Source0:      ftp://ftp.perforce.com/jam/jam-%{V_perforce}.tar
+Source1:      http://switch.dl.sourceforge.net/boost/boost-jam-%{V_boost}.tgz
 Source2:      http://david.freetype.org/jam/ftjam-%{V_freetype}.tar.bz2
 Patch0:       jam.patch
 
@@ -69,13 +69,13 @@ AutoReqProv:  no
 %track
     prog jam:jam = {
         version   = %{V_perforce}
-        url       = ftp://ftp.perforce.com/pub/jam/
+        url       = ftp://ftp.perforce.com/jam/
         regex     = jam-(__VER__)\.tar
     }
     prog jam:bjam = {
         version   = %{V_boost}
-        url       = http://www.boost.org/doc/tools/build/index.html
-        regex     = boost-build-(__VER__)\.tar\.bz2
+        url       = http://prdownloads.sourceforge.net/boost/
+        regex     = boost-jam-(__VER__)\.tgz
     }
     prog jam:ftjam = {
         version   = %{V_freetype}
@@ -97,7 +97,7 @@ AutoReqProv:  no
           Makefile
       %{l_make} %{l_mflags}
     ) || exit $?
-    ( cd boost-build/jam_src
+    ( cd boost-jam-%{V_boost}
       sh ./build.sh
     ) || exit $?
     ( cd ftjam-%{V_freetype}
@@ -111,19 +111,14 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/share/jam/bjam
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
         jam-%{V_perforce}/bin.*/jam $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
-        boost-build/jam_src/bin.*/bjam $RPM_BUILD_ROOT%{l_prefix}/bin/
+        boost-jam-%{V_boost}/bin.*/bjam $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
         ftjam-%{V_freetype}/bin.unix/jam $RPM_BUILD_ROOT%{l_prefix}/bin/ftjam
-    %{l_shtool} install -c -m 644 \
-        boost-build/doc/html/jam/*.html $RPM_BUILD_ROOT%{l_prefix}/share/jam/bjam/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/jam/bjam/*'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
