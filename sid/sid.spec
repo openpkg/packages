@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT-style
 Version:      1.10
-Release:      20080101
+Release:      20080806
 
 #   list of sources
-Source0:      http://www.tendra.org/download/stable/releases/sid/sid-%{version}.tar.gz
+Source0:      http://www.tendra.org/downloads/releases/sid/sid-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog sid = {
         version   = %{version}
-        url       = http://www.tendra.org/download/stable/releases/sid/
+        url       = http://www.tendra.org/downloads
         regex     = sid-(__VER__)\.tar\.gz
     }
 
