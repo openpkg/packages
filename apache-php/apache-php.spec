@@ -603,8 +603,8 @@ AutoReqProv:  no
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
-%if "%{with_mm}" == "yes"
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache-php.session' \
+%if "%{with_session}" == "yes"
+        '%attr(0750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache-php.session' \
 %endif
         '%config %{l_prefix}/etc/apache/apache-php.ini' \
         '%config %{l_prefix}/etc/apache/apache.d/apache-php.conf'
