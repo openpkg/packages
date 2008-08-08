@@ -596,7 +596,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
     #   create session storage directory
-%if "%{with_mm}" == "yes"
+%if "%{with_session}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache-php.session
 %endif
