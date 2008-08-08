@@ -199,7 +199,7 @@
 %define       V_theme_barlow               6.x-1.0
 %define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
-%define       V_theme_deco                 6.x-1.0
+%define       V_theme_deco                 6.x-1.1
 %define       V_theme_framework            6.x-1.11
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080806
+Release:      20080808
 
 #   package options
 %option       with_mysql   yes
