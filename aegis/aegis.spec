@@ -32,11 +32,10 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      4.24
-Release:      20080310
+Release:      20080808
 
 #   list of sources
 Source0:      http://aegis.sourceforge.net/aegis-%{version}.tar.gz
-Patch0:       aegis.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,16 +63,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's/-chown /-true /g' \
         -e 's/chgrp /true /g' \
         -e 's/\(\&\& *\)chmod /\1true /g' \
         Makefile.in
-    ( echo "ac_cv_lib_uuid_uuid_load=yes"
-      echo "ac_cv_lib_uuid_uuid_generate=no"
-      echo "ac_cv_lib_uuid_uuid_hash=no"
-    ) >config.cache
 
 %build
     AEGIS_UID="%{l_muid}" \
@@ -87,15 +81,6 @@ AutoReqProv:  no
     ./configure -C \
         --prefix=%{l_prefix} \
         --disable-nls
-    %{l_shtool} subst \
-        -e 's;^.*\(HAVE_DCE_UUID_H\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(HAVE_UUID_GENERATE\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(HAVE_UUID_HASH\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(HAVE_UUID_UUID_H\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(HAVE_LINUX_UUID\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(LINUX_UUID_FILENAME\).*$;/* #undef \1 */;' \
-        -e 's;^.*\(LINUX_UUID_SIZE\).*$;/* #undef \1 */;' \
-        common/config.h
     %{l_make} %{l_mflags}
 
 %install
@@ -110,6 +95,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/aegis.cgi.i
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%attr(4755,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/aegis' \
+        '%attr(4755,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/aelock' \
         '%attr(4755,%{l_susr},%{l_sgrp}) %{l_prefix}/bin/aeimport'
 
 %files -f files
