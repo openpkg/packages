@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_typetools   2.70
+%define       V_typetools   2.71
 %define       V_t1utils     1.34
 %define       V_autofont    0.96
 %define       V_fontools    20070807
