@@ -61,29 +61,6 @@ Index: DBD-SQLite-1.14/Makefile.PL
      'OPTIMIZE'      => "-O2",
      'DEFINE'        => "-DSQLITE_CORE -DSQLITE_ENABLE_FTS2 -DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize}" .
                         ( ($Config{d_usleep} ||
-Index: DBD-SQLite-1.14/dbdimp.c
---- DBD-SQLite-1.14/dbdimp.c.orig	2007-08-24 04:51:25 +0200
-+++ DBD-SQLite-1.14/dbdimp.c	2008-02-02 10:57:18 +0100
-@@ -394,15 +394,18 @@
-     
-     sqlite_trace(3, "Execute returned %d cols\n", DBIc_NUM_FIELDS(imp_sth));
-     if (DBIc_NUM_FIELDS(imp_sth) == 0) {
-+        char *defererr = strdup((char*)sqlite3_errmsg(imp_dbh->db));
-         while ((imp_sth->retval = sqlite3_step(imp_sth->stmt)) != SQLITE_DONE) {
-             if (imp_sth->retval == SQLITE_ROW) {
-                 continue;
-             }
-             /* There are bug reports that say this should be sqlite3_reset() */
-             sqlite3_finalize(imp_sth->stmt);
--            sqlite_error(sth, (imp_xxh_t*)imp_sth, imp_sth->retval, (char*)sqlite3_errmsg(imp_dbh->db));
-+            sqlite_error(sth, (imp_xxh_t*)imp_sth, imp_sth->retval, defererr);
-+            free(defererr);
-             return -5;
-         }
-+        free(defererr);
-         /* warn("Finalize\n"); */
-         sqlite3_reset(imp_sth->stmt);
-         imp_sth->nrow = sqlite3_changes(imp_dbh->db);
 Index: DBD-SQLite-1.14/dbdimp.h
 --- DBD-SQLite-1.14/dbdimp.h.orig	2007-08-23 02:45:08 +0200
 +++ DBD-SQLite-1.14/dbdimp.h	2008-02-02 10:57:18 +0100
