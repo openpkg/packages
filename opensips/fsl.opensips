@@ -1,0 +1,16 @@
+##
+##  fsl.opensips -- OSSP fsl configuration
+##
+
+ident .*(opensips)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/opensips/opensips.log",
+            perm=0664
+        )
+    }
+};
+
