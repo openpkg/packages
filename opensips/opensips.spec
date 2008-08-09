@@ -85,7 +85,7 @@ AutoReqProv:  no
     prog opensips:rtpproxy = {
         version   = %{V_rtpproxy}
         url       = http://www.rtpproxy.org/
-        regex     = rtpproxy-(__VER__)\.tar\.gz
+        regex     = rtpproxy-(\d+\(?:.\d+)+)\.tar\.gz
     }
 
 %prep
