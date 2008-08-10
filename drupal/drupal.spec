@@ -50,7 +50,7 @@
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-0.13
 %define       V_module_countdowntimer      6.x-2.18
-%define       V_module_css_injector        6.x-1.2
+%define       V_module_css_injector        6.x-1.3
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
@@ -226,7 +226,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080808
+Release:      20080810
 
 #   package options
 %option       with_mysql   yes
