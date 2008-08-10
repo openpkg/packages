@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_opensips}
-Release:      20080809
+Release:      20080810
 
 #   package options
 %option       with_fsl  yes
@@ -85,7 +85,7 @@ AutoReqProv:  no
     prog opensips:rtpproxy = {
         version   = %{V_rtpproxy}
         url       = http://www.rtpproxy.org/
-        regex     = rtpproxy-(\d+\(?:.\d+)+)\.tar\.gz
+        regex     = rtpproxy-(\d+(?:\.\d+)+)\.tar\.gz
     }
 
 %prep
