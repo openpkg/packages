@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_main 1.50
-%define       V_cvs  080517
+%define       V_cvs  080810
 
 #   package information
 Name:         makepp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL/Artistic
 Version:      %{V_main}.%{V_cvs}
-Release:      20080518
+Release:      20080810
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PF/PFEIFFER/makepp-%{V_main}-cvs-%{V_cvs}.tgz
