@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                  5.10.0
 %define       V_par_dist              0.31
-%define       V_par                   0.980
+%define       V_par                   0.982
 
 #   package information
 Name:         perl-par
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080529
+Release:      20080811
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/PAR/PAR-Dist-%{V_par_dist}.tar.gz

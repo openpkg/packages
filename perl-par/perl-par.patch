@@ -1,6 +1,6 @@
-Index: PAR-0.980/Makefile.PL
---- PAR-0.980/Makefile.PL	2007-07-29 13:05:39 +0200
-+++ PAR-0.980/Makefile.PL	2007-10-04 19:24:08 +0200
+Index: PAR-0.982/Makefile.PL
+--- PAR-0.982/Makefile.PL	2007-07-29 13:05:39 +0200
++++ PAR-0.982/Makefile.PL	2007-10-04 19:24:08 +0200
 @@ -12,21 +12,6 @@
  requires    'PAR::Dist'         => 0.22;
  requires    'AutoLoader'        => 5.63;
