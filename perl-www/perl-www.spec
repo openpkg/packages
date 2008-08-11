@@ -33,7 +33,7 @@
 %define       V_cgi_echo                              1.05
 %define       V_cgi_lite                              2.02
 %define       V_cgi_panel                             0.97
-%define       V_cgi_application                       4.10
+%define       V_cgi_application                       4.11
 %define       V_cgi_application_plugin_autorunmode    0.15
 %define       V_cgi_application_plugin_forward        1.06
 %define       V_cgi_application_plugin_anytemplate    0.17
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080807
+Release:      20080811
 
 #   package options
 %option       with_curl  no
