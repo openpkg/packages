@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Libraries
 License:      LGPL
 Version:      7.7
-Release:      20080508
+Release:      20080813
 
 #   package options
 %option       with_utf8  yes
