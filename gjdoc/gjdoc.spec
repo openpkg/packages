@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gjdoc  0.7.9
-%define       V_antlr  3.1b2
+%define       V_antlr  3.1
 
 #   package information
 Name:         gjdoc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_gjdoc}
-Release:      20080718
+Release:      20080813
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/classpath/gjdoc-%{V_gjdoc}.tar.gz
