@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.28
-Release:      20080705
+Version:      0.29
+Release:      20080813
 
 #   list of sources
 Source0:      http://pegtl.googlecode.com/files/pegtl-%{version}.tar.gz
