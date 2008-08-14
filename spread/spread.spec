@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_spread                      4.0.0
-%define       V_spread_perl                 3.17.3_108
+%define       V_spread_perl                 3.17.4.1
 %define       V_spread_perl_client_constant 0.02
 %define       V_spread_perl_client          0.03_02
 
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        RPC
 License:      BSD-style
 Version:      %{V_spread}
-Release:      20080805
+Release:      20080814
 
 #   package options
 %option       with_perl   no
