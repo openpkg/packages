@@ -42,7 +42,7 @@
 %define       V_c_scan                    0.74
 %define       V_appconfig                 1.66
 %define       V_appconfig_std             1.07
-%define       V_template                  2.19
+%define       V_template                  2.20
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
 %define       V_text_csv_xs               0.52
@@ -64,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080727
+Release:      20080814
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
