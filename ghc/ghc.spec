@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20080101
+Release:      20080814
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2

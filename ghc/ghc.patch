@@ -12,3 +12,15 @@ Index: mk/config.mk.in
  
  endif # Windows
  
+Index: configure
+--- configure.orig	2007-04-24 02:27:26 +0200
++++ configure	2008-06-08 00:07:41 +0200
+@@ -2590,7 +2590,7 @@
+       exit 1
+    else
+    $PerlCmd -v >conftest.out 2>&1
+-   if grep "v5.6" conftest.out >/dev/null 2>&1; then
++   if grep "v5.10" conftest.out >/dev/null 2>&1; then
+       :
+    else
+       if grep "v5.8" conftest.out >/dev/null 2>&1; then
