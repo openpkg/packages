@@ -24,7 +24,7 @@
 #   package information
 Name:         xsugar
 Summary:      Bidirectional XML-to-non-XML Syntax Translation
-URL:          http://www.xsugar.org/
+URL:          http://www.brics.dk/xsugar/
 Vendor:       University of Aarhus
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
