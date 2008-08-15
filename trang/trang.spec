@@ -79,7 +79,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/trang \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+    %{l_shtool} install -c -m 755 \
         trang $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         trang.jar $RPM_BUILD_ROOT%{l_prefix}/lib/trang/
