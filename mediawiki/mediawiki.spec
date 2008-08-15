@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 1.12
+%define       V_major 1.13
 %define       V_minor 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080321
+Release:      20080815
 
 #   list of sources
 Source0:      http://download.wikimedia.org/mediawiki/%{V_major}/mediawiki-%{version}.tar.gz
