@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      0.95
-Release:      20080101
+Version:      0.96
+Release:      20080815
 
 #   list of sources
-Source0:      http://download.savannah.nongnu.org/releases/fastjar/fastjar-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/fastjar/fastjar-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog fastjar = {
         version   = %{version}
-        url       = http://download.savannah.nongnu.org/releases/fastjar/
+        url       = http://download.savannah.gnu.org/releases/fastjar/
         regex     = fastjar-(__VER__)\.tar\.gz
     }
 
