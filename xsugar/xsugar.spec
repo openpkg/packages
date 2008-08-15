@@ -68,7 +68,7 @@ AutoReqProv:  no
 %build
     ( echo "#!/bin/sh"
       echo "exec %{l_prefix}/bin/java \\"
-      echo "    -Vsun-jdk16 \\"
+      echo "    -Vsun-jdk-1.6 \\"
       echo "    -jar %{l_prefix}/lib/xsugar/xsugar.jar \\"
       echo "    \${1+\"\$@\"}"
     ) >xsugar
