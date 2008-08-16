@@ -32,9 +32,9 @@
 %define       V_module_archive             6.x-1.2
 %define       V_module_atom                6.x-1.0
 %define       V_module_autologout          6.x-2.0
-%define       V_module_avatar_selection    6.x-1.4
+%define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
-%define       V_module_backup_migrate      6.x-1.x-dev
+%define       V_module_backup_migrate      6.x-1.0
 %define       V_module_biblio              6.x-1.0-beta3
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
@@ -162,7 +162,7 @@
 %define       V_module_tablemanager        6.x-1.x-dev
 %define       V_module_tableofcontents     6.x-2.1
 %define       V_module_tabs                6.x-1.x-dev
-%define       V_module_taxonomy_browser    6.x-1.3
+%define       V_module_taxonomy_browser    6.x-1.4
 %define       V_module_taxonomy_delegate   6.x-1.3
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.0-rc3
