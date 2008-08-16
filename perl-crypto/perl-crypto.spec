@@ -53,7 +53,7 @@
 %define       V_crypt_openssl_rsa     0.25
 %define       V_crypt_openssl_random  0.04
 %define       V_crypt_openssl_x509    0.7
-%define       V_crypt_rijndael        1.06
+%define       V_crypt_rijndael        1.07
 %define       V_crypt_twofish2        1.01
 %define       V_crypt_ciphersaber     1.00
 %define       V_crypt_dh              0.06
@@ -74,7 +74,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080717
+Release:      20080816
 
 #   package options
 %option       with_pari  no
