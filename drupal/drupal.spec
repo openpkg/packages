@@ -82,7 +82,7 @@
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.4
-%define       V_module_footnotes           6.x-1.1
+%define       V_module_footnotes           6.x-2.0
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.1
 %define       V_module_freelinking         6.x-1.4
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             06
+%define       V_aux_dashplayer             07
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080816
+Release:      20080818
 
 #   package options
 %option       with_mysql   yes
