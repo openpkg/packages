@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      3.0.9
-Release:      20080710
+Version:      3.0.10
+Release:      20080818
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-beta-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
 Source1:      rc.privoxy
 Patch0:       privoxy.patch
 
@@ -65,7 +65,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n privoxy-%{version}-beta
+    %setup -q -n privoxy-%{version}-stable
     %patch -p0
 
 %build
