@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Open Source
-Version:      3.0
-Release:      20080101
+Version:      4.0.1
+Release:      20080819
 
 #   list of sources
 Source0:      http://www.berenddeboer.net/xplain2sql/xplain2sql-%{version}-csrc.tar.gz
