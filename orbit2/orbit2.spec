@@ -24,7 +24,7 @@
 #   package version
 %define       V_major   2
 %define       V_minor   14
-%define       V_level   13
+%define       V_level   14
 
 #   package information
 Name:         orbit2
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        RPC
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20080704
+Release:      20080819
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
