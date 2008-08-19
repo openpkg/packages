@@ -163,7 +163,7 @@
 %define       V_module_switchtheme         6.x-1.0
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tablemanager        6.x-1.x-dev
-%define       V_module_tableofcontents     6.x-2.1
+%define       V_module_tableofcontents     6.x-2.2
 %define       V_module_tabs                6.x-1.x-dev
 %define       V_module_taxonomy_browser    6.x-1.4
 %define       V_module_taxonomy_delegate   6.x-1.3
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080818
+Release:      20080819
 
 #   package options
 %option       with_mysql   yes
