@@ -1,9 +1,9 @@
 Index: dns.c
---- dns.c.orig	2006-03-23 06:45:58 +0100
-+++ dns.c	2006-03-23 18:48:41 +0100
-@@ -33,6 +33,11 @@
- #include <netinet/in.h>
- #include <arpa/inet.h>
+--- dns.c.orig	2008-08-19 19:07:33 +0200
++++ dns.c	2008-08-20 09:09:56 +0200
+@@ -35,6 +35,11 @@
+ 
+ #define BIND_8_COMPAT
  #include <arpa/nameser.h>
 +
 +#ifdef NEED_NAMESER8_COMPAT
@@ -14,8 +14,8 @@ Index: dns.c
  #include <resolv.h>
  #include <unistd.h>
 Index: getopt.c
---- getopt.c.orig	2005-01-11 09:33:10 +0100
-+++ getopt.c	2006-03-23 18:48:41 +0100
+--- getopt.c.orig	2008-08-19 18:55:48 +0200
++++ getopt.c	2008-08-20 09:09:56 +0200
 @@ -49,7 +49,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
@@ -33,8 +33,8 @@ Index: getopt.c
  #ifdef TEST
  
 Index: getopt1.c
---- getopt1.c.orig	2004-08-26 09:56:53 +0200
-+++ getopt1.c	2006-03-23 18:48:41 +0100
+--- getopt1.c.orig	2008-08-19 18:55:48 +0200
++++ getopt1.c	2008-08-20 09:09:56 +0200
 @@ -40,7 +40,6 @@
     program understand `configure --with-gnu-libc' and omit the object files,
     it is simpler to just do this in the source for each such file.  */
@@ -51,14 +51,3 @@ Index: getopt1.c
  
  #ifdef TEST
  
---- configure.orig	2006-05-01 11:32:33 +0200
-+++ configure	2006-05-01 11:33:04 +0200
-@@ -6965,7 +6965,7 @@
- 
- fi
- 
--LIBS="$LIBS -lresolv"
-+### LIBS="$LIBS -lresolv"
- 
- echo "$as_me:$LINENO: checking for herror" >&5
- echo $ECHO_N "checking for herror... $ECHO_C" >&6

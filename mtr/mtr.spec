@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      0.72
-Release:      20080101
+Version:      0.74
+Release:      20080820
 
 #   package options
 %option       with_x11   no
@@ -94,10 +94,12 @@ AutoReqProv:  no
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
-        --with-gtk-prefix=%{l_prefix}
+        --with-gtk-prefix=%{l_prefix} \
+        --enable-gtk2
 %else
         --without-x \
-        --without-gtk
+        --without-gtk \
+        --disable-gtk2
 %endif
     %{l_shtool} subst \
         -e 's;^AUTOCONF =.*;AUTOCONF = true;' \
