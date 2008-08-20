@@ -1,0 +1,22 @@
+##
+##  rse.style -- GNU Highlight style resembling RSE's usual discreet syntax highlighting style
+##
+
+$DEFAULTCOLOUR=#000000
+$BGCOLOUR=#ffffff
+$FONTSIZE=9
+$KW-GROUP(kwa)=#000000 bold
+$KW-GROUP(kwb)=#000000 bold
+$KW-GROUP(kwc)=#000000
+$KW-GROUP(kwd)=#000000
+$NUMBER=#cc0000
+$ESCAPECHAR=#cc0000
+$STRING=#cc0000 
+$STRING-DIRECTIVE=#cc0000
+$COMMENT=#3333cc 
+$DIRECTIVE=#cc0000
+$STRING-DIRECTIVE=#cc0000
+$LINE=#999999
+$SYMBOL=#000000
+$MARK-LINE=#e0e0ff
+

@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080807
+Release:      20080820
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
+Source1:      rse.style
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,6 +85,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/examples
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE rse.style} $RPM_BUILD_ROOT%{l_prefix}/share/highlight/themes/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/highlight/*'
