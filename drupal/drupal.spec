@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.0-beta
+%define       V_module_dashplayer          6.x-1.0-beta4
 %define       V_module_devel               6.x-1.10
 %define       V_module_dhtml_menu          6.x-2.2
 %define       V_module_diff                6.x-2.0
