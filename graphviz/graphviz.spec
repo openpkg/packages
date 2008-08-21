@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20080626
+Release:      20080821
 
 #   package options
 %option       with_x11   no
@@ -45,7 +45,7 @@ Release:      20080626
 %option       with_pango no
 
 #   list of sources
-Source0:      http://www.graphviz.org/pub/graphviz/ARCHIVE/graphviz-%{V_graphviz}.tar.gz
+Source0:      http://www.graphviz.org/pub/graphviz/stable/SOURCES/graphviz-%{V_graphviz}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-%{V_graphviz_perl_base}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Structure-%{V_graphviz_perl_data_structure}.tar.gz
 Patch0:       graphviz.patch
@@ -83,7 +83,7 @@ AutoReqProv:  no
 %track
     prog graphviz = {
         version   = %{V_graphviz}
-        url       = http://www.graphviz.org/pub/graphviz/ARCHIVE/
+        url       = http://www.graphviz.org/pub/graphviz/stable/SOURCES/
         regex     = graphviz-(\d+\.\d+(\.\d+)*)\.tar.gz
     }
     prog graphviz:GraphViz = {
