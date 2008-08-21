@@ -166,7 +166,7 @@ AutoReqProv:  no
     prog fonts-free:asanamath = {
         version   = %{V_asanamath}
         url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
-        regex     = asanamath-(__VER__)\.tar
+        regex     = asanamath-(__VER__)\.otf
     }
 
 %prep
