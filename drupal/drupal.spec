@@ -100,7 +100,7 @@
 %define       V_module_i18n                6.x-1.0-beta1
 %define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-alpha2
-%define       V_module_image_caption       6.x-2.x-dev
+%define       V_module_image_caption       6.x-2.2
 %define       V_module_imce                6.x-1.1
 %define       V_module_imceimage           6.x-1.x-dev
 %define       V_module_img_assist          6.x-1.0-beta1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080820
+Release:      20080821
 
 #   package options
 %option       with_mysql   yes
