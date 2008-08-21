@@ -1,16 +1,16 @@
 Index: Makefile.in
---- Makefile.in.orig	2006-10-11 14:36:10 +0200
-+++ Makefile.in	2007-01-27 19:07:56 +0100
-@@ -12,7 +12,7 @@
- docdir :=	@docdir@
+--- Makefile.in.orig	2008-08-21 14:21:32 +0200
++++ Makefile.in	2008-08-21 20:20:34 +0200
+@@ -13,7 +13,7 @@
  mandir :=	@mandir@
  localedir :=	$(datadir)/locale
+ emacsdir :=	$(datadir)/emacs/site-lisp
 -etcdir :=	$(subst /usr/etc,/etc,$(prefix)/etc)
 +etcdir :=	$(prefix)/etc/quilt
  
  INSTALL :=	@INSTALL@
  POD2MAN :=	@POD2MAN@
-@@ -326,9 +326,8 @@
+@@ -335,9 +335,8 @@
  	$(INSTALL) -m 644 $(MAN1) $(BUILD_ROOT)$(mandir)/man1/
  
  	$(INSTALL) -d $(BUILD_ROOT)$(etcdir)
@@ -19,5 +19,5 @@ Index: Makefile.in
 -		   $(BUILD_ROOT)$(etcdir)/bash_completion.d/quilt
 +		   $(BUILD_ROOT)$(etcdir)/quilt.bashrc
  	$(INSTALL) -m 644 quilt.quiltrc $(BUILD_ROOT)$(etcdir)/
- 
- install-compat: install-compat1 $(COMPAT_SYMLINKS:%=install-compat-symlink-%)
+ 	$(INSTALL) -d $(BUILD_ROOT)$(emacsdir)/
+ 	$(INSTALL) -m 644 lib/quilt.el $(BUILD_ROOT)$(emacsdir)/
