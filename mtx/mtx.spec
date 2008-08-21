@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.3.11
-Release:      20080101
+Version:      1.3.12
+Release:      20080821
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mtx/mtx-%{version}.tar.gz
