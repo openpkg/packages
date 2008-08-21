@@ -69,3 +69,8 @@
     Publisher: Microsoft
     Author:    (various)
 
+  o Font:      Linux Libertine
+    Homepage:  http://linuxlibertine.sourceforge.net/Libertine-EN.html
+    Publisher: Linux Libertine Project
+    Author:    Linux Libertine Project
+

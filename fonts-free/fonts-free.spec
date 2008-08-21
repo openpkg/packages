@@ -36,6 +36,7 @@
 %define       V_freefont   20060126
 %define       V_arkpandora 2.04
 %define       V_corefonts  20020815
+%define       V_libertine  2.8.14
 
 #   package information
 Name:         fonts-free
@@ -48,7 +49,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080727
+Release:      20080821
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
@@ -65,8 +66,9 @@ Source10:     ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/GhostPCL/urwfonts-
 Source11:     http://download.savannah.gnu.org/releases/freefont/freefont-ttf-%{V_freefont}.tar.gz
 Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpandora}.tgz
 Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
-Source14:     fonts-free.txt
-Source15:     fonts-free.conf
+Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
+Source15:     fonts-free.txt
+Source16:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -154,6 +156,11 @@ AutoReqProv:  no
         url       = ftp://ftp.openpkg.org/sources/CPY/corefonts/
         regex     = corefonts-(__VER__)\.tar
     }
+    prog fonts-free:libertine = {
+        version   = %{V_libertine}
+        url       = http://prdownloads.sourceforge.net/linuxlibertine/
+        regex     = LinLibertineFont-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -T -c
@@ -171,6 +178,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
+    %setup -q -T -D -a 14
 
 %build
 
@@ -270,6 +278,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/CoreFonts
     cp  corefonts/*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/CoreFonts/
+
+    #   install font: Linux Libertine
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/LinLibertine
+    ( cd LinLibertineFont
+      for font in LinLibertine*; do
+          font2=`echo $font | sed -e 's;-[0-9]\.[0-9]\.[0-9]\.;.;'`
+          cp $font $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/LinLibertine/$font2
+      done
+    ) || exit $?
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
