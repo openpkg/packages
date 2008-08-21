@@ -74,3 +74,8 @@
     Publisher: Linux Libertine Project
     Author:    Linux Libertine Project
 
+  o Font:      Asana Math
+    Homepage:  http://openfontlibrary.org/media/files/asyropoulos/219
+    Publisher: Open Font Library
+    Author:    Apostolos Syropoulos
+

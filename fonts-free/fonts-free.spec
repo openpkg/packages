@@ -37,6 +37,7 @@
 %define       V_arkpandora 2.04
 %define       V_corefonts  20020815
 %define       V_libertine  2.8.14
+%define       V_asanamath  20071214
 
 #   package information
 Name:         fonts-free
@@ -67,8 +68,9 @@ Source11:     http://download.savannah.gnu.org/releases/freefont/freefont-ttf-%{
 Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpandora}.tgz
 Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
-Source15:     fonts-free.txt
-Source16:     fonts-free.conf
+Source15:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/asanamath-%{V_asanamath}.otf
+Source16:     fonts-free.txt
+Source17:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -160,6 +162,11 @@ AutoReqProv:  no
         version   = %{V_libertine}
         url       = http://prdownloads.sourceforge.net/linuxlibertine/
         regex     = LinLibertineFont-(__VER__)\.tgz
+    }
+    prog fonts-free:asanamath = {
+        version   = %{V_asanamath}
+        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        regex     = asanamath-(__VER__)\.tar
     }
 
 %prep
@@ -288,6 +295,12 @@ AutoReqProv:  no
           cp $font $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/LinLibertine/$font2
       done
     ) || exit $?
+
+    #   install font: Asana Math
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/AsanaMath
+    cp  %{SOURCE asanamath-%{V_asanamath}.otf} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/AsanaMath/AsanaMath.otf
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
