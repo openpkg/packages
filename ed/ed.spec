@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.0-rc1
-%define       V_opkg 1.0rc1
+%define       V_dist 1.0
+%define       V_opkg 1.0
 
 #   package information
 Name:         ed
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080730
+Release:      20080822
 
 #   list of sources
-Source0:      http://es.geocities.com/ant_diaz2001/ed-%{V_dist}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
