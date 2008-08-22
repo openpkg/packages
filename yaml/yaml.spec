@@ -30,6 +30,7 @@
 %define       V_perl_yaml_appconfig 0.16
 %define       V_perl_yaml_libyaml   0.27
 %define       V_perl_yaml_active    1.06
+%define       V_perl_yaml_object    0.03
 %define       V_perl_io_yaml        0.07
 %define       V_yaml_javascript     0.03
 %define       V_yaml_spec           2004-12-28
@@ -47,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20080610
+Release:      20080822
 
 #   package options
 %option       with_perl   no
@@ -68,8 +69,9 @@ Source8:      http://www.cpan.org/authors/id/N/NK/NKUITSE/IO-YAML-%{V_perl_io_ya
 Source9:      http://osdn.dl.sourceforge.net/yaml-javascript/yaml-javascript-%{V_yaml_javascript}.tar.gz
 Source10:     https://jvyaml.dev.java.net/files/documents/5215/41455/jvyaml-src-%{V_java_jvyaml}.tar.gz
 Source11:     http://switch.dl.sourceforge.net/jyaml/jyaml-src-%{V_java_jyaml}.tgz
-Source12:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
-Source13:     yaml.yml
+Source12:     http://www.cpan.org/authors/id/E/EI/EIDOLON/YAML-Object-%{V_perl_yaml_object}.tar.gz
+Source13:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
+Source14:     yaml.yml
 Patch0:       yaml.patch
 
 #   build information
@@ -171,6 +173,11 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/jyaml/
         regex     = jyaml-src-(__VER__)\.tgz
     }
+    prog yaml:YAML-Object = {
+        version   = %{V_perl_yaml_object}
+        url       = http://www.cpan.org/authors/id/E/EI/EIDOLON/
+        regex     = YAML-Object-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -185,6 +192,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -238,6 +246,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d YAML-AppConfig-%{V_perl_yaml_appconfig} configure build
     %{l_prefix}/bin/perl-openpkg -d YAML-LibYAML-%{V_perl_yaml_libyaml}     configure build
     %{l_prefix}/bin/perl-openpkg -d YAML-Active-%{V_perl_yaml_active}       configure build
+    %{l_prefix}/bin/perl-openpkg -d YAML-Object-%{V_perl_yaml_object}       configure build
     %{l_prefix}/bin/perl-openpkg -d IO-YAML-%{V_perl_io_yaml}               configure build
 %endif
 
@@ -286,6 +295,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d YAML-AppConfig-%{V_perl_yaml_appconfig} install
     %{l_prefix}/bin/perl-openpkg -d YAML-LibYAML-%{V_perl_yaml_libyaml}     install
     %{l_prefix}/bin/perl-openpkg -d YAML-Active-%{V_perl_yaml_active}       install
+    %{l_prefix}/bin/perl-openpkg -d YAML-Object-%{V_perl_yaml_object}       install
     %{l_prefix}/bin/perl-openpkg -d IO-YAML-%{V_perl_io_yaml}               install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
 %else
