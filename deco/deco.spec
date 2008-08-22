@@ -61,7 +61,7 @@ AutoReqProv:  no
         url       = http://hartlich.com/deco/download/
         regex     = deco-(__VER__)\.tar\.gz
     }
-    prog deco = {
+    prog deco:archive = {
         version   = %{V_deco_archive}
         url       = http://hartlich.com/deco/archive/download/
         regex     = deco-archive-(__VER__)\.tar\.gz
