@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_deco         1.5.1
+%define       V_deco_archive 1.0
+
 #   package information
 Name:         deco
 Summary:      Archive File Extractor
@@ -31,11 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      1.5
-Release:      20080808
+Version:      %{V_deco}
+Release:      20080822
 
 #   list of sources
-Source0:      http://hartlich.com/deco/download/deco-%{version}.tar.gz
+Source0:      http://hartlich.com/deco/download/deco-%{V_deco}.tar.gz
+Source1:      http://hartlich.com/deco/archive/download/deco-archive-%{V_deco_archive}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,13 +57,20 @@ AutoReqProv:  no
 
 %track
     prog deco = {
-        version   = %{version}
+        version   = %{V_deco}
         url       = http://hartlich.com/deco/download/
         regex     = deco-(__VER__)\.tar\.gz
+    }
+    prog deco = {
+        version   = %{V_deco_archive}
+        url       = http://hartlich.com/deco/archive/download/
+        regex     = deco-archive-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
+    mv deco-archive-%{V_deco_archive} extractors
 
 %build
     %{l_make} %{l_mflags} \
@@ -73,7 +85,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/deco
     %{l_shtool} install -c -s -m 755 \
-        core/deco $RPM_BUILD_ROOT%{l_prefix}/bin/
+        deco $RPM_BUILD_ROOT%{l_prefix}/bin/
+    rm -f extractors/[A-Z]*
     rm -rf extractors/part*
     rm -rf extractors/rar*
     rm -rf extractors/ace*
