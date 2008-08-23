@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                         5.10.0
-%define       V_statistics_basic             1.5
+%define       V_statistics_basic             1.53
 %define       V_statistics_lite              3.2
 %define       V_statistics_maxentropy        0.9
 %define       V_statistics_descriptive       2.6
