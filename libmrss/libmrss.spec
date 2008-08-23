@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      0.19.1
-Release:      20080227
+Version:      0.19.2
+Release:      20080823
 
 #   list of sources
 Source0:      http://www.autistici.org/bakunin/libmrss/libmrss-%{version}.tar.gz
