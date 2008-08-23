@@ -29,7 +29,7 @@
 %define       V_javascript_code         0.08
 %define       V_javascript_jslint       0.06
 %define       V_javascript_engine       0.024
-%define       V_jsmin                   20071205
+%define       V_jsmin                   20080803
 
 #   package information
 Name:         js
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20080812
+Release:      20080823
 
 #   package options
 %option       with_file        yes
