@@ -30,6 +30,7 @@
 %define       V_javascript_jslint       0.06
 %define       V_javascript_engine       0.024
 %define       V_jsmin                   20080803
+%define       V_jsapigen                0.1.0
 
 #   package information
 Name:         js
@@ -42,11 +43,12 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20080824
+Release:      20080825
 
 #   package options
 %option       with_file        yes
 %option       with_dso         yes
+%option       with_jsapigen    no
 %option       with_perl        no
 %option       with_editline    no
 %option       with_utf8        no
@@ -59,7 +61,8 @@ Source3:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Squish
 Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%{V_javascript_code}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-JSLint-%{V_javascript_jslint}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/JavaScript/JE-%{V_javascript_engine}.tar.gz
-Source7:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/jsmin/jsmin-%{V_jsmin}.c
+Source7:      http://switch.dl.sourceforge.net/jsapigen/jsapigen-%{V_jsapigen}.tar.gz
+Source8:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/jsmin/jsmin-%{V_jsmin}.c
 Patch0:       js.patch
 
 #   build information
@@ -74,6 +77,9 @@ PreReq:       perl
 %if "%{with_editline}" == "yes"
 BuildPreReq:  editline
 PreReq:       editline
+%endif
+%if "%{with_jsapigen}" == "yes"
+BuildPreReq:  flex, bison
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -123,6 +129,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/JavaScript/
         regex     = JE-(__VER__)\.tar\.gz
     }
+    prog js:jsapigen = {
+        version   = %{V_jsapigen}
+        url       = http://prdownloads.sourceforge.net/jsapigen/
+        regex     = jsapigen-(__VER__)\.tar\.gz
+    }
     prog js:jsmin = {
         version   = %{V_jsmin}
         url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/jsmin/
@@ -137,6 +148,7 @@ AutoReqProv:  no
     %setup -q -D -T -a 4
     %setup -q -D -T -a 5
     %setup -q -D -T -a 6
+    %setup -q -D -T -a 7
     %patch -p0
 
 %build
@@ -170,8 +182,21 @@ AutoReqProv:  no
       %{l_make} %{l_mflags}
     ) || exit $?
 
-    #   build add-on tool
+    #   build add-on tool "jsmin"
     %{l_cc} -o jsmin %{SOURCE jsmin-%{V_jsmin}.c}
+
+    #   build add-on tool "jsapigen"
+%if "%{with_jsapigen}" == "yes"
+    ( cd jsapigen-%{V_jsapigen}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man
+      %{l_make} %{l_mflags}
+    ) || exit $?
+%endif
 
 %if "%{with_perl}" == "yes"
     #   build add-on Perl bindings
@@ -219,9 +244,16 @@ AutoReqProv:  no
       strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     ) || exit $?
 
-    #   install add-on tool
+    #   install add-on tool "jsmin"
     %{l_shtool} install -c -s -m 755 \
         jsmin $RPM_BUILD_ROOT%{l_prefix}/bin/
+
+    #   install add-on tool "jsapigen"
+%if "%{with_jsapigen}" == "yes"
+    %{l_shtool} install -c -s -m 755 \
+        jsapigen-%{V_jsapigen}/src/jsapigen \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
+%endif
 
 %if "%{with_perl}" == "yes"
     #   install add-on Perl bindings
