@@ -79,3 +79,8 @@
     Publisher: Open Font Library
     Author:    Apostolos Syropoulos
 
+  o Font:      GNU UniFont Glyphs
+    Homepage:  http://unifoundry.com/unifont.html
+    Publisher: GNU
+    Author:    Roman Czyborra
+

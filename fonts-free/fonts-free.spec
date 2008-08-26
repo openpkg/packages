@@ -38,6 +38,7 @@
 %define       V_corefonts  20020815
 %define       V_libertine  2.8.14
 %define       V_asanamath  20071214
+%define       V_unifont    5.1.20080820
 
 #   package information
 Name:         fonts-free
@@ -50,7 +51,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080821
+Release:      20080826
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
@@ -69,8 +70,9 @@ Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpand
 Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
 Source15:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/asanamath-%{V_asanamath}.otf
-Source16:     fonts-free.txt
-Source17:     fonts-free.conf
+Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
+Source17:     fonts-free.txt
+Source18:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -167,6 +169,11 @@ AutoReqProv:  no
         version   = %{V_asanamath}
         url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
         regex     = asanamath-(__VER__)\.otf
+    }
+    prog fonts-free:unifont = {
+        version   = %{V_unifont}
+        url       = http://unifoundry.com/unifont.html
+        regex     = unifont-(__VER__)\.ttf\.gz
     }
 
 %prep
@@ -301,6 +308,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/AsanaMath
     cp  %{SOURCE asanamath-%{V_asanamath}.otf} \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/AsanaMath/AsanaMath.otf
+
+    #   install font: GNU Unifont Glyphs
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/UniFont
+    %{l_gzip} -d -c %{SOURCE unifont-%{V_unifont}.ttf.gz} \
+        >$RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/UniFont/UniFont.ttf
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
