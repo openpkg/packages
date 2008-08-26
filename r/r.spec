@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.7.1
-Release:      20080623
+Version:      2.7.2
+Release:      20080826
 
 #   package options
 %option       with_x11  yes
