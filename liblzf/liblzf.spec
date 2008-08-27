@@ -24,18 +24,18 @@
 #   package information
 Name:         liblzf
 Summary:      Fast Data Compression Library
-URL:          http://liblzf.plan9.de/
+URL:          http://www.goof.com/pcg/marc/liblzf.html
 Vendor:       Marc Lehmann
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD-style
-Version:      3.2
-Release:      20080510
+Version:      3.3
+Release:      20080827
 
 #   list of sources
-Source0:      http://www.goof.com/pcg/marc/data/liblzf-%{version}.tar.gz
+Source0:      http://dist.schmorp.de/liblzf/liblzf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
