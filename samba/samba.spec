@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.2.2
-Release:      20080820
+Version:      3.2.3
+Release:      20080827
 
 #   package options
 %option       with_pam   no
@@ -48,7 +48,7 @@ Release:      20080820
 %endif
 
 #   list of sources
-Source0:      http://us5.samba.org/samba/ftp/samba-%{version}.tar.gz
+Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
 Source1:      smb.conf
 Source2:      smb.hosts
 Source3:      rc.samba
