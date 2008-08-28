@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.2
-%define       V_dist   3.2
-%define       V_subdir 3.2
+%define       V_opkg   3.3
+%define       V_dist   3.3
+%define       V_subdir 3.3
 
 #   package information
 Name:         data-isocodes
@@ -37,16 +37,15 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20080801
+Release:      20080828
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.gz
-Patch0:       data-isocodes.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python
+BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -68,13 +67,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n iso-codes-%{V_subdir}
-    %patch -p0
 
 %build
-    ( cd iso_3166
-      python iso3166tab.py iso_3166.xml | LC_ALL=C sort >iso_3166.tab
-      python iso3166tab.py iso_3166_2/iso_3166_2.xml | LC_ALL=C sort >iso_3166_2/iso_3166_2.tab
-    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -86,9 +80,6 @@ AutoReqProv:  no
     %{l_shtool} install -c \
         iso_3166/iso_3166.xml \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-1.xml
-    %{l_shtool} install -c \
-        iso_3166/iso_3166_2/iso_3166_2.tab \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-2.txt
     %{l_shtool} install -c \
         iso_3166/iso_3166_2/iso_3166_2.xml \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-2.xml
