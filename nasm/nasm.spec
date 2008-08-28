@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Compiler
 License:      LGPL
 Version:      2.03.01
-Release:      20080727
+Release:      20080828
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nasm/nasm-%{version}.tar.bz2
+Patch0:       nasm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
