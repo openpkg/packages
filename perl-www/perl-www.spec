@@ -54,7 +54,7 @@
 %define       V_cgi_builder_session                   1.26
 %define       V_cgi_builder_htmltmpl                  1.21
 %define       V_cgi_builder_tt2                       0.03
-%define       V_cgi_ajax                              0.703
+%define       V_cgi_ajax                              0.705
 %define       V_cgi_pathrequest                       1.18
 %define       V_fcgi                                  0.67
 %define       V_rpc_xml                               0.60
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080826
+Release:      20080828
 
 #   package options
 %option       with_curl  no
