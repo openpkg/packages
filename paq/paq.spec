@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      8o
-Release:      20080101
+Version:      8p
+Release:      20080829
 
 #   list of sources
 Source0:      http://www.cs.fit.edu/~mmahoney/compression/paq%{version}.zip
@@ -68,8 +68,8 @@ AutoReqProv:  no
 %build
     opt="-DUNIX -DNOASM"
     obj=""
-    case "%{l_platform -p}" in
-       ix86-freebsd* | ix86-linux* | ix86-solaris* )
+    case "%{l_platform -t}" in
+       i[3-6]86-linux* | i[3-6]86-sunos* )
            if %{l_shtool} path -s nasm; then
               nasm -f elf -o paq7asm.o paq7asm.asm
               opt=`echo "x$opt" | sed -e 's;^x;;' -e 's;-DNOASM;;'`
