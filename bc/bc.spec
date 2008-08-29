@@ -32,16 +32,19 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      1.06
-Release:      20080101
+Release:      20080829
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/bc/bc-%{version}.tar.gz
+Patch0:       bc.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  readline, ncurses
+PreReq:       readline, ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,12 +63,16 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
+    CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=$RPM_BUILD_ROOT%{l_prefix}
+        --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --with-readline
     %{l_make} %{l_mflags -O}
 
 %install
