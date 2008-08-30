@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
 Version:      0.1.4
-Release:      20080522
+Release:      20080831
 
 #   list of sources
 Source0:      http://piumarta.com/software/peg/peg-%{version}.tar.gz
