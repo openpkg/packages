@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   1.14
-%define       V_minor   8
+%define       V_minor   9
 
 #   package information
 Name:         libgsf
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080306
+Release:      20080830
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
@@ -78,8 +78,9 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-zlib=%{l_prefix} \
         --with-bz2 \
-        --without-gnome \
         --without-python \
+        --without-gnome-vfs \
+        --without-bonobo \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
