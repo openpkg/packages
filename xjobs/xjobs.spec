@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      20080520
-Release:      20080521
+Version:      20080824
+Release:      20080830
 
 #   list of sources
 Source0:      http://www.maier-komor.de/xjobs/xjobs-%{version}.tgz
