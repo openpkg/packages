@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Libraries
 License:      LGPL
-Version:      1.4
-Release:      20080421
+Version:      1.5
+Release:      20080830
 
 #   list of sources
-Source0:      http://josefsson.org/gnutls/releases/libtasn1/libtasn1-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/gnutls/libtasn1-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog libtasn1 = {
         version   = %{version}
-        url       = http://josefsson.org/gnutls/releases/libtasn1/
+        url       = ftp://ftp.gnu.org/gnu/gnutls/
         regex     = libtasn1-(__VER__)\.tar\.gz
     }
 
