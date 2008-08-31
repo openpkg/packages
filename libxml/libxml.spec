@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      2.6.32
-Release:      20080615
+Version:      2.7.0
+Release:      20080831
 
 #   list of sources
 Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
