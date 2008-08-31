@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_deco         1.5.3
-%define       V_deco_archive 1.0
+%define       V_deco_archive 1.1
 
 #   package information
 Name:         deco
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_deco}
-Release:      20080830
+Release:      20080831
 
 #   list of sources
 Source0:      http://hartlich.com/deco/download/deco-%{V_deco}.tar.gz
@@ -91,6 +91,7 @@ AutoReqProv:  no
     rm -rf extractors/rar*
     rm -rf extractors/ace*
     rm -rf extractors/cbr
+    rm -rf extractors/*7z*
     ( cd extractors && %{l_tar} cf - * ) |\
     ( cd $RPM_BUILD_ROOT%{l_prefix}/share/deco && %{l_tar} xf - ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
