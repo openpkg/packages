@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_release  1.13
-%define       V_snapshot 20080530
+%define       V_release  1.14
+%define       V_snapshot 20080901
 
 #   package information
 Name:         mtasc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20080530
+Release:      20080901
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/mtasc/mtasc-%{V_snapshot}.tar.bz2
