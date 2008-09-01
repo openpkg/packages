@@ -344,7 +344,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.30 2008/08/25 15:27:38 rse Exp $ */
++/* $Id: drupal.patch,v 1.31 2008/09/01 08:56:39 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -923,7 +923,7 @@ Index: modules/user/user.admin.inc
   */
  function user_admin_access_edit($aid = 0) {
 -  $edit = db_fetch_array(db_query('SELECT aid, type, status, mask FROM {access} WHERE aid = %d', $aid));
-+  $edit = db_fetch_array(db_query('SELECT aid, type, status, mask FROM {access} WHERE aid = '%s'', $aid));
++  $edit = db_fetch_array(db_query("SELECT aid, type, status, mask FROM {access} WHERE aid = '%s'", $aid));
    return drupal_get_form('user_admin_access_edit_form', $edit, t('Save rule'));
  }
  
