@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Language
 License:      MPL
 Version:      %{V_opkg}
-Release:      20080731
+Release:      20080904
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/js/rhino%{V_dist}.zip
 Source1:      rhino.sh
+Source2:      rhinoc.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -76,6 +77,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/rhino
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rhino.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/rhino
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rhinoc.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/rhinoc
     %{l_shtool} install -c -m 644 \
         rhino%{V_dist}/js.jar $RPM_BUILD_ROOT%{l_prefix}/lib/rhino/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
