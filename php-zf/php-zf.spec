@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.5.2
-Release:      20080516
+Version:      1.6.0
+Release:      20080905
 
 #   list of sources
 Source0:      http://framework.zend.com/releases/ZendFramework-%{version}/ZendFramework-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog php-zf = {
         version   = %{version}
-        url       = http://framework.zend.com/download/
+        url       = http://framework.zend.com/download/current/
         regex     = ZendFramework-(__VER__)\.tar\.gz
     }
 
