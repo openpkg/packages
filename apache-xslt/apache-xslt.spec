@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  2008080400
-%define       V_opkg  20080804
+%define       V_dist  2008090600
+%define       V_opkg  20080906
 
 #   package information
 Name:         apache-xslt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080806
+Release:      20080906
 
 #   list of sources
 Source0:      http://www.mod-xslt2.com/software/archive/%{V_dist}/modxslt-%{V_dist}.tar.gz
