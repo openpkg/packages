@@ -84,3 +84,8 @@
     Publisher: GNU
     Author:    Roman Czyborra
 
+  o Font:      Tuffy
+    Homepage:  http://tulrich.com/fonts/
+    Publisher: Public Domain
+    Author:    Thatcher Ulrich
+

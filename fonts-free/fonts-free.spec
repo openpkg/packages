@@ -39,6 +39,7 @@
 %define       V_libertine  2.8.14
 %define       V_asanamath  20071214
 %define       V_unifont    5.1.20080820
+%define       V_tuffy      20071106
 
 #   package information
 Name:         fonts-free
@@ -51,7 +52,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080826
+Release:      20080907
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
@@ -71,8 +72,9 @@ Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefont
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
 Source15:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/asanamath-%{V_asanamath}.otf
 Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
-Source17:     fonts-free.txt
-Source18:     fonts-free.conf
+Source17:     http://tulrich.com/fonts/tuffy-%{V_tuffy}.tar.gz
+Source18:     fonts-free.txt
+Source19:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
@@ -175,6 +177,11 @@ AutoReqProv:  no
         url       = http://unifoundry.com/unifont.html
         regex     = unifont-(__VER__)\.ttf\.gz
     }
+    prog fonts-free:tuffy = {
+        version   = %{V_tuffy}
+        url       = http://tulrich.com/fonts/
+        regex     = tuffy-(__VER__)\.ttf\.gz
+    }
 
 %prep
     %setup -q -T -c
@@ -193,6 +200,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 17
 
 %build
 
@@ -314,6 +322,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/UniFont
     %{l_gzip} -d -c %{SOURCE unifont-%{V_unifont}.ttf.gz} \
         >$RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/UniFont/UniFont.ttf
+
+    #   install font: Tuffy
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Tuffy
+    cp  tuffy-*/*.otf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Tuffy/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
