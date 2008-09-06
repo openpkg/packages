@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.1.2
-%define       V_dist 1.1.2
+%define       V_opkg 1.1.4
+%define       V_dist 1.1.4
 
 #   package information
 Name:         wine
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20080726
+Release:      20080906
 
 #   list of sources
 Source0:      http://ibiblio.org/pub/linux/system/emulators/wine/wine-%{V_dist}.tar.bz2

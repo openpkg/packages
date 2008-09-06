@@ -1,6 +1,6 @@
 Index: include/winternl.h
---- include/winternl.h.orig	2006-03-31 14:38:41 +0200
-+++ include/winternl.h	2006-04-01 09:37:25 +0200
+--- include/winternl.h.orig	2008-09-05 17:28:27 +0200
++++ include/winternl.h	2008-09-06 09:45:18 +0200
 @@ -22,6 +22,7 @@
  #define __WINE_WINTERNL_H
  
@@ -9,14 +9,3 @@ Index: include/winternl.h
  
  #ifdef __cplusplus
  extern "C" {
-Index: programs/Makefile.in
---- programs/Makefile.in.orig	2006-03-31 14:38:41 +0200
-+++ programs/Makefile.in	2006-04-01 09:37:25 +0200
-@@ -35,7 +35,6 @@
- 	winemenubuilder \
- 	winemine \
- 	winepath \
--	winetest \
- 	winevdm \
- 	winhelp \
- 	winver \
