@@ -29,7 +29,7 @@ Vendor:       Philip Hazel
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Libraries
+Group:        RegExp
 License:      LGPL
 Version:      7.8
 Release:      20080906

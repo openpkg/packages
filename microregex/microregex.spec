@@ -29,10 +29,10 @@ Vendor:       Mooneer Salem
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Libraries
+Group:        RegExp
 License:      MIT-style
 Version:      1.0b3
-Release:      20080830
+Release:      20080906
 
 #   list of sources
 Source0:      http://www.kite-language.org/files/microregex-%{version}.tar.gz

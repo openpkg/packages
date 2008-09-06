@@ -29,10 +29,10 @@ Vendor:       Ville Laurikari
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
-Group:        Libraries
+Group:        RegExp
 License:      GPL
 Version:      0.7.5
-Release:      20080327
+Release:      20080906
 
 #   package options
 %option       with_agrep  no
