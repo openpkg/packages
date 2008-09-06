@@ -23,7 +23,7 @@
     Author:    David J. Perry
 
   o Font:      Gentium
-    Homepage:  http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&id=gentium
+    Homepage:  http://scripts.sil.org/cms/scripts/page.php?site_id=nrsi&item_id=Gentium_basic
     Publisher: Victor Gaultney
     Author:    Victor Gaultney
 
