@@ -89,3 +89,8 @@
     Publisher: Public Domain
     Author:    Thatcher Ulrich
 
+  o Font:      Luxi
+    Homepage:  http://en.wikipedia.org/wiki/Luxi_(fonts)
+    Publisher: X.org
+    Author:    Bigelow & Holmes Inc.
+
