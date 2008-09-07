@@ -50,8 +50,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, X11
 BuildPreReq:  glib2 >= %{V_glib_major}
 PreReq:       glib2 >= %{V_glib_major}
-BuildPreReq:  gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.2
-PreReq:       gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.2
+BuildPreReq:  gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.7.4
+PreReq:       gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.7.4
 AutoReq:      no
 AutoReqProv:  no
 
