@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_rrdtool          1.2.27
+%define       V_rrdtool          1.3.2
 %define       V_rrdtool_oo       0.22
 %define       V_rrdtool_creator  0.9
 %define       V_rrd_simple       1.44
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20080521
+Release:      20080907
 
 #   package options
 %option       with_perl        no
@@ -56,8 +56,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  png, zlib, libart, freetype
-PreReq:       png, zlib, libart, freetype
+BuildPreReq:  png, zlib, libart, freetype, pango
+PreReq:       png, zlib, libart, freetype, pango
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl
 PreReq:       perl
@@ -121,6 +121,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags libart .}" \
     CFLAGS="%{l_cflags -O}" \
     LDLAGS="%{l_ldflags}" \
+    LIBS="`pkg-config pangocairo --libs`" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
@@ -176,6 +177,7 @@ AutoReqProv:  no
 %endif
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/rrdtool-*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/rrdtutorial.es.1
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   post-process Perl part
