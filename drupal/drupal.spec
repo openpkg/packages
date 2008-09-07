@@ -116,13 +116,13 @@
 %define       V_module_lightbox2           6.x-1.8
 %define       V_module_link                6.x-2.3.1
 %define       V_module_local_menu          6.x-1.5
-%define       V_module_logging_alerts      6.x-1.1
+%define       V_module_logging_alerts      6.x-1.2
 %define       V_module_login_destination   6.x-2.1
 %define       V_module_markitup            6.x-1.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
 %define       V_module_menutree            6.x-1.3
-%define       V_module_modr8               6.x-1.0-beta2
+%define       V_module_modr8               6.x-1.0
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.1
 %define       V_module_nice_menus          6.x-1.1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080906
+Release:      20080907
 
 #   package options
 %option       with_mysql   yes
