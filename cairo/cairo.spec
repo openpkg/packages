@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.6.4
-Release:      20080704
+Version:      1.7.4
+Release:      20080907
 
 #   package options
 %option       with_pdf      yes
@@ -42,7 +42,7 @@ Release:      20080704
 %option       with_threads  yes
 
 #   list of sources
-Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
+Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
 Patch0:       cairo.patch
 
 #   build information
@@ -50,8 +50,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libpixman, fontconfig, freetype
-PreReq:       libpixman, fontconfig, freetype
+BuildPreReq:  libpixman >= 0.11.2, fontconfig, freetype
+PreReq:       libpixman >= 0.11.2, fontconfig, freetype
 %if "%{with_png}" == "yes"
 BuildPreReq:  png >= 1.2.8-20050204, zlib
 PreReq:       png >= 1.2.8-20050204, zlib
