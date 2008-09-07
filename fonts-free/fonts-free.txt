@@ -94,3 +94,8 @@
     Publisher: X.org
     Author:    Bigelow & Holmes Inc.
 
+  o Font:      Droid
+    Homepage:  http://www.ascendercorp.com/pr/pr2007_11_12.html
+    Publisher: Google & Open Handset Alliance
+    Author:    Ascender Corporation, Steve Matteson
+
