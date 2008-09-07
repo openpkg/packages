@@ -25,8 +25,8 @@
 %define       V_perl               5.10.0
 %define       V_gtk_perl           0.7009
 %define       V_cairo              1.060
-%define       V_glib               1.181
-%define       V_gtk2               1.181
+%define       V_glib               1.183
+%define       V_gtk2               1.183
 
 #   package information
 Name:         perl-gtk
