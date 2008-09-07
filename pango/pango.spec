@@ -39,6 +39,9 @@ License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
 Release:      20080907
 
+#   package options
+%option       with_x11  no
+
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.bz2
 Patch0:       pango.patch
@@ -46,12 +49,16 @@ Patch0:       pango.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  glib2 >= %{V_glib_major}
 PreReq:       glib2 >= %{V_glib_major}
 BuildPreReq:  gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.7.4
 PreReq:       gettext, libiconv, freetype, fontconfig, xft, cairo >= 1.7.4
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11, xft
+PreReq:       X11, xft
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -92,9 +99,13 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+%if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
+%else
+        --without-x \
+%endif
         --with-html-dir="%{l_prefix}/share/pango/doc" \
         --with-xml-catalog="%{l_prefix}/share/sgml/catalog.xml" \
         --disable-dependency-tracking \
