@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   2.2.6a
+%define       V_subdir 2.2.6
+
 #   package information
 Name:         libtool
 Summary:      Library Building Tool
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
-Version:      2.2.6
-Release:      20080907
+Version:      %{V_dist}
+Release:      20080908
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/libtool/libtool-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,13 +56,13 @@ AutoReqProv:  no
 
 %track
     prog libtool = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.gnu.org/gnu/libtool/
         regex     = libtool-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n libtool-%{V_subdir}
 
 %build
     #   configure package
