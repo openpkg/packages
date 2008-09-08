@@ -126,9 +126,9 @@ Index: js-1.6.20070208/src/perlconnect/Makefile.PL.in
 +	INSTALLDIRS  => 'vendor',
  );
  
-Index: jsapigen-0.1.0/src/parser.y
---- jsapigen-0.1.0/src/parser.y.orig	2008-08-22 14:16:28 +0200
-+++ jsapigen-0.1.0/src/parser.y	2008-08-25 11:01:55 +0200
+Index: jsapigen-0.2.0/src/parser.y
+--- jsapigen-0.2.0/src/parser.y.orig	2008-08-22 14:16:28 +0200
++++ jsapigen-0.2.0/src/parser.y	2008-08-25 11:01:55 +0200
 @@ -141,12 +141,12 @@
      ;
  
