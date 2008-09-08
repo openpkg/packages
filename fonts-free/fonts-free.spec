@@ -38,7 +38,7 @@
 %define       V_corefonts  20020815
 %define       V_libertine  2.8.14
 %define       V_asanamath  20071214
-%define       V_unifont    5.1.20080820
+%define       V_unifont    5.1.20080907
 %define       V_tuffy      20071106
 %define       V_luxi       1.0.0
 %define       V_droid      1.00
@@ -54,7 +54,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080907
+Release:      20080908
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
