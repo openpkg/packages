@@ -32,7 +32,10 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.6.0
-Release:      20080601
+Release:      20080908
+
+#   package options
+%option       with_x11  no
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -43,8 +46,12 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  X11, libiconv, freetype, expat
-PreReq:       X11, libiconv, freetype, expat
+BuildPreReq:  libiconv, freetype, expat
+PreReq:       libiconv, freetype, expat
+%if "%{with_x11}" == "yes"
+BuildPreReq:  X11
+PreReq:       X11
+%endif
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,13 +74,17 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+%if "%{with_x11}" == "yes"
     x11inc=`%{l_rc} --query x11_incdir`
     x11lib=`%{l_rc} --query x11_libdir`
+%endif
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
+%if "%{with_x11}" == "yes"
         -e "s;/usr/X11R6/lib/X11;$x11lib/X11;g" \
         -e 's;/usr/X11/lib/X11;;g' \
         -e 's;/usr/lib/X11;;g' \
+%endif
         configure
     ( echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}'
     ) >config.cache
@@ -87,16 +98,20 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+%if "%{with_x11}" == "yes"
         --with-x \
         --x-includes=$x11inc \
         --x-libraries=$x11lib \
+        --with-default-fonts=$x11lib/X11/fonts/TTF \
+%else
+        --without-x \
+%endif
         --with-glib-prefix=%{l_prefix} \
         --with-freetype-config=%{l_prefix}/bin/freetype-config \
         --with-expat=%{l_prefix} \
         --with-confdir=%{l_prefix}/etc/fontconfig \
         --with-docdir=%{l_prefix}/share/fontconfig \
         --with-cache-dir=%{l_prefix}/var/fontconfig \
-        --with-default-fonts=$x11lib/X11/fonts/TTF \
         --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
