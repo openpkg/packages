@@ -569,12 +569,12 @@ pp_dereverb_level  = 0.3
 genericplc         = true
 
 </file>
-<file name="zapata.conf">
+<file name="chan_dahdi.conf">
 ;;
-;;  zapata.conf -- Asterisk Zaptel channel configuration
+;;  chan_dahdi.conf -- Asterisk DAHDI channel configuration
 ;;
 
-;   (an empty configuration is ok, but required even for Zaptel "ztdummy" only)
+;   (an empty configuration is ok, but required even for DAHDI "dahdidummy" only)
 [trunkgroups]
 [channels]
 
