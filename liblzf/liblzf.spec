@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD-style
-Version:      3.3
-Release:      20080827
+Version:      3.4
+Release:      20080908
 
 #   list of sources
 Source0:      http://dist.schmorp.de/liblzf/liblzf-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog liblzf = {
         version   = %{version}
-        url       = http://www.goof.com/pcg/marc/liblzf.html
+        url       = http://dist.schmorp.de/liblzf/
         regex     = liblzf-(__VER__)\.tar\.gz
     }
 
