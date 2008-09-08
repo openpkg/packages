@@ -190,12 +190,12 @@ AutoReqProv:  no
     prog fonts-free:luxi = {
         version   = %{V_luxi}
         url       = http://xorg.freedesktop.org/releases/individual/font/
-        regex     = font-bh-ttf-(__VER__)\.ttf\.bz2
+        regex     = font-bh-ttf-(__VER__)\.tar\.bz2
     }
     prog fonts-free:droid = {
         version   = %{V_droid}
         url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
-        regex     = droid-(\d+)\.tar\.bz2
+        regex     = droid-(__VER__)\.tar\.bz2
     }
 
 %prep
