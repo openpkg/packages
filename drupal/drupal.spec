@@ -77,12 +77,12 @@
 %define       V_module_fivestar            6.x-1.13
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
-%define       V_module_flashnode           6.x-1.1
+%define       V_module_flashnode           6.x-2.0
 %define       V_module_flashvideo          6.x-1.4-beta
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.4
-%define       V_module_footnotes           6.x-2.0
+%define       V_module_footnotes           6.x-2.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.1
 %define       V_module_freelinking         6.x-1.4
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080907
+Release:      20080908
 
 #   package options
 %option       with_mysql   yes
