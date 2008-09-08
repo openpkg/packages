@@ -185,7 +185,7 @@ AutoReqProv:  no
     prog fonts-free:tuffy = {
         version   = %{V_tuffy}
         url       = http://tulrich.com/fonts/
-        regex     = tuffy-(__VER__)\.ttf\.gz
+        regex     = tuffy-(__VER__)\.tar\.gz
     }
     prog fonts-free:luxi = {
         version   = %{V_luxi}
