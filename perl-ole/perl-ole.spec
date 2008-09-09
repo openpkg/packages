@@ -25,7 +25,7 @@
 %define       V_perl                           5.10.0
 %define       V_ole_storage                    0.386
 %define       V_ole_storage_lite               0.17
-%define       V_spreadsheet_writeexcel         2.24
+%define       V_spreadsheet_writeexcel         2.25
 %define       V_spreadsheet_writeexcel_simple  1.04
 %define       V_spreadsheet_writeexcel_fromxml 1.1
 %define       V_spreadsheet_writeexcelxml      0.10
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080906
+Release:      20080909
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
