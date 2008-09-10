@@ -106,7 +106,7 @@
 %define       V_module_img_assist          6.x-1.0-beta1
 %define       V_module_img_filter          6.x-2.2
 %define       V_module_int_meta            6.x-1.0-beta
-%define       V_module_jquery_plugin       6.x-1.4
+%define       V_module_jquery_plugin       6.x-1.5
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.1
 %define       V_module_jstools             6.x-1.0
@@ -175,7 +175,7 @@
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinymce             6.x-1.1-dev
-%define       V_module_tinytinymce         6.x-1.8
+%define       V_module_tinytinymce         6.x-1.9
 %define       V_module_token               6.x-1.11
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080909
+Release:      20080910
 
 #   package options
 %option       with_mysql   yes
