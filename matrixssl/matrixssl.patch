@@ -1,6 +1,6 @@
 Index: src/os/linux/linux.c
---- src/os/linux/linux.c.orig	2006-10-04 19:54:54 +0200
-+++ src/os/linux/linux.c	2006-10-11 19:04:23 +0200
+--- src/os/linux/linux.c.orig	2008-08-27 00:36:07 +0200
++++ src/os/linux/linux.c	2008-09-11 08:21:38 +0200
 @@ -121,7 +121,7 @@
  */
  #ifdef USE_MULTITHREADING
