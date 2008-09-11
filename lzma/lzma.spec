@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg      4.x
-%define       V_lzmautils 4.999.3alpha
+%define       V_lzmautils 4.999.5alpha
 %define       V_sdk       460
 
 #   package information
@@ -37,12 +37,11 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20080819
+Release:      20080911
 
 #   list of sources
 Source0:      http://tukaani.org/lzma/lzma-%{V_lzmautils}.tar.gz
 Source1:      http://switch.dl.sourceforge.net/sevenzip/7z%{V_sdk}.tar.bz2
-Patch0:       lzma.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,7 +77,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -c -T -D -a 1
-    %patch -p0 -d lzma-%{V_lzmautils}
 
 %build
     #   build LZMA from LZMA Utils
