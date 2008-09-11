@@ -157,7 +157,7 @@
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.29
 %define       V_module_splash              6.x-2.3
-%define       V_module_stringoverrides     6.x-1.6
+%define       V_module_stringoverrides     6.x-1.7
 %define       V_module_subscriptions       6.x-1.x-dev
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.0
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080910
+Release:      20080911
 
 #   package options
 %option       with_mysql   yes
