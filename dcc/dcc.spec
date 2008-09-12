@@ -33,11 +33,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      Open Source
-Version:      1.3.92
-Release:      20080610
+Version:      1.3.94
+Release:      20080912
 
 #   list of sources
-Source0:      http://www.rhyolite.com/anti-spam/dcc/source/dcc-%{version}.tar.Z
+Source0:      http://www.rhyolite.com/dcc/source/dcc-%{version}.tar.Z
 Patch0:       dcc.patch
 
 #   build information
