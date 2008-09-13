@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base  2.3.1
+%define       V_base  2.3.2
 %define       V_patch 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20080129
+Release:      20080913
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
