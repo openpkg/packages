@@ -1,0 +1,12 @@
+Index: Authen-SASL-2.12/Makefile.PL
+--- Authen-SASL-2.12/Makefile.PL.orig	2008-09-13 00:09:14.000000000 +0200
++++ Authen-SASL-2.12/Makefile.PL	2008-09-13 00:09:55.000000000 +0200
+@@ -33,7 +33,7 @@ features(
+   ],
+ );
+ 
+-auto_install_now();
++#auto_install_now();
+ 
+ &Makefile->write;
+ &Meta->write;

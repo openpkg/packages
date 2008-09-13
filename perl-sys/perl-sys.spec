@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080824
+Release:      20080913
 
 #   package options
 %option       with_pam   no
@@ -113,6 +113,7 @@ Source32:     http://www.cpan.org/modules/by-module/File/File-Temp-%{V_file_temp
 Source33:     http://www.cpan.org/modules/by-module/File/File-Remove-%{V_file_remove}.tar.gz
 Source34:     http://www.cpan.org/modules/by-module/File/File-Rename-%{V_file_rename}.tar.gz
 Source35:     http://www.cpan.org/modules/by-module/File/File-Rsync-%{V_file_rsync}.tar.gz
+Patch0:       perl-sys.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -386,6 +387,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 33
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
+    %patch -p0
 
 %build
     %{l_shtool} subst \
