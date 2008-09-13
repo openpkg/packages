@@ -24,7 +24,7 @@
 #   package version
 %define       V_bzr_major 1.6
 %define       V_bzr_minor 1
-%define       V_bzrtools  1.6.0
+%define       V_bzrtools  1.7.0
 
 #   package information
 Name:         bazaar
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_major}.%{V_bzr_minor}
-Release:      20080909
+Release:      20080913
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_major}.%{V_bzr_minor}/+download/bzr-%{V_bzr_major}.%{V_bzr_minor}.tar.gz
-Source1:      http://launchpad.net/bzrtools/trunk/%{V_bzrtools}/+download/bzrtools-%{V_bzrtools}.tar.gz
+Source1:      http://launchpad.net/bzrtools/stable/%{V_bzrtools}/+download/bzrtools-%{V_bzrtools}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
