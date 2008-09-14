@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  jpeg, zlib, freetype
-PreReq:       jpeg, zlib, freetype
+BuildPreReq:  libiconv, jpeg, zlib, freetype
+PreReq:       libiconv, jpeg, zlib, freetype
 AutoReq:      no
 AutoReqProv:  no
 
