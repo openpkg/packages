@@ -29,10 +29,10 @@ Vendor:       Alexis Wilke et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Language
+Group:        Flash
 License:      GPL
 Version:      1.8.3
-Release:      20080623
+Release:      20080914
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sswf/sswf-%{version}-src.tar.bz2

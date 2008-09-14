@@ -29,10 +29,10 @@ Vendor:       Daniel Fischer
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Language
+Group:        Flash
 License:      GPL
 Version:      0.2.12
-Release:      20080529
+Release:      20080914
 
 #   list of sources
 Source0:      http://swfmill.org/releases/swfmill-%{version}.tar.gz

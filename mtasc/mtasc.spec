@@ -33,10 +33,10 @@ Vendor:       Nicolas Cannasse, Motion Twin
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Language
+Group:        Flash
 License:      GPL/BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20080901
+Release:      20080914
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/mtasc/mtasc-%{V_snapshot}.tar.bz2

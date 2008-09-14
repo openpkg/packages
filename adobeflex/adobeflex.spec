@@ -29,10 +29,10 @@ Vendor:       Adobe
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Language
+Group:        Flash
 License:      MPL
 Version:      3.2.0.3199
-Release:      20080913
+Release:      20080914
 
 #   list of sources
 Source0:      http://flexorg.wip3.adobe.com/flexsdk/%{version}/flex_sdk_%{version}_mpl.zip
