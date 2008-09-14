@@ -1,0 +1,15 @@
+Index: swfs/Makefile.in
+--- swfs/Makefile.in.orig	2007-04-28 19:27:57 +0200
++++ swfs/Makefile.in	2008-09-14 12:54:07 +0200
+@@ -42,9 +42,9 @@
+ 	$(INSTALL_DATA) ./tessel_loader.swf $(pkgdatadir)/swfs/tessel_loader.swf
+ 	$(INSTALL_DATA) ./swft_loader.swf $(pkgdatadir)/swfs/swft_loader.swf
+ 	test -f $(pkgdatadir)/swfs/default_viewer.swf || \
+-	    $(LN_S) $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf;
++	    ln $(pkgdatadir)/swfs/simple_viewer.swf $(pkgdatadir)/swfs/default_viewer.swf;
+ 	test -f $(pkgdatadir)/swfs/default_loader.swf || \
+-	    $(LN_S) $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf;
++	    ln $(pkgdatadir)/swfs/tessel_loader.swf $(pkgdatadir)/swfs/default_loader.swf;
+ 		
+ uninstall:
+ 	$(UNINSTALL_DATA) $(pkgdatadir)/swfs/simple_viewer.swf
