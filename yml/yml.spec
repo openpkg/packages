@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      1.3.3
+Version:      1.3.5
 Release:      20080915
 
 #   list of sources
