@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_dist 171plus_build5565_20080908
+%define       V_dist 171plus_build5599_20080915
 %define       V_opkg 1.71
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080909
+Release:      20080916
 
 #   package options
 %option       with_pgsql   yes
