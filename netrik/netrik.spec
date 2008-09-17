@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.15.7
-Release:      20080131
+Version:      1.15.8
+Release:      20080917
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/netrik/netrik-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/netrik/netrik-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
