@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.0.5
-%define       V_dist   1.0.5
-%define       V_subdir 3330/41694
+%define       V_opkg   1.0.6
+%define       V_dist   1.0.6
+%define       V_subdir 3330/43677
 
 #   package information
 Name:         viewvc
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SCM
 License:      BSD
 Version:      %{V_opkg}
-Release:      20080229
+Release:      20080917
 
 #   package options
 %option       with_cvsgraph no
