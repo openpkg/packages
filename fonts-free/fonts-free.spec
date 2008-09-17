@@ -33,7 +33,7 @@
 %define       V_fontin     2
 %define       V_fontinsans 45
 %define       V_urw        1.41
-%define       V_freefont   20060126
+%define       V_freefont   20080912
 %define       V_arkpandora 2.04
 %define       V_corefonts  20020815
 %define       V_libertine  2.8.14
@@ -54,7 +54,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20080908
+Release:      20080917
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/liberation-fonts-%{V_liberation}.zip
