@@ -125,7 +125,7 @@
 %define       V_module_modr8               6.x-1.0
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.1
-%define       V_module_nice_menus          6.x-1.1
+%define       V_module_nice_menus          6.x-1.2
 %define       V_module_nicedit             6.x-1.x-dev
 %define       V_module_node_clone          6.x-1.0-beta2
 %define       V_module_node_privacy_byrole 6.x-1.3
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             09
+%define       V_aux_dashplayer             095
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080916
+Release:      20080918
 
 #   package options
 %option       with_mysql   yes
