@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.2.3
-Release:      20080827
+Version:      3.2.4
+Release:      20080918
 
 #   list of sources
 Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
