@@ -1,0 +1,102 @@
+Index: client/CMakeLists.txt
+--- client/CMakeLists.txt.orig	2008-06-16 14:20:06 +0200
++++ client/CMakeLists.txt	2008-09-21 19:40:13 +0200
+@@ -19,6 +19,7 @@
+ set(CLIENT_LINK_LIBRARIES
+   ${CLIENT_EXECUTABLE}
+   ${CSYNC_LIBRARY}
++  ${CLIENT_LINK_LIBRARIES}
+ )
+ 
+ set(client_SRCS
+Index: cmake/Modules/DefineCompilerFlags.cmake
+--- cmake/Modules/DefineCompilerFlags.cmake.orig	2008-06-16 14:20:06 +0200
++++ cmake/Modules/DefineCompilerFlags.cmake	2008-09-21 19:40:13 +0200
+@@ -31,15 +31,9 @@
+     )
+   endif (CMAKE_SIZEOF_VOID_P MATCHES "8")
+ 
+-  string(REGEX REPLACE "[\r\n]" " " ${_lfs_CFLAGS} "${${_lfs_CFLAGS}}")
++  string(REGEX REPLACE "[\r\n]" " " "${_lfs_CFLAGS}" "${${_lfs_CFLAGS}}")
+ 
+   add_definitions(${_lfs_CFLAGS})
+-  add_definitions(-Wall -W -Wmissing-prototypes -Wdeclaration-after-statement -Wreturn-type -Wunused)
+-
+-  check_c_compiler_flag("-fstack-protector" WITH_STACK_PROTECTOR)
+-  if (WITH_STACK_PROTECTOR)
+-    add_definitions(-fstack-protector)
+-  endif (WITH_STACK_PROTECTOR)
+ 
+   check_c_compiler_flag("-D_FORTIFY_SOURCE=2" WITH_FORTIFY_SOURCE)
+   if (WITH_FORTIFY_SOURCE)
+Index: cmake/Modules/FindDlfcn.cmake
+--- cmake/Modules/FindDlfcn.cmake.orig	2008-06-16 14:20:06 +0200
++++ cmake/Modules/FindDlfcn.cmake	2008-09-21 19:40:13 +0200
+@@ -53,9 +53,9 @@
+     )
+   endif (DL_FOUND)
+ 
+-  if (DLFCN_INCLUDE_DIRS AND DLFCN_LIBRARIES)
++  if (DLFCN_INCLUDE_DIRS OR DLFCN_LIBRARIES)
+      set(DLFCN_FOUND TRUE)
+-  endif (DLFCN_INCLUDE_DIRS AND DLFCN_LIBRARIES)
++  endif (DLFCN_INCLUDE_DIRS OR DLFCN_LIBRARIES)
+ 
+   if (DLFCN_FOUND)
+     if (NOT Dlfcn_FIND_QUIETLY)
+Index: cmake/Modules/FindRT.cmake
+--- cmake/Modules/FindRT.cmake.orig	2008-06-16 14:20:06 +0200
++++ cmake/Modules/FindRT.cmake	2008-09-21 19:40:13 +0200
+@@ -53,9 +53,9 @@
+     )
+   endif (RT_FOUND)
+ 
+-  if (RT_INCLUDE_DIRS AND RT_LIBRARIES)
++  if (RT_INCLUDE_DIRS OR RT_LIBRARIES)
+      set(RT_FOUND TRUE)
+-  endif (RT_INCLUDE_DIRS AND RT_LIBRARIES)
++  endif (RT_INCLUDE_DIRS OR RT_LIBRARIES)
+ 
+   if (RT_FOUND)
+     if (NOT RT_FIND_QUIETLY)
+Index: src/csync_propagate.c
+--- src/csync_propagate.c.orig	2008-06-16 14:20:06 +0200
++++ src/csync_propagate.c	2008-09-21 19:40:13 +0200
+@@ -100,7 +100,11 @@
+ 
+   /* Open the source file */
+   ctx->replica = srep;
++#if defined(O_NOATIME)
+   sfp = csync_vio_open(ctx, suri, O_RDONLY|O_NOFOLLOW|O_NOATIME, 0);
++#else
++  sfp = csync_vio_open(ctx, suri, O_RDONLY|O_NOFOLLOW, 0);
++#endif
+   if (sfp == NULL) {
+     if (errno == ENOMEM) {
+       rc = -1;
+Index: src/std/c_file.c
+--- src/std/c_file.c.orig	2008-06-16 14:20:06 +0200
++++ src/std/c_file.c	2008-09-21 19:40:13 +0200
+@@ -93,14 +93,22 @@
+       /* done */
+       break;
+     } else if (bread < 0) {
++#if defined(EIO) && !defined(ENODATA)
++      errno = EIO;
++#else
+       errno = ENODATA;
++#endif
+       rc = -1;
+       goto out;
+     }
+ 
+     bwritten = write(dstfd, buf, bread);
+     if (bwritten < 0) {
++#if defined(EIO) && !defined(ENODATA)
++      errno = EIO;
++#else
+       errno = ENODATA;
++#endif
+       rc = -1;
+       goto out;
+     }
