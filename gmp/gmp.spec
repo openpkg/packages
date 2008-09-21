@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      LGPL
-Version:      4.2.3
-Release:      20080804
+Version:      4.2.4
+Release:      20080921
 
 #   package options
 %option       with_cxx  no
