@@ -50,8 +50,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is LSH's stand-alone variant of GLIBC's "argp" library
-    for manipulating Unix/C style argument vectors.
+    This is a stand-alone variant of GLIBC's "argp" library for
+    manipulating Unix/C style argument vectors.
 
 %track
     prog argp = {
