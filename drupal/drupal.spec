@@ -39,7 +39,7 @@
 %define       V_module_biblio              6.x-1.0-beta3
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
-%define       V_module_cck                 6.x-2.0-rc6
+%define       V_module_cck                 6.x-2.0-rc7
 %define       V_module_cck_blocks          6.x-1.1
 %define       V_module_cck_fieldgroup_tabs 6.x-1.x-dev
 %define       V_module_citation_filter     6.x-2.0
@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.0-beta4
+%define       V_module_dashplayer          6.x-1.0-beta9
 %define       V_module_devel               6.x-1.11
 %define       V_module_dhtml_menu          6.x-2.2
 %define       V_module_diff                6.x-2.0
@@ -140,7 +140,7 @@
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.0-beta3
 %define       V_module_porterstemmer       6.x-1.0
-%define       V_module_print               6.x-1.0-rc9
+%define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.3
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_quotes              6.x-1.1
@@ -151,7 +151,7 @@
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.1
 %define       V_module_sections            6.x-1.2
-%define       V_module_services            6.x-0.9
+%define       V_module_services            6.x-0.13
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
@@ -182,10 +182,10 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.0-rc1
+%define       V_module_views               6.x-2.0-rc3
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-1.2
-%define       V_module_votingapi           6.x-2.0-beta6
+%define       V_module_votingapi           6.x-2.0-rc1
 %define       V_module_weather             6.x-4.1
 %define       V_module_wishlist            6.x-2.2
 %define       V_module_xmlcontent          6.x-1.x-dev
@@ -208,7 +208,7 @@
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
-%define       V_theme_zen                  6.x-1.0-beta2
+%define       V_theme_zen                  6.x-1.0-beta3
 
 #   package versions (auxilliary libraries)
 %define       V_aux_jquery                 1.2.6
