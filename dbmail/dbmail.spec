@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080325
+Release:      20080922
 
 #   package options
 %option       with_fsl    yes
@@ -56,13 +56,14 @@ Source0:      http://www.dbmail.org/download/%{V_major}/dbmail-%{V_major}.%{V_mi
 Source1:      fsl.dbmail
 Source2:      rc.dbmail
 Source3:      dbmail-setup.sh
+Source4:      dbmail-folders.pl
 Patch0:       dbmail.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+PreReq:       OpenPKG, openpkg >= 20060823, MTA, perl
 BuildPreReq:  libiconv, gettext, gc, glib2, gmime
 PreReq:       libiconv, gettext, gc, glib2, gmime
 %if "%{with_fsl}" == "yes"
@@ -207,6 +208,10 @@ AutoReqProv:  no
         -e "s;@l_bash@;%{l_bash};g" \
         -e "s;@db_type@;$db_type;g" \
         %{SOURCE dbmail-setup.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/dbmail-setup
+
+    #   install folder creation utility
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE dbmail-folders.pl} $RPM_BUILD_ROOT%{l_prefix}/sbin/dbmail-folders
 
     #   install default configuration file
     %{l_shtool} install%{l_nil} -c -m 600 %{l_value -s -a} \
