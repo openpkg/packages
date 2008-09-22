@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080910
+Release:      20080922
 
 #   package options
 %option       with_dahdi   no
@@ -226,7 +226,7 @@ AutoReqProv:  no
         -e 's;lua5.1/lua.h;lua/lua.h;' \
         -e 's;ffmpeg/avcodec.h;libavcodec/avcodec.h;' \
         configure
-    ( echo "ac_cv_prog_CONFIG_GMIME='pkg-config gmime-2.4'"
+    ( echo "ac_cv_prog_CONFIG_GMIME='pkg-config gmime-2.0'"
     ) >config.cache
     cflags="%{l_cflags -O}"
     cppflags="%{l_cppflags ncurses lua .}"
