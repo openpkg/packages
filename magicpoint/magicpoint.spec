@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  X11, zlib, giflib
-PreReq:       X11, zlib, giflib
+BuildPreReq:  X11, zlib, giflib, xft, fontconfig
+PreReq:       X11, zlib, giflib, xft, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
@@ -90,6 +90,7 @@ AutoReqProv:  no
         --disable-imlib \
         --disable-vflib \
         --disable-nls \
+        --enable-xft2 \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir`
