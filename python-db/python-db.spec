@@ -64,6 +64,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
+BuildPreReq:  python-setup
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
