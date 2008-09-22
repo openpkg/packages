@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.7.4
-Release:      20080907
+Version:      1.7.6
+Release:      20080922
 
 #   package options
 %option       with_pdf      yes
@@ -50,11 +50,11 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libpixman >= 0.11.2, fontconfig, freetype
-PreReq:       libpixman >= 0.11.2, fontconfig, freetype
+BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
+PreReq:       libpixman >= 0.12, fontconfig, freetype
 %if "%{with_png}" == "yes"
-BuildPreReq:  png >= 1.2.8-20050204, zlib
-PreReq:       png >= 1.2.8-20050204, zlib
+BuildPreReq:  png, zlib
+PreReq:       png, zlib
 %endif
 %if "%{with_ps}" == "yes"
 BuildPreReq:  zlib
