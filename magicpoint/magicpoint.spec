@@ -45,8 +45,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130, perl
-BuildPreReq:  X11, zlib, giflib, xft, fontconfig
-PreReq:       X11, zlib, giflib, xft, fontconfig
+BuildPreReq:  X11, zlib, giflib, png, xft, fontconfig
+PreReq:       X11, zlib, giflib, png, xft, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
