@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-08-26 14:24:48 +0200
-+++ Makefile.in	2008-08-31 10:05:44 +0200
+--- Makefile.in.orig	2008-09-08 13:57:08 +0200
++++ Makefile.in	2008-09-23 08:07:37 +0200
 @@ -179,6 +179,30 @@
  LIBOBJ = $(OBJS$(USE_AMALGAMATION))
  
@@ -32,7 +32,7 @@ Index: Makefile.in
  # All of the source code files.
  #
  SRC = \
-@@ -779,3 +803,38 @@
+@@ -782,3 +806,38 @@
  sqlite3.dll: $(REAL_LIBOBJ) sqlite3.def
  	$(TCC) -shared -o $@ sqlite3.def \
  		-Wl,"--strip-all" $(REAL_LIBOBJ)
@@ -73,7 +73,7 @@ Index: Makefile.in
 +
 Index: sqlite3.pc.in
 --- sqlite3.pc.in.orig	2008-07-16 17:50:43 +0200
-+++ sqlite3.pc.in	2008-08-31 10:05:44 +0200
++++ sqlite3.pc.in	2008-09-23 08:07:37 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
