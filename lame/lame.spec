@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_logic  398
-%define       V_real   398
-%define       V_opkg   3.98
+%define       V_logic  398-2
+%define       V_real   398-2
+%define       V_opkg   3.98.2
 
 #   package information
 Name:         lame
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080704
+Release:      20080923
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
