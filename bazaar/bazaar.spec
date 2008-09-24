@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_bzr_major 1.6
-%define       V_bzr_minor 1
+%define       V_bzr_major 1.7
+%define       V_bzr_full  1.7
 %define       V_bzrtools  1.7.0
 
 #   package information
@@ -36,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      %{V_bzr_major}.%{V_bzr_minor}
-Release:      20080913
+Version:      %{V_bzr_full}
+Release:      20080924
 
 #   list of sources
-Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_major}.%{V_bzr_minor}/+download/bzr-%{V_bzr_major}.%{V_bzr_minor}.tar.gz
+Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
 Source1:      http://launchpad.net/bzrtools/stable/%{V_bzrtools}/+download/bzrtools-%{V_bzrtools}.tar.gz
 
 #   build information
@@ -70,7 +70,7 @@ AutoReqProv:  no
 
 %track
     prog bazaar:bzr = {
-        version   = %{V_bzr_major}.%{V_bzr_minor}
+        version   = %{V_bzr_full}
         url       = http://bazaar-vcs.org/Download
         regex     = bzr-(\d+(\.\d+)+)\.tar\.gz
     }
@@ -92,7 +92,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bazaar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/bazaar
-    (   cd bzr-%{V_bzr_major}.%{V_bzr_minor}
+    (   cd bzr-%{V_bzr_full}
         %{l_shtool} subst \
             -e 's;#! /usr/bin/env python;#!%{l_prefix}/bin/python;g' \
             bzr
