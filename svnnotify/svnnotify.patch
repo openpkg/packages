@@ -1,7 +1,7 @@
-Index: SVN-Notify-2.77/lib/SVN/Notify.pm
---- SVN-Notify-2.77/lib/SVN/Notify.pm.orig	2008-02-29 18:03:27 +0100
-+++ SVN-Notify-2.77/lib/SVN/Notify.pm	2008-03-03 07:42:18 +0100
-@@ -938,7 +938,7 @@
+Index: SVN-Notify-2.78/lib/SVN/Notify.pm
+--- SVN-Notify-2.78/lib/SVN/Notify.pm.orig	2008-09-24 06:41:21 +0200
++++ SVN-Notify-2.78/lib/SVN/Notify.pm	2008-09-24 20:43:29 +0200
+@@ -1011,7 +1011,7 @@
    my $exe = SVN::Notify->find_exe($exe_name);
  
  This method searches through the system path, as well as the extra directories
@@ -10,12 +10,12 @@ Index: SVN-Notify-2.77/lib/SVN/Notify.pm
  C<svnlook> and C<sendmail> for an executable file with the name C<$exe_name>.
  The first one it finds is returned with its full path. If none is found,
  C<find_exe()> returns undef.
-@@ -950,7 +950,7 @@
-     $exe .= '.exe' if WIN32;
-     require File::Spec;
+@@ -1025,7 +1025,7 @@
+     require Config;
      for my $path (
--        File::Spec->path, qw(/usr/local/bin /usr/bin /usr/sbin),
-+        File::Spec->path, qw(@l_prefix@/bin /usr/bin /usr/sbin),
-         'C:\\program files\\subversion\\bin'
-     ) {
-         my $file = File::Spec->catfile($path, $exe);
+         File::Spec->path,
+-        qw(/usr/local/bin /usr/bin /usr/sbin),
++        qw(@l_prefix@/bin /usr/bin /usr/sbin),
+         'C:\\program files\\subversion\\bin',
+         $Config::Config{installbin},
+         $Config::Config{installscript},
