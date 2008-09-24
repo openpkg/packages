@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   2002-2-1
-%define       V_opkg   2002.2.1
+%define       V_dist   2008
+%define       V_opkg   2008
 
 #   package information
 Name:         latex2html
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        HTML
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20080924
 
 #   list of sources
 Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{V_dist}.tar.gz
