@@ -30,10 +30,10 @@
 %define       V_tk_canvasfig         1.015
 %define       V_tk_checkbuttongroup  0.2.1
 %define       V_tk_collapsableframe  1.2
-%define       V_tk_date              0.42
+%define       V_tk_date              0.43
 %define       V_tk_dateentry         1.38
 %define       V_tk_executecommand    1.6
-%define       V_tk_gbarr             2.07
+%define       V_tk_gbarr             2.08
 %define       V_tk_graph             0.06
 %define       V_tk_histentry         0.43
 %define       V_tk_jcombobox         1.14
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080101
+Release:      20080924
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
