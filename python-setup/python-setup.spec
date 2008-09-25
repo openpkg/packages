@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python         2.5
-%define       V_setuptools     0.6c8
+%define       V_setuptools     0.6c9
 
 #   package information
 Name:         python-setup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_setuptools}
-Release:      20080922
+Release:      20080925
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
