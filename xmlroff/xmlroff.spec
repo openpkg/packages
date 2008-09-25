@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      BSD
-Version:      0.6.0
-Release:      20080707
+Version:      0.6.1
+Release:      20080925
 
 #   list of sources
 Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
