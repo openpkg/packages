@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0b2
+%define       V_dist 2.0-beta2
+
 #   package information
 Name:         varnish
 Summary:      High-Performance HTTP Accelerator
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.1.2
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20080925
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{V_dist}.tar.gz
 Source1:      rc.varnish
 Source2:      varnish.vcl
 Patch0:       varnish.patch
@@ -64,7 +68,7 @@ AutoReqProv:  no
 
 %track
     prog varnish = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/varnish/
         regex     = varnish-(__VER__)\.tar\.gz
     }
@@ -84,14 +88,14 @@ AutoReqProv:  no
     esac
 
     #   unpack and patch Varnish distribution
-    %setup -q
+    %setup -q -n varnish-%{V_dist}
     %patch -p0
 
 %build
     #   ensure OpenPKG %{l_cc} is being used for VCL code generation
     %{l_shtool} subst \
-        -e 's;@l_cc@;%{l_cc};g' \
-        bin/varnishd/mgt_vcc.c
+        -e 's;exec cc;exec %{l_cc};g' \
+        configure
 
     #   configure package
     export CC="%{l_cc}"
