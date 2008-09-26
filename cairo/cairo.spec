@@ -38,8 +38,8 @@ Release:      20080926
 %option       with_pdf      yes
 %option       with_ps       yes
 %option       with_png      yes
-%option       with_x11      yes
-%option       with_threads  yes
+%option       with_x11      no
+%option       with_threads  no
 
 #   list of sources
 Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
