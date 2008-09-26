@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.7.6
-Release:      20080922
+Version:      1.8.0
+Release:      20080926
 
 #   package options
 %option       with_pdf      yes
@@ -42,7 +42,7 @@ Release:      20080922
 %option       with_threads  yes
 
 #   list of sources
-Source0:      http://cairographics.org/snapshots/cairo-%{version}.tar.gz
+Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
 Patch0:       cairo.patch
 
 #   build information
