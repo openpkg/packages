@@ -22,12 +22,12 @@
 ##
 
 #   package options
-%define       V_opensips  1.4.0
+%define       V_opensips  1.4.2
 %define       V_rtpproxy  1.1
 
 #   package information
 Name:         opensips
-Summary:      Open SIP Express Router
+Summary:      Open SIP Server
 URL:          http://www.opensips.org/
 Vendor:       FhG FOKUS et al.
 Packager:     OpenPKG Foundation e.V.
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_opensips}
-Release:      20080810
+Release:      20080926
 
 #   package options
 %option       with_fsl  yes
@@ -68,11 +68,12 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    OpenSIPS is a project spawned from FhG FOKUS SIP Express Router
-    (SER). It provides SIP (RFC3621) registrar, proxy and routing
-    functionality. A C shell like scripting language provides full
-    control over the server's behaviour. It's modular architecture
-    allows only required functionality to be loaded.
+    OpenSIPS is (beside Kamailio) a successor to OpenSER, which in
+    turn was spawned from FhG FOKUS' SIP Express Router (SER). It
+    provides SIP (RFC3621) registrar, proxy and routing functionality.
+    A C shell like scripting language provides full control over the
+    server's behaviour. It's modular architecture allows only required
+    functionality to be loaded.
 
 %track
     prog opensips = {
