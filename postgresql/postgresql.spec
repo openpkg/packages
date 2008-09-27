@@ -28,7 +28,7 @@
 %define       V_libpqxx         2.6.9
 %define       V_perl            5.8.8
 %define       V_pgperl          2.0.2
-%define       V_psqlodbc        08.03.0200
+%define       V_psqlodbc        08.03.0300
 %define       V_pgjdbc          8.3-603
 %define       V_slony1_major    1.2
 %define       V_slony1_minor    15
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20080921
+Release:      20080927
 
 #   package options
 %option       with_server       yes
