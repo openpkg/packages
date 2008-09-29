@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      1.2.10
-Release:      20080901
+Release:      20080929
 
 #   list of sources
 Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
     prog discount = {
         version   = %{version}
         url       = http://www.pell.portland.or.us/~orc/Code/discount/
-        regex     = discount-(__VER__)\.tar\.gz
+        regex     = discount-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
