@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_deco         1.5.5.1
+%define       V_deco         1.5.5.2
 %define       V_deco_archive 1.2
 
 #   package information
