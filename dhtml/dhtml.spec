@@ -63,7 +63,7 @@
 %define       V_dwt                      0.2
 %define       V_jquery                   1.2.6
 %define       V_jquery_interface         1.2
-%define       V_excanvas                 20080317
+%define       V_excanvas                 20080929
 %define       V_oat                      2.8
 %define       V_extjs                    2.2
 
