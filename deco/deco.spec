@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_deco         1.5.5.1
-%define       V_deco_archive 1.1
+%define       V_deco_archive 1.2
 
 #   package information
 Name:         deco
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_deco}
-Release:      20080917
+Release:      20080929
 
 #   list of sources
 Source0:      http://hartlich.com/deco/download/deco-%{V_deco}.tar.gz
