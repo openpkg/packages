@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      0.6.1
-Release:      20080926
+Release:      20080929
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog libraw = {
         version   = %{version}
         url       = http://www.libraw.org/download
-        regex     = libraw-(__VER__)\.tar\.gz
+        regex     = LibRaw-(__VER__)\.tar\.gz
     }
 
 %prep
