@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSL
 License:      LGPL
-Version:      2.4.1
-Release:      20080701
+Version:      2.4.2
+Release:      20080929
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      http://www.gnu.org/software/gnutls/releases/gnutls-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/pub/gnu/gnutls/gnutls-%{version}.tar.bz2
 Patch0:       gnutls.patch
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog gnutls = {
         version   = %{version}
-        url       = http://www.gnu.org/software/gnutls/releases/
+        url       = ftp://ftp.gnu.org/pub/gnu/gnutls/
         regex     = gnutls-(\d+\.\d*[02468](\.\d+)+)\.tar\.bz2
     }
 
