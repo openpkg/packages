@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_sqlite   3.6.3
-%define       V_odbc     0.78
+%define       V_odbc     0.79
 %define       V_jdbc     20080420
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20080923
+Release:      20080929
 
 #   package options
 %option       with_debug           no
