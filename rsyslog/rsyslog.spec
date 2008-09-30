@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logfile
 License:      GPL
-Version:      3.21.4
-Release:      20080904
+Version:      3.21.5
+Release:      20080930
 
 #   package options
 %option       with_kerberos no
