@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20080929
+Release:      20080930
 
 #   package options
 %option       with_debug           no
@@ -151,6 +151,7 @@ AutoReqProv:  no
 %else
         --disable-debug \
 %endif
+        --disable-tcl \
         --disable-amalgamation \
         --disable-shared
     MFLAGS=""
