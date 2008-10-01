@@ -1,6 +1,6 @@
-Index: BerkeleyDB-0.35/Makefile.PL
---- BerkeleyDB-0.35/Makefile.PL.orig	2005-08-31 23:30:09.000000000 +0200
-+++ BerkeleyDB-0.35/Makefile.PL	2005-11-16 20:50:32.640927202 +0100
+Index: BerkeleyDB-0.36/Makefile.PL
+--- BerkeleyDB-0.36/Makefile.PL.orig	2005-08-31 23:30:09.000000000 +0200
++++ BerkeleyDB-0.36/Makefile.PL	2005-11-16 20:50:32.640927202 +0100
 @@ -32,6 +32,9 @@
  else {
      if ($^O eq 'MSWin32')
