@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_snort      2.8.3
+%define       V_snort      2.8.3.1
 %define       V_rules      2.4
 %define       V_oinkmaster 2.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20080905
+Release:      20081002
 
 #   package options
 %option       with_fsl    yes
