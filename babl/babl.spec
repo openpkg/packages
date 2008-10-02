@@ -82,7 +82,11 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libbabl-0.0.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libbabl-*.so*
+    %{l_shtool} subst \
+       -e 's;^\(dlname=\)\(.\).*;\1\2\2;' \
+       -e 's;^\(library_names=\)\(.\).*;\1\2\2;' \
+       $RPM_BUILD_ROOT%{l_prefix}/lib/libbabl-*.la
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
