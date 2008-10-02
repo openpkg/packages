@@ -28,7 +28,7 @@
 %define       V_javascript_squish       0.07
 %define       V_javascript_code         0.08
 %define       V_javascript_jslint       0.06
-%define       V_javascript_engine       0.028
+%define       V_javascript_engine       0.029
 %define       V_jsmin                   20080803
 %define       V_jsapigen                0.2.0
 
@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      MPL/GPL/LGPL
 Version:      %{V_js}
-Release:      20080930
+Release:      20081002
 
 #   package options
 %option       with_file        yes
