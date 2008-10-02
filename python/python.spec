@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      2.5.2
-Release:      20080304
+Version:      2.6
+Release:      20081002
 
 #   package options
 %option       with_readline      no
