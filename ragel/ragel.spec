@@ -24,7 +24,7 @@
 #   package information
 Name:         ragel
 Summary:      Ragel State Machine Compiler
-URL:          http://research.cs.queensu.ca/home/thurston/ragel/
+URL:          http://www.complang.org/ragel/
 Vendor:       Adrian Thurston
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      6.3
-Release:      20080830
+Release:      20081003
 
 #   list of sources
-Source0:      http://research.cs.queensu.ca/home/thurston/ragel/ragel-%{version}.tar.gz
+Source0:      http://www.complang.org/ragel/ragel-%{version}.tar.gz
 Patch0:       ragel.patch
 
 #   build information
@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog ragel = {
         version   = %{version}
-        url       = http://research.cs.queensu.ca/home/thurston/ragel/
+        url       = http://www.complang.org/ragel/
         regex     = ragel-(__VER__)\.tar\.gz
     }
 
