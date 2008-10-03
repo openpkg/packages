@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.3
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.0-beta9
+%define       V_module_dashplayer          6.x-1.0
 %define       V_module_devel               6.x-1.11
 %define       V_module_dhtml_menu          6.x-2.2
 %define       V_module_diff                6.x-2.0
@@ -77,7 +77,7 @@
 %define       V_module_fivestar            6.x-1.13
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
-%define       V_module_flashnode           6.x-2.1
+%define       V_module_flashnode           6.x-2.2
 %define       V_module_flashvideo          6.x-1.4-beta
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             098
+%define       V_aux_dashplayer             099
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20080930
+Release:      20081003
 
 #   package options
 %option       with_mysql   yes
