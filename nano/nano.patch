@@ -1,27 +1,32 @@
 Index: configure
---- configure.orig	2006-10-02 06:23:04 +0200
-+++ configure	2006-10-12 20:26:08 +0200
-@@ -7141,6 +7141,7 @@
+--- configure.orig	2008-10-04 00:23:32 +0200
++++ configure	2008-10-04 09:12:50 +0200
+@@ -7103,6 +7103,9 @@
  int main(void)
  {
      SLutf8_enable(1);
 +    SLcurses_start_color();
-     return 0;
- }
- _ACEOF
-@@ -7293,6 +7294,7 @@
- int main(void)
- {
-     SLutf8_enable(1);
++    SLcurses_start_color();
 +    SLcurses_start_color();
      return 0;
  }
  _ACEOF
-@@ -7358,6 +7360,7 @@
- int main(void)
- {
-     SLutf8_enable(1);
-+    SLcurses_start_color();
-     return 0;
+Index: src/utils.c
+--- src/utils.c.orig	2008-09-15 05:32:36 +0200
++++ src/utils.c	2008-10-04 09:19:03 +0200
+@@ -183,7 +183,6 @@
+  * Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA
+  * 02110-1301, USA. */
+ 
+-#if !defined(NANO_TINY) && defined(ENABLE_NANORC)
+ #ifndef HAVE_GETLINE
+ /* This function is equivalent to getline(). */
+ ssize_t ngetline(char **lineptr, size_t *n, FILE *stream)
+@@ -242,7 +241,6 @@
+     return (c == EOF && (indx - 1) == 0) ? -1 : indx - 1;
  }
- _ACEOF
+ #endif
+-#endif /* !NANO_TINY && ENABLE_NANORC */
+ 
+ #ifdef HAVE_REGEX_H
+ /* Do the compiled regex in preg and the regex in string match the
