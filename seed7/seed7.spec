@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 05.20080921
-%define       V_dist 05_20080921
+%define       V_opkg 05.20081005
+%define       V_dist 05_20081005
 
 #   package information
 Name:         seed7
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20080922
+Release:      20081006
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/seed7/seed7_%{V_dist}.tgz
@@ -62,7 +62,7 @@ AutoReqProv:  no
 
 %track
     prog seed7 = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/seed7/
         regex     = seed7_(\d+_\d+)\.tgz
     }
