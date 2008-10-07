@@ -32,12 +32,13 @@ Class:        EVAL
 Group:        System
 License:      Open Source
 Version:      0.76
-Release:      20080101
+Release:      20081007
 
 #   list of sources
 Source0:      http://cr.yp.to/daemontools/daemontools-%{version}.tar.gz
 Source1:      http://smarden.org/pape/djb/manpages/daemontools-%{version}-man-20020131.tar.gz
 Source2:      rc.daemontools
+Patch0:       daemontools.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -D -T -a 1
+    %patch -p0
 
 %build
     #   build programs
