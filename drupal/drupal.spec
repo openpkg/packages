@@ -94,7 +94,7 @@
 %define       V_module_gotwo               6.x-1.0
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
-%define       V_module_htmlawed            6.x-2.4
+%define       V_module_htmlawed            6.x-2.5
 %define       V_module_http_action         6.x-1.x-dev
 %define       V_module_httpauth            6.x-1.1
 %define       V_module_i18n                6.x-1.0-beta1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081005
+Release:      20081007
 
 #   package options
 %option       with_mysql   yes
