@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.7
-%define       V_minor 14
+%define       V_minor 15
 
 #   package information
 Name:         botan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20081001
+Release:      20081008
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/archive/v%{V_major}/Botan-%{version}.tgz
@@ -77,13 +77,13 @@ AutoReqProv:  no
     perl ./configure.pl \
         --prefix=%{l_prefix} \
         --docdir=share/botan \
-        --no-shared
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        INSTALLROOT=$RPM_BUILD_ROOT%{l_prefix} \
+        DESTDIR=$RPM_BUILD_ROOT%{l_prefix} \
         OWNER=`%{l_shtool} echo -e '%u'` \
         GROUP=`%{l_shtool} echo -e '%g'`
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/botan/*.txt
