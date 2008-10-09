@@ -77,7 +77,7 @@
 %define       V_ootools                  2.21
 %define       V_clone                    0.29
 %define       V_clone_pp                 1.02
-%define       V_data_page                2.00
+%define       V_data_page                2.01
 %define       V_data_page_pageset        1.02
 %define       V_want                     0.18
 %define       V_class_insideout          1.09
@@ -104,7 +104,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080915
+Release:      20081009
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
