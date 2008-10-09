@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20081005
-%define       V_dist 2008-10-05-1945
+%define       V_opkg 20081008
+%define       V_dist 2008-10-08-0802
 
 #   package information
 Name:         swftools
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Flash
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081006
+Release:      20081009
 
 #   list of sources
 Source0:      http://www.swftools.org/swftools-%{V_dist}.tar.gz
