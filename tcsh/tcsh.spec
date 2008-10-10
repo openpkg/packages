@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.15.01
-%define       V_base  6.15.00
+%define       V_opkg  6.16.00
+%define       V_base  6.16.00
 
 #   package information
 Name:         tcsh
@@ -36,12 +36,11 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20081010
 
 #   list of sources
 Source0:      ftp://ftp.gw.com/pub/unix/tcsh/tcsh-%{V_base}.tar.gz
 Patch0:       tcsh.patch
-Patch1:       ftp://ftp.astron.com/pri/patch1.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,7 +68,6 @@ AutoReqProv:  no
 %prep
     %setup -q -n tcsh-%{V_base}
     %patch -p0
-    %patch -p1 -P 1
 
 %build
     ( echo "ac_cv_search_iconv=no"
