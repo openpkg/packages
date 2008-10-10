@@ -63,7 +63,7 @@
 %define       V_dwt                      0.2
 %define       V_jquery                   1.2.6
 %define       V_jquery_interface         1.2
-%define       V_excanvas                 20080929
+%define       V_excanvas                 20081010
 %define       V_oat                      2.8
 %define       V_extjs                    2.2
 
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20081002
+Release:      20081010
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
