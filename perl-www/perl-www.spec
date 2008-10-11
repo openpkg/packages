@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.816
+%define       V_libwww_perl                           5.817
 %define       V_uri                                   1.37
 %define       V_uri_fetch                             0.08
 %define       V_cgi                                   3.42
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081009
+Release:      20081011
 
 #   package options
 %option       with_curl  no
