@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.4
+%define       V_drupal                     6.5
 
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.x-dev
