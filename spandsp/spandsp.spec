@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  0.0.5
-%define       V_minor  pre4
-%define       V_subdir 0.0.5
+%define       V_major  0.0.6
+%define       V_minor  pre1
+%define       V_subdir 0.0.6
 
 #   package information
 Name:         spandsp
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20080616
+Release:      20081013
 
 #   list of sources
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
