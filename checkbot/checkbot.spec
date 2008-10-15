@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        HTML
 License:      GPL/Artistic
-Version:      1.79
-Release:      20080101
+Version:      1.80
+Release:      20081015
 
 #   list of sources
 Source0:      http://degraaff.org/checkbot/checkbot-%{version}.tar.gz
