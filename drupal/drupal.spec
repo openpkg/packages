@@ -49,7 +49,7 @@
 %define       V_module_comment_subject     6.x-1.3
 %define       V_module_comment_subscribe   6.x-1.1
 %define       V_module_condition           6.x-2.5
-%define       V_module_contemplate         6.x-0.14
+%define       V_module_contemplate         6.x-0.16
 %define       V_module_countdowntimer      6.x-2.18
 %define       V_module_css_injector        6.x-1.3
 %define       V_module_custom_breadcrumbs  6.x-1.3
@@ -81,7 +81,7 @@
 %define       V_module_flashvideo          6.x-1.4-beta3
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
-%define       V_module_footermap           6.x-1.4
+%define       V_module_footermap           6.x-1.5
 %define       V_module_footnotes           6.x-2.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.1
@@ -141,7 +141,7 @@
 %define       V_module_popups              6.x-1.0-beta3
 %define       V_module_porterstemmer       6.x-1.0
 %define       V_module_print               6.x-1.0
-%define       V_module_protected_node      6.x-1.3
+%define       V_module_protected_node      6.x-1.4
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_quotes              6.x-1.1
 %define       V_module_recent_changes      6.x-1.x-dev
@@ -193,7 +193,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-2.0
+%define       V_module_yui_editor          6.x-2.1
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081013
+Release:      20081015
 
 #   package options
 %option       with_mysql   yes
