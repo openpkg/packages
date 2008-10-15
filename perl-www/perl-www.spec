@@ -82,7 +82,7 @@
 %define       V_http_response_encoding                0.05
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.3.0
-%define       V_net_openid_consumer                   1.01
+%define       V_net_openid_consumer                   1.02
 %define       V_net_openid_server                     1.01
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.24
@@ -98,7 +98,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081013
+Release:      20081015
 
 #   package options
 %option       with_curl  no
