@@ -127,7 +127,7 @@
 %define       V_module_multisite_search    6.x-1.1
 %define       V_module_nice_menus          6.x-1.2
 %define       V_module_nicedit             6.x-1.x-dev
-%define       V_module_node_clone          6.x-1.0-beta2
+%define       V_module_node_clone          6.x-1.0
 %define       V_module_node_privacy_byrole 6.x-1.3
 %define       V_module_nodeauthor          6.x-1.8
 %define       V_module_nodehierarchy       6.x-1.0
@@ -193,7 +193,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-2.1
+%define       V_module_yui_editor          6.x-2.2
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081015
+Release:      20081016
 
 #   package options
 %option       with_mysql   yes
