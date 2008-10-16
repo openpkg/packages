@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      Open Source
-Version:      1.3.98
-Release:      20081009
+Version:      1.3.99
+Release:      20081016
 
 #   list of sources
 Source0:      http://www.rhyolite.com/dcc/source/dcc-%{version}.tar.Z
