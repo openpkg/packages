@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_glib_major   2.14
-%define       V_pango_major  1.21
-%define       V_pango_minor  6
+%define       V_pango_major  1.22
+%define       V_pango_minor  0
 
 #   package information
 Name:         pango
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20080927
+Release:      20081016
 
 #   package options
 %option       with_x11  no
