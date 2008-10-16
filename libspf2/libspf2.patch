@@ -1,18 +1,7 @@
-Index: src/include/spf_server.h
---- src/include/spf_server.h.orig	2004-09-29 12:33:09 +0200
-+++ src/include/spf_server.h	2005-11-14 19:44:48 +0100
-@@ -20,7 +20,6 @@
- 
- #include "spf_record.h"
- #include "spf_dns.h"
--#include "spf_dns_internal.h"
- 
- #ifndef SPF_MAX_DNS_MECH
- /* It is a bad idea to change this for two reasons.
 Index: src/libspf2/spf_dns_resolv.c
---- src/libspf2/spf_dns_resolv.c.orig	2005-02-19 03:38:12 +0100
-+++ src/libspf2/spf_dns_resolv.c	2005-11-14 19:47:02 +0100
-@@ -77,7 +77,9 @@
+--- src/libspf2/spf_dns_resolv.c.orig	2008-10-16 00:02:03 +0200
++++ src/libspf2/spf_dns_resolv.c	2008-10-16 09:01:02 +0200
+@@ -92,7 +92,9 @@
  static void
  SPF_dns_resolv_thread_term(void *arg)
  {
@@ -22,26 +11,21 @@ Index: src/libspf2/spf_dns_resolv.c
  	free(arg);
  }
  
-@@ -144,9 +146,15 @@
- 	if (res_spec == NULL) {
- 		res_state = (struct __res_state *)
- 						malloc(sizeof(struct __res_state));
-+#if HAVE_DECL_RES_NINIT
- 		if (res_ninit(res_state) != 0) {
- 			SPF_error("Failed to call res_ninit()");
- 		}
-+#else
-+		if (res_init() != 0) {
-+			SPF_error("Failed to call res_init()");
-+		}
-+#endif
- 		pthread_setspecific(res_state_key, (void *)res_state);
- 	}
+@@ -258,6 +260,10 @@
  	else {
+ 		res_state = (struct __res_state *)res_spec;
+ 	}
++#else
++    if (res_init() != 0) {
++        SPF_error("Failed to call res_init()");
++    }
+ #endif
+ 
+ 	responselen = 2048;
 Index: src/libspf2/spf_dns_rr.c
---- src/libspf2/spf_dns_rr.c.orig	2005-02-22 02:42:34 +0100
-+++ src/libspf2/spf_dns_rr.c	2005-11-14 19:48:05 +0100
-@@ -45,7 +45,7 @@
+--- src/libspf2/spf_dns_rr.c.orig	2008-10-07 01:12:05 +0200
++++ src/libspf2/spf_dns_rr.c	2008-10-16 08:57:18 +0200
+@@ -54,7 +54,7 @@
  				const char *domain)
  {
  	return SPF_dns_rr_new_init(spf_dns_server,
@@ -51,9 +35,9 @@ Index: src/libspf2/spf_dns_rr.c
  
  SPF_dns_rr_t *
 Index: src/libspf2/spf_request.c
---- src/libspf2/spf_request.c.orig	2005-02-22 03:38:57 +0100
-+++ src/libspf2/spf_request.c	2005-11-14 19:48:36 +0100
-@@ -307,6 +307,9 @@
+--- src/libspf2/spf_request.c.orig	2008-10-16 00:25:54 +0200
++++ src/libspf2/spf_request.c	2008-10-16 08:57:18 +0200
+@@ -345,6 +345,9 @@
  	char			*record;
  	size_t			 len;
  
@@ -64,9 +48,9 @@ Index: src/libspf2/spf_request.c
  	spf_server = spf_request->spf_server;
  	SPF_ASSERT_NOTNULL(spf_server);
 Index: src/libspf2/spf_response.c
---- src/libspf2/spf_response.c.orig	2004-10-19 16:05:19 +0200
-+++ src/libspf2/spf_response.c	2005-11-14 19:49:14 +0100
-@@ -132,6 +132,8 @@
+--- src/libspf2/spf_response.c.orig	2008-09-27 23:34:37 +0200
++++ src/libspf2/spf_response.c	2008-10-16 08:57:18 +0200
+@@ -134,6 +134,8 @@
  SPF_result_t
  SPF_response_result(SPF_response_t *rp)
  {
@@ -75,15 +59,3 @@ Index: src/libspf2/spf_response.c
  	return rp->result;
  }
  
-Index: src/spfquery/spfquery.c
---- src/spfquery/spfquery.c.orig	2005-02-22 03:36:55 +0100
-+++ src/spfquery/spfquery.c	2005-11-14 19:49:41 +0100
-@@ -261,7 +261,7 @@
- response_print_errors(const char *context,
- 				SPF_response_t *spf_response, SPF_errcode_t err)
- {
--	SPF_error_t		*spf_error;;
-+	SPF_error_t		*spf_error;
- 	int				 i;
- 
- 	printf("StartError\n");
