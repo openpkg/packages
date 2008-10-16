@@ -161,17 +161,17 @@ binutils this additional message was introduced. As we cannot observe
 any problems and this message really confused, just disable it for now.
 
 Index: bfd/elf-eh-frame.c
---- bfd/elf-eh-frame.c.orig	2007-08-06 21:59:22 +0200
-+++ bfd/elf-eh-frame.c	2007-11-11 15:46:44 +0100
-@@ -970,9 +970,11 @@
-   return offset != sec->rawsize;
+--- bfd/elf-eh-frame.c.orig	2008-09-17 11:00:44 +0200
++++ bfd/elf-eh-frame.c	2008-10-16 22:34:32 +0200
+@@ -887,9 +887,11 @@
+   goto success;
  
- free_no_table:
+  free_no_table:
 +#if 0
    (*info->callbacks->einfo)
      (_("%P: error in %B(%A); no .eh_frame_hdr table will be created.\n"),
       abfd, sec);
 +#endif
-   if (ehbuf)
-     free (ehbuf);
+   hdr_info->table = FALSE;
    if (sec_info)
+     free (sec_info);
