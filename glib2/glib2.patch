@@ -72,3 +72,21 @@ Index: tests/errorcheck-mutex-test.c
  
    return 0;
  }
+Index: configure
+--- configure.orig	2008-10-17 08:34:41 +0200
++++ configure	2008-10-17 08:38:53 +0200
+@@ -4266,13 +4266,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
