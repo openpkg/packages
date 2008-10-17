@@ -25,7 +25,7 @@
 %define       V_drupal                     6.5
 
 #   package versions (extension modules)
-%define       V_module_acl                 6.x-1.x-dev
+%define       V_module_acl                 6.x-1.0-beta2
 %define       V_module_activemenu          6.x-1.x-dev
 %define       V_module_activitystream      6.x-1.0-beta1
 %define       V_module_akismet             6.x-1.0-beta1
@@ -39,7 +39,7 @@
 %define       V_module_biblio              6.x-1.0-beta3
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
-%define       V_module_cck                 6.x-2.0-rc8
+%define       V_module_cck                 6.x-2.0-rc10
 %define       V_module_cck_blocks          6.x-1.1
 %define       V_module_cck_fieldgroup_tabs 6.x-1.x-dev
 %define       V_module_citation_filter     6.x-2.0
@@ -69,7 +69,7 @@
 %define       V_module_faq                 6.x-1.7
 %define       V_module_faq_ask             6.x-1.2
 %define       V_module_fasttoggle          6.x-1.3
-%define       V_module_fckeditor           6.x-1.3-rc1
+%define       V_module_fckeditor           6.x-1.3-rc3
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_feedapi             6.x-1.4
 %define       V_module_filebrowser         6.x-1.4
@@ -158,7 +158,7 @@
 %define       V_module_slideshow_creator   6.x-1.29
 %define       V_module_splash              6.x-2.3
 %define       V_module_stringoverrides     6.x-1.7
-%define       V_module_subscriptions       6.x-1.x-dev
+%define       V_module_subscriptions       6.x-1.0-beta3
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.0
 %define       V_module_table_altrow        6.x-1.1
@@ -182,7 +182,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.0-rc4
+%define       V_module_views               6.x-2.0-rc5
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-1.2
 %define       V_module_votingapi           6.x-2.0-rc1
