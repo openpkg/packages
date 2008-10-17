@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress            2.6.2
-%define       V_plugin_akismet       2.2
+%define       V_plugin_akismet       2.2.1
 %define       V_plugin_dbmanager     2.31
 %define       V_plugin_pagenavi      2.31
 %define       V_plugin_polls         2.31
