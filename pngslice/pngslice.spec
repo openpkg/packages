@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      20080926
-Release:      20080927
+Version:      20081018
+Release:      20081018
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/pngslice/pngslice-%{version}.tar.gz
