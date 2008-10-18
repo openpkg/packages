@@ -1,6 +1,6 @@
 Index: bin/varnishd/common.h
---- bin/varnishd/common.h.orig	2008-09-24 20:05:20 +0200
-+++ bin/varnishd/common.h	2008-09-25 09:14:05 +0200
+--- bin/varnishd/common.h.orig	2008-10-17 20:59:49 +0200
++++ bin/varnishd/common.h	2008-10-18 20:14:49 +0200
 @@ -52,3 +52,8 @@
  		fprintf(stderr, "Error: " __VA_ARGS__);		\
  		exit(2);					\
@@ -11,8 +11,8 @@ Index: bin/varnishd/common.h
 +#endif
 +
 Index: bin/varnishd/mgt_child.c
---- bin/varnishd/mgt_child.c.orig	2008-09-24 20:05:20 +0200
-+++ bin/varnishd/mgt_child.c	2008-09-25 09:14:05 +0200
+--- bin/varnishd/mgt_child.c.orig	2008-10-17 20:59:49 +0200
++++ bin/varnishd/mgt_child.c	2008-10-18 20:14:49 +0200
 @@ -239,6 +239,21 @@
  	struct vev *e;
  	int i, cp[2];
@@ -36,15 +36,15 @@ Index: bin/varnishd/mgt_child.c
  		return;
  
 Index: configure
---- configure.orig	2008-09-24 20:36:08 +0200
-+++ configure	2008-09-25 09:16:28 +0200
-@@ -26605,9 +26605,6 @@
- # to figure this out dynamically without introducing a run-time
- # dependency on libtool.
- case $host in
--*-*-solaris*)
--	VCC_CC="cc -Kpic ${CFLAGS} -G -o %o %s"
--	;;
- *-*-darwin*)
- 	VCC_CC="exec cc -dynamiclib -Wl,-undefined,dynamic_lookup -o %o %s"
- 	;;
+--- configure.orig	2008-10-17 21:00:05 +0200
++++ configure	2008-10-18 20:15:14 +0200
+@@ -26612,9 +26612,6 @@
+ 	VCC_CC="$ac_cv_env_VCC_CC_value"
+ else
+ 	case $host in
+-	*-*-solaris*)
+-		VCC_CC="cc -Kpic -G -o %o %s"
+-		;;
+ 	*-*-darwin*)
+ 		VCC_CC="exec cc -dynamiclib -Wl,-undefined,dynamic_lookup -o %o %s"
+ 		;;
