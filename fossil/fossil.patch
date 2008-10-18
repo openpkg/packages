@@ -1,0 +1,31 @@
+Index: Makefile
+--- Makefile.orig	2008-10-18 13:04:08 +0200
++++ Makefile	2008-10-18 16:52:03 +0200
+@@ -11,7 +11,7 @@
+ #    to compile code-generator programs as part of the build process.
+ #    See TCC below for the C compiler for building the finished binary.
+ #
+-BCC = gcc -g -O2
++BCC = $(CC)
+ 
+ #### The suffix to add to executable files.  ".exe" for windows.
+ #    Nothing for unix.
+@@ -26,7 +26,7 @@
+ #
+ #TCC = gcc -O6
+ #TCC = gcc -g -O0 -Wall -fprofile-arcs -ftest-coverage
+-TCC = gcc -g -Os -Wall
++TCC = $(CC)
+ 
+ #### Extra arguments for linking the finished binary.  Fossil needs
+ #    to link against the Z-Lib compression library.  There are no
+@@ -34,7 +34,8 @@
+ #    so that we can build a static executable that will run in a
+ #    chroot jail.
+ #
+-LIB = -lz $(LDFLAGS)
++LIBS = -lz
++LIB = $(LDFLAGS) $(LIBS)
+ # If you're on OpenSolaris:
+ # LIB += lsocket
+ # Solaris 10 needs:
