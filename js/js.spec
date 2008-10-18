@@ -28,7 +28,7 @@
 %define       V_javascript_squish       0.07
 %define       V_javascript_code         0.08
 %define       V_javascript_jslint       0.06
-%define       V_javascript_engine       0.029
+%define       V_javascript_engine       0.030
 %define       V_jsmin                   20080803
 %define       V_jsapigen                0.2.1
 
