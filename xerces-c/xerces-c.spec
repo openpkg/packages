@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg             2.4.0
-%define       V_dist             2_4_0
+%define       V_opkg             2.8.0
+%define       V_dist             2_8_0
 
 #   package information
 Name:         xerces-c
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20081018
 
 #   package options
 %option       with_pth           no
@@ -50,7 +50,7 @@ Release:      20080101
 %endif
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xerces-c/stable/xerces-c-src%{V_dist}.tar.gz
+Source0:      http://xml.apache.org/dist/xerces-c/2/source/xerces-c-src_%{V_dist}.tar.gz
 Patch0:       xerces-c.patch
 Patch1:       xerces-c.patch.pth
 
@@ -77,7 +77,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n xerces-c-src%{V_dist}
+    %setup -q -n xerces-c-src_%{V_dist}
     %patch -p0
 %if "%{with_pth}" == "yes"
     %patch -p0 -P 1
@@ -86,10 +86,6 @@ AutoReqProv:  no
 %build
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
-      %{l_shtool} subst \
-          -e 's;@l_ar@;ar cru;' \
-          -e 's;@l_ranlib@;ranlib;' \
-          obj/Makefile.in
       cd $XERCESCROOT/src/xercesc
 %if "%{with_cpp_namespace}" == "no"
       %{l_shtool} subst \
@@ -127,6 +123,10 @@ AutoReqProv:  no
           *-aix*)        os=aix     ;;
       esac
 %endif
+      arch=32
+      case "%{l_platform -t}" in
+          amd64* ) arch=64 ;;
+      esac
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CXX="%{l_cxx}" \
@@ -140,6 +140,8 @@ AutoReqProv:  no
           -minmem \
           -nsocket \
           -tnative \
+          -s \
+          -b$arch \
           -r$pt
       %{l_make} %{l_mflags}
 
@@ -153,6 +155,7 @@ AutoReqProv:  no
           -p$os \
           -cgcc \
           -xc++ \
+          -b$arch \
           -r$pt
       %{l_make} %{l_mflags}
 
@@ -166,6 +169,7 @@ AutoReqProv:  no
           -p$os \
           -cgcc \
           -xc++ \
+          -b$arch \
           -r$pt
       %{l_make} %{l_mflags}
     ) || exit $?
