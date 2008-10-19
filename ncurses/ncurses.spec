@@ -23,50 +23,29 @@
 
 #   package versions
 %define       V_base    5.6
-%define       V_patch1  20071201
-%define       V_patch2  20071215
-%define       V_patch3  20071222
-%define       V_patch4  20080105
-%define       V_patch5  20080112
-%define       V_patch6  20080119
-%define       V_patch7  20080203
-%define       V_patch8  20080209
-%define       V_patch9  20080223
-%define       V_patch10 20080301
-%define       V_patch11 20080308
-%define       V_patch12 20080322
-%define       V_patch13 20080329
-%define       V_patch14 20080405
-%define       V_patch15 20080412
-%define       V_patch16 20080419
-%define       V_patch17 20080503
-%define       V_patch18 20080517
-%define       V_patch19 20080524
-%define       V_patch20 20080531
-%define       V_patch21 20080607
-%define       V_patch22 20080614
-%define       V_patch23 20080621
-%define       V_patch24 20080628
-%define       V_patch25 20080705
-%define       V_patch26 20080712
-%define       V_patch27 20080713
-%define       V_patch28 20080726
-%define       V_patch29 20080804
-%define       V_patch30 20080816
-%define       V_patch31 20080823
-%define       V_patch32 20080830
-%define       V_patch33 20080906
-%define       V_patch34 20080907
-%define       V_patch35 20080913
-%define       V_patch36 20080920
-%define       V_patch37 20080925
-%define       V_patch38 20080927
-%define       V_patch39 20081004
-%define       V_patch40 20081011
-%define       V_patch41 20081012
+%define       V_patch1  20080621
+%define       V_patch2  20080628
+%define       V_patch3  20080705
+%define       V_patch4  20080712
+%define       V_patch5  20080713
+%define       V_patch6  20080726
+%define       V_patch7  20080804
+%define       V_patch8  20080816
+%define       V_patch9  20080823
+%define       V_patch10 20080830
+%define       V_patch11 20080906
+%define       V_patch12 20080907
+%define       V_patch13 20080913
+%define       V_patch14 20080920
+%define       V_patch15 20080925
+%define       V_patch16 20080927
+%define       V_patch17 20081004
+%define       V_patch18 20081011
+%define       V_patch19 20081012
+%define       V_patch20 20081018
 %define       V_patchB  %{V_patch1}
-%define       V_patchL  %{V_patch41}
-%define       V_patches 41
+%define       V_patchL  %{V_patch20}
+%define       V_patches 20
 
 #   package information
 Name:         ncurses
@@ -79,7 +58,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20081013
+Release:      20081019
 
 #   list of sources
 Source0:      ftp://invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
@@ -103,27 +82,6 @@ Patch17:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch18:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch18}.patch.gz
 Patch19:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch19}.patch.gz
 Patch20:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch20}.patch.gz
-Patch21:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch21}.patch.gz
-Patch22:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch22}.patch.gz
-Patch23:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch23}.patch.gz
-Patch24:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch24}.patch.gz
-Patch25:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch25}.patch.gz
-Patch26:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch26}.patch.gz
-Patch27:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch27}.patch.gz
-Patch28:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch28}.patch.gz
-Patch29:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch29}.patch.gz
-Patch30:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch30}.patch.gz
-Patch31:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch31}.patch.gz
-Patch32:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch32}.patch.gz
-Patch33:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch33}.patch.gz
-Patch34:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch34}.patch.gz
-Patch35:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch35}.patch.gz
-Patch36:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch36}.patch.gz
-Patch37:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch37}.patch.gz
-Patch38:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch38}.patch.gz
-Patch39:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch39}.patch.gz
-Patch40:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch40}.patch.gz
-Patch41:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch41}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
