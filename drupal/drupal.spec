@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.0
+%define       V_module_dashplayer          6.x-1.1
 %define       V_module_devel               6.x-1.12
 %define       V_module_dhtml_menu          6.x-2.2
 %define       V_module_diff                6.x-2.0
@@ -143,7 +143,7 @@
 %define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.4
 %define       V_module_qamodules           6.x-1.0-beta
-%define       V_module_quotes              6.x-1.1
+%define       V_module_quotes              6.x-1.2
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081017
+Release:      20081020
 
 #   package options
 %option       with_mysql   yes
