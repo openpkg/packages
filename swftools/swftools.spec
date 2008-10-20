@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20081008
-%define       V_dist 2008-10-08-0802
+%define       V_opkg 20081019
+%define       V_dist 2008-10-19-1729
 
 #   package information
 Name:         swftools
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Flash
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081009
+Release:      20081020
 
 #   list of sources
 Source0:      http://www.swftools.org/swftools-%{V_dist}.tar.gz
@@ -70,8 +70,8 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -I." \
+    CXXFLAGS="%{l_cxxflags -O} -I." \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
@@ -79,7 +79,7 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --disable-warnings \
         --disable-lame
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
