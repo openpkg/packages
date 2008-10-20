@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Freely distributable via publicly accessible on-line media
-Version:      9.8.5
-Release:      20080916
+Version:      9.8.6
+Release:      20081020
 
 #   list of sources
 Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
