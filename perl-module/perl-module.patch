@@ -10,9 +10,9 @@ Index: CPAN-1.9301/Makefile.PL
        print "done!\n";
        print "(You may wish to trust it locally with 'gpg --lsign-key 450F89EC')\n";
        last;
-Index: ExtUtils-PkgConfig-1.11/Makefile.PL
---- ExtUtils-PkgConfig-1.11/Makefile.PL.orig	2008-03-15 00:19:41 +0100
-+++ ExtUtils-PkgConfig-1.11/Makefile.PL	2008-03-15 22:04:47 +0100
+Index: ExtUtils-PkgConfig-1.12/Makefile.PL
+--- ExtUtils-PkgConfig-1.12/Makefile.PL.orig	2008-03-15 00:19:41 +0100
++++ ExtUtils-PkgConfig-1.12/Makefile.PL	2008-03-15 22:04:47 +0100
 @@ -5,19 +5,6 @@
  # don't go any further if pkg-config cannot be found.
  my $have_pkg_config = `pkg-config --version`;
