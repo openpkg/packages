@@ -40,14 +40,14 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20081009
+Release:      20081020
 
 #   package options
-%option       with_cogito  yes
-%option       with_stgit   yes
-%option       with_guilt   yes
-%option       with_tig     yes
-%option       with_gcutils yes
+%option       with_cogito  no
+%option       with_stgit   no
+%option       with_guilt   no
+%option       with_tig     no
+%option       with_gcutils no
 %option       with_doc     no
 
 #   list of sources
@@ -174,13 +174,13 @@ AutoReqProv:  no
 %if "%{with_guilt}" == "yes"
     ( cd guilt-%{V_guilt}
       %{l_shtool} subst \
-         -e 's;/bin/bash;%{l_prefix}/bin/bash;g' \
+         -e 's;/bin/sh;%{l_prefix}/bin/bash;g' \
          guilt*
     ) || exit $?
 %endif
 
     #   build Tig add-on
-%if "%{with_guilt}" == "yes"
+%if "%{with_tig}" == "yes"
     ( cd tig-%{V_tig}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
