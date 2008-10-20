@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.12p2
-Release:      20080526
+Version:      2.3.13
+Release:      20081020
 
 #   package options
 %option       with_fsl           yes
@@ -251,6 +251,7 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/imapd \
         --with-service-path=%{l_prefix}/bin \
         --with-lib-subdir=%{l_prefix}/lib \
