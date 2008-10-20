@@ -31,7 +31,7 @@
 %define       V_lang          2.3
 %define       V_launcher      1.1
 %define       V_logging       1.1
-%define       V_net           1.4.1
+%define       V_net           2.0
 
 #   package information
 Name:         commons
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache
 Version:      0
-Release:      20080905
+Release:      20081020
 
 #   list of sources
 Source0:      http://www.apache.org/dist/commons/beanutils/binaries/commons-beanutils-%{V_beanutils}-bin.tar.gz
@@ -56,7 +56,7 @@ Source5:      http://www.apache.org/dist/commons/io/binaries/commons-io-%{V_io}-
 Source6:      http://www.apache.org/dist/commons/lang/binaries/commons-lang-%{V_lang}.tar.gz
 Source7:      http://www.apache.org/dist/commons/launcher/binaries/commons-launcher-%{V_launcher}.tar.gz
 Source8:      http://www.apache.org/dist/commons/logging/binaries/commons-logging-%{V_logging}.tar.gz
-Source9:      http://www.apache.org/dist/commons/net/binaries/commons-net-%{V_net}.tar.gz
+Source9:      http://www.apache.org/dist/commons/net/binaries/commons-net-%{V_net}-bin.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
