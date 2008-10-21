@@ -58,7 +58,7 @@
 %define       V_ajaxslt                  0.4
 %define       V_spry                     P1_4_12-14
 %define       V_dojo                     1.1.1
-%define       V_mochikit                 1.3.1
+%define       V_mochikit                 1.4
 %define       V_ffjs                     1.11
 %define       V_dwt                      0.2
 %define       V_jquery                   1.2.6
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20081010
+Release:      20081021
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -401,6 +401,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/unzip -q -x %{SOURCE40}
     %setup -q -T -D -a 42
     %{l_prefix}/bin/unzip -q -x %{SOURCE43}
+    chmod -R a+r MochiKit-%{V_mochikit}
 
 %build
 
