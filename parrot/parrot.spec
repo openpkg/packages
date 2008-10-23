@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.7.0
-Release:      20080819
+Version:      0.8.0
+Release:      20081023
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/R/RG/RGRJR/parrot-%{version}.tar.gz
+Source0:      http://www.cpan.org/authors/id/P/PA/PARTICLE/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -73,6 +73,10 @@ AutoReqProv:  no
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;has_dynamic_linking *=> *1;has_dynamic_linking => 0;g' \
+        -e 's;parrot_is_shared *=> *1;parrot_is_shared => 0;g' \
+        config/init/hints/*.pm
     %{l_prefix}/bin/perl Configure.pl \
 %if "%{with_icu}" == "yes"
         --icu-config=%{l_prefix}/bin/icu-config \
