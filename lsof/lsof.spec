@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      BSD
-Version:      4.80
-Release:      20080518
+Version:      4.81
+Release:      20081023
 
 #   list of sources
 Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
