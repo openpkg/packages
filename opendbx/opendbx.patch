@@ -1,0 +1,38 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-10-22 20:41:40 +0200
++++ Makefile.in	2008-10-23 09:23:24 +0200
+@@ -236,7 +236,7 @@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+ ACLOCAL_AMFLAGS = -I m4
+-SUBDIRS = backends doc lib po test utils
++SUBDIRS = backends lib po test utils
+ EXTRA_DIST = config.rpath \
+ 	debian/changelog \
+ 	debian/compat \
+Index: utils/Makefile.in
+--- utils/Makefile.in.orig	2008-10-22 20:41:40 +0200
++++ utils/Makefile.in	2008-10-23 09:23:24 +0200
+@@ -253,7 +253,7 @@
+ target_alias = @target_alias@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-@ENABLEUTILS_TRUE@SUBDIRS = doc po
++@ENABLEUTILS_TRUE@SUBDIRS = po
+ @ENABLEUTILS_TRUE@INCLUDES = -I../lib
+ @ENABLEUTILS_TRUE@odbx_sql_SOURCES = argmap.cpp argmap.hpp commands.cpp commands.hpp completion.cpp completion.hpp odbx-sql.hpp odbx-sql.cpp
+ @ENABLEUTILS_TRUE@odbx_sql_CPPFLAGS = -DLOCALEDIR=\"$(localedir)\" -DKEYWORDFILE=\"$(pkgdatadir)/keywords\"
+Index: utils/odbx-sql.cpp
+--- utils/odbx-sql.cpp.orig	2008-10-03 11:41:28 +0200
++++ utils/odbx-sql.cpp	2008-10-23 09:57:54 +0200
+@@ -182,8 +182,10 @@
+ 		string config;
+ 
+ 		setlocale( LC_ALL, "" );
++#ifdef ENABLE_NLS
+ 		textdomain( "opendbx-utils" );
+ 		bindtextdomain( "opendbx-utils", LOCALEDIR );
++#endif
+ 
+ 		if( !A.checkArgv( argc, argv, "--config", config ) ) {
+ 			if( !A.checkArgv( argc, argv, "-c", config ) ) { config = ""; }

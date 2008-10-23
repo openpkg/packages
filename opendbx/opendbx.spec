@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      1.3.10
-Release:      20080613
+Version:      1.3.11
+Release:      20081023
 
 #   package options
 %option       with_sqlite  yes
@@ -41,6 +41,7 @@ Release:      20080613
 
 #   list of sources
 Source0:      http://www.linuxnetworks.de/opendbx/download/opendbx-%{version}.tar.gz
+Patch0:       opendbx.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +78,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
@@ -106,7 +108,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --with-backends="$backends" \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
