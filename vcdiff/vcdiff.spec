@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      Apache
-Version:      0.3
-Release:      20081011
+Version:      0.4
+Release:      20081024
 
 #   list of sources
 Source0:      http://open-vcdiff.googlecode.com/files/open-vcdiff-%{version}.tar.gz
