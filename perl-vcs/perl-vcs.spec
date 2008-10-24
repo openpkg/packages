@@ -31,7 +31,7 @@
 %define       V_vcs_libcvs      1.0002
 %define       V_rcs             1.05
 %define       V_rcs_agent       1.05
-%define       V_rcs_parser      0.02
+%define       V_rcs_parser      0.03
 %define       V_text_diff       0.35
 %define       V_text_patch      1.4
 
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080101
+Release:      20081024
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
