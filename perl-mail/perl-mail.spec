@@ -45,6 +45,7 @@
 %define       V_email_mime              1.861
 %define       V_email_mime_modifier     1.442
 %define       V_email_mime_creator      1.454
+%define       V_email_find              0.10
 
 #   package information
 Name:         perl-mail
@@ -57,7 +58,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081009
+Release:      20081026
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Mail/MailTools-%{V_mailtools}.tar.gz
@@ -82,6 +83,7 @@ Source18:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Encodings-%
 Source19:     http://www.cpan.org/modules/by-module/Email/Email-MIME-%{V_email_mime}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Modifier-%{V_email_mime_modifier}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Email/Email-MIME-Creator-%{V_email_mime_creator}.tar.gz
+Source22:     http://www.cpan.org/modules/by-module/Email/Email-Find-%{V_email_find}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -117,6 +119,7 @@ AutoReqProv:  no
     - Email::MIME (%{V_email_mime})
     - Email::MIME::Modifier (%{V_email_mime_modifier})
     - Email::MIME::Creator (%{V_email_mime_creator})
+    - Email::Find (%{V_email_find})
 
 %track
     prog perl-mail:Mail-Box = {
@@ -229,6 +232,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Email/
         regex     = Email-MIME-Creator-(__VER__)\.tar\.gz
     }
+    prog perl-mail:Email-Find = {
+        version   = %{V_email_find}
+        url       = http://www.cpan.org/modules/by-module/Email/
+        regex     = Email-Find-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -253,6 +261,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 19
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
+    %setup -q -T -D -a 22
     %{l_shtool} subst \
         -e 's;/usr/lib/sendmail;%{l_prefix}/sbin/sendmail;' \
         MIME-Lite-*/lib/MIME/Lite.pm
@@ -284,6 +293,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE19} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
