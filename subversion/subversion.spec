@@ -26,8 +26,8 @@
 %define       V_opkg      1.5.4
 %define       V_cvs2svn   2.1.1
 %define       V_svn2cvs   20080504
-%define       V_book_html 20080504
-%define       V_book_pdf  20080504
+%define       V_book_html 20081026
+%define       V_book_pdf  20081026
 
 #   package information
 Name:         subversion
