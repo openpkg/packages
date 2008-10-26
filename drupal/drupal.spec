@@ -182,7 +182,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.0-rc5
+%define       V_module_views               6.x-2.1
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-1.2
 %define       V_module_votingapi           6.x-2.0-rc1
@@ -193,7 +193,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-2.3
+%define       V_module_yui_editor          6.x-2.31
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081025
+Release:      20081026
 
 #   package options
 %option       with_mysql   yes
