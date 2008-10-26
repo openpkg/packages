@@ -1,6 +1,6 @@
-Index: cairomm-1.0.pc.in
---- cairomm-1.0.pc.in.orig	2006-04-21 18:01:30 +0200
-+++ cairomm-1.0.pc.in	2006-11-21 15:30:37 +0100
+Index: data/cairomm-1.0.pc.in
+--- data/cairomm-1.0.pc.in.orig	2006-04-21 18:01:30 +0200
++++ data/cairomm-1.0.pc.in	2006-11-21 15:30:37 +0100
 @@ -8,5 +8,5 @@
  Requires: cairo
  Version: @VERSION@

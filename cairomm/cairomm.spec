@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      1.6.4
-Release:      20080905
+Version:      1.7.0
+Release:      20081026
 
 #   list of sources
 Source0:      http://cairographics.org/releases/cairomm-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  cairo >= 1.6.0
-PreReq:       cairo >= 1.6.0
+BuildPreReq:  cairo >= 1.6.0, libsigcxx >= 2.0
+PreReq:       cairo >= 1.6.0, libsigcxx >= 2.0
 AutoReq:      no
 AutoReqProv:  no
 
