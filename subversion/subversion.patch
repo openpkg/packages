@@ -75,7 +75,7 @@ Index: subversion/bindings/swig/perl/native/Makefile.PL.in
                                                                        fs_util
                                                                        fs_fs/));
 -my @ldmodules = map {"-lsvn_$_-1"} (@modules, qw/diff subr/);
-+my @ldmodules = map {"-lsvn_$_-1"} (@modules, qw/diff subr delta client ra_dav subr ra_local ra_serf ra_neon ra_svn fs_base fs_fs fs_util wc/);
++my @ldmodules = map {"-lsvn_$_-1"} (@modules, qw/diff subr delta client subr ra_local ra_serf ra_neon ra_svn fs_base fs_fs fs_util wc/);
  
  my $apr_shlib_path_var = '@SVN_APR_SHLIB_PATH_VAR@';
  my $cppflags = '@CPPFLAGS@';

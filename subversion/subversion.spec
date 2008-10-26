@@ -130,6 +130,7 @@ Provides:     subversion = %{version}-%{release}
     %setup -q -T -D -a 2
     cp %{SOURCE svn2cvs.pl-%{V_svn2cvs}} svn2cvs.pl
     %patch -p0
+    rm -rf serf
 
     #   substitute path from applied patch
     %{l_shtool} subst %{l_value -s -a} \
@@ -168,7 +169,9 @@ Provides:     subversion = %{version}-%{release}
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --without-libxml2 \
+        --without-sasl \
         --without-gssapi \
+        --without-serf \
 %if "%{with_apache}" == "yes"
         --with-apxs \
         --disable-mod-activation \
