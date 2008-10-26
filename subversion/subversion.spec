@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20081024
+Release:      20081026
 
 #   package options
 %option       with_cvs2svn  no
@@ -282,6 +282,8 @@ Provides:     subversion = %{version}-%{release}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/build-1
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man1/neon*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man3/neon*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man3/ne_*
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   install svn_load_dirs(1) tool
