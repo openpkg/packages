@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL/Artistic
 Version:      %{V_svn_notify}
-Release:      20081026
+Release:      20081027
 
 #   package options
 %option       with_config  yes
@@ -104,7 +104,7 @@ AutoReqProv:  no
     prog svnnotify:SVN-Notify-Snapshot = {
         version   = %{V_svn_notify_snapshot}
         url       = http://www.cpan.org/modules/by-module/SVN/
-        regex     = SVN-Notify-napshot-(__VER__)\.tar\.gz
+        regex     = SVN-Notify-Snapshot-(__VER__)\.tar\.gz
     }
     prog svnnotify:SVN-Notify-Filter-AuthZMail = {
         version   = %{V_svn_notify_filter_authzmail}
