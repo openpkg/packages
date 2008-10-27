@@ -1,6 +1,27 @@
+Index: configure
+--- configure.orig	2006-08-09 06:29:00 +0200
++++ configure	2008-10-27 19:47:34 +0100
+@@ -18955,7 +18955,7 @@
+                 if test ${APR_MAJOR_VERSION:="0"} -eq 0; then
+                     apr_config=apr-config
+                     apu_config=apu-config
+-                    apreq_libs="-lapr -laprutil"
++                    apreq_libs="-laprutil -lapr"
+                 else
+                     apr_config=apr-$APR_MAJOR_VERSION-config
+                     apu_config=apu-$APR_MAJOR_VERSION-config
+@@ -19250,7 +19250,7 @@
+       done
+       if test $apr_addto_duplicate = "0"; then
+         echo "  adding \"$i\" to APR_LTFLAGS"
+-        APR_LTFLAGS="$APR_LTFLAGS $i"
++        APR_LTFLAGS="$i $APR_LTFLAGS"
+       fi
+     done
+   fi
 Index: library/Makefile.in
 --- library/Makefile.in.orig	2006-08-09 06:29:04 +0200
-+++ library/Makefile.in	2007-10-02 12:23:13 +0200
++++ library/Makefile.in	2008-10-27 19:47:12 +0100
 @@ -220,7 +220,7 @@
                         parser_urlencoded.c parser_header.c parser_multipart.c \
  	               module.c module_custom.c module_cgi.c error.c

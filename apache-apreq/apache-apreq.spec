@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      ASF
 Version:      2.08
-Release:      20080101
+Release:      20081027
 
 #   package options
 %option       with_perl  no
