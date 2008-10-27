@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      Artistic/GPL
 Version:      0.53
-Release:      20081026
+Release:      20081027
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/N/NI/NIKC/SVN-Web-%{version}.tar.gz
@@ -51,7 +51,7 @@ BuildPreReq:  yaml, yaml::with_perl = yes
 PreReq:       yaml, yaml::with_perl = yes
 BuildPreReq:  subversion, subversion::with_perl = yes
 PreReq:       subversion, subversion::with_perl = yes
-PreReq:       apache, apache-perl
+PreReq:       apache, apache-perl, apache-apreq, apache-apreq::with_perl = yes
 AutoReq:      no
 AutoReqProv:  no
 
