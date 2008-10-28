@@ -32,7 +32,7 @@
 %define       V_module_alt_login           6.x-1.0
 %define       V_module_archive             6.x-1.3
 %define       V_module_atom                6.x-1.0
-%define       V_module_autologout          6.x-2.0
+%define       V_module_autologout          6.x-2.1
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.0
@@ -155,7 +155,7 @@
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
-%define       V_module_slideshow_creator   6.x-1.29
+%define       V_module_slideshow_creator   6.x-1.30
 %define       V_module_splash              6.x-2.3
 %define       V_module_stringoverrides     6.x-1.7
 %define       V_module_subscriptions       6.x-1.0-beta3
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081026
+Release:      20081028
 
 #   package options
 %option       with_mysql   yes
