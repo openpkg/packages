@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      0.9.8
-Release:      20080101
+Version:      1.0.0
+Release:      20081028
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -74,8 +74,13 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -p $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ( cd $RPM_BUILD_ROOT%{l_prefix}/man/man3
+      %{l_shtool} move -e '*.3pcap' '%1.3'
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
