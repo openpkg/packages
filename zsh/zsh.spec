@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Shell
 License:      BSD-style
-Version:      4.3.7
+Version:      4.3.8
 Release:      20081029
 
 #   package options
