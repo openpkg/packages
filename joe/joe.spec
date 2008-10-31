@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      3.5
-Release:      20080409
+Version:      3.6
+Release:      20081031
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/joe-editor/joe-%{version}.tar.gz
