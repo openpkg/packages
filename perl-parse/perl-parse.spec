@@ -49,7 +49,7 @@
 %define       V_getopt_long               2.37
 %define       V_getopt_attribute          1.44
 %define       V_getopt_argvfile           1.11
-%define       V_getopt_fancy              0.05
+%define       V_getopt_fancy              0.06
 %define       V_getopt_ll                 1.0.0
 
 #   package information
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081030
+Release:      20081031
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
