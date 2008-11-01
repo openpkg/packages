@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      LGPL
-Version:      1.10
-Release:      20080827
+Version:      1.11
+Release:      20081101
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libidn/libidn-%{version}.tar.gz
+Patch0:       libidn.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,18 +75,13 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
+    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(SUBDIRS = .*\) doc \(.*\)$;\1 \2;' \
         Makefile.in
     %{l_shtool} subst \
         -e 's;^\(Libs: -L${libdir} -lidn\)$;\1 @LTLIBICONV@;' \
         libidn.pc.in
-    %{l_shtool} subst \
-        -e 's;^\(#if \)\(@HAVE_SYS_BITYPES_H@\)\( && ! defined __BIT_TYPES_DEFINED__.*\)$;\1(\2+0)\3;' \
-        lib/gl/stdint_.h
     %{l_shtool} subst \
         -e 's;string.h $(WCHAR_H);string.h stdint.h $(WCHAR_H);' \
         lib/gl/Makefile.in
