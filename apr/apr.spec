@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20080816
+Release:      20081101
 
 #   package options
 %option       with_threads  no
@@ -53,10 +53,10 @@ Patch0:       apr.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, sed
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  expat, sed
-PreReq:       expat, sed
+BuildPreReq:  expat
+PreReq:       expat
 %if "%{with_db}" == "yes"
 BuildPreReq:  db >= 4.6
 PreReq:       db >= 4.6
