@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_main 1.50
-%define       V_cvs  080810
-
 #   package information
 Name:         makepp
 Summary:      Make Plus Plus
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL/Artistic
-Version:      %{V_main}.%{V_cvs}
-Release:      20080810
+Version:      8
+Release:      20081102
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/P/PF/PFEIFFER/makepp-%{V_main}-cvs-%{V_cvs}.tgz
+Source0:      http://www.cpan.org/authors/id/P/PF/PFEIFFER/mpp-%{version}.tgz
 Patch0:       makepp.patch
 
 #   build information
@@ -62,9 +58,9 @@ AutoReqProv:  no
 
 %track
     prog makepp = {
-        version   = %{V_main}-cvs-%{V_cvs}
+        version   = %{version}
         url       = http://www.cpan.org/authors/id/P/PF/PFEIFFER/
-        regex     = makepp-(\d+\.\d+(?:\.\d+)?(?:-cvs-(\d+))?)\.tgz
+        regex     = mpp-(\d+)\.tgz
     }
 
 %prep
