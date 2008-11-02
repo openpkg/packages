@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL/Artistic
-Version:      8
+Version:      10
 Release:      20081102
 
 #   list of sources
