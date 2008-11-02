@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 6.4.5
-%define       V_minor 2
+%define       V_minor 3
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
