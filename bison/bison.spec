@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new      2.3
+%define       V_new      2.4
 %define       V_old      1.35
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20080711
+Release:      20081103
 
 #   package options
 %option       with_old   no
@@ -92,6 +92,8 @@ Conflicts:    yacc
       CONFIG_SHELL=/bin/sh \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --infodir=%{l_prefix}/info \
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?
@@ -102,6 +104,8 @@ Conflicts:    yacc
       CONFIG_SHELL=/bin/sh \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --infodir=%{l_prefix}/info \
           --disable-nls
       %{l_make} -f Makefile %{l_mflags}
     ) || exit $?

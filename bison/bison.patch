@@ -1,7 +1,7 @@
 Index: lib/timevar.c
---- lib/timevar.c.orig	2006-01-22 08:38:49 +0100
-+++ lib/timevar.c	2008-07-11 14:23:48 +0200
-@@ -45,6 +45,7 @@
+--- lib/timevar.c.orig	2008-07-14 10:56:12 +0200
++++ lib/timevar.c	2008-11-03 19:16:04 +0100
+@@ -42,6 +42,7 @@
  # include <sys/times.h>
  #endif
  #ifdef HAVE_SYS_RESOURCE_H
@@ -15,9 +15,9 @@ Security Fix:
 http://undeadly.org/cgi?action=article&sid=20080708155228&mode=flat&count=13
 
 Index: data/yacc.c
---- data/yacc.c.orig	2006-05-27 02:28:17 +0200
-+++ data/yacc.c	2008-07-11 14:38:26 +0200
-@@ -1255,7 +1255,10 @@
+--- data/yacc.c.orig	2008-11-02 19:09:10 +0100
++++ data/yacc.c	2008-11-03 19:16:04 +0100
+@@ -1444,7 +1444,10 @@
       users should not rely upon it.  Assigning to YYVAL
       unconditionally makes the parser a bit smaller, and it avoids a
       GCC warning that YYVAL may be used uninitialized.  */
@@ -28,3 +28,4 @@ Index: data/yacc.c
  
  ]b4_locations_if(
  [[  /* Default location.  */
+ 
