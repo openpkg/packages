@@ -147,7 +147,7 @@
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
-%define       V_module_scheduler           6.x-1.2
+%define       V_module_scheduler           6.x-1.3
 %define       V_module_schema              6.x-1.3
 %define       V_module_search404           6.x-1.1
 %define       V_module_sections            6.x-1.2
@@ -175,7 +175,7 @@
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinymce             6.x-1.1-dev
-%define       V_module_tinytinymce         6.x-1.9
+%define       V_module_tinytinymce         6.x-1.10
 %define       V_module_token               6.x-1.11
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081101
+Release:      20081105
 
 #   package options
 %option       with_mysql   yes
