@@ -46,7 +46,7 @@
 %define       V_module_clickpath           6.x-1.0
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_collapsiblock       6.x-1.x-dev
-%define       V_module_comment_subject     6.x-1.3
+%define       V_module_comment_subject     6.x-1.4
 %define       V_module_comment_subscribe   6.x-1.1
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-0.16
