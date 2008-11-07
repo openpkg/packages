@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XML
 License:      Apache Software License 1.1
 Version:      %{V_opkg}
-Release:      20081018
+Release:      20081107
 
 #   package options
 %option       with_pth           no
@@ -50,7 +50,7 @@ Release:      20081018
 %endif
 
 #   list of sources
-Source0:      http://xml.apache.org/dist/xerces-c/2/source/xerces-c-src_%{V_dist}.tar.gz
+Source0:      http://xml.apache.org/dist/xerces-c/2/sources/xerces-c-src_%{V_dist}.tar.gz
 Patch0:       xerces-c.patch
 Patch1:       xerces-c.patch.pth
 
@@ -72,8 +72,8 @@ AutoReqProv:  no
 %track
     prog xerces-c = {
         version   = %{version}
-        url       = http://xml.apache.org/dist/xerces-c/stable/
-        regex     = \bxerces-c-src(__VER__)\.tar\.gz
+        url       = http://xml.apache.org/dist/xerces-c/2/sources/
+        regex     = xerces-c-src_(__VER__)\.tar\.gz
     }
 
 %prep
