@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.3rc2
+%define       V_dist 1.3-RC2
+
 #   package information
 Name:         punbb
 Summary:      Web Discussion Board
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CMS
 License:      GPL
-Version:      1.3snap20071203
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20081108
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/punbb/punbb-%{version}.tar.gz
+Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
 Source1:      punbb-apache.conf
 Source2:      punbb-setup.sh
 Source3:      rc.punbb
@@ -67,13 +71,13 @@ AutoReqProv:  no
 
 %track
     prog punbb = {
-        version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/punbb/
-        regex     = punbb-(\d+\.\d+snap\d+)\.tar\.gz
+        version   = %{V_dist}
+        url       = http://punbb.informer.com/downloads.php
+        regex     = punbb-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n punbb
+    %setup -q -n punbb-%{V_dist}
     %patch -p0
 
 %build
@@ -91,11 +95,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/punbb/run
 
     #   install main program files
-    %{l_shtool} subst %{l_value -s -a} \
-        upload/install.php
     find . -name ".svn" -type d -print | xargs rm -rf
-    cp -rp upload/* $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/
-    cp -p extras/.htaccess $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/
+    cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/
+    cp -p .htaccess.dist $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/.htaccess
 
     #   install setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
