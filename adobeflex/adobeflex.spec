@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Flash
 License:      MPL
 Version:      3.1.0.2710
-Release:      20081002
+Release:      20081109
 
 #   list of sources
 Source0:      http://flexorg.wip3.adobe.com/flexsdk/%{version}/flex_sdk_%{version}_mpl.zip
@@ -72,7 +72,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex
-    cp -rp bin lib frameworks templates \
+    cp -rp ant bin lib frameworks templates \
         $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex/
     for prog in aasdoc acompc amxmlc asdoc compc copylocale digest fcsh fdb mxmlc optimizer; do
         ( echo "#!/bin/sh"
