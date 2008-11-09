@@ -30,7 +30,7 @@
 %define       V_sql_builder     0.033
 %define       V_sql_interpolate 0.33
 %define       V_sql_translator  0.09001
-%define       V_dbd_mock        1.37
+%define       V_dbd_mock        1.38
 %define       V_dbd_anydata     0.09
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081105
+Release:      20081109
 
 #   package options
 %option       with_sqlite       yes
