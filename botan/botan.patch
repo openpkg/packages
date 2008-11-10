@@ -1,6 +1,6 @@
 Index: src/build-data/cc/gcc
---- src/build-data/cc/gcc.orig	2008-10-23 01:46:15 +0200
-+++ src/build-data/cc/gcc	2008-10-23 08:56:18 +0200
+--- src/build-data/cc/gcc.orig	2008-11-09 19:14:48 +0100
++++ src/build-data/cc/gcc	2008-11-10 22:07:42 +0100
 @@ -8,8 +8,8 @@
  add_lib_dir_option "-L"
  add_lib_option "-l"
@@ -13,8 +13,8 @@ Index: src/build-data/cc/gcc
  
  lib_opt_flags "-O2 -finline-functions"
 Index: src/build-data/makefile/unix.in
---- src/build-data/makefile/unix.in.orig	2008-10-23 01:46:15 +0200
-+++ src/build-data/makefile/unix.in	2008-10-23 09:15:20 +0200
+--- src/build-data/makefile/unix.in.orig	2008-11-09 19:14:48 +0100
++++ src/build-data/makefile/unix.in	2008-11-10 22:07:42 +0100
 @@ -26,7 +26,7 @@
  BINDIR        = $(DESTDIR)/bin
  LIBDIR        = $(DESTDIR)/@{var:libdir}
@@ -24,16 +24,9 @@ Index: src/build-data/makefile/unix.in
  PKGCONF_DIR   = $(LIBDIR)/pkgconfig
  
  CONFIG_SCRIPT = @{var:botan-config}
-@@ -122,4 +122,4 @@
- 	 done
- 	$(INSTALL_CMD_DATA) $(STATIC_LIB) $(LIBDIR)
- 	$(INSTALL_CMD_EXEC) $(CONFIG_SCRIPT) $(BINDIR)
--	$(INSTALL_CMD_DATA) $(PKGCONFIG) $(PKGCONF_DIR)
-\ No newline at end of file
-+	$(INSTALL_CMD_DATA) $(PKGCONFIG) $(PKGCONF_DIR)
 Index: src/utils/types.h
---- src/utils/types.h.orig	2008-10-23 01:46:16 +0200
-+++ src/utils/types.h	2008-10-23 08:56:18 +0200
+--- src/utils/types.h.orig	2008-11-09 19:14:49 +0100
++++ src/utils/types.h	2008-11-10 22:07:42 +0100
 @@ -20,7 +20,7 @@
     typedef unsigned __int64 u64bit;
  #elif defined(__KCC)
