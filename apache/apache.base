@@ -324,3 +324,13 @@ DefaultType             text/plain
     BrowserMatch        "^Dreamweaver-WebDAV-SCM1"                           redirect-carefully
 </IfModule>
 
+#   Cache support
+<IfModule disk_cache_module>
+    CacheRoot           @l_prefix@/var/apache/run/apache.cache
+    CacheSize           100000
+    CacheMaxFileSize    1000000
+    CacheMinFileSize    1
+    CacheDirLength      4
+    CacheDirLevels      5
+</IfModule>
+

@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.10
-Release:      20081015
+Release:      20081110
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -67,7 +67,7 @@ Release:      20081015
 %undefine     with_mpm_prefork
 %undefine     with_mpm_worker
 %endif
-%if "%{with_mod_memcache}" == "yes" || "%{with_mod_diskcache}" == "yes"
+%if "%{with_mod_memcache}" == "yes" || "%{with_mod_diskcache}" == "yes" || "%{with_mod_filecache}" == "yes"
 %undefine     with_mod_cache
 %define       with_mod_cache            yes
 %endif
@@ -251,7 +251,8 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
-        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.dav
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.dav \
+        $RPM_BUILD_ROOT%{l_prefix}/var/apache/run/apache.cache
 
     #   adjust GNU libtool configuration for apxs(1) runtime
     %{l_shtool} install -c -m 755 \
@@ -307,7 +308,8 @@ AutoReqProv:  no
 %endif
         '%config %{l_prefix}/etc/apache/*' \
         '%config %attr(444,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/apache/apache.base' \
-        '%dir %attr(750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache.dav'
+        '%dir %attr(750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache.dav' \
+        '%dir %attr(750,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache/run/apache.cache'
 
 %files -f files
 
