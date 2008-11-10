@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      2.3
-Release:      20080610
+Version:      2.4
+Release:      20081110
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
+Source1:      ftp://ftp.openpkg.org/sources/CPY/clang/clang-20080620.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,6 +71,11 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %setup -q -T -D -a 1
+    mv clang tools/clang
+    %{l_shtool} subst \
+        -e 's;\(llvmc2\);\1 clang;' \
+        tools/Makefile
 
 %build
     CC="%{l_cc}" \
