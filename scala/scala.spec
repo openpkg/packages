@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.7.1
-Release:      20080904
+Version:      2.7.2
+Release:      20081110
 
 #   list of sources
-Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tar.gz
+Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog scala = {
         version   = %{version}
         url       = http://www.scala-lang.org/downloads
-        regex     = scala-(__VER__)\.final\.tar\.gz
+        regex     = scala-(__VER__)\.final\.(tgz|tar\.gz)
     }
 
 %prep
