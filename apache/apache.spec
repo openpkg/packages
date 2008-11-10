@@ -281,6 +281,7 @@ AutoReqProv:  no
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;with_mod_filecache;%{with_mod_filecache};g' \
         %{SOURCE rc.apache} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

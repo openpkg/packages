@@ -23,9 +23,11 @@
     apache_cgi_rotcomplevel="9"
     apache_cgi_rotprolog="true"
     apache_cgi_rotepilog="true"
+    apache_cachesize="10M"
 
 %common
     apache_pidfile="@l_prefix@/var/apache/run/apache.pid"
+    apache_cachedir="@l_prefix@/var/apache/run/apache.cache"
     apache_signal () {
         [ -f $apache_pidfile ] && kill -$1 `cat $apache_pidfile`
     }
@@ -87,6 +89,10 @@
         -P "$apache_cgi_rotprolog" \
         -E "$apache_cgi_rotepilog; echo 1 >$hintfile" \
         ${apache_cgi_files}
+    if [ ".@with_mod_filecache@" = .yes ]; then
+        @l_prefix@/sbin/htcacheclean \
+            -n -t -l "$apache_cachesize" -p "$apache_cachedir"
+    fi
     if [ -s $hintfile ]; then
         @l_prefix@/sbin/apache -k graceful
     fi
