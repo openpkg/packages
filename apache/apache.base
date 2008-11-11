@@ -329,7 +329,7 @@ DefaultType             text/plain
     CacheRoot           @l_prefix@/var/apache/run/apache.cache
     CacheMaxFileSize    1000000
     CacheMinFileSize    1
-    CacheDirLength      4
-    CacheDirLevels      5
+    CacheDirLength      2
+    CacheDirLevels      3
 </IfModule>
 
