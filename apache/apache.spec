@@ -67,7 +67,7 @@ Release:      20081111
 %undefine     with_mpm_prefork
 %undefine     with_mpm_worker
 %endif
-%if "%{with_mod_memcache}" == "yes" || "%{with_mod_diskcache}" == "yes" || "%{with_mod_filecache}" == "yes"
+%if "%{with_mod_memcache}" == "yes" || "%{with_mod_diskcache}" == "yes"
 %undefine     with_mod_cache
 %define       with_mod_cache            yes
 %endif
@@ -281,7 +281,7 @@ AutoReqProv:  no
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;with_mod_filecache;%{with_mod_filecache};g' \
+        -e 's;@with_mod_filecache@;%{with_mod_filecache};g' \
         %{SOURCE rc.apache} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
