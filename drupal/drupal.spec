@@ -77,7 +77,7 @@
 %define       V_module_fivestar            6.x-1.13
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
-%define       V_module_flashnode           6.x-2.2
+%define       V_module_flashnode           6.x-3.0
 %define       V_module_flashvideo          6.x-1.4-beta3
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081112
+Release:      20081113
 
 #   package options
 %option       with_mysql   yes
