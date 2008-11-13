@@ -155,7 +155,7 @@
 %define       V_module_shadowbox           6.x-1.x-dev
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
-%define       V_module_slideshow_creator   6.x-1.30
+%define       V_module_slideshow_creator   6.x-1.31
 %define       V_module_splash              6.x-2.3
 %define       V_module_stringoverrides     6.x-1.7
 %define       V_module_subscriptions       6.x-1.0-beta3
