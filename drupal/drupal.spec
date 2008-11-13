@@ -69,7 +69,7 @@
 %define       V_module_faq                 6.x-1.7
 %define       V_module_faq_ask             6.x-1.2
 %define       V_module_fasttoggle          6.x-1.3
-%define       V_module_fckeditor           6.x-1.3-rc3
+%define       V_module_fckeditor           6.x-1.3-rc4
 %define       V_module_feature             6.x-1.x-dev
 %define       V_module_feedapi             6.x-1.4
 %define       V_module_filebrowser         6.x-1.4
@@ -78,7 +78,7 @@
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.0
-%define       V_module_flashvideo          6.x-1.4-beta3
+%define       V_module_flashvideo          6.x-1.4-beta6
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.5
