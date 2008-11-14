@@ -42,7 +42,7 @@ Source1:      soot.sh
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
 
