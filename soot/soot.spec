@@ -24,7 +24,7 @@
 #   package information
 Name:         soot
 Summary:      Java Bytecode Analysis and Transformation Framework
-URL:          http://www.sable.mcgill.ca/software/sootclasses-2.3.0.jar
+URL:          http://www.sable.mcgill.ca/soot/
 Vendor:       Raja Vallee-Rai et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
