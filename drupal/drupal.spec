@@ -49,7 +49,7 @@
 %define       V_module_comment_subject     6.x-1.4
 %define       V_module_comment_subscribe   6.x-1.1
 %define       V_module_condition           6.x-2.5
-%define       V_module_contemplate         6.x-0.16
+%define       V_module_contemplate         6.x-1.0
 %define       V_module_countdowntimer      6.x-2.19
 %define       V_module_css_injector        6.x-1.3
 %define       V_module_custom_breadcrumbs  6.x-1.4
@@ -100,7 +100,7 @@
 %define       V_module_i18n                6.x-1.0-beta1
 %define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-alpha2
-%define       V_module_image_caption       6.x-2.2
+%define       V_module_image_caption       6.x-2.3
 %define       V_module_imce                6.x-1.1
 %define       V_module_imceimage           6.x-1.x-dev
 %define       V_module_img_assist          6.x-1.0
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081114
+Release:      20081115
 
 #   package options
 %option       with_mysql   yes
