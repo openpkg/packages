@@ -7,6 +7,7 @@
     subversion_enable="$openpkg_rc_def"
     subversion_env="no"
     subversion_daemon="no"
+    subversion_daemon_user="@l_rusr@"
     subversion_daemon_host="127.0.0.1"
     subversion_daemon_port="3690"
     subversion_daemon_root="@l_prefix@/var/subversion/default"
@@ -31,11 +32,12 @@
     rcService subversion enable yes || exit 0
     rcService subversion active yes && exit 0
     if rcVarIsYes subversion_daemon; then
-        @l_prefix@/bin/svnserve --daemon \
+        su - $subversion_daemon_user -c \
+        "@l_prefix@/bin/svnserve --daemon \
               --listen-host $subversion_daemon_host \
               --listen-port $subversion_daemon_port \
               --root $subversion_daemon_root \
-              --pid-file $subversion_daemon_pidfile
+              --pid-file $subversion_daemon_pidfile"
     fi
 
 %stop -u @l_susr@

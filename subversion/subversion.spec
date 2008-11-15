@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20081027
+Release:      20081115
 
 #   package options
 %option       with_cvs2svn  no
@@ -380,6 +380,7 @@ Provides:     subversion = %{version}-%{release}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/subversion/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/subversion' \
         '%doc %{l_prefix}/share/subversion/svn-book.*'
 
 %files -f files
@@ -390,8 +391,9 @@ Provides:     subversion = %{version}-%{release}
 %post
     #   create default repository
     if [ ! -d $RPM_INSTALL_PREFIX/var/subversion/default ]; then
-        $RPM_INSTALL_PREFIX/bin/svnadmin create \
-            $RPM_INSTALL_PREFIX/var/subversion/default
+        su - %{l_rusr} -c \
+            "$RPM_INSTALL_PREFIX/bin/svnadmin create \
+                $RPM_INSTALL_PREFIX/var/subversion/default"
     fi
 
     #   after upgrade, restart service
