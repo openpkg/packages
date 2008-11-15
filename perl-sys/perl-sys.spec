@@ -37,7 +37,7 @@
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.002
 %define       V_file_tail           0.99.3
-%define       V_file_temp           0.20
+%define       V_file_temp           0.21
 %define       V_file_remove         1.42
 %define       V_file_rename         0.05
 %define       V_freezethaw          0.43
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081015
+Release:      20081115
 
 #   package options
 %option       with_pam   no
