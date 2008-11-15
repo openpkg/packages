@@ -11,9 +11,9 @@
     subversion_daemon_host="127.0.0.1"
     subversion_daemon_port="3690"
     subversion_daemon_root="@l_prefix@/var/subversion/default"
+    subversion_daemon_pidfile="@l_prefix@/var/subversion/svnserve.pid"
 
 %common
-    subversion_daemon_pidfile="@l_prefix@/var/subversion/svnserve.pid"
     subversion_signal () {
         [ -f $subversion_daemon_pidfile ] \
         && kill -$1 `cat $subversion_daemon_pidfile`
