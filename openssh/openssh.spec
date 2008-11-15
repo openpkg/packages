@@ -25,8 +25,6 @@
 %define       V_base        5.1
 %define       V_portable    p1
 %define       V_watchdog    4.4p1
-%define       V_ldap_base   4.6p1
-%define       V_ldap_vers   0.3.9
 %define       V_connect     100
 %define       V_hpn         5.1p1-hpn13v5
 
@@ -75,7 +73,7 @@ Patch0:       openssh.patch
 Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
 Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
-Patch4:       http://dev.inversepath.com/openssh-lpk/openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch
+Patch4:       openssh.patch.lpk
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
 Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{V_hpn}.diff.gz
@@ -144,11 +142,6 @@ AutoReqProv:  no
         url       = http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-watchdog.html
         regex     = HREF=.openssh-(__VER__)-watchdog\.patch\.tgz
     }
-    prog openssh:ldap = {
-        version   = %{V_ldap_base}-%{V_ldap_vers}
-        url       = http://dev.inversepath.com/openssh-lpk/
-        regex     = openssh-lpk-(__VER__)\.patch
-    }
     prog openssh:hpn = {
         version   = %{V_hpn}
         url       = http://www.psc.edu/networking/projects/hpn-ssh/
@@ -176,8 +169,7 @@ AutoReqProv:  no
     %{l_patch} -p0 -b <openssh-%{V_watchdog}-watchdog.patch
 %endif
 %if "%{with_ldap}" == "yes"
-    %{l_patch} -p2 -b <%{SOURCE openssh-lpk-%{V_ldap_base}-%{V_ldap_vers}.patch}
-    %{l_prefix}/bin/perl -pi -e 's/(#include <stdio\.h>)/$1\n#include <stdarg.h>/' ldapauth.c
+    %patch -p0 -P 4
 %endif
 %if "%{with_sftplogging}" == "yes"
     %patch -p0 -P 5
