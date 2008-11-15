@@ -24,7 +24,6 @@
 #   package versions
 %define       V_base        5.1
 %define       V_portable    p1
-%define       V_watchdog    4.4p1
 %define       V_connect     100
 %define       V_hpn         5.1p1-hpn13v5
 
@@ -72,7 +71,7 @@ Source9:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/openssh-connect/openss
 Patch0:       openssh.patch
 Patch1:       openssh.patch.chroot
 Patch2:       openssh.patch.alias
-Patch3:       http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-%{V_watchdog}-watchdog.patch.tgz
+Patch3:       openssh.patch.watchdog
 Patch4:       openssh.patch.lpk
 Patch5:       openssh.patch.sftplogging
 Patch6:       openssh.patch.scpbindir
@@ -137,11 +136,6 @@ AutoReqProv:  no
         url       = ftp://ftp.openssh.com/pub/OpenBSD/OpenSSH/portable/
         regex     = openssh-(__VER__)\.tar\.gz
     }
-    prog openssh:watchdog = {
-        version   = %{V_watchdog}
-        url       = http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-watchdog.html
-        regex     = HREF=.openssh-(__VER__)-watchdog\.patch\.tgz
-    }
     prog openssh:hpn = {
         version   = %{V_hpn}
         url       = http://www.psc.edu/networking/projects/hpn-ssh/
@@ -165,8 +159,7 @@ AutoReqProv:  no
     %patch -p0 -P 2
 %endif
 %if "%{with_watchdog}" == "yes"
-    %{l_gzip} -d -c %{SOURCE openssh-%{V_watchdog}-watchdog.patch.tgz} | %{l_tar} xf -
-    %{l_patch} -p0 -b <openssh-%{V_watchdog}-watchdog.patch
+    %patch -p0 -P 3
 %endif
 %if "%{with_ldap}" == "yes"
     %patch -p0 -P 4
