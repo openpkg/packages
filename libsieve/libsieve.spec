@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      LGPL/MIT
-Version:      2.2.6
-Release:      20080101
+Version:      2.2.7
+Release:      20081116
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/libsieve/libsieve-%{version}.tar.gz
