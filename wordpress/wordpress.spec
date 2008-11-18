@@ -32,7 +32,7 @@
 %define       V_plugin_relativedate  1.31
 %define       V_plugin_ban           1.31
 %define       V_plugin_ela           0.10
-%define       V_plugin_stats         1.3.2
+%define       V_plugin_stats         1.3.4
 %define       V_plugin_peterantispam 3.1.0
 %define       V_plugin_hashcash      4.3
 
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20081116
+Release:      20081118
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
