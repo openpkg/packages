@@ -24,18 +24,18 @@
 #   package information
 Name:         lzip
 Summary:      LZMA Compression
-URL:          http://es.geocities.com/ant_diaz2001/lzip.html
+URL:          http://www.nongnu.org/lzip/lzip.html
 Vendor:       Antonia Diaz Diaz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.0
-Release:      20081015
+Version:      1.1
+Release:      20081118
 
 #   list of sources
-Source0:      http://es.geocities.com/ant_diaz2001/lzip-%{version}.tar.gz
+Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %track
     prog lzip = {
         version   = %{version}
-        url       = http://es.geocities.com/ant_diaz2001/lzip.html
-        regex     = lzip-(__VER__)\.tar\.gz
+        url       = http://download.savannah.gnu.org/releases/lzip/
+        regex     = lzip-(__VER__)\.tar\.bz2
     }
 
 %prep
