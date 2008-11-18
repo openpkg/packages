@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0.1
-%define       V_dist 2.0.1
+%define       V_opkg 2.0.2
+%define       V_dist 2.0.2
 
 #   package information
 Name:         varnish
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_opkg}
-Release:      20081018
+Release:      20081118
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/varnish/varnish-%{V_dist}.tar.gz
