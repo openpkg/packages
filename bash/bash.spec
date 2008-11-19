@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 3.2
 %define       V_base_comp 32
-%define       V_plvl_raw  39
-%define       V_plvl_pad  039
+%define       V_plvl_raw  48
+%define       V_plvl_pad  048
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20080502
+Release:      20081119
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -83,6 +83,15 @@ Patch36:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 Patch37:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-037
 Patch38:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-038
 Patch39:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-039
+Patch40:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-040
+Patch41:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-041
+Patch42:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-042
+Patch43:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-043
+Patch44:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-044
+Patch45:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-045
+Patch46:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-046
+Patch47:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-047
+Patch48:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-048
 
 #   build information
 Prefix:       %{l_prefix}
@@ -154,6 +163,15 @@ AutoReqProv:  no
     %patch -p0 -P 37
     %patch -p0 -P 38
     %patch -p0 -P 39
+    %patch -p0 -P 40
+    %patch -p0 -P 41
+    %patch -p0 -P 42
+    %patch -p0 -P 43
+    %patch -p0 -P 44
+    %patch -p0 -P 45
+    %patch -p0 -P 46
+    %patch -p0 -P 47
+    %patch -p0 -P 48
     %patch -p0 -P 0
     sleep 1
     touch y.tab.[ch]
