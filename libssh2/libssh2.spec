@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20081025
+Release:      20081120
 
 #   package options
 %option       with_perl  no
@@ -94,7 +94,7 @@ AutoReqProv:  no
     ) || exit $?
     ( cd libssh-%{V_libssh}
       CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
+      CFLAGS="%{l_cflags -O} %{l_cppflags}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
