@@ -19,3 +19,26 @@ Index: SVN-Notify-2.78/lib/SVN/Notify.pm
          'C:\\program files\\subversion\\bin',
          $Config::Config{installbin},
          $Config::Config{installscript},
+Index: SVN-Notify-2.78/lib/SVN/Notify/HTML.pm
+--- SVN-Notify-2.78/lib/SVN/Notify/HTML.pm.orig	2008-09-24 06:41:21 +0200
++++ SVN-Notify-2.78/lib/SVN/Notify/HTML.pm	2008-11-20 18:39:02 +0100
+@@ -586,7 +586,7 @@
+ 
+ sub _css {
+     return [
+-        q(#msg dl.meta { border: 1px #006 solid; background: #369; ),
++        q(#msg dl.meta { border: 1px #003 solid; background: #669; ),
+             qq(padding: 6px; color: #fff; }\n),
+         qq(#msg dl.meta dt { float: left; width: 6em; font-weight: bold; }\n),
+         qq(#msg dt:after { content:':';}\n),
+@@ -621,8 +621,8 @@
+         qq(#logmsg table thead th { text-align: center; border-bottom: 1px solid #fa0; }\n),
+         qq(#logmsg table th.Corner { text-align: left; }\n),
+         qq(#logmsg hr { border: none 0; border-top: 2px dashed #fa0; height: 1px; }\n),
+-        q(#header, #footer { color: #fff; background: #636; ),
+-        qq(border: 1px #300 solid; padding: 6px; }\n),
++        q(#header, #footer { color: #fff; background: #669; ),
++        qq(border: 1px #003 solid; padding: 6px; }\n),
+         qq(#patch { width: 100%; }\n),
+     ];
+ }
