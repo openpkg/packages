@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL/LGPL
-Version:      0.7.0
-Release:      20081018
+Version:      0.7.1
+Release:      20081122
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/qore/qore-%{version}.tar.gz
