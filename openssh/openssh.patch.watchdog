@@ -450,7 +450,7 @@ Index: sshd_config.5
 +.Cm sshd
 +terminates the session by killing the child process(es).  Only input
 +packets from the client reset the watchdog timer; this makes it possible
-+to terminate a session even if the serever continues sending some data
++to terminate a session even if the server continues sending some data
 +to the client.
 +When used in combination with
 +.Cm ClientAliveInterval
