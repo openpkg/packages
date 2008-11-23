@@ -31,17 +31,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
-Version:      2.0
-Release:      20080704
+Version:      2.0.1
+Release:      20081123
 
 #   list of sources
 Source0:      http://kin.klever.net/dist/libopkele-%{version}.tar.bz2
-Patch0:       libopkele.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, make, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, make
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  openssl, curl, sqlite, expat, tidy, pcre, zlib
 PreReq:       openssl, curl, sqlite, expat, tidy, pcre, zlib
@@ -62,11 +61,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    aclocal  >/dev/null 2>&1 || true
-    autoconf >/dev/null 2>&1 || true
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
