@@ -4,7 +4,8 @@
 
   o Font:      Liberation
     Homepage:  https://www.redhat.com/promo/fonts/
-    Publisher: Red Hat
+               https://fedorahosted.org/liberation-fonts/
+    Publisher: Steve Matteson, Red Hat
     Author:    Ascender
 
   o Font:      Vera
