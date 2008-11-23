@@ -1,0 +1,167 @@
+
+/*  Times  */
+@font-face {
+    font-family: serif;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Times.ttf");
+}
+@font-face {
+    font-family: serif;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Timesbd.ttf");
+}
+@font-face {
+    font-family: serif;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Timesi.ttf");
+}
+@font-face {
+    font-family: serif;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Timesbi.ttf");
+}
+
+/*  Arial  */
+@font-face {
+    font-family: sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Arial.ttf");
+}
+@font-face {
+    font-family: sans-serif;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Arialbd.ttf");
+}
+@font-face {
+    font-family: sans-serif;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Ariali.ttf");
+}
+@font-face {
+    font-family: sans-serif;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Arialbi.ttf");
+}
+
+/*  Courier  */
+@font-face {
+    font-family: monospace;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/cour.ttf");
+}
+@font-face {
+    font-family: monospace;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/courbd.ttf");
+}
+@font-face {
+    font-family: monospace;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/couri.ttf");
+}
+@font-face {
+    font-family: monospace;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/courbi.ttf");
+}
+
+/*  Comic Sans  */
+@font-face {
+    font-family: cursive;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/Comic.ttf")
+}
+@font-face {
+    font-family: cursive;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/CoreFonts/ComicBd.ttf")
+}
+
+/*  DejaVu  */
+@font-face {
+    font-family: DejaVu Serif;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSerif.ttf");
+}
+@font-face {
+    font-family: DejaVu Serif;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSerif-Bold.ttf");
+}
+@font-face {
+    font-family: DejaVu Serif;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSerif-Italic.ttf");
+}
+@font-face {
+    font-family: DejaVu Serif;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSerif-BoldItalic.ttf");
+}
+@font-face {
+    font-family: DejaVu Sans;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSans.ttf");
+}
+@font-face {
+    font-family: DejaVu Sans;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSans-Bold.ttf");
+}
+@font-face {
+    font-family: DejaVu Sans;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSans-Oblique.ttf");
+}
+@font-face {
+    font-family: DejaVu Sans;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSans-BoldOblique.ttf");
+}
+@font-face {
+    font-family: DejaVu Mono;
+    font-style: normal;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono.ttf");
+}
+@font-face {
+    font-family: DejaVu Mono;
+    font-style: normal;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-Bold.ttf");
+}
+@font-face {
+    font-family: DejaVu Mono;
+    font-style: italic;
+    font-weight: normal;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-Oblique.ttf");
+}
+@font-face {
+    font-family: DejaVu Mono;
+    font-style: italic;
+    font-weight: bold;
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-BoldOblique.ttf");
+}
+
