@@ -39,7 +39,7 @@ Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.
 Source1:      http://www.princexml.com/download/prince-%{version}-linux.tar.gz
 Source2:      http://www.princexml.com/download/prince-%{version}-sol10x86.tar.gz
 Source3:      prince.sh
-Source4:      fonts.css
+Source4:      prince.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -109,9 +109,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/prince/
 
     #   extend fonts.css for finding standard fonts
-    sed %{l_value -s -a} \
-        <%{SOURCE fonts.css} \
-        >>$RPM_BUILD_ROOT%{l_prefix}/lib/prince/style/fonts.css
+    for name in `grep "^<file" %{SOURCE prince.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE prince.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/lib/prince/style/$name
+    done
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
