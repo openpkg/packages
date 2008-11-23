@@ -144,24 +144,24 @@
     font-family: DejaVu Mono;
     font-style: normal;
     font-weight: normal;
-    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono.ttf");
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSansMono.ttf");
 }
 @font-face {
     font-family: DejaVu Mono;
     font-style: normal;
     font-weight: bold;
-    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-Bold.ttf");
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSansMono-Bold.ttf");
 }
 @font-face {
     font-family: DejaVu Mono;
     font-style: italic;
     font-weight: normal;
-    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-Oblique.ttf");
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSansMono-Oblique.ttf");
 }
 @font-face {
     font-family: DejaVu Mono;
     font-style: italic;
     font-weight: bold;
-    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuMono-BoldOblique.ttf");
+    src: url("@l_prefix@/share/fonts-free/DejaVu/DejaVuSansMono-BoldOblique.ttf");
 }
 
