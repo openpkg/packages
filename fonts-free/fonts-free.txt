@@ -2,6 +2,14 @@
   Freely Available High-Quality TTF/OTF Fonts
   ===========================================
 
+  Tip: For a full font family (serif, sans-serif, monospaced) use
+  either Liberation, Vera/DejaVu or Droid. Liberation is perfect as
+  a Times/Arial/Courier replacement, Vera or DejaVu is perfect for a
+  full-featured optical font family (even provides condensed versions)
+  and Droid is perfect as a full-featured optical font family for low
+  resolution devices. Gentium on the other hand is a perfect serif font
+  family.
+
   o Font:      Liberation
     Homepage:  https://www.redhat.com/promo/fonts/
                https://fedorahosted.org/liberation-fonts/
