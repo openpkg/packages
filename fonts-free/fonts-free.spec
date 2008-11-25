@@ -54,7 +54,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20081123
+Release:      20081125
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-%{V_liberation}.tar.gz
@@ -99,7 +99,7 @@ AutoReqProv:  no
 %track
     prog fonts-free:liberation = {
         version   = %{V_liberation}
-        url       = https://fedorahosted.org/releases/l/i/liberation-fonts/
+        url       = http://fedorahosted.org/releases/l/i/liberation-fonts/
         regex     = liberation-fonts-(__VER__)\.tar\.gz
     }
     prog fonts-free:vera = {
