@@ -102,3 +102,21 @@ Index: cego/src/CegoTableManager.cc
  				+ Chain(">")); 
  
  	    }
+Index: cego/src/CegoFieldValue.cc
+--- cego/src/CegoFieldValue.cc.orig	2008-09-30 09:46:44 +0200
++++ cego/src/CegoFieldValue.cc	2008-11-25 21:22:25 +0100
+@@ -1555,12 +1555,12 @@
+     case BIGINT_TYPE:
+     case DECIMAL_TYPE:
+     {
+-	s = CEGO_TYPE_MAP[_type] + Chain("(") + Chain(_len) + Chain(")");
++	s = CEGO_TYPE_MAP[_type].c_str() + Chain("(") + Chain(_len) + Chain(")");
+ 	break;
+     }
+     default:
+     {
+-	s = CEGO_TYPE_MAP[_type];
++	s = CEGO_TYPE_MAP[_type].c_str();
+ 	break;
+     }
+     }
