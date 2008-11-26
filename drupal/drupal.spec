@@ -193,7 +193,7 @@
 %define       V_module_xstandard           6.x-1.0-beta2
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
-%define       V_module_yui_editor          6.x-2.32
+%define       V_module_yui_editor          6.x-2.33
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081122
+Release:      20081126
 
 #   package options
 %option       with_mysql   yes
