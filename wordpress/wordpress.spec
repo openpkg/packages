@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress            2.6.5
-%define       V_plugin_akismet       2.2.1
+%define       V_plugin_akismet       2.2.2
 %define       V_plugin_dbmanager     2.31
 %define       V_plugin_pagenavi      2.31
 %define       V_plugin_polls         2.31
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20081126
+Release:      20081127
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -55,7 +55,7 @@ Source1:      wordpress-apache.conf
 Source2:      wordpress-setup.sh
 Source3:      wordpress-cron.sh
 Source4:      rc.wordpress
-Source10:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/akismet/akismet-%{V_plugin_akismet}.zip
+Source10:     http://downloads.wordpress.org/plugin/akismet.%{V_plugin_akismet}.zip
 Source11:     http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
 Source12:     http://downloads.wordpress.org/plugin/wp-pagenavi.%{V_plugin_pagenavi}.zip
 Source13:     http://downloads.wordpress.org/plugin/wp-polls.%{V_plugin_polls}.zip
