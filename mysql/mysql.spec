@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_major   5.0
-%define       V_minor   67
+%define       V_major   5.1
+%define       V_minor   30
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.0.8
+%define       V_jdbc    5.1.7
 
 #   package information
 Name:         mysql
@@ -39,21 +39,27 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080809
+Release:      20081128
 
 #   package options
 %option       with_server      yes
-%option       with_bdb         yes
 %option       with_innobase    yes
 %option       with_archive     no
 %option       with_blackhole   no
 %option       with_federated   no
 %option       with_ndbcluster  no
+%option       with_partition   no
 %option       with_ssl         no
 %option       with_embedded    no
 %option       with_charset     utf8
 %option       with_collation   utf8_unicode_ci
 %option       with_jdbc        no
+
+#   fixing implicit inter-plugin dependencies and correlations
+%if "%{with_ndbcluster}" == "yes"
+%undefine     with_partition
+%define       with_partition   yes
+%endif
 
 #   list of sources
 Source0:      http://ftp.gwdg.de/pub/misc/mysql/Downloads/MySQL-%{V_major}/mysql-%{V_mysql}.tar.gz
@@ -80,6 +86,7 @@ PreReq:       java, JAVA-JDK, ant
 %endif
 AutoReq:      no
 AutoReqProv:  no
+Provides:     mysql = %{version}-%{release}
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
@@ -127,7 +134,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses}" \
-    LDFLAGS="-L`pwd`/bdb/build_unix -L`pwd`/libmysql %{l_ldflags}" \
+    LDFLAGS="-L`pwd`/libmysql %{l_ldflags}" \
+    LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mysql \
@@ -141,43 +149,44 @@ AutoReqProv:  no
         --without-server \
 %else
         --with-server \
-        --with-csv-storage-engine \
-%if "%{with_bdb}" == "yes"
-        --with-berkeley-db \
-%else
-        --without-berkeley-db \
-%endif
+        --with-plugin-csv \
+        --with-plugin-heap \
+        --with-plugin-myisam \
+        --with-plugin-myisammrg \
 %if "%{with_innobase}" == "yes"
-        --with-innodb \
+        --with-plugin-innobase \
 %else
-        --without-innodb \
+        --without-plugin-innobase \
 %endif
 %if "%{with_archive}" == "yes"
-        --with-archive-storage-engine \
+        --with-plugin-archive \
 %else
-        --without-archive-storage-engine \
+        --without-plugin-archive \
 %endif
 %if "%{with_blackhole}" == "yes"
-        --with-blackhole-storage-engine \
+        --with-plugin-blackhole \
 %else
-        --without-blackhole-storage-engine \
+        --without-plugin-blackhole \
 %endif
 %if "%{with_federated}" == "yes"
-        --with-federated-storage-engine \
+        --with-plugin-federated \
 %else
-        --without-federated-storage-engine \
+        --without-plugin-federated \
 %endif
 %if "%{with_ndbcluster}" == "yes"
-        --with-ndbcluster \
-        --with-ndb-shm \
+        --with-plugin-ndbcluster \
 %else
-        --without-ndbcluster \
+        --without-plugin-ndbcluster \
+%endif
+%if "%{with_partition}" == "yes"
+        --with-plugin-partition \
+%else
+        --without-plugin-partition \
 %endif
 %endif
+        --with-zlib-dir=%{l_prefix} \
 %if "%{with_ssl}" == "yes"
-        --with-openssl \
-        --with-openssl-includes=%{l_prefix}/include \
-        --with-openssl-libs=%{l_prefix}/lib \
+        --with-ssl=%{l_prefix} \
 %endif
 %if "%{with_embedded}" == "yes"
         --with-embedded-server \
@@ -239,11 +248,6 @@ AutoReqProv:  no
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/mysql
     sed <%{SOURCE my.cnf} >my.cnf \
-%if "%{with_bdb}" == "yes"
-        -e '/<\/\{0,1\}with_bdb>/d' \
-%else
-        -e '/<with_bdb>/,/<\/with_bdb>/d' \
-%endif
 %if "%{with_innobase}" == "yes"
         -e '/<\/\{0,1\}with_innobase>/d'
 %else
