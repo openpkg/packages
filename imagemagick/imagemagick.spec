@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081126
+Release:      20081128
 
 #   package options
 %option       with_perl   no
@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep, sed
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
-PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, lcms, libxml, libiconv
+BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, libxml, libiconv
+PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, libxml, libiconv
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -91,18 +91,14 @@ AutoReqProv:  no
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
         -e 's/\(-lxml2\)/\1 -liconv/' \
         configure
+%if "%{with_x11}" == "yes"
     %{l_shtool} subst \
-        -e 's;^\(foreach $delegate (.* \)jp2 \(.*\)$;\1\2;' \
-        PerlMagick/Makefile.PL
-    %{l_shtool} subst \
-        -e 's;\(-L@MAGICKLIBDIR@\);-L../magick/.libs \1;g' \
+        -e "s;\\(-lMagickWand\\);\\1 -L`%{l_rc} --query x11_libdir` -lX11 -lXext;" \
         PerlMagick/Makefile.PL.in
+%endif
     %{l_shtool} subst \
-        -e 's; && !defined(HAVE_STRLCPY_PROTOTYPE);;g' \
-        -e 's; && !defined(HAVE_VSNPRINTF_PROTOTYPE);;g' \
-        -e 's;^#if \(defined(HAVE_STRLCPY)\);#if !\1;g' \
-        -e 's;^#if \(defined(HAVE_VSNPRINTF)\);#if !\1;g' \
-        magick/studio.h
+        -e "s;\\(-lMagickWand\\);\\1 `pkg-config fontconfig --libs`;" \
+        PerlMagick/Makefile.PL.in
 
 %build
     cppflags=""
