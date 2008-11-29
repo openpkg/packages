@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.6.6
+%define       V_sqlite   3.6.6.2
 %define       V_odbc     0.79
 %define       V_jdbc     20081006
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20081121
+Release:      20081129
 
 #   package options
 %option       with_debug           no
@@ -90,7 +90,7 @@ AutoReqProv:  no
     prog sqlite = {
         version   = %{V_sqlite}
         url       = http://www.sqlite.org/download.html
-        regex     = sqlite-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = sqlite-(\d+\.\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
     prog sqlite:odbc = {
         version   = %{V_odbc}
