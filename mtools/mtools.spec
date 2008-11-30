@@ -22,8 +22,7 @@
 ##
 
 #   package version
-%define       V_base  3.9.11
-%define       V_patch 20071226
+%define       V_base  4.0.0
 
 #   package information
 Name:         mtools
@@ -36,7 +35,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20080101
+Release:      20081130
 
 #   list of sources
 Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz
@@ -47,6 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, make, gcc
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  libiconv
+PreReq:       libiconv
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,21 +63,24 @@ AutoReqProv:  no
         url       = http://mtools.linux.lu/download.html
         regex     = mtools-(__VER__)\.tar\.gz
     }
-    prog mtools:patch = {
-        version   = %{V_patch}
-        url       = http://mtools.linux.lu/download.html
-        regex     = mtools-%{V_base}-(__VER__)\.diff\.gz
-    }
 
 %prep
     %setup -q
     %patch -p0
 
 %build
+    ( echo "ac_cv_header_wchar_h=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-liconv" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/mtools \
         --without-x
     %{l_make} %{l_mflags -O}
@@ -86,7 +90,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         MAKEINFO=%{l_prefix}/bin/makeinfo \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
+        infodir=$RPM_BUILD_ROOT%{l_prefix}/info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
