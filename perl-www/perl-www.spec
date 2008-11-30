@@ -71,7 +71,7 @@
 %define       V_www_mechanize_shell                   0.48
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.44
-%define       V_www_search                            2.506
+%define       V_www_search                            2.507
 %define       V_www_search_google                     0.23
 %define       V_www_search_yahoo                      2.413
 %define       V_www_search_lycos                      2.221
@@ -84,8 +84,8 @@
 %define       V_http_response_encoding                0.05
 %define       V_wddx                                  1.02
 %define       V_embperl                               2.3.0
-%define       V_net_openid_consumer                   1.02
-%define       V_net_openid_server                     1.01
+%define       V_net_openid_consumer                   1.03
+%define       V_net_openid_server                     1.02
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.24
 
