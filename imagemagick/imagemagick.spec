@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 6.4.6
-%define       V_minor 3
+%define       V_minor 6
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081128
+Release:      20081130
 
 #   package options
 %option       with_perl   no
@@ -85,7 +85,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n ImageMagick-%{V_major}
+    %setup -q -n ImageMagick-%{V_dist}
     %patch -p0
     %{l_shtool} subst \
         -e 's/^\(MagickLibSubdir="\)[^"]*\("\)/\1imagemagick\2/' \
