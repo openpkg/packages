@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.0.5
-Release:      20080516
+Version:      3.1.0
+Release:      20081130
 
 #   list of sources
 Source0:      http://www.cleancode.org/downloads/email/email-%{version}.tar.gz
