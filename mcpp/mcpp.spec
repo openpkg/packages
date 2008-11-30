@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT-style
-Version:      2.7.1
-Release:      20080519
+Version:      2.7.2
+Release:      20081130
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcpp/mcpp-%{version}.tar.gz
