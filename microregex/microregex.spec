@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      MIT-style
-Version:      1.0b4
-Release:      20081110
+Version:      1.0b5
+Release:      20081202
 
 #   list of sources
 Source0:      http://www.kite-language.org/files/microregex-%{version}.tar.gz
