@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.1.3
-Release:      20080101
+Version:      1.2.0
+Release:      20081202
 
 #   package options
 %option       with_asm  no
@@ -64,12 +64,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n xvidcore-%{version}
-
-    #   fix broken string in release 1.1.1
-    %{l_shtool} subst \
-        -e 's/\(info->build = "xvid-1.1.1\);/\1";/' \
-        src/xvid.c
+    %setup -q -n xvidcore
 
 %build
     ( cd build/generic
