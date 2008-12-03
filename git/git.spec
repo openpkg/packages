@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20081110
+Release:      20081203
 
 #   package options
 %option       with_cogito  no
@@ -57,6 +57,7 @@ Source2:      http://homepage.ntlworld.com/cmarinas/stgit/stgit-%{V_stgit}.tar.g
 Source3:      http://www.kernel.org/pub/linux/kernel/people/jsipek/guilt/guilt-%{V_guilt}.tar.gz
 Source4:      http://jonas.nitro.dk/tig/releases/tig-%{V_tig}.tar.gz
 Source5:      http://switch.dl.sourceforge.net/gcutils/gcutils-v%{V_gcutils}.tar.gz
+Source6:      rc.git
 Patch0:       git.patch
 
 #   build information
@@ -283,15 +284,27 @@ AutoReqProv:  no
     ) || exit $?
 %endif
 
+    #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.git} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+
+    #   create additional directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/git/run \
+        $RPM_BUILD_ROOT%{l_prefix}/var/git/db
 
     #   determine installation files
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} `cat perl-openpkg-files` \
-        '%config %{l_prefix}/etc/git/*'
+        '%config %{l_prefix}/etc/git/*' \
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/git/*'
 
 %files -f files
 
