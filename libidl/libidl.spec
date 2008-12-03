@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.8
-%define       V_minor 11
+%define       V_minor 12
 
 #   package information
 Name:         libidl
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        RPC
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080819
+Release:      20081203
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libIDL/%{V_major}/libIDL-%{version}.tar.gz
