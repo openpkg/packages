@@ -110,7 +110,7 @@ Provides:     python = %{version}-%{release}
     prog python26 = {
         version   = %{version}
         url       = http://www.python.org/download/
-        regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
+        regex     = Python-(2(\.\d+)+)\.tar\.bz2
     }
 
 %prep
