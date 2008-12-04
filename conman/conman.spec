@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog conman = {
         version   = %{version}
         url       = http://download.gna.org/conman/
-        regex     = (\d+\.\d+\.\d+(\.d\d+)?)/
+        regex     = >(\d+\.\d+\.\d+(\.d\d+)?)/
     }
 
 %prep
