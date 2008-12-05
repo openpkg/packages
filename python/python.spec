@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.0
-Release:      20081204
+Release:      20081205
 
 #   package options
 %option       with_readline      no
@@ -141,8 +141,8 @@ AutoReqProv:  no
     ) >>Modules/Setup.local
 %endif
 %if "%{with_dbm}" == "yes"
-    ( echo "dbm  dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
-      echo "gdbm gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
+    ( echo "_dbm  _dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
+      echo "_gdbm _gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
     ) >>Modules/Setup.local
 %endif
 %if "%{with_curses}" == "yes"
