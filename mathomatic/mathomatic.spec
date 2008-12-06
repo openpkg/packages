@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      Open Source
-Version:      14.2.4
-Release:      20081130
+Version:      14.2.5
+Release:      20081206
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
@@ -68,7 +68,7 @@ AutoReqProv:  no
         CC="%{l_cc}" \
         CFLAGS='%{l_cflags -O} %{l_cppflags} -DUNIX -DREADLINE -DVERSION=\"%{version}\"' \
         LDFLAGS="%{l_ldflags}" \
-        LIBS="-lreadline -lncurses -lm"
+        LDLIBS="-lreadline -lncurses -lm"
 
 %install
     rm -rf $RPM_BUILD_ROOT
