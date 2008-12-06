@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      2.0.5
-Release:      20080801
+Version:      2.1.3
+Release:      20081206
 
 #   package options
 %option       with_mysql     no
@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, libtool
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  perl, openssl, gdbm
-PreReq:       perl, openssl, gdbm
+BuildPreReq:  perl, openssl, gdbm, readline
+PreReq:       perl, openssl, gdbm, readline
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib
 PreReq:       mysql, zlib
@@ -104,7 +104,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %if "%{with_openldap}" == "yes"
-    LIBS="-llber -lssl -lcrypto" \
+    LIBS="-llber -lssl -lcrypto -lreadline" \
 %endif
     ./configure \
         --prefix=%{l_prefix} \
