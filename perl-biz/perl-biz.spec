@@ -25,7 +25,7 @@
 %define       V_perl                                     5.10.0
 %define       V_business_hours                           0.09
 %define       V_business_isbn                            2.04
-%define       V_business_isbn_data                       20081020
+%define       V_business_isbn_data                       20081208
 %define       V_business_iban                            0.06
 %define       V_business_creditcard                      0.30
 %define       V_business_creditcard_object               1.00
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081129
+Release:      20081206
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Business/Business-Hours-%{V_business_hours}.tar.gz
