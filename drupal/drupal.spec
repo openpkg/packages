@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.1
+%define       V_module_dashplayer          6.x-1.2
 %define       V_module_devel               6.x-1.12
 %define       V_module_dhtml_menu          6.x-3.2
 %define       V_module_diff                6.x-2.0
@@ -71,7 +71,7 @@
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.3-rc4
 %define       V_module_feature             6.x-1.x-dev
-%define       V_module_feedapi             6.x-1.4
+%define       V_module_feedapi             6.x-1.5
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha2
 %define       V_module_fivestar            6.x-1.13
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             123
+%define       V_aux_dashplayer             124
 
 #   package information
 Name:         drupal
