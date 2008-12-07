@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-11-24 13:43:29 +0100
-+++ configure	2007-01-14 21:11:53 +0100
-@@ -46112,7 +46112,7 @@
+--- configure.orig	2008-12-06 16:13:00 +0100
++++ configure	2008-12-07 19:05:46 +0100
+@@ -36843,7 +36843,7 @@
  
     for path in /usr/local/pgsql/lib /usr/pgsql/lib
     do
@@ -10,10 +10,10 @@ Index: configure
        cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -46169,7 +46169,7 @@
-   ac_status=$?
-   echo "$as_me:$LINENO: \$? = $ac_status" >&5
-   (exit $ac_status); }; }; then
+@@ -36884,7 +36884,7 @@
+ 	 test ! -s conftest.err
+        } && test -s conftest$ac_exeext &&
+        $as_test_x conftest$ac_exeext; then
 -  ra_cv_lib_pq=" -L$path -lpq"
 +  ra_cv_lib_pq=" -L$path -lpq -lssl -lcrypto"
                          break
