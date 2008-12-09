@@ -24,7 +24,7 @@
 #   package information
 Name:         fribidi
 Summary:      Unicode BiDi Algorithm
-URL:          http://fribidi.org/wiki/
+URL:          http://fribidi.org/
 Vendor:       Dov Grobgeld
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Charset
 License:      LGPL
 Version:      0.19.1
-Release:      20080116
+Release:      20081209
 
 #   list of sources
 Source0:      http://fribidi.org/download/fribidi-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog fribidi = {
         version   = %{version}
-        url       = http://fribidi.org/wiki/
+        url       = http://fribidi.org/
         regex     = fribidi-(__VER__)\.tar\.gz
     }
 
