@@ -138,7 +138,7 @@
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.0
-%define       V_module_popups              6.x-1.0-beta3
+%define       V_module_popups              6.x-1.1
 %define       V_module_porterstemmer       6.x-1.0
 %define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.4
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081206
+Release:      20081209
 
 #   package options
 %option       with_mysql   yes
