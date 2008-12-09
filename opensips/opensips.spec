@@ -22,7 +22,7 @@
 ##
 
 #   package options
-%define       V_opensips  1.4.2
+%define       V_opensips  1.4.3
 %define       V_rtpproxy  1.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_opensips}
-Release:      20080926
+Release:      20081209
 
 #   package options
 %option       with_fsl  yes
@@ -172,6 +172,8 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/opensips/opensipsctlrc;%{l_prefix}/etc/opensips/opensipsctlrc;g' \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/opensipsctl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/opensips
     %{l_shtool} install -c -m 644 \
         -e 's;^# \(PID_FILE\)=.*;\1=%{l_prefix}/var/opensips/opensips.pid;' \
         -e 's;^# \(OSIPS_FIFO\)=.*;\1=%{l_prefix}/var/opensips/opensips.fifo;' \
