@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.3.1
-%define       V_dist 1.3.1
+%define       V_opkg 1.3.2
+%define       V_dist 1.3.2
 
 #   package information
 Name:         punbb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081126
+Release:      20081209
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
