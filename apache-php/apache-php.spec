@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_php                     5.2.7
+%define       V_php                     5.2.8
 %define       V_php_suhosin_p           5.2.7-0.9.6.3
 %define       V_php_suhosin_e           0.9.27
 %define       V_php_kolab               5.2.6
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20081204
+Release:      20081209
 
 #   package options
 %option       with_suhosin              no
