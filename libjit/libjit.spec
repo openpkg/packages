@@ -30,13 +30,12 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
-License:      GPL
-Version:      0.1.0
-Release:      20080101
+License:      LGPL
+Version:      0.1.2
+Release:      20081210
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/dotgnu/pnet/libjit-%{version}.tar.gz
-Patch0:       libjit.patch
+Source0:      ftp://ftp.gnu.org/gnu/dotgnu/libjit/libjit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,13 +58,12 @@ AutoReqProv:  no
 %track
     prog libjit = {
         version   = %{version}
-        url       = ftp://ftp.gnu.org/gnu/dotgnu/pnet/
+        url       = ftp://ftp.gnu.org/gnu/dotgnu/libjit/
         regex     = libjit-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     ( echo "ac_cv_header_tgmath_h=no"
