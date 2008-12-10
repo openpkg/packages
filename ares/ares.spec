@@ -24,18 +24,18 @@
 #   package information
 Name:         ares
 Summary:      Asynchronous DNS Resolver Library
-URL:          http://daniel.haxx.se/projects/c-ares/
+URL:          http://c-ares.haxx.se/
 Vendor:       Greg Hudson, Daniel Stenberg
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT
-Version:      1.5.3
-Release:      20080829
+Version:      1.6.0
+Release:      20081210
 
 #   list of sources
-Source0:      http://daniel.haxx.se/projects/c-ares/c-ares-%{version}.tar.gz
+Source0:      http://c-ares.haxx.se/c-ares-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog ares = {
         version   = %{version}
-        url       = http://daniel.haxx.se/projects/c-ares/
+        url       = http://c-ares.haxx.se/
         regex     = c-ares-(__VER__)\.tar\.gz
     }
 
