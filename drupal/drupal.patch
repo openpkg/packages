@@ -143,15 +143,6 @@ Index: includes/common.inc
    foreach ($headers as $header => $value) {
      $defaults[$header] = $header .': '. $value;
    }
-@@ -1805,7 +1832,7 @@
-   $last = '';
-   while ($path != $last) {
-     $last = $path;
--    $path = preg_replace('`(^|/)(?!../)([^/]+)/../`', '$1', $path);
-+    $path = preg_replace('`(^|/)(?!\.\./)([^/]+)/\.\./`', '$1', $path);
-   }
-   return 'url('. $path .')';
- }
 Index: modules/system/system.admin.inc
 --- modules/system/system.admin.inc.orig	2008-03-25 12:58:16 +0100
 +++ modules/system/system.admin.inc	2008-04-24 11:43:07 +0200
@@ -327,7 +318,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.34 2008/10/17 18:20:51 rse Exp $ */
++/* $Id: drupal.patch,v 1.35 2008/12/11 07:10:07 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
