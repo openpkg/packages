@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      3.0
-Release:      20081205
+Version:      2.6.1
+Release:      20081211
 
 #   package options
 %option       with_readline      no
@@ -109,7 +109,7 @@ AutoReqProv:  no
     prog python = {
         version   = %{version}
         url       = http://www.python.org/download/
-        regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
+        regex     = Python-(2(\.\d+)+)\.tar\.bz2
     }
 
 %prep
@@ -141,8 +141,8 @@ AutoReqProv:  no
     ) >>Modules/Setup.local
 %endif
 %if "%{with_dbm}" == "yes"
-    ( echo "_dbm  _dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
-      echo "_gdbm _gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
+    ( echo "dbm  dbmmodule.c  -DHAVE_NDBM_H %{l_cppflags} %{l_ldflags} -lndbm -lgdbm"
+      echo "gdbm gdbmmodule.c -DHAVE_GDBM_H %{l_cppflags} %{l_ldflags} -lgdbm"
     ) >>Modules/Setup.local
 %endif
 %if "%{with_curses}" == "yes"
