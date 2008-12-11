@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.1
-Release:      20081118
+Version:      1.2
+Release:      20081211
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.bz2
+Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog lzip = {
         version   = %{version}
         url       = http://download.savannah.gnu.org/releases/lzip/
-        regex     = lzip-(__VER__)\.tar\.bz2
+        regex     = lzip-(__VER__)\.tar\.gz
     }
 
 %prep
