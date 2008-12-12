@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20081209
+Release:      20081212
 
 #   package options
 %option       with_suhosin              no
@@ -89,6 +89,7 @@ Release:      20081209
 %option       with_xml                  no
 %option       with_xslt                 no
 %option       with_zlib                 no
+%option       with_zip                  no
 %option       with_pecl_memcache        no
 
 #   fixing implicit extension dependencies and correlations
@@ -110,7 +111,7 @@ Release:      20081209
 %undefine     with_imap
 %define       with_imap          yes
 %endif
-%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_pecl_memcache}" == "yes"
+%if "%{with_mysql}" == "yes" || "%{with_gd}" == "yes" || "%{with_dom}" == "yes" || "%{with_zip}" == "yes" || "%{with_pecl_memcache}" == "yes"
 %undefine     with_zlib
 %define       with_zlib          yes
 %endif
@@ -565,6 +566,9 @@ AutoReqProv:  no
         --with-tidy=%{l_prefix} \
 %else
         --without-tidy \
+%endif
+%if "%{with_zip}" == "yes"
+        --enable-zip \
 %endif
 %if "%{with_pecl_memcache}" == "yes"
         --enable-memcache \
