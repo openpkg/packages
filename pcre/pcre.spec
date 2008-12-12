@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        RegExp
-License:      LGPL
+License:      BSD
 Version:      7.8
-Release:      20080906
+Release:      20081212
 
 #   package options
 %option       with_utf8  yes
