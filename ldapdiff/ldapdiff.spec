@@ -24,18 +24,18 @@
 #   package information
 Name:         ldapdiff
 Summary:      LDAP LDIF/Server Difference Tool
-URL:          http://webtomware.rhoen.de/
+URL:          https://launchpad.net/ldapdiff
 Vendor:       Thomas Reith
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        LDAP
 License:      GPL
-Version:      1.3.2
-Release:      20081015
+Version:      1.4.1
+Release:      20081213
 
 #   list of sources
-Source0:      http://webtomware.rhoen.de/ldapdiff-%{version}.tar.gz
+Source0:      http://launchpad.net/ldapdiff/trunk/%{version}/+download/ldapdiff-%{version}_src.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,8 +55,8 @@ AutoReqProv:  no
 %track
     prog ldapdiff = {
         version   = %{version}
-        url       = http://webtomware.rhoen.de/
-        regex     = ldapdiff-(__VER__)\.(tgz|tar\.gz)
+        url       = https://launchpad.net/ldapdiff/+download
+        regex     = ldapdiff-(__VER__)_src\.(tgz|tar\.gz)
     }
 
 %prep
