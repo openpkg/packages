@@ -49,7 +49,7 @@
 %define       V_filehandle_unget    0.1622
 %define       V_spiffy              0.30
 %define       V_io                  1.2301
-%define       V_io_all              0.38
+%define       V_io_all              0.39
 %define       V_io_multiplex        1.10
 %define       V_io_interface        1.05
 %define       V_io_util             1.5
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081115
+Release:      20081213
 
 #   package options
 %option       with_pam   no
