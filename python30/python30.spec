@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      3.0
-Release:      20081211
+Release:      20081213
 
 #   package options
 %option       with_readline      no
@@ -107,7 +107,7 @@ Provides:     python = %{version}-%{release}
     need a programmable interface.
 
 %track
-    prog python = {
+    prog python30 = {
         version   = %{version}
         url       = http://www.python.org/download/
         regex     = Python-(\d+(\.\d+)+)\.tar\.bz2
