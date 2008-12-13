@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20081115
+Release:      20081213
 
 #   package options
 %option       with_cvs2svn  no
@@ -159,7 +159,7 @@ Provides:     subversion = %{version}-%{release}
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
     LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L`" \
-    LIBS="`pkg-config db --libs-only-l`" \
+    LIBS="`pkg-config db --libs-only-l` -lz" \
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
