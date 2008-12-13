@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_graphviz                     2.20.3
-%define       V_graphviz_perl_base           2.03
+%define       V_graphviz_perl_base           2.04
 %define       V_graphviz_perl_data_structure 0.17
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20081008
+Release:      20081213
 
 #   package options
 %option       with_x11   no
