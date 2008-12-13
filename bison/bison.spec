@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new      2.4
+%define       V_new      2.4.1
 %define       V_old      1.35
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20081103
+Release:      20081213
 
 #   package options
 %option       with_old   no
@@ -101,7 +101,6 @@ Conflicts:    yacc
     ( cd bison-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CONFIG_SHELL=/bin/sh \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
