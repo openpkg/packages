@@ -24,18 +24,18 @@
 #   package information
 Name:         zile
 Summary:      Tiny EMACS Editor Clone
-URL:          http://zile.sourceforge.net/
+URL:          http://www.gnu.org/software/zile/
 Vendor:       Sandro Sigala, Reuben Thomas
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.2.57
-Release:      20080405
+Version:      2.3.0
+Release:      20081213
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/zile/zile-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog zile = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/zile/
+        url       = ftp://ftp.gnu.org/gnu/zile/
         regex     = zile-(__VER__)\.tar\.gz
     }
 
