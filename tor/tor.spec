@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20081209
+Release:      20081213
 
 #   list of sources
 Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz

@@ -4,8 +4,6 @@
 
 #   ==== CLIENT CONFIGURATION ====
 
-User                 @l_rusr@
-Group                @l_rgrp@
 RunAsDaemon          1
 DataDirectory        @l_prefix@/var/tor/db
 PIDFile              @l_prefix@/var/tor/tor.pid
