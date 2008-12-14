@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_rubygem          0.9.4
+%define       V_rubygem          1.3.1
 %define       V_rubygem_area_id  126
-%define       V_rubygem_file_id  28174
+%define       V_rubygem_file_id  45905
 
 #   package information
 Name:         ruby-gems
 Summary:      Ruby Packaging Facility
-URL:          http://www.ruby-gems.org/
+URL:          http://www.rubygems.org/
 Vendor:       Paul Duncan
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_rubygem}
-Release:      20080101
+Release:      20081214
 
 #   list of sources
-Source0:      http://files.rubyforge.mmmultiworks.com/rubygems/rubygems-%{V_rubygem}.tgz
+Source0:      http://rubyforge.org/frs/download.php/%{V_rubygem_file_id}/rubygems-%{V_rubygem}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,20 +66,12 @@ AutoReqProv:  no
     %setup -q -n rubygems-%{version}
 
 %build
-    %{l_prefix}/bin/ruby setup.rb config --prefix=%{l_prefix}
-    %{l_prefix}/bin/ruby setup.rb setup
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/ruby/gems/1.8
-    %{l_shtool} subst \
-        -e "s;Gem.dir;\"${RPM_BUILD_ROOT}/\" + Gem.dir;" \
-        post-install.rb
-    %{l_prefix}/bin/ruby setup.rb install --prefix=$RPM_BUILD_ROOT
-    %{l_shtool} subst \
-        -e 's;#!/usr/bin/env ruby;#!%{l_prefix}/bin/ruby;' \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/*
+    %{l_prefix}/bin/ruby setup.rb install \
+        --destdir=$RPM_BUILD_ROOT%{l_prefix} \
+        --prefix=%{l_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
