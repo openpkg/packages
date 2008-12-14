@@ -1,0 +1,11 @@
+Index: Makefile
+--- Makefile.orig	2008-07-25 15:41:44 +0200
++++ Makefile	2008-12-14 19:25:10 +0100
+@@ -79,7 +79,6 @@
+ 		$(IDIRCMD) $(SHARED_INSTDIR)/doc/mico; \
+ 		$(IMANCMD) doc/doc.ps $(SHARED_INSTDIR)/doc/mico/manual.ps; \
+ 	fi
+-	$(LDCONFIG)
+ 
+ install-cd:
+ 	for i in $(INSTALLDIRS); do $(MAKE) -C $$i install-cd || exit 1; done

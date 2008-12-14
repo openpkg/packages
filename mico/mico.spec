@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        RPC
 License:      LGPL/GPL
-Version:      2.3.12
-Release:      20080101
+Version:      2.3.13
+Release:      20081214
 
 #   package options
 %option       with_ssl      no
@@ -43,7 +43,8 @@ Release:      20080101
 
 #   list of sources
 Source0:      http://www.mico.org/mico-%{version}.tar.gz
-Source2:      rc.mico
+Source1:      rc.mico
+Patch0:       mico.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -94,6 +95,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n mico
+    %patch -p0
 
 %build
     CC="%{l_cc}"
