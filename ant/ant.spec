@@ -24,6 +24,7 @@
 #   package version
 %define       V_ant   1.7.1
 %define       V_ivy   2.0.0-rc2
+%define       V_maven 2.0.9
 %define       V_junit 4.5
 
 #   package information
@@ -45,9 +46,10 @@ Release:      20081214
 #   list of sources
 Source0:      http://www.apache.org/dist/ant/binaries/apache-ant-%{V_ant}-bin.tar.bz2
 Source1:      http://www.apache.org/dist/ant/ivy/%{V_ivy}/apache-ivy-%{V_ivy}-bin-with-deps.tar.gz
-Source2:      http://switch.dl.sourceforge.net/junit/junit%{V_junit}.zip
-Source3:      ant.conf
-Source4:      rc.ant
+Source2:      http://www.apache.org/dist/maven/binaries/maven-ant-tasks-%{V_maven}.jar
+Source3:      http://switch.dl.sourceforge.net/junit/junit%{V_junit}.zip
+Source4:      ant.conf
+Source5:      rc.ant
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +69,11 @@ AutoReqProv:  no
         version   = %{V_ant}
         url       = http://www.apache.org/dist/ant/binaries/
         regex     = apache-ant-(__VER__)-bin\.tar\.bz2
+    }
+    prog ant:maven-ant-tasks = {
+        version   = %{V_maven}
+        url       = http://www.apache.org/dist/maven/binaries/
+        regex     = maven-ant-tasks-(__VER__)\.jar
     }
     prog ant:ivy = {
         version   = %{V_ivy}
@@ -108,7 +115,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         apache-ivy-*/ivy-%{V_ivy}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/ivy.jar
     ( cd apache-ivy-*/lib
-      for jar in commons-cli-*.jar commons-codec-*.jar commons-httpclient-*.jar commons-lang-*.jar \
+      for jar in commons-codec-*.jar commons-httpclient-*.jar \
                  commons-logging-*.jar commons-vfs-*.jar jsch-*.jar oro-*.jar; do
           newjar="ivy-`echo $jar | sed -e 's;-[0-9].*$;;'`.jar"
           %{l_shtool} install -c -m 644 \
@@ -128,11 +135,14 @@ AutoReqProv:  no
         junit*/junit-%{V_junit}.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/junit.jar
     %{l_shtool} install -c -m 644 \
         etc/*.xsl etc/checkstyle/*.xsl $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE maven-ant-tasks-%{V_maven}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/maven-ant-task.jar
 %if "%{with_docs}" == "yes"
     rm docs/LICENSE*
     mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
-    %{l_shtool} install -m 644 welcome.html \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/docs/
+    %{l_shtool} install -c -m 644 \
+        welcome.html $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/docs/
 %endif
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE ant.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/ant/
