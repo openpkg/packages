@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT-style
-Version:      1.2.6
-Release:      20080118
+Version:      1.3.0
+Release:      20081214
 
 #   list of sources
 Source0:      http://modruby.net/archive/mod_ruby-%{version}.tar.gz
