@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.5.2p1
-Release:      20080101
+Version:      2.6.0p2
+Release:      20081214
 
 #   package options
 %option       with_server      no
@@ -43,7 +43,7 @@ Release:      20080101
 %option       with_tape_dev    default
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
+Source0:      http://osdn.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
 Source1:      amanda.conf
 Source2:      amanda.disklist
 Source3:      xinetd.amanda
@@ -91,6 +91,11 @@ AutoReqProv:  no
         -e 's;\(ac_cv_prog_egrep=.*\)grep \-E\(.*\);\1egrep\2;g' \
         configure acinclude.m4 config/libtool.m4i
 
+    #   replace hard-coded chown=root
+    %{l_shtool} subst -s \
+        -e 's;chown=root;;g' \
+        client-src/Makefile.in
+
 %build
     #   configure package
     CC="%{l_cc}" \
@@ -101,11 +106,12 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/amanda \
-        --libexecdir=%{l_prefix}/libexec/amanda \
+        --libexecdir=%{l_prefix}/libexec \
         --libdir=%{l_prefix}/lib/amanda \
         --localstatedir=%{l_prefix}/var/amanda \
         --includedir=%{l_prefix}/include/amanda \
-        --disable-shared \
+        --enable-static \
+        --enable-shared \
         --with-user=%{l_musr} \
         --with-group=%{l_mgrp} \
         --with-configdir=%{l_prefix}/etc/amanda \
