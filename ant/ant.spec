@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog ant:ivy = {
         version   = %{V_ivy}
         url       = http://www.apache.org/dist/ant/ivy/
-        regex     = (\d+\.\d+(?:\.\d+)?-(?:beta\d+)?)
+        regex     = (\d+\.\d+(?:\.\d+)?-(?:(?:rc|beta)\d+)?)
     }
     prog ant:junit = {
         version   = %{V_junit}
