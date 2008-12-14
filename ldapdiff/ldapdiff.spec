@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        LDAP
 License:      GPL
 Version:      1.4.1
-Release:      20081213
+Release:      20081214
 
 #   list of sources
 Source0:      http://launchpad.net/ldapdiff/trunk/%{version}/+download/ldapdiff-%{version}_src.tgz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog ldapdiff = {
         version   = %{version}
-        url       = https://launchpad.net/ldapdiff/+download
+        url       = http://launchpad.net/ldapdiff/+download
         regex     = ldapdiff-(__VER__)_src\.(tgz|tar\.gz)
     }
 
