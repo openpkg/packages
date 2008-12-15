@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_real  2.20-01
-%define       V_here  2.20.01
+%define       V_real  2.20-03
+%define       V_here  2.20.03
 
 #   package information
 Name:         webalizer
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Logfile
 License:      GPL
 Version:      %{V_here}
-Release:      20080921
+Release:      20081215
 
 #   package options
 %option       with_dns       no
