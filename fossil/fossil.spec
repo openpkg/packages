@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_date  20081216
+%define       V_date  20081217
 %define       V_sha1  ba837fd294
 
 #   package information
