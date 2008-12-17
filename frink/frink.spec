@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Freely Usable
-Version:      20081129
-Release:      20081129
+Version:      20081212
+Release:      20081217
 
 #   package options
 %option       with_gcj  no
