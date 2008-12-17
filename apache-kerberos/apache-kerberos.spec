@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      5.3
-Release:      20080101
+Release:      20081217
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/modauthkerb/mod_auth_kerb-%{version}.tar.gz
