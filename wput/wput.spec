@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.6.1
-Release:      20080101
+Version:      0.6.2
+Release:      20081217
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wput/wput-%{version}.tgz
