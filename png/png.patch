@@ -30,7 +30,7 @@ Index: scripts/libpng.pc.in
 @@ -6,5 +6,6 @@
  Name: libpng
  Description: Loads and saves PNG files
- Version: 1.2.33
+ Version: 1.2.34
 -Libs: -L${libdir} -lpng12
 +Libs: -L${libdir} -lpng
 +Libs.private: -lz
