@@ -11,18 +11,3 @@ Index: config.h.in
  
  /* Name of package */
  #undef PACKAGE
-Index: runtime/debug.c
---- runtime/debug.c.orig	2008-11-18 12:32:46 +0100
-+++ runtime/debug.c	2008-11-18 20:14:45 +0100
-@@ -820,7 +820,11 @@
- 		}
- 
- 		// old, reenable TODO lenWriteBuf = snprintf(pszWriteBuf, sizeof(pszWriteBuf), "%s: ", pszThrdName);
-+#ifdef SYS_gettid
- 		lenWriteBuf = snprintf(pszWriteBuf, sizeof(pszWriteBuf), "{%ld}%s: ", (long) syscall(SYS_gettid), pszThrdName);
-+#else
-+		lenWriteBuf = snprintf(pszWriteBuf, sizeof(pszWriteBuf), "{%ld}%s: ", (long) 0, pszThrdName);
-+#endif
- 		if(stddbg != -1) write(stddbg, pszWriteBuf, lenWriteBuf);
- 		if(altdbg != -1) write(altdbg, pszWriteBuf, lenWriteBuf);
- 		/* print object name header if we have an object */
