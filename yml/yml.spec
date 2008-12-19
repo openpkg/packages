@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        XML
 License:      GPL
 Version:      1.6.2
-Release:      20081206
+Release:      20081219
 
 #   list of sources
 Source0:      http://fdik.org/yml/yml-%{version}.tar.bz2
+Patch0:       yml.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
+    %patch -p0
 
 %build
 
@@ -69,12 +71,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yml
-    %{l_shtool} install -c -m 755 \
-        -e 's;/var/www/www.fdik.org/yml;%{l_prefix}/lib/yml;g' \
-        -e 's;python;%{l_prefix}/bin/python;g' \
-        -e 's;xmlstarlet;%{l_prefix}/bin/xmlstarlet;g' \
-        -e 's;xsltproc;%{l_prefix}/bin/xsltproc;g' \
-        -e 's;mktemp;%{l_prefix}/bin/mktemp;g' \
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
         yml ysltproc $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         *.py *.yml *.ysl $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
