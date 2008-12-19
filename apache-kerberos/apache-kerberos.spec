@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      5.3
-Release:      20081217
+Version:      5.4
+Release:      20081219
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/modauthkerb/mod_auth_kerb-%{version}.tar.gz
