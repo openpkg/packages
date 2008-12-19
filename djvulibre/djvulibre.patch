@@ -1,0 +1,12 @@
+Index: libdjvu/atomic.cpp
+--- libdjvu/atomic.cpp.orig	2008-08-03 05:54:01 +0200
++++ libdjvu/atomic.cpp	2008-12-19 20:24:20 +0100
+@@ -280,7 +280,7 @@
+ // PART3 - THE IMPLEMENTATION
+ */
+ 
+-#if HAVE_SYNC
++#if 0
+ 
+ /* We have fast synchronization */
+ 
