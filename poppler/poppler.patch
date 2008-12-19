@@ -1,0 +1,8 @@
+Index: poppler.pc.in
+--- poppler.pc.in.orig	2008-10-09 22:30:34 +0200
++++ poppler.pc.in	2008-12-19 21:19:24 +0100
+@@ -9,3 +9,4 @@
+ 
+ Libs: -L${libdir} -lpoppler
+ Cflags: -I${includedir}/poppler
++Requires: fontconfig freetype2

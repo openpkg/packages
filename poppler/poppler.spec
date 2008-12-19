@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.10.2
-Release:      20081210
+Release:      20081219
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
+Patch0:       poppler.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -91,6 +93,16 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/include/poppler \
+        $RPM_BUILD_ROOT%{l_prefix}/include/poppler/splash \
+        $RPM_BUILD_ROOT%{l_prefix}/include/poppler/goo
+    %{l_shtool} install -c -m 644 \
+        poppler/*.h $RPM_BUILD_ROOT%{l_prefix}/include/poppler/
+    %{l_shtool} install -c -m 644 \
+        splash/*.h $RPM_BUILD_ROOT%{l_prefix}/include/poppler/splash/
+    %{l_shtool} install -c -m 644 \
+        goo/*.h $RPM_BUILD_ROOT%{l_prefix}/include/poppler/goo/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
