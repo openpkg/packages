@@ -1,0 +1,12 @@
+Index: system.hh
+--- system.hh.orig	2008-05-05 00:24:41 +0200
++++ system.hh	2008-12-19 21:16:04 +0100
+@@ -12,7 +12,7 @@
+ #include <fstream>
+ #include <stdexcept>
+ 
+-#include <pstreams/pstream.h>
++#include <pstream.h>
+ 
+ class OSError : public std::runtime_error
+ {
