@@ -43,7 +43,7 @@
 %define       V_module_cck_blocks          6.x-1.1
 %define       V_module_cck_fieldgroup_tabs 6.x-1.x-dev
 %define       V_module_citation_filter     6.x-2.0
-%define       V_module_clickpath           6.x-1.0
+%define       V_module_clickpath           6.x-1.1
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_collapsiblock       6.x-1.x-dev
 %define       V_module_comment_subject     6.x-1.4
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081218
+Release:      20081219
 
 #   package options
 %option       with_mysql   yes
