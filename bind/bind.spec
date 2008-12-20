@@ -28,7 +28,7 @@
 #   package information
 Name:         bind
 Summary:      Berkeley Internet Name Domain (BIND)
-URL:          http://www.isc.org/sw/bind/
+URL:          https://www.isc.org/software/bind
 Vendor:       Internet Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20081128
+Release:      20081220
 
 #   package options
 %option       with_dnssec    yes
