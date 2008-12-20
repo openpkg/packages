@@ -42,8 +42,8 @@ Source0:      ftp://ftp.gnu.org/gnu/anubis/anubis-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  pcre, gnutls, libgsasl
 PreReq:       pcre, gnutls, libgsasl
 AutoReq:      no
@@ -70,6 +70,9 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
+        contrib/msg2smtp.pl
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -80,6 +83,7 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
+        --with-pcre \
         --with-gsasl \
         --with-gnutls \
         --with-libgnutls-prefix=%{l_prefix} \
@@ -91,6 +95,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/msg2smtp.pl \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/msg2smtp
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/anubis >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/emacs >/dev/null 2>&1 || true
