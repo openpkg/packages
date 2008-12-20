@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DHCP
 License:      ISC/BSD
-Version:      4.0.0
-Release:      20080101
+Version:      4.1.0
+Release:      20081220
 
 #   package options
 %option       with_fsl  yes
