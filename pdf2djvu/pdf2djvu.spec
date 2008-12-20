@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.4.13
-Release:      20081219
+Release:      20081220
 
 #   list of sources
 Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog pdf2djvu = {
         version   = %{version}
         url       = http://code.google.com/p/pdf2djvu/
-        regex     = pdf2djvu-(__VER__)\.tar\.gz
+        regex     = pdf2djvu_(__VER__)\.tar\.gz
     }
 
 %prep

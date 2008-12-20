@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      0.6.0
-Release:      20081219
+Release:      20081220
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pstreams/pstreams-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog pstreams = {
         version   = %{version}
         url       = http://pstreams.sourceforge.net/download/
-        regex     = pstreams-(__VER__)\.tar\.gz
+        regex     = pstreams-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
