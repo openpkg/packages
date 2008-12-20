@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog pstreams = {
         version   = %{version}
         url       = http://pstreams.sourceforge.net/download/
-        regex     = pstreams-(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = pstreams-(\d+\.\d\.\d+)\.tar\.gz
     }
 
 %prep
