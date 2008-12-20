@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      Non-Profit
-Version:      4.18.5
-Release:      20080101
+Version:      4.18.6
+Release:      20081220
 
 #   list of sources
 Source0:      http://webglimpse.net/trial/glimpse-%{version}.tar.gz
