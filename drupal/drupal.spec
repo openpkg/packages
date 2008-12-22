@@ -89,7 +89,7 @@
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.1
-%define       V_module_globalredirect      6.x-1.1
+%define       V_module_globalredirect      6.x-1.2
 %define       V_module_glossary            6.x-1.6
 %define       V_module_gotwo               6.x-1.0
 %define       V_module_headerimage         6.x-1.x-dev
@@ -149,7 +149,7 @@
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.3
 %define       V_module_schema              6.x-1.3
-%define       V_module_search404           6.x-1.3
+%define       V_module_search404           6.x-1.4
 %define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-0.13
 %define       V_module_shadowbox           6.x-1.x-dev
@@ -186,7 +186,7 @@
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-1.2
 %define       V_module_votingapi           6.x-2.0-rc1
-%define       V_module_weather             6.x-5.1
+%define       V_module_weather             6.x-5.2
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081219
+Release:      20081222
 
 #   package options
 %option       with_mysql   yes
