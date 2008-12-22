@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      1.5.1
-Release:      20081203
+Version:      1.5.2
+Release:      20081222
 
 #   list of sources
 Source0:      http://waf.googlecode.com/files/waf-%{version}.tar.bz2
@@ -66,15 +66,10 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/share/waf
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
         waf $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 755 \
-        doc/old/waf.pdf $RPM_BUILD_ROOT%{l_prefix}/share/waf/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/waf/waf.pdf'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
