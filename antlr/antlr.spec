@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20081117
+Release:      20081222
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{V_antlr}.tar.gz
@@ -65,12 +65,12 @@ AutoReqProv:  no
 %track
     prog antlr = {
         version   = %{V_antlr}
-        url       = http://www.antlr.org/download/
+        url       = http://www.antlr.org/download.html
         regex     = antlr-(__VER__)\.tar\.gz
     }
     prog antlr:antrlworks = {
         version   = %{V_antlrworks}
-        url       = http://www.antlr.org/download/
+        url       = http://www.antlr.org/download.html
         regex     = antlrworks-(__VER__)\.jar
     }
 
