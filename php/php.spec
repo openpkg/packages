@@ -25,7 +25,7 @@
 %define       V_php                     5.2.8
 %define       V_php_suhosin_p           5.2.8-0.9.6.3
 %define       V_php_suhosin_e           0.9.27
-%define       V_php_kolab               5.2.6
+%define       V_php_kolab               5.2.8
 %define       V_php_pecl_memcache       2.2.4
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20081215
+Release:      20081222
 
 #   package options
 %option       with_suhosin              no
@@ -134,7 +134,7 @@ Source1:      http://download.suhosin.org/suhosin-%{V_php_suhosin_e}.tgz
 Source2:      php.ini
 Source3:      http://pecl.php.net/get/memcache-%{V_php_pecl_memcache}.tgz
 Patch0:       http://download.suhosin.org/suhosin-patch-%{V_php_suhosin_p}.patch.gz
-Patch1:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/php-%{V_php_kolab}/KOLAB_Annotations.patch
+Patch1:       http://kolab.org/cgi-bin/viewcvs-kolab.cgi/*checkout*/server/patches/php/php-%{V_php_kolab}/KOLAB_php-%{V_php_kolab}_Annotations.patch
 
 #   build information
 Prefix:       %{l_prefix}
