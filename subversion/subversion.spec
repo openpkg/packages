@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20081217
+Release:      20081222
 
 #   package options
 %option       with_cvs2svn  no
@@ -49,6 +49,7 @@ Release:      20081217
 %option       with_perl     no
 %option       with_python   no
 %option       with_ruby     no
+%option       with_sasl     no
 
 #   list of sources
 Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
@@ -95,6 +96,10 @@ PreReq:       python
 %if "%{with_ruby}" == "yes"
 BuildPreReq:  ruby
 PreReq:       ruby
+%endif
+%if "%{with_sasl}" == "yes"
+BuildPreReq:  sasl
+PreReq:       sasl
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -169,7 +174,11 @@ Provides:     subversion = %{version}-%{release}
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --without-libxml2 \
+%if "%{with_sasl}" == "yes"
+        --with-sasl \
+%else
         --without-sasl \
+%endif
         --without-gssapi \
         --without-serf \
 %if "%{with_apache}" == "yes"
