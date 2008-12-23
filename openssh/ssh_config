@@ -17,7 +17,7 @@ Host *
     HostKeyAlgorithms                  ssh-rsa,ssh-dss
     PreferredAuthentications           hostbased,publickey,keyboard-interactive,password
     Cipher                             3des
-    Ciphers                            aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,arcfour,aes192-cbc,aes256-cbc
+    Ciphers                            aes256-ctr,aes192-ctr,aes128-ctr,aes256-cbc,aes192-cbc,aes128-cbc,arcfour256,arcfour128,arcfour,3des-cbc,blowfish-cbc,cast128-cbc
     MACs                               hmac-sha1,hmac-md5,hmac-ripemd160,hmac-sha1-96,hmac-md5-96
     Compression                        yes
     CompressionLevel                   4
