@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20080101
+Release:      20081223
 
 #   package options
 %option       with_fsl      yes
@@ -184,16 +184,16 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --sysconfdir="%{l_prefix}/etc/sasl" \
-        --with-configdir="%{l_prefix}/etc/sasl/sasl" \
+        --sysconfdir=%{l_prefix}/etc/sasl \
+        --with-configdir=%{l_prefix}/etc/sasl/sasl.d \
         --with-plugindir=%{l_prefix}/lib/sasl \
-        --with-saslauthd=%{l_prefix}/var/sasl/saslauthd \
+        --with-saslauthd=%{l_prefix}/var/sasl/db/saslauthd \
         --enable-digest \
         --enable-cram \
         --enable-anon \
 %if "%{with_sasldb}" == "yes"
         --enable-auth-sasldb \
-        --with-dbpath=%{l_prefix}/var/sasl/sasldb \
+        --with-dbpath=%{l_prefix}/var/sasl/db/sasl.db \
         --with-dblib=berkeley \
         --with-bdb-incdir=%{l_prefix}/include \
         --with-bdb-libdir=%{l_prefix}/lib \
@@ -256,8 +256,8 @@ AutoReqProv:  no
         --enable-shared \
         --enable-static \
         --enable-staticdlopen \
+        --enable-sample \
         --disable-java \
-        --disable-sample \
         --disable-krb4 \
         --without-des
 
@@ -293,8 +293,12 @@ AutoReqProv:  no
 
     #   build package
     %{l_make} %{l_mflags}
-    cd saslauthd
-    %{l_make} %{l_mflags} testsaslauthd
+    ( cd saslauthd
+      %{l_make} %{l_mflags} testsaslauthd
+    ) || exit $?
+    ( cd sample
+      %{l_make} %{l_mflags} sample-client sample-server
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -313,14 +317,30 @@ AutoReqProv:  no
     #   post-adjust installation
     mv $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2 \
        $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
+    mv $RPM_BUILD_ROOT%{l_prefix}/sbin/testsaslauthd \
+       $RPM_BUILD_ROOT%{l_prefix}/sbin/saslauthd-test
+    mv $RPM_BUILD_ROOT%{l_prefix}/sbin/pluginviewer \
+       $RPM_BUILD_ROOT%{l_prefix}/sbin/sasl-pluginviewer
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/pluginviewer.8 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man8/sasl-pluginviewer.8
+    mv $RPM_BUILD_ROOT%{l_prefix}/sbin/saslpasswd2 \
+       $RPM_BUILD_ROOT%{l_prefix}/sbin/saslpasswd
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/saslpasswd2.8 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man8/saslpasswd.8
+    mv $RPM_BUILD_ROOT%{l_prefix}/sbin/sasldblistusers2 \
+       $RPM_BUILD_ROOT%{l_prefix}/sbin/sasldblistusers
+    mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/sasldblistusers2.8 \
+       $RPM_BUILD_ROOT%{l_prefix}/man/man8/sasldblistusers.8
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/dbconverter-2
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
 
-    #   install saslauthd test program
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    #   install sample client/server programs
     %{l_shtool} install -c -m 755 \
-        saslauthd/testsaslauthd \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        sample/sample-client \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/sasl-sample-client
+    %{l_shtool} install -c -m 755 \
+        sample/sample-server \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/sasl-sample-server
 
     #   install saslauthd default configuration
     %{l_shtool} mkdir -f -p -m 755 \
@@ -329,19 +349,12 @@ AutoReqProv:  no
         %{SOURCE saslauthd.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/
 
-    #   install missing manual pages
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8
-    %{l_shtool} install -c -m 644 \
-        utils/saslpasswd2.8 \
-        utils/sasldblistusers2.8 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-
     #   create necessary additional directories
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/sasl/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/saslauthd \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/sasl
+        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/db/saslauthd \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/sasl.d
 
     #   install run-command script
 %if "%{with_pam}" == "yes"
@@ -371,7 +384,9 @@ AutoReqProv:  no
         '%config %{l_prefix}/etc/fsl/fsl.sasl' \
         '%config %{l_prefix}/etc/sasl/saslauthd.conf' \
         '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/saslauthd' \
+        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/db' \
+        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/db/saslauthd' \
+        '%dir %attr(0750,%{l_musr},%{l_mgrp}) %{l_prefix}/var/sasl/run' \
         '%dir %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/var/sasl/log'
 
 %files -f files

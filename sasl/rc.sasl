@@ -5,8 +5,9 @@
 
 %config
     sasl_enable="$openpkg_rc_def"
+    sasl_flags=""
     sasl_authmech="@l_authmech@"
-    sasl_threads="2"
+    sasl_threads="4"
     sasl_log_prolog="true"
     sasl_log_epilog="true"
     sasl_log_numfiles="10"
@@ -14,7 +15,7 @@
     sasl_log_complevel="9"
 
 %common
-    sasl_pidfile="@l_prefix@/var/sasl/saslauthd/saslauthd.pid"
+    sasl_pidfile="@l_prefix@/var/sasl/run/saslauthd.pid"
     sasl_signal () {
         [ -f $sasl_pidfile ] && kill -$1 `cat $sasl_pidfile`
     }
@@ -31,7 +32,10 @@
 %start -p 400 -u @l_susr@
     rcService sasl enable yes || exit 0
     rcService sasl active yes && exit 0
-    @l_prefix@/sbin/saslauthd -a ${sasl_authmech} -n ${sasl_threads}
+    @l_prefix@/sbin/saslauthd \
+        -a "${sasl_authmech}" \
+        -n "${sasl_threads}" \
+        ${sasl_flags}
 
 %stop -p 600 -u @l_susr@
     rcService sasl enable yes || exit 0
@@ -49,7 +53,7 @@
     rcService sasl enable yes || exit 0
     shtool rotate -f \
         -n ${sasl_log_numfiles} -s ${sasl_log_minsize} -d \
-        -z ${sasl_log_complevel} -o @l_susr@ -g @l_mgrp@ -m 644 \
+        -z ${sasl_log_complevel} -o @l_susr@ -g @l_sgrp@ -m 600 \
         -P "${sasl_log_prolog}" \
         -E "${sasl_log_epilog}; rc sasl restart" \
         @l_prefix@/var/sasl/log/saslauthd.log

@@ -288,7 +288,7 @@ Index: plugins/sql.c
  
 Index: sample/client.c
 --- sample/client.c.orig	2004-03-09 18:35:32 +0100
-+++ sample/client.c	2007-01-08 18:48:48 +0100
++++ sample/client.c	2008-12-23 10:19:47 +0100
 @@ -133,13 +133,11 @@
      return SASL_OK;
  }
@@ -315,7 +315,7 @@ Index: sample/client.c
  
 Index: sample/sample-client.c
 --- sample/sample-client.c.orig	2004-10-26 13:14:33 +0200
-+++ sample/sample-client.c	2007-01-08 18:48:48 +0100
++++ sample/sample-client.c	2008-12-23 10:40:08 +0100
 @@ -244,13 +244,11 @@
    return SASL_OK;
  }
@@ -340,6 +340,15 @@ Index: sample/sample-client.c
    if (! password)
      return SASL_FAIL;
  
+@@ -307,7 +305,7 @@
+   fflush(stdout);
+   
+   if (id == SASL_CB_ECHOPROMPT) {
+-    char *original = getpassphrase("");
++    char *original = my_getpassphrase("");
+     if (! original)
+       return SASL_FAIL;
+     if (*original)
 Index: saslauthd/Makefile.in
 --- saslauthd/Makefile.in.orig	2006-05-18 21:30:21 +0200
 +++ saslauthd/Makefile.in	2007-01-08 18:48:48 +0100
