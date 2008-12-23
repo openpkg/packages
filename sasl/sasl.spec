@@ -45,6 +45,7 @@ Release:      20081223
 %option       with_sqlite   no
 %option       with_ntlm     no
 %option       with_otp      no
+%option       with_srp      no
 %option       with_kerberos no
 
 #   list of sources
@@ -222,6 +223,11 @@ AutoReqProv:  no
 %else
         --disable-otp \
         --without-opie \
+%endif
+%if "%{with_srp}" == "yes"
+        --enable-srp \
+%else
+        --disable-srp \
 %endif
 %if "%{with_kerberos}" == "yes"
         --enable-gssapi \
