@@ -29,6 +29,7 @@
 %define       V_digest_md2            2.03
 %define       V_digest_md4            1.5
 %define       V_digest_md5            2.38
+%define       V_digest_md5_perl       1.8
 %define       V_digest_hmac           1.01
 %define       V_digest_emac           1.2
 %define       V_digest_whirlpool      1.0.6
@@ -74,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081115
+Release:      20081223
 
 #   package options
 %option       with_pari  no
@@ -119,6 +120,7 @@ Source35:     http://www.cpan.org/modules/by-module/Crypt/Crypt-CipherSaber-%{V_
 Source36:     http://www.cpan.org/modules/by-module/Crypt/Crypt-DH-%{V_crypt_dh}.tar.gz
 Source37:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Random-%{V_crypt_random}.tar.gz
 Source38:     http://www.cpan.org/modules/by-module/Crypt/Crypt-Primes-%{V_crypt_primes}.tar.gz
+Source39:     http://www.cpan.org/modules/by-module/Digest/Digest-Perl-MD5-%{V_digest_md5_perl}.tar.gz
 Patch0:       perl-crypto.patch
 
 #   build information
@@ -144,6 +146,7 @@ AutoReqProv:  no
     - Digest::MD2 (%{V_digest_md2})
     - Digest::MD4 (%{V_digest_md4})
     - Digest::MD5 (%{V_digest_md5})
+    - Digest::Perl::MD5 (%{V_digest_md5_perl})
     - Digest::HMAC (%{V_digest_hmac})
     - Digest::EMAC (%{V_digest_emac})
     - Digest::Whirlpool (%{V_digest_whirlpool})
@@ -290,6 +293,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Digest/
         regex     = Digest-MD5-(__VER__)\.tar\.gz
     }
+    prog perl-crypto:Digest-Perl-MD5 = {
+        version   = %{V_digest_md5_perl}
+        url       = http://www.cpan.org/modules/by-module/Digest/
+        regex     = Digest-Perl-MD5-(__VER__)\.tar\.gz
+    }
     prog perl-crypto:Digest-SHA = {
         version   = %{V_digest_sha}
         url       = http://www.cpan.org/modules/by-module/Digest/
@@ -418,6 +426,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 37
     %setup -q -T -D -a 38
 %endif
+    %setup -q -T -D -a 39
     %patch -p0
 
 %build
@@ -466,6 +475,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE37} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
 %endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE39} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
