@@ -248,7 +248,7 @@ Index: plugins/sql.c
 +	zErrMsg = (char *)sqlite3_errmsg(db);
  	utils->log(NULL, SASL_LOG_ERR, "sql plugin: %s", zErrMsg);
 -	sqlite_freemem (zErrMsg);
-+	sqlite3_freemem (zErrMsg);
++	sqlite3_free (zErrMsg);
 +	sqlite3_close (db);
  	return NULL;
      }
@@ -259,7 +259,7 @@ Index: plugins/sql.c
  	utils->log(NULL, SASL_LOG_ERR, "sql plugin: %s", zErrMsg);
 -	sqlite_freemem (zErrMsg);
 -	sqlite_close(db);
-+	sqlite3_freemem (zErrMsg);
++	sqlite3_free (zErrMsg);
 +	sqlite3_close(db);
  	return NULL;
      }
@@ -273,7 +273,7 @@ Index: plugins/sql.c
      if (rc != SQLITE_OK && rc != SQLITE_ABORT) {
  	utils->log(NULL, SASL_LOG_DEBUG, "sql plugin: %s ", zErrMsg);
 -	sqlite_freemem (zErrMsg);
-+	sqlite3_freemem (zErrMsg);
++	sqlite3_free (zErrMsg);
  	return -1;
      }
  
