@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      GPL
-Version:      1.38
-Release:      20080823
+Version:      1.40
+Release:      20081223
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/espeak/espeak-%{version}-source.zip
