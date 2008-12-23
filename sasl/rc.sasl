@@ -15,7 +15,7 @@
     sasl_log_complevel="9"
 
 %common
-    sasl_pidfile="@l_prefix@/var/sasl/run/saslauthd.pid"
+    sasl_pidfile="@l_prefix@/var/sasl/run/saslauthd/saslauthd.pid"
     sasl_signal () {
         [ -f $sasl_pidfile ] && kill -$1 `cat $sasl_pidfile`
     }

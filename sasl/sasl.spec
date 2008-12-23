@@ -194,7 +194,7 @@ AutoReqProv:  no
         --enable-anon \
 %if "%{with_sasldb}" == "yes"
         --enable-auth-sasldb \
-        --with-dbpath=%{l_prefix}/var/sasl/db/sasl.db \
+        --with-dbpath=%{l_prefix}/var/sasl/run/sasl.db \
         --with-dblib=berkeley \
         --with-bdb-incdir=%{l_prefix}/include \
         --with-bdb-libdir=%{l_prefix}/lib \
@@ -357,9 +357,8 @@ AutoReqProv:  no
 
     #   create necessary additional directories
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/sasl/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/db/saslauthd \
+        $RPM_BUILD_ROOT%{l_prefix}/var/sasl/run/saslauthd \
         $RPM_BUILD_ROOT%{l_prefix}/etc/sasl/sasl.d
 
     #   install run-command script
@@ -389,10 +388,9 @@ AutoReqProv:  no
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/fsl.sasl' \
         '%config %{l_prefix}/etc/sasl/saslauthd.conf' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/db' \
-        '%dir %attr(0750,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/db/saslauthd' \
-        '%dir %attr(0750,%{l_musr},%{l_mgrp}) %{l_prefix}/var/sasl/run' \
+        '%dir %attr(0755,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl' \
+        '%dir %attr(0755,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/run' \
+        '%dir %attr(0755,%{l_musr},%{l_rgrp}) %{l_prefix}/var/sasl/run/saslauthd' \
         '%dir %attr(0700,%{l_susr},%{l_sgrp}) %{l_prefix}/var/sasl/log'
 
 %files -f files
