@@ -79,7 +79,7 @@ BuildPreReq:  perl
 PreReq:       perl, perl-xml, cvs, rcs
 %endif
 %if "%{with_apache}" == "yes"
-BuildPreReq:  apache, apache::with_mod_dav = yes
+BuildPreReq:  apache
 PreReq:       apache, apache::with_mod_dav = yes
 %endif
 %if "%{with_perl}" == "yes" || "%{with_python}" == "yes"
