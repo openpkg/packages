@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20081223
+Release:      20081224
 
 #   package options
 %option       with_fsl      yes
@@ -151,7 +151,7 @@ AutoReqProv:  no
 
     #   configure path to sasl-server config files
     %{l_shtool} subst \
-        -e 's;@l_sysconfdir@;%{l_prefix}/etc/sasl;g' \
+        -e 's;@l_sysconfdir@;%{l_prefix}/etc/sasl/sasl.d;g' \
         lib/server.c
 
     #   determine build flags
