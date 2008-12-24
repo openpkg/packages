@@ -47,14 +47,6 @@ Index: contrib/dlz/drivers/sdlz_helper.c
 Index: bin/named/xfrout.c
 --- bin/named/xfrout.c.orig	2008-04-03 08:20:33.000000000 +0200
 +++ bin/named/xfrout.c	2008-11-27 08:58:20.000000000 +0100
-@@ -1333,6 +1333,7 @@ xfrout_ctx_create(isc_mem_t *mctx, ns_cl
- 	xfr->zone = NULL;
- 	xfr->db = NULL;
- 	xfr->ver = NULL;
-+       if (zone != NULL)       /* zone will be NULL if it's DLZ */
- 	dns_zone_attach(zone, &xfr->zone);
- 	dns_db_attach(db, &xfr->db);
- 	dns_db_attachversion(db, ver, &xfr->ver);
 @@ -1744,6 +1745,7 @@ xfrout_senddone(isc_task_t *task, isc_ev
  		sendstream(xfr);
  	} else {
