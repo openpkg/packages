@@ -47,7 +47,7 @@
 %define       V_module_codefilter          6.x-1.0
 %define       V_module_collapsiblock       6.x-1.x-dev
 %define       V_module_comment_subject     6.x-1.4
-%define       V_module_comment_subscribe   6.x-1.1
+%define       V_module_comment_subscribe   6.x-1.2
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-1.0
 %define       V_module_countdowntimer      6.x-2.19
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081222
+Release:      20081224
 
 #   package options
 %option       with_mysql   yes
