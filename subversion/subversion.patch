@@ -162,3 +162,14 @@ Index: subversion/svnserve/cyrus_auth.c
      }
    return SVN_NO_ERROR;
  }
+Index: subversion/svnserve/main.c
+--- subversion/svnserve/main.c.orig	2008-03-01 04:15:19 +0100
++++ subversion/svnserve/main.c	2008-12-25 18:35:11 +0100
+@@ -345,6 +345,7 @@
+ 
+ #ifdef SVN_HAVE_SASL
+   SVN_INT_ERR(cyrus_init(pool));
++  openlog("svnserve", LOG_NDELAY|LOG_PID, LOG_DAEMON);
+ #endif
+ 
+   /* Check library versions */
