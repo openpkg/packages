@@ -11,7 +11,13 @@
     subversion_daemon_host="127.0.0.1"
     subversion_daemon_port="3690"
     subversion_daemon_root="@l_prefix@/var/subversion/default"
-    subversion_daemon_pidfile="@l_prefix@/var/subversion/svnserve.pid"
+    subversion_daemon_pidfile="@l_prefix@/var/subversion/subversion.pid"
+    subversion_daemon_logfile="@l_prefix@/var/subversion/subversion.log"
+    subversion_daemon_log_prolog="true"
+    subversion_daemon_log_epilog="true"
+    subversion_daemon_log_numfiles="10"
+    subversion_daemon_log_minsize="1M"
+    subversion_daemon_log_complevel="9"
 
 %common
     subversion_signal () {
@@ -53,6 +59,15 @@
     rcService subversion enable yes || exit 0
     rcService subversion active no  && exit 0
     rc subversion stop start
+
+%daily -u @l_susr@
+    rcService subversion enable yes || exit 0
+    shtool rotate -f \
+        -n $subversion_daemon_log_numfiles -s $subversion_daemon_log_minsize -d \
+        -z $subversion_daemon_log_complevel -m 664 -o @l_susr@ -g @l_sgrp@ \
+        -P "$subversion_daemon_log_prolog" \
+        -E "$subversion_daemon_log_epilog; rc subversion restart" \
+        $subversion_daemon_logfile
 
 %env
     rcService subversion enable yes || exit 0

@@ -40,9 +40,10 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20081223
+Release:      20081225
 
 #   package options
+%option       with_fsl      yes
 %option       with_cvs2svn  no
 %option       with_svn2cvs  no
 %option       with_apache   no
@@ -62,6 +63,7 @@ Source6:      subversion.config
 Source7:      subversion.config.apache
 Source8:      subversion.servers
 Source9:      rc.subversion
+Source10:     fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
@@ -71,6 +73,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat
 PreReq:       diffutils, db, openssl, zlib, libiconv, expat
+%if "%{with_fsl}" == "yes"
+BuildPreReq:  fsl
+PreReq:       fsl
+%endif
 %if "%{with_cvs2svn}" == "yes"
 PreReq:       rcs, python, python::with_dbm = yes
 %endif
@@ -163,8 +169,8 @@ Provides:     subversion = %{version}-%{release}
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags libxml2 .}" \
-    LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L`" \
-    LIBS="`pkg-config db --libs-only-l` -lz" \
+    LDFLAGS="%{l_ldflags} `pkg-config db --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config db --libs-only-l` -lz %{l_fsl_libs}" \
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
@@ -381,6 +387,13 @@ Provides:     subversion = %{version}-%{release}
         %{SOURCE rc.subversion} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.subversion} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     #   create directory for default repository and svnserve pidfile
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/subversion
@@ -389,6 +402,7 @@ Provides:     subversion = %{version}-%{release}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/subversion/*' \
+        '%config %{l_prefix}/etc/fsl/fsl.subversion' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/subversion' \
         '%doc %{l_prefix}/share/subversion/svn-book.*'
 
