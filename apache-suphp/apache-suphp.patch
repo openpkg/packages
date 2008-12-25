@@ -1,6 +1,6 @@
 Index: src/Configuration.cpp
---- src/Configuration.cpp.orig	2005-02-27 18:53:05 +0100
-+++ src/Configuration.cpp	2005-09-07 13:31:39 +0200
+--- src/Configuration.cpp.orig	2008-03-29 14:02:36 +0100
++++ src/Configuration.cpp	2008-12-25 18:19:19 +0100
 @@ -21,6 +21,8 @@
  #include <string>
  #include <vector>
@@ -22,9 +22,9 @@ Index: src/Configuration.cpp
  #ifdef OPT_APACHE_USER
      this->webserver_user = OPT_APACHE_USER;
  #else
-Index: src/apache/mod_suphp.c
---- src/apache2/mod_suphp.c.orig	Mon Nov  6 01:57:12 2006
-+++ src/apache2/mod_suphp.c	Tue Jul 31 22:28:28 2007
+Index: src/apache2/mod_suphp.c
+--- src/apache2/mod_suphp.c.orig	2007-03-14 15:50:55 +0100
++++ src/apache2/mod_suphp.c	2008-12-25 18:19:19 +0100
 @@ -111,7 +111,7 @@
  #define SUPHP_ENGINE_UNDEFINED 2
  
@@ -34,14 +34,3 @@ Index: src/apache/mod_suphp.c
  #endif
  
  typedef struct {
-@@ -321,8 +321,8 @@
-     AP_INIT_TAKE2("suPHP_UserGroup", suphp_handle_cmd_user_group, NULL, RSRC_CONF | ACCESS_CONF,
-                   "User and group scripts shall be run as"),
- #endif
--    AP_INIT_ITERATE("suPHP_AddHandler", suphp_handle_cmd_add_handler, NULL, ACCESS_CONF, "Tells mod_suphp to handle these MIME-types"),
--    AP_INIT_ITERATE("suPHP_RemoveHandler", suphp_handle_cmd_remove_handler, NULL, ACCESS_CONF, "Tells mod_suphp not to handle these MIME-types"),
-+    AP_INIT_ITERATE("suPHP_AddHandler", suphp_handle_cmd_add_handler, NULL, RSRC_CONF | ACCESS_CONF, "Tells mod_suphp to handle these MIME-types"),
-+    AP_INIT_ITERATE("suPHP_RemoveHandler", suphp_handle_cmd_remove_handler, NULL, RSRC_CONF | ACCESS_CONF, "Tells mod_suphp not to handle these MIME-types"),
-     {NULL}
- };
- 
