@@ -164,8 +164,19 @@ Index: subversion/svnserve/cyrus_auth.c
  }
 Index: subversion/svnserve/main.c
 --- subversion/svnserve/main.c.orig	2008-03-01 04:15:19 +0100
-+++ subversion/svnserve/main.c	2008-12-25 18:35:11 +0100
-@@ -345,6 +345,7 @@
++++ subversion/svnserve/main.c	2008-12-25 19:46:40 +0100
+@@ -51,6 +51,10 @@
+ 
+ #include "server.h"
+ 
++#ifdef SVN_HAVE_SASL
++#include <syslog.h>
++#endif
++
+ /* The strategy for handling incoming connections.  Some of these may be
+    unavailable due to platform limitations. */
+ enum connection_handling_mode {
+@@ -345,6 +349,7 @@
  
  #ifdef SVN_HAVE_SASL
    SVN_INT_ERR(cyrus_init(pool));
