@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.4.16
-Release:      20080728
+Version:      1.4.17
+Release:      20081228
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/msmtp/msmtp-%{version}.tar.bz2
