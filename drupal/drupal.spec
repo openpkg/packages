@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081224
+Release:      20081228
 
 #   package options
 %option       with_mysql   yes
@@ -1705,9 +1705,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/default.settings.php
 
     #   set data location
-    %{l_shtool} mkln -s \
-       $RPM_BUILD_ROOT%{l_prefix}/var/drupal/files \
-       $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/
+    ln -s ../../../../var/drupal/files \
+        $RPM_BUILD_ROOT%{l_prefix}/share/drupal/sites/default/files
 
     #   install run-command script
 %if "%{with_dcron}" == "yes"
