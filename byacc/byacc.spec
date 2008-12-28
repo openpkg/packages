@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CompilerCompiler
 License:      Public Domain
-Version:      20081224
-Release:      20081225
+Version:      20081225
+Release:      20081228
 
 #   list of sources
 Source0:      ftp://invisible-island.net/byacc/byacc-%{version}.tgz
