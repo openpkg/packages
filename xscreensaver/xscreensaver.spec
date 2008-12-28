@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      5.07
-Release:      20080811
+Version:      5.08
+Release:      20081228
 
 #   package options
 %option       with_pam  no
