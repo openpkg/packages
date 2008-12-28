@@ -33,7 +33,7 @@
 %define       V_data_treedumper                 0.35
 %define       V_data_treedumper_oo              0.07
 %define       V_data_treedumper_renderer_ascii  0.03
-%define       V_data_treedumper_renderer_dhtml  0.08
+%define       V_data_treedumper_renderer_dhtml  0.09
 
 #   package information
 Name:         perl-devel
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081209
+Release:      20081228
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Devel/Devel-CallStack-%{V_devel_callstack}.tar.gz
