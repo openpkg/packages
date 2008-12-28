@@ -1,12 +1,12 @@
-Index: system.hh
---- system.hh.orig	2008-05-05 00:24:41 +0200
-+++ system.hh	2008-12-19 21:16:04 +0100
-@@ -12,7 +12,7 @@
- #include <fstream>
- #include <stdexcept>
+Index: Makefile.in
+--- Makefile.in.orig	2008-12-28 11:43:30 +0100
++++ Makefile.in	2008-12-28 23:22:48 +0100
+@@ -1,7 +1,7 @@
+ CXX = @CXX@
+ CXXFLAGS = @CXXFLAGS@ @DJVULIBRE_CFLAGS@ @POPPLER_CFLAGS@ @GRAPHICSMAGICK_CFLAGS@
+ LDFLAGS = @LDFLAGS@
+-LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @ICONV_LIBS@
++LDLIBS = @POPPLER_LIBS@ @DJVULIBRE_LIBS@ @GRAPHICSMAGICK_LIBS@ @ICONV_LIBS@ @LIBS@ 
  
--#include <pstreams/pstream.h>
-+#include <pstream.h>
- 
- class OSError : public std::runtime_error
- {
+ INSTALL = @INSTALL@
+ WINDRES = @WINDRES@

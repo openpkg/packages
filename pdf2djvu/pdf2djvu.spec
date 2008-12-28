@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.4.13
-Release:      20081220
+Version:      0.5.0
+Release:      20081228
 
 #   list of sources
 Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
@@ -65,13 +65,17 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CXX="%{l_cxx} -Wno-deprecated -Wno-write-strings" \
-        CFLAGS="%{l_cflags}" \
-        CXXFLAGS="%{l_cxxflags}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}"
+    CC="%{l_cc}" \
+    CXX="%{l_cxx} -Wno-deprecated -Wno-write-strings" \
+    CFLAGS="%{l_cflags}" \
+    CXXFLAGS="%{l_cxxflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared \
+        --disable-nls
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
