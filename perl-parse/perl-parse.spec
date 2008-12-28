@@ -23,8 +23,8 @@
 
 #   versions of individual parts
 %define       V_perl                      5.10.0
-%define       V_config_inifiles           2.38
-%define       V_config_general            2.40
+%define       V_config_inifiles           2.45
+%define       V_config_general            2.42
 %define       V_config_simple             4.58
 %define       V_config_context            0.10
 %define       V_config_scoped             0.12
@@ -35,7 +35,7 @@
 %define       V_parse_recdescent_consumer 1.03
 %define       V_parse_recdescent_topiary  0.05
 %define       V_parse_yapp                1.05
-%define       V_parse_eyapp               1.135
+%define       V_parse_eyapp               1.136
 %define       V_parse_earley              0.15
 %define       V_parse_lex                 2.15
 %define       V_parse_flex                0.12
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081213
+Release:      20081228
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
