@@ -33,7 +33,7 @@
 %define       V_fontin     2
 %define       V_fontinsans 45
 %define       V_urw        1.41
-%define       V_freefont   20080912
+%define       V_freefont   20081226
 %define       V_arkpandora 2.04
 %define       V_corefonts  20020815
 %define       V_libertine  2.8.14
@@ -54,7 +54,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20081125
+Release:      20081228
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-%{V_liberation}.tar.gz
@@ -68,7 +68,7 @@ Source7:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/delicious-%{V_delicio
 Source8:      http://www.exljbris.nl/pc/fontin%{V_fontin}.zip
 Source9:      http://www.josbuivenga.demon.nl/FontinSans_%{V_fontinsans}.zip
 Source10:     ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/GhostPCL/urwfonts-%{V_urw}.tar.bz2
-Source11:     http://download.savannah.gnu.org/releases/freefont/freefont-ttf-%{V_freefont}.tar.gz
+Source11:     ftp://ftp.gnu.org/pub/gnu/freefont/freefont-ttf-%{V_freefont}.tar.gz
 Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpandora}.tgz
 Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
@@ -154,7 +154,7 @@ AutoReqProv:  no
     }
     prog fonts-free:freefont = {
         version   = %{V_freefont}
-        url       = http://download.savannah.gnu.org/releases/freefont/
+        url       = ftp://ftp.gnu.org/pub/gnu/freefont/
         regex     = freefont-ttf-(__VER__)\.tar\.gz
     }
     prog fonts-free:arkpandora = {
