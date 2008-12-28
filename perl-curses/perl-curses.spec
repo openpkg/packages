@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl            5.10.0
 %define       V_curses          1.24
-%define       V_curses_ui       0.9605
+%define       V_curses_ui       0.9607
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080910
+Release:      20081228
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
@@ -50,7 +50,6 @@ Source2:      http://www.cpan.org/modules/by-module/Curses/Curses-UI-DelimitedTe
 Source3:      http://www.cpan.org/modules/by-module/Curses/CursesWidgets-%{V_curses_widgets}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Curses/CursesForms-%{V_curses_forms}.tar.gz
 Source5:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
-Patch0:       perl-curses.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -111,7 +110,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
-    %patch -p0
 
 %build
 
