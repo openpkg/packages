@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache
 Version:      0.5
-Release:      20081223
+Release:      20081229
 
 #   list of sources
 Source0:      http://dist.codehaus.org/gradle/gradle-%{version}-bin.zip
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog gradle = {
         version   = %{version}
         url       = http://dist.codehaus.org/gradle/
-        regex     = gradle-(__VER__)\.tar\.gz
+        regex     = gradle-(__VER__)-bin\.zip
     }
 
 %prep
