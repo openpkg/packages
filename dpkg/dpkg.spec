@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.14.23
-%define       V_subdir    1.14.23
+%define       V_tarball   1.14.24
+%define       V_subdir    1.14.24
 
 #   package information
 Name:         dpkg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20081119
+Release:      20081229
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.gz
