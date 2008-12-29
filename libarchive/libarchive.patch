@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-07-03 08:06:42 +0200
-+++ Makefile.in	2008-07-04 09:45:01 +0200
-@@ -461,7 +461,7 @@
+--- Makefile.in.orig	2008-12-28 21:09:38 +0100
++++ Makefile.in	2008-12-29 09:10:01 +0100
+@@ -482,7 +482,7 @@
  #
  lib_LTLIBRARIES = libarchive.la
  man_MANS = $(libarchive_man_MANS) $(bsdtar_man_MANS) $(bsdcpio_man_MANS)
@@ -11,9 +11,9 @@ Index: Makefile.in
  # Always build and test both bsdtar and bsdcpio as part of 'distcheck'
  DISTCHECK_CONFIGURE_FLAGS = --enable-bsdtar --enable-bsdcpio
 Index: cpio/cpio.c
---- cpio/cpio.c.orig	2008-07-03 07:28:35 +0200
-+++ cpio/cpio.c	2008-07-04 09:44:38 +0200
-@@ -54,6 +54,9 @@
+--- cpio/cpio.c.orig	2008-12-28 21:08:16 +0100
++++ cpio/cpio.c	2008-12-29 09:10:01 +0100
+@@ -60,6 +60,9 @@
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
  #endif
@@ -23,24 +23,3 @@ Index: cpio/cpio.c
  
  #include "cpio.h"
  #include "matching.h"
-Index: tar/write.c
---- tar/write.c.orig	2008-06-25 07:13:31 +0200
-+++ tar/write.c	2008-07-04 09:44:38 +0200
-@@ -720,7 +720,7 @@
- 			continue;
- #endif
- 
--#ifdef __linux
-+#if defined(__linux) && defined(EXT2_IOC_GETFLAGS) && defined(EXT2_NODUMP_FL)
- 		/*
- 		 * Linux has a nodump flag too but to read it
- 		 * we have to open() the file/dir and do an ioctl on it...
-@@ -909,7 +909,7 @@
- 		archive_entry_set_fflags(entry, st->st_flags, 0);
- #endif
- 
--#ifdef __linux
-+#if defined(__linux) && defined(EXT2_IOC_GETFLAGS)
- 	if ((S_ISREG(st->st_mode) || S_ISDIR(st->st_mode)) &&
- 	    ((fd = open(accpath, O_RDONLY|O_NONBLOCK)) >= 0) &&
- 	    ((r = ioctl(fd, EXT2_IOC_GETFLAGS, &stflags)), close(fd), (fd = -1), r) >= 0 &&
