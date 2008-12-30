@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      1.0.3
-Release:      20081031
+Version:      1.1.0
+Release:      20081230
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pdfsam/pdfsam-%{version}-out.zip
