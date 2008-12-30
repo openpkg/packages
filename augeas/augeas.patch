@@ -1,0 +1,10 @@
+Index: augeas.pc.in
+--- augeas.pc.in.orig	2008-10-03 03:11:29 +0200
++++ augeas.pc.in	2008-12-30 22:37:48 +0100
+@@ -7,5 +7,5 @@
+ Version: @VERSION@
+ Description: Augeas configuration editing library
+ Requires:
+-Libs: -L${libdir} -laugeas @LIBS@
++Libs: -L${libdir} -laugeas -laugeas_fa @LIBS@
+ Cflags: -I${includedir}
