@@ -57,7 +57,7 @@
 %define       V_module_daily               6.x-1.1
 %define       V_module_dashplayer          6.x-1.2
 %define       V_module_devel               6.x-1.12
-%define       V_module_dhtml_menu          6.x-3.2
+%define       V_module_dhtml_menu          6.x-3.3
 %define       V_module_diff                6.x-2.0
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.3
@@ -168,7 +168,7 @@
 %define       V_module_taxonomy_browser    6.x-1.4
 %define       V_module_taxonomy_delegate   6.x-1.3
 %define       V_module_taxonomy_manager    6.x-1.x-dev
-%define       V_module_taxonomy_vtn        6.x-1.0-rc3
+%define       V_module_taxonomy_vtn        6.x-1.0
 %define       V_module_teleport            6.x-1.3
 %define       V_module_textsize            6.x-1.x-dev
 %define       V_module_texy                6.x-1.0-beta1
@@ -182,7 +182,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.x-dev
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.1
+%define       V_module_views               6.x-2.2
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-1.2
 %define       V_module_votingapi           6.x-2.0-rc1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20081228
+Release:      20081230
 
 #   package options
 %option       with_mysql   yes
