@@ -1,0 +1,11 @@
+Index: src/internal.h
+--- src/internal.h.orig	2008-12-24 05:47:26 +0100
++++ src/internal.h	2008-12-30 22:43:21 +0100
+@@ -26,7 +26,6 @@
+ #define DEBUG
+ 
+ #include "list.h"
+-#include "datadir.h"
+ 
+ #include <stdio.h>
+ #include <string.h>
