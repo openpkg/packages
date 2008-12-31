@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.3
-Release:      20081111
+Version:      0.6.4
+Release:      20081231
 
 #   list of sources
 Source0:      http://www.miek.nl/projects/rdup/rdup-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  glib2
-PreReq:       glib2
+BuildPreReq:  glib2, pcre, libarchive
+PreReq:       glib2, pcre, libarchive
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,13 +77,15 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/rdup >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
