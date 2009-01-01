@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      MPL
-Version:      3.1.0.2710
-Release:      20081109
+Version:      3.2.0.3958
+Release:      20090101
 
 #   list of sources
 Source0:      http://flexorg.wip3.adobe.com/flexsdk/%{version}/flex_sdk_%{version}_mpl.zip
@@ -54,7 +54,7 @@ AutoReqProv:  no
     prog adobeflex = {
         version   = %{version}
         url       = http://opensource.adobe.com/wiki/display/flexsdk/Download+Flex+3
-        regex     = build=(3\.1\.0\.\d+)\&
+        regex     = build=(3\.2\.0\.\d+)\&
     }
 
 %prep
