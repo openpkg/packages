@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081128
+Release:      20090102
 
 #   package options
 %option       with_server      yes
@@ -138,6 +138,8 @@ Provides:     mysql = %{version}-%{release}
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/mysql \
         --localstatedir=%{l_prefix}/var/mysql \
         --libexecdir=%{l_prefix}/libexec/mysql \
