@@ -48,7 +48,7 @@
 %define       V_net_jabber            2.0
 %define       V_net_patricia          1.014
 %define       V_net_irc               0.75
-%define       V_ip_country            2.25
+%define       V_ip_country            2.26
 %define       V_io_socket_multicast   1.05
 %define       V_net_growlclient       0.02
 %define       V_net_dhcp              0.66
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080625
+Release:      20090102
 
 #   package options
 %option       with_pcap   no
