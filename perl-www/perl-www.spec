@@ -47,7 +47,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.39
+%define       V_cgi_session                           4.40
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081217
+Release:      20090103
 
 #   package options
 %option       with_curl  no
