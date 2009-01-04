@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Open Source
-Version:      0.91
-Release:      20081230
+Version:      1.0
+Release:      20090104
 
 #   list of sources
 Source0:      http://www.vanheusden.com/time/omnisync/omnisync-%{version}.tgz
