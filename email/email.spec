@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.1.0
-Release:      20081130
+Version:      3.1.1
+Release:      20090104
 
 #   list of sources
 Source0:      http://www.cleancode.org/downloads/email/email-%{version}.tar.gz
@@ -74,14 +74,15 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lssl -lcrypto" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst %{l_value -s -a} email.conf
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/email/email.address.template \
        $RPM_BUILD_ROOT%{l_prefix}/etc/email/email.address

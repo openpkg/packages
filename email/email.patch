@@ -113,15 +113,3 @@ Index: install.sh
 -EOF
  
  
-Index: src/Makefile.in
---- src/Makefile.in.orig	2008-02-24 05:11:20 +0100
-+++ src/Makefile.in	2008-04-06 10:02:24 +0200
-@@ -18,7 +18,7 @@
- 	remotesmtp.o sig_file.o smtpcommands.o utils.o
- 
- all: $(FILES)
--	$(CC) $(CFLAGS) -o email $(FILES) $(OTHER_FILES) $(LDFLAGS) $(LIBS) $(DLIB)
-+	$(CC) $(CFLAGS) -o email $(FILES) $(OTHER_FILES) $(DLIB) $(LDFLAGS) $(LIBS)
- 
- clean:
- 	rm -f *.o *.d email
