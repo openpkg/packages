@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      1.3
-Release:      20081222
+Release:      20090104
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog lzip = {
         version   = %{version}
         url       = http://download.savannah.gnu.org/releases/lzip/
-        regex     = lzip-(__VER__)\.tar\.gz
+        regex     = lzip-(\d+\.\d+(?:\.\d+))\.tar\.gz
     }
 
 %prep
