@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      6.0r7
-Release:      20081123
+Release:      20090104
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.gz
@@ -99,8 +99,8 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         prince-*/lib/prince/license/license.dat \
         $RPM_BUILD_ROOT%{l_prefix}/etc/prince/
-    %{l_shtool} mkln -s \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/prince \
+    ln -s \
+        ../../etc/prince \
         $RPM_BUILD_ROOT%{l_prefix}/lib/prince/license
     rm -rf prince-*/lib/prince/license
 
