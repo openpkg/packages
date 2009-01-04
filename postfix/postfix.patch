@@ -100,3 +100,16 @@ Index: src/util/sys_defs.h
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
      || defined(NETBSD1) || defined(NETBSD2) || defined(NETBSD3) \
+Index: src/smtp/smtp_reuse.c
+--- src/smtp/smtp_reuse.c.orig	2008-12-04 01:06:42 +0100
++++ src/smtp/smtp_reuse.c	2009-01-04 11:11:45 +0100
+@@ -216,7 +216,9 @@
+     /*
+      * Avoid poor performance when TCP MSS > VSTREAM_BUFSIZE.
+      */
++#if 0
+     vstream_tweak_sock(stream);
++#endif
+ 
+     /*
+      * Update the list of used cached addresses.
