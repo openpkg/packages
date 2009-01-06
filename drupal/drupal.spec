@@ -66,7 +66,7 @@
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.x-dev
 %define       V_module_extlink             6.x-1.6
-%define       V_module_faq                 6.x-1.7
+%define       V_module_faq                 6.x-1.8
 %define       V_module_faq_ask             6.x-1.2
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.3-rc6
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090105
+Release:      20090106
 
 #   package options
 %option       with_mysql   yes
