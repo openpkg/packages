@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      1.19.2
-Release:      20080101
+Version:      1.20
+Release:      20090106
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -72,6 +72,8 @@ AutoReqProv:  no
     PERLPATH="%{l_prefix}/bin/perl" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --without-x
     PATH="`pwd`/src/roff/troff:$PATH"
     PATH="`pwd`/src/roff/groff:$PATH"
@@ -95,7 +97,9 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         datasubdir='$(dataprogramdir)' \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
+        infodir=$RPM_BUILD_ROOT%{l_prefix}/info
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true

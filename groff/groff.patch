@@ -1,20 +1,24 @@
 Index: src/devices/xditview/Makefile.sub
---- src/devices/xditview/Makefile.sub.orig	2004-11-25 08:17:00 +0100
-+++ src/devices/xditview/Makefile.sub	2005-09-07 10:45:14 +0200
-@@ -37,11 +37,11 @@
+--- src/devices/xditview/Makefile.sub.orig	2009-01-05 21:45:13 +0100
++++ src/devices/xditview/Makefile.sub	2009-01-06 11:42:11 +0100
+@@ -37,20 +37,6 @@
  	$(SHELL) $(srcdir)/ad2c $(srcdir)/GXditview.ad >GXditview-ad.h
  
- install_data: $(srcdir)/GXditview.ad
--	-test -d $(appresdir) || $(mkinstalldirs) $(appresdir)
--	if test -f $(appresdir)/GXditview; then \
--	  mv $(appresdir)/GXditview $(appresdir)/GXditview.old; \
+ install_data: $(srcdir)/GXditview.ad $(srcdir)/GXditview-color.ad
+-	-test -d $(DESTDIR)$(appresdir) \
+-	  || $(mkinstalldirs) $(DESTDIR)$(appresdir)
+-	if test -f $(DESTDIR)$(appresdir)/GXditview; then \
+-	  mv $(DESTDIR)$(appresdir)/GXditview \
+-	    $(DESTDIR)$(appresdir)/GXditview.old; \
 -	fi
--	$(INSTALL_DATA) $(srcdir)/GXditview.ad $(appresdir)/GXditview
-+#	-test -d $(appresdir) || $(mkinstalldirs) $(appresdir)
-+#	if test -f $(appresdir)/GXditview; then \
-+#	  mv $(appresdir)/GXditview $(appresdir)/GXditview.old; \
-+#	fi
-+#	$(INSTALL_DATA) $(srcdir)/GXditview.ad $(appresdir)/GXditview
+-	if test -f $(DESTDIR)$(appresdir)/GXditview-color; then \
+-	  mv $(DESTDIR)$(appresdir)/GXditview-color \
+-	    $(DESTDIR)$(appresdir)/GXditview-color.old; \
+-	fi
+-	$(INSTALL_DATA) $(srcdir)/GXditview.ad \
+-	  $(DESTDIR)$(appresdir)/GXditview
+-	$(INSTALL_DATA) $(srcdir)/GXditview-color.ad \
+-	  $(DESTDIR)$(appresdir)/GXditview-color
  
  uninstall_sub:
- 	-rm -f $(appresdir)/GXditview
+ 	-rm -f $(DESTDIR)$(appresdir)/GXditview
