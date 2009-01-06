@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20081225
+Release:      20090106
 
 #   package options
 %option       with_fsl      yes
@@ -317,7 +317,6 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.la \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol] \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2/*.la \
         $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2/*.a
 
     #   post-adjust installation
