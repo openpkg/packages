@@ -1,6 +1,6 @@
 Index: Extras/cluster.c
 --- Extras/cluster.c.orig	2006-07-09 16:19:21 +0200
-+++ Extras/cluster.c	2007-03-15 08:41:59 +0100
++++ Extras/cluster.c	2009-01-06 10:41:37 +0100
 @@ -13,6 +13,7 @@
  #include <sys/stat.h>
  #include <sys/socket.h>
@@ -10,18 +10,9 @@ Index: Extras/cluster.c
  #include <errno.h>
  #include <libgen.h>
 Index: configure
---- configure.orig	2007-01-22 13:20:44 +0100
-+++ configure	2007-03-15 08:41:59 +0100
-@@ -5132,7 +5132,7 @@
- else
-    { { echo "$as_me:$LINENO: error: *** Cannot find librpcsoc. Install package SUNWscpu. ***" >&5
- echo "$as_me: error: *** Cannot find librpcsoc. Install package SUNWscpu. ***" >&2;}
--   { (exit 1); exit 1; }; }
-+   }
- 
- fi
- 
-@@ -5148,10 +5148,6 @@
+--- configure.orig	2009-01-05 19:52:54 +0100
++++ configure	2009-01-06 10:41:37 +0100
+@@ -5707,10 +5707,6 @@
  
  
  
@@ -30,20 +21,5 @@ Index: configure
 -    CFLAGS="$CFLAGS -Wall -W"
 -  fi
  
- # Check whether --enable-cluster or --disable-cluster was given.
+ # Check whether --enable-cluster was given.
  if test "${enable_cluster+set}" = set; then
-Index: daemon.c
---- daemon.c.orig	2007-01-17 08:15:08 +0100
-+++ daemon.c	2007-03-15 08:44:31 +0100
-@@ -125,7 +125,11 @@
- 
-     l = sizeof(v);
- 
-+#if defined(__FreeBSD__)
-+    if (getsockopt(rqstp->rq_xprt->xp_fd, SOL_SOCKET, SO_TYPE, &v, &l) < 0) {
-+#else
-     if (getsockopt(rqstp->rq_xprt->xp_sock, SOL_SOCKET, SO_TYPE, &v, &l) < 0) {
-+#endif
- 	logmsg(LOG_CRIT, "unable to determine socket type");
- 	return -1;
-     }
