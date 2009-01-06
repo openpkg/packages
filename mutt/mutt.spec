@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.18
+%define       V_mutt                  1.5.19
 %define       V_mutt_patches          1.5.18
 %define       V_mutt_patches_sidebar  1.5.18.sidebar.20080611
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20080612
+Release:      20090106
 
 #   build options
 %option       with_pop       no
