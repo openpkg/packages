@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20090102
+Release:      20090109
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 
 %track
     prog xterm = {
-        comment   = "rse: version 238 introduces trouble with Vim if syntax highlighting is enabled"
+        comment   = "rse: version 238 introduces and 239 still makes trouble with Vim if syntax highlighting is enabled"
         version   = %{V_xterm}
         url       = ftp://dickey.his.com/xterm/
         regex     = xterm-(__VER__)\.tgz
