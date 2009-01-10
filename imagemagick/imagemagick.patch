@@ -1,19 +1,19 @@
 Index: PerlMagick/Makefile.PL.in
---- PerlMagick/Makefile.PL.in.orig	2008-08-17 03:01:11 +0200
-+++ PerlMagick/Makefile.PL.in	2008-08-18 19:33:38 +0200
+--- PerlMagick/Makefile.PL.in.orig	2009-01-03 16:55:31 +0100
++++ PerlMagick/Makefile.PL.in	2009-01-10 20:46:53 +0100
 @@ -77,7 +77,7 @@
     'INSTALLBIN'	=> '@BIN_DIR@',
  
     # Library specification
--   'LIBS'	=> [ '-L@MAGICKCORE_PATH@ -L../magick/.libs -lMagickCore -L../wand/.libs -lMagickWand' ],
-+   'LIBS'	=> [ '-L@MAGICKCORE_PATH@ -L../magick/.libs -lMagickCore -L../wand/.libs -lMagickWand @LDFLAGS@ -llcms -ltiff -lfreetype -ljasper -ljpeg -lpng -lbz2 -lxml2 -liconv -lz -lm' ],
+-   'LIBS'	=> [ '-L@MAGICKCORE_PATH@ -L../magick/.libs -lMagickCore -L../wand/.libs -lMagickWand -lperl @MATH_LIBS@' ],
++   'LIBS'	=> [ '-L@MAGICKCORE_PATH@ -L../magick/.libs -lMagickCore -L../wand/.libs -lMagickWand -lperl @MATH_LIBS@ @LDFLAGS@ -llcms -ltiff -lfreetype -ljasper -ljpeg -lpng -lbz2 -lxml2 -liconv -lz -lm' ],
  
     # Perl binary name (if a Perl binary is built)
     'MAP_TARGET'	=> 'PerlMagick',
 Index: configure
---- configure.orig	2008-08-17 20:29:52 +0200
-+++ configure	2008-08-18 19:30:22 +0200
-@@ -48156,7 +48156,7 @@
+--- configure.orig	2009-01-10 06:02:50 +0100
++++ configure	2009-01-10 20:46:04 +0100
+@@ -48143,7 +48143,7 @@
  # Append VALUE to the end of shell variable VAR.
  func_append ()
  {
