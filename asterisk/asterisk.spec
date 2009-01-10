@@ -25,7 +25,7 @@
 %define       V_opkg                     1.6.0.3
 %define       V_asterisk                 1.6.0.3
 %define       V_asterisk_addons          1.6.0.1
-%define       V_asterisk_sounds_core_en  1.4.13
+%define       V_asterisk_sounds_core_en  1.4.14
 %define       V_asterisk_sounds_core_de  20080705
 %define       V_asterisk_sounds_extra_en 1.4.8
 %define       V_chan_capi                1_6_1
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090108
+Release:      20090110
 
 #   package options
 %option       with_dahdi   no
