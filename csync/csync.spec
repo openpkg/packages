@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.41.95
-Release:      20080926
+Version:      0.41.97
+Release:      20090110
 
 #   list of sources
 Source0:      http://www.csync.org/files/csync-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog csync = {
         version   = %{version}
-        url       = http://www.csync.org/get-it/
+        url       = http://www.csync.org/files/
         regex     = csync-(__VER__)\.tar\.gz
     }
 
@@ -89,6 +89,7 @@ AutoReqProv:  no
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/csync
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/csync
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/csync \

@@ -1,6 +1,6 @@
 Index: client/CMakeLists.txt
---- client/CMakeLists.txt.orig	2008-09-10 11:35:13 +0200
-+++ client/CMakeLists.txt	2008-09-25 17:58:44 +0200
+--- client/CMakeLists.txt.orig	2008-12-30 10:52:43 +0100
++++ client/CMakeLists.txt	2009-01-10 11:08:04 +0100
 @@ -19,6 +19,7 @@
  set(CLIENT_LINK_LIBRARIES
    ${CLIENT_EXECUTABLE}
@@ -10,8 +10,8 @@ Index: client/CMakeLists.txt
  
  set(client_SRCS
 Index: cmake/Modules/DefineCompilerFlags.cmake
---- cmake/Modules/DefineCompilerFlags.cmake.orig	2008-09-10 11:35:13 +0200
-+++ cmake/Modules/DefineCompilerFlags.cmake	2008-09-25 17:59:03 +0200
+--- cmake/Modules/DefineCompilerFlags.cmake.orig	2008-12-30 10:52:43 +0100
++++ cmake/Modules/DefineCompilerFlags.cmake	2009-01-10 11:08:04 +0100
 @@ -31,15 +31,9 @@
      )
    endif (CMAKE_SIZEOF_VOID_P MATCHES "8")
@@ -30,8 +30,8 @@ Index: cmake/Modules/DefineCompilerFlags.cmake
    check_c_compiler_flag("-D_FORTIFY_SOURCE=2" WITH_FORTIFY_SOURCE)
    if (WITH_FORTIFY_SOURCE)
 Index: cmake/Modules/FindDlfcn.cmake
---- cmake/Modules/FindDlfcn.cmake.orig	2008-09-10 11:35:13 +0200
-+++ cmake/Modules/FindDlfcn.cmake	2008-09-25 17:58:44 +0200
+--- cmake/Modules/FindDlfcn.cmake.orig	2008-12-30 10:52:43 +0100
++++ cmake/Modules/FindDlfcn.cmake	2009-01-10 11:08:04 +0100
 @@ -53,9 +53,9 @@
      )
    endif (DL_FOUND)
@@ -45,8 +45,8 @@ Index: cmake/Modules/FindDlfcn.cmake
    if (DLFCN_FOUND)
      if (NOT Dlfcn_FIND_QUIETLY)
 Index: cmake/Modules/FindRT.cmake
---- cmake/Modules/FindRT.cmake.orig	2008-09-10 11:35:13 +0200
-+++ cmake/Modules/FindRT.cmake	2008-09-25 17:58:44 +0200
+--- cmake/Modules/FindRT.cmake.orig	2008-12-30 10:52:43 +0100
++++ cmake/Modules/FindRT.cmake	2009-01-10 11:08:04 +0100
 @@ -53,9 +53,9 @@
      )
    endif (RT_FOUND)
@@ -60,24 +60,24 @@ Index: cmake/Modules/FindRT.cmake
    if (RT_FOUND)
      if (NOT RT_FIND_QUIETLY)
 Index: src/csync_propagate.c
---- src/csync_propagate.c.orig	2008-09-10 11:35:12 +0200
-+++ src/csync_propagate.c	2008-09-25 17:58:44 +0200
+--- src/csync_propagate.c.orig	2008-12-30 10:52:43 +0100
++++ src/csync_propagate.c	2009-01-10 11:08:39 +0100
 @@ -103,10 +103,12 @@
    /* Open the source file */
    ctx->replica = srep;
    flags = O_RDONLY|O_NOFOLLOW;
 +#if defined(O_NOATIME)
    /* O_NOATIME can only be set by the owner of the file or the superuser */
-   if (st->uid == getuid() || geteuid() == 0) {
+   if (st->uid == ctx->pwd.uid || ctx->pwd.euid == 0) {
      flags |= O_NOATIME;
    }
 +#endif
-   sfp = csync_vio_open(ctx, suri, O_RDONLY|O_NOFOLLOW, 0);
+   sfp = csync_vio_open(ctx, suri, flags, 0);
    if (sfp == NULL) {
      if (errno == ENOMEM) {
 Index: src/std/c_file.c
---- src/std/c_file.c.orig	2008-09-10 11:35:12 +0200
-+++ src/std/c_file.c	2008-09-25 17:58:44 +0200
+--- src/std/c_file.c.orig	2008-12-30 10:52:43 +0100
++++ src/std/c_file.c	2009-01-10 11:08:04 +0100
 @@ -93,14 +93,22 @@
        /* done */
        break;
