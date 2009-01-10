@@ -28,7 +28,7 @@
 #   package version
 %define       V_full         4.4
 %define       V_comp         44
-%define       V_snap         20090102
+%define       V_snap         20090109
 
 #   package information
 Name:         gcc44
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090103
+Release:      20090110
 
 #   package options
 %option       with_binutils  yes
