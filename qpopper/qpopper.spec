@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      4.0.15
-Release:      20081023
+Version:      4.0.16
+Release:      20090111
 
 #   package options
 %option       with_fsl  yes
 %option       with_pam  no
 
 #   list of sources
-Source0:      http://www.ring.gr.jp/archives/net/mail/qpopper/qpopper%{version}.tar.gz
+Source0:      ftp://ftp.qualcomm.com/eudora/servers/unix/popper/qpopper%{version}.tar.gz
 Source1:      rc.qpopper
 Source2:      fsl.qpopper
 Patch0:       qpopper.patch
@@ -68,7 +68,7 @@ Conflicts:    teapop
 %track
     prog qpopper = {
         version   = %{version}
-        url       = http://www.ring.gr.jp/archives/net/mail/qpopper/
+        url       = ftp://ftp.qualcomm.com/eudora/servers/unix/popper/
         regex     = qpopper(__VER__)\.tar\.gz
     }
 
