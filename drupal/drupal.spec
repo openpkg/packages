@@ -175,7 +175,7 @@
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
 %define       V_module_tinymce             6.x-1.1-dev
-%define       V_module_tinytinymce         6.x-1.11
+%define       V_module_tinytinymce         6.x-1.12
 %define       V_module_token               6.x-1.11
 %define       V_module_trackback           6.x-1.1
 %define       V_module_trash               6.x-1.x-dev
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090110
+Release:      20090111
 
 #   package options
 %option       with_mysql   yes
