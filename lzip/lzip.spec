@@ -1,6 +1,6 @@
 ##
 ##  lzip.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -25,14 +25,14 @@
 Name:         lzip
 Summary:      LZMA Compression
 URL:          http://www.nongnu.org/lzip/lzip.html
-Vendor:       Antonia Diaz Diaz
+Vendor:       Antonio Diaz Diaz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
 Version:      1.3
-Release:      20090104
+Release:      20090111
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.gz
