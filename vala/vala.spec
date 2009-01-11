@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.5
-%define       V_minor 4
+%define       V_minor 5
 
 #   package information
 Name:         vala
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090108
+Release:      20090111
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.bz2
