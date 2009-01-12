@@ -58,7 +58,7 @@
 %define       V_xml_parser              2.36
 %define       V_xml_quote               1.02
 %define       V_xml_regexp              0.03
-%define       V_xml_rss                 1.42
+%define       V_xml_rss                 1.43
 %define       V_xml_sablotron           1.01
 %define       V_xml_sax                 0.96
 %define       V_xml_sax_base            1.02
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090110
+Release:      20090112
 
 #   package options
 %option       with_libxml            no
