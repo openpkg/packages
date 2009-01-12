@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      2.8.1
-Release:      20090111
+Release:      20090112
 
 #   list of sources
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
@@ -50,7 +50,7 @@ AutoReqProv:  no
     environment for statistical computing and graphics.
 
 %track
-    prog r = {
+    prog librmath = {
         version   = %{version}
         url       = http://cran.r-project.org/src/base/R-2/
         regex     = R-(__VER__)\.tar\.gz
