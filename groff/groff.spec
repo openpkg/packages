@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      1.20.1
-Release:      20090110
+Release:      20090113
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -60,9 +60,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e 's/s,@g@,$g,;t t/s,@g@,,;t t/' \
-        configure
 
 %build
     CC="%{l_cc}" \
@@ -94,12 +91,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}
-    %{l_make} %{l_mflags} install \
-        datasubdir='$(dataprogramdir)' \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
-        infodir=$RPM_BUILD_ROOT%{l_prefix}/info
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
