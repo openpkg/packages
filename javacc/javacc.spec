@@ -24,7 +24,7 @@
 #   package version
 %define       V_javacc 4.2
 %define       V_subdir 17/117793
-%define       V_freecc 0.9.2
+%define       V_freecc 0.9.3
 
 #   package information
 Name:         javacc
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      %{V_javacc}
-Release:      20081122
+Release:      20090113
 
 #   list of sources
 Source0:      http://javacc.dev.java.net/files/documents/%{V_subdir}/javacc-%{V_javacc}.tar.gz
