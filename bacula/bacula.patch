@@ -1,6 +1,6 @@
 Index: manpages/Makefile.in
 --- manpages/Makefile.in.orig	2007-04-24 17:47:01 +0200
-+++ manpages/Makefile.in	2008-07-09 07:45:59 +0200
++++ manpages/Makefile.in	2009-01-13 16:55:33 +0100
 @@ -20,23 +20,21 @@
  install:
  	$(MKDIR) $(DESTDIR)/$(mandir)/man8
@@ -33,7 +33,7 @@ Index: manpages/Makefile.in
  clean:	dummy
 Index: scripts/bacula.in
 --- scripts/bacula.in.orig	2008-07-06 15:06:15 +0200
-+++ scripts/bacula.in	2008-07-09 07:53:22 +0200
++++ scripts/bacula.in	2009-01-13 16:55:33 +0100
 @@ -15,30 +15,36 @@
  #  
  SCRIPTDIR=@scriptdir@
@@ -83,21 +83,21 @@ Index: scripts/bacula.in
  
     *)
 Index: scripts/btraceback.in
---- scripts/btraceback.in.orig	2008-06-01 10:49:00 +0200
-+++ scripts/btraceback.in	2008-07-09 07:45:59 +0200
-@@ -12,6 +12,9 @@
- PNAME="${PNAME} on `hostname`"
+--- scripts/btraceback.in.orig	2008-10-31 09:32:10 +0100
++++ scripts/btraceback.in	2009-01-13 22:59:41 +0100
+@@ -13,6 +13,9 @@
+ WD="@working_dir@"
  if test `uname -s` = SunOS ; then
-   gcore -o @working_dir@/${PNAME} $2
+   gcore -o ${WD}/${PNAME} $2
 +fi
 +if test `uname -s` = SunOS &&
 +   test -n `which dbx 2>/dev/null` ; then
-   dbx $1 $2 <@scriptdir@/btraceback.dbx 2>&1 \
+   dbx $1 $2 <@scriptdir@/btraceback.dbx >${WD}/bacula.$$.traceback 2>&1
+   cat ${WD}/bacula.$$.traceback \
     | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
- else
 Index: src/dird/bacula-dir.conf.in
 --- src/dird/bacula-dir.conf.in.orig	2008-06-19 21:44:34 +0200
-+++ src/dird/bacula-dir.conf.in	2008-07-09 07:45:59 +0200
++++ src/dird/bacula-dir.conf.in	2009-01-13 16:55:33 +0100
 @@ -29,7 +29,8 @@
    Level = Incremental
    Client = @hostname@-fd 
