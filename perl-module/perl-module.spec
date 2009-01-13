@@ -34,7 +34,7 @@
 %define       V_extutils_makemaker       6.42
 %define       V_extutils_xsbuilder       0.28
 %define       V_module_scandeps          0.89
-%define       V_module_build             0.3101
+%define       V_module_build             0.31011
 %define       V_module_corelist          2.15
 %define       V_module_info              0.31
 %define       V_module_locate            1.7
