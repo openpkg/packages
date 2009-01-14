@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD-style
-Version:      0.2
-Release:      20080505
+Version:      0.3
+Release:      20090114
 
 #   list of sources
 Source0:      http://neon1.net/mod_auth_pubtkt/mod_auth_pubtkt-%{version}.tar.gz
@@ -59,11 +59,11 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n mod_auth_pubtkt
+    %setup -q -n mod_auth_pubtkt-%{version}
 
 %build
     #   build module
-    ./configure --apxs=%{l_prefix}/sbin/apxs
+    sh ./configure --apxs=%{l_prefix}/sbin/apxs
     %{l_make} %{l_mflags}
 
 %install
