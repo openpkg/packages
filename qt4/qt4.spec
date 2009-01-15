@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist  4.5.0-beta1
+%define       V_opkg  4.5.0b1
+
 #   package information
 Name:         qt4
 Summary:      The Qt Toolkit
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
-Version:      4.3.4
+Version:      %{V_opkg}
 Release:      20090115
 
 #   list of sources
-Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
+Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,13 +61,13 @@ AutoReqProv:  no
 
 %track
     prog qt4 = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = ftp://ftp.trolltech.com/pub/qt/source/
         regex     = qt-x11-opensource-src-(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
 %prep
-    %setup -q -n qt-x11-opensource-src-%{version}
+    %setup -q -n qt-x11-opensource-src-%{V_dist}
 
     #   avoid dependencies external to OpenPKG instance
     %{l_shtool} subst \
