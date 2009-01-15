@@ -22,7 +22,7 @@
 ##
 
 #   package options
-%define       V_opensips  1.4.3
+%define       V_opensips  1.4.4
 %define       V_rtpproxy  1.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        VoIP
 License:      GPL
 Version:      %{V_opensips}
-Release:      20081209
+Release:      20090115
 
 #   package options
 %option       with_fsl  yes
