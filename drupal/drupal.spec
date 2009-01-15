@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.8
+%define       V_drupal                     6.9
 
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.0-beta2
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090113
+Release:      20090115
 
 #   package options
 %option       with_mysql   yes
