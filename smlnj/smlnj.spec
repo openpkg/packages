@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD-like
-Version:      110.67
-Release:      20080101
+Version:      110.69
+Release:      20090115
 
 #   package options
 %option       with_x11  no
@@ -49,13 +49,12 @@ Source7:      http://smlnj.cs.uchicago.edu/dist/working/%{version}/eXene.tgz
 Source8:      http://smlnj.cs.uchicago.edu/dist/working/%{version}/ml-burg.tgz
 Source9:      http://smlnj.cs.uchicago.edu/dist/working/%{version}/ml-lex.tgz
 Source10:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/ml-yacc.tgz
-Source11:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/ml-nlffi-lib.tgz
-Source12:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/ml-nlffigen.tgz
-Source13:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/runtime.tgz
-Source14:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-c.tgz
-Source15:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-lib.tgz
-Source16:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/system.tgz
-Source17:     smlnj-config.sh
+Source11:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/nlffi.tgz
+Source12:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/runtime.tgz
+Source13:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-c.tgz
+Source14:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/smlnj-lib.tgz
+Source15:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/system.tgz
+Source16:     smlnj-config.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,7 +91,7 @@ AutoReqProv:  no
         %{SOURCE0}  %{SOURCE1}  %{SOURCE2}  %{SOURCE3}  %{SOURCE4} \
         %{SOURCE5}  %{SOURCE6}  %{SOURCE7}  %{SOURCE8}  %{SOURCE9} \
         %{SOURCE10} %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} \
-        %{SOURCE15} %{SOURCE16}; do
+        %{SOURCE15}; do
         cp $tarball .
     done
 
