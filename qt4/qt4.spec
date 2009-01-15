@@ -24,15 +24,15 @@
 #   package information
 Name:         qt4
 Summary:      The Qt Toolkit
-URL:          http://www.trolltech.com/products/qt/x11.html
-Vendor:       TrollTech AS
+URL:          http://www.qtsoftware.com/
+Vendor:       Nokia
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
 Version:      4.3.4
-Release:      20080225
+Release:      20090115
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{version}.tar.gz
