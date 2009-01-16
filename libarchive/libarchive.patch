@@ -12,7 +12,17 @@ Index: Makefile.in
  DISTCHECK_CONFIGURE_FLAGS = --enable-bsdtar --enable-bsdcpio
 Index: cpio/cpio.c
 --- cpio/cpio.c.orig	2008-12-28 21:08:16 +0100
-+++ cpio/cpio.c	2008-12-29 09:10:01 +0100
++++ cpio/cpio.c	2009-01-17 00:17:29 +0100
+@@ -29,6 +29,9 @@
+ __FBSDID("$FreeBSD: src/usr.bin/cpio/cpio.c,v 1.15 2008/12/06 07:30:40 kientzle Exp $");
+ 
+ #include <sys/types.h>
++#ifdef MAJOR_IN_MKDEV
++#   include <sys/mkdev.h>
++#endif
+ #include <archive.h>
+ #include <archive_entry.h>
+ 
 @@ -60,6 +60,9 @@
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
