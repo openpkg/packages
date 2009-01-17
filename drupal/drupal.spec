@@ -57,7 +57,7 @@
 %define       V_module_daily               6.x-1.1
 %define       V_module_dashplayer          6.x-1.2
 %define       V_module_devel               6.x-1.13
-%define       V_module_dhtml_menu          6.x-3.3
+%define       V_module_dhtml_menu          6.x-3.4
 %define       V_module_diff                6.x-2.0
 %define       V_module_dir_listing         6.x-1.0-beta1
 %define       V_module_download_count      6.x-1.3
