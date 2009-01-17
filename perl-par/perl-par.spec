@@ -25,6 +25,7 @@
 %define       V_perl                  5.10.0
 %define       V_par_dist              0.42
 %define       V_par                   0.983
+%define       V_par_packer            0.982
 
 #   package information
 Name:         perl-par
@@ -37,11 +38,12 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090104
+Release:      20090117
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/PAR/PAR-Dist-%{V_par_dist}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/PAR/PAR-%{V_par}.tar.gz
+Source2:      http://www.cpan.org/modules/by-module/PAR/PAR-Packer-%{V_par_packer}.tar.gz
 Patch0:       perl-par.patch
 
 #   build information
@@ -49,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-comp, perl-sys, perl-crypto, perl-module
-PreReq:       perl-comp, perl-sys, perl-crypto, perl-module
+BuildPreReq:  perl-comp, perl-sys, perl-crypto, perl-module, perl-parse
+PreReq:       perl-comp, perl-sys, perl-crypto, perl-module, perl-parse
 AutoReq:      no
 AutoReqProv:  no
 
@@ -58,6 +60,7 @@ AutoReqProv:  no
     Perl modules for use with Perl archive:
     - PAR::Dist (%{V_par_dist})
     - PAR (%{V_par})
+    - PAR::Packer (%{V_par_packer})
 
 %track
     prog perl-par:PAR-Dist = {
@@ -70,10 +73,16 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/PAR/
         regex     = PAR-(__VER__)\.tar\.gz
     }
+    prog perl-par:PAR-Packer = {
+        version   = %{V_par_packer}
+        url       = http://www.cpan.org/modules/by-module/PAR/
+        regex     = PAR-Packer-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
+    %setup -q -T -D -a 2
     %patch -p0
 
 %build
@@ -83,6 +92,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
