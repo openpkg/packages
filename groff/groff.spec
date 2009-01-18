@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      1.20.1
-Release:      20090113
+Release:      20090118
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
@@ -84,8 +84,7 @@ AutoReqProv:  no
         ) >workaround/$tool
         chmod a+x workaround/$tool
     done
-    %{l_make} %{l_mflags} \
-        datasubdir='$(dataprogramdir)'
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
