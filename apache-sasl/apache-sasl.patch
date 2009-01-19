@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2008-04-04 22:19:20 +0200
++++ configure	2009-01-19 15:46:42 +0100
+@@ -19665,7 +19665,7 @@
+ 
+ 
+ 	ap_httpd="`$APXS -q SBINDIR`/`$APXS -q TARGET`"
+-	ap_httpd_version="`$ap_httpd -v | grep 'version' | sed -e 's!.*/\([[:digit:].]*\).*$!\1!'`"
++	ap_httpd_version="`$ap_httpd -v | grep 'version' | sed -e 's!.*/\([0-9.][0-9.]*\).*$!\1!'`"
+ 
+ 	if test "x" != "x"
+ 	then
