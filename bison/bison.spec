@@ -1,6 +1,6 @@
 ##
 ##  bison.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20081213
+Release:      20090120
 
 #   package options
 %option       with_old   no
@@ -82,15 +82,21 @@ Conflicts:    yacc
     %patch -p0 -d bison-%{V_new}
     %setup -q -T -D -a 1
     %{l_shtool} subst \
+        -e 's;ac_config_files.*etc/bench\.pl";;' \
+        bison-%{V_new}/configure
+    %{l_shtool} subst \
         -e 's;^\( *SUBDIRS = .*\) examples\(.*\)$;\1\2;' \
+        -e 's;^\( *SUBDIRS = .*\) tests\(.*\)$;\1\2;' \
+        -e 's;^\( *SUBDIRS = .*\) etc\(.*\)$;\1\2;' \
         bison-%{V_new}/Makefile.in
+    touch bison-%{V_new}/doc/bison.1
 
 %build
     ( cd bison-%{V_new}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CONFIG_SHELL=/bin/sh \
-      ./configure \
+      CONFIG_SHELL="%{l_bash}" \
+      "%{l_bash}" configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --infodir=%{l_prefix}/info \
