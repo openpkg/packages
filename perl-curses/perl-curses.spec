@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl            5.10.0
-%define       V_curses          1.26
+%define       V_curses          1.27
 %define       V_curses_ui       0.9607
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090103
+Release:      20090121
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
