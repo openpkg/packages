@@ -29,6 +29,7 @@
 %define       V_net_scp            0.08
 %define       V_net_scp_expect     0.14
 %define       V_net_sftp_foreign   1.46
+%define       V_net_openssh        0.20
 
 #   package information
 Name:         perl-ssh
@@ -41,7 +42,7 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081228
+Release:      20090122
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSH2-%{V_net_ssh2}.tar.gz
@@ -50,6 +51,7 @@ Source2:      http://www.cpan.org/modules/by-module/Net/Net-SSH-Expect-%{V_net_s
 Source3:      http://www.cpan.org/modules/by-module/Net/Net-SCP-%{V_net_scp}.tar.gz
 Source4:      http://www.cpan.org/modules/by-module/Net/Net-SCP-Expect-%{V_net_scp_expect}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Net/Net-SFTP-Foreign-%{V_net_sftp_foreign}.tar.gz
+Source6:      http://www.cpan.org/authors/id/S/SA/SALVA/Net-OpenSSH-%{V_net_openssh}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -69,6 +71,7 @@ AutoReqProv:  no
     - Net::SCP (%{V_net_scp})
     - Net::SCP::Expect (%{V_net_scp_expect})
     - Net::SFTP::Foreign (%{V_net_sftp_foreign})
+    - Net::OpenSSH (%{V_net_openssh})
 
 %track
     prog perl-ssh:Net-SSH2 = {
@@ -101,6 +104,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-SFTP-Foreign-(__VER__)\.tar\.gz
     }
+    prog perl-ssh:Net-OpenSSH = {
+        version   = %{V_net_openssh}
+        url       = http://www.cpan.org/authors/id/S/SA/SALVA/
+        regex     = Net-OpenSSH-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -109,6 +117,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
 
 %build
 
@@ -126,6 +135,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE3} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE4} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE5} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE6} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
