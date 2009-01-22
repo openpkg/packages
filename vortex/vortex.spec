@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 1.0.16
-%define       V_internal b3655.g3655
+%define       V_external 1.0.17
+%define       V_internal b3739.g3739
 
 #   package information
 Name:         vortex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20081115
+Release:      20090122
 
 #   package options
 %option       with_ssl     yes
