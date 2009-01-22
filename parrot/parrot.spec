@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.8.2
-Release:      20081219
+Version:      0.9.0.1
+Release:      20090122
 
 #   package options
 %option       with_icu  no
@@ -103,7 +103,7 @@ AutoReqProv:  no
 %install
     #   install program
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} reallyinstall \
+    %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}/share/parrot \
         EXEC_PREFIX=%{l_prefix}/share/parrot \
