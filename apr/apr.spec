@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20081101
+Release:      20090124
 
 #   package options
 %option       with_threads  no
@@ -44,6 +44,9 @@ Release:      20081101
 %option       with_gdbm     no
 %option       with_iconv    no
 %option       with_ldap     no
+%option       with_pgsql    no
+%option       with_mysql    no
+%option       with_sqlite   no
 
 #   list of sources
 Source0:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.gz
@@ -72,6 +75,18 @@ PreReq:       libiconv
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl >= 0.9.8
 PreReq:       openldap, openssl >= 0.9.8
+%endif
+%if "%{with_pgsql}" == "yes"
+BuildPreReq:  postgresql
+PreReq:       postgresql
+%endif
+%if "%{with_mysql}" == "yes"
+BuildPreReq:  mysql
+PreReq:       mysql
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -158,6 +173,15 @@ AutoReqProv:  no
           --with-ldap \
           --with-ldap-include=%{l_prefix}/include/ \
           --with-ldap-lib=%{l_prefix}/lib \
+%endif
+%if "%{with_pgsql}" == "yes"
+          --with-pgsql=%{l_prefix} \
+%endif
+%if "%{with_mysql}" == "yes"
+          --with-mysql=%{l_prefix} \
+%endif
+%if "%{with_sqlite}" == "yes"
+          --with-sqlite3=%{l_prefix} \
 %endif
           --disable-shared
       %{l_make} %{l_mflags -O}
