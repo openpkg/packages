@@ -128,7 +128,6 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --includedir=%{l_prefix}/include/apr \
           --datadir=%{l_prefix}/share/apr \
-          --disable-threads \
 %if "%{with_threads}" == "yes"
           --enable-threads \
 %else
