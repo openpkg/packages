@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.11
-Release:      20081214
+Release:      20090124
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -47,6 +47,7 @@ Release:      20081214
 %option       with_mod_ssl              no
 %option       with_mod_dav              no
 %option       with_mod_ldap             no
+%option       with_mod_dbd              no
 %option       with_mod_proxy            no
 %option       with_mod_cache            no
 %option       with_mod_diskcache        no
@@ -202,6 +203,10 @@ AutoReqProv:  no
 %if "%{with_mod_ldap}" == "yes"
         --enable-ldap \
         --enable-authnz-ldap \
+%endif
+%if "%{with_mod_dbd}" == "yes"
+        --enable-dbd \
+        --enable-authn-dbd \
 %endif
 %if "%{with_mod_proxy}" == "yes"
         --enable-proxy \
