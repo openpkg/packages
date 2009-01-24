@@ -44,6 +44,7 @@ Release:      20090124
 %option       with_gdbm     no
 %option       with_iconv    no
 %option       with_ldap     no
+%option       with_odbc     no
 %option       with_pgsql    no
 %option       with_mysql    no
 %option       with_sqlite   no
@@ -75,6 +76,10 @@ PreReq:       libiconv
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap, openssl >= 0.9.8
 PreReq:       openldap, openssl >= 0.9.8
+%endif
+%if "%{with_odbc}" == "yes"
+BuildPreReq:  ODBC
+PreReq:       ODBC
 %endif
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
@@ -129,7 +134,8 @@ AutoReqProv:  no
 %else
           --disable-threads \
 %endif
-          --disable-shared
+          --enable-shared \
+          --enable-static
       %{l_make} %{l_mflags -O}
     ) || exit $?
     ( cd apr-util-%{V_apr_util}
@@ -174,16 +180,29 @@ AutoReqProv:  no
           --with-ldap-include=%{l_prefix}/include/ \
           --with-ldap-lib=%{l_prefix}/lib \
 %endif
+%if "%{with_odbc}" == "yes"
+          --with-odbc=%{l_prefix} \
+%else
+          --without-odbc \
+%endif
 %if "%{with_pgsql}" == "yes"
           --with-pgsql=%{l_prefix} \
+%else
+          --without-pgsql \
 %endif
 %if "%{with_mysql}" == "yes"
           --with-mysql=%{l_prefix} \
+%else
+          --without-mysql \
 %endif
 %if "%{with_sqlite}" == "yes"
           --with-sqlite3=%{l_prefix} \
+%else
+          --without-sqlite3 \
 %endif
-          --disable-shared
+          --enable-util-dso \
+          --enable-shared \
+          --enable-static
       %{l_make} %{l_mflags -O}
     ) || exit $?
 
@@ -197,7 +216,9 @@ AutoReqProv:  no
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/apr.exp
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/aprutil.exp
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/apr-util-1/*.a
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so*
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
