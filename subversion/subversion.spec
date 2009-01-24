@@ -211,6 +211,7 @@ Provides:     subversion = %{version}-%{release}
         --with-ruby=%{l_prefix}/bin/ruby \
 %endif
         --disable-nls \
+        --disable-threads \
         --disable-shared \
         --enable-static
 
