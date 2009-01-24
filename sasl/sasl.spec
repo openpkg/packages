@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20090106
+Release:      20090124
 
 #   package options
 %option       with_fsl      yes
@@ -53,6 +53,7 @@ Source0:      ftp://ftp.andrew.cmu.edu/pub/cyrus-mail/cyrus-sasl-%{version}.tar.
 Source1:      rc.sasl
 Source2:      fsl.sasl
 Source3:      saslauthd.conf
+Source4:      sasl.pc
 Patch0:       sasl.patch
 
 #   build information
@@ -377,10 +378,24 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE fsl.sasl} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
+    #   install pkg-config configuration
+    libs="-lsasl2"
+    case "%{l_platform -t}" in
+        *-linux* ) libs="$libs -ldl" ;;
+    esac
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e "s;@version@;%{version};" \
+        -e "s;@libs@;$libs;" \
+        %{SOURCE sasl.pc} \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
