@@ -20,7 +20,7 @@
 ##
 
 # configuration
-prefix="${1-/openpkg}"
+prefix="${1-@l_prefix@}"
 tag="${2-snakeoil}"
 password="${3-snakeoil}"
 domain="${4-snakeoil.invalid}"
@@ -29,6 +29,7 @@ lifetime="${6-3650}"
 num_server="${7-2}"
 num_client="${8-4}"
 num_object="${9-4}"
+outdir="."
 
 # display processing information
 echo "++ creating CSP environment"
@@ -38,7 +39,7 @@ rm -rf etc csp
 ln -s $prefix/etc/csp etc
 mkdir csp
 $prefix/bin/csp $tag create
-mkdir dat 2>/dev/null || true
+mkdir $outdir 2>/dev/null || true
 
 # optionally adjust configuration
 $prefix/bin/shtool subst -q \
@@ -56,20 +57,20 @@ idx=0
 
 # make all files available under common path
 echo "-- $tag-ca.key.pem"
-cp csp/$tag/private/ca.key dat/$tag-ca.key.pem
+cp csp/$tag/private/ca.key $outdir/$tag-ca.key.pem
 echo "-- $tag-ca.crt.pem"
-cp csp/$tag/ca.crt dat/$tag-ca.crt.pem 
+cp csp/$tag/ca.crt $outdir/$tag-ca.crt.pem 
 
 # provide textual presentations
 echo "-- $tag-ca.key.txt"
 $prefix/bin/openssl rsa \
-    -in dat/$tag-ca.key.pem -passin pass:$password \
-    -out dat/$tag-ca.key.txt \
+    -in $outdir/$tag-ca.key.pem -passin pass:$password \
+    -out $outdir/$tag-ca.key.txt \
     -noout -text
 echo "-- $tag-ca.crt.txt"
 $prefix/bin/openssl x509 \
-    -in dat/$tag-ca.crt.pem \
-    -out dat/$tag-ca.crt.txt \
+    -in $outdir/$tag-ca.crt.pem \
+    -out $outdir/$tag-ca.crt.txt \
     -noout -text
 
 # generate regular private keys and certificates
@@ -91,45 +92,45 @@ for type in server client object; do
         department=`perl -e 'printf("%s%s", uc(substr($ARGV[0], 0, 1)), substr($ARGV[0], 1));' $type`
         keysize=1024; if [ ".$type" = .server ]; then keysize=2048; fi
         $prefix/bin/csp $tag request \
-            --csrfile=dat/$tag-$name.csr.pem \
-            --keyfile=dat/$tag-$name.key.pem \
+            --csrfile=$outdir/$tag-$name.csr.pem \
+            --keyfile=$outdir/$tag-$name.key.pem \
             --keysize=$keysize --keypass=$password \
             "CN=$name.$domain, OU=$department, O=$organization"
 
         # generate server certificate
         echo "-- $tag-$name.crt.pem"
         echo "y" | $prefix/bin/csp $tag sign \
-            --csrfile=dat/$tag-$name.csr.pem \
+            --csrfile=$outdir/$tag-$name.csr.pem \
             --type=$type --days=$lifetime --capass=$password >/dev/null
 
         # cleanup by removing certificate request
-        rm -f dat/$tag-$name.csr.pem
+        rm -f $outdir/$tag-$name.csr.pem
 
         # make all files available under common path
         idx=`expr $idx + 1`
         cp  csp/$tag/certs/`echo . | awk '{ printf("%02X", idx); }' idx=$idx`.pem \
-            dat/$tag-$name.crt.pem
+            $outdir/$tag-$name.crt.pem
 
         # provide textual presentations
         echo "-- $tag-$name.key.txt"
         $prefix/bin/openssl rsa \
-            -in dat/$tag-$name.key.pem -passin pass:$password \
-            -out dat/$tag-$name.key.txt \
+            -in $outdir/$tag-$name.key.pem -passin pass:$password \
+            -out $outdir/$tag-$name.key.txt \
             -noout -text
         echo "-- $tag-$name.crt.txt"
         $prefix/bin/openssl x509 \
-            -in dat/$tag-$name.crt.pem \
-            -out dat/$tag-$name.crt.txt \
+            -in $outdir/$tag-$name.crt.pem \
+            -out $outdir/$tag-$name.crt.txt \
             -noout -text
 
         # make server private key insecure but necessarily unprotected
         # for unattended use by a server daemon
         if [ ".$type" = .server ]; then
             $prefix/bin/openssl rsa \
-                -in  dat/$tag-$name.key.pem -passin pass:$password \
-                -out dat/$tag-$name.key.pem.new 2>/dev/null
-            mv  dat/$tag-$name.key.pem.new \
-                dat/$tag-$name.key.pem
+                -in  $outdir/$tag-$name.key.pem -passin pass:$password \
+                -out $outdir/$tag-$name.key.pem.new 2>/dev/null
+            mv  $outdir/$tag-$name.key.pem.new \
+                $outdir/$tag-$name.key.pem
         fi
     done
 done

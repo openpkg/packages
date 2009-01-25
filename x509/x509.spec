@@ -66,14 +66,19 @@ AutoReqProv:  no
 
 %build
     #   just make linting happy ;-)
-    cat %{SOURCE x509-ca.sh} %{SOURCE x509-ca.pl} >/dev/null
-    cat %{SOURCE x509-example.sh} %{SOURCE x509-util.sh} >/dev/null
+    cat %{SOURCE x509-ca.sh} %{SOURCE x509-ca.pl} %{SOURCE x509-example.sh} >/dev/null
 
 %install
     #   create installation area
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/x509
+
+    #   install X.509 utility
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE x509-util.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/x509-util
 
     #   install public CA certificate bundle
     %{l_shtool} install -c -m 644 \
