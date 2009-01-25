@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20090124
+Release:      20090125
 
 #   package options
 %option       with_threads  no
@@ -178,6 +178,8 @@ AutoReqProv:  no
           --with-ldap \
           --with-ldap-include=%{l_prefix}/include/ \
           --with-ldap-lib=%{l_prefix}/lib \
+%else
+          --without-ldap \
 %endif
 %if "%{with_odbc}" == "yes"
           --with-odbc=%{l_prefix} \
