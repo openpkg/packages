@@ -31,6 +31,16 @@ num_client="${8-4}"
 num_object="${9-4}"
 outdir="."
 
+# sanity check environment
+if [ ! -x "$prefix/bin/shtool" ]; then
+    echo "ERROR: $prefix/bin/shtool (OpenPKG \"shtool\" package) required" 1>&2
+    exit 1
+fi
+if [ ! -x "$prefix/bin/csp" ]; then
+    echo "ERROR: $prefix/bin/csp (OpenPKG \"csp\" package) required" 1>&2
+    exit 1
+fi
+
 # display processing information
 echo "++ creating CSP environment"
 
