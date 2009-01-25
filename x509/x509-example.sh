@@ -1,5 +1,5 @@
 #!/bin/sh
-./x509-util.sh /openpkg-dev example example example.com "Example Corporation" 3650 2 4 4
+./x509-util.sh /openpkg-dev example example example.com "Example Corporation" 3650 1 1 1
 ( cd dat
   for pem in *.pem; do
       txt=`echo $pem | sed -e 's;\.pem$;.txt;'`
