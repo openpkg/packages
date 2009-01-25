@@ -26,7 +26,7 @@ my $date = `date`;
 $date =~ s/\n$//s;
 print <<EOH;
 ##
-##  x509-ca.crt -- Certificate Authority (CA) A X.509 Root Certificates
+##  public-ca.crt -- Certificate Authority (CA) A X.509 Root Certificates
 ##
 ##  This is a bundle of X.509 root certificates of public Certificate
 ##  Authorities (CA). These were automatically extracted from Mozilla's
@@ -43,7 +43,7 @@ print <<EOH;
 ##  cert_ctx = X509_STORE_new();
 ##  X509_STORE_set_verify_cb_func(cert_ctx, cb);
 ##  lookup = X509_store_add_lookup(cert_ctx, X509_LOOKUP_file());
-##  X509_LOOKUP_load_file(lookup, "/path/to/x509-ca.crt", X509_FILETYPE_PEM);
+##  X509_LOOKUP_load_file(lookup, "/path/to/public-ca.crt", X509_FILETYPE_PEM);
 ##  X509_verify_cert([...]);
 ##
 ##  Last Modified: $date

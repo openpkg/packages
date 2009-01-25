@@ -38,6 +38,9 @@ Release:      20090125
 Source0:      x509-ca.sh
 Source1:      x509-ca.pl
 Source2:      x509-ca.crt
+Source3:      x509-example.sh
+Source4:      x509-example.txt
+Source5:      x509-util.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,16 +65,30 @@ AutoReqProv:  no
     %setup -q -T -c
 
 %build
+    #   just make linting happy ;-)
+    cat %{SOURCE x509-ca.sh} %{SOURCE x509-ca.pl} >/dev/null
+    cat %{SOURCE x509-example.sh} %{SOURCE x509-util.sh} >/dev/null
 
 %install
+    #   create installation area
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/x509
+
+    #   install public CA certificate bundle
     %{l_shtool} install -c -m 644 \
-        %{SOURCE x509-ca.sh} \
-        %{SOURCE x509-ca.pl} \
         %{SOURCE x509-ca.crt} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/x509/
+        $RPM_BUILD_ROOT%{l_prefix}/etc/x509/public-ca.crt.pem
+
+    #   install example certificates/keys
+    for name in `grep "^<file" %{SOURCE x509-example.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE x509-example.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/x509/
+    done
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/x509/*'
