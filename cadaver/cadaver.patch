@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-08-22 14:26:55 +0200
-+++ Makefile.in	2008-02-11 19:52:49 +0100
-@@ -33,7 +33,7 @@
+--- Makefile.in.orig	2008-02-11 11:29:53 +0100
++++ Makefile.in	2009-01-25 14:05:31 +0100
+@@ -34,7 +34,7 @@
  CFLAGS = @CFLAGS@
  ALL_CFLAGS = $(CPPFLAGS) $(INCLUDES) $(CFLAGS)
  LDFLAGS = @LDFLAGS@
@@ -10,7 +10,7 @@ Index: Makefile.in
  
  TARGET = $(PACKAGE)
  SUBDIRS = lib/neon lib/intl
-@@ -55,7 +55,7 @@
+@@ -56,7 +56,7 @@
  .PHONY: subdirs install clean distclean
  
  $(TARGET): $(ALLOBJS) subdirs
@@ -19,9 +19,20 @@ Index: Makefile.in
  
  .c.o:
  	$(CC) $(ALL_CFLAGS) -o $@ -c $<
+Index: lib/neon/ne_auth.c
+--- lib/neon/ne_auth.c.orig	2007-12-05 17:39:58 +0100
++++ lib/neon/ne_auth.c	2009-01-25 14:07:16 +0100
+@@ -645,6 +645,7 @@
+         
+         if (ne_uri_parse(token, &rel) == 0) {
+             /* Resolve relative to the Request-URI. */
++            base.path = "/";
+             ne_uri_resolve(&base, &rel, &absolute);
+ 
+             base.path = absolute.path;
 Index: src/cadaver.c
 --- src/cadaver.c.orig	2007-08-22 14:17:27 +0200
-+++ src/cadaver.c	2008-02-11 19:56:16 +0100
++++ src/cadaver.c	2009-01-25 14:05:31 +0100
 @@ -838,7 +838,7 @@
  
      progname = argv[0];
