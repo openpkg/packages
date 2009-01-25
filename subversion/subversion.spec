@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20090124
+Release:      20090125
 
 #   package options
 %option       with_fsl      yes

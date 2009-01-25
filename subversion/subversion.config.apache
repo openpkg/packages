@@ -7,7 +7,7 @@ LoadModule authz_svn_module @l_prefix@/libexec/apache/mod_authz_svn.so
 
 #<Location /svn/default>
 #    DAV                 svn
-#    SVNParentPath       @l_prefix@/var/subversion/default
+#    SVNParentPath       @l_prefix@/var/subversion
 #    AuthzSVNAccessFile  @l_prefix@/var/subversion/default/conf/authz
 #    AuthUserFile        @l_prefix@/var/subversion/default/conf/htpasswd
 #    AuthName            "Subversion Default Repository"
