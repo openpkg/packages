@@ -178,8 +178,6 @@ AutoReqProv:  no
           --with-ldap \
           --with-ldap-include=%{l_prefix}/include/ \
           --with-ldap-lib=%{l_prefix}/lib \
-%else
-          --without-ldap \
 %endif
 %if "%{with_odbc}" == "yes"
           --with-odbc=%{l_prefix} \
