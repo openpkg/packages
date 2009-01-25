@@ -314,7 +314,8 @@ DefaultType             text/plain
 
 #   DAV support
 <IfModule dav_module>
-    DavLockDB           @l_prefix@/var/apache/run/apache.dav/lock
+    DavLockDB           @l_prefix@/var/apache/run/apache.dav/lock-std
+    DavGenericLockDB    @l_prefix@/var/apache/run/apache.dav/lock-gen
     BrowserMatch        "Microsoft Data Access Internet Publishing Provider" redirect-carefully
     BrowserMatch        "MS FrontPage"                                       redirect-carefully
     BrowserMatch        "^WebDrive"                                          redirect-carefully

@@ -199,6 +199,7 @@ AutoReqProv:  no
 %if "%{with_mod_dav}" == "yes"
         --enable-dav \
         --enable-dav-fs \
+        --enable-dav-lock \
 %endif
 %if "%{with_mod_ldap}" == "yes"
         --enable-ldap \
