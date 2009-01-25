@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.11
-Release:      20090124
+Release:      20090125
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -213,6 +213,8 @@ AutoReqProv:  no
         --enable-proxy-connect \
         --enable-proxy-http \
         --enable-proxy-ftp \
+        --enable-proxy-ajp \
+        --enable-proxy-balancer \
 %endif
 %if "%{with_mod_cache}" == "yes"
         --enable-cache \
@@ -242,6 +244,7 @@ AutoReqProv:  no
         --enable-authz-dbm \
         --enable-authz-owner \
         --enable-unique-id \
+        --enable-logio \
         --disable-shared
 
     #   build package
