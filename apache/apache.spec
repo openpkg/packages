@@ -99,6 +99,7 @@ PreReq:       apr::with_ldap = yes
 %if "%{with_mod_ssl}" == "yes"
 BuildPreReq:  openssl >= 0.9.8
 PreReq:       openssl >= 0.9.8
+PreReq:       x509
 %endif
 %if "%{with_mod_deflate}" == "yes"
 BuildPreReq:  zlib

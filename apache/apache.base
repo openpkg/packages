@@ -294,6 +294,8 @@ DefaultType             text/plain
     SSLRandomSeed           startup builtin
     SSLRandomSeed           connect builtin
     SSLMutex                sem
+    SSLCADNRequestFile      @l_prefix@/etc/x509/public-ca.crt.pem
+    SSLCACertificateFile    @l_prefix@/etc/x509/public-ca.crt.pem
     SSLSessionCache         shm:@l_prefix@/var/apache/run/apache.ssl_scache(512000)
     SSLSessionCacheTimeout  300
     SSLCipherSuite          ALL:!ADH:!EXPORT56:RC4+RSA:+HIGH:+MEDIUM:+LOW:+SSLv2:+EXP:+eNULL
