@@ -90,7 +90,7 @@
 %define       V_sub_install              0.925
 %define       V_sub_exporter             0.982
 %define       V_class_base               0.03
-%define       V_self                     0.30
+%define       V_self                     0.31
 %define       V_capitalization           0.03
 %define       V_check_isa                0.04
 
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090124
+Release:      20090126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
