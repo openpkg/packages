@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_xterm        237
+%define       V_xterm        240
 %define       V_xtermset     0.5.2
 %define       V_xtermcontrol 2.9
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      X11
 Version:      %{V_xterm}
-Release:      20090109
+Release:      20090126
 
 #   list of sources
 Source0:      ftp://invisible-island.net/xterm/xterm-%{V_xterm}.tgz
@@ -61,7 +61,6 @@ AutoReqProv:  no
 
 %track
     prog xterm = {
-        comment   = "rse: version 238 introduces and 239 still makes trouble with Vim if syntax highlighting is enabled"
         version   = %{V_xterm}
         url       = ftp://dickey.his.com/xterm/
         regex     = xterm-(__VER__)\.tgz
