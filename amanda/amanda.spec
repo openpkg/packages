@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.6.0p2
-Release:      20081214
+Version:      2.6.1
+Release:      20090127
 
 #   package options
 %option       with_server      no
@@ -94,7 +94,8 @@ AutoReqProv:  no
     #   replace hard-coded chown=root
     %{l_shtool} subst -s \
         -e 's;chown=root;;g' \
-        client-src/Makefile.in
+        client-src/Makefile.in \
+        application-src/Makefile.in
 
 %build
     #   configure package
