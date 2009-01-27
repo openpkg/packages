@@ -1,6 +1,6 @@
 Index: mod_otp/mod_otp.c
 --- mod_otp/mod_otp.c.orig	2006-12-06 17:13:06 +0100
-+++ mod_otp/mod_otp.c	2008-09-06 09:58:58 +0200
++++ mod_otp/mod_otp.c	2009-01-27 08:33:56 +0100
 @@ -79,7 +79,7 @@
    CHECK_CONF(cmd, CONF_ROOT|CONF_VIRTUAL|CONF_GLOBAL);
  
@@ -19,9 +19,37 @@ Index: mod_otp/mod_otp.c
  
    return DECLINED(cmd);
  }
+Index: mod_sql_odbc/mod_sql_odbc.c
+--- mod_sql_odbc/mod_sql_odbc.c.orig	2007-04-17 17:05:18 +0200
++++ mod_sql_odbc/mod_sql_odbc.c	2009-01-27 19:16:56 +0100
+@@ -890,8 +890,8 @@
+ 
+   /* Set up our timer, if necessary. */
+   if (entry->ttl > 0) {
+-    entry->timer = add_timer(entry->ttl, -1, &sql_odbc_module,
+-      sqlodbc_timer_cb);
++    entry->timer = pr_timer_add(entry->ttl, -1, &sql_odbc_module,
++      sqlodbc_timer_cb, "mod_sql_odbc TTL");
+ 
+     sql_log(DEBUG_INFO, "'%s' connection: %d second timer started",
+       entry->name, entry->ttl);
+Index: mod_sql_sqlite/mod_sql_sqlite.c
+--- mod_sql_sqlite/mod_sql_sqlite.c.orig	2007-05-21 17:37:11 +0200
++++ mod_sql_sqlite/mod_sql_sqlite.c	2009-01-27 19:15:57 +0100
+@@ -236,8 +236,8 @@
+ 
+   /* Set up our timer, if necessary. */
+   if (entry->ttl > 0) {
+-    entry->timer = add_timer(entry->ttl, -1, &sql_sqlite_module,
+-      sql_sqlite_timer_cb);
++    entry->timer = pr_timer_add(entry->ttl, -1, &sql_sqlite_module,
++      sql_sqlite_timer_cb, "mod_sql_sqlite TTL");
+ 
+     sql_log(DEBUG_INFO, "'%s' connection: %d second timer started",
+       entry->name, entry->ttl);
 Index: mod_time/mod_time.c
 --- mod_time/mod_time.c.orig	2004-05-12 20:57:06 +0200
-+++ mod_time/mod_time.c	2008-09-06 09:59:29 +0200
++++ mod_time/mod_time.c	2009-01-27 08:33:56 +0100
 @@ -146,7 +146,7 @@
    /* If we don't have a password file, we create an empty array and punt.
     */

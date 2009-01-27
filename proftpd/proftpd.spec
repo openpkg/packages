@@ -31,6 +31,9 @@
 %define       V_mod_time        2.2.1
 %define       V_mod_vroot       0.8
 %define       V_mod_gss         1.3.1
+%define       V_mod_sftp        0.9.5
+%define       V_mod_sftp_sql    0.1
+%define       V_mod_md5         0.3.3
 
 #   package information
 Name:         proftpd
@@ -59,6 +62,8 @@ Release:      20090127
 %option       with_opie       no
 %option       with_kerberos   no
 %option       with_ssl        no
+%option       with_sftp       no
+%option       with_md5        no
 
 #   checking option conflicts
 %if "%{with_mysql}" == "yes" && "%{with_pgsql}" == "yes"
@@ -75,10 +80,13 @@ Source5:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sql-odbc-%{V_
 Source6:      http://www.castaglia.net/proftpd/modules/proftpd-mod-time-%{V_mod_time}.tar.gz
 Source7:      http://www.castaglia.net/proftpd/modules/proftpd-mod-vroot-%{V_mod_vroot}.tar.gz
 Source8:      http://switch.dl.sourceforge.net/gssmod/mod_gss-%{V_mod_gss}.tar.gz
-Source9:      proftpd.conf
-Source10:     proftpd.msg.goaway
-Source11:     proftpd.msg.login
-Source12:     rc.proftpd
+Source9:      http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-%{V_mod_sftp}.tar.gz
+Source10:     http://www.castaglia.net/proftpd/modules/proftpd-mod-sftp-sql-%{V_mod_sftp_sql}.tar.gz
+Source11:     http://www.castaglia.net/proftpd/modules/proftpd-mod-md5-%{V_mod_md5}.tar.gz
+Source12:     proftpd.conf
+Source13:     proftpd.msg.goaway
+Source14:     proftpd.msg.login
+Source15:     rc.proftpd
 Patch0:       proftpd.patch
 
 #   build information
@@ -124,7 +132,7 @@ PreReq:       opie
 BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
 %endif
-%if "%{with_ssl}" == "yes"
+%if "%{with_ssl}" == "yes" || "%{with_sftp}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
@@ -189,6 +197,21 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/gssmod/
         regex     = mod_gss-(__VER__)\.tar\.gz
     }
+    prog proftpd:mod_sftp = {
+        version   = %{V_mod_sftp}
+        url       = http://www.castaglia.net/proftpd/
+        regex     = proftpd-mod-sftp-(__VER__)\.tar\.gz
+    }
+    prog proftpd:mod_sftp_sql = {
+        version   = %{V_mod_sftp_sql}
+        url       = http://www.castaglia.net/proftpd/
+        regex     = proftpd-mod-sftp-sql-(__VER__)\.tar\.gz
+    }
+    prog proftpd:mod_md5 = {
+        version   = %{V_mod_md5}
+        url       = http://www.castaglia.net/proftpd/
+        regex     = proftpd-mod-md5-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q
@@ -200,6 +223,9 @@ AutoReqProv:  no
     %setup -q -D -T -a 6
     %setup -q -D -T -a 7
     %setup -q -D -T -a 8
+    %setup -q -D -T -a 9
+    %setup -q -D -T -a 10
+    %setup -q -D -T -a 11
     %patch -p0
 
     %{l_shtool} subst \
@@ -271,6 +297,15 @@ AutoReqProv:  no
     cp mod_vroot/mod_vroot.c contrib/
 %if "%{with_ctrls}" == "yes"
     cp mod_shaper/mod_shaper.c contrib/
+%endif
+%if "%{with_sftp}" == "yes"
+    cp -r mod_sftp contrib/
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes" || "%{with_odbc}" == "yes"
+    cp mod_sftp_sql/mod_sftp_sql.c contrib/
+%endif
+%endif
+%if "%{with_md5}" == "yes"
+    cp mod_md5/mod_md5.c contrib/
 %endif
 
     #   prepare mod_gss module
@@ -348,6 +383,15 @@ AutoReqProv:  no
 %endif
 %if "%{with_ssl}" == "yes"
     MOD="$MOD:mod_tls"
+%endif
+%if "%{with_sftp}" == "yes"
+    MOD="$MOD:mod_sftp"
+%if "%{with_mysql}" == "yes" || "%{with_pgsql}" == "yes" || "%{with_sqlite}" == "yes" || "%{with_odbc}" == "yes"
+    MOD="$MOD:mod_sftp_sql"
+%endif
+%endif
+%if "%{with_md5}" == "yes"
+    MOD="$MOD:mod_md5"
 %endif
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
