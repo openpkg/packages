@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
-Version:      1.59
-Release:      20090119
+Version:      1.60
+Release:      20090128
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.src.tgz
@@ -90,8 +90,6 @@ AutoReqProv:  no
         mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         latexdir=$RPM_BUILD_ROOT%{l_prefix}/share/texmf \
         docdir=$RPM_BUILD_ROOT%{l_prefix}/share/doc/asymptote
-    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man1/xasy.1x \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1/xasy.1
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/doc/asymptote \
         $RPM_BUILD_ROOT%{l_prefix}/share/asymptote/doc
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/doc
