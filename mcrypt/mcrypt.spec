@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      2.6.7
-Release:      20080101
+Version:      2.6.8
+Release:      20090130
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
