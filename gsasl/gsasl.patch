@@ -1,0 +1,33 @@
+Index: Makefile.in
+--- Makefile.in.orig	2008-10-21 18:21:20 +0200
++++ Makefile.in	2009-01-30 21:04:18 +0100
+@@ -607,7 +607,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = po gl lib src examples gltests tests doc
++SUBDIRS = po gl src
+ EXTRA_DIST = cfg.mk maint.mk .clcopying
+ ACLOCAL_AMFLAGS = -I m4 -I gl/m4
+ DISTCHECK_CONFIGURE_FLAGS = --enable-gtk-doc --disable-obsolete \
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2008-10-21 18:21:20 +0200
++++ src/Makefile.in	2009-01-30 21:05:34 +0100
+@@ -121,7 +121,7 @@
+ am_gsasl_OBJECTS = gsasl.$(OBJEXT) $(am__objects_1) imap.$(OBJEXT) \
+ 	smtp.$(OBJEXT) callbacks.$(OBJEXT)
+ gsasl_OBJECTS = $(am_gsasl_OBJECTS)
+-gsasl_DEPENDENCIES = ../lib/src/libgsasl.la ../gl/libgl.la
++gsasl_DEPENDENCIES = ../gl/libgl.la
+ DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
+ depcomp = $(SHELL) $(top_srcdir)/build-aux/depcomp
+ am__depfiles_maybe = depfiles
+@@ -608,7 +608,7 @@
+ 	imap.c imap.h smtp.c smtp.h \
+ 	callbacks.h callbacks.c internal.h
+ 
+-gsasl_LDADD = ../lib/src/libgsasl.la ../gl/libgl.la \
++gsasl_LDADD = @LDFLAGS@ @LIBS@ ../gl/libgl.la \
+ 	@LTLIBREADLINE@ @LTLIBGNUTLS@
+ 
+ all: $(BUILT_SOURCES)
