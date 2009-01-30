@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2008-04-04 19:01:59 +0200
-+++ configure	2008-04-04 21:05:47 +0200
-@@ -19597,7 +19597,11 @@
+--- configure.orig	2009-01-29 10:22:29 +0100
++++ configure	2009-01-30 08:57:41 +0100
+@@ -19985,7 +19985,11 @@
  
  if test $vortex_p_t_r = yes; then
  
@@ -15,9 +15,9 @@ Index: configure
  
  fi
 Index: data/Makefile.in
---- data/Makefile.in.orig	2008-04-04 19:05:21 +0200
-+++ data/Makefile.in	2008-04-04 21:05:47 +0200
-@@ -199,7 +199,7 @@
+--- data/Makefile.in.orig	2009-01-29 10:22:27 +0100
++++ data/Makefile.in	2009-01-30 08:57:41 +0100
+@@ -208,7 +208,7 @@
  sharedstatedir = @sharedstatedir@
  sysconfdir = @sysconfdir@
  target_alias = @target_alias@
@@ -26,48 +26,27 @@ Index: data/Makefile.in
  dtd_DATA = channel.dtd sasl.dtd tls.dtd xml-rpc-boot.dtd vortex-listener-conf.dtd
  EXTRA_DIST = $(dtd_DATA)
  all: all-am
-Index: src/vortex_tls.c
---- src/vortex_tls.c.orig	2008-03-27 20:22:47 +0100
-+++ src/vortex_tls.c	2008-04-04 21:08:16 +0200
-@@ -49,6 +49,7 @@
- #define LOG_DOMAIN "vortex-tls"
- 
- #include <vortex.h>
-+#undef boolean /* undefine AXL #define boolean int as it clashes with OpenSSL asn1.h */
- 
- /* local include */
- #include <vortex_ctx_private.h>
 Index: test/Makefile.in
---- test/Makefile.in.orig	2008-04-04 19:05:22 +0200
-+++ test/Makefile.in	2008-04-04 21:05:47 +0200
-@@ -354,7 +354,7 @@
- @ENABLE_POLL_SUPPORT_TRUE@INCLUDE_VORTEX_POLL = -DVORTEX_HAVE_POLL=1
- @ENABLE_EPOLL_SUPPORT_TRUE@INCLUDE_VORTEX_EPOLL = -DVORTEX_HAVE_EPOLL=1
- @ENABLE_VORTEX_LOG_TRUE@INCLUDE_VORTEX_LOG = -DENABLE_VORTEX_LOG
--certfilesdir = $(datadir)/libvortex
+--- test/Makefile.in.orig	2009-01-29 10:22:27 +0100
++++ test/Makefile.in	2009-01-30 08:59:40 +0100
+@@ -471,7 +471,7 @@
+ @ENABLE_SASL_SUPPORT_TRUE@SASL_SUPPORT_LIBS = ../sasl/libvortex-sasl-1.1.la 
+ @ENABLE_TLS_SUPPORT_TRUE@INCLUDE_TLS_SUPPORT = -DENABLE_TLS_SUPPORT
+ @ENABLE_TLS_SUPPORT_TRUE@TLS_SUPPORT_LIBS = ../tls/libvortex-tls-1.1.la 
+-certfilesdir = $(datadir)/libvortex-1.1
 +certfilesdir = $(datadir)/vortex
  certfiles_DATA = test-certificate.pem test-private-key.pem
- EXTRA_DIST = Makefile.win $(certfiles_DATA) vortex-regression-client.vcproj  vortex-regression-listener.vcproj vortex-regression-client.idl
- INCLUDES = -I$(top_srcdir)/libvortex/src $(AXL_CFLAGS)  $(PTHREAD_CFLAGS) \
-Index: vortex.pc.in
---- vortex.pc.in.orig	2007-05-24 13:04:37 +0200
-+++ vortex.pc.in	2008-04-04 21:05:47 +0200
-@@ -7,5 +7,5 @@
- Description: Robust, full featured BEEP implementation (RFC 3080/RFC 3081)
- Requires: axl
- Version: @VORTEX_VERSION@
--Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@ @PTHREAD_LIBS@
-+Libs: -L${libdir} -lvortex @TLS_SUPPORT_FLAGS@ @SASL_LIBS@ @LIBRARIES_LIBS@ @PTHREAD_LIBS@
- Cflags: -I${includedir}/vortex @SASL_CFLAGS@ @PTHREAD_CFLAGS@
+ EXTRA_DIST = Makefile.win $(certfiles_DATA) vortex-regression-client.vcproj  vortex-regression-listener.vcproj vortex-regression-client.idl \
+ 	mime.example.1.txt  mime.example.body.1.txt  mime.example.2.txt  mime.example.3.txt  mime.example.body.2.txt 
 Index: xml-rpc-gen/Makefile.in
---- xml-rpc-gen/Makefile.in.orig	2008-04-04 19:05:22 +0200
-+++ xml-rpc-gen/Makefile.in	2008-04-04 21:05:47 +0200
-@@ -222,7 +222,7 @@
+--- xml-rpc-gen/Makefile.in.orig	2009-01-29 10:22:28 +0100
++++ xml-rpc-gen/Makefile.in	2009-01-30 08:59:57 +0100
+@@ -231,7 +231,7 @@
  sharedstatedir = @sharedstatedir@
  sysconfdir = @sysconfdir@
  target_alias = @target_alias@
--dtddir = $(datadir)/libvortex
+-dtddir = $(datadir)/libvortex-1.1
 +dtddir = $(datadir)/vortex
  dtd_DATA = xml-rpc.dtd
- EXTRA_DIST = $(dtd_DATA) $(wildcard *.idl) $(wildcard *.xdl) $(wildcard *.c) _support.c 
- INCLUDES = -g -Wall -ansi -I. -I$(top_srcdir)/libvortex/src $(AXL_CFLAGS) $(EXARG_CFLAGS) $(PTHREAD_CFLAGS) -DVERSION=\""$(VORTEX_VERSION)"\" -DINSTALL_DIR=\"$(datadir)/libvortex\" -I../src
+ idl_files = reg-test08.idl reg-test02.idl reg-test06.idl reg-test07.idl \
+ 	reg-test01.idl reg-test05.idl reg-test04.idl reg-test03.idl 
