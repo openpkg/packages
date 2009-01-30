@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.7r2pre
-%define       V_dist  1_7R2pre
+%define       V_opkg  1.7r2rc3
+%define       V_dist  1_7R2-RC3
 
 #   package information
 Name:         rhino
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL
 Version:      %{V_opkg}
-Release:      20080904
+Release:      20090130
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/js/rhino%{V_dist}.zip
@@ -80,7 +80,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rhinoc.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/rhinoc
     %{l_shtool} install -c -m 644 \
-        rhino%{V_dist}/js.jar $RPM_BUILD_ROOT%{l_prefix}/lib/rhino/
+        rhino*/js.jar $RPM_BUILD_ROOT%{l_prefix}/lib/rhino/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
