@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090119
+Release:      20090130
 
 #   package options
 %option       with_sqlite       yes
@@ -188,7 +188,7 @@ AutoReqProv:  no
     prog perl-dbi:DBI = {
         version   = %{V_dbi}
         url       = http://www.cpan.org/modules/by-module/DBI/
-        regex     = DBI-(\d+\.\d\d)\.tar\.gz
+        regex     = DBI-(\d+\.\d+)\.tar\.gz
     }
     prog perl-dbi:SQL-Statement = {
         version   = %{V_sql_statement}
