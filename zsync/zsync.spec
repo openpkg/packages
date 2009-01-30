@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      Artistic
 Version:      0.6
-Release:      20090124
+Release:      20090130
 
 #   list of sources
 Source0:      http://zsync.moria.org.uk/download/zsync-%{version}.tar.bz2
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog zsync = {
         version   = %{version}
         url       = http://zsync.moria.org.uk/downloads
-        regex     = zsync-(__VER__)\.tar\.gz
+        regex     = zsync-(__VER__)\.tar\.bz2
     }
 
 %prep
