@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_date  20081217
-%define       V_sha1  ba837fd294
+%define       V_date  20090130
+%define       V_sha1  23e96cf795
 
 #   package information
 Name:         fossil
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_date}
-Release:      20081217
+Release:      20090130
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/fossil/Fossil-%{V_sha1}.zip
