@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      0.1.1
-Release:      20080101
+Version:      0.1.2
+Release:      20090130
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xnm/libxnm-%{version}.tar.gz
