@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
-Version:      0.2.27
-Release:      20080704
+Version:      0.2.29
+Release:      20090130
 
 #   package options
 %option       with_kerberos  no
 
 #   list of sources
-Source0:      http://josefsson.org/gsasl/releases/libgsasl-%{version}.tar.gz
+Source0:      ftp://alpha.gnu.org/gnu/gsasl/libgsasl-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog libgsasl = {
         version   = %{version}
-        url       = http://josefsson.org/gsasl/releases/
+        url       = ftp://alpha.gnu.org/gnu/gsasl/
         regex     = libgsasl-(__VER__)\.tar\.gz
     }
 
