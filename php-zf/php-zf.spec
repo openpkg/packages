@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.7.3pl1
+%define       V_dist 1.7.3PL1
+
 #   package information
 Name:         php-zf
 Summary:      PHP Zend Framework
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.7.3
-Release:      20090120
+Version:      %{V_opkg}
+Release:      20090130
 
 #   list of sources
-Source0:      http://framework.zend.com/releases/ZendFramework-%{version}/ZendFramework-%{version}.tar.gz
+Source0:      http://framework.zend.com/releases/ZendFramework-%{V_dist}/ZendFramework-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,13 +58,13 @@ AutoReqProv:  no
 
 %track
     prog php-zf = {
-        version   = %{version}
-        url       = http://framework.zend.com/download/current/
+        version   = %{V_dist}
+        url       = http://framework.zend.com/download/latest
         regex     = ZendFramework-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n ZendFramework-%{version}
+    %setup -q -n ZendFramework-%{V_dist}
 
 %build
 
