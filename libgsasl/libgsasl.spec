@@ -36,6 +36,7 @@ Release:      20090130
 
 #   package options
 %option       with_kerberos  no
+%option       with_ntlm      no
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/gsasl/libgsasl-%{version}.tar.gz
@@ -50,6 +51,10 @@ PreReq:       gcrypt, libidn
 %if "%{with_kerberos}" == "yes"
 BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
+%endif
+%if "%{with_ntlm}" == "yes"
+BuildPreReq:  libntlm
+PreReq:       libntlm
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -87,6 +92,13 @@ AutoReqProv:  no
 %else
         --disable-gssapi \
         --without-libgss-prefix \
+%endif
+%if "%{with_ntlm}" == "yes"
+        --enable-ntlm \
+        --with-libntlm-prefix=%{l_prefix} \
+%else
+        --disable-ntlm \
+        --without-libntlm-prefix \
 %endif
         --disable-shared \
         --disable-nls
