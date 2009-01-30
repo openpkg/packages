@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      BSD
-Version:      20080305
-Release:      20080815
+Version:      20081229
+Release:      20090130
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsugar/xsugar-all-%{version}.jar
