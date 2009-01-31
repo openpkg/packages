@@ -1,0 +1,41 @@
+Index: Makefile.in
+--- Makefile.in.orig	2009-01-28 12:20:34 +0100
++++ Makefile.in	2009-01-31 11:26:58 +0100
+@@ -204,7 +204,7 @@
+ top_srcdir = @top_srcdir@
+ AUTOMAKE_OPTIONS = check-news 
+ ACLOCAL_AMFLAGS = -I m4
+-SUBDIRS = src tclmsgque acmds tests docs/tclmsgque docs
++SUBDIRS = src
+ CTAGSFLAGS = --c-kinds=+p
+ EXTRA_DIST = m4 make_binary_dist.sh
+ all: config.h
+Index: configure
+--- configure.orig	2009-01-28 12:20:32 +0100
++++ configure	2009-01-31 11:26:00 +0100
+@@ -20239,11 +20239,6 @@
+ 	fi
+ 
+ 	## check if a public 'tcl.h' header file is available
+-	if test ! -f "${TCL_INCLUDE_DIR}/tcl.h"; then
+-	    { { echo "$as_me:$LINENO: error: Could not find tcl.h in ${TCL_INCLUDE_DIR}" >&5
+-echo "$as_me: error: Could not find tcl.h in ${TCL_INCLUDE_DIR}" >&2;}
+-   { (exit 1); exit 1; }; }
+-	fi
+ 
+ 	## check for empty TCL_INCLUDE_SPEC
+ 	test -z ${TCL_INCLUDE_SPEC} && TCL_INCLUDE_SPEC="-I${TCL_INCLUDE_DIR}"
+@@ -20254,13 +20249,6 @@
+   done
+ done
+ 
+-if test -z "$TCL_LIBS"; then
+-    { echo "$as_me:$LINENO: result: not found" >&5
+-echo "${ECHO_T}not found" >&6; }
+-    { { echo "$as_me:$LINENO: error: Could not find tclConfig.sh in any of '$tclcnf'" >&5
+-echo "$as_me: error: Could not find tclConfig.sh in any of '$tclcnf'" >&2;}
+-   { (exit 1); exit 1; }; }
+-fi
+ 
+ 
+ #------------------------------------
