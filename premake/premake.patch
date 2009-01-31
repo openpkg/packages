@@ -1,0 +1,12 @@
+Index: build/gmake.unix/Premake4.make
+--- build/gmake.unix/Premake4.make.orig	2009-01-30 14:03:02 +0100
++++ build/gmake.unix/Premake4.make	2009-01-31 13:23:02 +0100
+@@ -18,7 +18,7 @@
+   CPPFLAGS  += $(if $(word 2, $(ARCH)), , -MMD) $(DEFINES) $(INCLUDES)
+   CFLAGS    += $(CPPFLAGS) $(ARCH) -Wall -Os
+   CXXFLAGS  += $(CFLAGS) 
+-  LDFLAGS   += -s -lm -ldl
++  LDFLAGS   += -lm
+   RESFLAGS  += $(DEFINES) $(INCLUDES) 
+   LDDEPS    += 
+   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(LDFLAGS) $(RESOURCES) $(ARCH)
