@@ -34,6 +34,7 @@
 %define       V_rcs_parser      0.03
 %define       V_text_diff       0.35
 %define       V_text_patch      1.4
+%define       V_svn_look        0.13.463
 
 #   package information
 Name:         perl-vcs
@@ -46,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20081024
+Release:      20090201
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
@@ -60,6 +61,8 @@ Source7:      http://www.cpan.org/modules/by-module/Rcs/Rcs-Agent-%{V_rcs_agent}
 Source8:      http://www.cpan.org/modules/by-module/Rcs/Rcs-Parser-%{V_rcs_parser}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/Text/Text-Diff-%{V_text_diff}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Text/Text-Patch-%{V_text_patch}.tar.gz
+Source11:     http://www.cpan.org/modules/by-module/SVN/SVN-Look-%{V_svn_look}.tar.gz
+Patch0:       perl-vcs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -84,6 +87,7 @@ AutoReqProv:  no
     - Rcs::Parser (%{V_rcs_parser})
     - Text::Diff (%{V_text_diff})
     - Text::Patch (%{V_text_patch})
+    - SVN::Look (%{V_svn_look})
 
 %track
     prog perl-vcs:Algorithm-Diff = {
@@ -141,6 +145,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Text/
         regex     = Text-Patch-(__VER__)\.tar\.gz
     }
+    prog perl-vcs:SVN-Look = {
+        version   = %{V_svn_look}
+        url       = http://www.cpan.org/modules/by-module/SVN/
+        regex     = SVN-Look-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -154,11 +163,15 @@ AutoReqProv:  no
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
+    %patch -p0
 
 %build
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} subst %{l_value -s -a} \
+        SVN-Look-%{V_svn_look}/lib/SVN/Look.pm
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
@@ -171,6 +184,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
