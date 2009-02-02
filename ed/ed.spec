@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.1
-%define       V_opkg 1.1
+%define       V_dist 1.2
+%define       V_opkg 1.2
 
 #   package information
 Name:         ed
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20081015
+Release:      20090202
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.bz2
+Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog ed = {
         version   = %{V_dist}
         url       = ftp://ftp.gnu.org/gnu/ed/
-        regex     = ed-(__VER__)\.tar\.bz2
+        regex     = ed-(__VER__)\.tar\.gz
     }
 
 %prep
