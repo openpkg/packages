@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      2.3
-Release:      20090131
+Release:      20090202
 
 #   list of sources
 Source0:      http://shellinabox.googlecode.com/files/shellinabox-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog shellinabox = {
         version   = %{version}
-        url       = ftp://ftp.shellinabox.org/pub/shellinabox/
+        url       = http://code.google.com/p/shellinabox/downloads/list
         regex     = shellinabox-(__VER__)\.tar\.gz
     }
 
