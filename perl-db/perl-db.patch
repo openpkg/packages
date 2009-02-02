@@ -11,9 +11,9 @@ Index: BerkeleyDB-0.36/Makefile.PL
      elsif ($^O =~ /aix/i )  {
        $LIBS .= '-ldb -lpthread ';
        if ($Config{'cc'} eq 'gcc' && $Config{'osvers'} eq '5.1')
-Index: DB_File-1.817/Makefile.PL
---- DB_File-1.817/Makefile.PL.orig	2005-08-31 23:29:18.000000000 +0200
-+++ DB_File-1.817/Makefile.PL	2005-11-16 20:50:32.640641367 +0100
+Index: DB_File-1.818/Makefile.PL
+--- DB_File-1.818/Makefile.PL.orig	2005-08-31 23:29:18.000000000 +0200
++++ DB_File-1.818/Makefile.PL	2005-11-16 20:50:32.640641367 +0100
 @@ -29,7 +29,7 @@
  }
  
