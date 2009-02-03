@@ -28,7 +28,7 @@
 %define       V_poe_component_child             1.39
 %define       V_poe_component_server_http       0.09
 %define       V_poe_component_server_preforktcp 0.11
-%define       V_poe_component_server_soap       1.13
+%define       V_poe_component_server_soap       1.14
 %define       V_poe_session_multidispatch       1.3
 
 #   package information
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090130
+Release:      20090203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/POE/POE-Test-Loops-%{V_poe_test_loops}.tar.gz
