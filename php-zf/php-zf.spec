@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.7.3pl1
-%define       V_dist 1.7.3PL1
+%define       V_opkg 1.7.4
+%define       V_dist 1.7.4
 
 #   package information
 Name:         php-zf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20090130
+Release:      20090203
 
 #   list of sources
 Source0:      http://framework.zend.com/releases/ZendFramework-%{V_dist}/ZendFramework-%{V_dist}.tar.gz
