@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
-Version:      2.19
-Release:      20081016
+Version:      2.19.1
+Release:      20090203
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -143,6 +143,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/dlltool.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/nlmconv.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/windres.1
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/windmc.1
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/*-*-*
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/bin/c++filt
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
