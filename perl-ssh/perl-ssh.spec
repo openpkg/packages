@@ -27,7 +27,7 @@
 %define       V_net_ssh            0.09
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
-%define       V_net_scp_expect     0.14
+%define       V_net_scp_expect     0.15
 %define       V_net_sftp_foreign   1.46
 %define       V_net_openssh        0.26
 
