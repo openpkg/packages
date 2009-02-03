@@ -56,7 +56,7 @@
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
 %define       V_module_dashplayer          6.x-1.4
-%define       V_module_devel               6.x-1.13
+%define       V_module_devel               6.x-1.14
 %define       V_module_dhtml_menu          6.x-3.4
 %define       V_module_diff                6.x-2.0
 %define       V_module_dir_listing         6.x-1.0-beta1
@@ -132,7 +132,7 @@
 %define       V_module_nodeauthor          6.x-1.8
 %define       V_module_nodehierarchy       6.x-1.1
 %define       V_module_nodeupdates         6.x-1.0
-%define       V_module_pagestyle           6.x-1.x-dev
+%define       V_module_pagestyle           6.x-1.0
 %define       V_module_pathauto            6.x-1.1
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
@@ -170,7 +170,7 @@
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.1
 %define       V_module_teleport            6.x-1.3
-%define       V_module_textsize            6.x-1.x-dev
+%define       V_module_textsize            6.x-1.0
 %define       V_module_texy                6.x-1.0-beta1
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
@@ -186,7 +186,7 @@
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.1
 %define       V_module_votingapi           6.x-2.0-rc1
-%define       V_module_weather             6.x-5.4
+%define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090129
+Release:      20090203
 
 #   package options
 %option       with_mysql   yes
