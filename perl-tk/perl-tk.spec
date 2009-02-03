@@ -43,7 +43,7 @@
 %define       V_tk_progressbarmac    1.2
 %define       V_tk_multi             1.006
 %define       V_tk_objecthandler     0.03
-%define       V_tk_pathentry         3.01
+%define       V_tk_pathentry         3.02
 %define       V_tk_popentry          0.06
 %define       V_tk_radiobuttongroup  0.2.2
 %define       V_tk_rotcanvas         1.2
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090113
+Release:      20090203
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz
