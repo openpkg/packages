@@ -46,7 +46,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20090130
+Release:      20090203
 
 #   package options
 %option       with_ifsession  no
@@ -417,7 +417,6 @@ AutoReqProv:  no
 %if "%{with_ctrls}" == "yes"
         --enable-ctrls \
 %endif
-        --without-getopt \
 %if "%{with_pam}" == "yes"
         --enable-auth-pam
 %else
