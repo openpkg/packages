@@ -71,7 +71,7 @@
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.3-rc6
 %define       V_module_feature             6.x-1.x-dev
-%define       V_module_feedapi             6.x-1.5
+%define       V_module_feedapi             6.x-1.6
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha2
 %define       V_module_fivestar            6.x-1.13
@@ -122,7 +122,7 @@
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
 %define       V_module_menutree            6.x-1.3
-%define       V_module_modr8               6.x-1.0
+%define       V_module_modr8               6.x-1.1
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.1
 %define       V_module_nice_menus          6.x-1.3
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090203
+Release:      20090204
 
 #   package options
 %option       with_mysql   yes
