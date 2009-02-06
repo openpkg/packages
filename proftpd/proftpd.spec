@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_proftpd         1.3.2rc4
+%define       V_proftpd         1.3.2
 %define       V_mod_exec        0.9.6
 %define       V_mod_otp         0.9.1
 %define       V_mod_shaper      0.6.4
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20090203
+Release:      20090206
 
 #   package options
 %option       with_ifsession  no
