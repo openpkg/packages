@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL/Artistic
-Version:      10
-Release:      20081102
+Version:      11
+Release:      20090206
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PF/PFEIFFER/mpp-%{version}.tgz
