@@ -65,7 +65,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    2.2
+%define       V_extjs                    2.2.1
 
 #   package information
 Name:         dhtml
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20090130
+Release:      20090207
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -400,7 +400,8 @@ AutoReqProv:  no
     %setup -q -T -D -a 38
     %{l_prefix}/bin/unzip -q -x %{SOURCE40}
     %setup -q -T -D -a 42
-    %{l_prefix}/bin/unzip -q -x %{SOURCE43}
+    mkdir ext-%{V_extjs}
+    ( cd ext-%{V_extjs}; %{l_prefix}/bin/unzip -q -x %{SOURCE43} ) || exit $?
     chmod -R a+r MochiKit-%{V_mochikit}
 
 %build
