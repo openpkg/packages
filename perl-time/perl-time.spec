@@ -42,7 +42,7 @@
 %define       V_datetime_format_w3cdtf  0.04
 %define       V_time_piece              1.13
 %define       V_time_duration           1.06
-%define       V_time_progress           1.4
+%define       V_time_progress           1.5
 
 #   package information
 Name:         perl-time
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090206
+Release:      20090207
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
