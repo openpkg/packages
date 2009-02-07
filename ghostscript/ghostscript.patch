@@ -1,8 +1,8 @@
-Index: src/stdint_.h
---- src/stdint_.h.orig	2004-06-17 23:42:53 +0200
-+++ src/stdint_.h	2005-04-23 20:30:33 +0200
-@@ -72,6 +72,13 @@
-    typedef u_int64_t               uint64_t;
+Index: base/stdint_.h
+--- base/stdint_.h.orig	2008-02-24 02:12:18 +0100
++++ base/stdint_.h	2009-02-07 18:47:17 +0100
+@@ -68,6 +68,13 @@
+    typedef unsigned long long uint64_t;
  #  define STDINT_TYPES_DEFINED
  # endif
 +#ifdef __sun__
@@ -15,11 +15,29 @@ Index: src/stdint_.h
     /* other archs may want to add defines here, 
        or use the fallbacks in std.h */
  #endif
-Index: src/unix-gcc.mak
---- src/unix-gcc.mak.orig	2007-08-03 10:14:48 +0200
-+++ src/unix-gcc.mak	2007-08-03 12:32:08 +0200
-@@ -418,8 +418,8 @@
- DEVICE_DEVS21=$(DD)spotcmyk.dev $(DD)devicen.dev $(DD)xcf.dev $(DD)bmpsep1.dev $(DD)bmpsep8.dev $(DD)bmp16m.dev $(DD)bmp32b.dev $(DD)psdcmyk.dev $(DD)psdrgb.dev
+Index: base/unix-gcc.mak
+--- base/unix-gcc.mak.orig	2008-10-02 21:33:22 +0200
++++ base/unix-gcc.mak	2009-02-07 18:48:04 +0100
+@@ -229,7 +229,7 @@
+ #   gcc to accept ANSI-style function prototypes and function definitions.
+ XCFLAGS=-DGS_DEVS_SHARED -DGS_DEVS_SHARED_DIR=\"$(gssharedir)\"
+ 
+-CFLAGS=$(CFLAGS_STANDARD) $(GCFLAGS) $(XCFLAGS)
++CFLAGS=$(CFLAGS_STANDARD) $(GCFLAGS) $(XCFLAGS) $(XINCLUDE)
+ 
+ # Define platform flags for ld.
+ # SunOS 4.n may need -Bstatic.
+@@ -240,7 +240,7 @@
+ # XLDFLAGS can be set from the command line.
+ XLDFLAGS=
+ 
+-LDFLAGS=$(XLDFLAGS)
++LDFLAGS=$(XLDFLAGS) $(XLIBDIRS)
+ 
+ # Define any extra libraries to link into the executable.
+ # ISC Unix 2.2 wants -linet.
+@@ -389,8 +389,8 @@
+ DEVICE_DEVS21=$(DD)spotcmyk.dev $(DD)devicen.dev $(DD)xcf.dev $(DD)bmpsep1.dev $(DD)bmpsep8.dev $(DD)bmp16m.dev $(DD)bmp32b.dev $(DD)psdcmyk.dev $(DD)psdrgb.dev $(DD)pamcmyk32.dev
  
  # Shared library target to build.
 -GS_SHARED_OBJS=$(GLOBJDIR)/X11.so $(GLOBJDIR)/lvga256.so $(GLOBJDIR)/vgalib.so

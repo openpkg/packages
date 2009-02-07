@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       8.63
-%define       V_comp       863
+%define       V_real       8.64
+%define       V_comp       864
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       6b
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20081218
+Release:      20090207
 
 #   package options
 %option       with_x11     yes
@@ -135,26 +135,26 @@ AutoReqProv:  no
 %endif
     %{l_shtool} subst \
          -e "s;^STDLIBS=-lpthread -lm;STDLIBS=$mtldflags -lm;" \
-         -e "s;^EXTRALIBS=.*$;EXTRALIBS=$x11_ext;" \
+         -e "s;^EXTRALIBS=.*$;EXTRALIBS=$x11_lib $x11_ext;" \
          -e "s;^prefix = /usr/local;prefix = %{l_prefix};" \
          -e "s;CC=gcc;CC=%{l_cc};" \
          -e "s;GCFLAGS=.*\\(-fno.*\\)\$;GCFLAGS=\$1;" \
          -e "s;XCFLAGS=.*\$;XCFLAGS=$mtcflags;" \
          -e "s;XINCLUDE=.*\$;XINCLUDE=$x11_inc;" \
          -e "s;XLIBDIRS=.*\$;XLIBDIRS=$x11_lib;" \
-         src/unix-gcc.mak
+         base/unix-gcc.mak
 %if "%{with_x11}" != "yes"
     %{l_shtool} subst \
          -e 's;DEVICE_DEVS=.*$;DEVICE_DEVS=;' \
-         src/unix-gcc.mak
+         base/unix-gcc.mak
 %endif
-    %{l_make} %{l_mflags} -f src/unix-gcc.mak
+    %{l_make} %{l_mflags} -f base/unix-gcc.mak
 
 %install
     rm -rf $RPM_BUILD_ROOT
     ( cd ghostscript-%{version}
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
-      %{l_make} %{l_mflags} -f src/unix-gcc.mak install DEVICE_DEVS="" \
+      %{l_make} %{l_mflags} -f base/unix-gcc.mak install DEVICE_DEVS="" \
           prefix=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
     %{l_shtool} mkdir -f -p -m 755 \
