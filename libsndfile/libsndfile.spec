@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      1.0.17
-Release:      20080101
+Version:      1.0.18
+Release:      20090207
 
 #   list of sources
 Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
@@ -63,7 +63,6 @@ AutoReqProv:  no
         -e 's;@SHELL@;%{l_bash};g' \
         -e 's;\(SUBDIRS.*\)examples;\1;' \
         Makefile.in */Makefile.in
-    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
