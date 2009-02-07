@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Cryptography
 License:      BSD
 Version:      2.1.22
-Release:      20090124
+Release:      20090207
 
 #   package options
 %option       with_fsl      yes
@@ -189,7 +189,7 @@ AutoReqProv:  no
         --sysconfdir=%{l_prefix}/etc/sasl \
         --with-configdir=%{l_prefix}/etc/sasl/sasl.d \
         --with-plugindir=%{l_prefix}/lib/sasl \
-        --with-saslauthd=%{l_prefix}/var/sasl/db/saslauthd \
+        --with-saslauthd=%{l_prefix}/var/sasl/run/saslauthd \
         --enable-digest \
         --enable-cram \
         --enable-anon \
