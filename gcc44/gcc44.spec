@@ -23,12 +23,11 @@
 
 #   FIXME: rse: GCC since 4.3 now officially and unconditionally requires gmp/mpfr!
 #   FIXME: rse: This requires blessing "gmp" and "mpfr" to CORE or include copies into "gcc"
-#   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
 
 #   package version
 %define       V_full         4.4
 %define       V_comp         44
-%define       V_snap         20090123
+%define       V_snap         20090206
 
 #   package information
 Name:         gcc44
@@ -41,7 +40,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090124
+Release:      20090207
 
 #   package options
 %option       with_binutils  yes
@@ -68,10 +67,12 @@ PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
 %endif
-#   %if "%{with_fortran}" == "yes"
 BuildPreReq:  mpfr, gmp
 PreReq:       mpfr, gmp
-#   %endif
+%if "%{with_cxx}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
+%endif
 %if "%{with_java}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -161,7 +162,7 @@ Provides:     gcc = %{version}-%{release}
     #   configure the package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
-%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes"
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
 %endif
@@ -189,6 +190,9 @@ Provides:     gcc = %{version}-%{release}
         --enable-multilib \
 %else
         --disable-multilib \
+%endif
+%if "%{with_cxx}" == "yes"
+        --with-libiconv-prefix=%{l_prefix} \
 %endif
         --with-gmp=%{l_prefix} \
         --with-mpfr=%{l_prefix} \
