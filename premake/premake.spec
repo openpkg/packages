@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      4.0
-Release:      20090131
+Release:      20090207
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/premake/premake-%{version}-src.zip
@@ -56,8 +56,8 @@ AutoReqProv:  no
 %track
     prog premake = {
         version   = %{version}
-        url       = ftp://ftp.premake.org/pub/premake/
-        regex     = premake-(__VER__)\.tar\.gz
+        url       = http://industriousone.com/premake/download
+        regex     = premake-(__VER__)-src\.zip
     }
 
 %prep
