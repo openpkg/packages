@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   4.1
+%define       V_dist   4.1
+%define       V_subdir 4.1
+
 #   package information
 Name:         clex
 Summary:      Full-Screen File Manager
@@ -31,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.18
-Release:      20080402
+Version:      %{V_opkg}
+Release:      20090210
 
 #   list of sources
-Source0:      http://www.clex.sk/download/clex-%{version}.tar.gz
+Source0:      http://www.clex.sk/download/clex-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,13 +57,13 @@ AutoReqProv:  no
 
 %track
     prog clex = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.clex.sk/download/
         regex     = clex-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n clex-%{V_subdir}
 
 %build
     CC="%{l_cc}" \
