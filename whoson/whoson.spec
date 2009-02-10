@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Mail
 License:      GPL
 Version:      2.04
-Release:      20080117
+Release:      20090210
 
 #   package options
 %option       with_fsl  yes
