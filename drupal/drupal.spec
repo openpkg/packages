@@ -130,7 +130,7 @@
 %define       V_module_node_clone          6.x-1.0
 %define       V_module_node_privacy_byrole 6.x-1.4
 %define       V_module_nodeauthor          6.x-1.8
-%define       V_module_nodehierarchy       6.x-1.1
+%define       V_module_nodehierarchy       6.x-1.2
 %define       V_module_nodeupdates         6.x-1.0
 %define       V_module_pagestyle           6.x-1.0
 %define       V_module_pathauto            6.x-1.1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090204
+Release:      20090210
 
 #   package options
 %option       with_mysql   yes
