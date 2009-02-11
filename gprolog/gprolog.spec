@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      1.3.0
-Release:      20080101
+Version:      1.3.1
+Release:      20090211
 
 #   list of sources
 Source0:      ftp://gprolog.univ-paris1.fr/pub/gprolog/gprolog-%{version}.tar.gz
