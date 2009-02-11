@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PGP
 License:      GPL
-Version:      1.0
-Release:      20090122
+Version:      1.1
+Release:      20090211
 
 #   list of sources
 Source0:      http://www.jabberwocky.com/software/paperkey/paperkey-%{version}.tar.gz
