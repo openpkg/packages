@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
-Version:      3.3.11
-Release:      20080101
+Version:      3.3.12
+Release:      20090212
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddd/ddd-%{version}.tar.gz
