@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                    5.10.0
-%define       V_html_parser             3.59
+%define       V_html_parser             3.60
 %define       V_html_simpleparse        0.12
 %define       V_html_table              2.08
 %define       V_html_tagreader          1.08
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090123
+Release:      20090212
 
 #   package options
 %option       with_libxml            no
