@@ -38,7 +38,7 @@
 %define       V_string_shellquote            1.03
 %define       V_pod_escapes                  1.04
 %define       V_pod_simple                   3.07
-%define       V_number_format                1.63
+%define       V_number_format                1.70
 
 #   package information
 Name:         perl-text
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090211
+Release:      20090213
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
