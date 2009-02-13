@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.3
-Release:      20090202
+Version:      2.4
+Release:      20090214
 
 #   list of sources
 Source0:      http://shellinabox.googlecode.com/files/shellinabox-%{version}.tar.gz
