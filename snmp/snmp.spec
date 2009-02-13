@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Network
 License:      BSD
 Version:      5.4.2.1
-Release:      20081101
+Release:      20090213
 
 #   package options
 %option       with_fsl          yes
@@ -89,11 +89,8 @@ AutoReqProv:  no
     %patch -p0
 
     #   provide a default PID file location
-    %{l_shtool} subst \
-        -e 's;\(pid_file =\) NULL;\1 "%{l_prefix}/var/snmp/snmpd.pid";' \
-        agent/snmpd.c
-    %{l_shtool} subst \
-        -e 's;\(pid_file =\) NULL;\1 "%{l_prefix}/var/snmp/snmptrapd.pid";' \
+    %{l_shtool} subst %{l_value -s -a} \
+        agent/snmpd.c \
         apps/snmptrapd.c
 
     #   adjust package for RPM support in Host MIB
