@@ -1,0 +1,16 @@
+##
+##  fsl.milter-backscatter -- OSSP fsl configuration
+##
+
+ident (scam-back)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/milter-backscatter/milter-backscatter.log",
+            perm=0644
+        )
+    }
+};
+
