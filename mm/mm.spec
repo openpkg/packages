@@ -24,7 +24,7 @@
 #   package version
 %define       V_mm        1.4.2
 %define       V_ipc_mm    0.03
-%define       V_ipc_mma   0.5
+%define       V_ipc_mma   0.51
 
 #   package information
 Name:         mm
