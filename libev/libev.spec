@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libev 3.53
-%define       V_perl  3.42
+%define       V_perl  3.53
 
 #   package information
 Name:         libev

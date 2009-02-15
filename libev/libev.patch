@@ -1,7 +1,7 @@
-Index: EV-3.42/Makefile.PL
---- EV-3.42/Makefile.PL.orig	2008-04-14 13:31:02 +0200
-+++ EV-3.42/Makefile.PL	2008-05-24 10:47:08 +0200
-@@ -3,7 +3,9 @@
+Index: EV-3.53/Makefile.PL
+--- EV-3.53/Makefile.PL.orig	2009-02-06 21:17:11 +0100
++++ EV-3.53/Makefile.PL	2009-02-15 10:11:40 +0100
+@@ -4,7 +4,9 @@
  use Config;
  use ExtUtils::MakeMaker;
  
@@ -12,7 +12,7 @@ Index: EV-3.42/Makefile.PL
     print <<EOF;
  
  ***
-@@ -239,10 +241,10 @@
+@@ -243,10 +245,10 @@
                 . "libev/ev.c libev/ev.h libev/ev_epoll.c libev/ev_select.c libev/ev_kqueue.c libev/ev_poll.c "
                 . "libev/ev_vars.h libev/ev_wrap.h",
      },
@@ -25,12 +25,20 @@ Index: EV-3.42/Makefile.PL
      PREREQ_PM => {
         @anyevent,
      },
-@@ -251,7 +253,7 @@
+@@ -255,13 +257,13 @@
      		    'EV.pm'		=> '$(INST_LIBDIR)/EV.pm',
      		    'EV/EVAPI.h'	=> '$(INST_LIBDIR)/EV/EVAPI.h',
      		    'EV/MakeMaker.pm'	=> '$(INST_LIBDIR)/EV/MakeMaker.pm',
 -    		    'libev/ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
+-    		    'libev/ev.pod'	=> '$(INST_LIBDIR)/EV/libev.pod',
 +    		    '../ev.h'	=> '$(INST_LIBDIR)/EV/ev.h',
++    		    '../ev.pod'	=> '$(INST_LIBDIR)/EV/libev.pod',
                   },
+     MAN3PODS => {
+                     'EV.pm'           => '$(INST_MAN3DIR)/EV.$(MAN3EXT)',
+                     'EV/MakeMaker.pm' => '$(INST_MAN3DIR)/EV::MakeMaker.$(MAN3EXT)',
+-                    'libev/ev.pod'    => '$(INST_MAN3DIR)/EV::libev.$(MAN3EXT)',
++                    '../ev.pod'    => '$(INST_MAN3DIR)/EV::libev.$(MAN3EXT)',
+                 },
  );
  
