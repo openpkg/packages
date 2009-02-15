@@ -208,7 +208,7 @@
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-2.6
 %define       V_theme_sky                  6.x-1.1
-%define       V_theme_zen                  6.x-1.0-beta3
+%define       V_theme_zen                  6.x-1.0
 
 #   package versions (auxilliary libraries)
 %define       V_aux_jquery                 1.2.6
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090213
+Release:      20090215
 
 #   package options
 %option       with_mysql   yes
