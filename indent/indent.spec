@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Development
 License:      GPL
-Version:      2.2.9
-Release:      20080101
+Version:      2.2.10
+Release:      20090216
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
