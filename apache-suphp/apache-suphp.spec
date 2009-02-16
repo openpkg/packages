@@ -32,13 +32,12 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.7.0
-Release:      20081225
+Release:      20090216
 
 #   package options
 %option       with_suphp_caller         %{l_nusr}
 %option       with_suphp_phpcgi         %{l_prefix}/cgi/php
 %option       with_suphp_ugid_mode      paranoid
-%option       with_suphp_ugid_check     yes
 
 #   list of sources
 Source0:      http://www.suphp.org/download/suphp-%{version}.tar.gz
@@ -92,10 +91,6 @@ AutoReqProv:  no
         --with-apache-user=%{with_suphp_caller} \
         --with-php=%{with_suphp_phpcgi} \
         --with-logfile=%{l_prefix}/var/apache/log/apache-suphp.log \
-%if "%{with_suphp_ugid_check}" == "no"
-        --disable-checkuid \
-        --disable-checkgid \
-%endif
         --with-setid-mode=%{with_suphp_ugid_mode} \
         --enable-shared
 
