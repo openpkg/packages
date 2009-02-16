@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
-Version:      2.3
-Release:      20081205
+Version:      2.4
+Release:      20090216
 
 #   package options
 %option       with_mysql          no
@@ -41,7 +41,6 @@ Release:      20081205
 
 #   list of sources
 Source0:      http://www.tildeslash.com/libzdb/dist/libzdb-%{version}.tar.gz
-Patch0:       libzdb.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,7 +78,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     libs=""
