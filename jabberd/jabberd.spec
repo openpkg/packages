@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.2
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         jabberd
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090119
+Release:      20090216
 
 #   package options
 %option       with_sqlite no
