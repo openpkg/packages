@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                         5.10.0
 %define       V_i18n_langtags                0.35
-%define       V_encode                       2.30
+%define       V_encode                       2.31
 %define       V_encode_newlines              0.04
 %define       V_encode_registry              0.13
 %define       V_libintl_perl                 1.16
