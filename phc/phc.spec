@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      0.2.0.2
-Release:      20090131
+Version:      0.2.0.3
+Release:      20090216
 
 #   list of sources
 Source0:      http://www.phpcompiler.org/src/archive/phc-%{version}.tar.bz2

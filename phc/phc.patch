@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2009-01-14 16:17:21 +0100
-+++ Makefile.in	2009-01-31 11:10:07 +0100
++++ Makefile.in	2009-02-15 20:29:24 +0100
 @@ -568,7 +568,7 @@
  # 5 or 6 files which require special rules.
  
@@ -10,35 +10,9 @@ Index: Makefile.in
  src_phc_LDADD = @gc_lib@ $(LIBLTDL) libphc.la
  bin_SCRIPTS = src/phc_compile_plugin
  libexec_SCRIPTS = libtool
-Index: src/embed/embed.cpp
---- src/embed/embed.cpp.orig	2009-01-14 15:33:38 +0100
-+++ src/embed/embed.cpp	2009-01-31 10:54:50 +0100
-@@ -269,8 +269,21 @@
- }
- 
- void
--PHP::set_ini_entry (std::string key, std::string value)
-+PHP::set_ini_entry (String *key, String *value)
- {
-+    return;
-+}
-+
-+String_list*
-+PHP::get_altered_ini_entries ()
-+{
-+    return (String_list *)0;
-+}
-+
-+String* 
-+PHP::get_ini_entry (String* key)
-+{
-+    return (String *)0;
- }
- 
- String_list*
 Index: src/phc_compile_plugin.in
 --- src/phc_compile_plugin.in.orig	2009-01-14 15:33:38 +0100
-+++ src/phc_compile_plugin.in	2009-01-31 11:08:26 +0100
++++ src/phc_compile_plugin.in	2009-02-15 20:29:24 +0100
 @@ -33,7 +33,7 @@
  fi
  
