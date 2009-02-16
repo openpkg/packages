@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.824
+%define       V_libwww_perl                           5.825
 %define       V_uri                                   1.37
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              0.16
