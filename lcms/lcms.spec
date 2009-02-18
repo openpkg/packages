@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      1.17
-Release:      20080101
+Version:      1.18
+Release:      20090218
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{version}.tar.gz
