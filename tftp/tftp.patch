@@ -1,6 +1,17 @@
+Index: MCONFIG.in
+--- MCONFIG.in.orig	2009-02-16 23:51:22 +0100
++++ MCONFIG.in	2009-02-18 10:19:59 +0100
+@@ -21,6 +21,7 @@
+ # Prefixes
+ prefix      = @prefix@
+ exec_prefix = @exec_prefix@
++datarootdir = @datarootdir@
+ 
+ # Directory for user binaries
+ BINDIR  = @bindir@
 Index: Makefile
---- Makefile.orig	2006-10-05 23:23:01 +0200
-+++ Makefile	2006-10-06 07:41:41 +0200
+--- Makefile.orig	2009-02-16 23:51:22 +0100
++++ Makefile	2009-02-18 10:19:59 +0100
 @@ -59,9 +59,9 @@
  # Adding "configure" to the dependencies serializes this with running
  # autoconf, because there are apparently race conditions between
@@ -15,9 +26,9 @@ Index: Makefile
  configure: configure.in aclocal.m4
  	rm -rf MCONFIG configure config.log aconfig.h *.cache
 Index: configure
---- configure.orig	2006-10-05 23:23:14 +0200
-+++ configure	2006-10-06 07:49:18 +0200
-@@ -9877,6 +9877,9 @@
+--- configure.orig	2009-02-16 23:51:35 +0100
++++ configure	2009-02-18 10:19:59 +0100
+@@ -9852,6 +9852,9 @@
  cat >>conftest.$ac_ext <<_ACEOF
  /* end confdefs.h.  */
  $ac_includes_default
@@ -28,21 +39,21 @@ Index: configure
  main ()
  {
 Index: tftpd/tftpd.c
---- tftpd/tftpd.c.orig	2004-09-15 00:38:46 +0200
-+++ tftpd/tftpd.c	2005-06-11 13:43:54 +0200
-@@ -35,6 +35,9 @@
+--- tftpd/tftpd.c.orig	2009-02-16 23:51:22 +0100
++++ tftpd/tftpd.c	2009-02-18 10:20:18 +0100
+@@ -31,6 +31,9 @@
   * SUCH DAMAGE.
   */
  
 +#if defined(__NetBSD__)
 +#define _NETBSD_SOURCE
 +#endif
- #include "config.h"		/* Must be included first */
+ #include "config.h"             /* Must be included first */
  #include "tftpd.h"
  
-@@ -502,6 +505,22 @@
- #ifdef HAVE_SETSID
-       setsid();
+@@ -716,6 +719,22 @@
+ #ifndef __CYGWIN__
+         set_socket_nonblock(fd, 1);
  #endif
 +#ifdef PID_FILE
 +  /* Write PID file */
@@ -61,5 +72,5 @@ Index: tftpd/tftpd.c
 +  }
 +#endif
      }
-   } else {
-     /* 0 is our socket descriptor */
+ 
+     /* Disable path MTU discovery */

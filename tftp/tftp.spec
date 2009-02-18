@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      0.48
-Release:      20080101
+Version:      5.0
+Release:      20090218
 
 #   package options
 %option       with_fsl  yes
@@ -88,6 +88,7 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-remap \
         --without-tcpwrappers \
         --without-readline
@@ -105,9 +106,10 @@ AutoReqProv:  no
         INSTALLROOT=$RPM_BUILD_ROOT
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE tftpd.remap} $RPM_BUILD_ROOT%{l_prefix}/etc/tftp/
-    mv $RPM_BUILD_ROOT%{l_prefix}/man/man8/in.tftpd.8 \
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/tftpd.8
+    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man8/in.tftpd.8 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8/tftpd.8
-    mv $RPM_BUILD_ROOT%{l_prefix}/sbin/in.tftpd \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/sbin/in.tftpd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/tftpd
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -128,7 +130,7 @@ AutoReqProv:  no
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/fsl/fsl.tftp' \
-        '%config   %{l_prefix}/etc/tftp/*'
+        '%config %{l_prefix}/etc/tftp/*'
 
 %files -f files
 
@@ -139,7 +141,7 @@ AutoReqProv:  no
     #   before upgrade, save status and stop service
     [ $1 -eq 2 ] || exit 0
     eval `%{l_rc} tftp status 2>/dev/null | tee %{l_tmpfile}`
-    %{l_rc} tfp stop 2>/dev/null
+    %{l_rc} tftp stop 2>/dev/null
     exit 0
 
 %post
