@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20090210
+Release:      20090218
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog xz = {
         version   = %{V_dist}
-        url       = http://tukaani.org/xz/download
+        url       = http://tukaani.org/xz/
         regex     = xz-(__VER__(?:beta)?)\.tar\.gz
     }
 
