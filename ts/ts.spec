@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      0.6.2
-Release:      20081221
+Version:      0.6.3
+Release:      20090219
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/ts/ts-%{version}.tar.gz
