@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sqlite   3.6.10
+%define       V_sqlite   3.6.11
 %define       V_odbc     0.80
 %define       V_jdbc     20090213
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20090214
+Release:      20090220
 
 #   package options
 %option       with_debug           no
@@ -113,11 +113,6 @@ AutoReqProv:  no
 %if "%{with_jdbc}" == "yes"
     %setup -q -D -T -a 2
 %endif
-
-    #   post-adjust sources
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     #   configure and build SQLite
