@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.1
-%define       V_minor 4
+%define       V_minor 5
 
 #   package information
 Name:         vala-gee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20081102
+Release:      20090221
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgee/%{V_major}/libgee-%{version}.tar.bz2
