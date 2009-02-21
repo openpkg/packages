@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_base_real 5.2
-%define       V_base_comp 52
-%define       V_plvl_raw  13
-%define       V_plvl_pad  013
+%define       V_base_real 6.0
+%define       V_base_comp 60
+%define       V_plvl_raw  0
+%define       V_plvl_pad  000
 
 #   package information
 Name:         readline
@@ -38,24 +38,11 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20081119
+Release:      20090221
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
-Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
-Patch2:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-002
-Patch3:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-003
-Patch4:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-004
-Patch5:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-005
-Patch6:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-006
-Patch7:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-007
-Patch8:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-008
-Patch9:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-009
-Patch10:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-010
-Patch11:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-011
-Patch12:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-012
-Patch13:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-013
 
 #   build information
 Prefix:       %{l_prefix}
@@ -82,19 +69,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n readline-%{V_base_real}
-    %patch -p0 -P 1
-    %patch -p0 -P 2
-    %patch -p0 -P 3
-    %patch -p0 -P 4
-    %patch -p0 -P 5
-    %patch -p0 -P 6
-    %patch -p0 -P 7
-    %patch -p0 -P 8
-    %patch -p0 -P 9
-    %patch -p0 -P 10
-    %patch -p0 -P 11
-    %patch -p0 -P 12
-    %patch -p0 -P 13
 
 %build
     #   configure package
@@ -103,6 +77,8 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --disable-multibyte \
         --disable-shared
 
@@ -117,6 +93,7 @@ AutoReqProv:  no
     #   strip down installation
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/readline
 
     #   install pkg-config(1) configuration file
     %{l_shtool} mkdir -f -p -m 755 \
