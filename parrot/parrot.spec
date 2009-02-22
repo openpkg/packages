@@ -24,21 +24,21 @@
 #   package information
 Name:         parrot
 Summary:      Parrot Virtual Machine
-URL:          http://www.parrotcode.org/
+URL:          http://www.parrot.org/
 Vendor:       Leo Tötsch et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.9.0.1
-Release:      20090122
+Version:      0.9.1
+Release:      20090222
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      http://www.cpan.org/authors/id/C/CH/CHROMATIC/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -63,8 +63,8 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = http://www.cpan.org/authors/id/C/CH/CHROMATIC/
-        regex     = parrot-(__VER__)\.tar\.gz
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/devel/
+        regex     = (\d+\.\d+\.\d+)/
     }
 
 %prep
@@ -97,8 +97,7 @@ AutoReqProv:  no
         --libs=""
 
     #   build program
-    %{l_make} %{l_mflags} \
-        parrot pdump
+    %{l_make} %{l_mflags} parrot
 
 %install
     #   install program
