@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_dist  0.5.0-alpha-1-165
-%define       V_opkg  0.5.0a1.165
+%define       V_dist  0.5.1-232
+%define       V_opkg  0.5.1
 
 #   package information
 Name:         supose
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090117
+Release:      20090222
 
 #   list of sources
-Source0:      http://redmine.soebes.de/attachments/download/20/supose-%{V_dist}.one-jar.jar
+Source0:      http://redmine.soebes.de/attachments/download/33/supose-%{V_dist}-bin.tar.gz
 Source1:      supose.sh
 
 #   build information
@@ -59,11 +59,11 @@ AutoReqProv:  no
     prog supose = {
         version   = %{V_dist}
         url       = http://redmine.soebes.de/projects/list_files/supose
-        regex     = supose-(__VER__)\.jar
+        regex     = supose-(__VER__)-bin\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
+    %setup -q
 
 %build
 
@@ -75,8 +75,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE supose.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/supose
     %{l_shtool} install -c -m 644 \
-        %{SOURCE supose-%{V_dist}.one-jar.jar} \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/supose/supose.jar
+        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/supose/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
