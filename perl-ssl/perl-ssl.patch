@@ -18,9 +18,9 @@ Index: Crypt-SSLeay-0.57/Makefile.PL
  }
  
  my @CANDIDATE = do {
-Index: IO-Socket-SSL-1.22/SSL.pm
---- IO-Socket-SSL-1.22/SSL.pm.orig	2008-07-16 11:13:58 +0200
-+++ IO-Socket-SSL-1.22/SSL.pm	2008-07-24 20:02:48 +0200
+Index: IO-Socket-SSL-1.23/SSL.pm
+--- IO-Socket-SSL-1.23/SSL.pm.orig	2008-07-16 11:13:58 +0200
++++ IO-Socket-SSL-1.23/SSL.pm	2008-07-24 20:02:48 +0200
 @@ -563,10 +563,7 @@
  
  sub read {
