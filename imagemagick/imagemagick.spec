@@ -36,9 +36,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
-License:      GPL
+License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20090220
+Release:      20090223
 
 #   package options
 %option       with_perl   no
