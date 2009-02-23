@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      0.3
-Release:      20080704
+Version:      0.4
+Release:      20090223
 
 #   list of sources
 Source0:      http://butterfat.net/releases/mod_auth_openid/mod_auth_openid-%{version}.tar.gz
