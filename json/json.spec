@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_api_c   0.8
-%define       V_api_pl1 2.12
+%define       V_api_pl1 2.13
 %define       V_api_pl2 0.03
 %define       V_api_pl3 0.29
 %define       V_api_pl4 2.2311
@@ -41,7 +41,7 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js}
-Release:      20090220
+Release:      20090223
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
