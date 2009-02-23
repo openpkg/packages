@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20090221
+Release:      20090223
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -75,6 +75,7 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CPPFLAGS="%{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

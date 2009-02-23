@@ -1,6 +1,6 @@
 ##
 ##  bison.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20090120
+Release:      20090223
 
 #   package options
 %option       with_old   no
@@ -96,6 +96,7 @@ Conflicts:    yacc
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CONFIG_SHELL="%{l_bash}" \
+      GREP="grep" \
       "%{l_bash}" configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
@@ -107,6 +108,7 @@ Conflicts:    yacc
     ( cd bison-%{V_old}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      GREP="grep" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
