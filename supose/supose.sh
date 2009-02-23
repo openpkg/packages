@@ -13,7 +13,7 @@ for jar in @l_prefix@/libexec/supose/*.jar; do
 done
 exec @l_prefix@/bin/java \
     -Vsun-jdk \
-    -Xms512m -Xmx1024m 
+    -Xms512m -Xmx1024m \
     -cp "$cp" \
     com.soebes.supose.cli.SuposeCLI \
     ${1+"$@"}

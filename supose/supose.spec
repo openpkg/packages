@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090222
+Release:      20090223
 
 #   list of sources
 Source0:      http://redmine.soebes.de/attachments/download/33/supose-%{V_dist}-bin.tar.gz
