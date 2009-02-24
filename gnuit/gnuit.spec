@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      4.9.4
-Release:      20080705
+Version:      4.9.5
+Release:      20090224
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gnuit/gnuit-%{version}.tar.gz
