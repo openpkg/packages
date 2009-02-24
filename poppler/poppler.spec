@@ -65,10 +65,11 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    %{l_shtool} subst -e 's;-Wall;;' configure
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-write-strings" \
+    CXXFLAGS="%{l_cxxflags -O} -Wno-write-strings" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
