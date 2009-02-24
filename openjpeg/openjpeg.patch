@@ -1,0 +1,12 @@
+Index: libopenjpeg/opj_malloc.h
+--- libopenjpeg/opj_malloc.h.orig	2007-12-21 11:19:01 +0100
++++ libopenjpeg/opj_malloc.h	2009-02-24 14:47:54 +0100
+@@ -77,7 +77,7 @@
+ 			#define HAVE_MEMALIGN
+ 		#elif defined(__GNUC__)
+ 			#define HAVE_MEMALIGN
+-			#include <malloc.h>		
++			#include <stdlib.h>		
+ 		/* Linux x86_64 and OSX always align allocations to 16 bytes */
+ 		#elif !defined(__amd64__) && !defined(__APPLE__)	
+ 			/* FIXME: Yes, this is a big assumption */
