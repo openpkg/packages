@@ -1,9 +1,9 @@
 Index: session.c
---- session.c.orig	2008-06-16 15:29:18 +0200
-+++ session.c	2008-07-22 08:31:23 +0200
-@@ -95,6 +95,10 @@
- #include <kafs.h>
- #endif
+--- session.c.orig	2009-01-28 06:29:49 +0100
++++ session.c	2009-02-25 12:24:37 +0100
+@@ -101,6 +101,10 @@
+ 	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
+ 	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
  
 +#ifndef SCPBINDIR
 +#define SCPBINDIR "@l_prefix@/bin"
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -777,6 +781,20 @@
+@@ -783,6 +787,20 @@
  do_exec(Session *s, const char *command)
  {
  	int ret;
@@ -33,7 +33,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -813,6 +831,8 @@
+@@ -819,6 +837,8 @@
  		ret = do_exec_no_pty(s, command);
  
  	original_command = NULL;

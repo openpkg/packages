@@ -4,9 +4,9 @@ http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-watchdog.html
 http://www.sc.isc.tohoku.ac.jp/~hgot/sources/openssh-4.4p1-watchdog.patch.tgz
 
 Index: clientloop.c
---- clientloop.c.orig	2008-07-16 14:40:52 +0200
-+++ clientloop.c	2008-11-15 10:14:27 +0100
-@@ -155,6 +155,7 @@
+--- clientloop.c.orig	2009-02-14 06:28:21 +0100
++++ clientloop.c	2009-02-25 12:25:48 +0100
+@@ -154,6 +154,7 @@
  static u_int buffer_high;/* Soft max buffer size. */
  static int connection_in;	/* Connection to server (input). */
  static int connection_out;	/* Connection to server (output). */
@@ -14,7 +14,7 @@ Index: clientloop.c
  static int need_rekeying;	/* Set to non-zero if rekeying is requested. */
  static int session_closed = 0;	/* In SSH2: login session closed. */
  
-@@ -568,16 +569,19 @@
+@@ -567,16 +568,19 @@
  	 * event pending.
  	 */
  
@@ -41,7 +41,7 @@ Index: clientloop.c
  
  		/*
  		 * We have to clear the select masks, because we return.
-@@ -593,8 +597,43 @@
+@@ -592,8 +596,43 @@
  		snprintf(buf, sizeof buf, "select: %s\r\n", strerror(errno));
  		buffer_append(&stderr_buffer, buf, strlen(buf));
  		quit_pending = 1;
@@ -87,7 +87,7 @@ Index: clientloop.c
  }
  
  static void
-@@ -1305,6 +1344,7 @@
+@@ -1311,6 +1350,7 @@
  	debug("Entering interactive session.");
  
  	start_time = get_current_time();
@@ -96,8 +96,8 @@ Index: clientloop.c
  	/* Initialize variables. */
  	escape_pending1 = 0;
 Index: readconf.c
---- readconf.c.orig	2008-06-29 16:04:03 +0200
-+++ readconf.c	2008-11-15 10:14:27 +0100
+--- readconf.c.orig	2009-02-14 06:28:21 +0100
++++ readconf.c	2009-02-25 12:25:48 +0100
 @@ -118,7 +118,7 @@
  	oUser, oHost, oEscapeChar, oRhostsRSAAuthentication, oProxyCommand,
  	oGlobalKnownHostsFile, oUserKnownHostsFile, oConnectionAttempts,
@@ -115,7 +115,7 @@ Index: readconf.c
  	{ "numberofpasswordprompts", oNumberOfPasswordPrompts },
  	{ "loglevel", oLogLevel },
  	{ "dynamicforward", oDynamicForward },
-@@ -492,6 +493,10 @@
+@@ -501,6 +502,10 @@
  		intptr = &options->no_host_authentication_for_localhost;
  		goto parse_flag;
  
@@ -126,7 +126,7 @@ Index: readconf.c
  	case oNumberOfPasswordPrompts:
  		intptr = &options->number_of_password_prompts;
  		goto parse_int;
-@@ -1027,6 +1032,7 @@
+@@ -1019,6 +1024,7 @@
  	options->strict_host_key_checking = -1;
  	options->compression = -1;
  	options->tcp_keep_alive = -1;
@@ -134,7 +134,7 @@ Index: readconf.c
  	options->compression_level = -1;
  	options->port = -1;
  	options->address_family = -1;
-@@ -1126,6 +1132,8 @@
+@@ -1119,6 +1125,8 @@
  		options->compression = 0;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -144,9 +144,9 @@ Index: readconf.c
  		options->compression_level = 6;
  	if (options->port == -1)
 Index: readconf.h
---- readconf.h.orig	2008-06-29 16:04:03 +0200
-+++ readconf.h	2008-11-15 10:14:27 +0100
-@@ -56,6 +56,9 @@
+--- readconf.h.orig	2009-02-14 06:28:21 +0100
++++ readconf.h	2009-02-25 12:25:48 +0100
+@@ -57,6 +57,9 @@
  	int     compression_level;	/* Compression level 1 (fast) to 9
  					 * (best). */
  	int     tcp_keep_alive;	/* Set SO_KEEPALIVE. */
@@ -157,8 +157,8 @@ Index: readconf.h
  
  	int     port;		/* Port to connect. */
 Index: servconf.c
---- servconf.c.orig	2008-07-04 05:51:12 +0200
-+++ servconf.c	2008-11-15 10:14:27 +0100
+--- servconf.c.orig	2009-01-28 06:31:23 +0100
++++ servconf.c	2009-02-25 12:25:48 +0100
 @@ -80,6 +80,8 @@
  	options->xauth_location = NULL;
  	options->strict_modes = -1;
@@ -168,7 +168,7 @@ Index: servconf.c
  	options->log_facility = SYSLOG_FACILITY_NOT_SET;
  	options->log_level = SYSLOG_LEVEL_NOT_SET;
  	options->rhosts_rsa_authentication = -1;
-@@ -185,6 +187,10 @@
+@@ -186,6 +188,10 @@
  		options->strict_modes = 1;
  	if (options->tcp_keep_alive == -1)
  		options->tcp_keep_alive = 1;
@@ -179,7 +179,7 @@ Index: servconf.c
  	if (options->log_facility == SYSLOG_FACILITY_NOT_SET)
  		options->log_facility = SYSLOG_FACILITY_AUTH;
  	if (options->log_level == SYSLOG_LEVEL_NOT_SET)
-@@ -290,7 +296,7 @@
+@@ -293,7 +299,7 @@
  	sListenAddress, sAddressFamily,
  	sPrintMotd, sPrintLastLog, sIgnoreRhosts,
  	sX11Forwarding, sX11DisplayOffset, sX11UseLocalhost,
@@ -188,7 +188,7 @@ Index: servconf.c
  	sPermitUserEnvironment, sUseLogin, sAllowTcpForwarding, sCompression,
  	sAllowUsers, sDenyUsers, sAllowGroups, sDenyGroups,
  	sIgnoreUserKnownHosts, sCiphers, sMacs, sProtocol, sPidFile,
-@@ -386,6 +392,8 @@
+@@ -395,6 +401,8 @@
  	{ "compression", sCompression, SSHCFG_GLOBAL },
  	{ "tcpkeepalive", sTCPKeepAlive, SSHCFG_GLOBAL },
  	{ "keepalive", sTCPKeepAlive, SSHCFG_GLOBAL },	/* obsolete alias */
@@ -197,7 +197,7 @@ Index: servconf.c
  	{ "allowtcpforwarding", sAllowTcpForwarding, SSHCFG_ALL },
  	{ "allowagentforwarding", sAllowAgentForwarding, SSHCFG_ALL },
  	{ "allowusers", sAllowUsers, SSHCFG_GLOBAL },
-@@ -930,6 +938,14 @@
+@@ -943,6 +951,14 @@
  		intptr = &options->tcp_keep_alive;
  		goto parse_flag;
  
@@ -213,8 +213,8 @@ Index: servconf.c
  		intptr = &options->permit_empty_passwd;
  		goto parse_flag;
 Index: servconf.h
---- servconf.h.orig	2008-06-10 15:01:51 +0200
-+++ servconf.h	2008-11-15 10:14:27 +0100
+--- servconf.h.orig	2009-01-28 06:31:23 +0100
++++ servconf.h	2009-02-25 12:25:48 +0100
 @@ -67,6 +67,10 @@
  	char   *xauth_location;	/* Location of xauth program */
  	int     strict_modes;	/* If true, require string home dir modes. */
@@ -227,8 +227,8 @@ Index: servconf.h
  	char   *macs;		/* Supported SSH2 macs. */
  	int	protocol;	/* Supported protocol versions. */
 Index: serverloop.c
---- serverloop.c.orig	2008-07-04 15:10:49 +0200
-+++ serverloop.c	2008-11-15 10:15:01 +0100
+--- serverloop.c.orig	2009-02-14 06:33:09 +0100
++++ serverloop.c	2009-02-25 12:25:48 +0100
 @@ -106,6 +106,8 @@
  static int connection_closed = 0;	/* Connection to client closed. */
  static u_int buffer_high;	/* "Soft" max buffer size. */
@@ -400,8 +400,8 @@ Index: serverloop.c
  		if (!rekeying) {
  			channel_after_select(readset, writeset);
 Index: ssh.1
---- ssh.1.orig	2008-07-04 04:53:50 +0200
-+++ ssh.1	2008-11-15 10:14:27 +0100
+--- ssh.1.orig	2009-02-14 06:34:05 +0100
++++ ssh.1	2009-02-25 12:25:48 +0100
 @@ -470,6 +470,7 @@
  .It GSSAPIAuthentication
  .It GSSAPIDelegateCredentials
@@ -411,8 +411,8 @@ Index: ssh.1
  .It HostbasedAuthentication
  .It HostKeyAlgorithms
 Index: ssh_config.5
---- ssh_config.5.orig	2008-06-29 16:04:03 +0200
-+++ ssh_config.5	2008-11-15 10:14:27 +0100
+--- ssh_config.5.orig	2009-02-23 00:53:58 +0100
++++ ssh_config.5	2009-02-25 12:25:48 +0100
 @@ -500,6 +500,23 @@
  will not be converted automatically,
  but may be manually hashed using
@@ -438,9 +438,9 @@ Index: ssh_config.5
  Specifies whether to try rhosts based authentication with public key
  authentication.
 Index: sshd_config.5
---- sshd_config.5.orig	2008-07-02 14:35:43 +0200
-+++ sshd_config.5	2008-11-15 10:14:27 +0100
-@@ -932,6 +932,30 @@
+--- sshd_config.5.orig	2009-02-23 01:00:24 +0100
++++ sshd_config.5	2009-02-25 12:25:48 +0100
+@@ -934,6 +934,30 @@
  escalation by containing any corruption within the unprivileged processes.
  The default is
  .Dq yes .
