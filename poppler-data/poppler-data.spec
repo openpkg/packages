@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      Open Source
 Version:      0.2.1
-Release:      20090224
+Release:      20090225
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
@@ -50,7 +50,7 @@ AutoReqProv:  no
     Poppler PDF rendering library.
 
 %track
-    prog poppler = {
+    prog poppler-data = {
         version   = %{version}
         url       = http://poppler.freedesktop.org/
         regex     = poppler-data-(__VER__)\.tar\.gz
