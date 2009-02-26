@@ -34,7 +34,7 @@
 %define       V_algorithm_annotate     0.10
 %define       V_file_type              0.22
 %define       V_file_chdir             0.1002
-%define       V_app_cli                0.07
+%define       V_app_cli                0.08
 
 #   package information
 Name:         svk
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_svk}
-Release:      20081027
+Release:      20090226
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CL/CLKAO/SVK-v%{V_svk}.tar.gz
