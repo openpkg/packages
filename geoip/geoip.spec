@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   1.4.5
+%define       V_api_c   1.4.6
 %define       V_api_pl  1.36
 
 #   package information
@@ -36,13 +36,13 @@ Class:        PLUS
 Group:        Mapping
 License:      GPL
 Version:      %{V_api_c}
-Release:      20081228
+Release:      20090226
 
 #   package options
 %option       with_perl   no
 
 #   list of sources
-Source0:      http://www.maxmind.com/download/geoip/api/c/GeoIP-%{V_api_c}.tar.gz
+Source0:      http://geolite.maxmind.com/download/geoip/api/c/GeoIP-%{V_api_c}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Geo/Geo-IP-%{V_api_pl}.tar.gz
 
 #   build information
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog geoip = {
         version   = %{version}
-        url       = http://www.maxmind.com/download/geoip/api/c/
+        url       = http://geolite.maxmind.com/download/geoip/api/c/
         regex     = GeoIP-(__VER__)\.tar\.gz
     }
     prog geoip:perl = {
