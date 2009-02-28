@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20090130
-%define       V_subdir  2009-01-30
+%define       V_tarball 20090228
+%define       V_subdir  2009-02-28
 
 #   package information
 Name:         ffmpeg
@@ -72,9 +72,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-demuxers \
+        --disable-protocol=udp \
         --disable-devices \
-        --disable-protocols \
         --disable-shared \
         --enable-gpl \
         --enable-nonfree
