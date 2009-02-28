@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Audio
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080923
+Release:      20090228
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lame/lame-%{V_real}.tar.gz
@@ -79,15 +79,14 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --with-fileio=lame \
         --disable-dependency-tracking \
-        --with-fileio=lame
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
