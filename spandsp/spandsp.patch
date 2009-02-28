@@ -1,14 +1,14 @@
 Index: configure
---- configure.orig	2008-10-13 01:45:01 +0200
-+++ configure	2008-10-13 11:42:31 +0200
-@@ -30625,9 +30625,7 @@
+--- configure.orig	2009-02-26 13:14:03 +0100
++++ configure	2009-02-28 10:07:14 +0100
+@@ -30361,9 +30361,7 @@
  if test $ac_cv_lib_audiofile_afOpenFile = yes; then
    TESTLIBS="$TESTLIBS -laudiofile"
  else
--  { { $as_echo "$as_me:$LINENO: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&5
--$as_echo "$as_me: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&2;}
+-  { { echo "$as_me:$LINENO: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&5
+-echo "$as_me: error: \"Can't make tests without libaudiofile (does your system require a libaudiofile-devel package?)\"" >&2;}
 -   { (exit 1); exit 1; }; }
 +    :
  fi
  
-     { $as_echo "$as_me:$LINENO: checking for fftw_plan_dft_1d in -lfftw3" >&5
+     echo "$as_me:$LINENO: checking for fftw_plan_dft_1d in -lfftw3" >&5
