@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      1.2.1
-Release:      20081204
+Release:      20090228
 
 #   package options
 %option       with_asm  no
@@ -57,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog xvid = {
-        comment   = "cs: fix in %prep section probably obsolete with next vendor release"
         version   = %{version}
         url       = http://www.xvid.org/downloads.html
         regex     = xvidcore-(\d+\.\d+\.\d+)\.tar\.bz2
