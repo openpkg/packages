@@ -26,7 +26,7 @@
 %define       V_php_suhosin_p           5.2.8-0.9.6.3
 %define       V_php_suhosin_e           0.9.27
 %define       V_php_kolab               5.2.8
-%define       V_php_pecl_memcache       2.2.4
+%define       V_php_pecl_memcache       2.2.5
 
 #   package information
 Name:         apache-php
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20090227
+Release:      20090228
 
 #   package options
 %option       with_suhosin              no
