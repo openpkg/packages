@@ -1,7 +1,7 @@
 Index: source/configure
---- source/configure.orig	2008-07-01 14:39:06 +0200
-+++ source/configure	2008-07-03 22:10:38 +0200
-@@ -11279,6 +11279,7 @@
+--- source/configure.orig	2009-01-27 08:53:11 +0100
++++ source/configure	2009-01-27 19:03:11 +0100
+@@ -11902,6 +11902,7 @@
  SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} ${TDB_CFLAGS}"
  SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/libaddns"
  SAMBA_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/librpc"
@@ -9,7 +9,7 @@ Index: source/configure
  
  SAMBA_CONFIGURE_CPPFLAGS="${SAMBA_CPPFLAGS} -I${srcdir-.}/popt"
  
-@@ -70080,6 +70080,8 @@
+@@ -75472,6 +75473,8 @@
  else
  	LIBWBCLIENT_STATIC=$LIBWBCLIENT_STATIC_TARGET
  fi
@@ -17,10 +17,10 @@ Index: source/configure
 +LIBWBCLIENT_SHARED=$LIBWBCLIENT_STATIC_TARGET
  
  if test x"$HAVE_WINBIND" = x"yes"; then
-         { echo "$as_me:$LINENO: result: yes" >&5
+         { $as_echo "$as_me:$LINENO: result: yes" >&5
 Index: source/lib/sysquotas_4A.c
---- source/lib/sysquotas_4A.c.orig	2008-07-01 14:33:07 +0200
-+++ source/lib/sysquotas_4A.c	2008-07-03 22:09:34 +0200
+--- source/lib/sysquotas_4A.c.orig	2009-01-26 14:56:34 +0100
++++ source/lib/sysquotas_4A.c	2009-01-27 19:03:11 +0100
 @@ -71,6 +71,10 @@
  #define dqb_curinodes	dqb_curfiles
  #endif
@@ -32,19 +32,3 @@ Index: source/lib/sysquotas_4A.c
  #ifdef INITQFNAMES
  #define USERQUOTAFILE_EXTENSION ".user"
  #else
-Index: source/smbd/uid.c
---- source/smbd/uid.c.orig	2008-07-01 14:33:07 +0200
-+++ source/smbd/uid.c	2008-07-03 22:09:34 +0200
-@@ -157,7 +157,11 @@
- 	NT_USER_TOKEN *token = NULL;
- 	int num_groups = 0;
- 	gid_t *group_list = NULL;
--	
-+
-+	if (vuser)
-+		DEBUG(9,("change_to_user: SMB user \"%s\" (unix user \"%s\", vuid %d)\n",
-+		      vuser->user.smb_name ? vuser->user.smb_name : "?", vuser->user.unix_name ? vuser->user.unix_name : "?", vuid));
-+
- 	if (!conn) {
- 		DEBUG(2,("change_to_user: Connection not open\n"));
- 		return(False);
