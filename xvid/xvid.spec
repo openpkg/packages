@@ -67,11 +67,16 @@ AutoReqProv:  no
 
 %build
     ( cd build/generic
+      ( echo "ac_cv_header_pthread_h=no"
+        echo "ac_cv_lib_pthread_pthread_create=no"
+        echo "ac_cv_lib_pthread_pthread_join=no"
+      ) >config.cache
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
+          --cache-file=./config.cache \
           --prefix=%{l_prefix} \
 %if "%{with_asm}" == "yes"
           --enable-assembly
