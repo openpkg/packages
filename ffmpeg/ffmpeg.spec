@@ -28,7 +28,7 @@
 #   package information
 Name:         ffmpeg
 Summary:      Audio/Video Codec Toolkit
-URL:          http://ffmpeg.mplayerhq.hu/
+URL:          http://ffmpeg.org/
 Vendor:       Various
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  x264, speex, vorbis-libs, faac, faad
-PreReq:       x264, speex, vorbis-libs, faac, faad
+BuildPreReq:  x264, speex, vorbis-libs, faac, faad, lame, xvid
+PreReq:       x264, speex, vorbis-libs, faac, faad, lame, xvid
 AutoReq:      no
 AutoReqProv:  no
 
@@ -83,6 +83,8 @@ AutoReqProv:  no
         --enable-libx264 \
         --enable-libfaac \
         --enable-libfaad \
+        --enable-libmp3lame \
+        --enable-libxvid \
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
