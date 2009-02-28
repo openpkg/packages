@@ -47,6 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  x264, speex, vorbis-libs
+PreReq:       x264, speex, vorbis-libs
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,13 +72,18 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --extra-cflags="%{l_cflags -O} %{l_cppflags}" \
+        --extra-ldflags="%{l_ldflags}" \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-gpl \
+        --enable-nonfree \
+        --enable-libspeex \
+        --enable-libvorbis \
+        --enable-libx264 \
         --disable-protocol=udp \
         --disable-devices \
-        --disable-shared \
-        --enable-gpl \
-        --enable-nonfree
+        --disable-shared
     %{l_make} %{l_mflags}
 
 %install
