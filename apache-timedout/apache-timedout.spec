@@ -79,16 +79,11 @@ AutoReqProv:  no
         %{SOURCE apache-timedout.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
 
-    #   create directories for database
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/var/apache-timedout
-
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/apache/apache.d/apache-timedout.conf' \
-        '%config %{l_prefix}/etc/apache-timedout/*' \
-        '%dir %attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/apache-timedout'
+        '%config %{l_prefix}/etc/apache-timedout/*'
 
 %files -f files
 
