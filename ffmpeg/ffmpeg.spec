@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  x264, speex, vorbis-libs
-PreReq:       x264, speex, vorbis-libs
+BuildPreReq:  x264, speex, vorbis-libs, faac, faad
+PreReq:       x264, speex, vorbis-libs, faac, faad
 AutoReq:      no
 AutoReqProv:  no
 
@@ -81,6 +81,8 @@ AutoReqProv:  no
         --enable-libspeex \
         --enable-libvorbis \
         --enable-libx264 \
+        --enable-libfaac \
+        --enable-libfaad \
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
