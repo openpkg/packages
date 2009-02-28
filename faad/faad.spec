@@ -24,7 +24,7 @@
 #   package information
 Name:         faad
 Summary:      Fast Advanced Audio (AAC) Decoder Library
-URL:          http://www.audiocoding.com/d
+URL:          http://www.audiocoding.com/
 Vendor:       M. Bakker
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
