@@ -39,6 +39,7 @@ Release:      20090228
 
 #   list of sources
 Source0:      http://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
+Patch0:       xvid.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xvidcore
+    %patch -p0
 
 %build
     ( cd build/generic
