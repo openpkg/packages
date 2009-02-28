@@ -33,10 +33,10 @@ Vendor:       Various
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Audio
+Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20090130
+Release:      20090228
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
