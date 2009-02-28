@@ -24,7 +24,7 @@
 #   package information
 Name:         apache-flvx
 Summary:      Apache Extension: Flash Video Pseudo-Streaming
-URL:          http://sourceforge.net/projects/modtimedout/
+URL:          http://tperspective.blogspot.com/2009/02/apache-flv-streaming-done-right.html
 Vendor:       Paul Querna, Artur Bodera
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
