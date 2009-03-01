@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      20080204
-Release:      20090228
+Release:      20090301
 
 #   list of sources
 Source0:      mod_flvx.c
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog apache-flvx = {
         disabled
         version   = %{version}
-        url       = -
+        url       = http://openpkg.org/
         regex     = .*
     }
 
