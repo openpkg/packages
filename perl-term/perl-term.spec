@@ -29,6 +29,7 @@
 %define       V_term_query         2.0
 %define       V_term_vt102         0.91
 %define       V_term_ansiscreen    1.42
+%define       V_term_ansicolor     2.00
 %define       V_term_readline_gnu  1.18
 %define       V_term_readline_perl 1.0302
 %define       V_term_progressbar   2.09
@@ -37,6 +38,7 @@
 %define       V_term_readpassword  0.11
 %define       V_term_menus         1.32
 %define       V_io_tty             1.08
+%define       V_io_stty            .02
 %define       V_io_stty            .02
 
 #   package information
@@ -50,7 +52,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090228
+Release:      20090301
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Term/TermReadKey-%{V_term_readkey}.tar.gz
@@ -68,6 +70,7 @@ Source11:     http://www.cpan.org/modules/by-module/Term/Term-StatusBar-%{V_term
 Source12:     http://www.cpan.org/modules/by-module/Term/Term-Prompt-%{V_term_prompt}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/Term/Term-ReadPassword-%{V_term_readpassword}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/Term/Term-Menus-%{V_term_menus}.tar.gz
+Source15:     http://www.cpan.org/authors/id/R/RR/RRA/ANSIColor-%{V_term_ansicolor}.tar.gz
 Patch0:       perl-term.patch
 
 #   build information
@@ -87,6 +90,7 @@ AutoReqProv:  no
     - Term::Size (%{V_term_size})
     - Term::Query (%{V_term_query})
     - Term::ANSIScreen (%{V_term_ansiscreen})
+    - Term::ANSIColor (%{V_term_ansicolor})
     - Term::VT102 (%{V_term_vt102})
     - Term::ReadLine::Gnu (%{V_term_readline_gnu})
     - Term::ReadLine::Perl (%{V_term_readline_perl})
@@ -114,6 +118,11 @@ AutoReqProv:  no
         version   = %{V_term_ansiscreen}
         url       = http://www.cpan.org/modules/by-module/Term/
         regex     = Term-ANSIScreen-(__VER__)\.tar\.gz
+    }
+    prog perl-term:Term-ANSIColor = {
+        version   = %{V_term_ansicolor}
+        url       = http://www.cpan.org/authors/id/R/RR/RRA/
+        regex     = (?:Term-)?ANSIColor-(__VER__)\.tar\.gz
     }
     prog perl-term:Term-InKey = {
         version   = %{V_term_inkey}
@@ -192,6 +201,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
     %patch -p0
 
 %build
@@ -214,6 +224,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE14} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
