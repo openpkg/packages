@@ -120,3 +120,25 @@ Index: cego/src/CegoFieldValue.cc
  	break;
      }
      }
+Index: cego/src/cgwtest.c
+--- cego/src/cgwtest.c.orig	2009-02-08 16:20:59 +0100
++++ cego/src/cgwtest.c	2009-03-01 20:59:51 +0100
+@@ -26,6 +26,8 @@
+ ///////////////////////////////////////////////////////////////////////////////
+ 
+ #include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
+ #include "cgwrap.h"
+ 
+ void connect_test();
+Index: cego/src/Makefile.in
+--- cego/src/Makefile.in.orig	2009-02-22 12:21:27 +0100
++++ cego/src/Makefile.in	2009-03-01 21:14:22 +0100
+@@ -238,4 +238,4 @@
+ CegoXMLHelper.o: CegoXMLHelper.cc CegoXMLHelper.h
+ CegoTypeConverter.o: CegoTypeConverter.cc CegoTypeConverter.h
+ CegoCaseCond.o: CegoCaseCond.cc CegoCaseCond.h
+-cgwrap.o: cgwrap.c
+\ No newline at end of file
++cgwrap.o: cgwrap.cc
