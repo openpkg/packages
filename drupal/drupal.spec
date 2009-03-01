@@ -141,9 +141,9 @@
 %define       V_module_popups              6.x-1.1
 %define       V_module_porterstemmer       6.x-1.0
 %define       V_module_print               6.x-1.0
-%define       V_module_protected_node      6.x-1.4
+%define       V_module_protected_node      6.x-1.5
 %define       V_module_qamodules           6.x-1.0-beta
-%define       V_module_quotes              6.x-1.21
+%define       V_module_quotes              6.x-1.30
 %define       V_module_recent_changes      6.x-1.x-dev
 %define       V_module_rest_server         6.x-1.x-dev
 %define       V_module_revisiontags        6.x-1.0
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             126
+%define       V_aux_dashplayer             127
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090226
+Release:      20090301
 
 #   package options
 %option       with_mysql   yes
