@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      1.28
-Release:      20090228
+Release:      20090301
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/faac/faac-%{version}.tar.bz2
@@ -50,7 +50,7 @@ AutoReqProv:  no
     reference code.
 
 %track
-    prog faad = {
+    prog faac = {
         version   = %{version}
         url       = http://www.audiocoding.com/downloads.html
         regex     = faac-(__VER__)\.tar\.bz2
