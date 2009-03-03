@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  4.5.0-beta1
-%define       V_opkg  4.5.0b1
+%define       V_dist  4.5.0
+%define       V_opkg  4.5.0
 
 #   package information
 Name:         qt4
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL/QPL
 Version:      %{V_opkg}
-Release:      20090115
+Release:      20090303
 
 #   list of sources
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{V_dist}.tar.gz
