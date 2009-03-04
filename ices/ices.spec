@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.4
-%define       V_snap 20090303
+%define       V_snap 20090304
 
 #   package information
 Name:         ices
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20090303
+Release:      20090304
 
 #   list of sources
 Source0:      http://people.xiph.org/~brendan/snapshots/ices0/ices-%{V_base}-%{V_snap}.tar.gz
