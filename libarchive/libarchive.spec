@@ -1,6 +1,6 @@
 ##
 ##  libarchive.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -24,18 +24,18 @@
 #   package information
 Name:         libarchive
 Summary:      Archiving Format File Library
-URL:          http://people.freebsd.org/~kientzle/libarchive/
+URL:          http://libarchive.googlecode.com/
 Vendor:       Tim Kientzle
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT-style
-Version:      2.6.0
-Release:      20090117
+Version:      2.6.2
+Release:      20090304
 
 #   list of sources
-Source0:      http://people.freebsd.org/~kientzle/libarchive/src/libarchive-%{version}.tar.gz
+Source0:      http://libarchive.googlecode.com/files/libarchive-%{version}.tar.gz
 Patch0:       libarchive.patch
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog libarchive = {
         version   = %{version}
-        url       = http://people.freebsd.org/~kientzle/libarchive/src/
+        url       = http://code.google.com/p/libarchive/downloads/list
         regex     = libarchive-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
