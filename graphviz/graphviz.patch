@@ -50,3 +50,33 @@ Index: plugin/gd/gvtextlayout_gd.c
  #if defined(HAVE_LIBGD) && defined(HAVE_GD_FREETYPE)
  
  /* fontsize at which text is omitted entirely */
+Index: lib/graph/graphio.c
+--- lib/graph/graphio.c.orig	2009-03-02 18:46:34 +0100
++++ lib/graph/graphio.c	2009-03-04 23:03:28 +0100
+@@ -193,7 +193,7 @@
+ {
+     if (myfgets) AG.fgets = myfgets;
+     if (myfwrite) AG.fwrite = myfwrite;
+-#if defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
++#if 1 || defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
+ #undef ferror
+ #endif
+     if (myferror) AG.ferror = myferror;
+@@ -581,7 +581,7 @@
+     free(dict);
+ }
+ 
+-#if defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
++#if 1 || defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
+ /* for systems where ferror is a macro */
+ static int agferror(FILE *stream)
+ {
+@@ -599,7 +599,7 @@
+         AG.fwrite = fwrite;   /* init to system version of fwrite() */
+     }
+     if (AG.ferror == NULL) {
+-#if defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
++#if 1 || defined(__SUNPRO_C) || defined(__CYGWIN__) || defined(__MINGW32__)
+ #undef ferror
+ 	AG.ferror = agferror; /* init to ferror macro wrapper function */
+ #else
