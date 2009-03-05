@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.7.4
-Release:      20081223
+Version:      0.7.5
+Release:      20090305
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.gz
@@ -68,6 +68,8 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-test \
+        --disable-doc \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
