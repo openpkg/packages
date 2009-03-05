@@ -110,3 +110,20 @@ Index: builtins/common.c
  #endif
        if (the_current_working_directory == 0)
  	{
+
+-----------------------------------------------------------------------------
+
+Fix building under Linux.
+
+Index: externs.h
+--- externs.h.orig	2009-01-19 00:29:29.000000000 +0100
++++ externs.h	2009-03-05 15:36:17.745625574 +0100
+@@ -25,6 +25,7 @@
+ #  define _EXTERNS_H_
+ 
+ #include "stdc.h"
++#include <stdio.h>
+ 
+ /* Functions from expr.c. */
+ extern intmax_t evalexp __P((char *, int *));
+
