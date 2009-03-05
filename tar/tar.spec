@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Archiver
 License:      GPL
-Version:      1.21
-Release:      20081228
+Version:      1.22
+Release:      20090305
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/tar/tar-%{version}.tar.gz
