@@ -36,7 +36,7 @@
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.2
-%define       V_module_biblio              6.x-1.0-beta3
+%define       V_module_biblio              6.x-1.0
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_cck                 6.x-2.1
@@ -77,7 +77,7 @@
 %define       V_module_fivestar            6.x-1.13
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
-%define       V_module_flashnode           6.x-3.0
+%define       V_module_flashnode           6.x-3.1
 %define       V_module_flashvideo          6.x-1.4
 %define       V_module_flexifilter         6.x-2.x-dev
 %define       V_module_flexifilter_cite    6.x-1.0
@@ -138,7 +138,7 @@
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.0
-%define       V_module_popups              6.x-1.1
+%define       V_module_popups              6.x-1.2
 %define       V_module_porterstemmer       6.x-1.0
 %define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.5
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090305
+Release:      20090306
 
 #   package options
 %option       with_mysql   yes
