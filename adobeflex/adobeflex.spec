@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Flash
 License:      MPL
-Version:      3.2.0.3958
-Release:      20090101
+Version:      3.3.0.4852
+Release:      20090306
 
 #   list of sources
 Source0:      http://flexorg.wip3.adobe.com/flexsdk/%{version}/flex_sdk_%{version}_mpl.zip
