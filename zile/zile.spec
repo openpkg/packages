@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.3.0
-Release:      20081213
+Version:      2.3.4
+Release:      20090306
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
+Patch0:       zile.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,13 +61,17 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    ( echo "ac_cv_path_HELP2MAN=true"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info
