@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20090218
+Release:      20090306
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
+Patch0:       xz.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xz-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
