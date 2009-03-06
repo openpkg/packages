@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_php                     5.2.9
-%define       V_php_suhosin_p           5.2.8-0.9.6.3
+%define       V_php_suhosin_p           5.2.9-0.9.7
 %define       V_php_suhosin_e           0.9.27
 %define       V_php_kolab               5.2.8
 %define       V_php_pecl_memcache       2.2.5
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      %{V_php}
-Release:      20090228
+Release:      20090306
 
 #   package options
 %option       with_suhosin              no
