@@ -1,0 +1,85 @@
+Index: AMFData.h
+--- AMFData.h.orig	2009-01-22 02:09:49 +0100
++++ AMFData.h	2009-03-07 21:14:29 +0100
+@@ -17,13 +17,20 @@
+ #ifdef __APPLE__
+   #include <architecture/byte_order.h>
+   #define hton64(x) OSSwapHostToBigInt64(x)
+-#else
++#elif defined(__linux__)
+   #include <byteswap.h>
+   #if __BYTE_ORDER == __LITTLE_ENDIAN
+     #define hton64(x) bswap_64(x)
+   #else
+     #define hton64(x) (x)
+   #endif
++#elif defined(__FreeBSD__)
++  #include <sys/endian.h>
++  #if __BYTE_ORDER == __LITTLE_ENDIAN
++    #define hton64(x) bswap64(x)
++  #else
++    #define hton64(x) (x)
++  #endif
+ #endif
+ 
+ enum AMFType {
+Index: SConscript
+--- SConscript.orig	2007-06-05 05:35:40 +0200
++++ SConscript	2009-03-07 21:14:29 +0100
+@@ -4,6 +4,6 @@
+                         source = ['flvtool++.cpp',
+                                   'AMFData.cpp'],
+                         CPPPATH= ['.',
+-                                  '/usr/local/include/boost-1_33_1'])
++                                  '@l_prefix@/include', '@l_prefix@/include/boost'])
+ 
+ Return('flvtoolxx')
+Index: SConstruct
+--- SConstruct.orig	2008-10-17 03:00:36 +0200
++++ SConstruct	2009-03-07 21:14:56 +0100
+@@ -1,5 +1,5 @@
+ libd = '#lib/'
+-env = Environment(CPPFLAGS='-ggdb -O3 -Wall', LINKFLAGS='-ggdb')
++env = Environment(CPPFLAGS='-O3', LINKFLAGS='')
+ env.TargetSignatures('content')
+ 
+ Export('env libd')
+Index: serialized_buffer.h
+--- serialized_buffer.h.orig	2008-11-05 01:54:15 +0100
++++ serialized_buffer.h	2009-03-07 21:14:29 +0100
+@@ -17,7 +17,7 @@
+ #define LE32(x) OSSwapLittleToHostInt32(x)
+ #define LE64(x) OSSwapLittleToHostInt64(x)
+ 
+-#else // Linux byteswap defs
++#elif defined(__linux__)
+ 
+ #include <byteswap.h>
+ #include <endian.h>
+@@ -38,6 +38,26 @@
+   #define LE64(x) __bswap_64(x)
+ #endif
+ 
++#elif defined(__FreeBSD__)
++
++#include <sys/endian.h>
++
++#if __BYTE_ORDER == __LITTLE_ENDIAN
++  #define BE16(x) bswap16(x)
++  #define BE32(x) bswap32(x)
++  #define BE64(x) bswap64(x)
++  #define LE16(x) (x)
++  #define LE32(x) (x)
++  #define LE64(x) (x)
++#else
++  #define BE16(x) (x)
++  #define BE32(x) (x)
++  #define BE64(x) (x)
++  #define LE16(x) bswap16(x)
++  #define LE32(x) bswap32(x)
++  #define LE64(x) bswap64(x)
++#endif
++
+ #endif
+ 
+ class end_of_buffer : public std::exception {
