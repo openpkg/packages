@@ -30,7 +30,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
-License:      Open Source
+License:      BSD
 Version:      1.1.7
 Release:      20090307
 
