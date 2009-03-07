@@ -38,11 +38,11 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20090305
+Release:      20090307
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
-Source1:      profile
+Source1:      bash.txt
 Patch0:       bash.patch
 
 #   build information
@@ -77,11 +77,30 @@ AutoReqProv:  no
     #   unpack and patch distribution
     %setup -q -n bash-%{V_base_real}
     %patch -p0
+
+    #   ensure generated data is not re-generated on-the-fly
     sleep 1
     touch y.tab.[ch]
     touch configure config.h.in
 
-    #   brand with OpenPKG release and fix patchlevel
+    #   adjust paths
+    %{l_shtool} subst \
+        -e 's;^\(#define.*SYS_PROFILE[^"]*\).*;\1 "%{l_prefix}/etc/bash/profile";' \
+        pathnames.h.in
+    %{l_shtool} subst \
+        -e 's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
+        doc/bash.1
+    %{l_shtool} subst \
+        -e 's;^/\* \(#define.*SYS_BASHRC[^"]*\).*;\1 "%{l_prefix}/etc/bash/bashrc";' \
+        -e 's;^/\* \(#define.*SYS_BASH_LOGOUT[^"]*\).*;\1 "%{l_prefix}/etc/bash/bash_logout";' \
+        -e 's;/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:\.;%{l_prefix}/bin:/bin:/usr/bin:%{l_prefix}/sbin:/sbin:/usr/sbin:.;' \
+        -e 's;/bin:/usr/bin:/sbin:/usr/sbin:/etc:/usr/etc;%{l_prefix}/bin:/bin:/usr/bin:%{l_prefix}/sbin:/sbin:/usr/sbin;' \
+        config-top.h
+    %{l_shtool} subst \
+        -e 's;^\(#define.*SYS_INPUTRC[^"]*\).*;\1 "%{l_prefix}/etc/bash/inputrc";' \
+        lib/readline/rlconf.h
+
+    #   brand with OpenPKG release
     %{l_shtool} subst \
         -e 's;@l_openpkg_release@;%{l_openpkg_release};' \
         version.c
@@ -112,12 +131,6 @@ AutoReqProv:  no
         --without-gnu-malloc \
         --without-curses \
         --disable-nls
-    %{l_shtool} subst \
-        -e 's;^\(#define.*SYS_PROFILE["^]*\).*;\1 "%{l_prefix}/etc/bash/profile";' \
-        pathnames.h
-    %{l_shtool} subst \
-        -e 's;/etc/profile;%{l_prefix}/etc/bash/profile;' \
-        doc/bash.1
 
     #   build package
     %{l_make} %{l_mflags}
@@ -133,16 +146,20 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/bashbug
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/bash || true
 
-    #   install global configuration
+    #   install global configuration files
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/bash
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE profile} $RPM_BUILD_ROOT%{l_prefix}/etc/bash/
+    for name in `grep "^<file" %{SOURCE bash.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
+        (echo ""; cat %{SOURCE bash.txt}; echo "") |\
+            sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
+        %{l_shtool} install -c -m 644 %{l_value -s -a} \
+            $name $RPM_BUILD_ROOT%{l_prefix}/etc/bash/
+    done
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
-        '%config %{l_prefix}/etc/bash/profile'
+        '%config %{l_prefix}/etc/bash/*'
 
 %files -f files
 
