@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      1.0.6
-Release:      20090228
+Release:      20090307
 
 #   list of sources
 Source0:      http://rubyforge.iasi.roedu.net/files/flvtool2/flvtool2-%{version}.tgz
+Source1:      flvtool.1
 
 #   build information
 Prefix:       %{l_prefix}
@@ -74,6 +75,10 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;#! /usr/bin/env ruby;#!%{l_prefix}/bin/ruby;' \
         $RPM_BUILD_ROOT%{l_prefix}/bin/flvtool
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE flvtool.1} $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
