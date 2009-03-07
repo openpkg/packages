@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2009-01-13 13:05:10 +0100
-+++ configure	2009-01-19 20:25:16 +0100
+--- configure.orig	2009-02-13 15:25:53 +0100
++++ configure	2009-03-07 10:18:36 +0100
 @@ -21303,7 +21303,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
