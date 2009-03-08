@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20090228
-%define       V_subdir  2009-02-28
+%define       V_tarball 20090308
+%define       V_subdir  2009-03-08
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20090228
+Release:      20090308
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  x264, speex, vorbis-libs, faac, faad, lame, xvid
-PreReq:       x264, speex, vorbis-libs, faac, faad, lame, xvid
+BuildPreReq:  x264, speex, vorbis-libs, faac, faad, lame, xvid, theora
+PreReq:       x264, speex, vorbis-libs, faac, faad, lame, xvid, theora
 AutoReq:      no
 AutoReqProv:  no
 
@@ -85,6 +85,7 @@ AutoReqProv:  no
         --enable-libfaad \
         --enable-libmp3lame \
         --enable-libxvid \
+        --enable-libtheora \
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
