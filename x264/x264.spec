@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_build}
-Release:      20090306
+Release:      20090308
 
 #   list of sources
 Source0:      ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-%{V_date}-%{V_build}.tar.bz2
+Patch0:       x264.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -50,7 +51,8 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    x264 is a free library for encoding H.264/AVC video streams.
+    x264 is a free C library for encoding H.264 (MPEG-4 AVC) video
+    streams.
 
 %track
     prog x264 = {
@@ -61,6 +63,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n x264-snapshot-%{V_date}-%{V_build}
+    %patch -p0
 
 %build
     %{l_shtool} subst \
