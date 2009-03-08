@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      1.1.7
-Release:      20090307
+Release:      20090308
 
 #   list of sources
 Source0:      http://mirror.facebook.com/facebook/flvtool++/flvtool++-%{version}.tar.gz
