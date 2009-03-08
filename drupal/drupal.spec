@@ -1,6 +1,6 @@
 ##
 ##  drupal.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -168,7 +168,7 @@
 %define       V_module_taxonomy_browser    6.x-1.4
 %define       V_module_taxonomy_delegate   6.x-1.3
 %define       V_module_taxonomy_manager    6.x-1.x-dev
-%define       V_module_taxonomy_vtn        6.x-1.1
+%define       V_module_taxonomy_vtn        6.x-1.2
 %define       V_module_teleport            6.x-1.3
 %define       V_module_textsize            6.x-1.0
 %define       V_module_texy                6.x-1.0-beta1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090306
+Release:      20090308
 
 #   package options
 %option       with_mysql   yes
