@@ -1,6 +1,6 @@
-Index: SVN-Look-0.14.9/lib/SVN/Look.pm
---- SVN-Look-0.14.9/lib/SVN/Look.pm.orig	2008-11-06 04:07:11 +0100
-+++ SVN-Look-0.14.9/lib/SVN/Look.pm	2009-02-01 20:50:11 +0100
+Index: SVN-Look-0.14.10/lib/SVN/Look.pm
+--- SVN-Look-0.14.10/lib/SVN/Look.pm.orig	2008-11-06 04:07:11 +0100
++++ SVN-Look-0.14.10/lib/SVN/Look.pm	2009-02-01 20:50:11 +0100
 @@ -45,6 +45,7 @@
  our $SVNLOOK;
  my $root = rootdir();
