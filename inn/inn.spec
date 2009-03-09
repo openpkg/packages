@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        News
 License:      ISC
-Version:      2.4.5
-Release:      20080701
+Version:      2.4.6
+Release:      20090309
 
 #   package options
 %option       with_fsl  yes
