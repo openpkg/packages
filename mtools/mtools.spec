@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_base  4.0.9
+%define       V_base  4.0.10
 
 #   package information
 Name:         mtools
 Summary:      Access MS-DOS disks from Unix without mounting
-URL:          http://mtools.linux.lu/
+URL:          http://www.gnu.org/software/mtools/
 Vendor:       Alain Knaff
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -35,10 +35,10 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20090303
+Release:      20090311
 
 #   list of sources
-Source0:      http://mtools.linux.lu/mtools-%{V_base}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
 Patch0:       mtools.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog mtools = {
         version   = %{V_base}
-        url       = http://mtools.linux.lu/download.html
+        url       = http://www.gnu.org/software/mtools/download.html
         regex     = mtools-(__VER__)\.tar\.gz
     }
 
