@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.4
-%define       V_snap 20090309
+%define       V_snap 20090311
 
 #   package information
 Name:         ices
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Audio
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20090309
+Release:      20090311
 
 #   list of sources
 Source0:      http://people.xiph.org/~brendan/snapshots/ices0/ices-%{V_base}-%{V_snap}.tar.gz
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog ices = {
         version   = %{V_base}-%{V_snap}
         url       = http://people.xiph.org/~brendan/snapshots/ices0/
-        regex     = ices-(__VER__)\.tar\.gz
+        regex     = ices-(__VER__\-\d{4}\d{2}01)\.tar\.gz
     }
 
 %prep
