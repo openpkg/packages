@@ -29,7 +29,7 @@
 %define       V_archive_cpio        0.07
 %define       V_expect              1.21
 %define       V_storable            2.18
-%define       V_ipc_sharelite       0.14
+%define       V_ipc_sharelite       0.17
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
 %define       V_ipc_run             0.82
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090308
+Release:      20090311
 
 #   package options
 %option       with_pam   no
