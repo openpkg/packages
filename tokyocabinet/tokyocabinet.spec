@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      1.4.9
-Release:      20090307
+Version:      1.4.10
+Release:      20090311
 
 #   list of sources
 Source0:      http://tokyocabinet.sourceforge.net/tokyocabinet-%{version}.tar.gz
