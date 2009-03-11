@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      LGPL
-Version:      0.4.1
-Release:      20090303
+Version:      0.4.2
+Release:      20090311
 
 #   list of sources
 Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
