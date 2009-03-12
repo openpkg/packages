@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20090311
+Release:      20090312
 
 #   package options
 %option       with_x11   no
@@ -163,6 +163,7 @@ AutoReqProv:  no
 %if "%{with_perl}" == "yes"
     #   build Perl API
     %{l_prefix}/bin/perl-openpkg prepare
+    ln cmd/dot/dot_static cmd/dot/dot
     PATH="`pwd`/cmd/dot:$PATH"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1} configure build
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE2} configure build
