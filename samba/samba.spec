@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.3.1
-Release:      20090228
+Version:      3.3.2
+Release:      20090312
 
 #   package options
 %option       with_pam   no
