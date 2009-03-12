@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20090224
+Release:      20090312
 
 #   list of sources
 Source0:      http://www.openjpeg.org/openjpeg_v%{V_dist}.tar.gz
