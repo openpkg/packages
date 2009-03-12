@@ -36,7 +36,7 @@
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.2
-%define       V_module_biblio              6.x-1.0
+%define       V_module_biblio              6.x-1.1
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_cck                 6.x-2.1
@@ -132,13 +132,13 @@
 %define       V_module_nodeauthor          6.x-1.8
 %define       V_module_nodehierarchy       6.x-1.2
 %define       V_module_nodeupdates         6.x-1.0
-%define       V_module_pagestyle           6.x-1.0
+%define       V_module_pagestyle           6.x-1.1
 %define       V_module_pathauto            6.x-1.1
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.0
-%define       V_module_popups              6.x-1.2
+%define       V_module_popups              6.x-1.3
 %define       V_module_porterstemmer       6.x-1.0
 %define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.5
@@ -170,7 +170,7 @@
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.2
 %define       V_module_teleport            6.x-1.3
-%define       V_module_textsize            6.x-1.0
+%define       V_module_textsize            6.x-1.1
 %define       V_module_texy                6.x-1.0-beta1
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
@@ -206,7 +206,7 @@
 %define       V_theme_deco                 6.x-1.1
 %define       V_theme_framework            6.x-2.3
 %define       V_theme_fourseasons          6.x-2.0
-%define       V_theme_nista                6.x-2.6
+%define       V_theme_nista                6.x-4.1
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.0
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090311
+Release:      20090312
 
 #   package options
 %option       with_mysql   yes
