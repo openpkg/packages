@@ -1,7 +1,7 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2008-06-09 23:25:37 +0200
-+++ builds/unix/freetype-config.in	2009-01-15 19:02:18 +0100
-@@ -128,7 +128,7 @@
+--- builds/unix/freetype-config.in.orig	2009-02-04 00:09:49 +0100
++++ builds/unix/freetype-config.in	2009-03-13 08:22:08 +0100
+@@ -131,7 +131,7 @@
  fi
  
  if test "$echo_cflags" = "yes" ; then
@@ -11,17 +11,17 @@ Index: builds/unix/freetype-config.in
      echo $cflags -I$includedir
    else
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2006-10-12 06:51:08 +0200
-+++ builds/unix/freetype2.in	2009-01-15 19:02:18 +0100
-@@ -8,4 +8,4 @@
- Version: @ft_version@
+--- builds/unix/freetype2.in.orig	2009-03-12 09:10:23 +0100
++++ builds/unix/freetype2.in	2009-03-13 21:39:02 +0100
+@@ -9,4 +9,4 @@
  Requires:
- Libs: -L${libdir} -lfreetype @LIBZ@ @FT2_EXTRA_LIBS@
+ Libs: -L${libdir} -lfreetype
+ Libs.private: @LIBZ@ @FT2_EXTRA_LIBS@
 -Cflags: -I${includedir}/freetype2 -I${includedir}
 +Cflags: -I${includedir}
 Index: builds/unix/install.mk
 --- builds/unix/install.mk.orig	2006-04-01 07:16:40 +0200
-+++ builds/unix/install.mk	2009-01-15 19:02:18 +0100
++++ builds/unix/install.mk	2009-03-13 08:22:08 +0100
 @@ -30,30 +30,30 @@
  install: $(PROJECT_LIBRARY)
  	$(MKINSTALLDIRS) $(DESTDIR)$(libdir)                               \
@@ -80,8 +80,8 @@ Index: builds/unix/install.mk
  	-$(DELETE) $(DESTDIR)$(bindir)/freetype-config
  	-$(DELETE) $(DESTDIR)$(datadir)/aclocal/freetype2.m4
 Index: include/freetype/freetype.h
---- include/freetype/freetype.h.orig	2009-01-14 07:34:13 +0100
-+++ include/freetype/freetype.h	2009-01-15 19:02:18 +0100
+--- include/freetype/freetype.h.orig	2009-03-03 22:29:45 +0100
++++ include/freetype/freetype.h	2009-03-13 21:39:22 +0100
 @@ -16,15 +16,6 @@
  /***************************************************************************/
  
@@ -95,6 +95,6 @@ Index: include/freetype/freetype.h
 -#endif
 -
 -
-   /*************************************************************************/
-   /*                                                                       */
-   /* The `raster' component duplicates some of the declarations in         */
+ #ifndef __FREETYPE_H__
+ #define __FREETYPE_H__
+ 
