@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_std    8
-%define       V_subdir 3740
+%define       V_std    10
+%define       V_subdir 3980
 
 #   package information
 Name:         lua-std
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_std}
-Release:      20080904
+Release:      20090313
 
 #   list of sources
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/stdlib-%{V_std}.tar.gz
