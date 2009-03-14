@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.10.5
-Release:      20090312
+Release:      20090314
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823, poppler-data
-BuildPreReq:  zlib, jpeg, cairo, freetype, fontconfig
-PreReq:       zlib, jpeg, cairo, freetype, fontconfig
+BuildPreReq:  zlib, jpeg, openjpeg, cairo, freetype, fontconfig
+PreReq:       zlib, jpeg, openjpeg, cairo, freetype, fontconfig
 AutoReq:      no
 AutoReqProv:  no
 
