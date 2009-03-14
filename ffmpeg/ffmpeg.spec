@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  x264, speex, vorbis-libs, faac, faad, lame, xvid, theora
-PreReq:       x264, speex, vorbis-libs, faac, faad, lame, xvid, theora
+BuildPreReq:  x264, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2
+PreReq:       x264, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -86,6 +86,10 @@ AutoReqProv:  no
         --enable-libmp3lame \
         --enable-libxvid \
         --enable-libtheora \
+        --enable-libgsm \
+        --enable-libnut \
+        --enable-bzlib \
+        --enable-zlib \
         --disable-protocol=udp \
         --disable-devices \
         --disable-shared
