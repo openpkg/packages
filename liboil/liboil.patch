@@ -1,0 +1,32 @@
+Index: liboil.pc.in
+--- liboil.pc.in.orig	2007-11-16 03:53:47 +0100
++++ liboil.pc.in	2009-03-14 10:56:23 +0100
+@@ -1,7 +1,7 @@
+ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+ libdir=@libdir@
+-includedir=@includedir@/liboil-@LIBOIL_MAJORMINOR@
++includedir=@includedir@
+ toolsdir=${exec_prefix}/bin
+ 
+ 
+@@ -9,6 +9,6 @@
+ Description: Library of Optimized Inner Loops
+ Version: @VERSION@
+ Libs: -L${libdir} -loil-@LIBOIL_MAJORMINOR@ @LIBM@ @LIBRT@
+-Cflags: -I${includedir}
++Cflags: -I${includedir}/liboil -I${includedir}
+ 
+ 
+Index: liboil/Makefile.in
+--- liboil/Makefile.in.orig	2008-07-01 06:46:08 +0200
++++ liboil/Makefile.in	2009-03-14 10:56:05 +0100
+@@ -229,7 +229,7 @@
+ ETAGS = etags
+ CTAGS = ctags
+ DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
+-pkgincludedir = $(includedir)/liboil-@LIBOIL_MAJORMINOR@/liboil
++pkgincludedir = $(includedir)/liboil
+ ACLOCAL = @ACLOCAL@
+ ACLOCAL_AMFLAGS = @ACLOCAL_AMFLAGS@
+ ALTIVEC_CFLAGS = @ALTIVEC_CFLAGS@
