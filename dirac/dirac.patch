@@ -1,0 +1,55 @@
+Index: dirac-1.0.2/Makefile.in
+--- dirac-1.0.2/Makefile.in.orig	2009-02-11 02:43:39 +0100
++++ dirac-1.0.2/Makefile.in	2009-03-14 10:59:06 +0100
+@@ -74,8 +74,7 @@
+ ETAGS = etags
+ CTAGS = ctags
+ DIST_SUBDIRS = libdirac_byteio libdirac_common libdirac_motionest \
+-	libdirac_encoder libdirac_decoder encoder decoder util \
+-	unit_tests tests doc win32
++	libdirac_encoder libdirac_decoder
+ DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
+ distdir = $(PACKAGE)-$(VERSION)
+ top_distdir = $(distdir)
+@@ -219,8 +218,7 @@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+ SUBDIRS = libdirac_byteio libdirac_common libdirac_motionest libdirac_encoder \
+-          libdirac_decoder encoder decoder util $(CPPUNITTESTS_DIR) \
+-          tests $(DOC_DIR) win32
++          libdirac_decoder
+ 
+ @HAVE_DOXYGEN_FALSE@DOC_DIR = 
+ @HAVE_DOXYGEN_TRUE@DOC_DIR = doc
+Index: schroedinger-1.0.5/schroedinger.pc.in
+--- schroedinger-1.0.5/schroedinger.pc.in.orig	2008-07-01 19:26:22 +0200
++++ schroedinger-1.0.5/schroedinger.pc.in	2009-03-14 11:02:03 +0100
+@@ -1,7 +1,7 @@
+ prefix=@prefix@
+ exec_prefix=@exec_prefix@
+ libdir=@libdir@
+-includedir=@includedir@/schroedinger-@SCHRO_MAJORMINOR@
++includedir=@includedir@
+ toolsdir=${exec_prefix}/bin
+ 
+ 
+@@ -10,6 +10,6 @@
+ Requires: @SCHRO_PKG_DEPS@
+ Version: @VERSION@
+ Libs: -L${libdir} -lschroedinger-@SCHRO_MAJORMINOR@ @PTHREAD_LIBS@ @LIBM@
+-Cflags: -I${includedir}
++Cflags: -I${includedir}/schroedinger -I${includedir}
+ 
+ 
+Index: schroedinger-1.0.5/schroedinger/Makefile.in
+--- schroedinger-1.0.5/schroedinger/Makefile.in.orig	2008-07-01 20:03:42 +0200
++++ schroedinger-1.0.5/schroedinger/Makefile.in	2009-03-14 11:02:20 +0100
+@@ -153,7 +153,7 @@
+ CTAGS = ctags
+ DIST_SUBDIRS = cuda opengl
+ DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
+-pkgincludedir = $(includedir)/schroedinger-@SCHRO_MAJORMINOR@/schroedinger
++pkgincludedir = $(includedir)/schroedinger
+ ACLOCAL = @ACLOCAL@
+ ACLOCAL_AMFLAGS = @ACLOCAL_AMFLAGS@
+ AMDEP_FALSE = @AMDEP_FALSE@
