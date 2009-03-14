@@ -65,12 +65,12 @@ AutoReqProv:  no
 
 %track
     prog dirac:dirac = {
-        version   = %{version}
+        version   = %{V_dirac}
         url       = http://diracvideo.org/download/dirac-research/
         regex     = dirac-(__VER__)\.tar\.gz
     }
     prog dirac:schroedinger = {
-        version   = %{version}
+        version   = %{V_schroedinger}
         url       = http://diracvideo.org/download/schroedinger/
         regex     = schroedinger-(__VER__)\.tar\.gz
     }
