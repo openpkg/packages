@@ -41,7 +41,7 @@
 %define       V_unifont    5.1.20080907
 %define       V_tuffy      20071106
 %define       V_luxi       1.0.0
-%define       V_droid      1.00
+%define       V_droid      20080314
 
 #   package information
 Name:         fonts-free
@@ -76,7 +76,7 @@ Source15:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/asanamath-%{V_asanama
 Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
 Source17:     http://tulrich.com/fonts/tuffy-%{V_tuffy}.tar.gz
 Source18:     http://xorg.freedesktop.org/releases/individual/font/font-bh-ttf-%{V_luxi}.tar.bz2
-Source19:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/droid-%{V_droid}.tar.bz2
+Source19:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/droid-%{V_droid}.tar.gz
 Source20:     fonts-free.txt
 Source21:     fonts-free.conf
 
@@ -351,7 +351,7 @@ AutoReqProv:  no
     #   install font: Droid
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid
-    cp  droid/*.ttf \
+    cp  base/Droid*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid/
 
     #   hook into fontconfig(1)

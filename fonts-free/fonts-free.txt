@@ -105,6 +105,7 @@
 
   o Font:      Droid
     Homepage:  http://www.ascendercorp.com/pr/pr2007_11_12.html
+               http://www.droidfonts.com/
     Publisher: Google & Open Handset Alliance
     Author:    Ascender Corporation, Steve Matteson
 
