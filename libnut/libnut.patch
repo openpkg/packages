@@ -1,0 +1,12 @@
+Index: config.mak
+--- config.mak.orig	2009-03-14 10:04:17 +0100
++++ config.mak	2009-03-14 10:04:11 +0100
+@@ -3,7 +3,7 @@
+ 
+ #CFLAGS += -DDEBUG
+ 
+-CFLAGS += -Os -fomit-frame-pointer -g -Wall
++CFLAGS += -fomit-frame-pointer
+ 
+ CFLAGS += -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
+ 
