@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20090308
-%define       V_subdir  2009-03-08
+%define       V_tarball 20090314
+%define       V_subdir  2009-03-14
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20090308
+Release:      20090314
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
