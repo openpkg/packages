@@ -1,7 +1,7 @@
 Index: include/curses.h.in
---- include/curses.h.in.orig	2008-09-08 10:07:57 +0200
-+++ include/curses.h.in	2008-09-08 10:07:57 +0200
-@@ -69,7 +69,11 @@
+--- include/curses.h.in.orig	2009-03-15 10:42:25 +0100
++++ include/curses.h.in	2009-03-15 10:42:25 +0100
+@@ -63,7 +63,11 @@
   * User-definable tweak to disable the include of <stdbool.h>.
   */
  #ifndef NCURSES_ENABLE_STDBOOL_H
@@ -15,8 +15,8 @@ Index: include/curses.h.in
  
  /*
 Index: ncurses/Makefile.in
---- ncurses/Makefile.in.orig	2008-09-08 10:07:55 +0200
-+++ ncurses/Makefile.in	2008-09-08 10:07:57 +0200
+--- ncurses/Makefile.in.orig	2009-03-15 10:42:25 +0100
++++ ncurses/Makefile.in	2009-03-15 10:42:25 +0100
 @@ -154,7 +154,7 @@
  	keys.list
  
@@ -37,8 +37,8 @@ Index: ncurses/Makefile.in
  
  link_test$x : ./link_test.c $(TEST_DEPS) \
 Index: progs/Makefile.in
---- progs/Makefile.in.orig	2008-09-08 10:07:57 +0200
-+++ progs/Makefile.in	2008-09-08 10:09:57 +0200
+--- progs/Makefile.in.orig	2009-03-15 10:42:25 +0100
++++ progs/Makefile.in	2009-03-15 10:46:34 +0100
 @@ -109,10 +109,10 @@
  
  LDFLAGS_DEFAULT	= $(LDFLAGS_@DFT_UPR_MODEL@)
@@ -52,26 +52,23 @@ Index: progs/Makefile.in
  LDFLAGS_TINFO	= $(LDFLAGS_@DFT_UPR_MODEL@) $(LIBS_TINFO)
  
  LINT		= @LINT@
-@@ -213,7 +213,8 @@
- 
+@@ -223,6 +223,7 @@
  DEPS_TIC = \
  	$(MODEL)/tic$o \
--	$(MODEL)/dump_entry$o
-+	$(MODEL)/dump_entry$o \
-+	$(MODEL)/comp_parse$o
+ 	$(MODEL)/dump_entry$o \
++	$(MODEL)/comp_parse$o \
+ 	$(MODEL)/transform$o
  
  tic$x: $(DEPS_TIC) $(DEPS_CURSES) transform.h
- 	@ECHO_LINK@ $(LINK) $(DEPS_TIC) $(LDFLAGS_TIC) -o $@
-@@ -231,14 +232,16 @@
- 	@ECHO_LINK@ $(LINK) $(DEPS_CLEAR) $(LDFLAGS_TINFO) -o $@
+@@ -248,6 +249,7 @@
  
  DEPS_TPUT = \
--	$(MODEL)/tput$o
-+	$(MODEL)/tput$o \
-+	$(MODEL)/lib_tparm$o
+ 	$(MODEL)/tput$o \
++	$(MODEL)/lib_tparm$o \
+ 	$(MODEL)/transform$o
  
  tput$x: $(DEPS_TPUT) $(DEPS_CURSES) transform.h
- 	@ECHO_LINK@ $(LINK) $(DEPS_TPUT) $(LDFLAGS_TINFO) -o $@
+@@ -255,7 +257,8 @@
  
  DEPS_INFOCMP = \
  	$(MODEL)/infocmp$o \
@@ -82,8 +79,8 @@ Index: progs/Makefile.in
  infocmp$x: $(DEPS_INFOCMP) $(DEPS_CURSES)
  	@ECHO_LINK@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
 Index: test/Makefile.in
---- test/Makefile.in.orig	2008-09-08 10:07:57 +0200
-+++ test/Makefile.in	2008-09-08 10:10:09 +0200
+--- test/Makefile.in.orig	2008-09-07 15:58:29 +0200
++++ test/Makefile.in	2009-03-15 10:42:25 +0100
 @@ -88,7 +88,7 @@
  LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
  LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) @LD_SHARED_OPTS@
@@ -103,10 +100,10 @@ Index: test/Makefile.in
  
  LINT		= @LINT@
 Index: test/programs
---- test/programs.orig	2008-09-08 10:07:57 +0200
-+++ test/programs	2008-09-08 10:07:57 +0200
-@@ -37,7 +37,7 @@
- chgat		$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	chgat
+--- test/programs.orig	2009-03-15 10:42:25 +0100
++++ test/programs	2009-03-15 10:42:25 +0100
+@@ -38,7 +38,7 @@
+ clip_printw	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	clip_printw
  color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set
  demo_altkeys	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_altkeys
 -demo_defkey	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_defkey
