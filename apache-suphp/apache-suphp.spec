@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.7.0
-Release:      20090216
+Version:      0.7.1
+Release:      20090315
 
 #   package options
 %option       with_suphp_caller         %{l_nusr}
