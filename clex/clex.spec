@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.1
-%define       V_dist   4.1
-%define       V_subdir 4.1
+%define       V_opkg   4.2
+%define       V_dist   4.2
+%define       V_subdir 4.2
 
 #   package information
 Name:         clex
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090210
+Release:      20090315
 
 #   list of sources
 Source0:      http://www.clex.sk/download/clex-%{V_dist}.tar.gz
