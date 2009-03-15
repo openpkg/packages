@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2009-03-15 07:38:53 +0100
++++ configure	2009-03-15 13:39:57 +0100
+@@ -4367,7 +4367,7 @@
+ _ACEOF
+ 
+ 		compile_jp2_support=true
+-		LIBS="$LIBS -ljasper"
++		LIBS="-ljasper $LIBS"
+ else
+   { { echo "$as_me:$LINENO: error: libJasper not found." >&5
+ echo "$as_me: error: libJasper not found." >&2;}
