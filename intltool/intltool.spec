@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.40
-%define       V_minor 5
+%define       V_minor 6
 
 #   package information
 Name:         intltool
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Charset
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20081009
+Release:      20090315
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/intltool/%{V_major}/intltool-%{version}.tar.bz2
