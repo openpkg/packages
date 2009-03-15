@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.6.13
-Release:      20090213
+Version:      0.7.0
+Release:      20090315
 
 #   list of sources
 Source0:      http://www.libraw.org/data/LibRaw-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog libraw = {
         version   = %{version}
         url       = http://www.libraw.org/download
-        regex     = LibRaw-(__VER__)\.tar\.gz
+        regex     = LibRaw-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
