@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.5.0
-Release:      20081228
+Version:      0.5.1
+Release:      20090316
 
 #   list of sources
-Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
+Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu-%{version}.tar.gz
 Patch0:       pdf2djvu.patch
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
     prog pdf2djvu = {
         version   = %{version}
         url       = http://code.google.com/p/pdf2djvu/
-        regex     = pdf2djvu_(__VER__)\.tar\.gz
+        regex     = pdf2djvu-(__VER__)\.tar\.gz
     }
 
 %prep
