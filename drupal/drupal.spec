@@ -204,7 +204,7 @@
 %define       V_theme_barron               6.x-1.0
 %define       V_theme_bluebreeze           6.x-1.x-dev
 %define       V_theme_deco                 6.x-1.1
-%define       V_theme_framework            6.x-2.3
+%define       V_theme_framework            6.x-2.4
 %define       V_theme_fourseasons          6.x-2.0
 %define       V_theme_nista                6.x-4.1
 %define       V_theme_sky                  6.x-1.1
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             127
+%define       V_aux_dashplayer             128
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090314
+Release:      20090317
 
 #   package options
 %option       with_mysql   yes
