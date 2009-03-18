@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      4.1.0
-Release:      20081105
+Release:      20090318
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/wcd-%{version}-src.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog wcd = {
         version   = %{version}
         url       = http://www.xs4all.nl/~waterlan/
-        regex     = wcd-(__VER__)-src\.tar\.gz
+        regex     = wcd-(\d+\.\d+\.\d+)-src\.tar\.gz
     }
 
 %prep
