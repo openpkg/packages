@@ -1,7 +1,7 @@
 Index: compilers/imcc/imcc.l
---- compilers/imcc/imcc.l.orig	2008-08-19 15:17:14 +0200
-+++ compilers/imcc/imcc.l	2008-08-19 22:08:27 +0200
-@@ -125,6 +125,7 @@
+--- compilers/imcc/imcc.l.orig	2009-03-08 21:32:46 +0100
++++ compilers/imcc/imcc.l	2009-03-18 21:15:47 +0100
+@@ -114,6 +114,7 @@
  %option reentrant
  %option never-interactive
  %option stack
@@ -10,8 +10,8 @@ Index: compilers/imcc/imcc.l
  LETTER          [a-zA-Z_@]
  DIGIT           [0-9]
 Index: config/auto/icu.pm
---- config/auto/icu.pm.orig	2008-08-19 15:17:25 +0200
-+++ config/auto/icu.pm	2008-08-19 22:09:59 +0200
+--- config/auto/icu.pm.orig	2009-03-08 21:32:47 +0100
++++ config/auto/icu.pm	2009-03-18 21:15:47 +0100
 @@ -332,7 +332,7 @@
              $without = 1;
          }
@@ -21,9 +21,22 @@ Index: config/auto/icu.pm
          if (! -d $icuheaders) {
              $without = 1;
          }
+Index: config/auto/readline.pm
+--- config/auto/readline.pm.orig	2009-02-17 21:10:46 +0100
++++ config/auto/readline.pm	2009-03-18 21:15:47 +0100
+@@ -36,7 +36,8 @@
+ sub runstep {
+     my ( $self, $conf ) = @_;
+ 
+-    my $verbose = $conf->options->get('verbose');
++    my ($verbose, $without) = $conf->options->get('verbose', 'without-readline');
++    return 1 if ($without);
+ 
+     my $cc     = $conf->data->get('cc');
+     my $osname = $conf->data->get_p5('OSNAME');
 Index: config/init/hints/freebsd.pm
---- config/init/hints/freebsd.pm.orig	2008-08-19 15:17:23 +0200
-+++ config/init/hints/freebsd.pm	2008-08-19 22:08:27 +0200
+--- config/init/hints/freebsd.pm.orig	2009-03-08 21:32:47 +0100
++++ config/init/hints/freebsd.pm	2009-03-18 21:15:47 +0100
 @@ -34,7 +34,7 @@
          rpath => '-Wl,-R',
  
@@ -34,9 +47,9 @@ Index: config/init/hints/freebsd.pm
          libparrot_shared_alias => 'libparrot$(SHARE_EXT)',
          libparrot_soname       => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
 Index: config/init/hints/linux.pm
---- config/init/hints/linux.pm.orig	2008-08-19 15:17:23 +0200
-+++ config/init/hints/linux.pm	2008-08-19 22:08:27 +0200
-@@ -137,7 +137,7 @@
+--- config/init/hints/linux.pm.orig	2009-03-08 21:32:47 +0100
++++ config/init/hints/linux.pm	2009-03-18 21:15:47 +0100
+@@ -141,7 +141,7 @@
          rpath          => '-Wl,-rpath=',
  
          has_dynamic_linking    => 1,
@@ -45,3 +58,25 @@ Index: config/init/hints/linux.pm
          libparrot_shared       => 'libparrot$(SHARE_EXT).$(SOVERSION)',
          libparrot_shared_alias => 'libparrot$(SHARE_EXT)',
          libparrot_soname       => '-Wl,-soname=libparrot$(SHARE_EXT).$(SOVERSION)',
+Index: lib/Parrot/Configure/Options/Conf.pm
+--- lib/Parrot/Configure/Options/Conf.pm.orig	2009-02-17 21:10:48 +0100
++++ lib/Parrot/Configure/Options/Conf.pm	2009-03-18 21:15:47 +0100
+@@ -102,6 +102,7 @@
+    --without-gettext    Build parrot without gettext support
+    --without-gmp        Build parrot without GMP support
+    --without-opengl     Build parrot without OpenGL support (GL/GLU/GLUT)
++   --without-readline   Build parrot without Readline support
+    --without-pcre       Build parrot without pcre support
+ 
+ ICU Options:
+Index: lib/Parrot/Configure/Options/Conf/Shared.pm
+--- lib/Parrot/Configure/Options/Conf/Shared.pm.orig	2009-02-17 21:10:51 +0100
++++ lib/Parrot/Configure/Options/Conf/Shared.pm	2009-03-18 21:15:47 +0100
+@@ -72,6 +72,7 @@
+     without-gettext
+     without-gmp
+     without-opengl
++    without-readline
+     without-pcre
+     without-icu
+     yacc

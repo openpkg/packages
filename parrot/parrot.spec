@@ -35,7 +35,10 @@ Version:      1.0.0
 Release:      20090318
 
 #   package options
-%option       with_icu  no
+%option       with_gmp     yes
+%option       with_pcre    yes
+%option       with_crypto  no
+%option       with_icu     no
 
 #   list of sources
 Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-%{version}.tar.gz
@@ -46,8 +49,18 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, flex, bison, make
 PreReq:       OpenPKG, openpkg >= 20040130
+%if "%{with_gmp}" == "yes"
 BuildPreReq:  gmp
 PreReq:       gmp
+%endif
+%if "%{with_pcre}" == "yes"
+BuildPreReq:  pcre
+PreReq:       pcre
+%endif
+%if "%{with_crypto}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -78,11 +91,6 @@ AutoReqProv:  no
         -e 's;parrot_is_shared *=> *1;parrot_is_shared => 0;g' \
         config/init/hints/*.pm
     %{l_prefix}/bin/perl Configure.pl \
-%if "%{with_icu}" == "yes"
-        --icu-config=%{l_prefix}/bin/icu-config \
-%else
-        --without-icu \
-%endif
         --debugging=0 \
         --optimize \
         --cc="%{l_cc}" \
@@ -94,7 +102,25 @@ AutoReqProv:  no
         --ldflags="%{l_ldflags}" \
         --lex="flex" \
         --yacc="bison -y" \
-        --libs=""
+        --libs="" \
+%if "%{with_gmp}" != "yes"
+        --without-gmp \
+%endif
+%if "%{with_pcre}" != "yes"
+        --without-pcre \
+%endif
+%if "%{with_crypto}" != "yes"
+        --without-crypto \
+%endif
+%if "%{with_icu}" == "yes"
+        --icu-config=%{l_prefix}/bin/icu-config \
+%else
+        --without-icu \
+%endif
+        --without-gdbm \
+        --without-gettext \
+        --without-readline \
+        --without-opengl
 
     #   build program
     %{l_make} %{l_mflags}
@@ -120,9 +146,9 @@ AutoReqProv:  no
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot/*/parrot.pc \
-        $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot.pc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} install -c -m 644 \
         blib/lib/libparrot.a $RPM_BUILD_ROOT%{l_prefix}/lib/
