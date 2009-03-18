@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      0.9.1
-Release:      20090222
+Version:      1.0.0
+Release:      20090318
 
 #   package options
 %option       with_icu  no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.parrot.org/pub/parrot/releases/devel/
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/stable/
         regex     = (\d+\.\d+\.\d+)/
     }
 
