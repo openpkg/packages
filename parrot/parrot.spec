@@ -97,7 +97,7 @@ AutoReqProv:  no
         --libs=""
 
     #   build program
-    %{l_make} %{l_mflags} parrot
+    %{l_make} %{l_mflags}
 
 %install
     #   install program
