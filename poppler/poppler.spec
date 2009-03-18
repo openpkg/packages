@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      0.10.5
-Release:      20090314
+Release:      20090318
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
