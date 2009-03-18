@@ -91,6 +91,7 @@ AutoReqProv:  no
         -e 's;parrot_is_shared *=> *1;parrot_is_shared => 0;g' \
         config/init/hints/*.pm
     %{l_prefix}/bin/perl Configure.pl \
+        --prefix=%{l_prefix}/share/parrot \
         --debugging=0 \
         --optimize \
         --cc="%{l_cc}" \
@@ -137,21 +138,13 @@ AutoReqProv:  no
         DOC_DIR=%{l_prefix}/share/parrot/doc \
         INCLUDE_DIR=%{l_prefix}/include
 
-    #   install headers (are not installed by default)
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include/parrot
-    cp -rp include/parrot/* $RPM_BUILD_ROOT%{l_prefix}/include/parrot/
-
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/*/parrot.pc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_shtool} install -c -m 644 \
-        blib/lib/libparrot.a $RPM_BUILD_ROOT%{l_prefix}/lib/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
