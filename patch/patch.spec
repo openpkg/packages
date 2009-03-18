@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Patching
 License:      GPL
 Version:      2.5.9
-Release:      20080101
+Release:      20090318
 
 #   list of sources
 Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -51,15 +51,8 @@ AutoReqProv:  no
     differences to an original file, producing a patched version.
 
 %track
-    prog patch:alpha = {
-        disabled
-        comment   = "rse: alpha area of patch is gone"
-        version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/patch/
-        regex     = patch-(__VER__)\.tar\.gz
-    }
-    prog patch:release = {
-        version   = 2.5.4
+    prog patch = {
+        version   = 2.5.9
         url       = ftp://ftp.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
     }
