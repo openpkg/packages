@@ -120,6 +120,9 @@ AutoReqProv:  no
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
+    mv  $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot/*/parrot.pc \
+        $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot.pc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/pkgconfig/parrot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} install -c -m 644 \
         blib/lib/libparrot.a $RPM_BUILD_ROOT%{l_prefix}/lib/
