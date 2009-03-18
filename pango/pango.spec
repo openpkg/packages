@@ -137,6 +137,7 @@ AutoReqProv:  no
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pango/doc
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/preload.1.gz
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share/pango >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
