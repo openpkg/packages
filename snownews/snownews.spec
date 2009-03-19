@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.5.10
-Release:      20080728
+Version:      1.5.11
+Release:      20090319
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
