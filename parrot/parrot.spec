@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
 Version:      1.0.0
-Release:      20090318
+Release:      20090319
 
 #   package options
 %option       with_gmp     yes
@@ -91,7 +91,7 @@ AutoReqProv:  no
         -e 's;parrot_is_shared *=> *1;parrot_is_shared => 0;g' \
         config/init/hints/*.pm
     %{l_prefix}/bin/perl Configure.pl \
-        --prefix=%{l_prefix}/share/parrot \
+        --prefix=%{l_prefix} \
         --debugging=0 \
         --optimize \
         --cc="%{l_cc}" \
@@ -130,18 +130,12 @@ AutoReqProv:  no
     #   install program
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
-        DESTDIR=$RPM_BUILD_ROOT \
-        PREFIX=%{l_prefix}/share/parrot \
-        EXEC_PREFIX=%{l_prefix}/share/parrot \
-        BIN_DIR=%{l_prefix}/bin \
-        LIB_DIR=%{l_prefix}/lib \
-        DOC_DIR=%{l_prefix}/share/parrot/doc \
-        INCLUDE_DIR=%{l_prefix}/include
+        DESTDIR=$RPM_BUILD_ROOT
 
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
-    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/*/parrot.pc \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
