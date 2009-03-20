@@ -1,19 +1,19 @@
 Index: config/mkmainlib.inc.in
---- config/mkmainlib.inc.in.orig	2006-10-30 22:21:53 +0100
-+++ config/mkmainlib.inc.in	2006-11-01 12:09:24 +0100
+--- config/mkmainlib.inc.in.orig	2008-02-28 10:42:52 +0100
++++ config/mkmainlib.inc.in	2008-02-29 19:09:25 +0100
 @@ -29,7 +29,7 @@
  	@-if test "$(WITH_SHARED)" = "no"; then	\
  	    cp .libs/$(MAINLIBNAME) .libs/$(MAINLIBNAME)i;\
  	fi
--	$(LIBTOOL) $(INSTALL_DATA) $(MAINLIBNAME) $(libdir);
-+	$(LIBTOOL) --mode=install $(INSTALL_DATA) $(MAINLIBNAME) $(libdir);
+-	$(LIBTOOL) $(INSTALL_DATA) $(MAINLIBNAME) $(DESTDIR)$(libdir);
++	$(LIBTOOL) --mode=install $(INSTALL_DATA) $(MAINLIBNAME) $(DESTDIR)$(libdir);
  	@-if test "$(WITH_SHARED)" = "yes"; then	\
- 	    $(LIBTOOL) -n --finish $(libdir);\
+ 	    $(LIBTOOL) -n --finish $(DESTDIR)$(libdir);\
  	else\
 Index: configure
---- configure.orig	2006-10-30 22:21:53 +0100
-+++ configure	2006-11-01 12:09:24 +0100
-@@ -9152,6 +9152,7 @@
+--- configure.orig	2008-02-28 10:42:52 +0100
++++ configure	2008-02-29 18:46:33 +0100
+@@ -9320,6 +9320,7 @@
  
  
  # zlib
@@ -21,7 +21,7 @@ Index: configure
  if test -d libs/flate ; then
      FLATELIBINC="-I\$(top_builddir)/libs/flate"
      FLATELIBLINK="\$(top_builddir)/libs/flate/libz\$(LA)"
-@@ -9160,10 +9161,12 @@
+@@ -9328,10 +9329,12 @@
      FLATELIBINC=""
      FLATELIBLINK=""
  fi
@@ -34,7 +34,7 @@ Index: configure
  if test -d libs/png ; then
      PNGLIBINC="-I\$(top_builddir)/libs/png"
      PNGLIBLINK="\$(top_builddir)/libs/png/libpng\$(LA)"
-@@ -9172,10 +9175,12 @@
+@@ -9340,10 +9343,12 @@
      PNGLIBINC=""
      PNGLIBLINK=""
  fi
@@ -47,7 +47,7 @@ Index: configure
  if test -d libs/tiff ; then
      TIFFLIBINC="-I\$(top_builddir)/libs/tiff"
      TIFFLIBLINK="\$(top_builddir)/libs/tiff/libtiff\$(LA)"
-@@ -9184,10 +9189,12 @@
+@@ -9352,10 +9357,12 @@
      TIFFLIBINC=""
      TIFFLIBLINK=""
  fi
@@ -60,7 +60,7 @@ Index: configure
  if test -d libs/jpeg ; then
      JPEGLIBINC="-I\$(top_builddir)/libs/jpeg"
      JPEGLIBLINK="\$(top_builddir)/libs/jpeg/libjpeg\$(LA)"
-@@ -9196,6 +9203,7 @@
+@@ -9364,6 +9371,7 @@
      JPEGLIBINC=""
      JPEGLIBLINK=""
  fi
@@ -69,8 +69,8 @@ Index: configure
  
  
 Index: libs/tiff/tif_ojpeg.c
---- libs/tiff/tif_ojpeg.c.orig	2006-10-30 22:22:01 +0100
-+++ libs/tiff/tif_ojpeg.c	2006-11-01 12:09:24 +0100
+--- libs/tiff/tif_ojpeg.c.orig	2008-02-28 10:42:58 +0100
++++ libs/tiff/tif_ojpeg.c	2008-02-29 18:46:33 +0100
 @@ -141,7 +141,9 @@
  #undef JPEG_INTERNALS
  

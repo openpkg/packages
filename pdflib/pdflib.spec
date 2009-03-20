@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_long 7.0.2
-%define       V_comp 702
+%define       V_long 7.0.4
+%define       V_comp 704
 
 #   package information
 Name:         pdflib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20080101
+Release:      20090320
 
 #   list of sources
 Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
@@ -66,9 +66,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n PDFlib-Lite-%{V_long}
-    rm -rf libs/png
-    rm -rf libs/jpeg
-    rm -rf libs/flate
+    #   rm -rf libs/png
+    #   rm -rf libs/jpeg
+    #   rm -rf libs/flate
     %patch -p0
     %{l_shtool} subst \
         -e 's;[ \t]*/usr/local/lib${libsuff};;g' \
