@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.3.15
-Release:      20090314
+Version:      0.3.16
+Release:      20090320
 
 #   list of sources
 Source0:      http://liboil.freedesktop.org/download/liboil-%{version}.tar.gz
