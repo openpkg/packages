@@ -145,7 +145,7 @@
 %define       V_module_qamodules           6.x-1.0-beta
 %define       V_module_quotes              6.x-1.30
 %define       V_module_recent_changes      6.x-1.x-dev
-%define       V_module_rest_server         6.x-1.x-dev
+%define       V_module_rest_server         6.x-1.0
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.3
 %define       V_module_schema              6.x-1.3
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090320
+Release:      20090321
 
 #   package options
 %option       with_mysql   yes
