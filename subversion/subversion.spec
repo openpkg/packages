@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.5.6
-%define       V_opkg      1.5.6
+%define       V_dist      1.6.0
+%define       V_opkg      1.6.0
 %define       V_cvs2svn   2.1.1
 %define       V_svn2cvs   20080504
 %define       V_book_html 20081026
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20090227
+Release:      20090321
 
 #   package options
 %option       with_fsl      yes
@@ -71,8 +71,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat
-PreReq:       diffutils, db, openssl, zlib, libiconv, expat
+BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat, sqlite
+PreReq:       diffutils, db, openssl, zlib, libiconv, expat, sqlite
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -142,6 +142,7 @@ Provides:     subversion = %{version}-%{release}
     cp %{SOURCE svn2cvs.pl-%{V_svn2cvs}} svn2cvs.pl
     %patch -p0
     rm -rf serf
+    mkdir db
 
     #   substitute path from applied patch
     %{l_shtool} subst %{l_value -s -a} \
@@ -180,7 +181,8 @@ Provides:     subversion = %{version}-%{release}
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-berkeley-db=%{l_prefix} \
+        --with-sqlite=%{l_prefix} \
+        --with-berkeley-db="db.h:%{l_prefix}/include:%{l_prefix}/lib:db" \
         --with-dbm=db45 \
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
