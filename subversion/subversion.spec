@@ -71,8 +71,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat, sqlite
-PreReq:       diffutils, db, openssl, zlib, libiconv, expat, sqlite
+BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat
+PreReq:       diffutils, db, openssl, zlib, libiconv, expat
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -181,7 +181,6 @@ Provides:     subversion = %{version}-%{release}
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --with-sqlite=%{l_prefix} \
         --with-berkeley-db="db.h:%{l_prefix}/include:%{l_prefix}/lib:db" \
         --with-dbm=db45 \
         --with-ssl=openssl \
