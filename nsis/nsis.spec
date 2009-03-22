@@ -70,11 +70,11 @@ AutoReqProv:  no
         PREFIX=%{l_prefix}/share/nsis \
         PREFIX_CONF=%{l_prefix}/etc/nsis \
         PREFIX_DATA=%{l_prefix}/share/nsis \
+        NSIS_CONFIG_CONST_DATA_PATH=yes \
         SKIPSTUBS=all \
         SKIPPLUGINS=all \
         SKIPUTILS=all \
         SKIPMISC=all \
-        NSIS_CONFIG_CONST_DATA_PATH=no \
         makensis
 
 %install
