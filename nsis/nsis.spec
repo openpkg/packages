@@ -79,6 +79,7 @@ AutoReqProv:  no
         SKIPPLUGINS=all \
         SKIPUTILS=all \
         SKIPMISC=all \
+        STRIP=no \
         makensis
 
 %install

@@ -1,6 +1,6 @@
 Index: SCons/Config/gnu
 --- SCons/Config/gnu.orig	2009-02-05 01:52:28 +0100
-+++ SCons/Config/gnu	2009-03-22 00:33:53 +0100
++++ SCons/Config/gnu	2009-03-22 11:10:03 +0100
 @@ -1,5 +1,7 @@
  print "Using GNU tools configuration"
  
@@ -9,7 +9,7 @@ Index: SCons/Config/gnu
  Import('defenv')
  
  ### imports
-@@ -89,7 +91,8 @@
+@@ -89,14 +91,13 @@
  makensis_env.Append(CPPPATH = ['#$BUILD_CONFIG'])
  
  if not defenv['DEBUG']:
@@ -19,7 +19,14 @@ Index: SCons/Config/gnu
  makensis_env.Append(CFLAGS = ['-Wall'])                   # all warnings
  makensis_env.Append(CXXFLAGS = ['-Wno-non-virtual-dtor']) # ignore virtual dtor warnings
  makensis_env.Append(CXXFLAGS = ['-Wall'])                 # all warnings
-@@ -148,6 +151,8 @@
+ 
+ conf = FlagsConfigure(makensis_env)
+-conf.CheckCompileFlag('-m32')                     #
+-conf.CheckLinkFlag('-m32')                        #
+ conf.CheckLinkFlag('$MAP_FLAG')                   # generate map file
+ if not defenv['DEBUG'] and defenv['STRIP'] and defenv['STRIP_CP']:
+ 	TestStrip(conf)                                 # strip
+@@ -148,6 +149,8 @@
  
  ### cross-platform util environment adjustments
  
