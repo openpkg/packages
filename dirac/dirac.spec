@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dirac         1.0.2
-%define       V_schroedinger  1.0.5
+%define       V_schroedinger  1.0.6
 
 #   package information
 Name:         dirac
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MPL, MIT
 Version:      %{V_dirac}
-Release:      20090314
+Release:      20090323
 
 #   list of sources
 Source0:      http://diracvideo.org/download/dirac-research/dirac-%{V_dirac}.tar.gz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  liboil
-PreReq:       liboil
+BuildPreReq:  liboil >= 0.3.16
+PreReq:       liboil >= 0.3.16
 AutoReq:      no
 AutoReqProv:  no
 
