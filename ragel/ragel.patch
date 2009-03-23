@@ -1,8 +1,8 @@
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2007-04-04 03:12:44 +0200
-+++ doc/Makefile.in	2007-04-08 09:55:53 +0200
-@@ -36,7 +36,7 @@
- MANPAGES = ragel.1 rlgen-cd.1 rlgen-java.1 rlgen-ruby.1 rlgen-dot.1
+--- doc/Makefile.in.orig	2009-03-22 17:01:01 +0100
++++ doc/Makefile.in	2009-03-22 23:13:53 +0100
+@@ -37,7 +37,7 @@
+ MANPAGES = ragel.1
  
  # Rules.
 -all: ragel-guide.pdf $(MANPAGES)
@@ -10,48 +10,12 @@ Index: doc/Makefile.in
  
  ragel-guide.pdf: $(PDFFIGS) $(INPUT)
  
-@@ -69,8 +69,3 @@
- 	install -m 644 rlgen-cd.1   $(mandir)/man1/rlgen-cd.1
- 	install -m 644 rlgen-java.1 $(mandir)/man1/rlgen-java.1
- 	install -m 644 rlgen-ruby.1 $(mandir)/man1/rlgen-ruby.1
--	install -d $(docdir)
--	install -m 644 ragel-guide.pdf $(docdir)/ragel-guide.pdf
+@@ -70,8 +70,3 @@
+ 	install -m 644 ragel.1      $(DESTDIR)$(mandir)/man1/ragel.1
+ 
+ install: all man-install
+-	install -d $(DESTDIR)$(docdir)
+-	install -m 644 ragel-guide.pdf $(DESTDIR)$(docdir)/ragel-guide.pdf
 -	gzip -c ../ChangeLog > ChangeLog.gz
--	install -m 644 ChangeLog.gz $(docdir)/ChangeLog.gz
+-	install -m 644 ChangeLog.gz $(DESTDIR)$(docdir)/ChangeLog.gz
 -	rm ChangeLog.gz
-Index: redfsm/gendata.cpp
---- redfsm/gendata.cpp.orig	2007-03-27 05:45:11 +0200
-+++ redfsm/gendata.cpp	2007-04-08 09:55:53 +0200
-@@ -20,6 +20,7 @@
-  */
- 
- #include "gendata.h"
-+#include <climits>
- #include <iostream>
- 
- using std::cerr;
-Index: rlgen-cd/fsmcodegen.cpp
---- rlgen-cd/fsmcodegen.cpp.orig	2007-03-27 05:45:11 +0200
-+++ rlgen-cd/fsmcodegen.cpp	2007-04-08 09:55:53 +0200
-@@ -25,6 +25,7 @@
- #include "fsmcodegen.h"
- #include "redfsm.h"
- #include "gendata.h"
-+#include <climits>
- #include <sstream>
- #include <string>
- #include <assert.h>
-Index: rlgen-cd/fsmcodegen.h
---- rlgen-cd/fsmcodegen.h.orig	2007-03-14 20:58:14 +0100
-+++ rlgen-cd/fsmcodegen.h	2007-04-08 09:55:53 +0200
-@@ -30,6 +30,10 @@
- #include "common.h"
- #include "gendata.h"
- 
-+#ifdef CS
-+#undef CS
-+#endif
-+
- using std::string;
- using std::ostream;
- 
