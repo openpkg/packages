@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.42
-Release:      20090105
+Version:      0.43
+Release:      20090323
 
 #   package options
 %option       with_rse  yes
@@ -44,16 +44,16 @@ Source3:      monotone-setup.sh
 Source4:      monotone-colorize.pl
 Source5:      monotone-colorize.bashrc
 Source6:      monotone.bashrc
-Patch0:       monotone.patch
+Source7:      monotone.man
 Patch1:       monotone.patch.rse
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, texinfo
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail, perl-term, less
-BuildPreReq:  boost, zlib, pcre
-PreReq:       boost, zlib, pcre
+BuildPreReq:  boost, botan, sqlite, zlib, pcre, lua, libidn
+PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
 AutoReq:      no
 AutoReqProv:  no
 
@@ -77,7 +77,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0 -P 0
 %if "%{with_rse}" == "yes"
     %patch -p0 -P 1
 %endif
@@ -98,8 +97,6 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
         --mandir=%{l_prefix}/man \
-        --enable-static-boost=%{l_prefix} \
-        --with-system-pcre \
         --disable-nls
 
     #   build program
@@ -146,7 +143,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 644 \
-        debian/mtn.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        %{SOURCE monotone.man} $RPM_BUILD_ROOT%{l_prefix}/man/man1/mtn.1
 
     #   install setup script
     %{l_shtool} mkdir -f -p -m 755 \
