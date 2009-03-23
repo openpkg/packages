@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      1.1.0
-Release:      20090322
+Version:      1.1.1
+Release:      20090323
 
 #   list of sources
 Source0:      http://verplant.org/liboping/files/liboping-%{version}.tar.bz2
