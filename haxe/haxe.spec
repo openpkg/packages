@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_release  2.02
-%define       V_snapshot 20090130
+%define       V_release  2.03
+%define       V_snapshot 20090323
 
 #   package information
 Name:         haxe
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL/BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20090130
+Release:      20090323
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/haxe/haxe-%{V_snapshot}.tar.bz2
