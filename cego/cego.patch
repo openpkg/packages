@@ -1,6 +1,33 @@
+Index: cego/src/CegoAction.cc
+--- cego/src/CegoAction.cc.orig	2009-03-23 10:06:24 +0100
++++ cego/src/CegoAction.cc	2009-03-24 19:32:38 +0100
+@@ -2489,9 +2489,9 @@
+ 
+     if ( _defaultValue.castTo(_dataType) == false )
+ 	throw Exception(EXLOC, Chain("Cannot cast from <") 
+-			+ CEGO_TYPE_MAP[_defaultValue.getType()]
++			+ CEGO_TYPE_MAP[_defaultValue.getType()].c_str()
+ 			+ Chain("> to <")
+-			+ CEGO_TYPE_MAP[_dataType]
++			+ CEGO_TYPE_MAP[_dataType].c_str()
+ 			+ Chain(">"));
+      
+     _fieldList.Insert(CegoField(Chain(), Chain(), _fieldName, _dataType, _dataLen, _defaultValue, _isNullable));
+@@ -2502,9 +2502,9 @@
+ {
+     if ( _defaultValue.castTo(_dataType) == false )
+ 	throw Exception(EXLOC, Chain("Cannot cast from <") 
+-			+ CEGO_TYPE_MAP[_defaultValue.getType()]
++			+ CEGO_TYPE_MAP[_defaultValue.getType()].c_str()
+ 			+ Chain("> to <")
+-			+ CEGO_TYPE_MAP[_dataType]
++			+ CEGO_TYPE_MAP[_dataType].c_str()
+ 			+ Chain(">"));
+ 
+     _fieldList.Insert(CegoField(Chain(), Chain(), _fieldName, _dataType, _dataLen, _defaultValue, _isNullable));
 Index: cego/src/CegoContentObject.cc
---- cego/src/CegoContentObject.cc.orig	2009-03-14 14:36:25 +0100
-+++ cego/src/CegoContentObject.cc	2009-03-17 08:31:29 +0100
+--- cego/src/CegoContentObject.cc.orig	2009-03-23 09:57:01 +0100
++++ cego/src/CegoContentObject.cc	2009-03-24 19:32:38 +0100
 @@ -303,7 +303,7 @@
  	s += Chain("   TableName: ")  + pF->getTableName() + Chain("\n");
  	s += Chain("   TableAlias: ") + pF->getTableAlias() + Chain("\n");
@@ -11,9 +38,9 @@ Index: cego/src/CegoContentObject.cc
  	
  	pF= _schema.Next();
 Index: cego/src/CegoDataType.h
---- cego/src/CegoDataType.h.orig	2008-09-30 09:52:34 +0200
-+++ cego/src/CegoDataType.h	2009-03-17 08:31:29 +0100
-@@ -54,7 +54,7 @@
+--- cego/src/CegoDataType.h.orig	2009-03-23 10:07:03 +0100
++++ cego/src/CegoDataType.h	2009-03-24 19:32:38 +0100
+@@ -55,7 +55,7 @@
  
  // this must be correlated to the enum above 
  
@@ -24,7 +51,7 @@ Index: cego/src/CegoDataType.h
      "long",
 Index: cego/src/CegoField.cc
 --- cego/src/CegoField.cc.orig	2009-03-11 20:48:26 +0100
-+++ cego/src/CegoField.cc	2009-03-17 08:31:29 +0100
++++ cego/src/CegoField.cc	2009-03-24 19:32:38 +0100
 @@ -205,12 +205,12 @@
      case BIGINT_TYPE:
      case DECIMAL_TYPE:
@@ -41,9 +68,9 @@ Index: cego/src/CegoField.cc
      }
      }
 Index: cego/src/CegoFieldValue.cc
---- cego/src/CegoFieldValue.cc.orig	2009-03-13 15:24:08 +0100
-+++ cego/src/CegoFieldValue.cc	2009-03-17 08:31:29 +0100
-@@ -1583,12 +1583,12 @@
+--- cego/src/CegoFieldValue.cc.orig	2009-03-21 19:18:44 +0100
++++ cego/src/CegoFieldValue.cc	2009-03-24 19:32:38 +0100
+@@ -1607,12 +1607,12 @@
      case BIGINT_TYPE:
      case DECIMAL_TYPE:
      {
@@ -59,8 +86,8 @@ Index: cego/src/CegoFieldValue.cc
      }
      }
 Index: cego/src/CegoJDBCInfo.cc
---- cego/src/CegoJDBCInfo.cc.orig	2009-03-11 22:00:17 +0100
-+++ cego/src/CegoJDBCInfo.cc	2009-03-17 11:01:52 +0100
+--- cego/src/CegoJDBCInfo.cc.orig	2009-03-16 23:34:29 +0100
++++ cego/src/CegoJDBCInfo.cc	2009-03-24 19:32:38 +0100
 @@ -566,7 +566,7 @@
  		    f1.Insert( CegoFieldValue(VARCHAR_TYPE, *pTable));
  		    f1.Insert( CegoFieldValue(VARCHAR_TYPE, pF->getAttrName()));
@@ -71,8 +98,8 @@ Index: cego/src/CegoJDBCInfo.cc
  		    f1.Insert( CegoFieldValue()); // BUFFER_LENGTH not used
  		    f1.Insert( CegoFieldValue(INT_TYPE, 0 ));
 Index: cego/src/CegoOutput.cc
---- cego/src/CegoOutput.cc.orig	2009-03-11 21:08:40 +0100
-+++ cego/src/CegoOutput.cc	2009-03-17 08:31:29 +0100
+--- cego/src/CegoOutput.cc.orig	2009-03-21 17:39:03 +0100
++++ cego/src/CegoOutput.cc	2009-03-24 19:32:38 +0100
 @@ -36,6 +36,7 @@
  
  #include "Datetime.h"
@@ -83,7 +110,7 @@ Index: cego/src/CegoOutput.cc
  
 Index: cego/src/CegoProcedure.cc
 --- cego/src/CegoProcedure.cc.orig	2009-03-01 12:58:53 +0100
-+++ cego/src/CegoProcedure.cc	2009-03-17 08:31:29 +0100
++++ cego/src/CegoProcedure.cc	2009-03-24 19:32:38 +0100
 @@ -112,10 +112,10 @@
  		if ( fv.castTo(pVar->getValue().getType()) == false )
  		{
@@ -99,7 +126,7 @@ Index: cego/src/CegoProcedure.cc
  	    
 Index: cego/src/CegoQueryHelper.cc
 --- cego/src/CegoQueryHelper.cc.orig	2009-03-14 14:40:48 +0100
-+++ cego/src/CegoQueryHelper.cc	2009-03-17 08:31:29 +0100
++++ cego/src/CegoQueryHelper.cc	2009-03-24 19:32:38 +0100
 @@ -672,7 +672,7 @@
  	    }
  	    default:
@@ -123,9 +150,9 @@ Index: cego/src/CegoQueryHelper.cc
      }
      
 Index: cego/src/CegoTableManager.cc
---- cego/src/CegoTableManager.cc.orig	2009-03-14 10:15:51 +0100
-+++ cego/src/CegoTableManager.cc	2009-03-17 08:31:29 +0100
-@@ -2631,10 +2631,10 @@
+--- cego/src/CegoTableManager.cc.orig	2009-03-23 09:54:42 +0100
++++ cego/src/CegoTableManager.cc	2009-03-24 19:32:38 +0100
+@@ -2653,10 +2653,10 @@
  	    if ( pD->getValue().getType() != pF->getValue().getType() )
  	    {
  		throw Exception(EXLOC, Chain("Mismatched data type <")
@@ -138,3 +165,22 @@ Index: cego/src/CegoTableManager.cc
  				+ Chain(">")); 
  
  	    }
+Index: cego/src/Makefile.in
+--- cego/src/Makefile.in.orig	2009-03-21 18:38:09 +0100
++++ cego/src/Makefile.in	2009-03-24 19:52:23 +0100
+@@ -207,7 +207,7 @@
+ 
+ libcego.a: $(LIBOBJECTS)
+ 	$(AR) -r libcego.a $(LIBOBJECTS)
+-	$(RANLIB) libCego.a
++	$(RANLIB) libcego.a
+ 
+ libcgwrap.a: $(CGWRAPOBJECTS)
+ 	$(AR) -r libcgwrap.a $(CGWRAPOBJECTS)
+@@ -328,4 +328,4 @@
+ CegoXMLHelper.o: CegoXMLHelper.cc CegoXMLHelper.h
+ CegoXMLSpace.o: CegoXMLSpace.cc CegoXMLSpace.h
+ CegoXPorter.o: CegoXPorter.cc CegoXPorter.h
+-cgwrap.o: cgwrap.cc
+\ No newline at end of file
++cgwrap.o: cgwrap.cc
