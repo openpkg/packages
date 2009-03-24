@@ -1,0 +1,25 @@
+Index: Makefile
+--- Makefile.orig	2009-03-23 04:05:31 +0100
++++ Makefile	2009-03-24 19:26:58 +0100
+@@ -1,6 +1,7 @@
+ VERSION = 0.9
+-CFLAGS = -Wall -g -O0 -DHAVE_ZLIB -DHAVE_ALLOCA -DENABLE_COLOR
+-LFLAGS = -L. -ltelnet -lz
++CC = gcc
++CFLAGS = $(CFLAGS) $(CPPFLAGS)
++LFLAGS = $(LDFLAGS) -L. -ltelnet -lz
+ 
+ all: telnet-proxy telnet-client telnet-chatd
+ 
+Index: libtelnet.c
+--- libtelnet.c.orig	2009-03-23 04:05:31 +0100
++++ libtelnet.c	2009-03-24 19:26:28 +0100
+@@ -11,7 +11,7 @@
+  * all present and future rights to this code under copyright law. 
+  */
+ 
+-#include <malloc.h>
++#include <stdlib.h>
+ #include <string.h>
+ #include <stdio.h>
+ #include <errno.h>
