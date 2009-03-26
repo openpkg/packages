@@ -31,9 +31,9 @@ Index: Embperl-2.3.0/driver/epxalan.MAKEPL
  
      if (!$path || $path eq '.')
          {
-Index: Web-Scraper-0.26/Makefile.PL
---- Web-Scraper-0.26/Makefile.PL.orig	2007-08-30 21:26:56 +0200
-+++ Web-Scraper-0.26/Makefile.PL	2007-09-05 11:31:08 +0200
+Index: Web-Scraper-0.27/Makefile.PL
+--- Web-Scraper-0.27/Makefile.PL.orig	2007-08-30 21:26:56 +0200
++++ Web-Scraper-0.27/Makefile.PL	2007-09-05 11:31:08 +0200
 @@ -9,7 +9,7 @@
  requires 'LWP::UserAgent';
  requires 'HTTP::Response::Encoding';
