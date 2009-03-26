@@ -1,33 +1,33 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2007-12-05 02:36:29 +0100
-+++ src/Makefile.in	2007-12-05 08:34:08 +0100
-@@ -57,7 +57,7 @@
- 	term.$(OBJEXT) wav.$(OBJEXT) xfermem.$(OBJEXT)
- mpg123_OBJECTS = $(am_mpg123_OBJECTS)
- am__DEPENDENCIES_1 =
--DEFAULT_INCLUDES = -I. -I$(srcdir) -I.
-+DEFAULT_INCLUDES = -I. -I$(srcdir) -I. -I$(top_srcdir)/libltdl
+--- src/Makefile.in.orig	2009-03-25 00:37:48 +0100
++++ src/Makefile.in	2009-03-26 18:48:41 +0100
+@@ -58,7 +58,7 @@
+ mpg123_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
+ 	--mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(mpg123_LDFLAGS) \
+ 	$(LDFLAGS) -o $@
+-DEFAULT_INCLUDES = -I.@am__isrc@
++DEFAULT_INCLUDES = -I.@am__isrc@ -I. -I$(top_srcdir)/libltdl
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
  am__depfiles_maybe = depfiles
  COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
-@@ -294,7 +294,7 @@
- 
- # AM_CPPFLAGS =
+@@ -289,7 +289,7 @@
+ top_srcdir = @top_srcdir@
+ AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\""
  mpg123_LDADD = $(LIBLTDL) libmpg123/libmpg123.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
 -mpg123_LDFLAGS = @LT_LDFLAGS@ @OUTPUT_LDFLAGS@
 +mpg123_LDFLAGS = @LT_LDFLAGS@ @OUTPUT_LDFLAGS@ -static
  # Just mpg123_INCLUDES has no effect on build! Trying that before reverting to AM_CPPFLAGS.
- INCLUDES = $(LTDLINCL) -I$(top_srcdir)/src/libmpg123
+ INCLUDES = $(LTDLINCL) -I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
  # libltdl is not mentioned here... it's not that trivial
 Index: src/output/Makefile.in
---- src/output/Makefile.in.orig	2007-12-05 02:36:30 +0100
-+++ src/output/Makefile.in	2007-12-05 08:33:30 +0100
-@@ -212,7 +212,7 @@
- output_win32_la_OBJECTS = $(am_output_win32_la_OBJECTS)
+--- src/output/Makefile.in.orig	2009-03-25 00:37:50 +0100
++++ src/output/Makefile.in	2009-03-26 18:49:00 +0100
+@@ -287,7 +287,7 @@
+ 	$(CFLAGS) $(output_win32_la_LDFLAGS) $(LDFLAGS) -o $@
  @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@am_output_win32_la_rpath = -rpath \
  @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@	$(pkglibdir)
--DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/src
-+DEFAULT_INCLUDES = -I. -I$(srcdir) -I$(top_builddir)/src -I$(top_srcdir)/libltdl
+-DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src
++DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)/src -I$(top_srcdir)/libltdl
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
  am__depfiles_maybe = depfiles
  COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
