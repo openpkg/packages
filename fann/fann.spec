@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   2.1.0
+%define       V_dist   2.1.0beta
+%define       V_subdir 2.1.0
+
 #   package information
 Name:         fann
 Summary:      Fast Artificial Neural Network Library
@@ -31,16 +36,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      2.0.0
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/fann/fann-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sourceforge/fann/fann-%{V_dist}.zip
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
 PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
@@ -63,15 +68,17 @@ AutoReqProv:  no
 
 %track
     prog fann = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/fann/
-        regex     = fann-(__VER__)\.tar\.bz2
+        regex     = fann-(__VER__)\.zip
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
+    unzip -q -x %{SOURCE0}
 
 %build
+    cd fann-%{V_subdir}
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -82,7 +89,9 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ( cd fann-%{V_subdir}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
 
