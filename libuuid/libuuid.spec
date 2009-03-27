@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.41
-%define       V_minor 0707
+%define       V_minor 4
 
 #   package information
 Name:         libuuid
@@ -35,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      %{V_major}
-Release:      20080708
+Version:      %{V_major}.%{V_minor}
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}-WIP-%{V_minor}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
 Patch0:       libuuid.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog libuuid = {
         version   = %{V_major}-WIP-%{V_minor}
         url       = http://prdownloads.sourceforge.net/e2fsprogs/
-        regex     = e2fsprogs-(\d+(\.\d+)+-WIP-\d+)\.tar\.gz
+        regex     = e2fsprogs-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
