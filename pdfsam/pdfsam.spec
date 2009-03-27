@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0.0
+%define       V_dist 2.0.0-alpha
+
 #   package information
 Name:         pdfsam
 Summary:      PDF Split And Merge
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      1.1.1
-Release:      20090125
+Version:      %{V_opkg}
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pdfsam/pdfsam-%{version}-out.zip
+Source0:      http://switch.dl.sourceforge.net/pdfsam/pdfsam-%{V_dist}-out.zip
 Source1:      pdfsam.sh
 
 #   build information
@@ -56,7 +60,7 @@ AutoReqProv:  no
 
 %track
     prog pdfsam = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/pdfsam/
         regex     = pdfsam-(__VER__)-out\.zip
     }
