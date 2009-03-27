@@ -1,6 +1,6 @@
 Index: bin/varnishd/common.h
---- bin/varnishd/common.h.orig	2008-10-17 20:59:49 +0200
-+++ bin/varnishd/common.h	2008-10-18 20:14:49 +0200
+--- bin/varnishd/common.h.orig	2009-02-12 12:15:25 +0100
++++ bin/varnishd/common.h	2009-03-27 13:09:35 +0100
 @@ -52,3 +52,8 @@
  		fprintf(stderr, "Error: " __VA_ARGS__);		\
  		exit(2);					\
@@ -11,9 +11,9 @@ Index: bin/varnishd/common.h
 +#endif
 +
 Index: bin/varnishd/mgt_child.c
---- bin/varnishd/mgt_child.c.orig	2008-10-17 20:59:49 +0200
-+++ bin/varnishd/mgt_child.c	2008-10-18 20:14:49 +0200
-@@ -239,6 +239,21 @@
+--- bin/varnishd/mgt_child.c.orig	2009-02-12 12:15:25 +0100
++++ bin/varnishd/mgt_child.c	2009-03-27 13:09:35 +0100
+@@ -238,6 +238,21 @@
  	struct vev *e;
  	int i, cp[2];
  
@@ -36,12 +36,12 @@ Index: bin/varnishd/mgt_child.c
  		return;
  
 Index: configure
---- configure.orig	2008-10-17 21:00:05 +0200
-+++ configure	2008-10-18 20:15:14 +0200
-@@ -26612,9 +26612,6 @@
+--- configure.orig	2009-02-12 12:15:43 +0100
++++ configure	2009-03-27 13:10:04 +0100
+@@ -26417,9 +26417,6 @@
  	VCC_CC="$ac_cv_env_VCC_CC_value"
  else
- 	case $host in
+ 	case $target in
 -	*-*-solaris*)
 -		VCC_CC="cc -Kpic -G -o %o %s"
 -		;;
