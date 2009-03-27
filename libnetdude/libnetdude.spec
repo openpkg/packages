@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Capturing
 License:      MIT-style
-Version:      0.8
-Release:      20080101
+Version:      0.11
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netdude/libnetdude-%{version}.tar.gz
