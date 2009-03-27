@@ -126,24 +126,3 @@ Index: js-1.6.20070208/src/perlconnect/Makefile.PL.in
 +	INSTALLDIRS  => 'vendor',
  );
  
-Index: jsapigen-0.2.1/src/parser.y
---- jsapigen-0.2.1/src/parser.y.orig	2008-10-18 16:32:28 +0200
-+++ jsapigen-0.2.1/src/parser.y	2008-10-18 20:19:28 +0200
-@@ -140,7 +140,7 @@
- 
- prologue
-     :               {$$ = NULL;}
--    | TOK_PROLOGUE  {char *str = strndup($1+2, strlen($1)-4);
-+    | TOK_PROLOGUE  {char *str = strdup($1+2); str[strlen($1)-4] = '\0';
-                      if (!str) {
-                          perror("strdup"); YYABORT;
-                      }
-@@ -152,7 +152,7 @@
- 
- epilogue
-     :               {$$ = NULL;}
--    | TOK_EPILOGUE  {char *str = strndup($1+2, strlen($1)-4);
-+    | TOK_EPILOGUE  {char *str = strdup($1+2); str[strlen($1)-4] = '\0';
-                      if (!str) {
-                          perror("strdup"); YYABORT;
-                      }
