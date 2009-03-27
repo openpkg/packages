@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_diogene87}
-Release:      20080101
+Release:      20090327
 
 #   package options
 %option       with_fsl  yes
@@ -75,11 +75,15 @@ AutoReqProv:  no
 
 %track
     prog diogene87 = {
+        disabled
+        comment   = "Diogene87 project is dead"
         version   = %{V_diogene87}
         url       = http://prdownloads.sourceforge.net/diogene87/
         regex     = diogene87-(__VER__)\.tar\.gz
     }
     prog diogene87:narcisse81 = {
+        disabled
+        comment   = "Diogene87 project is dead"
         version   = %{V_narcisse81}
         url       = http://prdownloads.sourceforge.net/narcisse81/
         regex     = narcisse81-(__VER__)\.tar\.gz
