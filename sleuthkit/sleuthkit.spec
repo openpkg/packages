@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      2.10
-Release:      20080101
+Version:      3.0.1
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
-Patch0:       sleuthkit.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -73,41 +72,23 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst \
-        -e 's;/usr/local/bin/;%{l_prefix}/bin/;' \
-        -e 's;read perlexe;exit 1;' \
-        src/sorter/install src/timeline/config-perl
 
 %build
     #   build programs
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
-        CXX="%{l_cxx} %{l_cxxflags -O} %{l_cppflags} %{l_ldflags}"
-
-    #   adjust Perl scripts
-    %{l_shtool} subst \
-        -e 's;#!/usr/bin/perl;%!{l_prefix}/bin/perl;' \
-        -e 's;\(SK_DIR="\)[^"]*\("\);\1%{l_prefix}\2;' \
-        -e 's;/share/sorter;%{l_prefix}/share/sleuthkit/sorter;' \
-        bin/sorter
-    %{l_shtool} subst \
-        -e 's;#!/usr/bin/perl;%!{l_prefix}/bin/perl;' \
-        -e '/^use lib.*/d' \
-        bin/mactime
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/sorter
-    %{l_shtool} install -c -m 755 \
-        bin/* $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        man/man1/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        share/sorter/* $RPM_BUILD_ROOT%{l_prefix}/share/sleuthkit/sorter/
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
