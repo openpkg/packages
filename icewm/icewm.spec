@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.2.30
-Release:      20080101
+Version:      1.2.37
+Release:      20090327
 
 #   package options
 %option       with_iconv   no
@@ -40,7 +40,7 @@ Release:      20080101
 %option       with_xft     no
 
 #   list of sources
-Source0:      http://ftp1.sourceforge.net/icewm/icewm-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/icewm/icewm-%{version}.tar.gz
 Patch0:       icewm.patch
 
 #   build information
