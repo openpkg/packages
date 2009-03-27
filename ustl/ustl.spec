@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_major 1.1
-%define       V_minor 0
-
 #   package information
 Name:         ustl
 Summary:      Micro C++ Standard Template Library (STL)
@@ -35,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      %{V_major}.%{V_minor}
-Release:      20080101
+Version:      1.2
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ustl/ustl-%{V_major}.%{V_minor}.tar.bz2
-Source1:      http://switch.dl.sourceforge.net/ustl/ustl-docs-%{V_major}.%{V_minor}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/ustl/ustl-%{version}.tar.bz2
+Source1:      http://switch.dl.sourceforge.net/ustl/ustl-docs-%{version}.tar.bz2
 Patch0:       ustl.patch
 
 #   build information
@@ -64,14 +60,11 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n ustl-%{V_major}
-    %setup -q -n ustl-%{V_major} -T -D -b 1
+    %setup -q
+    %setup -q -T -D -b 1
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;/bin/bash;%{l_bash};g' \
-        configure
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
