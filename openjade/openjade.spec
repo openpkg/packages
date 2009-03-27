@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.3.3
+%define       V_dist 1.3.3-pre1
+
 #   package information
 Name:         openjade
 Summary:      Document Style Semantics and Specification Language (DSSSL) Processor
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        XML
 License:      GPL
-Version:      1.3.2
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,13 +58,13 @@ AutoReqProv:  no
 
 %track
     prog openjade = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/openjade/
         regex     = openjade-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n openjade-%{V_dist}
     %{l_shtool} subst \
         -e 's; config \($srcdir/config\); \1;' \
         configure
@@ -73,7 +77,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --srcdir=$RPM_BUILD_DIR/openjade-%{version} \
+        --srcdir=$RPM_BUILD_DIR/openjade-%{V_dist} \
         --datadir=%{l_prefix}/share/sgml/openjade \
         --enable-default-catalog=%{l_prefix}/share/sgml/catalog \
         --enable-default-search-path=%{l_prefix}/share/sgml \
