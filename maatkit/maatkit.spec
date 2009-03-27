@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1972
-Release:      20080602
+Version:      3119
+Release:      20090327
 
 #   list of sources
-Source0:      http://heanet.dl.sourceforge.net/maatkit/maatkit-%{version}.tar.gz
+Source0:      http://maatkit.googlecode.com/files/maatkit-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog maatkit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/maatkit/
+        url       = http://code.google.com/p/maatkit/downloads/list
         regex     = maatkit-(__VER__)\.tar\.gz
     }
 
