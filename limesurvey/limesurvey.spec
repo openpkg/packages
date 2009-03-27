@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 171plus_build5638_20080922
-%define       V_opkg 1.71
+%define       V_dist 180plus-build6579-20090323
+%define       V_opkg 1.80
 
 #   package information
 Name:         limesurvey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080923
+Release:      20090327
 
 #   package options
 %option       with_pgsql   yes
@@ -51,7 +51,7 @@ Release:      20080923
 %endif
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/limesurvey/limesurvey%{V_dist}.tgz
+Source0:      http://switch.dl.sourceforge.net/limesurvey/limesurvey%{V_dist}.tar.gz
 Source1:      limesurvey-apache.conf
 Source2:      limesurvey-setup.sh
 Source3:      rc.limesurvey
