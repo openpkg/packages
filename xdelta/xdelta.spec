@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_v1   1.1.3
-%define       V_v3   3.0u
+%define       V_v3   3.0v
 
 #   package information
 Name:         xdelta
@@ -36,14 +36,14 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20081217
+Release:      20090327
 
 #   package options
 %option       with_v3  yes
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/xdelta/xdelta-%{V_v1}.tar.gz
-Source1:      http://xdelta.googlecode.com/files/xdelta%{V_v3}.tar.gz
+Source1:      http://xdelta.googlecode.com/files/xdelta%{V_v3}2.tar.gz
 Patch0:       xdelta.patch
 
 #   build information
