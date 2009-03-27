@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
-Version:      2.2.1
-Release:      20080101
+Version:      2.3
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tgz
 Patch0:       cdpr.patch
 
 #   build information
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog cdpr = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/cdpr/
-        regex     = cdpr-(__VER__)\.tar\.gz
+        regex     = cdpr-(__VER__)\.tgz
     }
 
 %prep
