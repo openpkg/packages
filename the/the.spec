@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 3.3b3
+%define       V_dist 3.3B3
+
 #   package information
 Name:         the
 Summary:      The Hessling Editor (THE)
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      3.2
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/hessling-editor/THE-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/hessling-editor/THE-%{V_dist}.tar.gz
 Patch0:       the.patch
 
 #   build information
@@ -58,13 +62,13 @@ AutoReqProv:  no
 
 %track
     prog the = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://prdownloads.sourceforge.net/hessling-editor/
-        regex     = THE-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = THE-(\d+\.\d+(\.\d+)*(?:B\d+)?)\.tar\.gz
     }
 
 %prep
-    %setup -q -n THE-%{version}
+    %setup -q -n THE-%{V_dist}
     %patch -p0
 
 %build
@@ -76,6 +80,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ncurses \
         --with-curseslibdir=%{l_prefix}/lib \
         --with-rexxlibdir=%{l_prefix}/lib \
