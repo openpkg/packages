@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      0.9.7
-Release:      20081201
+Version:      0.9.8
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  libfirm
-PreReq:       libfirm
+BuildPreReq:  libfirm >= 1.16
+PreReq:       libfirm >= 1.16
 AutoReq:      no
 AutoReqProv:  no
 
