@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.6.15
-Release:      20080929
+Version:      0.6.17
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libexif/exif-%{version}.tar.bz2
