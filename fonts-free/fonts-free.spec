@@ -36,7 +36,7 @@
 %define       V_freefont   20090104
 %define       V_arkpandora 2.04
 %define       V_corefonts  20020815
-%define       V_libertine  2.8.14
+%define       V_libertine  4.4.1
 %define       V_asanamath  20071214
 %define       V_unifont    5.1.20080907
 %define       V_tuffy      20071106
@@ -54,7 +54,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20090326
+Release:      20090327
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-%{V_liberation}.tar.gz
