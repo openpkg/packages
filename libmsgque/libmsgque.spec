@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      2.6
-Release:      20090131
+Version:      2.8
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libmsgque/libmsgque-%{version}.tar.gz
