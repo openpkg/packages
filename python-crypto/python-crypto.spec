@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.5
 %define       V_pycrypto      2.0.1
-%define       V_pyopenssl     0.7
+%define       V_pyopenssl     0.8
 
 #   package information
 Name:         python-crypto
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20080607
+Release:      20090327
 
 #   list of sources
 Source0:      http://www.amk.ca/files/python/crypto/pycrypto-%{V_pycrypto}.tar.gz
