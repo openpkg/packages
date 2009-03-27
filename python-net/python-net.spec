@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_pydns         2.3.0
+%define       V_pydns         2.3.3
 %define       V_dnspython     1.6.0
 %define       V_twisted_major 8.2
 %define       V_twisted_minor 0
@@ -39,10 +39,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20081229
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tgz
+Source0:      http://switch.dl.sourceforge.net/pydns/pydns-%{V_pydns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
 Source2:      http://tmrc.mit.edu/mirror/twisted/Twisted/%{V_twisted_major}/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
 Patch0:       python-net.patch
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog python-net:pydns = {
         version   = %{V_pydns}
         url       = http://prdownloads.sourceforge.net/pydns/
-        regex     = pydns-(__VER__)\.tgz
+        regex     = pydns-(__VER__)\.tar\.gz
     }
     prog python-net:dnspython = {
         version   = %{V_dnspython}
