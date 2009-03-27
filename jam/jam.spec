@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_perforce  2.5
-%define       V_boost     3.1.16
+%define       V_boost     3.1.17
 %define       V_freetype  2.5.3rc2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      Freely distributable
 Version:      %{V_perforce}
-Release:      20080806
+Release:      20090327
 
 #   list of sources
 Source0:      ftp://ftp.perforce.com/jam/jam-%{V_perforce}.tar
