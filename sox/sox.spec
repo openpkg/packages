@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      14.1.0
-Release:      20080730
+Version:      14.2.0
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
