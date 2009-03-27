@@ -1,6 +1,6 @@
 Index: ganttproject.sh
---- ganttproject.sh.orig	2008-06-23 03:06:40 +0200
-+++ ganttproject.sh	2008-06-23 08:21:13 +0200
+--- ganttproject.sh.orig	2008-12-14 19:34:20 +0100
++++ ganttproject.sh	2009-03-27 11:22:46 +0100
 @@ -1,34 +1,9 @@
 -#!/bin/bash
 -
@@ -37,7 +37,7 @@ Index: ganttproject.sh
 -  exit
 -fi
 -
--$JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE "$@" >$LOG_FILE 2>&1
+-$JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE -log $LOG_FILE "$@" 
 -
 +JAVA_COMMAND=@l_prefix@/bin/java
 +$JAVA_COMMAND -Xmx256m -classpath $CLASSPATH:$LOCAL_CLASSPATH $BOOT_CLASS $CONFIGURATION_FILE $*
