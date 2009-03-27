@@ -1,15 +1,15 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-05-10 22:18:18 +0200
-+++ Makefile.in	2007-09-10 19:46:54 +0200
-@@ -262,9 +262,9 @@
- 	src/Mirror/Mirror.ih src/Mirror/Mirror.cc \
+--- Makefile.in.orig	2009-01-05 18:28:16 +0100
++++ Makefile.in	2009-03-27 11:58:56 +0100
+@@ -267,9 +267,9 @@
  	src/Metalink/Metalink.hh src/Metalink/from.cc \
- 	src/Metalink/Metalink.ih
--metalink_LDFLAGS = @LIBGCRYPT_LIBS@ ${BOOST_LDFLAGS}
-+metalink_LDFLAGS = ${BOOST_LDFLAGS}
- metalink_CXXFLAGS = @LIBGCRYPT_CFLAGS@ -D_LARGEFILE_SOURCE ${BOOST_CPPFLAGS}
--metalink_LDADD = ${BOOST_FILESYSTEM_LIB} ${BOOST_REGEX_LIB} ${BOOST_PROGRAM_OPTIONS_LIB}
-+metalink_LDADD = ${BOOST_FILESYSTEM_LIB} ${BOOST_REGEX_LIB} ${BOOST_PROGRAM_OPTIONS_LIB} @LIBGCRYPT_LIBS@
+ 	src/Metalink/Metalink.ih src/Options/Options.hh \
+ 	src/Options/Options.cc src/Options/Options.ih
+-metalink_LDFLAGS = @LIBGCRYPT_LIBS@
++metalink_LDFLAGS = 
+ metalink_CXXFLAGS = @LIBGCRYPT_CFLAGS@ -D_LARGEFILE_SOURCE $(DEPS_CFLAGS)
+-metalink_LDADD = $(DEPS_LIBS)
++metalink_LDADD = $(DEPS_LIBS) @LIBGCRYPT_LIBS@
+ dist_man_MANS = doc/metalink.1
  all: all-am
  
- .SUFFIXES:

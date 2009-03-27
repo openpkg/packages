@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.3.3
-Release:      20080101
+Version:      0.3.6
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/metalinks/metalink-%{version}.tar.gz
