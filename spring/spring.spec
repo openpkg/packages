@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_spring_framework  2.5.5
+%define       V_spring_framework  2.5.6
 
 #   package information
 Name:         spring
@@ -35,10 +35,10 @@ Class:        EVAL
 Group:        Library
 License:      ASF
 Version:      %{V_spring_framework}
-Release:      20080623
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/springframework/spring-framework-%{V_spring_framework}.zip
+Source0:      http://s3.amazonaws.com/dist.springframework.org/release/SPR/spring-framework-%{V_spring_framework}.zip
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog spring = {
         version   = %{V_spring_framework}
-        url       = http://prdownloads.sourceforge.net/springframework/
+        url       = http://www.springsource.com/download/community?project=Spring%20Framework
         regex     = spring-framework-(__VER__)\.zip
     }
 
