@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DTP
 License:      GPL
-Version:      0.45.1
-Release:      20080101
+Version:      0.46
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/inkscape/inkscape-%{version}.tar.gz
