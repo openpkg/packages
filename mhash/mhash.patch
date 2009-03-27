@@ -1,6 +1,6 @@
 Index: lib/stdfns.c
---- lib/stdfns.c.orig	2006-03-15 21:12:36 +0100
-+++ lib/stdfns.c	2006-03-16 08:03:44 +0100
+--- lib/stdfns.c.orig	2008-12-08 00:29:11 +0100
++++ lib/stdfns.c	2009-03-27 12:01:14 +0100
 @@ -24,6 +24,7 @@
   */
  
@@ -9,7 +9,7 @@ Index: lib/stdfns.c
  
  /**
   * Some of these are wrappers. The idea is to eventually produce an extremely
-@@ -269,11 +270,11 @@
+@@ -360,11 +361,11 @@
  		{
  			return(0);
  		}
@@ -23,7 +23,7 @@ Index: lib/stdfns.c
  	}
  
  	return(memcmp(s1, s2, n));
-@@ -390,11 +391,11 @@
+@@ -491,11 +492,11 @@
  		{
  			return(0);
  		}
@@ -37,7 +37,7 @@ Index: lib/stdfns.c
  	}
  	return(strcmp((char *) src1, (char *) src2));
  }
-@@ -413,11 +414,11 @@
+@@ -514,11 +515,11 @@
  		{
  			return(0);
  		}
