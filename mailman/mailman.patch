@@ -1,6 +1,6 @@
 Index: Mailman/Archiver/pipermail.py
---- Mailman/Archiver/pipermail.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/Archiver/pipermail.py	2008-07-01 20:48:10 +0200
+--- Mailman/Archiver/pipermail.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/Archiver/pipermail.py	2009-03-27 11:55:18 +0100
 @@ -122,9 +122,9 @@
          parentID = article.parentID
          if parentID is not None and self.articleIndex.has_key(parentID):
@@ -35,8 +35,8 @@ Index: Mailman/Archiver/pipermail.py
  
              self.database.setThreadKey(arch, key, article.msgid)
 Index: Mailman/Commands/cmd_subscribe.py
---- Mailman/Commands/cmd_subscribe.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/Commands/cmd_subscribe.py	2008-07-01 20:48:10 +0200
+--- Mailman/Commands/cmd_subscribe.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/Commands/cmd_subscribe.py	2009-03-27 11:55:18 +0100
 @@ -84,6 +84,7 @@
      if password is None:
          password = Utils.MakeRandomPassword()
@@ -46,8 +46,8 @@ Index: Mailman/Commands/cmd_subscribe.py
          if not address:
              # Fall back to the sender address
 Index: Mailman/HTMLFormatter.py
---- Mailman/HTMLFormatter.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/HTMLFormatter.py	2008-07-01 20:48:10 +0200
+--- Mailman/HTMLFormatter.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/HTMLFormatter.py	2009-03-27 11:55:18 +0100
 @@ -44,7 +44,7 @@
          realname = self.real_name
          hostname = self.host_name
@@ -58,9 +58,9 @@ Index: Mailman/HTMLFormatter.py
          return Container(
              '<hr>',
 Index: Mailman/Handlers/Decorate.py
---- Mailman/Handlers/Decorate.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/Handlers/Decorate.py	2008-07-01 20:48:10 +0200
-@@ -197,6 +197,7 @@
+--- Mailman/Handlers/Decorate.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/Handlers/Decorate.py	2009-03-27 11:55:18 +0100
+@@ -205,6 +205,7 @@
      del msg['content-transfer-encoding']
      del msg['content-disposition']
      msg['Content-Type'] = 'multipart/mixed'
@@ -69,9 +69,9 @@ Index: Mailman/Handlers/Decorate.py
  
  
 Index: Mailman/Handlers/Scrubber.py
---- Mailman/Handlers/Scrubber.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/Handlers/Scrubber.py	2008-07-01 20:48:10 +0200
-@@ -385,6 +385,8 @@
+--- Mailman/Handlers/Scrubber.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/Handlers/Scrubber.py	2009-03-27 11:55:18 +0100
+@@ -388,6 +388,8 @@
                      t = unicode(t, 'ascii', 'replace')
                  try:
                      # Should use HTML-Escape, or try generalizing to UTF-8
@@ -81,8 +81,8 @@ Index: Mailman/Handlers/Scrubber.py
                  except (UnicodeError, LookupError, ValueError,
                          AssertionError):
 Index: Mailman/Queue/OutgoingRunner.py
---- Mailman/Queue/OutgoingRunner.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/Queue/OutgoingRunner.py	2008-07-01 20:48:10 +0200
+--- Mailman/Queue/OutgoingRunner.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/Queue/OutgoingRunner.py	2009-03-27 11:55:18 +0100
 @@ -89,6 +89,7 @@
                  syslog('error', 'Cannot connect to SMTP server %s on port %s',
                         mm_cfg.SMTPHOST, port)
@@ -92,8 +92,8 @@ Index: Mailman/Queue/OutgoingRunner.py
          except Errors.SomeRecipientsFailed, e:
              # Handle local rejects of probe messages differently.
 Index: Mailman/htmlformat.py
---- Mailman/htmlformat.py.orig	2008-06-30 18:29:46 +0200
-+++ Mailman/htmlformat.py	2008-07-01 20:48:10 +0200
+--- Mailman/htmlformat.py.orig	2009-02-23 22:23:35 +0100
++++ Mailman/htmlformat.py	2009-03-27 11:55:18 +0100
 @@ -300,7 +300,8 @@
          charset = 'us-ascii'
          if self.language:
@@ -105,8 +105,8 @@ Index: Mailman/htmlformat.py
              kws.setdefault('bgcolor', self.bgcolor)
              tab = ' ' * indent
 Index: bin/check_perms
---- bin/check_perms.orig	2008-06-30 18:29:46 +0200
-+++ bin/check_perms	2008-07-01 20:48:10 +0200
+--- bin/check_perms.orig	2009-02-23 22:23:35 +0100
++++ bin/check_perms	2009-03-27 11:55:18 +0100
 @@ -82,7 +82,7 @@
      return os.stat(path)[ST_MODE]
  
@@ -117,8 +117,8 @@ Index: bin/check_perms
  
  seen = {}
 Index: bin/config_list
---- bin/config_list.orig	2008-06-30 18:29:46 +0200
-+++ bin/config_list	2008-07-01 20:48:10 +0200
+--- bin/config_list.orig	2009-02-23 22:23:35 +0100
++++ bin/config_list	2009-03-27 11:55:18 +0100
 @@ -307,6 +307,11 @@
                                      in mm_cfg.OPTINFO.items()
                                      if validval & bitval]
@@ -132,8 +132,8 @@ Index: bin/config_list
      finally:
          if savelist and not checkonly:
 Index: bin/mailmanctl
---- bin/mailmanctl.orig	2008-06-30 18:29:46 +0200
-+++ bin/mailmanctl	2008-07-01 20:48:10 +0200
+--- bin/mailmanctl.orig	2009-02-23 22:23:35 +0100
++++ bin/mailmanctl	2009-03-27 11:55:18 +0100
 @@ -417,6 +417,13 @@
          # won't be opening any terminal devices, don't do the ultra-paranoid
          # suggestion of doing a second fork after the setsid() call.
@@ -149,9 +149,9 @@ Index: bin/mailmanctl
          os.chdir(mm_cfg.PREFIX)
          # Set our file mode creation umask
 Index: bin/newlist
---- bin/newlist.orig	2008-06-30 18:29:46 +0200
-+++ bin/newlist	2008-07-01 20:48:10 +0200
-@@ -87,6 +87,9 @@
+--- bin/newlist.orig	2009-02-23 22:23:35 +0100
++++ bin/newlist	2009-03-27 11:58:07 +0100
+@@ -88,12 +88,16 @@
  defined in your Defaults.py file or overridden by settings in mm_cfg.py).
  
  Note that listnames are forced to lowercase.
@@ -161,10 +161,9 @@ Index: bin/newlist
  """
  
  import sys
-@@ -94,6 +97,7 @@
+ import os
  import getpass
  import getopt
- import sha
 +import grp
  
  import paths
@@ -189,9 +188,9 @@ Index: bin/newlist
              usage(1, _('List already exists: %(listname)s'))
  
 Index: bin/update
---- bin/update.orig	2008-06-30 18:29:46 +0200
-+++ bin/update	2008-07-01 20:48:10 +0200
-@@ -552,9 +552,11 @@
+--- bin/update.orig	2009-02-23 22:23:35 +0100
++++ bin/update	2009-03-27 11:55:18 +0100
+@@ -551,9 +551,11 @@
      file20 = os.path.join(mm_cfg.DATA_DIR, 'pending_subscriptions.db')
      file214 = os.path.join(mm_cfg.DATA_DIR, 'pending.pck')
      db = None
@@ -203,7 +202,7 @@ Index: bin/update
      except IOError, e:
          if e.errno <> errno.ENOENT: raise
      else:
-@@ -566,6 +568,7 @@
+@@ -565,6 +567,7 @@
          # Try to load the Mailman 2.1.x where x < 5, file
          try:
              fp = open(file214)
@@ -211,7 +210,7 @@ Index: bin/update
          except IOError, e:
              if e.errno <> errno.ENOENT: raise
          else:
-@@ -599,8 +602,12 @@
+@@ -598,8 +601,12 @@
              # data[0] is the address being unsubscribed
              addrops_by_address.setdefault(data[0], []).append((key, val))
          elif op == Pending.SUBSCRIPTION:
@@ -227,9 +226,9 @@ Index: bin/update
          elif op == Pending.RE_ENABLE:
              # data[0] is the mailing list's internal name
 Index: scripts/driver
---- scripts/driver.orig	2008-06-30 18:29:46 +0200
-+++ scripts/driver	2008-07-01 20:48:10 +0200
-@@ -95,6 +95,15 @@
+--- scripts/driver.orig	2009-02-23 22:23:35 +0100
++++ scripts/driver	2009-03-27 11:55:18 +0100
+@@ -98,6 +98,15 @@
          module = getattr(pkg, scriptname)
          main = getattr(module, 'main')
          try:
