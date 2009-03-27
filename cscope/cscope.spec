@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      BSD
-Version:      15.6
-Release:      20080101
+Version:      15.7
+Release:      20090327
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.bz2
 Patch0:       cscope.patch
 
 #   build information
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog cscope = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/cscope/
-        regex     = cscope-(__VER__)\.tar\.gz
+        regex     = cscope-(__VER__)\.tar\.bz2
     }
 
 %prep
