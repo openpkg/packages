@@ -34,9 +34,9 @@ Index: base/utils.c
  			buffer[sizeof(buffer)-1]='\x0';
  
  			/* write the error back to the parent process */
-Index: nagios-plugins-1.4.12/configure
---- nagios-plugins-1.4.12/configure.orig	2008-05-28 00:05:10 +0200
-+++ nagios-plugins-1.4.12/configure	2008-05-28 08:27:03 +0200
+Index: nagios-plugins-1.4.13/configure
+--- nagios-plugins-1.4.13/configure.orig	2008-05-28 00:05:10 +0200
++++ nagios-plugins-1.4.13/configure	2008-05-28 08:27:03 +0200
 @@ -22427,8 +22427,8 @@
  fi
  
