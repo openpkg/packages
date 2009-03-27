@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 5.5
-%define       V_minor 0.13
+%define       V_minor 0.14
 
 #   package information
 Name:         lpsolve
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080804
+Release:      20090327
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lpsolve/lp_solve_%{version}_source.tar.gz
@@ -78,9 +78,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/lpsolve \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -s -m 755 \
-        lp_solve/lp_solve $RPM_BUILD_ROOT%{l_prefix}/bin/lpsolve
+        lp_solve/bin/*/lp_solve $RPM_BUILD_ROOT%{l_prefix}/bin/lpsolve
     %{l_shtool} install -c -m 644 \
-        lpsolve55/liblpsolve55.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblpsolve.a
+        lpsolve55/bin/*/liblpsolve55.a $RPM_BUILD_ROOT%{l_prefix}/lib/liblpsolve.a
     %{l_shtool} install -c -m 644 \
         lp*.h $RPM_BUILD_ROOT%{l_prefix}/include/lpsolve/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}

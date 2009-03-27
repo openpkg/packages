@@ -1,9 +1,9 @@
 Index: lp_solve/ccc
---- lp_solve/ccc.orig	2005-11-14 21:01:26 +0100
-+++ lp_solve/ccc	2006-06-13 20:37:05 +0200
-@@ -3,15 +3,9 @@
- 
- math=-lm
+--- lp_solve/ccc.orig	2009-01-25 18:39:03 +0100
++++ lp_solve/ccc	2009-03-27 11:52:12 +0100
+@@ -28,14 +28,8 @@
+ fi
+ rm /tmp/isnan.c /tmp/isnan >/dev/null 2>&1
  
 -opts='-O3'
 +opts='-O2'
@@ -17,14 +17,13 @@ Index: lp_solve/ccc
 -fi
 +def='-DINTEGERTIME'
  
- 
- $c -I.. -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd -I../shared $opts $def -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src -o lp_solve $math $dl
+ $c -I.. -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd -I../shared $opts $def $NOISNAN -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src -o bin/$PLATFORM/lp_solve $math $dl
 Index: lpsolve55/ccc
---- lpsolve55/ccc.orig	2005-06-11 21:27:18 +0200
-+++ lpsolve55/ccc	2006-06-13 20:38:12 +0200
-@@ -1,18 +1,11 @@
- src='../lp_MDO.c ../shared/commonlib.c ../shared/mmio.c ../shared/myblas.c ../ini.c ../fortify.c ../colamd/colamd.c ../lp_rlp.c ../lp_crash.c ../bfp/bfp_LUSOL/lp_LUSOL.c ../bfp/bfp_LUSOL/LUSOL/lusol.c ../lp_Hash.c ../lp_lib.c ../lp_wlp.c ../lp_matrix.c ../lp_mipbb.c ../lp_MPS.c ../lp_params.c ../lp_presolve.c ../lp_price.c ../lp_pricePSE.c ../lp_report.c ../lp_scale.c ../lp_simplex.c ../lp_SOS.c ../lp_utils.c ../yacc_read.c'
- c=cc
+--- lpsolve55/ccc.orig	2009-01-25 18:39:34 +0100
++++ lpsolve55/ccc	2009-03-27 11:54:24 +0100
+@@ -26,18 +26,11 @@
+ fi
+ rm /tmp/isnan.c /tmp/isnan >/dev/null 2>&1
  
 -def=
 +def='-DINTEGERTIME'
@@ -39,8 +38,8 @@ Index: lpsolve55/ccc
 -opts='-O3'
 +opts='-O2'
  
--$c -s -c -I.. -I../shared -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd $opts $def -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src
-+$c -c -I.. -I../shared -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd $opts $def -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src
- ar rv liblpsolve55.a `echo $src|sed s/[.]c/.o/g|sed 's/[^ ]*\///g'`
- ranlib liblpsolve55.a
+-$c -s -c -I.. -I../shared -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd $opts $def $NOISNAN -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src
++$c -c -I.. -I../shared -I../bfp -I../bfp/bfp_LUSOL -I../bfp/bfp_LUSOL/LUSOL -I../colamd $opts $def $NOISNAN -DYY_NEVER_INTERACTIVE -DPARSER_LP -DINVERSE_ACTIVE=INVERSE_LUSOL -DRoleIsExternalInvEngine $src
+ ar rv bin/$PLATFORM/liblpsolve55.a `echo $src|sed s/[.]c/.o/g|sed 's/[^ ]*\///g'`
+ ranlib bin/$PLATFORM/liblpsolve55.a
  
