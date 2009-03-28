@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2
-%define       V_minor 2
+%define       V_minor 4
 
 #   package information
 Name:         mono
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090115
+Release:      20090328
 
 #   list of sources
 Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
