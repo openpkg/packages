@@ -32,7 +32,7 @@
 #   package information
 Name:         git
 Summary:      Distributed Version Control System
-URL:          http://git.or.cz/
+URL:          http://git-scm.com/
 Vendor:       Linus Torvalds, Junio C Hamano
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20090316
+Release:      20090328
 
 #   package options
 %option       with_cogito  no
