@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Open Source
-Version:      3.6.3
-Release:      20080613
+Version:      4.0.1
+Release:      20090328
 
 #   package options
 %option       with_cxx  yes
@@ -79,6 +79,7 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
 %if "%{with_cxx}" == "yes"
         --enable-cxx \
 %else
@@ -92,6 +93,8 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
