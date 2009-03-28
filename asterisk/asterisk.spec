@@ -25,10 +25,10 @@
 %define       V_opkg                     1.6.0.6
 %define       V_asterisk                 1.6.0.6
 %define       V_asterisk_addons          1.6.0.1
-%define       V_asterisk_sounds_core_en  1.4.14
+%define       V_asterisk_sounds_core_en  1.4.15
 %define       V_asterisk_sounds_core_de  current
-%define       V_asterisk_sounds_extra_en 1.4.8
-%define       V_chan_capi                1_6_1
+%define       V_asterisk_sounds_extra_en 1.4.9
+%define       V_chan_capi                1.1.2
 
 #   package information
 Name:         asterisk
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090223
+Release:      20090328
 
 #   package options
 %option       with_dahdi   no
@@ -64,7 +64,7 @@ Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-
 Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core_en}.tar.gz
 Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra_en}.tar.gz
 Source4:      http://www.amooma.de/asterisk/sprachbausteine/asterisk-core-sounds-de-gsm-%{V_asterisk_sounds_core_de}.tar.gz
-Source5:      http://www.turbocat.net/~hselasky/capi4pbx/releases/chan_capi_%{V_chan_capi}.tar.bz2
+Source5:      ftp://ftp.chan-capi.org/chan-capi/chan_capi-%{V_chan_capi}.tar.gz
 Source6:      asterisk.txt
 Source7:      rc.asterisk
 Patch0:       asterisk.patch
@@ -159,8 +159,8 @@ AutoReqProv:  no
     }
     prog asterisk:chan_capi = {
         version   = %{V_chan_capi}
-        url       = http://www.turbocat.net/~hselasky/capi4pbx/releases/
-        regex     = chan_capi_(__VER__)\.tar\.bz2
+        url       = ftp://ftp.chan-capi.org/chan-capi/
+        regex     = chan_capi-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -196,16 +196,6 @@ AutoReqProv:  no
             dahdi_prefix=/usr/local
             ;;
         * ) echo "option \"with_dahdi\" supported under Linux and FreeBSD only" 1>&2; exit 1 ;;
-    esac
-%endif
-%if "%{with_capi}" == "yes"
-    case "%{l_platform -t}" in
-        *-freebsd* | *-netbsd* )
-            if [ ! -f /usr/include/i4b/include/capi20.h ]; then
-                echo "option \"with_chan_capi\" requires I4B 1.6 or newer installed" 1>&2; exit 1
-            fi
-            ;;
-        * ) echo "option \"with_capi\" supported under FreeBSD and NetBSD only" 1>&2; exit 1 ;;
     esac
 %endif
 
@@ -371,9 +361,12 @@ AutoReqProv:  no
           CC="%{l_cc} %{l_cflags -O} -I. %{l_cppflags ncurses tiff .}"
     ) || exit $?
 %if "%{with_capi}" == "yes"
-    ( cd chan_capi_*
+    ( cd chan_capi-*
+      ln -s ../include/asterisk .
+      ln -s ../include/asterisk.h .
       %{l_make} %{l_mflags} \
-          INSTALL_PREFIX=%{l_prefix}
+          INSTALL_PREFIX=%{l_prefix} \
+          ASTERISK_HEADER_DIR="`pwd`"
     ) || exit $?
 %endif
 
@@ -391,10 +384,11 @@ AutoReqProv:  no
           INSTALL_PREFIX=%{l_prefix}
     ) || exit $?
 %if "%{with_capi}" == "yes"
-    ( cd chan_capi_*
+    ( cd chan_capi-*
       %{l_make} %{l_mflags} install \
           INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} \
-          INSTALL="%{l_shtool} install -c"
+          INSTALL="%{l_shtool} install -c" \
+          MODULES_DIR='$(INSTALL_PREFIX)/lib/asterisk/modules'
     ) || exit $?
 %endif
 
