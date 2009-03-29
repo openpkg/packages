@@ -24,7 +24,7 @@
 #   package information
 Name:         transcode
 Summary:      Video Stream Transcoding
-URL:          http://www.transcode.org/
+URL:          http://tcforge.berlios.de/
 Vendor:       Thomas Oestreich et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
