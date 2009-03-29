@@ -36,6 +36,7 @@ Release:      20090329
 
 #   list of sources
 Source0:      http://www.dtek.chalmers.se/groups/dvd/dist/libdvdread-%{version}.tar.gz
+Source1:      libdvdread.pc
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,6 +79,11 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        -e 's;@l_version@;%{version};g' \
+        %{SOURCE libdvdread.pc} $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
