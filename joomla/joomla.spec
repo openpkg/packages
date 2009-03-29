@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist   1.5.9
-%define       V_opkg   1.5.9
-%define       V_subdir 3/4/9/34965
+%define       V_dist   1.5.10
+%define       V_opkg   1.5.10
+%define       V_subdir 3/7/9/37908
 
 #   package information
 Name:         joomla
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20090112
+Release:      20090329
 
 #   list of sources
-Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.tar.gz
+Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.zip
 Source1:      joomla-setup.sh
 Source2:      joomla-apache.conf
 Source3:      rc.joomla
@@ -48,7 +48,7 @@ Source3:      rc.joomla
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache
 PreReq:       apache-php
@@ -80,7 +80,8 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
+    %setup -q -T -c
+    unzip -q -x %{SOURCE0}
 
 %build
 
