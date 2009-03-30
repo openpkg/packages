@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      OSL
-Version:      0.24
-Release:      20090307
+Version:      0.25
+Release:      20090330
 
 #   list of sources
 Source0:      http://blitiri.com.ar/p/libjio/files/%{version}/libjio-%{version}.tar.gz
+Patch0:       libjio.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,12 +67,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -std=c99" \
-        libjio.a libjio.pc jiofsck
+    ( cd libjio
+      %{l_make} %{l_mflags} \
+          CC="%{l_cc}" \
+          CFLAGS="%{l_cflags -O} -std=c99" \
+          libjio.a libjio.pc jiofsck
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -80,17 +84,19 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_shtool} install -c -s -m 755 \
-        jiofsck $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat3
+    ( cd libjio
+      %{l_shtool} install -c -s -m 755 \
+          jiofsck $RPM_BUILD_ROOT%{l_prefix}/bin/
+      %{l_shtool} install -c -m 644 \
+          libjio.h $RPM_BUILD_ROOT%{l_prefix}/include/
+      %{l_shtool} install -c -m 644 \
+          libjio.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+      %{l_shtool} install -c -m 644 \
+          libjio.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+    ) || exit $?
     %{l_shtool} install -c -m 644 \
-        libjio.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libjio.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        libjio.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
-    %{l_shtool} install -c -m 644 \
-        doc/libjio.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+        doc/libjio.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat3/libjio.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
