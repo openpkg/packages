@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      7.1
-Release:      20090223
+Version:      7.2
+Release:      20090401
 
 #   package options
 %option       with_legacy  no
@@ -70,7 +70,7 @@ AutoReqProv:  no
     unexpand, uniq, unlink, uptime, users, vdir, wc, who, whoami, yes.
 
 %track
-    prog coreutils:release = {
+    prog coreutils = {
         version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/coreutils/
         regex     = coreutils-(__VER__)\.tar\.(gz|bz2)
