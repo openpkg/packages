@@ -1,7 +1,43 @@
+Index: configure
+--- configure.orig	2009-03-26 13:10:59 +0100
++++ configure	2009-03-31 21:00:49 +0200
+@@ -4240,13 +4240,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
+Index: libcharset/configure
+--- libcharset/configure.orig	2009-03-26 13:11:20 +0100
++++ libcharset/configure	2009-03-31 21:01:20 +0200
+@@ -3199,13 +3199,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
 Index: src/Makefile.in
---- src/Makefile.in.orig	2007-05-28 00:15:52 +0200
-+++ src/Makefile.in	2007-11-12 08:42:45 +0100
-@@ -102,11 +102,7 @@
+--- src/Makefile.in.orig	2009-01-17 10:00:59 +0100
++++ src/Makefile.in	2009-03-31 20:45:48 +0200
+@@ -111,11 +111,7 @@
  # ../lib/libiconv.la entirely.
  install : all force
  	if [ ! -d $(DESTDIR)$(bindir) ] ; then $(mkinstalldirs) $(DESTDIR)$(bindir) ; fi
@@ -12,5 +48,5 @@ Index: src/Makefile.in
 -	$(INSTALL_PROGRAM_ENV) $(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) iconv $(DESTDIR)$(bindir)/iconv
 +	$(INSTALL_PROGRAM_ENV) $(LIBTOOL_INSTALL) $(INSTALL_PROGRAM) iconv_no_i18n $(DESTDIR)$(bindir)/iconv
  
- installdirs : force
- 	if [ ! -d $(DESTDIR)$(bindir) ] ; then $(mkinstalldirs) $(DESTDIR)$(bindir) ; fi
+ install-strip : force
+ 	case '$(INSTALL_PROGRAM)' in \
