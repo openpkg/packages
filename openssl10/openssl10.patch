@@ -1,0 +1,34 @@
+Index: Configure
+--- Configure.orig	2009-02-19 10:43:18 +0100
++++ Configure	2009-04-01 20:27:46 +0200
+@@ -428,8 +428,8 @@
+ 
+ #### IBM's AIX.
+ "aix3-cc",  "cc:-O -DB_ENDIAN -qmaxmem=16384::(unknown):AIX::BN_LLONG RC4_CHAR:::",
+-"aix-gcc",  "gcc:-O -DB_ENDIAN::-pthread:AIX::BN_LLONG RC4_CHAR:${ppc32_asm}:aix32:dlfcn:aix-shared::-shared -Wl,-G:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X32",
+-"aix64-gcc","gcc:-maix64 -O -DB_ENDIAN::-pthread:AIX::SIXTY_FOUR_BIT_LONG RC4_CHAR:${ppc64_asm}:aix64:dlfcn:aix-shared::-maix64 -shared -Wl,-G:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X64",
++"aix-gcc",  "gcc:-O -DB_ENDIAN::-pthread:AIX::BN_LLONG RC4_CHAR:${ppc32_asm}:aix32:dlfcn:aix-shared::-shared -Wl,-G:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::",
++"aix64-gcc","gcc:-maix64 -O -DB_ENDIAN::-pthread:AIX::SIXTY_FOUR_BIT_LONG RC4_CHAR:${ppc64_asm}:aix64:dlfcn:aix-shared::-maix64 -shared -Wl,-G:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::",
+ # Below targets assume AIX 5. Idea is to effectively disregard $OBJECT_MODE
+ # at build time. $OBJECT_MODE is respected at ./config stage!
+ "aix-cc",   "cc:-q32 -O -DB_ENDIAN -qmaxmem=16384 -qro -qroconst::-qthreaded:AIX::BN_LLONG RC4_CHAR:${ppc32_asm}:aix32:dlfcn:aix-shared::-q32 -G:.so.\$(SHLIB_MAJOR).\$(SHLIB_MINOR)::-X 32",
+Index: config
+--- config.orig	2009-01-18 13:06:37 +0100
++++ config	2009-04-01 20:27:00 +0200
+@@ -483,6 +483,7 @@
+ 
+ if [ "${SYSTEM}" = "AIX" ]; then	# favor vendor cc over gcc
+     (cc) 2>&1 | grep -iv "not found" > /dev/null && CC=cc
++    (gcc) 2>&1 | grep -iv "not found" > /dev/null && CC=gcc
+ fi
+ 
+ CCVER=${CCVER:-0}
+@@ -678,7 +679,7 @@
+   sun4*-*-solaris2)	OUT="solaris-sparcv7-$CC" ;;
+   *86*-*-solaris2)
+ 	ISA64=`(isalist) 2>/dev/null | grep amd64`
+-	if [ "$ISA64" != "" ]; then
++	if [ "$ISA64" != "" -a "$CC" = "gcc" -a "$GCC_ARCH" = "-m64" ]; then
+ 	    OUT="solaris64-x86_64-$CC"
+ 	else
+ 	    OUT="solaris-x86-$CC"
