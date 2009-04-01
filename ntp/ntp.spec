@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20090108
+Release:      20090401
 
 #   package options
 %option       with_fsl     yes
@@ -46,7 +46,7 @@ Release:      20090108
 %option       with_local   yes
 
 #   list of sources
-Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp%{V_major}/ntp-%{V_major}.%{V_minor}/ntp-%{version}.tar.gz
+Source0:      http://www.eecis.udel.edu/~ntp/ntp_spool/ntp%{V_major}/ntp-%{version}.tar.gz
 Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
@@ -85,7 +85,7 @@ AutoReqProv:  no
 %track
     prog ntp = {
         version   = %{version}
-        url       = http://support.ntp.org/bin/view/Main/SoftwareDownloads
+        url       = http://www.ntp.org/downloads.html
         regex     = ntp-(\d+\.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
