@@ -36,7 +36,7 @@
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.2
-%define       V_module_biblio              6.x-1.1
+%define       V_module_biblio              6.x-1.2
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_cck                 6.x-2.2
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090331
+Release:      20090403
 
 #   package options
 %option       with_mysql   yes
