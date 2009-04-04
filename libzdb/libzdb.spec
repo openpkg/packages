@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
-Version:      2.4
-Release:      20090216
+Version:      2.5
+Release:      20090404
 
 #   package options
 %option       with_mysql          no
@@ -109,6 +109,7 @@ AutoReqProv:  no
         --without-postgresql \
 %endif
         --disable-shared
+    %{l_make} %{l_mflags} clean || true
     %{l_make} %{l_mflags -O}
 
 %install
