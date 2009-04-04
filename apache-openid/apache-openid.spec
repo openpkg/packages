@@ -31,18 +31,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      0.4
-Release:      20090223
+Version:      20090404
+Release:      20090404
 
 #   list of sources
-Source0:      http://butterfat.net/releases/mod_auth_openid/mod_auth_openid-%{version}.tar.gz
+Source0:      ftp://ftp.openpkg.org/sources/CPY/apache-openid/mod_auth_openid-%{version}.tar.gz
 Source1:      apache-openid.conf
 Patch0:       apache-openid.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, autoconf, libtool, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823, apache
 BuildPreReq:  libopkele, sqlite, pcre, curl, tidy
 PreReq:       libopkele, sqlite, pcre, curl, tidy
@@ -60,10 +60,11 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n mod_auth_openid-%{version}
+    %setup -q -n mod_auth_openid
     %patch -p0
 
 %build
+    ./autogen.sh >/dev/null 2>&1
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
