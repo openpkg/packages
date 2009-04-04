@@ -1,6 +1,6 @@
-Index: SVN-Notify-2.78/lib/SVN/Notify.pm
---- SVN-Notify-2.78/lib/SVN/Notify.pm.orig	2008-09-24 06:41:21 +0200
-+++ SVN-Notify-2.78/lib/SVN/Notify.pm	2008-09-24 20:43:29 +0200
+Index: SVN-Notify-2.79/lib/SVN/Notify.pm
+--- SVN-Notify-2.79/lib/SVN/Notify.pm.orig	2008-09-24 06:41:21 +0200
++++ SVN-Notify-2.79/lib/SVN/Notify.pm	2008-09-24 20:43:29 +0200
 @@ -1011,7 +1011,7 @@
    my $exe = SVN::Notify->find_exe($exe_name);
  
@@ -19,9 +19,9 @@ Index: SVN-Notify-2.78/lib/SVN/Notify.pm
          'C:\\program files\\subversion\\bin',
          $Config::Config{installbin},
          $Config::Config{installscript},
-Index: SVN-Notify-2.78/lib/SVN/Notify/HTML.pm
---- SVN-Notify-2.78/lib/SVN/Notify/HTML.pm.orig	2008-09-24 06:41:21 +0200
-+++ SVN-Notify-2.78/lib/SVN/Notify/HTML.pm	2008-11-20 18:39:02 +0100
+Index: SVN-Notify-2.79/lib/SVN/Notify/HTML.pm
+--- SVN-Notify-2.79/lib/SVN/Notify/HTML.pm.orig	2008-09-24 06:41:21 +0200
++++ SVN-Notify-2.79/lib/SVN/Notify/HTML.pm	2008-11-20 18:39:02 +0100
 @@ -586,7 +586,7 @@
  
  sub _css {
