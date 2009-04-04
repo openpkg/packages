@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
 Version:      2.0.1
-Release:      20081123
+Release:      20090404
 
 #   list of sources
 Source0:      http://kin.klever.net/dist/libopkele-%{version}.tar.bz2
+Patch0:       libopkele.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
