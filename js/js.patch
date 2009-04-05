@@ -1,6 +1,6 @@
-Index: JavaScript-1.11/Makefile.PL
---- JavaScript-1.11/Makefile.PL.orig	2008-08-11 20:46:58 +0200
-+++ JavaScript-1.11/Makefile.PL	2008-10-18 20:18:19 +0200
+Index: JavaScript-1.12/Makefile.PL
+--- JavaScript-1.12/Makefile.PL.orig	2008-08-11 20:46:58 +0200
++++ JavaScript-1.12/Makefile.PL	2008-10-18 20:18:19 +0200
 @@ -93,7 +93,7 @@
  if (exists $ENV{JS_LIB}) {
      @libs = get_paths($ENV{JS_LIB});
@@ -58,6 +58,19 @@ Index: JavaScript-1.11/Makefile.PL
  
      # Dispose temp stuff
      unlink($exe);
+Index: JavaScript-1.12/PJS_Context.c
+--- JavaScript-1.12/PJS_Context.c.orig	2009-02-13 14:49:21 +0100
++++ JavaScript-1.12/PJS_Context.c	2009-04-05 10:37:07 +0200
+@@ -96,7 +96,9 @@
+         croak("Failed to create JSContext");
+     }
+ 
++#ifdef JSOPTION_DONT_REPORT_UNCAUGHT
+     JS_SetOptions(pcx->cx, JSOPTION_DONT_REPORT_UNCAUGHT);
++#endif
+ 
+     obj = JS_NewObject(pcx->cx, &global_class, NULL, NULL);
+     if (JS_InitStandardClasses(pcx->cx, obj) == JS_FALSE) {
 Index: JavaScript-SpiderMonkey-0.19/Makefile.PL
 --- JavaScript-SpiderMonkey-0.19/Makefile.PL.orig	2007-06-08 21:03:08 +0200
 +++ JavaScript-SpiderMonkey-0.19/Makefile.PL	2008-10-18 20:18:19 +0200
