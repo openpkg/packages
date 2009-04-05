@@ -55,7 +55,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
-%define       V_module_dashplayer          6.x-1.4
+%define       V_module_dashplayer          6.x-1.5
 %define       V_module_devel               6.x-1.15
 %define       V_module_dhtml_menu          6.x-3.4
 %define       V_module_diff                6.x-2.0
@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              1.0
-%define       V_aux_dashplayer             129
+%define       V_aux_dashplayer             130
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090403
+Release:      20090405
 
 #   package options
 %option       with_mysql   yes
