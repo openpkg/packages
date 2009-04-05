@@ -34,7 +34,7 @@
 %define       V_dbd_anydata     0.09
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
-%define       V_dbd_sqlite      1.14
+%define       V_dbd_sqlite      1.19_09
 %define       V_dbd_mysql       4.010
 %define       V_dbd_pgsql       2.12.0
 %define       V_dbd_oracle      1.22
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090404
+Release:      20090405
 
 #   package options
 %option       with_sqlite       yes
@@ -114,7 +114,7 @@ Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Mock-%{V_dbd_mock}.t
 Source8:      http://www.cpan.org/modules/by-module/DBD/DBD-AnyData-%{V_dbd_anydata}.tar.gz
 Source9:      http://www.cpan.org/modules/by-module/DBD/DBD-CSV-%{V_dbd_csv}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/DBD/DBD-Sprite-%{V_dbd_sprite}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/DBD/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
+Source11:     http://www.cpan.org/authors/id/A/AD/ADAMK/DBD-SQLite-%{V_dbd_sqlite}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/DBD/DBD-mysql-%{V_dbd_mysql}.tar.gz
 Source13:     http://www.cpan.org/modules/by-module/DBD/DBD-Pg-%{V_dbd_pgsql}.tar.gz
 Source14:     http://www.cpan.org/modules/by-module/DBD/DBD-Oracle-%{V_dbd_oracle}.tar.gz
@@ -264,7 +264,7 @@ AutoReqProv:  no
     }
     prog perl-dbi:DBD-SQLite = {
         version   = %{V_dbd_sqlite}
-        url       = http://www.cpan.org/modules/by-module/DBD/
+        url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = DBD-SQLite-(__VER__)\.tar\.gz
     }
     prog perl-dbi:DBD-PgLite = {
@@ -341,6 +341,8 @@ AutoReqProv:  no
       #   perform regular build and install
       %{l_prefix}/bin/perl-openpkg configure build install
     ) || exit $?
+
+    #   build DBD::PgLite
     %{l_prefix}/bin/perl-openpkg -d DBD-PgLite-%{V_dbd_pglite} configure build install
 %endif
 

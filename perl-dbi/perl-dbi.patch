@@ -1,14 +1,15 @@
-Index: DBD-SQLite-1.14/Makefile.PL
---- DBD-SQLite-1.14/Makefile.PL.orig	2007-08-28 21:57:09 +0200
-+++ DBD-SQLite-1.14/Makefile.PL	2009-02-10 08:56:57 +0100
-@@ -10,34 +10,6 @@
+Index: DBD-SQLite-1.19_09/Makefile.PL
+--- DBD-SQLite-1.19_09/Makefile.PL.orig	2009-04-05 05:09:55 +0200
++++ DBD-SQLite-1.19_09/Makefile.PL	2009-04-05 09:11:40 +0200
+@@ -16,36 +16,6 @@
+ 	return @_;
  }
- use Config;
- use strict;
+ 
+-# Are we upgrading from a critically out of date version?
 -eval {
--    require DBD::SQLite;
--    if ($DBD::SQLite::VERSION < 1.0) {
--        print <<EOT;
+-	require DBD::SQLite;
+-	if ( $DBD::SQLite::VERSION < 1.0 ) {
+-		print <<EOT;
 -
 -**** WARNING **** WARNING **** WARNING **** WARNING **** WARNING ****
 -
@@ -27,55 +28,69 @@ Index: DBD-SQLite-1.14/Makefile.PL
 -corruption.
 -
 -EOT
--        if (prompt("Continue?", "N") !~ /^y/i) {
--            print "Exiting\n";
--            exit -1;
--        }
--    }
+-		if ( prompt("Continue?", "N") !~ /^y/i ) {
+-			print "Exiting\n";
+-			exit(-1);
+-		}
+-	}
 -};
- 
+-
  # 2005/6/19, by rjray@blackperl.com
  #
-@@ -111,18 +83,19 @@
+ # Determine if we are going to use the provided SQLite code, or an already-
+@@ -143,24 +113,20 @@
+ # Prepare Compiler Options
  
- my $nlid = $DBI::VERSION > 1.42 ? '' : '-Dno_last_insert_id';
- 
--my $libs = '';
--$libs .= "-L$sqlite_lib " if ($sqlite_lib); 
--$libs .= "-lsqlite3 " unless ($force_local);
-+my $inc  = `@l_prefix@/bin/pkg-config sqlite3 --cflags-only-I`;
-+$inc     =~ s/\r?\n$//s;
+ my @CC_LIBS = ();
+-if ( $sqlite_lib ) {
+-	push @CC_LIBS, "-L$sqlite_lib";
+-}
+-unless ( $force_local ) {
+-	push @CC_LIBS, '-lsqlite3';
+-}
 +my $libs = `@l_prefix@/bin/pkg-config sqlite3 --libs`;
-+$libs    =~ s/\r?\n$//s;
++$libs =~ s/\r?\n$//s;
++push @CC_LIBS, $libs;
  
- WriteMakefile(
-     'NAME'          => 'DBD::SQLite',
-     'VERSION_FROM'  => 'lib/DBD/SQLite.pm', # finds $VERSION
-     'PREREQ_PM'     => {DBI => 1.21}, # e.g., Module::Name => 1.1
-     'OBJECT'        => ($force_local) ? '$(O_FILES)' : 'SQLite.o dbdimp.o',
--    'INC'           => '-I. -I$(DBI_INSTARCH_DIR)' .
-+    'INC'           => $inc . ' -I. -I$(DBI_INSTARCH_DIR)' .
-                        (($sqlite_inc) ? " -I$sqlite_inc" : ''),
--    $libs ? ('LIBS' => $libs) : (),
-+    'LIBS'          => [ $libs ],
-     'OPTIMIZE'      => "-O2",
-     'DEFINE'        => "-DSQLITE_CORE -DSQLITE_ENABLE_FTS2 -DNDEBUG=1 -DSQLITE_PTR_SZ=$Config{ptrsize}" .
-                        ( ($Config{d_usleep} ||
-Index: DBD-SQLite-1.14/dbdimp.h
---- DBD-SQLite-1.14/dbdimp.h.orig	2007-08-23 02:45:08 +0200
-+++ DBD-SQLite-1.14/dbdimp.h	2009-02-10 08:56:57 +0100
-@@ -4,7 +4,7 @@
- #define _DBDIMP_H   1
++my $inc = `@l_prefix@/bin/pkg-config sqlite3 --cflags-only-I`;
++$inc =~ s/\r?\n$//s;
+ my @CC_INC = (
+ 	'-I.',
+-	'-I$(DBI_INSTARCH_DIR)',
++	'-I$(DBI_INSTARCH_DIR)'
+ );
+-if ( $sqlite_inc ) {
+-	push @INC, "-I$sqlite_inc";
+-}
++unshift @INC, $inc;
  
- #include "SQLiteXS.h"
--#include "sqliteInt.h"
-+#include "sqlite3.h"
- 
- /* 30 second timeout by default */
- #define SQL_TIMEOUT 30000
+ my @CC_DEFINE = (
+ 	'-DSQLITE_CORE',
+-	'-DSQLITE_ENABLE_FTS3',
+ 	'-DNDEBUG=1',
+ 	"-DSQLITE_PTR_SZ=$Config{ptrsize}"
+ );
+@@ -192,8 +158,6 @@
+ 	VERSION_FROM     => 'lib/DBD/SQLite.pm',
+ 	PREREQ_PM        => {
+ 		'DBI'              => '1.43',
+-		'Test::More'       => '0.42',
+-		'Test::NoWarnings' => '0.081',
+ 	},
+ 	OPTIONAL( '6.48',
+ 		MIN_PERL_VERSION => '5.006',
+@@ -212,8 +176,6 @@
+ 				'DBI'                 => '1.43',
+ 			},
+ 			build_requires => {
+-				'Test::More'          => '0.42',
+-				'Test::NoWarnings'    => '0.081',
+ 			},
+ 			resources => {
+ 				license     => 'http://dev.perl.org/licenses/',
 Index: DBD-Sybase-1.09/dbdimp.c
 --- DBD-Sybase-1.09/dbdimp.c.orig	2008-08-31 14:08:17 +0200
-+++ DBD-Sybase-1.09/dbdimp.c	2009-02-10 08:56:57 +0100
++++ DBD-Sybase-1.09/dbdimp.c	2009-04-05 09:10:54 +0200
 @@ -774,22 +774,22 @@
  
  #if defined(CS_VERSION_150)
@@ -106,7 +121,7 @@ Index: DBD-Sybase-1.09/dbdimp.c
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-cego/Makefile.PL
 --- DBD-cego/Makefile.PL.orig	2007-06-25 20:38:07 +0200
-+++ DBD-cego/Makefile.PL	2009-02-10 08:56:57 +0100
++++ DBD-cego/Makefile.PL	2009-04-05 09:10:54 +0200
 @@ -43,7 +43,7 @@
      'VERSION_FROM'  => 'Cego.pm',
      'PREREQ_PM'     => {DBI => 1.03},
@@ -118,7 +133,7 @@ Index: DBD-cego/Makefile.PL
  	      . $opt->{'prefix'} . "/lib/libBase.a",
 Index: DBD-mysql-4.010/dbdimp.h
 --- DBD-mysql-4.010/dbdimp.h.orig	2008-04-29 01:36:17 +0200
-+++ DBD-mysql-4.010/dbdimp.h	2009-02-10 08:56:57 +0100
++++ DBD-mysql-4.010/dbdimp.h	2009-04-05 09:10:54 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
