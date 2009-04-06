@@ -1,6 +1,24 @@
+Index: configure
+--- configure.orig	2009-04-05 17:40:30 +0200
++++ configure	2009-04-06 22:25:23 +0200
+@@ -6550,13 +6550,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
 Index: src/unvis.c
---- src/unvis.c.orig	2006-10-22 15:25:36 +0200
-+++ src/unvis.c	2006-10-22 19:51:19 +0200
+--- src/unvis.c.orig	2009-04-05 17:30:28 +0200
++++ src/unvis.c	2009-04-06 22:25:03 +0200
 @@ -45,7 +45,7 @@
  #include <stdio.h>
  #include <vis.h>
@@ -11,9 +29,9 @@ Index: src/unvis.c
  #endif
  
 Index: src/vi.c
---- src/vi.c.orig	2006-10-22 15:25:36 +0200
-+++ src/vi.c	2006-10-22 19:51:55 +0200
-@@ -915,14 +915,14 @@
+--- src/vi.c.orig	2009-04-05 17:30:28 +0200
++++ src/vi.c	2009-04-06 22:25:03 +0200
+@@ -916,14 +916,14 @@
   * NB: posix implies that we should enter insert mode, however
   * this is against historical precedent...
   */

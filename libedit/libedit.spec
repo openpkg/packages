@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_main 3.0
-%define       V_snap 20090111
+%define       V_snap 20090405
 
 #   package information
 Name:         libedit
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      %{V_main}.%{V_snap}
-Release:      20090112
+Release:      20090406
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
@@ -65,9 +65,6 @@ Conflicts:    editline
 %prep
     %setup -q -n libedit-%{V_snap}-%{V_main}
     %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     CC="%{l_cc}" \
