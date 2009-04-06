@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.0.12
-%define       V_dist 1.0-pl12
+%define       V_opkg 1.0.13
+%define       V_dist 1.0-pl13
 
 #   package information
 Name:         gsm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Audio
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20090314
+Release:      20090406
 
 #   list of sources
 Source0:      http://user.cs.tu-berlin.de/~jutta/gsm/gsm-%{V_opkg}.tar.gz
