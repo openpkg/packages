@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.19_09/Makefile.PL
---- DBD-SQLite-1.19_09/Makefile.PL.orig	2009-04-05 05:09:55 +0200
-+++ DBD-SQLite-1.19_09/Makefile.PL	2009-04-05 09:11:40 +0200
+Index: DBD-SQLite-1.19_10/Makefile.PL
+--- DBD-SQLite-1.19_10/Makefile.PL.orig	2009-04-05 21:35:21 +0200
++++ DBD-SQLite-1.19_10/Makefile.PL	2009-04-06 22:28:29 +0200
 @@ -16,36 +16,6 @@
  	return @_;
  }
@@ -56,8 +56,7 @@ Index: DBD-SQLite-1.19_09/Makefile.PL
 +$inc =~ s/\r?\n$//s;
  my @CC_INC = (
  	'-I.',
--	'-I$(DBI_INSTARCH_DIR)',
-+	'-I$(DBI_INSTARCH_DIR)'
+ 	'-I$(DBI_INSTARCH_DIR)',
  );
 -if ( $sqlite_inc ) {
 -	push @INC, "-I$sqlite_inc";
@@ -67,10 +66,10 @@ Index: DBD-SQLite-1.19_09/Makefile.PL
  my @CC_DEFINE = (
  	'-DSQLITE_CORE',
 -	'-DSQLITE_ENABLE_FTS3',
+ 	'-DSQLITE_ENABLE_COLUMN_METADATA',
  	'-DNDEBUG=1',
  	"-DSQLITE_PTR_SZ=$Config{ptrsize}"
- );
-@@ -192,8 +158,6 @@
+@@ -193,8 +159,6 @@
  	VERSION_FROM     => 'lib/DBD/SQLite.pm',
  	PREREQ_PM        => {
  		'DBI'              => '1.43',
@@ -79,8 +78,8 @@ Index: DBD-SQLite-1.19_09/Makefile.PL
  	},
  	OPTIONAL( '6.48',
  		MIN_PERL_VERSION => '5.006',
-@@ -212,8 +176,6 @@
- 				'DBI'                 => '1.43',
+@@ -213,8 +177,6 @@
+ 				'DBI'                 => '1.57',
  			},
  			build_requires => {
 -				'Test::More'          => '0.42',
@@ -90,7 +89,7 @@ Index: DBD-SQLite-1.19_09/Makefile.PL
  				license     => 'http://dev.perl.org/licenses/',
 Index: DBD-Sybase-1.09/dbdimp.c
 --- DBD-Sybase-1.09/dbdimp.c.orig	2008-08-31 14:08:17 +0200
-+++ DBD-Sybase-1.09/dbdimp.c	2009-04-05 09:10:54 +0200
++++ DBD-Sybase-1.09/dbdimp.c	2009-04-06 22:25:14 +0200
 @@ -774,22 +774,22 @@
  
  #if defined(CS_VERSION_150)
@@ -121,7 +120,7 @@ Index: DBD-Sybase-1.09/dbdimp.c
  	if (cs_config(context, CS_SET, CS_MESSAGE_CB,
 Index: DBD-cego/Makefile.PL
 --- DBD-cego/Makefile.PL.orig	2007-06-25 20:38:07 +0200
-+++ DBD-cego/Makefile.PL	2009-04-05 09:10:54 +0200
++++ DBD-cego/Makefile.PL	2009-04-06 22:25:14 +0200
 @@ -43,7 +43,7 @@
      'VERSION_FROM'  => 'Cego.pm',
      'PREREQ_PM'     => {DBI => 1.03},
@@ -133,7 +132,7 @@ Index: DBD-cego/Makefile.PL
  	      . $opt->{'prefix'} . "/lib/libBase.a",
 Index: DBD-mysql-4.010/dbdimp.h
 --- DBD-mysql-4.010/dbdimp.h.orig	2008-04-29 01:36:17 +0200
-+++ DBD-mysql-4.010/dbdimp.h	2009-04-05 09:10:54 +0200
++++ DBD-mysql-4.010/dbdimp.h	2009-04-06 22:25:14 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
