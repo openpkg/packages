@@ -28,7 +28,7 @@
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              20090319
 %define       V_uri_find_simple                       1.01
-%define       V_cgi                                   3.42
+%define       V_cgi                                   3.43
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            0.077
@@ -64,7 +64,7 @@
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
-%define       V_www_curl                              4.05
+%define       V_www_curl                              4.06
 %define       V_www_mechanize                         1.54
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.08
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090331
+Release:      20090407
 
 #   package options
 %option       with_curl  no
