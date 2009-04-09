@@ -103,6 +103,7 @@ AutoReqProv:  no
 %else
         --disable-milter \
 %endif
+        --disable-unrar \
         --disable-shared
 
     #   build package
