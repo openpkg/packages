@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R37b
-Release:      20090407
+Version:      R37c
+Release:      20090409
 
 #   list of sources
 Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.cpio.gz
