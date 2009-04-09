@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      2.19.1
-Release:      20090203
+Release:      20090409
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2

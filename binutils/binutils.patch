@@ -176,3 +176,45 @@ Index: bfd/elf-eh-frame.c
    if (sec_info)
      free (sec_info);
 
+-----------------------------------------------------------------------------
+
+http://sourceware.org/bugzilla/show_bug.cgi?id=9938
+
+Index: bfd/elf32-i386.c
+--- bfd/elf32-i386.c.orig	Mon Jul 28 20:07:05 2008
++++ bfd/elf32-i386.c	Wed Apr  1 12:11:49 2009
+@@ -1007,11 +1007,14 @@
+ 	return FALSE;
+ 
+       h = sym_hashes[r_symndx - symtab_hdr->sh_info];
++      /* Use strncmp to check ___tls_get_addr since ___tls_get_addr
++         may be versioned.  */
+       return (h != NULL
+ 	      && h->root.root.string != NULL
+ 	      && (ELF32_R_TYPE (rel[1].r_info) == R_386_PC32
+ 		  || ELF32_R_TYPE (rel[1].r_info) == R_386_PLT32)
+-	      && (strcmp (h->root.root.string, "___tls_get_addr") == 0));
++              && (strncmp (h->root.root.string, "___tls_get_addr",
++                  15) == 0));
+ 
+     case R_386_TLS_IE:
+       /* Check transition from IE access model:
+Index: bfd/elf64-x86-64.c
+--- bfd/elf64-x86-64.c.orig	Mon Jul 28 20:07:05 2008
++++ bfd/elf64-x86-64.c	Wed Apr  1 12:12:59 2009
+@@ -810,11 +810,14 @@
+ 	return FALSE;
+ 
+       h = sym_hashes[r_symndx - symtab_hdr->sh_info];
++      /* Use strncmp to check __tls_get_addr since __tls_get_addr
++         may be versioned.  */ 
+       return (h != NULL
+ 	      && h->root.root.string != NULL
+ 	      && (ELF64_R_TYPE (rel[1].r_info) == R_X86_64_PC32
+ 		  || ELF64_R_TYPE (rel[1].r_info) == R_X86_64_PLT32)
+-	      && (strcmp (h->root.root.string, "__tls_get_addr") == 0));
++              && (strncmp (h->root.root.string,
++                  "__tls_get_addr", 14) == 0));
+ 
+     case R_X86_64_GOTTPOFF:
+       /* Check transition from IE access model:
