@@ -1,6 +1,6 @@
 Index: configure
 --- configure.orig	2009-02-13 15:25:53 +0100
-+++ configure	2009-03-07 10:18:36 +0100
++++ configure	2009-04-10 10:32:44 +0200
 @@ -21303,7 +21303,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
@@ -37,3 +37,12 @@ Index: configure
  
  else
  
+@@ -23435,7 +23435,7 @@
+         PKGTEST="no"
+     PREFIX_OPENSSL=$OPT_SSL
+     LIB_OPENSSL="$PREFIX_OPENSSL/lib$libsuff"
+-    if  "$PREFIX_OPENSSL" != "/usr"  ; then
++    if test "$PREFIX_OPENSSL" != "/usr"; then
+       LDFLAGS="$LDFLAGS -L$LIB_OPENSSL"
+       CPPFLAGS="$CPPFLAGS -I$PREFIX_OPENSSL/include"
+     fi
