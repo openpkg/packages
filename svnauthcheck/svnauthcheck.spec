@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      1.0.2
-Release:      20090409
+Release:      20090410
 
 #   list of sources
 Source0:      https://svn.id.ethz.ch/files/svnauthcheck-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog svnauthcheck = {
         version   = %{version}
-        url       = https://svn.id.ethz.ch/docs/svnauthcheck.html
+        url       = http://svn.id.ethz.ch/docs/svnauthcheck.html
         regex     = svnauthcheck-(__VER__)\.tar\.gz
     }
 
