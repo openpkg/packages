@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20090404
+Release:      20090410
 
 #   package options
 %option       with_cogito  no
@@ -155,6 +155,7 @@ AutoReqProv:  no
         echo "GITWEB_LOGO        = /openpkg-cgi/gitweb.d/git-logo.png"
         echo "GITWEB_FAVICON     = /openpkg-cgi/gitweb.d/git-favicon.png"
         echo "GITWEB_PROJECTROOT = %{l_prefix}/var/git"
+        echo "NO_TCLTK           = yes"
         echo "prefix             = %{l_prefix}"
       ) >config.mak
       %{l_make} %{l_mflags}
