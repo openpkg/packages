@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_arxtools}.%{V_libarxx}
-Release:      20090409
+Release:      20090410
 
 #   list of sources
 Source0:      http://arx.googlecode.com/files/arxtools-%{V_arxtools}.tar.bz2
@@ -63,12 +63,12 @@ AutoReqProv:  no
     prog arx:arxtools = {
         version   = %{V_arxtools}
         url       = http://code.google.com/p/arx/
-        regex     = arxtools-(__VER__)\.tar\.gz
+        regex     = arxtools-(__VER__)\.tar\.bz2
     }
     prog arx:libarxx = {
         version   = %{V_libarxx}
         url       = http://code.google.com/p/arx/
-        regex     = libarxx-(__VER__)\.tar\.gz
+        regex     = libarxx-(__VER__)\.tar\.bz2
     }
 
 %prep
