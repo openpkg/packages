@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog svntree2files = {
         version   = %{version}
-        url       = https://svn.id.ethz.ch/docs/tree2files.html
+        url       = http://svn.id.ethz.ch/docs/tree2files.html
         regex     = tree2files-(__VER__)\.tar\.gz
     }
 
