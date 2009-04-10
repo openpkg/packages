@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base   1.1.16
-%define       V_dragon 1.3.1
+%define       V_dragon 1.3.2
 
 #   package information
 Name:         dragon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_dragon}
-Release:      20090317
+Release:      20090410
 
 #   list of sources
 Source0:      http://www.lemke-it.com/base-%{V_base}.tar.gz
@@ -109,19 +109,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dragon
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     ( cd dragon
       %{l_make} %{l_mflags} install PREFIX=$RPM_BUILD_ROOT%{l_prefix}
     ) || exit $?
     %{l_shtool} install -c -m 644 \
         dragon/man/dragon.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
-    %{l_shtool} install -c -m 644 \
-        dragon/doc/dragon.pdf $RPM_BUILD_ROOT%{l_prefix}/share/dragon/
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/dragon/*'
+        %{l_files_std}
 
 %files -f files
 
