@@ -50,9 +50,11 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  freetype >= 2.2, t1lib
+PreReq:       freetype >= 2.2, t1lib
 %if "%{with_x11}" == "yes"
-BuildPreReq:  X11, freetype >= 2.2, t1lib, xpm, openmotif
-PreReq:       X11, freetype >= 2.2, t1lib, xpm, openmotif
+BuildPreReq:  X11, xpm, openmotif
+PreReq:       X11, xpm, openmotif
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -97,13 +99,13 @@ AutoReqProv:  no
         --with-appdef-dir=%{l_prefix}/share/xpdf \
         --with-Xpm-includes=%{l_prefix}/include \
         --with-Xpm-library=%{l_prefix}/lib \
+%else
+        --without-x \
+%endif
         --with-t1-includes=%{l_prefix}/include \
         --with-t1-library=%{l_prefix}/lib \
         --with-freetype2-includes=%{l_prefix}/include \
         --with-freetype2-library=%{l_prefix}/lib \
-%else
-        --without-x \
-%endif
         --enable-a4-paper
     %{l_make} %{l_mflags -O}
 
