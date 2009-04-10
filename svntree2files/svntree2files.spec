@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.5
-Release:      20090409
+Release:      20090410
 
 #   list of sources
 Source0:      https://svn.id.ethz.ch/files/tree2files-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
     "post-commit" scripts.
 
 %track
-    prog svnauthcheck = {
+    prog svntree2files = {
         version   = %{version}
         url       = https://svn.id.ethz.ch/docs/tree2files.html
         regex     = tree2files-(__VER__)\.tar\.gz
