@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        LDAP
 License:      MPL
 Version:      6.0.6
-Release:      20090409
+Release:      20090410
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/directory/c-sdk/releases/v%{version}/src/mozldap-%{version}.tar.gz
@@ -99,6 +99,7 @@ AutoReqProv:  no
         --with-pthreads \
         --disable-debug
     %{l_make} %{l_mflags} DLLLDAP="" DLLPRLDAP="" DLLLDIF="" DLLSSLDAP=""
+    ( cd ldap/libraries/libssldap && %{l_make} %{l_mflags} libssldap60.a ) || exit $?
     cp ldap/libraries/lib*/lib*.a ../../dist/lib/ >/dev/null 2>&1 || true
 
 %install
