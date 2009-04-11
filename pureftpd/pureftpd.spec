@@ -30,9 +30,9 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
-License:      GPL
+License:      BSD
 Version:      1.0.21
-Release:      20080101
+Release:      20090411
 
 #   package options
 %option       with_fsl        yes
