@@ -22,25 +22,24 @@
 ##
 
 #   package version
-%define       V_dist 0_6b
-%define       V_opkg 0.6b
+%define       V_dist 0_8
+%define       V_opkg 0.8
 
 #   package information
 Name:         ditaa
 Summary:      Diagrams Through ASCII Art
 URL:          http://ditaa.sourceforge.net/
-Vendor:       Stathis Sideris
+Vendor:       Efstathios Sideris
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20090411
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}.jar
-Source1:      http://switch.dl.sourceforge.net/sourceforge/ditaa/ditaa%{V_dist}_manual.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ditaa/ditaa%{V_dist}.jar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +66,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c -T
-    %setup -q -D -T -a 1
 
 %build
 
@@ -75,20 +73,15 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa \
-        $RPM_BUILD_ROOT%{l_prefix}/share/ditaa
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa
     %{l_shtool} install -c -m 644 \
         %{SOURCE ditaa%{V_dist}.jar} $RPM_BUILD_ROOT%{l_prefix}/libexec/ditaa/ditaa.jar
     ( echo "#!/bin/sh"
       echo "exec %{l_prefix}/bin/java -Vsun-jdk -jar %{l_prefix}/libexec/ditaa/ditaa.jar \"\$@\""
     ) >ditaa
-    cp -r ditaa%{V_dist}_manual/* $RPM_BUILD_ROOT%{l_prefix}/share/ditaa/
     %{l_shtool} install -c -m 755 \
         ditaa $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/ditaa/*' \
-        '%doc %{l_prefix}/share/ditaa/*/*'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
