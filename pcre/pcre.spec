@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        RegExp
 License:      BSD
-Version:      7.8
-Release:      20081212
+Version:      7.9
+Release:      20090411
 
 #   package options
 %option       with_utf8  yes
@@ -62,9 +62,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     CC="%{l_cc}" \

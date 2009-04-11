@@ -1,7 +1,40 @@
+Index: configure
+--- configure.orig	2009-04-11 16:10:35 +0200
++++ configure	2009-04-11 23:21:37 +0200
+@@ -5844,13 +5844,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
+@@ -6479,13 +6473,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C++ preprocessor \"$CXXCPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C++ preprocessor \"$CXXCPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=cpp
 Index: pcreposix.h
---- pcreposix.h.orig	2007-08-01 11:06:39 +0200
-+++ pcreposix.h	2008-01-10 21:46:25 +0100
-@@ -129,6 +129,12 @@
+--- pcreposix.h.orig	2009-03-11 17:47:05 +0100
++++ pcreposix.h	2009-04-11 23:20:58 +0200
+@@ -131,6 +131,12 @@
  
  /* The functions */
  
