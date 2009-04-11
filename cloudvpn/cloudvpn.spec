@@ -21,6 +21,9 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: run-command script?
+#   FIXME: rse: default configuration?
+
 #   package information
 Name:         cloudvpn
 Summary:      Cloud Virtual Private Networking
