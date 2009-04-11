@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.7r2rc3
-%define       V_dist  1_7R2-RC3
+%define       V_opkg  1.7r2
+%define       V_dist  1_7R2
 
 #   package information
 Name:         rhino
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MPL
 Version:      %{V_opkg}
-Release:      20090130
+Release:      20090411
 
 #   list of sources
 Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/js/rhino%{V_dist}.zip
