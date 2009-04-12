@@ -21,9 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: GCC since 4.3 now officially and unconditionally requires gmp/mpfr!
-#   FIXME: rse: This requires blessing "gmp" and "mpfr" to CORE or include copies into "gcc"
-
 #   package version
 %define       V_full         4.4
 %define       V_comp         44
@@ -40,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090409
+Release:      20090412
 
 #   package options
 %option       with_binutils  yes
