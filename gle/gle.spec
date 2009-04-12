@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      BSD
-Version:      4.1.2c
-Release:      20090211
+Version:      4.2.0
+Release:      20090412
 
 #   package options
 %option       with_x11  no
