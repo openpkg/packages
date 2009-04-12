@@ -28,11 +28,11 @@ URL:          http://swox.com/gmp/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      4.2.4
-Release:      20080921
+Release:      20090412
 
 #   package options
 %option       with_cxx  no

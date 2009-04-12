@@ -32,7 +32,7 @@ URL:          http://www.mpfr.org/
 Vendor:       INRIA/LORIA
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        PLUS
+Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
