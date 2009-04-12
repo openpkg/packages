@@ -21,8 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: GCC since 4.3 now officially and unconditionally requires gmp/mpfr!
-#   FIXME: rse: This requires blessing "gmp" and "mpfr" to CORE or include copies into "gcc"
 #   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
 
 #   package version
@@ -40,7 +38,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20090128
+Release:      20090412
 
 #   package options
 %option       with_binutils  yes
@@ -67,10 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
 %endif
-#   %if "%{with_fortran}" == "yes"
 BuildPreReq:  mpfr, gmp
 PreReq:       mpfr, gmp
-#   %endif
 %if "%{with_java}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
