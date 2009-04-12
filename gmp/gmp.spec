@@ -78,6 +78,10 @@ AutoReqProv:  no
 %build
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
+%if "%{with_cxx}" == "yes"
+    export CXX="%{l_cxx}"
+    export CXXFLAGS="%{l_cxxflags -O}"
+%endif
     case "%{l_platform -p}" in
         ix86-*         ) export ABI=32 ;;
         sparc*-*       ) CFLAGS="$CFLAGS -DNO_ASM" ;;
