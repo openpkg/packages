@@ -1,16 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-03-21 16:54:36 +0100
-+++ Makefile.in	2009-03-23 08:31:42 +0100
-@@ -237,7 +237,7 @@
- top_builddir = @top_builddir@
- top_srcdir = @top_srcdir@
- AM_CPPFLAGS = 
--AM_CFLAGS = -g -std=gnu99 -Wall -Werror -Os
-+AM_CFLAGS = -g -std=gnu99 -Wall -Werror
- AM_LDFLAGS = -g
- noinst_LTLIBRARIES = libhttp.la                                             \
-                        liblogging.la
-@@ -1013,8 +1013,6 @@
+--- Makefile.in.orig	2009-04-12 19:23:52 +0200
++++ Makefile.in	2009-04-13 09:33:02 +0200
+@@ -1044,8 +1044,6 @@
  	else                                                                  \
  	  sed -e '/^#ifdef  *HAVE_PAM$$/,/^#endif$$/d' "$$src" >"$@";         \
  	fi
@@ -20,8 +11,8 @@ Index: Makefile.in
  clean-local:
  	-rm -rf shellinaboxd.1                                                \
 Index: libhttp/httpconnection.c
---- libhttp/httpconnection.c.orig	2009-03-21 05:23:43 +0100
-+++ libhttp/httpconnection.c	2009-03-23 08:31:05 +0100
+--- libhttp/httpconnection.c.orig	2009-03-21 19:58:34 +0100
++++ libhttp/httpconnection.c	2009-04-13 09:33:02 +0200
 @@ -49,6 +49,7 @@
  #include <arpa/inet.h>
  #include <netdb.h>
@@ -32,7 +23,7 @@ Index: libhttp/httpconnection.c
  #include <string.h>
 Index: libhttp/server.c
 --- libhttp/server.c.orig	2009-03-21 05:22:46 +0100
-+++ libhttp/server.c	2009-03-23 08:31:05 +0100
++++ libhttp/server.c	2009-04-13 09:33:02 +0200
 @@ -46,6 +46,7 @@
  #include "config.h"
  
