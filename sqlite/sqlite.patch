@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-03-30 18:37:16 +0200
-+++ Makefile.in	2009-03-31 20:09:03 +0200
+--- Makefile.in.orig	2009-04-09 20:41:18 +0200
++++ Makefile.in	2009-04-13 17:43:27 +0200
 @@ -187,6 +187,17 @@
  USE_AMALGAMATION = @USE_AMALGAMATION@
  LIBOBJ = $(OBJS$(USE_AMALGAMATION))
@@ -45,26 +45,24 @@ Index: Makefile.in
  # copies of all of the C source code and header files needed to
  # build on the target system.  Some of the C source code and header
 Index: configure
---- configure.orig	2009-02-18 13:09:06 +0100
-+++ configure	2009-03-31 20:06:08 +0200
-@@ -5963,13 +5963,7 @@
+--- configure.orig	2009-04-13 11:09:25 +0200
++++ configure	2009-04-13 17:44:28 +0200
+@@ -6012,11 +6012,7 @@
  if $ac_preproc_ok; then
    :
  else
--  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
--$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
--{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-  { { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
 -See \`config.log' for more details." >&5
 -$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
 -See \`config.log' for more details." >&2;}
--   { (exit 1); exit 1; }; }; }
+-   { (exit 1); exit 1; }; }
 +  :
  fi
  
  ac_ext=c
 Index: sqlite3.pc.in
 --- sqlite3.pc.in.orig	2009-02-15 14:07:08 +0100
-+++ sqlite3.pc.in	2009-03-31 20:06:08 +0200
++++ sqlite3.pc.in	2009-04-13 17:43:27 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
