@@ -56,7 +56,7 @@
 %define       V_module_customfilter        6.x-1.x-dev
 %define       V_module_daily               6.x-1.1
 %define       V_module_dashplayer          6.x-1.5
-%define       V_module_devel               6.x-1.15
+%define       V_module_devel               6.x-1.16
 %define       V_module_dhtml_menu          6.x-3.4
 %define       V_module_diff                6.x-2.0
 %define       V_module_dir_listing         6.x-1.0-beta1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090407
+Release:      20090413
 
 #   package options
 %option       with_mysql   yes
