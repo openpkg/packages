@@ -118,9 +118,9 @@ Index: DBD-cego/Makefile.PL
      'MYEXTLIB'    => $opt->{'prefix'} . "/lib/libCego.a " 
  	      . $opt->{'prefix'} . "/lib/libXML.a " 
  	      . $opt->{'prefix'} . "/lib/libBase.a",
-Index: DBD-mysql-4.010/dbdimp.h
---- DBD-mysql-4.010/dbdimp.h.orig	2008-04-29 01:36:17 +0200
-+++ DBD-mysql-4.010/dbdimp.h	2009-04-10 11:14:49 +0200
+Index: DBD-mysql-4.011/dbdimp.h
+--- DBD-mysql-4.011/dbdimp.h.orig	2008-04-29 01:36:17 +0200
++++ DBD-mysql-4.011/dbdimp.h	2009-04-10 11:14:49 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
