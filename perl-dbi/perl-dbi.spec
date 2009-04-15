@@ -34,14 +34,14 @@
 %define       V_dbd_anydata     0.09
 %define       V_dbd_csv         0.22
 %define       V_dbd_sprite      0.59
-%define       V_dbd_sqlite      1.22_04
+%define       V_dbd_sqlite      1.22_05
 %define       V_dbd_mysql       4.011
 %define       V_dbd_pgsql       2.13.0
 %define       V_dbd_oracle      1.22
 %define       V_dbd_sybase      1.09
 %define       V_dbd_odbc        1.19
 %define       V_dbd_pglite      0.11
-%define       V_dbd_cego        1.1.3
+%define       V_dbd_cego        1.1.4
 
 #   package information
 Name:         perl-dbi
@@ -54,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090414
+Release:      20090415
 
 #   package options
 %option       with_sqlite       yes
