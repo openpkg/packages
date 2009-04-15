@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         4.4
 %define       V_comp         44
-%define       V_snap         20090407
+%define       V_snap         20090414
 
 #   package information
 Name:         gcc44
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090412
+Release:      20090415
 
 #   package options
 %option       with_binutils  yes
@@ -242,6 +242,12 @@ Provides:     gcc = %{version}-%{release}
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
     esac
+%if "%{with_java}" == "yes" || "%{with_fortran}" == "yes" || "%{with_cxx}" == "yes"
+    l_cflags="$l_cflags %{l_cppflags}"
+    l_cxxflags="$l_cxxflags %{l_cppflags}"
+    l_libcflags="$l_libcflags %{l_cppflags}"
+    l_libcxxflags="$l_libcxxflags %{l_cppflags}"
+%endif
 
     #   build the package
     %{l_make} %{l_mflags} \
