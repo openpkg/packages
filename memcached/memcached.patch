@@ -6,9 +6,9 @@ Index: Cache-Memcached-1.24/Makefile.PL
                 );
  
 +
-Index: libmemcached-0.27/configure
---- libmemcached-0.27/configure.orig	2009-01-29 22:06:18 +0100
-+++ libmemcached-0.27/configure	2009-01-30 09:01:27 +0100
+Index: libmemcached-0.28/configure
+--- libmemcached-0.28/configure.orig	2009-01-29 22:06:18 +0100
++++ libmemcached-0.28/configure	2009-01-30 09:01:27 +0100
 @@ -21285,14 +21285,14 @@
      MEMC_BINARY="$withval"
    fi
@@ -26,9 +26,9 @@ Index: libmemcached-0.27/configure
    then
      MEMC_BINARY=memcached
    fi
-Index: libmemcached-0.27/libmemcached/memcached.h
---- libmemcached-0.27/libmemcached/memcached.h.orig	2009-01-29 21:29:50 +0100
-+++ libmemcached-0.27/libmemcached/memcached.h	2009-01-30 08:59:04 +0100
+Index: libmemcached-0.28/libmemcached/memcached.h
+--- libmemcached-0.28/libmemcached/memcached.h.orig	2009-01-29 21:29:50 +0100
++++ libmemcached-0.28/libmemcached/memcached.h	2009-01-30 08:59:04 +0100
 @@ -10,6 +10,7 @@
  #ifndef __MEMCACHED_H__
  #define __MEMCACHED_H__
