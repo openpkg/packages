@@ -24,22 +24,22 @@
 #   package information
 Name:         monit
 Summary:      Service Monitoring Daemon
-URL:          http://www.tildeslash.com/monit/
+URL:          http://mmonit.com/monit/
 Vendor:       Jan-Henrik Haukeland et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Monitoring
 License:      GPL
-Version:      4.10.1
-Release:      20080101
+Version:      5.0
+Release:      20090416
 
 #   package options
 %option       with_fsl   yes
 %option       with_ssl   no
 
 #   list of sources
-Source0:      http://www.tildeslash.com/monit/dist/monit-%{version}.tar.gz
+Source0:      http://mmonit.com/monit/dist/monit-%{version}.tar.gz
 Source1:      rc.monit
 Source2:      fsl.monit
 Source3:      monitrc
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog monit = {
         version   = %{version}
-        url       = http://www.tildeslash.com/monit/dist/
+        url       = http://mmonit.com/monit/dist/
         regex     = monit-(__VER__)\.tar\.gz
     }
 
