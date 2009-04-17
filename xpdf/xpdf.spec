@@ -1,6 +1,6 @@
 ##
 ##  xpdf.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2009 OpenPKG Foundation e.V. <http://openpkg.net/>
+##  Copyright (c) 2000-2008 OpenPKG Foundation e.V. <http://openpkg.net/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base       3.02
-%define       V_patchlevel 2
+%define       V_patchlevel 3
 
 #   package information
 Name:         xpdf
@@ -36,14 +36,16 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20090410
+Release:      20090417
 
 #   package options
 %option       with_x11  yes
 
 #   list of sources
 Source0:      ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}.tar.gz
-Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl%{V_patchlevel}.patch
+Patch0:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl1.patch
+Patch1:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl2.patch
+Patch2:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl3.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,7 +81,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p1
+    %patch -p1 -P 0 1 2
 
 %build
     CC="%{l_cc}" \
