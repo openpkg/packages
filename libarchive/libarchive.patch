@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-02-26 05:44:54 +0100
-+++ Makefile.in	2009-03-04 22:49:10 +0100
-@@ -482,7 +482,7 @@
+--- Makefile.in.orig	2009-04-16 19:49:23 +0200
++++ Makefile.in	2009-04-17 14:38:54 +0200
+@@ -781,7 +781,7 @@
  #
  lib_LTLIBRARIES = libarchive.la
  man_MANS = $(libarchive_man_MANS) $(bsdtar_man_MANS) $(bsdcpio_man_MANS)
@@ -11,8 +11,8 @@ Index: Makefile.in
  # Always build and test both bsdtar and bsdcpio as part of 'distcheck'
  DISTCHECK_CONFIGURE_FLAGS = --enable-bsdtar --enable-bsdcpio
 Index: cpio/cpio.c
---- cpio/cpio.c.orig	2009-01-26 06:52:21 +0100
-+++ cpio/cpio.c	2009-03-04 22:49:10 +0100
+--- cpio/cpio.c.orig	2009-04-08 09:09:29 +0200
++++ cpio/cpio.c	2009-04-17 14:38:54 +0200
 @@ -29,6 +29,9 @@
  __FBSDID("$FreeBSD: src/usr.bin/cpio/cpio.c,v 1.15 2008/12/06 07:30:40 kientzle Exp $");
  
@@ -23,9 +23,9 @@ Index: cpio/cpio.c
  #include <archive.h>
  #include <archive_entry.h>
  
-@@ -66,6 +69,9 @@
- #ifdef HAVE_UNISTD_H
- #include <unistd.h>
+@@ -72,6 +75,9 @@
+ #ifdef HAVE_TIME_H
+ #include <time.h>
  #endif
 +#ifdef HAVE_SYS_TIME_H
 +#include <sys/time.h>
