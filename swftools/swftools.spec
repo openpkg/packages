@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20090413
-%define       V_dist 2009-04-13-0127
+%define       V_opkg 0.9.0
+%define       V_dist 0.9.0
 
 #   package information
 Name:         swftools
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Flash
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090413
+Release:      20090417
 
 #   list of sources
 Source0:      http://www.swftools.org/swftools-%{V_dist}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog swftools = {
         version   = %{V_dist}
         url       = http://www.swftools.org/download.html
-        regex     = swftools-(\d+-\d+-\d+-\d+)\.tar\.gz
+        regex     = swftools-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
