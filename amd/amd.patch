@@ -126,20 +126,35 @@ Index: amd/amfs_toplvl.c
      if (gopt.auto_attrcache == 0) {
        xstrlcat(opts, ",", sizeof(opts));
 Index: configure
---- configure.orig	2009-04-18 12:48:36 +0200
-+++ configure	2009-04-18 12:50:17 +0200
-@@ -20952,8 +20952,13 @@
+--- configure
++++ configure
+@@ -20960,7 +20960,14 @@
  {
  
  if (argc > 1)
-+#if defined(UTS_RELEASE)
++#ifdef UTS_RELEASE
    printf("%s", UTS_RELEASE);
--
-+#elif defined(LINUX_VERSION_CODE)
-+  printf("%d", LINUX_VERSION_CODE);
 +#else
-+  printf("%d", 0);
++# define AMU_MA(a) ((a) >> 16)
++# define AMU_MI(a) (((a) & 0xffff) >> 8)
++# define AMU_PL(a) ((a) & 0xff)
++ printf("%d.%d.%d", AMU_MA(LINUX_VERSION_CODE), AMU_MI(LINUX_VERSION_CODE), AMU_PL(LINUX_VERSION_CODE));
 +#endif
+ 
  exit(0);
  }
- _ACEOF
+Index: conf/mount/mount_linux.c
+--- conf/mount/mount_linux.c
++++ conf/mount/mount_linux.c
+@@ -277,7 +277,11 @@
+   int errorcode;
+ 
+   /* Fake some values for linux */
++#if NFS_MOUNT_VERSION > 4
++  mnt_data->version = 4;
++#else
+   mnt_data->version = NFS_MOUNT_VERSION;
++#endif /* NFS_MOUNT_VERSION > 4 */
+   if (!mnt_data->timeo) {
+ #ifdef MNT2_NFS_OPT_TCP
+     if (mnt_data->flags & MNT2_NFS_OPT_TCP)
