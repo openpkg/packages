@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      3329
-Release:      20090401
+Release:      20090418
 
 #   list of sources
 Source0:      http://maatkit.googlecode.com/files/maatkit-%{version}.tar.gz
@@ -42,8 +42,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  perl, perl-dbi, perl-dbi::with_dbd_mysql
-PreReq:       perl, perl-dbi, perl-dbi::with_dbd_mysql
+BuildPreReq:  perl, perl-dbi, perl-dbi::with_mysql = yes
+PreReq:       perl, perl-dbi, perl-dbi::with_mysql = yes
 BuildPreReq:  perl-sys, perl-util
 PreReq:       perl-sys, perl-util
 AutoReq:      no

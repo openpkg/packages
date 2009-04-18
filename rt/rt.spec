@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20090108
+Release:      20090418
 
 #   package options
 %option       with_db_sqlite       no
@@ -85,16 +85,16 @@ PreReq:       perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel,
 BuildPreReq:  apache, apache-perl
 PreReq:       apache, apache-perl
 %if "%{with_db_sqlite}" == "yes"
-PreReq:       sqlite, perl-dbi::with_dbd_sqlite = yes
+PreReq:       sqlite, perl-dbi::with_sqlite = yes
 %endif
 %if "%{with_db_mysql}" == "yes"
-PreReq:       mysql, mysql::with_innobase = yes, perl-dbi::with_dbd_mysql = yes
+PreReq:       mysql, mysql::with_innobase = yes, perl-dbi::with_mysql = yes
 %endif
 %if "%{with_db_pgsql}" == "yes"
-PreReq:       postgresql, perl-dbi::with_dbd_pgsql = yes
+PreReq:       postgresql, perl-dbi::with_pgsql = yes
 %endif
 %if "%{with_db_oracle}" == "yes"
-PreReq:       oracle, perl-dbi::with_dbd_oracle = yes
+PreReq:       oracle, perl-dbi::with_oracle = yes
 %endif
 PreReq:       MTA
 AutoReq:      no

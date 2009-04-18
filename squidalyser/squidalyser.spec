@@ -32,7 +32,7 @@ Class:        JUNK
 Group:        Logfile
 License:      GPL
 Version:      1.0b
-Release:      20080101
+Release:      20090418
 
 #   list of sources
 Source0:      http://squidalyser.sourceforge.net/dist/squidalyser-%{version}.tar.gz
@@ -45,7 +45,7 @@ Source4:      squidalyser.apache
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl-db, perl-dbi::with_dbd_mysql = yes, perl-gd, perl-www
+PreReq:       OpenPKG, openpkg >= 20060823, perl-db, perl-dbi::with_mysql = yes, perl-gd, perl-www
 AutoReq:      no
 AutoReqProv:  no
 

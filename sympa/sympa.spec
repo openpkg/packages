@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      5.3.4
-Release:      20080101
+Version:      5.4.1
+Release:      20090418
 
 #   list of sources
 Source0:      http://www.sympa.org/distribution/sympa-%{version}.tar.gz
@@ -53,8 +53,8 @@ BuildPreReq:  perl-crypto, perl-mail, perl-util, perl-www, perl-comp
 PreReq:       perl-crypto, perl-mail, perl-util, perl-www, perl-comp
 BuildPreReq:  perl-locale, perl-parse, perl-sys, perl-ldap
 PreReq:       perl-locale, perl-parse, perl-sys, perl-ldap
-BuildPreReq:  perl-db, perl-dbi, perl-dbi::with_dbd_mysql = yes
-PreReq:       perl-db, perl-dbi, perl-dbi::with_dbd_mysql = yes
+BuildPreReq:  perl-db, perl-dbi, perl-dbi::with_mysql = yes
+PreReq:       perl-db, perl-dbi, perl-dbi::with_mysql = yes
 BuildPreReq:  perl-xml, perl-xml::with_libxml = yes
 PreReq:       perl-xml, perl-xml::with_libxml = yes
 PreReq:       apache, apache-fastcgi = yes

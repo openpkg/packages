@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Meta
 License:      -
 Version:      0
-Release:      20080101
+Release:      20090418
 
 #   package options
 %option       with_rdbms_sqlite yes
@@ -67,10 +67,10 @@ PreReq:       mysqlcc
 %if "%{with_perl}" == "yes"
 PreReq:       perl, perl-dbi
 %if "%{with_rdbms_pgsql}" == "yes"
-PreReq:       perl-dbi::with_dbd_pgsql = yes
+PreReq:       perl-dbi::with_pgsql = yes
 %endif
 %if "%{with_rdbms_mysql}" == "yes"
-PreReq:       perl-dbi::with_dbd_mysql = yes
+PreReq:       perl-dbi::with_mysql = yes
 %endif
 %endif
 AutoReq:      no
