@@ -111,3 +111,35 @@ Index: fsinfo/fsi_lex.l
  %start F Q
  
  %%
+Index: amd/amfs_toplvl.c
+--- amd/amfs_toplvl.c.orig	2006-03-28 18:16:43 +0200
++++ amd/amfs_toplvl.c	2009-04-18 12:41:10 +0200
+@@ -227,6 +227,10 @@
+       xstrlcat(opts, toplvl_opts, sizeof(opts));
+     }
+ 
++#ifdef MNTTAB_OPT_NOLOCK
++    xstrlcat(opts, ",", sizeof(opts));
++    xstrlcat(opts, MNTTAB_OPT_NOLOCK, sizeof(opts));
++#endif /* MNTTAB_OPT_NOLOCK */
+ #ifdef MNTTAB_OPT_NOAC
+     if (gopt.auto_attrcache == 0) {
+       xstrlcat(opts, ",", sizeof(opts));
+Index: configure
+--- configure.orig	2009-04-18 12:48:36 +0200
++++ configure	2009-04-18 12:50:17 +0200
+@@ -20952,8 +20952,13 @@
+ {
+ 
+ if (argc > 1)
++#if defined(UTS_RELEASE)
+   printf("%s", UTS_RELEASE);
+-
++#elif defined(LINUX_VERSION_CODE)
++  printf("%d", LINUX_VERSION_CODE);
++#else
++  printf("%d", 0);
++#endif
+ exit(0);
+ }
+ _ACEOF

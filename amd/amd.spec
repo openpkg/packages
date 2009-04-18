@@ -32,7 +32,7 @@ Class:        BASE
 Group:        System
 License:      BSD
 Version:      6.1.5
-Release:      20080101
+Release:      20090418
 
 #   list of sources
 Source0:      ftp://ftp.am-utils.org/pub/am-utils/am-utils-%{version}.tar.gz
