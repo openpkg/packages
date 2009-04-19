@@ -318,7 +318,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.35 2008/12/11 07:10:07 rse Exp $ */
++/* $Id: drupal.patch,v 1.36 2009/04/19 08:14:49 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
@@ -608,21 +608,6 @@ Index: sites/all/modules/simplefeed/simplefeed_item.install
    return $ret;
  }
  
-Index: sites/all/modules/autologout/autologout.module
---- sites/all/modules/autologout/autologout.module.orig	2008-03-14 21:05:41 +0100
-+++ sites/all/modules/autologout/autologout.module	2008-06-14 15:57:27 +0200
-@@ -257,8 +257,8 @@
-       if (_autologout_user_in_by_user_role($account)) {
-         $account->autologout = 0;
-         $r = db_query("SELECT setting FROM {autologout} WHERE uid = %d", $account->uid);
--        if (db_num_rows($r) > 0) {
--          $row = db_fetch_object($r);
-+        $row = db_fetch_object($r);
-+        if ($row) {
-           $account->autologout = (int)$row->setting;
-         }
-       }
-
 -----------------------------------------------------------------------------
 
 Fix helpers module for PostgreSQL usage.

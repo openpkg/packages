@@ -32,7 +32,7 @@
 %define       V_module_alt_login           6.x-1.0
 %define       V_module_archive             6.x-1.3
 %define       V_module_atom                6.x-1.0
-%define       V_module_autologout          6.x-2.1
+%define       V_module_autologout          6.x-2.2
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.2
@@ -50,7 +50,7 @@
 %define       V_module_comment_subscribe   6.x-1.2
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-1.0
-%define       V_module_countdowntimer      6.x-2.19
+%define       V_module_countdowntimer      6.x-2.20
 %define       V_module_css_injector        6.x-1.3
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_customfilter        6.x-1.x-dev
@@ -190,7 +190,7 @@
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
-%define       V_module_xstandard           6.x-1.0-beta2
+%define       V_module_xstandard           6.x-1.0
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
 %define       V_module_yui_editor          6.x-2.33
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090416
+Release:      20090419
 
 #   package options
 %option       with_mysql   yes
