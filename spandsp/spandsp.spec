@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  0.0.6
-%define       V_minor  pre7
+%define       V_minor  pre8
 %define       V_subdir 0.0.6
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20090314
+Release:      20090420
 
 #   list of sources
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
@@ -48,8 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  tiff, jpeg, zlib
-PreReq:       tiff, jpeg, zlib
+BuildPreReq:  tiff, jpeg, zlib, fftw
+PreReq:       tiff, jpeg, zlib, fftw
 AutoReq:      no
 AutoReqProv:  no
 
