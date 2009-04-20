@@ -206,7 +206,7 @@
 %define       V_theme_deco                 6.x-1.1
 %define       V_theme_framework            6.x-2.4
 %define       V_theme_fourseasons          6.x-2.0
-%define       V_theme_nista                6.x-4.2
+%define       V_theme_nista                6.x-4.3
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.0
 
