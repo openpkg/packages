@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.07
-Release:      20090114
+Version:      1.08
+Release:      20090421
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cloc/cloc-%{version}.pl
