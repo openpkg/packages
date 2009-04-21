@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      BSD
-Version:      4.3.1
-Release:      20090416
+Version:      4.3.2
+Release:      20090421
 
 #   package options
 %option       with_fsl  yes
@@ -51,8 +51,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  milter, pcre
-PreReq:       milter, pcre
+BuildPreReq:  milter, pcre, db
+PreReq:       milter, pcre, db
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
