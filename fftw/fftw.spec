@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      3.2.1
-Release:      20090420
+Release:      20090421
 
 #   list of sources
 Source0:      http://www.fftw.org/fftw-%{version}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
     prog fftw = {
         version   = %{version}
         url       = http://www.fftw.org/download.html
-        regex     = fftw-(__VER__)\.tar\.gz
+        regex     = fftw-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
