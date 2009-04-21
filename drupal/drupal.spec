@@ -190,7 +190,7 @@
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
-%define       V_module_xstandard           6.x-1.0
+%define       V_module_xstandard           6.x-1.1
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
 %define       V_module_yui_editor          6.x-2.33
@@ -206,7 +206,7 @@
 %define       V_theme_deco                 6.x-1.1
 %define       V_theme_framework            6.x-2.4
 %define       V_theme_fourseasons          6.x-2.0
-%define       V_theme_nista                6.x-4.3
+%define       V_theme_nista                6.x-4.4
 %define       V_theme_sky                  6.x-1.1
 %define       V_theme_zen                  6.x-1.0
 
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090420
+Release:      20090421
 
 #   package options
 %option       with_mysql   yes
