@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090420
+Release:      20090422
 
 #   package options
 %option       with_server      yes
@@ -86,7 +86,6 @@ PreReq:       java, JAVA-JDK, ant
 %endif
 AutoReq:      no
 AutoReqProv:  no
-Provides:     mysql = %{version}-%{release}
 
 %description
     MySQL is a multi-user Relational Database Management System (RDBMS),
