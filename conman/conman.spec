@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.2.4
-Release:      20090415
+Version:      0.2.4.1
+Release:      20090422
 
 #   list of sources
 Source0:      http://download.gna.org/conman/%{version}/conman-%{version}.tar.bz2
