@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090326
+Release:      20090422
 
 #   package options
 %option       with_server      yes
@@ -124,6 +124,8 @@ Provides:     mysql = %{version}-%{release}
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --sysconfdir=%{l_prefix}/etc/mysql \
         --localstatedir=%{l_prefix}/var/mysql \
         --libexecdir=%{l_prefix}/libexec/mysql \
@@ -205,6 +207,11 @@ Provides:     mysql = %{version}-%{release}
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         DESTDIR=$RPM_BUILD_ROOT
+
+    #   cleanup mysql_config script
+    %{l_shtool} subst \
+        -e 's;^\(ldflags=.\).*\(.\)$;\1%{l_ldflags}\2;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/mysql_config
 
     #   move utility 'replace', msql2mysql is patched for new path
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/replace \
