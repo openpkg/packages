@@ -1,25 +1,25 @@
 Index: amavisd.conf
---- amavisd.conf.orig	2008-12-15 01:50:03 +0100
-+++ amavisd.conf	2008-12-15 17:34:25 +0100
+--- amavisd.conf.orig	2009-04-22 02:24:04 +0200
++++ amavisd.conf	2009-04-22 19:46:28 +0200
 @@ -360,10 +360,10 @@
  # ['Sophos SAVI', \&sophos_savi ],
  
  # ### http://www.clamav.net/
 -# ['ClamAV-clamd',
 -#   \&ask_daemon, ["CONTSCAN {}\n", "/var/run/clamav/clamd"],
--#   qr/\bOK$/, qr/\bFOUND$/,
+-#   qr/\bOK$/m, qr/\bFOUND$/m,
 -#   qr/^.*?: (?!Infected Archive)(.*) FOUND$/m ],
 +['ClamAV-clamd',
 +  \&ask_daemon, ["CONTSCAN {}\n", "/var/run/clamav/clamd"],
-+  qr/\bOK$/, qr/\bFOUND$/,
++  qr/\bOK$/m, qr/\bFOUND$/m,
 +  qr/^.*?: (?!Infected Archive)(.*) FOUND$/m ],
  # # NOTE: run clamd under the same user as amavisd, or run it under its own
  # #   uid such as clamav, add user clamav to the amavis group, and then add
  # #   AllowSupplementaryGroups to clamd.conf;
 Index: amavisd
---- amavisd.orig	2008-12-15 01:50:09 +0100
-+++ amavisd	2008-12-15 17:32:00 +0100
-@@ -11840,7 +11840,10 @@
+--- amavisd.orig	2009-04-22 02:24:12 +0200
++++ amavisd	2009-04-22 19:36:50 +0200
+@@ -12048,7 +12048,10 @@
        if ($subject_tag ne '') {
          if (defined $msginfo->get_header_field('subject')) {
            $hdr_edits->edit_header('Subject',
@@ -32,8 +32,8 @@ Index: amavisd
            $subject_tag =~ s/[ \t]+\z//;  # trim
            $hdr_edits->add_header('Subject', $subject_tag);
 Index: amavislogsumm
---- amavislogsumm.orig	2008-12-15 17:32:00 +0100
-+++ amavislogsumm	2008-12-15 17:32:00 +0100
+--- amavislogsumm.orig	2009-04-22 19:36:50 +0200
++++ amavislogsumm	2009-04-22 19:36:50 +0200
 @@ -309,7 +309,7 @@
      if ($spamCount > 0) {
          printf "\tSPAM : %5.2f\n", ($spamHitSum / $spamCount); 
@@ -45,7 +45,7 @@ Index: amavislogsumm
      }
 Index: helper-progs/Makefile.in
 --- helper-progs/Makefile.in.orig	2004-04-11 01:51:52 +0200
-+++ helper-progs/Makefile.in	2008-12-15 17:32:00 +0100
++++ helper-progs/Makefile.in	2009-04-22 19:36:50 +0200
 @@ -2,7 +2,8 @@
  # Makefile.in for amavisd-new helper-progs
  
@@ -67,7 +67,7 @@ Index: helper-progs/Makefile.in
  
 Index: helper-progs/amavis-milter.c
 --- helper-progs/amavis-milter.c.orig	2008-06-27 15:31:45 +0200
-+++ helper-progs/amavis-milter.c	2008-12-15 17:32:00 +0100
++++ helper-progs/amavis-milter.c	2009-04-22 19:36:50 +0200
 @@ -52,7 +52,7 @@
  #ifdef HAVE_SM_GEN_H
  # include "sm/gen.h"
