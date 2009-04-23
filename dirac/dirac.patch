@@ -1,6 +1,6 @@
 Index: dirac-1.0.2/Makefile.in
 --- dirac-1.0.2/Makefile.in.orig	2009-02-11 02:43:39 +0100
-+++ dirac-1.0.2/Makefile.in	2009-03-23 08:34:16 +0100
++++ dirac-1.0.2/Makefile.in	2009-04-23 19:30:09 +0200
 @@ -74,8 +74,7 @@
  ETAGS = etags
  CTAGS = ctags
@@ -21,9 +21,9 @@ Index: dirac-1.0.2/Makefile.in
  
  @HAVE_DOXYGEN_FALSE@DOC_DIR = 
  @HAVE_DOXYGEN_TRUE@DOC_DIR = doc
-Index: schroedinger-1.0.6/schroedinger.pc.in
---- schroedinger-1.0.6/schroedinger.pc.in.orig	2009-03-22 22:22:33 +0100
-+++ schroedinger-1.0.6/schroedinger.pc.in	2009-03-23 08:34:16 +0100
+Index: schroedinger-1.0.7/schroedinger.pc.in
+--- schroedinger-1.0.7/schroedinger.pc.in.orig	2009-03-22 22:22:33 +0100
++++ schroedinger-1.0.7/schroedinger.pc.in	2009-04-23 19:30:09 +0200
 @@ -1,7 +1,7 @@
  prefix=@prefix@
  exec_prefix=@exec_prefix@
@@ -41,9 +41,9 @@ Index: schroedinger-1.0.6/schroedinger.pc.in
 +Cflags: -I${includedir}/schroedinger -I${includedir}
  
  
-Index: schroedinger-1.0.6/schroedinger/Makefile.in
---- schroedinger-1.0.6/schroedinger/Makefile.in.orig	2009-03-23 02:04:50 +0100
-+++ schroedinger-1.0.6/schroedinger/Makefile.in	2009-03-23 08:34:16 +0100
+Index: schroedinger-1.0.7/schroedinger/Makefile.in
+--- schroedinger-1.0.7/schroedinger/Makefile.in.orig	2009-04-23 05:21:21 +0200
++++ schroedinger-1.0.7/schroedinger/Makefile.in	2009-04-23 19:30:09 +0200
 @@ -193,7 +193,7 @@
  CTAGS = ctags
  DIST_SUBDIRS = cuda opengl
@@ -53,50 +53,3 @@ Index: schroedinger-1.0.6/schroedinger/Makefile.in
  ACLOCAL = @ACLOCAL@
  ACLOCAL_AMFLAGS = @ACLOCAL_AMFLAGS@
  AMDEP_FALSE = @AMDEP_FALSE@
-Index: schroedinger-1.0.6/testsuite/motion.c
---- schroedinger-1.0.6/testsuite/motion.c.orig	2009-03-22 22:22:33 +0100
-+++ schroedinger-1.0.6/testsuite/motion.c	2009-03-23 08:36:50 +0100
-@@ -24,7 +24,7 @@
- }
- 
- void
--schro_frame_clear (SchroFrame *frame)
-+my_schro_frame_clear (SchroFrame *frame)
- {
-   schro_frame_data_clear (frame->components + 0);
-   schro_frame_data_clear (frame->components + 1);
-@@ -67,11 +67,11 @@
- 
-   dest = schro_frame_new_and_alloc (NULL, SCHRO_FRAME_FORMAT_S16_420,
-       video_format.width, video_format.height);
--  schro_frame_clear(dest);
-+  my_schro_frame_clear(dest);
- 
-   ref = schro_frame_new_and_alloc_extended (NULL, SCHRO_FRAME_FORMAT_U8_420,
-       video_format.width, video_format.height, 32);
--  schro_frame_clear(ref);
-+  my_schro_frame_clear(ref);
- 
-   uref = schro_upsampled_frame_new (ref);
- 
-Index: schroedinger-1.0.6/testsuite/motion2.c
---- schroedinger-1.0.6/testsuite/motion2.c.orig	2009-03-22 22:22:33 +0100
-+++ schroedinger-1.0.6/testsuite/motion2.c	2009-03-23 08:37:02 +0100
-@@ -15,7 +15,7 @@
- #include <liboil/liboilrandom.h>
- 
- void
--schro_frame_clear (SchroFrame *frame)
-+my_schro_frame_clear (SchroFrame *frame)
- {
-   memset(frame->components[0].data, 0, frame->components[0].length);
-   memset(frame->components[1].data, 0, frame->components[1].length);
-@@ -122,7 +122,7 @@
-   dest_u8 = schro_frame_new_and_alloc (NULL, SCHRO_FRAME_FORMAT_U8_420,
-       video_format.width, video_format.height);
- 
--  schro_frame_clear(dest);
-+  my_schro_frame_clear(dest);
-   schro_frame_create_pattern(ref,1);
- 
-   motion_vectors = malloc(sizeof(SchroMotionVector) *

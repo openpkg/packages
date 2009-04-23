@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dirac         1.0.2
-%define       V_schroedinger  1.0.6
+%define       V_schroedinger  1.0.7
 
 #   package information
 Name:         dirac
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MPL, MIT
 Version:      %{V_dirac}
-Release:      20090323
+Release:      20090423
 
 #   list of sources
 Source0:      http://diracvideo.org/download/dirac-research/dirac-%{V_dirac}.tar.gz
