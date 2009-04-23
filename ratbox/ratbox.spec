@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_server   2.2.8
-%define       V_services 1.1.2
+%define       V_services 1.2.1
 %define       V_respond  1.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20080112
+Release:      20090423
 
 #   list of sources
 Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
@@ -104,7 +104,7 @@ AutoReqProv:  no
           --prefix=%{l_prefix} \
           --with-confdir=%{l_prefix}/etc/ratbox \
           --with-logdir=%{l_prefix}/var/ratbox \
-          --with-helpdir=%{l_prefix}/share/ratbox \
+          --with-helpdir=%{l_prefix}/share/ratbox/help \
           --with-moduledir=%{l_prefix}/libexec/ratbox \
           --enable-openssl=%{l_prefix} \
           --enable-zlib \
@@ -140,7 +140,8 @@ AutoReqProv:  no
           --sysconfdir=%{l_prefix}/etc/ratbox \
           --with-logdir=%{l_prefix}/var/ratbox \
           --with-rundir=%{l_prefix}/var/ratbox \
-          --with-helpdir=%{l_prefix}/share/ratbox/services \
+          --with-helpdir=%{l_prefix}/share/ratbox/services/help \
+          --with-langdir=%{l_prefix}/share/ratbox/services/lang \
           --enable-sqlite3=%{l_prefix}
       %{l_make} %{l_mflags}
     ) || exit $?
@@ -195,6 +196,7 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc
       mv  $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/example.conf \
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/server.conf.sample
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     ) || exit $?
 
     #   install IRC services
@@ -206,6 +208,16 @@ AutoReqProv:  no
           $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/etc/services.conf.sample
       %{l_shtool} install -c -m 644 \
           tools/base/schema-sqlite.txt $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/
+      mv  $RPM_BUILD_ROOT%{l_prefix}/bin/dbupgrade.pl \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-dbupgrade
+      mv  $RPM_BUILD_ROOT%{l_prefix}/bin/definetolength.pl \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-definetolength
+      mv  $RPM_BUILD_ROOT%{l_prefix}/bin/ircd-shortcut.pl \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/ratbox-ircd-shortcut
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/help/ru
+      rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/help/bg
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/lang/ru.lang
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/share/ratbox/services/lang/bg.lang
     ) || exit $?
 
     #   install IRC challenge/response client
@@ -217,8 +229,7 @@ AutoReqProv:  no
     ) || exit $?
 
     #   post-adjust installation
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/libexec/ratbox-old
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/ratbox-old
+    find $RPM_BUILD_ROOT%{l_prefix} -type d -name "*-old" -print | xargs rmdir >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/*
     chmod 644 $RPM_BUILD_ROOT%{l_prefix}/etc/ratbox/*
