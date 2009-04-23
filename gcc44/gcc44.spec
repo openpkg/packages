@@ -21,10 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
+
 #   package version
-%define       V_full         4.4
-%define       V_comp         44
-%define       V_snap         20090414
+%define       V_full         4.4.0
+%define       V_comp         440
 
 #   package information
 Name:         gcc44
@@ -36,8 +37,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      GPL
-Version:      %{V_full}s%{V_snap}
-Release:      20090415
+Version:      %{V_full}
+Release:      20090423
 
 #   package options
 %option       with_binutils  yes
@@ -52,7 +53,7 @@ Release:      20090415
 %option       with_gcc       no
 
 #   list of sources
-Source0:      ftp://gcc.gnu.org/pub/gcc/snapshots/%{V_full}-%{V_snap}/gcc-%{V_full}-%{V_snap}.tar.bz2
+Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{V_full}/gcc-%{V_full}.tar.bz2
 Patch0:       gcc44.patch
 
 #   build information
@@ -86,15 +87,15 @@ Provides:     gcc = %{version}-%{release}
 
 %track
     prog gcc44 = {
-        version   = %{V_full}-%{V_snap}
+        version   = %{V_full}
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (%{V_full}-\d{8})
+        regex     = (4\.4\.\d+)
         url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
-        regex     = gcc-(\d+\.\d+-\d{8})\.tar\.bz2
+        regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
 %prep
-    %setup -q -n gcc-%{V_full}-%{V_snap}
+    %setup -q -n gcc-%{V_full}
     %patch -p0
     %{l_shtool} subst -v -s \
         -e 's;PREFIX_INCLUDE_DIR;PREFIX_INCLUDE_DIR_DISABLED;g' \
