@@ -88,9 +88,9 @@ Provides:     gcc = %{version}-%{release}
 %track
     prog gcc44 = {
         version   = %{V_full}
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/
-        regex     = (4\.4\.\d+)
-        url       = ftp://gcc.gnu.org/pub/gcc/snapshots/__NEWVER__/
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/
+        regex     = gcc-(4\.4\.\d+)
+        url       = ftp://gcc.gnu.org/pub/gcc/releases/gcc-__NEWVER__/
         regex     = gcc-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 

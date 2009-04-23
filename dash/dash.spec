@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      %{V_base}.%{V_revision}
-Release:      20090415
+Release:      20090423
 
 #   package options
 %option       with_libedit  no
@@ -65,8 +65,8 @@ AutoReqProv:  no
 %track
     prog dash = {
         version   = %{version}
-        url       = ftp://ftp.dash.org/pub/dash/
-        regex     = dash-(__VER__)\.tar\.gz
+        url       = http://ftp.de.debian.org/debian/pool/main/d/dash/
+        regex     = dash_(__VER__)\.orig\.tar\.gz
     }
 
 %prep
