@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  0.0.6
-%define       V_minor  pre8
+%define       V_minor  pre10
 %define       V_subdir 0.0.6
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        VoIP
 License:      GPL
 Version:      %{V_major}%{V_minor}
-Release:      20090420
+Release:      20090424
 
 #   list of sources
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
