@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.825
+%define       V_libwww_perl                           5.826
 %define       V_uri                                   1.37
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              20090319
@@ -67,7 +67,7 @@
 %define       V_www_curl                              4.06
 %define       V_www_mechanize                         1.54
 %define       V_www_mechanize_cached                  1.32
-%define       V_www_mechanize_formfi                  0.09
+%define       V_www_mechanize_formfi                  0.10
 %define       V_www_mechanize_shell                   0.48
 %define       V_www_mechanize_sleepy                  0.6
 %define       V_www_mechanize_timed                   0.44
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090419
+Release:      20090425
 
 #   package options
 %option       with_curl  no
