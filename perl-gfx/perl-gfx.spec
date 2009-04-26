@@ -30,6 +30,7 @@
 %define       V_postscript_simple_table 1.02
 %define       V_graph_easy              0.64
 %define       V_graph_easy_as_svg       0.23
+%define       V_pdf_api3                3.001
 %define       V_pdf_api2                0.73
 %define       V_pdf_api2_simple         1.1.4u
 %define       V_pdf_extract             3.04b
@@ -48,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090324
+Release:      20090426
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Image/Image-Info-%{V_image_info}.tar.gz
@@ -64,6 +65,7 @@ Source9:      http://www.cpan.org/modules/by-module/PDF/PDF-Extract-%{V_pdf_extr
 Source10:     http://www.cpan.org/modules/by-module/PDF/PDF-Create-%{V_pdf_create}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/PDF/PDF-Reuse-%{V_pdf_reuse}.tar.gz
 Source12:     http://www.cpan.org/modules/by-module/PDF/PDF-Table-%{V_pdf_table}.tar.gz
+Source13:     http://www.cpan.org/modules/by-module/PDF/PDF-API3-%{V_pdf_api3}.tar.gz
 Patch0:       perl-gfx.patch
 
 #   build information
@@ -85,6 +87,7 @@ AutoReqProv:  no
     - Postscript::Simple::Table (%{V_postscript_simple_table})
     - Graph::Easy (%{V_graph_easy})
     - Graph::Easy::As_svg (%{V_graph_easy_as_svg})
+    - PDF::API3 (%{V_pdf_api3})
     - PDF::API2 (%{V_pdf_api2})
     - PDF::API2::Simple (%{V_pdf_api2_simple})
     - PDF::Extract (%{V_pdf_extract})
@@ -127,6 +130,11 @@ AutoReqProv:  no
         version   = %{V_graph_easy_as_svg}
         url       = http://www.cpan.org/modules/by-module/Graph/
         regex     = Graph-Easy-As_svg-(__VER__)\.tar\.gz
+    }
+    prog perl-gfx:PDF-API3 = {
+        version   = %{V_pdf_api3}
+        url       = http://www.cpan.org/modules/by-module/PDF/
+        regex     = PDF-API3-(__VER__)\.tar\.gz
     }
     prog perl-gfx:PDF-API2 = {
         version   = %{V_pdf_api2}
@@ -173,6 +181,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
+    %setup -q -T -D -a 13
     %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
@@ -198,6 +207,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE13} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
