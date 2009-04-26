@@ -218,7 +218,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              2.0
-%define       V_aux_dashplayer             131
+%define       V_aux_dashplayer             132
 
 #   package information
 Name:         drupal
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090424
+Release:      20090426
 
 #   package options
 %option       with_mysql   yes
