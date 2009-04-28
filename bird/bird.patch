@@ -1,18 +1,28 @@
-Index: conf/Makefile
---- conf/Makefile.orig	2000-03-13 00:04:04 +0100
-+++ conf/Makefile	2005-01-24 14:52:40 +0100
-@@ -24,6 +24,6 @@
- 	$(M4) -P $(conf-src)/gen_commands.m4 $(srcdir)/client/cmds.m4 $(conf-fragments) | sort >commands.h
+Index: sysdep/unix/io.c
+--- sysdep/unix/io.c.orig	2009-04-28 11:51:54 +0200
++++ sysdep/unix/io.c	2009-04-28 19:25:59 +0200
+@@ -743,6 +743,7 @@
+ static int
+ sk_set_md5_auth_int(sock *s, sockaddr *sa, char *passwd)
+ {
++#ifdef TCP_MD5SIG
+   struct tcp_md5sig md5;
  
- cf-lex.c: cf-lex.l
--	$(FLEX) $(FLEX_DEBUG) -sB8 -ocf-lex.c -Pcf_ cf-lex.l
-+	$(FLEX) $(FLEX_DEBUG) -s -B -8 -ocf-lex.c -Pcf_ cf-lex.l
+   memset(&md5, 0, sizeof(md5));
+@@ -773,6 +774,9 @@
+     }
  
- depend: keywords.h commands.h cf-parse.tab.c cf-lex.c
+   return rv;
++#else
++  return 0;
++#endif
+ }
+ 
+ /**
 Index: sysdep/unix/krt.c
---- sysdep/unix/krt.c.orig	2004-06-07 18:51:23 +0200
-+++ sysdep/unix/krt.c	2005-01-24 14:51:23 +0100
-@@ -639,6 +639,7 @@
+--- sysdep/unix/krt.c.orig	2009-04-28 11:51:54 +0200
++++ sysdep/unix/krt.c	2009-04-28 19:11:57 +0200
+@@ -645,6 +645,7 @@
  	  return;
  	}
  #endif
