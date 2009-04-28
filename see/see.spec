@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      3.0.1376
-Release:      20080211
+Version:      3.1.1424
+Release:      20090428
 
 #   package options
 %option       with_gc        yes
