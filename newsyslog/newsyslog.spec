@@ -24,18 +24,18 @@
 #   package information
 Name:         newsyslog
 Summary:      Logfile Rotation Tool
-URL:          http://www.weird.com/~woods/projects/newsyslog.html
+URL:          http://www.planix.com/~woods/projects/newsyslog.html
 Vendor:       Theodore Ts'o
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      BSD
-Version:      1.1
-Release:      20080101
+Version:      1.1.0.80
+Release:      20090428
 
 #   list of sources
-Source0:      ftp://ftp.weird.com/pub/local/newsyslog-%{version}.tar.gz
+Source0:      ftp://ftp.planix.com/pub/local/newsyslog-%{version}.tar.gz
 Source1:      newsyslog.conf
 Source2:      rc.newsyslog
 
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog newsyslog = {
         version   = %{version}
-        url       = ftp://ftp.weird.com/pub/local/
+        url       = ftp://ftp.planix.com/pub/local/
         regex     = newsyslog-(__VER__)\.tar\.gz
     }
 
