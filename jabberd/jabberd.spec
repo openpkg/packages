@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.2
-%define       V_minor 7.1
+%define       V_minor 8
 
 #   package information
 Name:         jabberd
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        InstantMessaging
 License:      JOSL/GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090228
+Release:      20090428
 
 #   package options
 %option       with_sqlite no
@@ -45,7 +45,7 @@ Release:      20090228
 %option       with_pam    no
 
 #   list of sources
-Source0:      http://ftp.xiaoka.com/jabberd2/releases/jabberd-%{version}.tar.gz
+Source0:      http://codex.xiaoka.com/pub/jabberd2/releases/jabberd-%{version}.tar.gz
 Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
@@ -85,7 +85,7 @@ AutoReqProv:  no
 %track
     prog jabberd = {
         version   = %{version}
-        url       = http://ftp.xiaoka.com/jabberd2/releases/
+        url       = http://codex.xiaoka.com/pub/jabberd2/releases/
         regex     = jabberd-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
