@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      0.14.0
-Release:      20080620
+Version:      1.3.2
+Release:      20090429
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/aria2/aria2c-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
+Patch0:       aria2.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,15 +62,17 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n aria2c-%{version}
+    %setup -q -n aria2-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags}" \
+    CXXFLAGS="%{l_cxxflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lstdc++" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
