@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Artistic
-Version:      0.6
-Release:      20090130
+Version:      0.6.1
+Release:      20090429
 
 #   list of sources
 Source0:      http://zsync.moria.org.uk/download/zsync-%{version}.tar.bz2
