@@ -132,7 +132,7 @@
 %define       V_module_nodeauthor          6.x-1.8
 %define       V_module_nodehierarchy       6.x-1.2
 %define       V_module_nodeupdates         6.x-1.0
-%define       V_module_pagestyle           6.x-1.2
+%define       V_module_pagestyle           6.x-1.3
 %define       V_module_pathauto            6.x-1.1
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4-beta2
@@ -170,7 +170,7 @@
 %define       V_module_taxonomy_manager    6.x-1.x-dev
 %define       V_module_taxonomy_vtn        6.x-1.2
 %define       V_module_teleport            6.x-1.3
-%define       V_module_textsize            6.x-1.2
+%define       V_module_textsize            6.x-1.3
 %define       V_module_texy                6.x-1.3
 %define       V_module_themebuilder        6.x-1.x-dev
 %define       V_module_themesettingsapi    6.x-1.4
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090428
+Release:      20090429
 
 #   package options
 %option       with_mysql   yes
