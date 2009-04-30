@@ -22,7 +22,7 @@
 ##
 
 #   package versions (core)
-%define       V_drupal                     6.10
+%define       V_drupal                     6.11
 
 #   package versions (extension modules)
 %define       V_module_acl                 6.x-1.0-beta2
@@ -36,7 +36,7 @@
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
 %define       V_module_backup_migrate      6.x-1.2
-%define       V_module_biblio              6.x-1.2
+%define       V_module_biblio              6.x-1.4
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta1
 %define       V_module_cck                 6.x-2.2
@@ -74,7 +74,7 @@
 %define       V_module_feedapi             6.x-1.6
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha2
-%define       V_module_fivestar            6.x-1.13
+%define       V_module_fivestar            6.x-1.14
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flash_gallery       6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.1
@@ -231,7 +231,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090429
+Release:      20090430
 
 #   package options
 %option       with_mysql   yes
