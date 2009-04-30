@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.2
-%define       V_minor  23
+%define       V_major  2.4
+%define       V_minor  7
 %define       V_perl   1.6
 
 #   package information
@@ -37,13 +37,13 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20080922
+Release:      20090430
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://spruce.sourceforge.net/gmime/sources/v%{V_major}/gmime-%{version}.tar.gz
+Source0:      http://download.gnome.org/sources/gmime/%{V_major}/gmime-%{version}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar.gz
 Patch0:       gmime.patch
 
@@ -69,9 +69,9 @@ AutoReqProv:  no
 %track
     prog gmime = {
         version   = %{version}
-        url       = http://spruce.sourceforge.net/gmime/sources/
-        regex     = (v\d+\.\d+)
-        url       = http://spruce.sourceforge.net/gmime/sources/__NEWVER__/
+        url       = http://download.gnome.org/sources/gmime
+        regex     = (\d+\.\d+)/
+        url       = http://download.gnome.org/sources/gmime/__NEWVER__/
         regex     = gmime-(__VER__)\.tar\.gz
     }
     prog gmime:MIME-Fast = {
