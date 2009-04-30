@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      7.11.1
-Release:      20090405
+Release:      20090430
 
 #   list of sources
 Source0:      ftp://ftp.rug.nl/contrib/frank/software/linux/icmake/icmake_%{version}.tar.gz
@@ -64,6 +64,7 @@ AutoReqProv:  no
 %build
     %{l_shtool} subst \
         -e 's;-g -Wall;;' \
+        -e 's;bash;sh;' \
         bootstrap.sh
     %{l_shtool} subst \
         -e 's;/usr/bin;%{l_prefix}/bin;' \
