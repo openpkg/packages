@@ -1,6 +1,6 @@
-Index: RRDTool-OO-0.24/Makefile.PL
---- RRDTool-OO-0.24/Makefile.PL.orig	2008-01-24 04:29:54 +0100
-+++ RRDTool-OO-0.24/Makefile.PL	2008-12-16 08:35:38 +0100
+Index: RRDTool-OO-0.25/Makefile.PL
+--- RRDTool-OO-0.25/Makefile.PL.orig	2008-01-24 04:29:54 +0100
++++ RRDTool-OO-0.25/Makefile.PL	2008-12-16 08:35:38 +0100
 @@ -2,55 +2,12 @@
  use ExtUtils::MakeMaker;
  use File::Basename;
@@ -57,9 +57,9 @@ Index: RRDTool-OO-0.24/Makefile.PL
                           RRDs          => 0,
                           }, # e.g., Module::Name => 1.1
      ($] >= 5.005 ?     ## Add these new keywords supported since 5.005
-Index: RRDTool-OO-0.24/lib/RRDTool/OO.pm
---- RRDTool-OO-0.24/lib/RRDTool/OO.pm.orig	2008-05-20 11:17:57 +0200
-+++ RRDTool-OO-0.24/lib/RRDTool/OO.pm	2008-12-16 08:35:38 +0100
+Index: RRDTool-OO-0.25/lib/RRDTool/OO.pm
+--- RRDTool-OO-0.25/lib/RRDTool/OO.pm.orig	2008-05-20 11:17:57 +0200
++++ RRDTool-OO-0.25/lib/RRDTool/OO.pm	2008-12-16 08:35:38 +0100
 @@ -5,7 +5,6 @@
  use warnings;
  use Carp;
