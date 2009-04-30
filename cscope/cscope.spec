@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      BSD
-Version:      15.7
-Release:      20090327
+Version:      15.7a
+Release:      20090501
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.bz2
