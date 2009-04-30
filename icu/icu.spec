@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.8
-%define       V_dist  3_8
+%define       V_opkg  4.2
+%define       V_dist  4_2_d01
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20090430
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -79,6 +79,7 @@ AutoReqProv:  no
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
           --sysconfdir=%{l_prefix}/etc/icu \
           --includedir=%{l_prefix}/include/icu \
           --with-data-packaging=files \
