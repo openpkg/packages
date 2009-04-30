@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      Open Source
-Version:      1.2.1
-Release:      20090428
+Version:      1.2.2
+Release:      20090430
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/jclazz/jclazz-%{version}-full.tar.bz2
