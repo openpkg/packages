@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_bzr_major 1.13
-%define       V_bzr_full  1.13.2
+%define       V_bzr_major 1.14
+%define       V_bzr_full  1.14
 %define       V_bzrtools  1.14.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20090429
+Release:      20090430
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
