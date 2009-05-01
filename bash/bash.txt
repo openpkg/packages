@@ -13,7 +13,7 @@ set output-meta on
 set meta-flag on
 set convert-meta off
 
-#   show all completions immediately instead of ringing the 
+#   show all completions immediately instead of ringing the bell
 set show-all-if-ambiguous on
 set show-all-if-unmodified on
 
@@ -40,11 +40,19 @@ fi
 #   environment permissions
 umask 022
 
+#   filesystem handling
+shopt -s cdspell
+shopt -s no_empty_cmd_completion
+shopt -s checkhash
+
 #   history functionality
+shopt -s cmdhist
 shopt -s histappend
-HISTSIZE=100
-HISTFILESIZE=100
+shopt -s lithist
+HISTSIZE=1000
+HISTFILESIZE=1000
 HISTIGNORE="&"
+HISTTIMEFORMAT='%Y-%m-%d %H:%M:%S  '
 </file>
 <file name="bashrc">
 ##
