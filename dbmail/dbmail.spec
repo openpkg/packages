@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090203
+Release:      20090501
 
 #   package options
 %option       with_fsl    yes
@@ -64,8 +64,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20060823, MTA, perl
-BuildPreReq:  libiconv, gettext, gc, glib2, gmime
-PreReq:       libiconv, gettext, gc, glib2, gmime
+BuildPreReq:  libiconv, gettext, gc, glib2, gmime22
+PreReq:       libiconv, gettext, gc, glib2, gmime22
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
