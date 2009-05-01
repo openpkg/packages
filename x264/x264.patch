@@ -1,6 +1,6 @@
 Index: configure
---- configure.orig	2009-03-05 22:45:09 +0100
-+++ configure	2009-03-08 12:08:25 +0100
+--- configure.orig	2009-04-30 22:45:10 +0200
++++ configure	2009-05-01 11:08:33 +0200
 @@ -244,7 +244,7 @@
        ASFLAGS="$ASFLAGS -f elf"
      fi
@@ -10,3 +10,17 @@ Index: configure
      ARCH="X86_64"
      AS="yasm"
      if [ "$SYS" = MACOSX ];then
+Index: encoder/analyse.c
+--- encoder/analyse.c.orig	2009-04-30 22:45:10 +0200
++++ encoder/analyse.c	2009-05-01 11:14:38 +0200
+@@ -37,6 +37,10 @@
+ #include "analyse.h"
+ #include "rdo.c"
+ 
++#if defined(__FreeBSD__)
++#define log2f(x) (logf((x)) / logf(2))
++#endif
++
+ typedef struct
+ {
+     /* 16x16 */
