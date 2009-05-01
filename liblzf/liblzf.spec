@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD-style
-Version:      3.4
-Release:      20080908
+Version:      3.5
+Release:      20090501
 
 #   list of sources
 Source0:      http://dist.schmorp.de/liblzf/liblzf-%{version}.tar.gz
