@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090501
+Release:      20090502
 
 #   package options
 %option       with_perl  no
@@ -67,14 +67,14 @@ AutoReqProv:  no
     Multipurpose Internet Mail Extension (MIME).
 
 %track
-    prog gmime = {
+    prog gmime22 = {
         version   = %{version}
         url       = http://download.gnome.org/sources/gmime
         regex     = (2\.2)/
         url       = http://download.gnome.org/sources/gmime/__NEWVER__/
         regex     = gmime-(__VER__)\.tar\.gz
     }
-    prog gmime:MIME-Fast = {
+    prog gmime22:MIME-Fast = {
         version   = %{V_perl}
         url       = http://www.cpan.org/modules/by-module/MIME/
         regex     = MIME-Fast-(__VER__)\.tar\.gz
