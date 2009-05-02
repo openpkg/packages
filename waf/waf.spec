@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      1.5.5
-Release:      20090420
+Version:      1.5.6
+Release:      20090502
 
 #   list of sources
 Source0:      http://waf.googlecode.com/files/waf-%{version}.tar.bz2
