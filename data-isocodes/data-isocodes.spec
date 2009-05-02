@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.8
-%define       V_dist   3.8
-%define       V_subdir 3.8
+%define       V_opkg   3.9
+%define       V_dist   3.9
+%define       V_subdir 3.9
 
 #   package information
 Name:         data-isocodes
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20090403
+Release:      20090502
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.gz
@@ -74,9 +74,6 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes
-    %{l_shtool} install -c \
-        notes/iso-3166.tab \
-        $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-1.txt
     %{l_shtool} install -c \
         iso_3166/iso_3166.xml \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-isocodes/iso-3166-1.xml
