@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_build 2245
-%define       V_date  20090430
+%define       V_date  20090502
 
 #   package information
 Name:         x264
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_build}
-Release:      20090501
+Release:      20090503
 
 #   list of sources
 Source0:      ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-%{V_date}-%{V_build}.tar.bz2
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog x264 = {
         version   = %{V_build}
         url       = ftp://ftp.videolan.org/pub/videolan/x264/snapshots/
-        regex     = x264-snapshot-\d+-(\d+)\.tar\.bz2
+        regex     = x264-snapshot-(2009|2010)\d+-(\d+)\.tar\.bz2
     }
 
 %prep
