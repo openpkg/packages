@@ -144,7 +144,7 @@ AutoReqProv:  no
     prog dhtml:prototype = {
         version   = %{V_prototype}
         url       = http://www.prototypejs.org/download
-        regex     = version&mdash;(\d+\.\d+\.\d+)
+        regex     = version&mdash;(\d+\.\d+(?:\.\d+)+)\s+
     }
     prog dhtml:scriptaculous = {
         version   = %{V_scriptaculous}
