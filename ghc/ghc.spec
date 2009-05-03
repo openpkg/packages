@@ -169,9 +169,7 @@ AutoReqProv:  no
         l_boot="`pwd`/ghc-boot"
         PATH="$l_boot/bin:$PATH"
     fi
-    %{l_make} %{l_mflags} $m_target \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} $m_target DESTDIR=$RPM_BUILD_ROOT
 
     #   adjust and strip down installation
     for prog in ghc ghc-pkg ghci; do
