@@ -1,19 +1,23 @@
 Index: Makefile
---- Makefile.orig	2008-04-10 18:24:40 +0200
-+++ Makefile	2008-04-14 07:57:01 +0200
-@@ -101,19 +101,19 @@
+--- Makefile.orig	2008-12-06 18:36:33 +0100
++++ Makefile	2009-05-03 10:01:18 +0200
+@@ -103,11 +103,11 @@
  
  linestack-cmd$(EXEEXT): src/linestack-cmd.o $(objs) $(LIBIRC)
  	@echo Linking $@
 -	@$(LD) $(LIBS) -lreadline -rdynamic -o $@ $^
-+	@$(LD) $(LDFLAGS) -o $@ $^ $(LIBS)
++	@$(LD) $(LIBS) -o $@ $^ $(LIBS)
  
  ctrlproxy$(EXEEXT): src/main.o $(objs) $(LIBIRC)
  	@echo Linking $@
 -	@$(LD) $(LDFLAGS) -rdynamic -o $@ $^ $(LIBS)
 +	@$(LD) $(LDFLAGS) -o $@ $^ $(LIBS)
  
- ctrlproxyd$(EXEEXT): daemon/main.o $(objs) $(LIBIRC)
+ src/settings.o: CFLAGS+=-DSYSCONFDIR=\"${sysconfdir}\"
+ 
+@@ -119,11 +119,11 @@
+ 
+ ctrlproxyd$(EXEEXT): $(daemon_objs) $(objs) $(LIBIRC)
  	@echo Linking $@
 -	@$(LD) $(LDFLAGS) -rdynamic -o $@ $^ $(LIBS)
 +	@$(LD) $(LDFLAGS) -o $@ $^ $(LIBS)
@@ -26,12 +30,12 @@ Index: Makefile
  %.o: %.c
  	@echo Compiling $<
 Index: Makefile.settings.in
---- Makefile.settings.in.orig	2008-04-10 18:24:40 +0200
-+++ Makefile.settings.in	2008-04-14 07:56:03 +0200
-@@ -9,12 +9,12 @@
- localedir = @datadir@/locale
+--- Makefile.settings.in.orig	2008-12-06 18:36:33 +0100
++++ Makefile.settings.in	2009-05-03 09:59:50 +0200
+@@ -10,12 +10,12 @@
  INSTALL = @INSTALL@
  bindir = @bindir@
+ sbindir = @sbindir@
 -docdir = @prefix@/share/doc/ctrlproxy
 +docdir = @prefix@/share/ctrlproxy
  modulesdir = @libdir@/ctrlproxy
@@ -41,20 +45,18 @@ Index: Makefile.settings.in
 -destincludedir = $(includedir)/ctrlproxy-3.0
 +destincludedir = $(includedir)/ctrlproxy
  cdatadir = @datadir@/ctrlproxy
- EXEEXT = @EXEEXT@
- OBJEXT = @OBJEXT@
+ sysconfdir = @sysconfdir@
+ localstatedir = @localstatedir@
 Index: src/internals.h
---- src/internals.h.orig	2008-04-10 18:24:41 +0200
-+++ src/internals.h	2008-04-14 07:56:03 +0200
-@@ -28,9 +28,10 @@
+--- src/internals.h.orig	2008-12-06 18:36:33 +0100
++++ src/internals.h	2009-05-03 09:59:50 +0200
+@@ -28,8 +28,8 @@
  #ifdef HAVE_UNISTD_H
  #  include <unistd.h>
  #endif
-+#include <sys/types.h>
- #include <netdb.h>
-+#include <netinet/in.h>
+-#include <netdb.h>
+ #include <sys/types.h>
++#include <netdb.h>
  #include <sys/socket.h>
--#include <sys/types.h>
- #include <errno.h>
- #include <stdio.h>
- #include <stdlib.h>
+ #include <netinet/in.h>
+ #include <arpa/inet.h>

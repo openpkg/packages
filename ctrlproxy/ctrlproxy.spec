@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.0.7
-%define       V_dist  3.0.7
+%define       V_opkg  3.0.8
+%define       V_dist  3.0.8
 
 #   package information
 Name:         ctrlproxy
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080615
+Release:      20090503
 
 #   list of sources
 Source0:      http://www.ctrlproxy.org/releases/ctrlproxy-%{V_dist}.tar.gz
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  glib2, gnutls, readline
-PreReq:       glib2, gnutls, readline
+BuildPreReq:  glib2, gnutls, libtasn1, readline
+PreReq:       glib2, gnutls, libtasn1, readline
 AutoReq:      no
 AutoReqProv:  no
 
@@ -71,12 +71,15 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    ( echo "ac_cv_path_KRB5_CONFIG=no"
+    ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} `pkg-config readline glib-2.0 --cflags-only-other`" \
-    CPPFLAGS="%{l_cppflags} `pkg-config readline glib-2.0 --cflags-only-I`" \
-    LDFLAGS="%{l_ldflags} `pkg-config readline glib-2.0 --libs-only-other`" \
-    LIBS="`pkg-config readline glib-2.0 --libs-only-l`" \
+    CFLAGS="%{l_cflags -O} `pkg-config readline glib-2.0 gnutls libtasn1 --cflags-only-other`" \
+    CPPFLAGS="%{l_cppflags} `pkg-config readline glib-2.0 gnutls libtasn1 --cflags-only-I`" \
+    LDFLAGS="%{l_ldflags} `pkg-config readline glib-2.0 gnutls libtasn1 --libs-only-other`" \
+    LIBS="`pkg-config readline glib-2.0 gnutls libtasn1 --libs-only-l`" \
     ./configure \
+        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
