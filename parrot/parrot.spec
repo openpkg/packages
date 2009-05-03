@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      1.0.0
-Release:      20090319
+Version:      1.1.0
+Release:      20090503
 
 #   package options
 %option       with_gmp     yes
@@ -41,7 +41,7 @@ Release:      20090319
 %option       with_icu     no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
@@ -76,7 +76,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.parrot.org/pub/parrot/releases/stable/
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/devel/
         regex     = (\d+\.\d+\.\d+)/
     }
 
@@ -134,7 +134,7 @@ AutoReqProv:  no
 
     #   strip down and adjust installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/blib
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/parrot/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
