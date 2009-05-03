@@ -24,9 +24,9 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_base  1.1.19
-%define       V_xml   1.0.14
-%define       V_cego  2.3.1
+%define       V_base  1.1.20
+%define       V_xml   1.0.15
+%define       V_cego  2.3.2
 %define       V_jdbc  1.2.13
 
 #   package information
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20090415
+Release:      20090503
 
 #   package options
 %option       with_jdbc   no
