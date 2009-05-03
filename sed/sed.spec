@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      4.2
-Release:      20090430
+Release:      20090503
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
@@ -75,6 +75,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
