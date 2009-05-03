@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.6.3
-%define       V_dist 3_6_3
+%define       V_opkg 3.6.4
+%define       V_dist 3_6_4
 
 #   package information
 Name:         openfire
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090110
+Release:      20090503
 
 #   list of sources
 Source0:      http://download.igniterealtime.org/openfire/openfire_src_%{V_dist}.tar.gz
