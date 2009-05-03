@@ -25,7 +25,7 @@
 %define       V_perl                  5.10.0
 %define       V_mldbm                 2.01
 %define       V_mldbm_sync            0.30
-%define       V_log_log4perl          1.21
+%define       V_log_log4perl          1.22
 %define       V_tm                    1.45
 
 #   package information
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090414
+Release:      20090503
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CH/CHAMAS/MLDBM-%{V_mldbm}.tar.gz
