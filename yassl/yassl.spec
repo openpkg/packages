@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
-Version:      1.9.2
-Release:      20080925
+Version:      1.9.6
+Release:      20090503
 
 #   list of sources
 Source0:      http://yassl.com/yassl-%{version}.zip
@@ -70,7 +70,8 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
@@ -79,7 +80,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include/yassl \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        taocrypt/src/libtaocrypt.a src/libyassl.a \
+        taocrypt/src/.libs/libtaocrypt.a src/.libs/libyassl.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     cp -rp include/* $RPM_BUILD_ROOT%{l_prefix}/include/yassl/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
