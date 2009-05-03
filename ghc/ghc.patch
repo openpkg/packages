@@ -1,26 +1,12 @@
 Index: mk/config.mk.in
---- mk/config.mk.in.orig	2006-10-10 21:03:51 +0200
-+++ mk/config.mk.in	2006-10-11 17:58:33 +0200
-@@ -512,8 +512,8 @@
- # Unix: override libdir and datadir to put ghc-specific stuff in
- # a subdirectory with the version number included.
+--- mk/config.mk.in.orig	2009-03-30 19:13:16 +0200
++++ mk/config.mk.in	2009-05-03 10:07:45 +0200
+@@ -625,7 +625,7 @@
+ # where package.conf is, so we just set it globally).
  #
--libdir     = $(libdir0)/ghc-$(ProjectVersion)
--datadir    = $(datadir0)/ghc-$(ProjectVersion)
-+libdir     = $(libdir0)/ghc
-+datadir    = $(datadir0)/ghc
+ datarootdir := $(datadir0)
+-libdir      := $(libdir0)/ghc-$(ProjectVersion)
++libdir      := $(libdir0)/ghc
+ datadir     := $(libdir)
  
- endif # Windows
- 
-Index: configure
---- configure.orig	2007-04-24 02:27:26 +0200
-+++ configure	2008-06-08 00:07:41 +0200
-@@ -2590,7 +2590,7 @@
-       exit 1
-    else
-    $PerlCmd -v >conftest.out 2>&1
--   if grep "v5.6" conftest.out >/dev/null 2>&1; then
-+   if grep "v5.10" conftest.out >/dev/null 2>&1; then
-       :
-    else
-       if grep "v5.8" conftest.out >/dev/null 2>&1; then
+ # New autoconf (>= 2.60?) make a configure with --docdir=DIR etc flags.

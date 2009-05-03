@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_source   6.6.1
-%define       V_boot_bsd 6.6
-%define       V_boot_lnx 6.6
-%define       V_boot_sol 6.6
+%define       V_source   6.10.2
+%define       V_boot_bsd 6.8.3
+%define       V_boot_lnx 6.10.2
+%define       V_boot_sol 6.10.2
 
 #   package information
 Name:         ghc
@@ -38,14 +38,14 @@ Class:        EVAL
 Group:        Language
 License:      X11-style
 Version:      %{V_source}
-Release:      20080814
+Release:      20090503
 
 #   list of sources
 Source0:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src.tar.bz2
 Source1:      http://haskell.org/ghc/dist/%{V_source}/ghc-%{V_source}-src-extralibs.tar.bz2
 Source2:      http://haskell.org/ghc/dist/%{V_boot_bsd}/FreeBSD/ghc-%{V_boot_bsd}-i386-unknown-freebsd6-boot.tar.bz2
 Source3:      http://haskell.org/ghc/dist/%{V_boot_lnx}/ghc-%{V_boot_lnx}-i386-unknown-linux.tar.bz2
-Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/ghc-%{V_boot_sol}-sparc-sun-solaris2.tar.bz2
+Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/maeder/ghc-%{V_boot_sol}-sparc-sun-solaris2.tar.bz2
 Patch0:       ghc.patch
 
 #   build information
@@ -53,6 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
 PreReq:       OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  gmp
+PreReq:       gmp
 AutoReq:      no
 AutoReqProv:  no
 
@@ -122,13 +124,15 @@ AutoReqProv:  no
     else
         #   use the pre-built bootstrap distribution in-place
         #   and perform a full-featured stage 1 and stage 2 build
+        l_boot="`pwd`/ghc-boot"
         ( cd ghc-*-boot
-          ./configure
-          %{l_make} %{l_mflags} in-place
-          rm -f bin/*/ghc-[0-9]*.sh
+          ./configure --prefix="$l_boot"
+          %{l_make} %{l_mflags}
+          %{l_make} %{l_mflags} install
         ) || exit $?
-        l_ghc="`pwd`/`echo ghc-*-boot/bin/*/ghc-[0-9]*`"
+        l_ghc="$l_boot/bin/ghc"
         m_target="bootstrap"
+        PATH="$l_boot/bin:$PATH"
     fi
 
     #   workaround build-time ~/.ghc/ storage
@@ -146,7 +150,9 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --with-ghc="${l_ghc}" \
-        --with-gcc="%{l_cc}"
+        --with-gcc="%{l_cc}" \
+        --with-gmp-includes=%{l_prefix}/include \
+        --with-gmp-libraries=%{l_prefix}/lib
 
     #   build program
     %{l_make} %{l_mflags} $m_target
@@ -160,6 +166,8 @@ AutoReqProv:  no
     else
         #   install the stage 2
         m_target="install"
+        l_boot="`pwd`/ghc-boot"
+        PATH="$l_boot/bin:$PATH"
     fi
     %{l_make} %{l_mflags} $m_target \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -172,6 +180,7 @@ AutoReqProv:  no
             $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
     done
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
