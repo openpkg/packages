@@ -177,6 +177,9 @@ AutoReqProv:  no
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog-%{version} \
             $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
     done
+    %{l_shtool} subst \
+        -e 's;bin/ghc-[0-9.]*;bin/ghc;' \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ghci
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
 
