@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20090501
+Release:      20090503
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -144,7 +144,7 @@ AutoReqProv:  no
     prog dhtml:prototype = {
         version   = %{V_prototype}
         url       = http://www.prototypejs.org/download
-        regex     = version&mdash;(__VER__)
+        regex     = version&mdash;(\d+\.\d+\.\d+)
     }
     prog dhtml:scriptaculous = {
         version   = %{V_scriptaculous}
