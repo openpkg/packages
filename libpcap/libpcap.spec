@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      1.0.0
-Release:      20081028
+Release:      20090503
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{version}.tar.gz
@@ -67,6 +67,7 @@ AutoReqProv:  no
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man

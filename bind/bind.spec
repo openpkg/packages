@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20090108
+Release:      20090503
 
 #   package options
 %option       with_dnssec    yes
@@ -116,6 +116,7 @@ Conflicts:    powerdns
 %if "%{with_dnssec}" == "yes"
     LIBS="$LIBS `pkg-config openssl --libs`"
 %endif
+    GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
