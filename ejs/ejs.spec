@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20090428
+Release:      20090504
 
 #   list of sources
 Source0:      http://www.ejscript.org/software/ejs-src-%{V_base}-%{V_rev}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog ejs = {
         version   = %{version}
         url       = http://www.ejscript.org/downloads/ejs/download.php
-        regex     = ejs-(__VER__)\.tar\.gz
+        regex     = ejs-src-(__VER__-\d+)\.tar\.gz
     }
 
 %prep
