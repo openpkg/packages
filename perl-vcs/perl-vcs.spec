@@ -35,6 +35,7 @@
 %define       V_text_diff       0.35
 %define       V_text_patch      1.4
 %define       V_svn_look        0.14.12
+%define       V_mtn_automate    0.04
 
 #   package information
 Name:         perl-vcs
@@ -47,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090320
+Release:      20090504
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
@@ -62,6 +63,7 @@ Source8:      http://www.cpan.org/modules/by-module/Rcs/Rcs-Parser-%{V_rcs_parse
 Source9:      http://www.cpan.org/modules/by-module/Text/Text-Diff-%{V_text_diff}.tar.gz
 Source10:     http://www.cpan.org/modules/by-module/Text/Text-Patch-%{V_text_patch}.tar.gz
 Source11:     http://www.cpan.org/modules/by-module/SVN/SVN-Look-%{V_svn_look}.tar.gz
+Source12:     http://www.cpan.org/authors/id/A/AE/AECOOPER/monotone/Monotone-AutomateStdio-%{V_mtn_automate}.tar.gz
 Patch0:       perl-vcs.patch
 
 #   build information
@@ -88,6 +90,7 @@ AutoReqProv:  no
     - Text::Diff (%{V_text_diff})
     - Text::Patch (%{V_text_patch})
     - SVN::Look (%{V_svn_look})
+    - Monotone::AutomateStdio (%{V_mtn_automate})
 
 %track
     prog perl-vcs:Algorithm-Diff = {
@@ -150,6 +153,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/SVN/
         regex     = SVN-Look-(__VER__)\.tar\.gz
     }
+    prog perl-vcs:Monotone-AutomateStdio = {
+        version   = %{V_mtn_automate}
+        url       = http://www.cpan.org/authors/id/A/AE/AECOOPER/monotone/
+        regex     = Monotone-AutomateStdio-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -164,6 +172,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -185,6 +194,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE12} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
