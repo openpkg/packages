@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg                     1.6.0.9
-%define       V_asterisk                 1.6.0.9
-%define       V_asterisk_addons          1.6.0.1
+%define       V_opkg                     1.6.1.0
+%define       V_asterisk                 1.6.1.0
+%define       V_asterisk_addons          1.6.1.0
 %define       V_asterisk_sounds_core_en  1.4.15
 %define       V_asterisk_sounds_core_de  current
 %define       V_asterisk_sounds_extra_en 1.4.9
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        VoIP
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090407
+Release:      20090504
 
 #   package options
 %option       with_dahdi   no
@@ -59,10 +59,10 @@ Release:      20090407
 %option       with_odbc    no
 
 #   list of sources
-Source0:      http://downloads.digium.com/pub/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
-Source1:      http://downloads.digium.com/pub/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
-Source2:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core_en}.tar.gz
-Source3:      http://downloads.digium.com/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra_en}.tar.gz
+Source0:      http://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-%{V_asterisk}.tar.gz
+Source1:      http://downloads.asterisk.org/pub/telephony/asterisk/releases/asterisk-addons-%{V_asterisk_addons}.tar.gz
+Source2:      http://downloads.asterisk.org/pub/telephony/sounds/releases/asterisk-core-sounds-en-alaw-%{V_asterisk_sounds_core_en}.tar.gz
+Source3:      http://downloads.asterisk.org/pub/telephony/sounds/releases/asterisk-extra-sounds-en-alaw-%{V_asterisk_sounds_extra_en}.tar.gz
 Source4:      http://www.amooma.de/asterisk/sprachbausteine/asterisk-core-sounds-de-gsm-%{V_asterisk_sounds_core_de}.tar.gz
 Source5:      ftp://ftp.chan-capi.org/chan-capi/chan_capi-%{V_chan_capi}.tar.gz
 Source6:      asterisk.txt
@@ -74,8 +74,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
 PreReq:       OpenPKG, openpkg >= 20040130, MTA
-BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime
-PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime
+BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime22
+PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime22
 %if "%{with_ogg}" == "yes"
 BuildPreReq:  vorbis-libs
 PreReq:       vorbis-libs
@@ -134,22 +134,22 @@ AutoReqProv:  no
 %track
     prog asterisk = {
         version   = %{V_asterisk}
-        url       = http://downloads.digium.com/pub/asterisk/releases/
+        url       = http://downloads.asterisk.org/pub/telephony/asterisk/releases/
         regex     = asterisk-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:addons = {
         version   = %{V_asterisk_addons}
-        url       = http://downloads.digium.com/pub/asterisk/releases/
+        url       = http://downloads.asterisk.org/pub/telephony/asterisk/releases/
         regex     = asterisk-addons-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:sounds_core_en = {
         version   = %{V_asterisk_sounds_core_en}
-        url       = http://downloads.digium.com/pub/telephony/sounds/releases/
+        url       = http://downloads.asterisk.org/pub/telephony/sounds/releases/
         regex     = asterisk-core-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:sounds_extra_en = {
         version   = %{V_asterisk_sounds_extra_en}
-        url       = http://downloads.digium.com/pub/telephony/sounds/releases/
+        url       = http://downloads.asterisk.org/pub/telephony/sounds/releases/
         regex     = asterisk-extra-sounds-en-alaw-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog asterisk:sounds_core_de = {
@@ -168,6 +168,7 @@ AutoReqProv:  no
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 1
     %setup -q -n asterisk-%{V_asterisk} -D -T -a 5
     %patch -p0
+    exit 0
     cp %{SOURCE2} %{SOURCE3} sounds/
     %{l_shtool} subst \
         -e 's;\(CORE_SOUNDS_VERSION\):=.*$;\1:=%{V_asterisk_sounds_core_en};' \
@@ -216,12 +217,15 @@ AutoReqProv:  no
         -e 's;lua5\.1/lua\.h;lua/lua.h;' \
         -e 's;ffmpeg/avcodec\.h;libavcodec/avcodec.h;' \
         configure
-    ( echo "ac_cv_prog_CONFIG_GMIME='pkg-config gmime-2.0'"
+    ( echo "ac_cv_prog_CONFIG_GMIME=%{l_prefix}/bin/gmime-config"
     ) >config.cache
     cflags="%{l_cflags -O}"
     cppflags="%{l_cppflags ncurses lua .}"
     ldflags="%{l_ldflags}"
     libs=""
+    cppflags="$cppflags `pkg-config gmime-2.0 --cflags-only-I`"
+    ldflags="$ldflags `pkg-config gmime-2.0 --libs-only-L`"
+    libs="$libs `pkg-config gmime-2.0 --libs-only-l`"
 %if "%{with_ogg}" == "yes"
     libs="$libs -logg -lm"
 %endif
