@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      0.2
-Release:      20090428
+Version:      0.3
+Release:      20090504
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzlib-%{version}.tar.gz
+Patch0:       lzlib.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -74,7 +76,8 @@ AutoReqProv:  no
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install

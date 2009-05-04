@@ -1,0 +1,12 @@
+Index: Makefile.in
+--- Makefile.in.orig	2009-05-03 02:47:51 +0200
++++ Makefile.in	2009-05-04 08:43:02 +0200
+@@ -83,7 +83,7 @@
+ 	$(INSTALL_DATA) ./$(libname).a $(DESTDIR)$(libdir)/$(libname).a
+ 	if test -n "$(progname_shared)" ; then \
+ 	  $(INSTALL_PROGRAM) ./$(libname).so.$(pkgversion) $(DESTDIR)$(libdir)/$(libname).so.$(pkgversion) ; \
+-	  if test -a $(DESTDIR)$(libdir)/$(libname).so.$(soversion) ; then \
++	  if test -f $(DESTDIR)$(libdir)/$(libname).so.$(soversion) ; then \
+ 	    run_ldconfig=no ; rm -f $(DESTDIR)$(libdir)/$(libname).so.$(soversion) ; \
+ 	  else run_ldconfig=yes ; \
+ 	  fi ; \
