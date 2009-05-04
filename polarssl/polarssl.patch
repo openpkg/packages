@@ -1,0 +1,15 @@
+Index: library/net.c
+--- library/net.c.orig	2009-05-03 18:08:42 +0200
++++ library/net.c	2009-05-04 08:13:14 +0200
+@@ -55,7 +55,11 @@
+ #include <fcntl.h>
+ #include <netdb.h>
+ #include <errno.h>
++#ifdef __FreeBSD__
++#include <sys/endian.h>
++#else
+ #include <endian.h>
++#endif
+ 
+ #endif
+ 
