@@ -37,9 +37,9 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.6.2.4/Documentation/Makefile
---- git-1.6.2.4/Documentation/Makefile.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.2.4/Documentation/Makefile	2009-03-04 22:59:49 +0100
+Index: git-1.6.2.5/Documentation/Makefile
+--- git-1.6.2.5/Documentation/Makefile.orig	2009-03-04 09:18:50 +0100
++++ git-1.6.2.5/Documentation/Makefile	2009-03-04 22:59:49 +0100
 @@ -50,10 +50,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
@@ -53,9 +53,9 @@ Index: git-1.6.2.4/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.6.2.4/Makefile
---- git-1.6.2.4/Makefile.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.2.4/Makefile	2009-03-04 23:00:34 +0100
+Index: git-1.6.2.5/Makefile
+--- git-1.6.2.5/Makefile.orig	2009-03-04 09:18:50 +0100
++++ git-1.6.2.5/Makefile	2009-03-04 23:00:34 +0100
 @@ -198,7 +198,7 @@
  infodir = share/info
  gitexecdir = libexec/git-core
@@ -79,9 +79,9 @@ Index: git-1.6.2.4/Makefile
  	endif
  	BUILTIN_OBJS += builtin-http-fetch.o
  	EXTLIBS += $(CURL_LIBCURL)
-Index: git-1.6.2.4/perl/Makefile.PL
---- git-1.6.2.4/perl/Makefile.PL.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.2.4/perl/Makefile.PL	2009-03-04 22:55:27 +0100
+Index: git-1.6.2.5/perl/Makefile.PL
+--- git-1.6.2.5/perl/Makefile.PL.orig	2009-03-04 09:18:50 +0100
++++ git-1.6.2.5/perl/Makefile.PL	2009-03-04 22:55:27 +0100
 @@ -26,5 +26,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
