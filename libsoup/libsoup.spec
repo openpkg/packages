@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 2.26
+%define       V_major 2.27
 %define       V_minor 1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090414
+Release:      20090505
 
 #   package options
 %option       with_ssl  no
