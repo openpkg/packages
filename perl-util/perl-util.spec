@@ -35,7 +35,7 @@
 %define       V_class_returnvalue        0.55
 %define       V_class_xpath              1.4
 %define       V_class_autouse            1.29
-%define       V_class_accessor           0.31
+%define       V_class_accessor           0.33
 %define       V_class_accessor_assert    1.40
 %define       V_class_accessor_chained   0.01
 %define       V_class_accessor_lvalue    0.11
@@ -55,7 +55,7 @@
 %define       V_data_compare             1.21
 %define       V_data_dumper_simple       0.11
 %define       V_data_hierarchy           0.34
-%define       V_exception_class          1.26
+%define       V_exception_class          1.27
 %define       V_geography_countries      2009041301
 %define       V_object_realize_later     0.18
 %define       V_object_multitype         0.05
@@ -105,7 +105,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090414
+Release:      20090505
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
