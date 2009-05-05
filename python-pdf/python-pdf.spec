@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20090504
+Release:      20090505
 
 #   list of sources
 Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     prog python-pdf:pypdf = {
         version   = %{V_pypdf}
         url       = http://pybrary.net/pyPdf/
-        regex     = pyPDF-(__VER__)\.tar\.gz
+        regex     = pyPdf-(__VER__)\.tar\.gz
     }
 
 %prep
