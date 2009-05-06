@@ -9,9 +9,9 @@ Index: Net-Packet-3.26/Makefile.PL
        Bit::Vector   => 0,
     },
     ABSTRACT_FROM => 'lib/Net/Packet.pm',
-Index: Net-Patricia-1.14.52/libpatricia/patricia.c
---- Net-Patricia-1.14.52/libpatricia/patricia.c.orig	2005-12-07 21:55:39 +0100
-+++ Net-Patricia-1.14.52/libpatricia/patricia.c	2008-01-01 22:05:18 +0100
+Index: Net-Patricia-1.15/libpatricia/patricia.c
+--- Net-Patricia-1.15/libpatricia/patricia.c.orig	2005-12-07 21:55:39 +0100
++++ Net-Patricia-1.15/libpatricia/patricia.c	2008-01-01 22:05:18 +0100
 @@ -38,24 +38,24 @@
  /* prefix_tochar
   * convert prefix information to bytes
@@ -119,9 +119,9 @@ Index: Net-Patricia-1.14.52/libpatricia/patricia.c
      int i, j, r;
  
      assert (patricia);
-Index: Net-Patricia-1.14.52/libpatricia/patricia.h
---- Net-Patricia-1.14.52/libpatricia/patricia.h.orig	2005-12-07 21:54:52 +0100
-+++ Net-Patricia-1.14.52/libpatricia/patricia.h	2008-01-01 22:05:18 +0100
+Index: Net-Patricia-1.15/libpatricia/patricia.h
+--- Net-Patricia-1.15/libpatricia/patricia.h.orig	2005-12-07 21:54:52 +0100
++++ Net-Patricia-1.15/libpatricia/patricia.h	2008-01-01 22:05:18 +0100
 @@ -15,10 +15,10 @@
  #ifndef _PATRICIA_H
  #define _PATRICIA_H
