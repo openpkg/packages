@@ -93,6 +93,7 @@
 %define       V_self                     0.32
 %define       V_capitalization           0.03
 %define       V_check_isa                0.04
+%define       V_package_constants        0.02
 
 #   package information
 Name:         perl-util
@@ -178,6 +179,7 @@ Source66:     http://www.cpan.org/modules/by-module/Class/Class-Base-%{V_class_b
 Source67:     http://www.cpan.org/authors/id/G/GU/GUGOD/self-%{V_self}.tar.gz
 Source68:     http://www.cpan.org/authors/id/M/MI/MIYAGAWA/capitalization-%{V_capitalization}.tar.gz
 Source69:     http://www.cpan.org/authors/id/N/NU/NUFFIN/Check-ISA-%{V_check_isa}.tar.gz
+Source70:     http://www.cpan.org/modules/by-module/Package/Package-Constants-%{V_package_constants}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -261,6 +263,7 @@ AutoReqProv:  no
     - self (%{V_self})
     - capitalization (%{V_capitalization})
     - Check::ISA (%{V_check_isa})
+    - Package::Constants (%{V_package_constants})
 
 %track
     prog perl-util:Alias = {
@@ -613,6 +616,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/authors/id/N/NU/NUFFIN/
         regex     = Check-ISA-(__VER__)\.tar\.gz
     }
+    prog perl-util:Package-Constants = {
+        version   = %{V_package_constants}
+        url       = http://www.cpan.org/modules/by-module/Package/
+        regex     = Package-Constants-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -685,6 +693,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 67
     %setup -q -T -D -a 68
     %setup -q -T -D -a 69
+    %setup -q -T -D -a 70
 
 %build
 
@@ -761,6 +770,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE67} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE68} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE69} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE70} configure build install
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/replace
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/prove
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/prove.1
