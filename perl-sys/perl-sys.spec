@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090421
+Release:      20090507
 
 #   package options
 %option       with_pam   no
@@ -122,8 +122,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
-BuildPreReq:  perl-time, perl-term
-PreReq:       perl-time, perl-term
+BuildPreReq:  perl-util, perl-time, perl-term
+PreReq:       perl-util, perl-time, perl-term
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
