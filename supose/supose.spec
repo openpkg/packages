@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_dist  0.5.1-232
-%define       V_opkg  0.5.1
+%define       V_dist  0.5.2-265
+%define       V_opkg  0.5.2
 
 #   package information
 Name:         supose
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090223
+Release:      20090507
 
 #   list of sources
-Source0:      http://redmine.soebes.de/attachments/download/33/supose-%{V_dist}-bin.tar.gz
+Source0:      http://redmine.soebes.de/attachments/download/37/supose-%{V_dist}-bin.tar.gz
 Source1:      supose.sh
 
 #   build information
