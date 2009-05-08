@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20090506
+Release:      20090508
 
 #   package options
 %option       with_fsl        yes
@@ -144,7 +144,8 @@ AutoReqProv:  no
         --enable-forw-via-db \
         --enable-useragent-log \
         --enable-delay-pools \
-        --enable-x-accelerator-vary
+        --enable-x-accelerator-vary \
+        --enable-http-violations
 
     #   build package
     %{l_make} %{l_mflags}
