@@ -89,7 +89,7 @@
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.28
 %define       V_net_oauth                             0.14
-%define       V_net_oauth_simple                      1.0
+%define       V_net_oauth_simple                      1.1
 
 #   package information
 Name:         perl-www
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090503
+Release:      20090508
 
 #   package options
 %option       with_curl  no
