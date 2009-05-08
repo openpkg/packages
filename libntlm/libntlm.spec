@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
-Version:      1.0
-Release:      20090202
+Version:      1.1
+Release:      20090508
 
 #   list of sources
 Source0:      http://josefsson.org/libntlm/releases/libntlm-%{version}.tar.gz
