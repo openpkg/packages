@@ -33,7 +33,7 @@
 %define       V_module_ajax                6.x-1.14
 %define       V_module_alt_login           6.x-1.0
 %define       V_module_archive             6.x-1.3
-%define       V_module_atom                6.x-1.0
+%define       V_module_atom                6.x-1.1
 %define       V_module_autologout          6.x-2.2
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backlinks           6.x-1.x-dev
@@ -169,7 +169,7 @@
 %define       V_module_tabs                6.x-1.0
 %define       V_module_taxonomy_browser    6.x-1.4
 %define       V_module_taxonomy_delegate   6.x-1.3
-%define       V_module_taxonomy_manager    6.x-1.x-dev
+%define       V_module_taxonomy_manager    6.x-1.0
 %define       V_module_taxonomy_vtn        6.x-1.2
 %define       V_module_teleport            6.x-1.3
 %define       V_module_textsize            6.x-1.3
@@ -235,7 +235,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090506
+Release:      20090508
 
 #   package options
 %option       with_mysql   yes
