@@ -1,0 +1,16 @@
+##
+##  fsl.squid -- OSSP fsl configuration
+##
+
+ident (squid)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/squid/logs/squid.log",
+            perm=0644, jitter=1
+        )
+    }
+};
+

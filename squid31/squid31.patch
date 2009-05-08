@@ -1,0 +1,24 @@
+Index: src/Makefile.in
+--- src/Makefile.in.orig	2009-04-08 12:51:29 +0200
++++ src/Makefile.in	2009-05-08 15:20:00 +0200
+@@ -1342,7 +1342,7 @@
+ LIBADD_DL = @LIBADD_DL@
+ LIBLTDL = @LIBLTDL@
+ LIBOBJS = @LIBOBJS@
+-LIBS = @LIBS@
++LIBS = @ECAP_LIBS@ @LIBS@
+ LIBSASL = @LIBSASL@
+ LIBTOOL = @LIBTOOL@
+ LIB_DB = @LIB_DB@
+Index: configure
+--- configure.orig	2009-04-08 12:51:47 +0200
++++ configure	2009-05-08 15:48:36 +0200
+@@ -22898,7 +22898,7 @@
+ #define USE_ECAP 1
+ _ACEOF
+ 
+-    ECAP_LIBS="ecap/libecap.la $ECAP_LIBS"
++    ECAP_LIBS="adaptation/ecap/libecap.la $ECAP_LIBS"
+     use_adaptation=yes
+ else
+ 
