@@ -1,12 +1,24 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-12-28 11:43:30 +0100
-+++ Makefile.in	2008-12-28 23:22:48 +0100
+--- Makefile.in.orig	2009-05-06 20:24:54 +0200
++++ Makefile.in	2009-05-09 09:38:16 +0200
 @@ -1,7 +1,7 @@
  CXX = @CXX@
  CXXFLAGS = @CXXFLAGS@ @DJVULIBRE_CFLAGS@ @POPPLER_CFLAGS@ @GRAPHICSMAGICK_CFLAGS@
  LDFLAGS = @LDFLAGS@
--LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @ICONV_LIBS@
-+LDLIBS = @POPPLER_LIBS@ @DJVULIBRE_LIBS@ @GRAPHICSMAGICK_LIBS@ @ICONV_LIBS@ @LIBS@ 
+-LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@
++LDLIBS = @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBS@
  
  INSTALL = @INSTALL@
  WINDRES = @WINDRES@
+Index: configure
+--- configure.orig	2009-05-08 15:17:01 +0200
++++ configure	2009-05-09 09:39:03 +0200
+@@ -2937,7 +2937,7 @@
+ $as_echo "buggy" >&6; }
+   { { $as_echo "$as_me:$LINENO: error: See $result for details." >&5
+ $as_echo "$as_me: error: See $result for details." >&2;}
+-   { (exit 1); exit 1; }; }
++   }
+ else
+   { $as_echo "$as_me:$LINENO: result: ok" >&5
+ $as_echo "ok" >&6; }
