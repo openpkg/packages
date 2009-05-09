@@ -24,7 +24,7 @@
 #   package information
 Name:         editline
 Summary:      Line Editing Library
-URL:          http://http.us.debian.org/debian/pool/main/e/editline/
+URL:          http://ftp.debian.org/debian/pool/main/e/editline/
 Vendor:       Rich Salz
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      1.12
-Release:      20080101
+Release:      20090509
 
 #   list of sources
-Source0:      http://http.us.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/e/editline/editline_%{version}.orig.tar.gz
 Patch0:       editline.patch
 
 #   build information
@@ -53,7 +53,7 @@ Conflicts:    libedit
 %track
     prog editline = {
         version   = %{version}
-        url       = http://http.us.debian.org/debian/pool/main/e/editline/
+        url       = http://ftp.debian.org/debian/pool/main/e/editline/
         regex     = editline_(__VER__)\.orig\.tar\.gz
     }
 
