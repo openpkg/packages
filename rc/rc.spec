@@ -30,7 +30,7 @@ Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Shell
-License:      GPL
+License:      BSD
 Version:      1.7.1
 Release:      20090509
 
@@ -42,8 +42,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  readline
-PreReq:       readline
+BuildPreReq:  vrl
+PreReq:       vrl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -68,7 +68,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-readline
+        --with-vrl
     %{l_make} %{l_mflags -O}
 
 %install
