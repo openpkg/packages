@@ -24,7 +24,7 @@
 #   package information
 Name:         rc
 Summary:      The Plan9 Shell
-URL:          http://www.star.le.ac.uk/~tjg/rc/
+URL:          http://www.libra-aries-books.co.uk/software/download/rc/
 Vendor:       Byron Rakitzis
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        Shell
 License:      GPL
 Version:      1.7.1
-Release:      20080101
+Release:      20090509
 
 #   list of sources
-Source0:      http://www.star.le.ac.uk/~tjg/rc/release/rc-%{version}.tar.gz
+Source0:      http://www.libra-aries-books.co.uk/software/download/rc/rc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,10 +54,8 @@ AutoReqProv:  no
 
 %track
     prog rc = {
-        disabled
-        comment   = "rse: homepage disappeared, new homepage still not found"
         version   = %{version}
-        url       = http://www.star.le.ac.uk/~tjg/rc/
+        url       = http://www.libra-aries-books.co.uk/software/download/rc/
         regex     = rc-(__VER__)\.tar\.gz
     }
 
