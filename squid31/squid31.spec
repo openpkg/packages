@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20090508
+Release:      20090509
 
 #   package options
 %option       with_fsl        yes
@@ -88,7 +88,7 @@ Provides:     squid = %{version}
     transparent caching, etc.
 
 %track
-    prog squid = {
+    prog squid31 = {
         version   = %{V_maj}.%{V_min}.%{V_rev}
         url       = http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/
         regex     = squid-(%{V_maj}\.\d+(?:\.\d+)+)\.tar\.gz
