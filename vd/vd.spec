@@ -50,7 +50,7 @@ AutoReqProv:  no
     a binary file.
 
 %track
-    prog vrl = {
+    prog vd = {
         version   = %{version}
         url       = http://vons.free.fr/tools/
         regex     = vd-(__VER__)\.tgz
