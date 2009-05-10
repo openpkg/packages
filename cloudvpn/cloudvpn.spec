@@ -27,25 +27,26 @@
 #   package information
 Name:         cloudvpn
 Summary:      Cloud Virtual Private Networking
-URL:          http://exa.czweb.org/?view=cloudvpn
+URL:          http://www.e-x-a.org/?view=index
 Vendor:       EXA
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.0.9
-Release:      20090412
+Version:      1.99.2
+Release:      20090510
 
 #   list of sources
-Source0:      http://exa.czweb.org/releases/cloudvpn-%{version}.tar.bz2
-Patch0:       cloudvpn.patch
+Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, scons
+BuildPreReq:  OpenPKG, openpkg >= 20060823, cmake
 PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  gcrypt, gnutls
+PreReq:       gcrypt, gnutls
 AutoReq:      no
 AutoReqProv:  no
 
@@ -57,32 +58,30 @@ AutoReqProv:  no
 %track
     prog cloudvpn = {
         version   = %{version}
-        url       = http://exa.czweb.org/?view=releases
+        url       = http://www.e-x-a.org/?view=releases
         regex     = cloudvpn-(__VER__)\.tar\.bz2
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LIBPATH="%{l_ldflags}" \
-    scons
+    export CC="%{l_cc}"
+    export CXX="%{l_cxx}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    export EXTRA_LIBS="-lgnutls -lgcrypt -ltasn1 -lgpg-error -lz"
+    cmake .
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        cloudvpn $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        extras/man/cloudvpn.1  $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        cloud eth-unix stunproxy \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
