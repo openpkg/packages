@@ -44,7 +44,7 @@
 %define       V_crypt_rc6             1.0
 %define       V_crypt_gost            1.00
 %define       V_crypt_blowfish        2.10
-%define       V_crypt_twofish         2.12
+%define       V_crypt_twofish         2.13
 %define       V_crypt_rot13           0.6
 %define       V_crypt_null            1.02
 %define       V_crypt_ecb             1.45
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090419
+Release:      20090512
 
 #   package options
 %option       with_pari  no
