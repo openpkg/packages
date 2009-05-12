@@ -34,16 +34,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.99.2
-Release:      20090510
+Version:      1.99.3
+Release:      20090512
 
 #   list of sources
 Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
+Patch0:       cloudvpn.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, cmake
+BuildPreReq:  OpenPKG, openpkg >= 20060823, automake, autoconf
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  gcrypt, gnutls
 PreReq:       gcrypt, gnutls
@@ -64,15 +65,19 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    export CC="%{l_cc}"
-    export CXX="%{l_cxx}"
-    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
-    export CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
-    export EXTRA_LIBS="-lgnutls -lgcrypt -ltasn1 -lgpg-error -lz"
-    cmake .
+    ./autogen.sh
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgnutls -lgcrypt -ltasn1 -lgpg-error -lz" \
+    ./configure \
+        --prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
 %install
@@ -80,7 +85,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        cloud eth-unix stunproxy \
+        cloud eth_unix stunproxy \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
