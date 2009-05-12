@@ -9,3 +9,15 @@ Index: poppler.pc.in
 +Libs: -L${libdir} -lpoppler -lz -ljpeg -lopenjpeg
  Cflags: -I${includedir}/poppler
 +Requires: fontconfig freetype2
+Index: configure
+--- configure.orig	2009-05-12 09:18:51 +0200
++++ configure	2009-05-12 09:24:16 +0200
+@@ -22572,7 +22572,7 @@
+ else
+ 
+ ac_save_LIBS="$LIBS"
+-LIBS="$all_libraries $USER_LDFLAGS -lpng -lm"
++LIBS="$all_libraries $USER_LDFLAGS -lpng -lz -lm"
+ ac_save_CFLAGS="$CFLAGS"
+ CFLAGS="$CFLAGS $all_includes $USER_INCLUDES"
+ cat >conftest.$ac_ext <<_ACEOF
