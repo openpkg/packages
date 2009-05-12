@@ -1,20 +1,31 @@
 Index: makedefs
---- makedefs.orig	2008-01-15 21:20:24 +0100
-+++ makedefs	2008-01-24 12:31:48 +0100
-@@ -132,6 +132,10 @@
+--- makedefs.orig	2009-05-11 23:26:46 +0200
++++ makedefs	2009-05-12 09:08:00 +0200
+@@ -144,6 +144,8 @@
  		;;
    FreeBSD.7*)	SYSTYPE=FREEBSD7
  		;;
-+  FreeBSD.7*)	SYSTYPE=FREEBSD7
-+		;;
 +  FreeBSD.8*)	SYSTYPE=FREEBSD8
 +		;;
    OpenBSD.2*)	SYSTYPE=OPENBSD2
  		;;
    OpenBSD.3*)	SYSTYPE=OPENBSD3
+Index: src/smtp/smtp_reuse.c
+--- src/smtp/smtp_reuse.c.orig	2008-12-04 01:06:42 +0100
++++ src/smtp/smtp_reuse.c	2009-05-12 09:07:29 +0200
+@@ -216,7 +216,9 @@
+     /*
+      * Avoid poor performance when TCP MSS > VSTREAM_BUFSIZE.
+      */
++#if 0
+     vstream_tweak_sock(session->stream);
++#endif
+ 
+     /*
+      * Update the list of used cached addresses.
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36 +0200
-+++ src/util/file_limit.c	2008-01-24 12:31:48 +0100
++++ src/util/file_limit.c	2009-05-12 08:58:45 +0200
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -39,7 +50,7 @@ Index: src/util/file_limit.c
  #ifdef SIGXFSZ
 Index: src/util/msg_syslog.c
 --- src/util/msg_syslog.c.orig	2006-06-15 20:07:16 +0200
-+++ src/util/msg_syslog.c	2008-01-24 12:31:48 +0100
++++ src/util/msg_syslog.c	2009-05-12 08:58:45 +0200
 @@ -50,6 +50,11 @@
  #include <syslog.h>
  #include <string.h>
@@ -89,8 +100,8 @@ Index: src/util/msg_syslog.c
  
  /* msg_syslog_init - initialize */
 Index: src/util/sys_defs.h
---- src/util/sys_defs.h.orig	2008-01-15 01:51:44 +0100
-+++ src/util/sys_defs.h	2008-01-24 12:32:41 +0100
+--- src/util/sys_defs.h.orig	2009-05-11 02:45:27 +0200
++++ src/util/sys_defs.h	2009-05-12 08:58:45 +0200
 @@ -24,7 +24,7 @@
    * 4.4BSD and close derivatives.
    */
@@ -100,16 +111,3 @@ Index: src/util/sys_defs.h
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
      || defined(NETBSD1) || defined(NETBSD2) || defined(NETBSD3) \
-Index: src/smtp/smtp_reuse.c
---- src/smtp/smtp_reuse.c.orig	2008-12-04 01:06:42 +0100
-+++ src/smtp/smtp_reuse.c	2009-01-04 11:11:45 +0100
-@@ -216,7 +216,9 @@
-     /*
-      * Avoid poor performance when TCP MSS > VSTREAM_BUFSIZE.
-      */
-+#if 0
-     vstream_tweak_sock(stream);
-+#endif
- 
-     /*
-      * Update the list of used cached addresses.

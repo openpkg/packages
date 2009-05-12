@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_postfix      2.5.6
+%define       V_postfix      2.6.0
 %define       V_pflogsumm    1.1.2
 %define       V_whoson       2.4.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20090104
+Release:      20090512
 
 #   package options
 %option       with_fsl       yes
@@ -265,11 +265,6 @@ Conflicts:    exim, sendmail, ssmtp
         main.cf master.cf main.cf.default; do
         rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/$cfg
     done
-    mv $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script \
-       $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-script
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/postfix-script*
-    mv $RPM_BUILD_ROOT%{l_prefix}/etc/postfix/post-install \
-       $RPM_BUILD_ROOT%{l_prefix}/sbin/postfix-install
 
     #   install default configuration
     for name in `grep "^<file" %{SOURCE postfix.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
