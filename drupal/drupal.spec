@@ -202,19 +202,6 @@
 %define       V_module_yuimenu             6.x-1.1
 %define       V_module_zeitgeist           6.x-1.x-dev
 
-#   package versions (additional themes)
-%define       V_theme_alek_2_0             6.x-1.x-dev
-%define       V_theme_amadou               6.x-1.1
-%define       V_theme_barlow               6.x-1.0
-%define       V_theme_barron               6.x-1.0
-%define       V_theme_bluebreeze           6.x-1.x-dev
-%define       V_theme_deco                 6.x-1.1
-%define       V_theme_framework            6.x-2.4
-%define       V_theme_fourseasons          6.x-2.0
-%define       V_theme_nista                6.x-4.5
-%define       V_theme_sky                  6.x-1.1
-%define       V_theme_zen                  6.x-1.0
-
 #   package versions (auxilliary libraries)
 %define       V_aux_jquery                 1.2.6
 %define       V_aux_fckeditor              2.6.4
@@ -236,7 +223,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090512
+Release:      20090513
 
 #   package options
 %option       with_mysql   yes
@@ -429,17 +416,6 @@ Source173:    http://ftp.drupal.org/files/projects/yui_calendar-%{V_module_yui_c
 Source174:    http://ftp.drupal.org/files/projects/yui_editor-%{V_module_yui_editor}.tar.gz
 Source175:    http://ftp.drupal.org/files/projects/yuimenu-%{V_module_yuimenu}.tar.gz
 Source176:    http://ftp.drupal.org/files/projects/zeitgeist-%{V_module_zeitgeist}.tar.gz
-Source200:    http://ftp.drupal.org/files/projects/alek_2_0-%{V_theme_alek_2_0}.tar.gz
-Source201:    http://ftp.drupal.org/files/projects/amadou-%{V_theme_amadou}.tar.gz
-Source202:    http://ftp.drupal.org/files/projects/barlow-%{V_theme_barlow}.tar.gz
-Source203:    http://ftp.drupal.org/files/projects/barron-%{V_theme_barron}.tar.gz
-Source204:    http://ftp.drupal.org/files/projects/bluebreeze-%{V_theme_bluebreeze}.tar.gz
-Source205:    http://ftp.drupal.org/files/projects/deco-%{V_theme_deco}.tar.gz
-Source206:    http://ftp.drupal.org/files/projects/framework-%{V_theme_framework}.tar.gz
-Source207:    http://ftp.drupal.org/files/projects/fourseasons-%{V_theme_fourseasons}.tar.gz
-Source208:    http://ftp.drupal.org/files/projects/nista-%{V_theme_nista}.tar.gz
-Source209:    http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
-Source210:    http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
 Source300:    http://jqueryjs.googlecode.com/files/jquery-%{V_aux_jquery}.pack.js
 Source301:    http://switch.dl.sourceforge.net/fckeditor/FCKeditor_%{V_aux_fckeditor}.tar.gz
 Source302:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
@@ -1377,61 +1353,6 @@ AutoReqProv:  no
         url       = http://ftp.drupal.org/files/projects/
         regex     = zeitgeist-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
-    prog drupal:theme_alek_2_0 = {
-        version   = %{V_theme_alek_2_0}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = alek_2_0-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_amadou = {
-        version   = %{V_theme_amadou}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = amadou-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_barlow = {
-        version   = %{V_theme_barlow}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = barlow-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_barron = {
-        version   = %{V_theme_barron}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = barron-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_bluebreeze = {
-        version   = %{V_theme_bluebreeze}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = bluebreeze-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_deco = {
-        version   = %{V_theme_deco}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = deco-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_framework = {
-        version   = %{V_theme_framework}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = framework-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_fourseasons = {
-        version   = %{V_theme_fourseasons}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = fourseasons-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_nista = {
-        version   = %{V_theme_nista}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = nista-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_sky = {
-        version   = %{V_theme_sky}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = sky-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
-    prog drupal:theme_zen = {
-        version   = %{V_theme_zen}
-        url       = http://ftp.drupal.org/files/projects/
-        regex     = zen-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
-    }
     prog drupal:aux_fckeditor = {
         version   = %{V_aux_fckeditor}
         url       = http://prdownloads.sourceforge.net/fckeditor/
@@ -1641,21 +1562,6 @@ AutoReqProv:  no
       %{l_tar} xfz %{SOURCE174}
       %{l_tar} xfz %{SOURCE175}
       %{l_tar} xfz %{SOURCE176}
-    ) || exit $?
-
-    #   install additional themes
-    ( cd sites/all/themes || exit $?
-      %{l_tar} xfz %{SOURCE200}
-      %{l_tar} xfz %{SOURCE201}
-      %{l_tar} xfz %{SOURCE202}
-      %{l_tar} xfz %{SOURCE203}
-      %{l_tar} xfz %{SOURCE204}
-      %{l_tar} xfz %{SOURCE205}
-      %{l_tar} xfz %{SOURCE206}
-      %{l_tar} xfz %{SOURCE207}
-      %{l_tar} xfz %{SOURCE208}
-      %{l_tar} xfz %{SOURCE209}
-      %{l_tar} xfz %{SOURCE210}
     ) || exit $?
 
     #   install additional third-party files
