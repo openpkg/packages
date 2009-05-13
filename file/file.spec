@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_api_c   5.03
-%define       V_api_pl  0.93
+%define       V_api_pl  0.94
 
 #   package information
 Name:         file
