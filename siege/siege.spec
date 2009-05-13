@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Benchmark
 License:      GPL
-Version:      2.67
-Release:      20080415
+Version:      2.69
+Release:      20090513
 
 #   list of sources
 Source0:      ftp://ftp.joedog.org/pub/siege/siege-%{version}.tar.gz
@@ -68,9 +68,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_shtool} subst -s \
-        -e 's;^\(SIEGERC.*=\).*;\1 $(sysconfdir)/siegerc;' \
-        doc/Makefile.in
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \

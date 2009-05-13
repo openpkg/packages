@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2008-04-11 19:24:35 +0200
-+++ configure	2008-04-15 21:03:04 +0200
-@@ -8766,7 +8766,9 @@
+--- configure.orig	2009-05-08 19:59:04 +0200
++++ configure	2009-05-13 11:24:53 +0200
+@@ -9378,7 +9378,9 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -9,9 +9,9 @@ Index: configure
  LIBS="-ldl  $LIBS"
 +fi
  cat >conftest.$ac_ext <<_ACEOF
- #line $LINENO "configure"
  /* confdefs.h.  */
-@@ -9040,7 +9042,9 @@
+ _ACEOF
+@@ -9708,7 +9710,9 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -19,41 +19,11 @@ Index: configure
  LIBS="-ldl  $LIBS"
 +fi
  cat >conftest.$ac_ext <<_ACEOF
- #line $LINENO "configure"
  /* confdefs.h.  */
-@@ -12437,7 +12441,9 @@
-   echo $ECHO_N "(cached) $ECHO_C" >&6
- else
-   ac_check_lib_save_LIBS=$LIBS
-+if test "${ac_cv_lib_dl_dlopen+set}" = set; then
- LIBS="-ldl  $LIBS"
-+fi
- cat >conftest.$ac_ext <<_ACEOF
- #line $LINENO "configure"
- /* confdefs.h.  */
-@@ -18040,7 +18046,9 @@
-   echo $ECHO_N "(cached) $ECHO_C" >&6
- else
-   ac_check_lib_save_LIBS=$LIBS
-+if test "${ac_cv_lib_dl_dlopen+set}" = set; then
- LIBS="-ldl  $LIBS"
-+fi
- cat >conftest.$ac_ext <<_ACEOF
- #line $LINENO "configure"
- /* confdefs.h.  */
-@@ -18314,7 +18322,9 @@
-   echo $ECHO_N "(cached) $ECHO_C" >&6
- else
-   ac_check_lib_save_LIBS=$LIBS
-+if test "${ac_cv_lib_dl_dlopen+set}" = set; then
- LIBS="-ldl  $LIBS"
-+fi
- cat >conftest.$ac_ext <<_ACEOF
- #line $LINENO "configure"
- /* confdefs.h.  */
+ _ACEOF
 Index: src/hash.c
---- src/hash.c.orig	2007-03-21 16:12:58 +0100
-+++ src/hash.c	2008-04-15 21:02:14 +0200
+--- src/hash.c.orig	2009-04-02 14:09:42 +0200
++++ src/hash.c	2009-05-13 11:24:53 +0200
 @@ -60,7 +60,7 @@
   * hash table. 
   */
@@ -74,7 +44,7 @@ Index: src/hash.c
    this->entries = 0;
 Index: src/hash.h
 --- src/hash.h.orig	2006-04-17 20:37:34 +0200
-+++ src/hash.h	2008-04-15 21:02:14 +0200
++++ src/hash.h	2009-05-13 11:24:53 +0200
 @@ -29,7 +29,7 @@
  
  typedef struct HASH_T *HASH;
