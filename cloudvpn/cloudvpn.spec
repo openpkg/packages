@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.99.3
-Release:      20090512
+Version:      1.99.4
+Release:      20090514
 
 #   list of sources
 Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
@@ -85,7 +85,7 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        cloud eth_unix stunproxy \
+        cloud ether stunproxy \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
