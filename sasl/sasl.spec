@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      BSD
-Version:      2.1.22
-Release:      20090207
+Version:      2.1.23
+Release:      20090514
 
 #   package options
 %option       with_fsl      yes
