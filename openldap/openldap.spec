@@ -32,7 +32,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.4.16
-Release:      20090406
+Release:      20090516
 
 #   package options
 %option       with_server   yes
@@ -121,6 +121,7 @@ AutoReqProv:  no
     ARGS="$ARGS --enable-syslog"
     ARGS="$ARGS --with-tls"
     ARGS="$ARGS --without-fetch"
+    ARGS="$ARGS --without-gssapi"
     ARGS="$ARGS --disable-dynamic"
     ARGS="$ARGS --disable-shared"
 %if "%{with_server}" == "yes"
