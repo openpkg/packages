@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}
-Release:      20090311
+Release:      20090516
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
@@ -69,8 +69,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ( echo "ac_cv_header_wchar_h=no"
-    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
