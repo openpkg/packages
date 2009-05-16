@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20090331
+Release:      20090516
 
 #   package options
 %option       with_docs  no
@@ -50,6 +50,8 @@ Source2:      http://www.apache.org/dist/maven/binaries/maven-ant-tasks-%{V_mave
 Source3:      http://switch.dl.sourceforge.net/junit/junit%{V_junit}.zip
 Source4:      ant.conf
 Source5:      rc.ant
+Source6:      ant.1
+Source7:      build.xml.5
 
 #   build information
 Prefix:       %{l_prefix}
@@ -105,7 +107,9 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ant \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5
     %{l_shtool} install -c -m 755 \
         -e 's;/etc/ant.conf;%{l_prefix}/etc/ant/ant.conf;' \
         -e 's;^\(ANT_LIB="\)[^"]*\("\);\1%{l_prefix}/libexec/ant/lib\2;' \
@@ -138,6 +142,12 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE maven-ant-tasks-%{V_maven}.jar} \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/lib/maven-ant-task.jar
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE ant.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE build.xml.5} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man5/
 %if "%{with_docs}" == "yes"
     rm docs/LICENSE*
     mv docs $RPM_BUILD_ROOT%{l_prefix}/libexec/ant/
