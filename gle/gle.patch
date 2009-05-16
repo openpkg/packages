@@ -1,6 +1,6 @@
-Index: configure
---- configure.orig	2009-04-12 00:00:26 +0200
-+++ configure	2009-04-12 18:39:38 +0200
+Index: gle4/configure
+--- gle4/configure.orig	2009-04-12 00:00:26 +0200
++++ gle4/configure	2009-05-16 18:07:07 +0200
 @@ -5854,7 +5854,7 @@
     GLE_INSTALL_DATA=/usr/share/gle/$GLE_VERSION
     prefix="/usr"
@@ -10,3 +10,14 @@ Index: configure
  fi
  
  if test "$exec_prefix" = "NONE"; then
+Index: gle4/src/gle/file_io.cpp
+--- gle4/src/gle/file_io.cpp.orig	2009-02-22 13:06:28 +0100
++++ gle4/src/gle/file_io.cpp	2009-05-16 18:08:24 +0200
+@@ -37,6 +37,7 @@
+  *                                                                       *
+  *************************************************************************/
+ 
++#include <signal.h>
+ #include <math.h>
+ #include <time.h>
+ #include <string>

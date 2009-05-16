@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Diagram
 License:      BSD
 Version:      4.2.0
-Release:      20090412
+Release:      20090516
 
 #   package options
 %option       with_x11  no
@@ -84,7 +84,7 @@ AutoReqProv:  no
 %prep
     %setup -q -T -c
     %{l_prefix}/bin/unzip -q -x %{SOURCE0}
-    %patch -p0 -d gle4
+    %patch -p0
 
 %build
     cd gle4
