@@ -1,7 +1,7 @@
 Index: atool
---- atool.orig	2008-06-08 18:20:09 +0200
-+++ atool	2008-06-08 21:43:41 +0200
-@@ -95,8 +95,8 @@
+--- atool.orig	2009-02-26 18:23:12 +0100
++++ atool	2009-05-16 15:16:30 +0200
+@@ -105,8 +105,8 @@
  $::cfg_path_nomarch         = 'nomarch';          # nomarch program
  $::cfg_path_pager           = 'pager';            # pager program
  $::cfg_path_rar             = 'rar';              # rar program
@@ -12,3 +12,16 @@ Index: atool
  $::cfg_path_rzip	    = 'rzip';		  # rzip program
  $::cfg_path_lrzip	    = 'lrzip';		  # lrzip program
  $::cfg_path_dpkg_deb        = 'dpkg-deb';         # dpkg-deb program
+Index: configure
+--- configure.orig	2009-02-26 17:38:00 +0100
++++ configure	2009-05-16 15:17:20 +0200
+@@ -2214,9 +2214,6 @@
+ 
+ 
+ eval `$PERL -V:startperl`
+-if test "${startperl:0:1}" = "#" ; then
+-  startperl="\\$startperl"
+-fi
+ PERL_SHEBANG=$startperl
+ 
+ eval `$PERL -V:sitelib`

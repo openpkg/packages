@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.36.0
-Release:      20090228
+Release:      20090516
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/atool/atool-%{version}.tar.gz
