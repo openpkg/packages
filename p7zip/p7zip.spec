@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Archiver
 License:      LGPL
 Version:      4.65
-Release:      20090327
+Release:      20090516
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.tar.bz2
+Patch0:       p7zip.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,6 +60,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n p7zip_%{version}
+    %patch -p0
 
 %build
     machine=""
