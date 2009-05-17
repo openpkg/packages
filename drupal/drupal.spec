@@ -183,7 +183,7 @@
 %define       V_module_trackback           6.x-1.2
 %define       V_module_trash               6.x-1.1
 %define       V_module_twikifilter         6.x-1.x-dev
-%define       V_module_upload_image        6.x-1.x-dev
+%define       V_module_upload_image        6.x-1.0
 %define       V_module_util                6.x-2.3
 %define       V_module_views               6.x-2.5
 %define       V_module_virtual_site        6.x-1.3
@@ -191,7 +191,7 @@
 %define       V_module_votingapi           6.x-2.0-rc1
 %define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
-%define       V_module_wysiwyg             6.x-1.1
+%define       V_module_wysiwyg             6.x-1.2
 %define       V_module_wysiwyg_filter      6.x-1.2
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-0.x-dev
@@ -223,7 +223,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090514
+Release:      20090517
 
 #   package options
 %option       with_mysql   yes
