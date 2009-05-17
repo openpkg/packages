@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.9.9
-%define       V_rev   1
+%define       V_rev   2
 
 #   package information
 Name:         ejs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_base}.%{V_rev}
-Release:      20090513
+Release:      20090517
 
 #   list of sources
 Source0:      http://www.ejscript.org/software/ejs-src-%{V_base}-%{V_rev}.tar.gz
