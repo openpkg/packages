@@ -42,8 +42,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  python, python-pdf, python-json, python-text
-PreReq:       python, python-pdf, python-json, python-text
+BuildPreReq:  python, python-pdf, python-json, python-text, python-gfx
+PreReq:       python, python-pdf, python-json, python-text, python-gfx
 AutoReq:      no
 AutoReqProv:  no
 
