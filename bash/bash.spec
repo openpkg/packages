@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 4.0
 %define       V_base_comp 40
-%define       V_plvl_raw  17
-%define       V_plvl_pad  017
+%define       V_plvl_raw  24
+%define       V_plvl_pad  024
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20090501
+Release:      20090517
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -61,6 +61,13 @@ Patch14:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 Patch15:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-015
 Patch16:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-016
 Patch17:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-017
+Patch18:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-018
+Patch19:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-019
+Patch20:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-020
+Patch21:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-021
+Patch22:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-022
+Patch23:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-023
+Patch24:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-024
 
 #   build information
 Prefix:       %{l_prefix}
@@ -111,6 +118,13 @@ AutoReqProv:  no
     %patch -p0 -P 15
     %patch -p0 -P 16
     %patch -p0 -P 17
+    %patch -p0 -P 18
+    %patch -p0 -P 19
+    %patch -p0 -P 20
+    %patch -p0 -P 21
+    %patch -p0 -P 22
+    %patch -p0 -P 23
+    %patch -p0 -P 24
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
