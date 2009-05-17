@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.1
-%define       V_minor 0
+%define       V_minor 1
 
 #   package information
 Name:         lasem
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090504
+Release:      20090517
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/lasem/%{V_major}/lasem-%{version}.tar.bz2
