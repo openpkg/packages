@@ -36,6 +36,14 @@ Index: includes/bootstrap.inc
    }
    else {
      if (isset($_SERVER['argv'])) {
+@@ -792,6 +806,7 @@
+     }
+   }
+   // Prevent multiple slashes to avoid cross site requests via the FAPI.
++  if (substr($uri, 0, 1) == "/")
+   $uri = '/'. ltrim($uri, '/');
+ 
+   return $uri;
 Index: sites/default/default.settings.php
 --- sites/default/default.settings.php.orig	2007-12-20 10:35:10 +0100
 +++ sites/default/default.settings.php	2008-04-09 20:47:32 +0200
@@ -318,7 +326,7 @@ Index: sites/all/modules/img_assist/img_assist_popup.js
 --- /dev/null	2008-05-02 21:08:21 +0200
 +++ sites/all/modules/img_assist/img_assist_popup.js	2008-05-02 21:05:56 +0200
 @@ -0,0 +1,20 @@
-+/* $Id: drupal.patch,v 1.37 2009/05/11 20:30:19 rse Exp $ */
++/* $Id: drupal.patch,v 1.38 2009/05/17 11:09:13 rse Exp $ */
 +
 +function launch_popup(nid, mw, mh) {
 +	var ox = mw;
