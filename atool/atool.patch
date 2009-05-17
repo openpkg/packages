@@ -12,16 +12,3 @@ Index: atool
  $::cfg_path_rzip	    = 'rzip';		  # rzip program
  $::cfg_path_lrzip	    = 'lrzip';		  # lrzip program
  $::cfg_path_dpkg_deb        = 'dpkg-deb';         # dpkg-deb program
-Index: configure
---- configure.orig	2009-02-26 17:38:00 +0100
-+++ configure	2009-05-16 15:17:20 +0200
-@@ -2214,9 +2214,6 @@
- 
- 
- eval `$PERL -V:startperl`
--if test "${startperl:0:1}" = "#" ; then
--  startperl="\\$startperl"
--fi
- PERL_SHEBANG=$startperl
- 
- eval `$PERL -V:sitelib`
