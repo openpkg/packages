@@ -34,7 +34,7 @@
 %define       V_text_graph                   0.23
 %define       V_text_asciitable              0.18
 %define       V_string_approx                3.26
-%define       V_string_format                1.15
+%define       V_string_format                1.16
 %define       V_string_shellquote            1.03
 %define       V_pod_escapes                  1.04
 %define       V_pod_simple                   3.07
@@ -51,7 +51,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090506
+Release:      20090518
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Text/Text-Template-%{V_text_template}.tar.gz
