@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      0.10.1
-Release:      20090517
+Release:      20090518
 
 #   list of sources
 Source0:      http://rst2pdf.googlecode.com/files/rst2pdf-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog rst2pdf = {
         version   = %{version}
-        url       = ftp://ftp.rst2pdf.org/pub/rst2pdf/
+        url       = http://code.google.com/p/rst2pdf/downloads/list
         regex     = rst2pdf-(__VER__)\.tar\.gz
     }
 
