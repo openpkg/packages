@@ -1,7 +1,31 @@
+Index: Makefile.in
+--- Makefile.in.orig	2009-04-03 13:56:43 +0200
++++ Makefile.in	2009-05-18 22:45:29 +0200
+@@ -316,13 +316,13 @@
+ 	$(EDIT) $(srcdir)/nsd.conf.sample.in > nsd.conf.sample
+ 
+ install: all
+-	$(INSTALL) -d $(DESTDIR)$(sbindir)
+-	$(INSTALL) -d $(DESTDIR)$(configdir)
+-	$(INSTALL) -d $(DESTDIR)$(piddir)
+-	$(INSTALL) -d $(DESTDIR)$(dbdir)
+-	$(INSTALL) -d $(DESTDIR)$(mandir)
+-	$(INSTALL) -d $(DESTDIR)$(mandir)/man8
+-	$(INSTALL) -d $(DESTDIR)$(mandir)/man5
++	-$(INSTALL) -d $(DESTDIR)$(sbindir)
++	-$(INSTALL) -d $(DESTDIR)$(configdir)
++	-$(INSTALL) -d $(DESTDIR)$(piddir)
++	-$(INSTALL) -d $(DESTDIR)$(dbdir)
++	-$(INSTALL) -d $(DESTDIR)$(mandir)
++	-$(INSTALL) -d $(DESTDIR)$(mandir)/man8
++	-$(INSTALL) -d $(DESTDIR)$(mandir)/man5
+ 	$(INSTALL) nsd $(DESTDIR)$(sbindir)/nsd
+ 	$(INSTALL) zonec $(DESTDIR)$(sbindir)/zonec
+ 	$(INSTALL) nsdc.sh $(DESTDIR)$(sbindir)/nsdc
 Index: tsig.c
---- tsig.c.orig	2006-08-31 16:08:15 +0200
-+++ tsig.c	2006-09-06 18:52:25 +0200
-@@ -286,11 +286,19 @@
+--- tsig.c.orig	2009-01-13 13:45:11 +0100
++++ tsig.c	2009-05-18 20:09:22 +0200
+@@ -310,11 +310,19 @@
  		time_t clock;
  
  		clock = (time_t) current_time;
