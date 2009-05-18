@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      7.19.4
-Release:      20090410
+Version:      7.19.5
+Release:      20090518
 
 #   package options
 %option       with_ssl       yes
@@ -108,9 +108,6 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
     ( echo 'ac_cv_header_openssl_engine_h=no'
       echo 'lt_cv_prog_compiler_c_o_F77=no'
       echo 'lt_cv_sys_max_cmd_len=100'
