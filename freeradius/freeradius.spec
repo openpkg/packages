@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RADIUS
 License:      GPL
-Version:      2.1.4
-Release:      20090311
+Version:      2.1.6
+Release:      20090518
 
 #   package options
 %option       with_mysql     no
