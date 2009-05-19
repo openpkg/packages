@@ -24,7 +24,7 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_base  1.1.20
+%define       V_base  1.1.21
 %define       V_xml   1.0.15
 %define       V_cego  2.3.3
 %define       V_jdbc  1.2.13
