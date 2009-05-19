@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      Artistic/GPL
 Version:      2.0.4
-Release:      20080607
+Release:      20090519
 
 #   list of sources
 Source0:      http://perl.apache.org/dist/mod_perl-%{version}.tar.gz
