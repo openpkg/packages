@@ -1,6 +1,17 @@
+Index: cego/src/CegoClient.cc
+--- cego/src/CegoClient.cc.orig	2009-05-18 16:03:45 +0200
++++ cego/src/CegoClient.cc	2009-05-19 08:16:13 +0200
+@@ -33,6 +33,7 @@
+ //
+ ///////////////////////////////////////////////////////////////////////////////
+ 
++#include <signal.h>
+ #include <locale.h>
+ #include <stdlib.h>
+ #include <stdio.h>
 Index: cego/src/CegoOutput.cc
---- cego/src/CegoOutput.cc.orig	2009-03-21 17:39:03 +0100
-+++ cego/src/CegoOutput.cc	2009-03-24 19:32:38 +0100
+--- cego/src/CegoOutput.cc.orig	2009-04-11 14:19:00 +0200
++++ cego/src/CegoOutput.cc	2009-05-19 08:10:07 +0200
 @@ -36,6 +36,7 @@
  
  #include "Datetime.h"
@@ -8,4 +19,16 @@ Index: cego/src/CegoOutput.cc
 +#include "CegoDefs.h"
  #include "CegoOutput.h"
  #include "CegoDefs.h"
+ 
+Index: cego/src/CegoProcBlock.h
+--- cego/src/CegoProcBlock.h.orig	2009-05-08 15:52:44 +0200
++++ cego/src/CegoProcBlock.h	2009-05-19 08:10:07 +0200
+@@ -80,7 +80,7 @@
+     Chain getExceptionMsg() const;
+     
+     ListT<CegoProcStmt*>& getStmtList();
+-    const ListT<CegoProcException*>& CegoProcBlock::getExceptionList() const;
++    const ListT<CegoProcException*>& getExceptionList() const;
+     
+ private:
  
