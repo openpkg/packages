@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20090520
+Release:      20090521
 
 #   package options
 %option       with_perl        no
@@ -130,8 +130,7 @@ AutoReqProv:  no
         --disable-tcl \
         --disable-ruby \
         --disable-shared \
-        --enable-local-libpng \
-        --enable-local-zlib \
+        --disable-nls \
         --enable-rrdcgi
 
     #   build package
