@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20090519
+Release:      20090520
 
 #   package options
 %option       with_perl        no
@@ -54,7 +54,7 @@ Patch0:       rrdtool.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig, perl-openpkg >= 5.8.3-20040126, perl-module, intltool
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  png, zlib, freetype, pango, cairo, libxml
 PreReq:       png, zlib, freetype, pango, cairo, libxml
