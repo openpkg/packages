@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache
-Version:      0.5.2
-Release:      20090109
+Version:      0.6
+Release:      20090520
 
 #   list of sources
 Source0:      http://dist.codehaus.org/gradle/gradle-%{version}-bin.zip
@@ -84,7 +84,7 @@ AutoReqProv:  no
         lib/*.jar \
         $RPM_BUILD_ROOT%{l_prefix}/lib/gradle/
     %{l_shtool} install -c -m 644 \
-        docs/pdf/userguide.pdf \
+        docs/userguide/userguide.pdf \
         $RPM_BUILD_ROOT%{l_prefix}/share/gradle/gradle.pdf
     ( cd $RPM_BUILD_ROOT%{l_prefix}/lib/gradle
       ln -s . lib
