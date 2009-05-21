@@ -87,7 +87,7 @@
 %define       V_module_footnotes           6.x-2.1
 %define       V_module_forum_access        6.x-1.x-dev
 %define       V_module_forumthread         6.x-1.1
-%define       V_module_freelinking         6.x-1.7
+%define       V_module_freelinking         6.x-1.8
 %define       V_module_front               6.x-1.2
 %define       V_module_g2                  6.x-1.x-dev
 %define       V_module_geshifilter         6.x-1.2
@@ -223,7 +223,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090520
+Release:      20090521
 
 #   package options
 %option       with_mysql   yes
