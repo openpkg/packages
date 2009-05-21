@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Typesetting
 License:      GPL
 Version:      %{V_src}
-Release:      20080101
+Release:      20090521
 
 #   package options
 %option       with_x11  no
@@ -150,8 +150,6 @@ AutoReqProv:  no
     ) || exit $?
 
     #   minor fixes to the teTeX sources
-    %{l_shtool} subst -e "s;\|O_SYNC;;g" libs/libwww/HTMemLog.c
-    %{l_shtool} subst -e "s;strnstr;my_strnstr;g" libs/libwww/HTReader.c
     %{l_shtool} subst \
         -e '1s;/usr/bin/perl;/usr/bin/env perl;' \
         texk/*/t1mapper
@@ -218,6 +216,14 @@ AutoReqProv:  no
     eval "make all"
 
 %install
+    #   reinstall teTeX texmf stuff
+    #   (because RPM 5 implicitly removes $RPM_BUILD_ROOT at begin of %install)
+    rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/texmf
+    %{l_gzip} -d -c %{SOURCE tetex-texmf-%{V_texmf}.tar.gz} |\
+        ( umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share/texmf && %{l_tar} xf - ) || exit $?
+
     #   perform the standard installation procdure of teTeX
     #   (we cannot use %{l_make}, because teTeX dislikes absolute paths
     #   for make. Instead we work-around via $PATH. The redundant
