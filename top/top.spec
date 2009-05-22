@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_dist  3.6.1
-%define       V_opkg  3.6.1
+%define       V_dist  3.8beta1
+%define       V_opkg  3.8b1
 
 #   package information
 Name:         top
 Summary:      Full-Screen Process Display
-URL:          http://www.spang.uk.eu.org/top/
+URL:          http://www.unixtop.org/
 Vendor:       William LeFebvre
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Monitoring
 License:      Freely Redistributable
 Version:      %{V_opkg}
-Release:      20080101
+Release:      20090522
 
 #   list of sources
-Source0:      ftp://ftp.groupsys.com/pub/top/top-%{V_dist}.tar.gz
-Patch0:       top.patch
+Source0:      http://www.unixtop.org/dist/top-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,13 +56,12 @@ AutoReqProv:  no
 %track
     prog top = {
         version   = %{V_dist}
-        url       = ftp://ftp.groupsys.com/pub/top/
+        url       = http://www.unixtop.org/download/
         regex     = top-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -n top-%{V_dist}
-    %patch -p0
 
 %build
     #   configure program
