@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20090520
+Release:      20090523
 
 #   package options
 %option       with_fsl       yes
@@ -363,7 +363,7 @@ Conflicts:    exim, sendmail, ssmtp
     #   remove generated configuration files
     ( cd $RPM_INSTALL_PREFIX/etc/postfix && %{l_make} clean >/dev/null 2>&1; true ) || true
     #   remove generated run-time files and directories
-    rm -rf $RPM_INSTALL_PREFIX/etc/postfix/data/*
+    rm -rf $RPM_INSTALL_PREFIX/var/postfix/data/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/pid/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/private/*
     rm -rf $RPM_INSTALL_PREFIX/var/postfix/public/*
