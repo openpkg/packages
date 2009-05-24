@@ -205,7 +205,7 @@
 #   package versions (auxilliary libraries)
 %define       V_aux_jquery                 1.2.6
 %define       V_aux_fckeditor              2.6.4
-%define       V_aux_geshi                  1.0.8.3
+%define       V_aux_geshi                  1.0.8.4
 %define       V_aux_simplepie              1.1.1
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
@@ -223,7 +223,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090521
+Release:      20090524
 
 #   package options
 %option       with_mysql   yes
