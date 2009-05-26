@@ -27,7 +27,7 @@
 %define       V_encode                       2.33
 %define       V_encode_newlines              0.04
 %define       V_encode_registry              0.13
-%define       V_libintl_perl                 1.17
+%define       V_libintl_perl                 1.18
 %define       V_gettext                      1.05
 %define       V_locale_po                    0.21
 %define       V_locale_maketext              1.13
