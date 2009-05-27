@@ -1,27 +1,6 @@
-Index: sysdep/unix/io.c
---- sysdep/unix/io.c.orig	2009-04-28 11:51:54 +0200
-+++ sysdep/unix/io.c	2009-04-28 19:25:59 +0200
-@@ -743,6 +743,7 @@
- static int
- sk_set_md5_auth_int(sock *s, sockaddr *sa, char *passwd)
- {
-+#ifdef TCP_MD5SIG
-   struct tcp_md5sig md5;
- 
-   memset(&md5, 0, sizeof(md5));
-@@ -773,6 +774,9 @@
-     }
- 
-   return rv;
-+#else
-+  return 0;
-+#endif
- }
- 
- /**
 Index: sysdep/unix/krt.c
---- sysdep/unix/krt.c.orig	2009-04-28 11:51:54 +0200
-+++ sysdep/unix/krt.c	2009-04-28 19:11:57 +0200
+--- sysdep/unix/krt.c.orig	2009-05-11 00:11:46 +0200
++++ sysdep/unix/krt.c	2009-05-27 21:55:43 +0200
 @@ -645,6 +645,7 @@
  	  return;
  	}
