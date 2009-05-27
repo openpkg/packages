@@ -1,7 +1,7 @@
 Index: ccode/Makefile.in
---- ccode/Makefile.in.orig	2009-04-05 17:28:35 +0200
-+++ ccode/Makefile.in	2009-04-06 22:26:21 +0200
-@@ -294,7 +294,7 @@
+--- ccode/Makefile.in.orig	2009-05-26 20:18:37 +0200
++++ ccode/Makefile.in	2009-05-27 21:58:03 +0200
+@@ -315,7 +315,7 @@
  	$(libvalaccode_la_VALASOURCES:.vala=.c) \
  	$(NULL)
  
@@ -11,9 +11,9 @@ Index: ccode/Makefile.in
  	valaccode.h \
  	$(NULL)
 Index: gee/Makefile.in
---- gee/Makefile.in.orig	2009-04-05 17:28:35 +0200
-+++ gee/Makefile.in	2009-04-06 22:26:32 +0200
-@@ -237,7 +237,7 @@
+--- gee/Makefile.in.orig	2009-05-26 20:18:37 +0200
++++ gee/Makefile.in	2009-05-27 21:58:03 +0200
+@@ -258,7 +258,7 @@
  	$(libgee_la_VALASOURCES:.vala=.c) \
  	$(NULL)
  
@@ -22,21 +22,9 @@ Index: gee/Makefile.in
  geeinclude_HEADERS = \
  	gee.h \
  	$(NULL)
-Index: gobject/Makefile.in
---- gobject/Makefile.in.orig	2009-04-05 17:28:35 +0200
-+++ gobject/Makefile.in	2009-04-06 22:26:43 +0200
-@@ -267,7 +267,7 @@
- 	$(libvala_la_VALASOURCES:.vala=.c) \
- 	$(NULL)
- 
--gobjectincludedir = $(includedir)/vala-1.0
-+gobjectincludedir = $(includedir)/vala
- gobjectinclude_HEADERS = \
- 	valagobject.h \
- 	$(NULL)
 Index: vala-1.0.pc.in
---- vala-1.0.pc.in.orig	2009-02-25 18:08:48 +0100
-+++ vala-1.0.pc.in	2009-04-06 22:24:24 +0200
+--- vala-1.0.pc.in.orig	2009-04-26 20:42:25 +0200
++++ vala-1.0.pc.in	2009-05-27 21:58:03 +0200
 @@ -16,4 +16,4 @@
  Version: @VERSION@
  Requires: glib-2.0 gobject-2.0
@@ -44,9 +32,9 @@ Index: vala-1.0.pc.in
 -Cflags: -I${includedir}/vala-1.0
 +Cflags: -I${includedir}/vala
 Index: vala/Makefile.in
---- vala/Makefile.in.orig	2009-04-05 17:28:35 +0200
-+++ vala/Makefile.in	2009-04-06 22:26:55 +0200
-@@ -409,7 +409,7 @@
+--- vala/Makefile.in.orig	2009-05-26 20:18:38 +0200
++++ vala/Makefile.in	2009-05-27 21:58:03 +0200
+@@ -431,7 +431,7 @@
  	$(libvalacore_la_VALASOURCES:.vala=.c) \
  	$(NULL)
  
