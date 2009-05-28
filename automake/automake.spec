@@ -24,18 +24,18 @@
 #   package information
 Name:         automake
 Summary:      Automatic Makefile Generation Tools
-URL:          http://sources.redhat.com/automake/
+URL:          http://www.gnu.org/software/automake/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Building
 License:      GPL
-Version:      1.10
-Release:      20080101
+Version:      1.11
+Release:      20090528
 
 #   list of sources
-Source0:      ftp://sources.redhat.com/pub/automake/automake-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/automake/automake-%{version}.tar.gz
 Patch0:       automake.patch
 
 #   build information
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog automake = {
         version   = %{version}
-        url       = ftp://sources.redhat.com/pub/automake/
+        url       = ftp://ftp.gnu.org/gnu/automake/
         regex     = automake-(__VER__)\.tar\.gz
     }
 
