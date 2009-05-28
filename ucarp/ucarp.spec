@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Routing
 License:      Specific
-Version:      1.5
-Release:      20080805
+Version:      1.5.1
+Release:      20090528
 
 #   package options
 %option       with_fsl  yes
