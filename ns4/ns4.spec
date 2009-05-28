@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.30
-%define       V_dist 430
+%define       V_opkg 4.31
+%define       V_dist 431
 
 #   package information
 Name:         ns4
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20090508
+Release:      20090528
 
 #   list of sources
 Source0:      http://www.noodles.org.uk/files/ns%{V_dist}.tar.gz
