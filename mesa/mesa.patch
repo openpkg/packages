@@ -1,20 +1,20 @@
 Index: configs/default
---- configs/default.orig	2007-08-01 23:49:59 +0200
-+++ configs/default	2007-08-04 20:14:00 +0200
-@@ -23,8 +23,8 @@
- GLU_CFLAGS = 
- 
+--- configs/default.orig	2009-05-14 21:19:17 +0200
++++ configs/default	2009-05-28 19:52:00 +0200
+@@ -27,8 +27,8 @@
  # Misc tools and flags
+ SHELL = /bin/sh
+ MKLIB = $(SHELL) $(TOP)/bin/mklib
 -MKLIB_OPTIONS = 
 -MKDEP = makedepend
 +MKLIB_OPTIONS = -static
 +MKDEP = @l_x11bindir@/makedepend
  MKDEP_OPTIONS = -fdepend
  MAKE = make
- INSTALL = $(TOP)/bin/minstall
+ INSTALL = $(SHELL) $(TOP)/bin/minstall
 Index: src/glut/glx/glut_event.c
---- src/glut/glx/glut_event.c.orig	2007-08-01 23:50:00 +0200
-+++ src/glut/glx/glut_event.c	2007-08-04 20:17:45 +0200
+--- src/glut/glx/glut_event.c.orig	2009-03-13 04:28:49 +0100
++++ src/glut/glx/glut_event.c	2009-05-28 19:52:00 +0200
 @@ -24,7 +24,7 @@
  # ifdef __sgi
  #  include <bstring.h>    /* prototype for bzero used by FD_ZERO */

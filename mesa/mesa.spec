@@ -31,18 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      7.0.4
-Release:      20080820
-
-#   package options
-%option       with_demos  no
+Version:      7.4.2
+Release:      20090528
 
 #   list of sources
 Source0:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaLib-%{version}.tar.bz2
 Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaGLUT-%{version}.tar.bz2
-Source2:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaDemos-%{version}.tar.bz2
 Patch0:       mesa.patch
-Patch1:       mesa.patch.demos
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,21 +65,11 @@ AutoReqProv:  no
         url       = http://prdownloads.sourceforge.net/mesa3d/
         regex     = MesaGLUT-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
-    prog mesa:MesaDemos = {
-        version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mesa3d/
-        regex     = MesaDemos-(7\.\d+(?:\.\d+)?)\.tar\.bz2
-    }
 
 %prep
     %setup -q -n Mesa-%{version}
     %setup -q -n Mesa-%{version} -T -D -b 1
     %patch -p0
-%if "%{with_demos}" == "yes"
-    %setup -q -n Mesa-%{version} -T -D -b 2
-    chmod 644 progs/demos/glslnoise.c
-    %patch -p0 -P 1
-%endif
     %{l_shtool} subst \
         -e "s;@l_x11bindir@;`%{l_rc} --query x11_bindir`;g" \
         configs/default
@@ -119,19 +104,6 @@ AutoReqProv:  no
         lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
         include/GL/*.h $RPM_BUILD_ROOT%{l_prefix}/include/GL/
-%if "%{with_demos}" == "yes"
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/demos \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/images
-    %{l_shtool} install -s -c -m 755 \
-        `find progs/demos/ -type f -prune -perm 755 -print` \
-        `find progs/redbook/ -type f -prune -perm 755 -print` \
-        `find progs/samples/ -type f -prune -perm 755 -print` \
-        `find progs/xdemos/ -type f -prune -perm 755 -print` \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/demos/
-    %{l_shtool} install -c -m 644 \
-        progs/images/* $RPM_BUILD_ROOT%{l_prefix}/lib/mesa/images/
-%endif
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
