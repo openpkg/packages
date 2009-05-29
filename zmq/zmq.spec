@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      0.6
-Release:      20090409
+Version:      0.6.1
+Release:      20090530
 
 #   list of sources
 Source0:      http://zeromq.wdfiles.com/local--files/area:download/zmq-%{version}.tar.gz
