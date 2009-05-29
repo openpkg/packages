@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 09
-%define       V_minor 015
+%define       V_minor 149
 
 #   package information
 Name:         zoem
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        MacroProcessor
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090507
+Release:      20090529
 
 #   list of sources
 Source0:      http://micans.org/zoem/src/zoem-%{V_major}-%{V_minor}.tar.gz
