@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sl_major 2.0
-%define       V_sl_minor 10
+%define       V_sl_major 3.0
+%define       V_sl_minor 2
 %define       V_ol_major 0.3
 %define       V_ol_minor 18
 %define       V_el_major 0.2
@@ -40,10 +40,10 @@ Class:        PLUS
 Group:        System
 License:      GPL
 Version:      %{V_sl_major}.%{V_sl_minor}
-Release:      20081119
+Release:      20090531
 
 #   list of sources
-Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/stable/src/syslog-ng-%{V_sl_major}.%{V_sl_minor}.tar.gz
+Source0:      http://www.balabit.com/downloads/files/syslog-ng/sources/%{V_sl_major}.%{V_sl_minor}/source/syslog-ng_%{V_sl_major}.%{V_sl_minor}.tar.gz
 Source1:      http://www.balabit.com/downloads/files/libol/%{V_ol_major}/libol-%{V_ol_major}.%{V_ol_minor}.tar.gz
 Source2:      http://www.balabit.com/downloads/files/eventlog/%{V_el_major}/eventlog-%{V_el_major}.%{V_el_minor}.tar.gz
 Source3:      rc.syslog-ng
