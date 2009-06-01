@@ -53,7 +53,7 @@
 %define       V_jsan_csschange           0.02
 %define       V_jsan_display             0.06
 %define       V_jsolait                  2006-07-12
-%define       V_yui                      2.6.0
+%define       V_yui                      2.7.0b
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     p1-6-1_022508
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20090503
+Release:      20090601
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -112,7 +112,7 @@ Source27:     http://openjsan.org/dist/t/th/theory/HTTP.Query-%{V_jsan_httpquery
 Source28:     http://openjsan.org/dist/t/ty/typester/CSS.Change-%{V_jsan_csschange}.tar.gz
 Source29:     http://openjsan.org/dist/a/ad/adamk/Display-%{V_jsan_display}.tar.gz
 Source30:     http://jsolait.net/download/jsolait.%{V_jsolait}.small.zip
-Source31:     http://switch.dl.sourceforge.net/sourceforge/yui/yui_%{V_yui}.zip
+Source31:     http://yuilibrary.com/downloads/yui2/yui_%{V_yui}.zip
 Source32:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/cssQuery-%{V_cssquery}.zip
 Source33:     http://switch.dl.sourceforge.net/goog-ajaxslt/ajaxslt-%{V_ajaxslt}.tar.gz
 Source34:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/spry_%{V_spry}.zip
@@ -298,7 +298,7 @@ AutoReqProv:  no
     }
     prog dhtml:yui = {
         version   = %{V_yui}
-        url       = http://prdownloads.sourceforge.net/yui/
+        url       = http://yuilibrary.com/downloads/
         regex     = yui_(__VER__)\.zip
     }
     prog dhtml:cssquery = {
