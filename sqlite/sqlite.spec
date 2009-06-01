@@ -28,7 +28,7 @@
 
 #   package information
 Name:         sqlite
-Summary:      SQL Lite
+Summary:      Lightweight Embedded SQL Database
 URL:          http://www.sqlite.org/
 Vendor:       D. Richard Hipp
 Packager:     OpenPKG Foundation e.V.
