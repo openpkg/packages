@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      20090223
-Release:      20090223
+Version:      20090601
+Release:      20090601
 
 #   list of sources
 Source0:      ftp://sh.wide.ad.jp/WIDE/free-ware/mgp-snap/mgp-snap-%{version}.tar.gz
