@@ -1,0 +1,156 @@
+<file name="activemq.xml">
+<!--
+##
+##  activemq.xml: ActiveMQ server configuration
+##
+-->
+<beans
+    xmlns="http://www.springframework.org/schema/beans"
+    xmlns:amq="http://activemq.apache.org/schema/core"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans-2.0.xsd
+        http://activemq.apache.org/schema/core
+        http://activemq.apache.org/schema/core/activemq-core.xsd   
+        http://activemq.apache.org/camel/schema/spring
+        http://activemq.apache.org/camel/schema/spring/camel-spring.xsd">
+
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+         <property name="locations">
+             <value>file:///@l_prefix@/etc/activemq/activemq.properties</value>
+         </property>      
+    </bean>
+
+    <broker
+        xmlns="http://activemq.apache.org/schema/core"
+        brokerName="localhost"
+        dataDirectory="@l_prefix@/var/activemq/data">
+
+        <destinationPolicy>
+            <policyMap>
+                <policyEntries>
+                    <policyEntry queue=">" memoryLimit="5mb"/>
+                    <policyEntry topic=">" memoryLimit="5mb">
+                        <dispatchPolicy>
+                            <strictOrderDispatchPolicy/>
+                        </dispatchPolicy>
+                        <subscriptionRecoveryPolicy>
+                            <lastImageSubscriptionRecoveryPolicy/>
+                        </subscriptionRecoveryPolicy>
+                    </policyEntry>
+                </policyEntries>
+            </policyMap>
+        </destinationPolicy>
+
+        <managementContext>
+            <managementContext createConnector="false"/>
+        </managementContext>
+
+        <networkConnectors>
+            <networkConnector name="default-nc" uri="multicast://default"/>
+            <!-- <networkConnector name="host1 and host2" uri="static://(tcp://host1:61616,tcp://host2:61616)"/> -->
+        </networkConnectors>
+
+        <persistenceAdapter>
+            <amqPersistenceAdapter syncOnWrite="false" directory="@l_prefix@/var/activemq/data" maxFileLength="20 mb"/>
+        </persistenceAdapter>
+
+        <sslContext>
+            <sslContext
+                keyStore="file:@l_prefix@/etc/activemq/activemq.broker.ks" keyStorePassword="password"
+                trustStore="file:@l_prefix@/etc/activemq/activemq.broker.ts" trustStorePassword="password"
+            />
+        </sslContext>
+        
+        <systemUsage>
+            <systemUsage>
+                <memoryUsage>
+                    <memoryUsage limit="20 mb"/>
+                </memoryUsage>
+                <storeUsage>
+                    <storeUsage limit="1 gb" name="example"/>
+                </storeUsage>
+                <tempUsage>
+                    <tempUsage limit="100 mb"/>
+                </tempUsage>
+            </systemUsage>
+        </systemUsage>
+
+        <transportConnectors>
+            <transportConnector name="openwire" uri="tcp://localhost:61616" discoveryUri="multicast://default"/>
+            <transportConnector name="ssl"      uri="ssl://localhost:61617"/>
+            <transportConnector name="stomp"    uri="stomp://localhost:61613"/>
+            <transportConnector name="xmpp"     uri="xmpp://localhost:61222"/>
+        </transportConnectors>
+    </broker>
+
+    <camelContext
+        id="camel"
+        xmlns="http://activemq.apache.org/camel/schema/spring">
+        <package>org.example</package>
+        <route>
+            <from uri="activemq:example.A"/>
+            <to uri="activemq:example.B"/>
+        </route>
+    </camelContext>
+
+    <bean id="activemq" class="org.apache.activemq.camel.component.ActiveMQComponent">
+        <property name="connectionFactory">
+            <bean class="org.apache.activemq.ActiveMQConnectionFactory">
+                <property name="brokerURL" value="vm://localhost?create=false&amp;waitForStart=10000"/>
+                <property name="userName" value="${activemq.username}"/>
+                <property name="password" value="${activemq.password}"/>
+            </bean>
+        </property>
+    </bean>
+
+    <commandAgent
+        xmlns="http://activemq.apache.org/schema/core"
+        brokerUrl="vm://localhost"
+        username="${activemq.username}"
+        password="${activemq.password}"
+    />
+
+    <jetty xmlns="http://mortbay.com/schemas/jetty/1.0">
+        <connectors>
+            <nioConnector port="8161"/>
+        </connectors>
+        <handlers>
+            <webAppContext contextPath="/admin"      resourceBase="@l_prefix@/share/activemq/admin"      logUrlOnStart="true"/>
+            <webAppContext contextPath="/demo"       resourceBase="@l_prefix@/share/activemq/demo"       logUrlOnStart="true"/>
+            <webAppContext contextPath="/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/>
+        </handlers>
+    </jetty>
+</beans>
+</file>
+<file name="activemq.properties">
+##
+##  activemq.properties: ActiveMQ configuration properties
+##
+
+activemq.username=system
+activemq.password=manager
+
+</file>
+<file name="log4j.properties">
+##
+##  log4j.properties: ActiveMQ Log4J logging configuration
+##
+
+log4j.rootLogger=INFO,logfile
+
+log4j.logger.org.apache.activemq.spring=WARN
+log4j.logger.org.apache.xbean.spring=WARN
+log4j.logger.org.springframework=WARN
+#log4j.logger.org.apache.activemq=WARN
+#log4j.logger.org.apache.camel=WARN
+
+log4j.appender.logfile=org.apache.log4j.RollingFileAppender
+log4j.appender.logfile.file=@l_prefix@/var/activemq/log/activemq.log
+log4j.appender.logfile.maxFileSize=1024KB
+log4j.appender.logfile.maxBackupIndex=9
+log4j.appender.logfile.append=true
+log4j.appender.logfile.layout=org.apache.log4j.PatternLayout
+log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} - %m%n
+
+</file>
