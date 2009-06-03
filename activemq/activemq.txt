@@ -29,13 +29,14 @@
         <destinationPolicy>
             <policyMap>
                 <policyEntries>
-                    <policyEntry queue=">" memoryLimit="5mb"/>
-                    <policyEntry topic=">" memoryLimit="5mb">
+                    <policyEntry queue=">" memoryLimit="4mb">
+                    </policyEntry>
+                    <policyEntry topic=">" memoryLimit="4mb">
                         <dispatchPolicy>
                             <strictOrderDispatchPolicy/>
                         </dispatchPolicy>
                         <subscriptionRecoveryPolicy>
-                            <lastImageSubscriptionRecoveryPolicy/>
+                            <timedSubscriptionRecoveryPolicy recoverDuration="3600"/>
                         </subscriptionRecoveryPolicy>
                     </policyEntry>
                 </policyEntries>
