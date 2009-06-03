@@ -36,8 +36,11 @@
                             <strictOrderDispatchPolicy/>
                         </dispatchPolicy>
                         <subscriptionRecoveryPolicy>
-                            <timedSubscriptionRecoveryPolicy recoverDuration="3600"/>
+                            <timedSubscriptionRecoveryPolicy recoverDuration="60000"/>
                         </subscriptionRecoveryPolicy>
+                        <pendingMessageLimitStrategy>
+                            <constantPendingMessageLimitStrategy limit="10"/>
+                        </pendingMessageLimitStrategy>
                     </policyEntry>
                 </policyEntries>
             </policyMap>
