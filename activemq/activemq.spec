@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      5.2.0
-Release:      20090602
+Release:      20090603
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -74,7 +74,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/activemq \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq \
-        $RPM_BUILD_ROOT%{l_prefix}/share/activemq \
+        $RPM_BUILD_ROOT%{l_prefix}/share/activemq/rest/WEB-INF \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/data
@@ -100,8 +100,13 @@ AutoReqProv:  no
     for name in `grep "^<file" %{SOURCE activemq.txt} | sed -e 's;^.*name=";;' -e 's;".*$;;'`; do
         (echo ""; cat %{SOURCE activemq.txt}; echo "") |\
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
-        %{l_shtool} install -c -m 644 %{l_value -s -a} \
-            $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
+        if [ ".$name" = ".web.xml" ]; then
+            %{l_shtool} install -c -m 644 %{l_value -s -a} \
+                $name $RPM_BUILD_ROOT%{l_prefix}/share/activemq/rest/WEB-INF/
+        else
+            %{l_shtool} install -c -m 644 %{l_value -s -a} \
+                $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/
+        fi
     done
     %{l_shtool} install -c -m 644 \
         conf/broker.ks $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/activemq.broker.ks

@@ -116,9 +116,10 @@
             <nioConnector port="8161"/>
         </connectors>
         <handlers>
-            <webAppContext contextPath="/admin"      resourceBase="@l_prefix@/share/activemq/admin"      logUrlOnStart="true"/>
-            <webAppContext contextPath="/demo"       resourceBase="@l_prefix@/share/activemq/demo"       logUrlOnStart="true"/>
-            <webAppContext contextPath="/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/>
+            <webAppContext contextPath="/admin"resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
+            <webAppContext contextPath="/rest" resourceBase="@l_prefix@/share/activemq/rest"  logUrlOnStart="true"/>
+            <!-- <webAppContext contextPath="/demo" resourceBase="@l_prefix@/share/activemq/demo"  logUrlOnStart="true"/> -->
+            <!-- <webAppContext contextPath="/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
         </handlers>
     </jetty>
 </beans>
@@ -153,4 +154,66 @@ log4j.appender.logfile.append=true
 log4j.appender.logfile.layout=org.apache.log4j.PatternLayout
 log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} - %m%n
 
+</file>
+<file name="web.xml">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE web-app
+    PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN"
+    "http://java.sun.com/dtd/web-app_2_3.dtd">
+<web-app>
+    <display-name>ActiveMQ REST Service</display-name>
+    <description>ActiveMQ REST Service</description>
+
+    <context-param>
+        <param-name>org.apache.activemq.brokerURL</param-name>
+        <param-value>vm://localhost</param-value>
+        <description>The URL of the Message Broker to connect to</description>
+    </context-param>
+    <context-param>
+        <param-name>org.apache.activemq.embeddedBroker</param-name>
+        <param-value>true</param-value>
+        <description>Whether we should include an embedded broker or not</description>
+    </context-param>
+
+    <servlet>
+        <servlet-name>AjaxServlet</servlet-name>
+        <servlet-class>org.apache.activemq.web.AjaxServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet>
+        <servlet-name>MessageServlet</servlet-name>
+        <servlet-class>org.apache.activemq.web.MessageServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+        <init-param>
+            <param-name>destinationOptions</param-name>
+            <param-value>consumer.prefetchSize=1</param-value>
+        </init-param> 
+    </servlet>
+    <servlet>
+        <servlet-name>QueueBrowseServlet</servlet-name>
+        <servlet-class>org.apache.activemq.web.QueueBrowseServlet</servlet-class>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>AjaxServlet</servlet-name>
+        <url-pattern>/ajax/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MessageServlet</servlet-name>
+        <url-pattern>/message/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>QueueBrowseServlet</servlet-name>
+        <url-pattern>/queue-browse/*</url-pattern>
+    </servlet-mapping>
+
+    <filter>
+        <filter-name>session</filter-name>
+        <filter-class>org.apache.activemq.web.SessionFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>session</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+</web-app>
 </file>
