@@ -1,16 +1,16 @@
 Index: src/Makefile.in
---- src/Makefile.in.orig	2009-03-25 00:37:48 +0100
-+++ src/Makefile.in	2009-03-26 18:48:41 +0100
-@@ -58,7 +58,7 @@
- mpg123_LINK = $(LIBTOOL) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) \
- 	--mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(mpg123_LDFLAGS) \
- 	$(LDFLAGS) -o $@
+--- src/Makefile.in.orig	2009-06-03 01:54:05 +0200
++++ src/Makefile.in	2009-06-04 22:57:19 +0200
+@@ -62,7 +62,7 @@
+ 	compat.$(OBJEXT)
+ tests_seek_accuracy_OBJECTS = $(am_tests_seek_accuracy_OBJECTS)
+ am__dirstamp = $(am__leading_dot)dirstamp
 -DEFAULT_INCLUDES = -I.@am__isrc@
 +DEFAULT_INCLUDES = -I.@am__isrc@ -I. -I$(top_srcdir)/libltdl
  depcomp = $(SHELL) $(top_srcdir)/build/depcomp
  am__depfiles_maybe = depfiles
  COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
-@@ -289,7 +289,7 @@
+@@ -287,7 +287,7 @@
  top_srcdir = @top_srcdir@
  AM_CPPFLAGS = -DPKGLIBDIR="\"$(pkglibdir)\""
  mpg123_LDADD = $(LIBLTDL) libmpg123/libmpg123.la @MODULE_OBJ@ @OUTPUT_OBJ@ @OUTPUT_LIBS@
@@ -20,8 +20,8 @@ Index: src/Makefile.in
  INCLUDES = $(LTDLINCL) -I$(top_builddir)/src/libmpg123 -I$(top_srcdir)/src/libmpg123
  # libltdl is not mentioned here... it's not that trivial
 Index: src/output/Makefile.in
---- src/output/Makefile.in.orig	2009-03-25 00:37:50 +0100
-+++ src/output/Makefile.in	2009-03-26 18:49:00 +0100
+--- src/output/Makefile.in.orig	2009-06-03 01:54:06 +0200
++++ src/output/Makefile.in	2009-06-04 22:43:45 +0200
 @@ -287,7 +287,7 @@
  	$(CFLAGS) $(output_win32_la_LDFLAGS) $(LDFLAGS) -o $@
  @HAVE_MODULES_TRUE@@HAVE_WIN32_TRUE@am_output_win32_la_rpath = -rpath \
