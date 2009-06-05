@@ -223,7 +223,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090604
+Release:      20090605
 
 #   package options
 %option       with_mysql   yes
@@ -437,6 +437,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
+PreReq:       apache::with_mod_deflate = yes
 PreReq:       apache-php
 PreReq:       apache-php::with_ctype = yes
 PreReq:       apache-php::with_gd = yes
