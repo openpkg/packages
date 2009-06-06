@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      5.2.0
-Release:      20090603
+Release:      20090606
 
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog activemq = {
         version   = %{version}
         url       = http://activemq.apache.org/download.html
-        regex     = ActiveMQ\s+(__VER__)\+Release
+        regex     = ActiveMQ\s+(\d+\.\d+\.\d+)\+Release
     }
 
 %prep
