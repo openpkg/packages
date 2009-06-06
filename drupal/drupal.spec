@@ -36,11 +36,11 @@
 %define       V_module_autologout          6.x-2.2
 %define       V_module_avatar_selection    6.x-1.5
 %define       V_module_backup_migrate      6.x-1.2
-%define       V_module_biblio              6.x-1.4
+%define       V_module_biblio              6.x-1.5
 %define       V_module_calendar            6.x-2.1
 %define       V_module_captcha             6.x-1.0-rc2
 %define       V_module_captcha_pack        6.x-1.0-beta2
-%define       V_module_cck                 6.x-2.2
+%define       V_module_cck                 6.x-2.3
 %define       V_module_cck_blocks          6.x-1.1
 %define       V_module_citation_filter     6.x-2.0
 %define       V_module_clickpath           6.x-1.1
@@ -56,7 +56,7 @@
 %define       V_module_date                6.x-2.2
 %define       V_module_dashplayer          6.x-1.6
 %define       V_module_devel               6.x-1.16
-%define       V_module_dhtml_menu          6.x-3.4
+%define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.0
 %define       V_module_download_count      6.x-1.3
 %define       V_module_email_registration  6.x-1.1
@@ -149,7 +149,7 @@
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.32
-%define       V_module_splash              6.x-2.3
+%define       V_module_splash              6.x-2.4
 %define       V_module_stringoverrides     6.x-1.7
 %define       V_module_subscriptions       6.x-1.0-beta5
 %define       V_module_supernav            6.x-1.0
