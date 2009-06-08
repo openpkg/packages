@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        HTML
 License:      GPL
-Version:      4.9
-Release:      20080426
+Version:      5.0.2
+Release:      20090608
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/linkchecker/linkchecker-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/linkchecker/LinkChecker-%{version}.tar.gz
 Patch0:       linkchecker.patch
 
 #   build information
@@ -53,11 +53,11 @@ AutoReqProv:  no
     prog linkchecker = {
         version   = %{version}
         url       = http://prdownloads.sourceforge.net/linkchecker/
-        regex     = linkchecker-(__VER__)\.tar\.gz
+        regex     = LinkChecker-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n LinkChecker-%{version}
     %patch -p0
 
 %build
