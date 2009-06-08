@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      1.2.0
-Release:      20080101
+Version:      1.2.1
+Release:      20090608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xplanet/xplanet-%{version}.tar.gz
