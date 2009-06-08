@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-02-19 17:34:38 +0100
-+++ Makefile.in	2009-02-19 23:47:25 +0100
-@@ -40,8 +40,8 @@
+--- Makefile.in.orig	2009-06-02 01:18:19 +0200
++++ Makefile.in	2009-06-08 13:31:59 +0200
+@@ -41,8 +41,8 @@
  OPTS = $(DEFS) $(CFLAGS)
  INCL = -I . @INCL@
  
@@ -12,9 +12,9 @@ Index: Makefile.in
  MAKEDEPEND = $(OPTS) -O0 -M -DDEPEND
  BISON = bison
  LEX = @LEX@
-@@ -147,18 +147,18 @@
- asy-keywords.el: asy.list
- 	ln -sf ../asy-keywords.el base/
+@@ -147,11 +147,11 @@
+           grep -v three_\* | grep -v featpost3D | xargs $(ASY) -l >> asy.list
+ 	./asy-list.pl asy.list @VERSION@
  
 -install: asy-keywords.el install-asy install-man
 +install: asy-keywords.el install-asy
@@ -26,8 +26,9 @@ Index: Makefile.in
  	${INSTALL} -d $(bindir) $(asydir) $(GUIdir) $(exampledir) \
            $(animationsdir)
  	-${INSTALL} -d $(latexdir)
+@@ -159,7 +159,7 @@
  	${INSTALL} -p -m 755 $(NAME) $(bindir)
- 	${INSTALL} -p -m 644 base/*.asy $(addprefix base/,$(EXTRA)) $(asydir)
+ 	${INSTALL} -p -m 644 asy-keywords.el base/*.asy $(addprefix base/,$(EXTRA)) $(asydir)
  	${INSTALL} -p -m 755 GUI/*.py $(GUIdir)
 -	ln -sf @datadir@/asymptote/GUI/xasy.py $(bindir)/$(XNAME)
 +	ln $(datadir)/asymptote/GUI/xasy.py $(bindir)/$(XNAME)
@@ -35,8 +36,8 @@ Index: Makefile.in
  	  doc/extra/*.asy $(addprefix doc/,$(DOCEXTRA)) $(exampledir)
  	${INSTALL} -p -m 644 examples/animations/*.asy \
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2009-02-19 17:34:16 +0100
-+++ doc/Makefile.in	2009-02-19 23:44:34 +0100
+--- doc/Makefile.in.orig	2009-06-01 08:04:03 +0200
++++ doc/Makefile.in	2009-06-08 13:30:35 +0200
 @@ -4,10 +4,10 @@
  ASY = ../asy -dir ../base -config "" -render=0
  DOCFILES = asymptote.pdf CAD.pdf
