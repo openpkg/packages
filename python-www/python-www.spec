@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        2.5
 %define       V_webpy         0.32
-%define       V_cheetah       2.0.1
+%define       V_cheetah       2.2.1
 %define       V_genshi        0.5.1
 %define       V_html5lib      0.11.1
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20090606
+Release:      20090608
 
 #   list of sources
 Source0:      http://webpy.org/static/web.py-%{V_webpy}.tar.gz
