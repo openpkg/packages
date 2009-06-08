@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.3.3
-Release:      20090508
+Version:      1.4.1
+Release:      20090608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
@@ -78,6 +78,7 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --with-openssl \
         --with-openssl-prefix=%{l_prefix} \
+        --without-gnutls \
         --with-libxml2 \
         --with-xml-prefix=%{l_prefix} \
         --with-libcares \
