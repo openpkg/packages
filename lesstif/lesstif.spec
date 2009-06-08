@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      LGPL
-Version:      0.95.0
-Release:      20080101
+Version:      0.95.2
+Release:      20090608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
