@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.6
-%define       V_dist 1_6
+%define       V_opkg 1.6.1
+%define       V_dist 1_6_1
 
 #   package information
 Name:         css2xslfo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20090327
+Release:      20090608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/css2xslfo/css2xslfo%{V_dist}.jar
