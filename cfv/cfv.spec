@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.18.2
-Release:      20080623
+Version:      1.18.3
+Release:      20090608
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cfv/cfv-%{version}.tar.gz
