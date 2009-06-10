@@ -23,12 +23,12 @@
 
 #   versions of individual parts
 %define       V_perl                  5.10.0
-%define       V_digest                1.15
+%define       V_digest                1.16
 %define       V_digest_sha1           2.12
 %define       V_digest_sha            5.47
 %define       V_digest_md2            2.03
 %define       V_digest_md4            1.5
-%define       V_digest_md5            2.38
+%define       V_digest_md5            2.39
 %define       V_digest_md5_perl       1.8
 %define       V_digest_hmac           1.01
 %define       V_digest_emac           1.2
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090524
+Release:      20090610
 
 #   package options
 %option       with_pari  no
