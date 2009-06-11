@@ -100,7 +100,7 @@
 %define       V_module_img_assist          6.x-2.0-alpha3
 %define       V_module_img_filter          6.x-2.2
 %define       V_module_int_meta            6.x-1.0-beta7
-%define       V_module_jquery_plugin       6.x-1.8
+%define       V_module_jquery_plugin       6.x-1.9
 %define       V_module_jscrollpane         6.x-1.0
 %define       V_module_jsmath              6.x-1.1
 %define       V_module_jstools             6.x-1.0
@@ -163,7 +163,7 @@
 %define       V_module_taxonomy_delegate   6.x-1.3
 %define       V_module_taxonomy_filter     6.x-1.0
 %define       V_module_taxonomy_lite       6.x-1.3
-%define       V_module_taxonomy_manager    6.x-1.0
+%define       V_module_taxonomy_manager    6.x-1.1
 %define       V_module_taxonomy_menu       6.x-2.3
 %define       V_module_taxonomy_vtn        6.x-1.2
 %define       V_module_taxotouch           6.x-1.1
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090610
+Release:      20090611
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
