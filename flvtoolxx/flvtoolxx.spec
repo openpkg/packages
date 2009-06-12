@@ -24,18 +24,18 @@
 #   package information
 Name:         flvtoolxx
 Summary:      Flash Video Manipulation Tool
-URL:          http://mirror.facebook.com/facebook/flvtool++/
+URL:          http://mirror.facebook.net/facebook/flvtool++/
 Vendor:       Facebook Inc.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      1.1.7
-Release:      20090308
+Version:      1.2.0
+Release:      20090612
 
 #   list of sources
-Source0:      http://mirror.facebook.com/facebook/flvtool++/flvtool++-%{version}.tar.gz
+Source0:      http://mirror.facebook.net/facebook/flvtool++/flvtool++-%{version}.tar.gz
 Patch0:       flvtoolxx.patch
 
 #   build information
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog flvtoolxx = {
         version   = %{version}
-        url       = http://mirror.facebook.com/facebook/flvtool++/
+        url       = http://mirror.facebook.net/facebook/flvtool++/
         regex     = flvtool\+\+-(__VER__)\.tar\.gz
     }
 
