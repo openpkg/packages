@@ -59,7 +59,7 @@
 %define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.0
 %define       V_module_download_count      6.x-1.3
-%define       V_module_email_registration  6.x-1.1
+%define       V_module_email_registration  6.x-1.2
 %define       V_module_epublish            6.x-1.0
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.0-beta1
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090611
+Release:      20090612
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
