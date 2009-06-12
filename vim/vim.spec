@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20090611
+Release:      20090612
 
 #   package options
 %option       with_x11        no
