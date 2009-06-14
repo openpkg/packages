@@ -1,0 +1,16 @@
+##
+##  fsl.sslh -- OSSP fsl configuration
+##
+
+ident .*(sslh).*/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/sslh/sslh.log",
+            perm=0664
+        )
+    }
+};
+
