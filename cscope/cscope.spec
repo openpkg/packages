@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Development
 License:      BSD
 Version:      15.7a
-Release:      20090501
+Release:      20090614
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cscope/cscope-%{version}.tar.bz2
@@ -71,6 +71,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ncurses=%{l_prefix} \
         --with-bison \
         --with-flex
