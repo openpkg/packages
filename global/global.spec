@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.7.5
-Release:      20090314
+Release:      20090614
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
@@ -69,7 +69,9 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info
     %{l_make} %{l_mflags -O}
 
 %install
