@@ -32,7 +32,7 @@ Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
 Version:      1.3.39
-Release:      20090327
+Release:      20090614
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
     CXXFLAGS="%{l_cxxflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-swiglibdir=%{l_prefix}/libexec/swig \
         --disable-shared \
         --without-x
