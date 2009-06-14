@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      4.2.5
-Release:      20090608
+Release:      20090614
 
 #   package options
 %option       with_x11 no
@@ -79,6 +79,8 @@ AutoReqProv:  no
     LIBS="-lz" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-readline=%{l_prefix} \
         --with-png=%{l_prefix} \
         --with-gd=%{l_prefix} \
