@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      LGPL
 Version:      0.95.2
-Release:      20090608
+Release:      20090614
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/lesstif/lesstif-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
