@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Development
 License:      GPL
 Version:      2.2.10
-Release:      20090216
+Release:      20090614
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/indent/indent-%{version}.tar.gz
@@ -74,6 +74,8 @@ AutoReqProv:  no
     LIBS="-lintl -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags}
 
