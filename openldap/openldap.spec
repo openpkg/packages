@@ -32,7 +32,7 @@ Class:        BASE
 Group:        LDAP
 License:      GPL
 Version:      2.4.16
-Release:      20090516
+Release:      20090614
 
 #   package options
 %option       with_server   yes
@@ -116,6 +116,8 @@ AutoReqProv:  no
     export LIBS=""
     export ARGS=""
     ARGS="$ARGS --prefix=%{l_prefix}"
+    ARGS="$ARGS --mandir=%{l_prefix}/man"
+    ARGS="$ARGS --infodir=%{l_prefix}/info"
     ARGS="$ARGS --libexecdir=%{l_prefix}/libexec/openldap"
     ARGS="$ARGS --localstatedir=%{l_prefix}/var/openldap"
     ARGS="$ARGS --enable-syslog"
