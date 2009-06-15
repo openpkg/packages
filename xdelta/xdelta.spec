@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_v1   1.1.3
+%define       V_v1   1.1.4
 %define       V_v3   3.0v
 
 #   package information
@@ -36,13 +36,13 @@ Class:        BASE
 Group:        Patching
 License:      GPL
 Version:      %{V_v1}
-Release:      20090327
+Release:      20090615
 
 #   package options
 %option       with_v3  yes
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/xdelta/xdelta-%{V_v1}.tar.gz
+Source0:      http://xdelta.googlecode.com/files/xdelta-%{V_v1}.tar.gz
 Source1:      http://xdelta.googlecode.com/files/xdelta%{V_v3}2.tar.gz
 Patch0:       xdelta.patch
 
@@ -62,8 +62,8 @@ AutoReqProv:  no
 %track
     prog xdelta = {
         version   = %{V_v1}
-        url       = http://prdownloads.sourceforge.net/xdelta/
-        regex     = xdelta-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = http://code.google.com/p/xdelta/downloads/list
+        regex     = xdelta-(1\.\d+\.\d+)\.tar\.gz
     }
     prog xdelta:v3 = {
         version   = %{V_v3}
