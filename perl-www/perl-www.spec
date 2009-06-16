@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.826
+%define       V_libwww_perl                           5.827
 %define       V_uri                                   1.38
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              20090319
@@ -88,7 +88,7 @@
 %define       V_net_openid_server                     1.02
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.28
-%define       V_net_oauth                             0.15
+%define       V_net_oauth                             0.16
 %define       V_net_oauth_simple                      1.1
 
 #   package information
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090606
+Release:      20090616
 
 #   package options
 %option       with_curl  no
