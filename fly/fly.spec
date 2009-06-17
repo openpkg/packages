@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT-style
-Version:      2.0.0
-Release:      20080101
+Version:      2.0.1
+Release:      20090617
 
 #   list of sources
 Source0:      http://martin.gleeson.com/fly/dist/fly-%{version}.tar.gz
@@ -72,6 +72,7 @@ AutoReqProv:  no
         Makefile
 
 %build
+    rm -f *.o
     %{l_make} %{l_mflags}
 
 %install
