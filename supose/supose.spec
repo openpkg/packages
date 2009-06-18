@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_dist  0.6.0-349
-%define       V_opkg  0.6.0
+%define       V_dist  0.6.1-385
+%define       V_opkg  0.6.1
 
 #   package information
 Name:         supose
 Summary:      Subversion Repository Searching Tool
-URL:          http://redmine.soebes.de/
+URL:          http://supose.soebes.de/projects/show/supose
 Vendor:       SoEBeS
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090602
+Release:      20090618
 
 #   list of sources
-Source0:      http://redmine.soebes.de/attachments/download/44/supose-%{V_dist}-bin-unix.tar.gz
+Source0:      http://redmine.soebes.de/attachments/download/48/supose-%{V_dist}-bin-unix.tar.gz
 Source1:      supose.sh
 
 #   build information
