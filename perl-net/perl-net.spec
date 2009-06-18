@@ -54,7 +54,7 @@
 %define       V_net_dhcp              0.66
 %define       V_net_proxy             0.12
 %define       V_net_stomp             0.34
-%define       V_net_stomp_receipt     0.35
+%define       V_net_stomp_receipt     0.36
 
 #   package information
 Name:         perl-net
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090610
+Release:      20090618
 
 #   package options
 %option       with_pcap   no
