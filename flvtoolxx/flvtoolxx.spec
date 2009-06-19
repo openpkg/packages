@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      1.2.0
-Release:      20090612
+Version:      1.2.1
+Release:      20090619
 
 #   list of sources
 Source0:      http://mirror.facebook.net/facebook/flvtool++/flvtool++-%{version}.tar.gz
