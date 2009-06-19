@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.26_01/Makefile.PL
---- DBD-SQLite-1.26_01/Makefile.PL.orig	2009-04-14 17:43:16 +0200
-+++ DBD-SQLite-1.26_01/Makefile.PL	2009-04-15 18:18:30 +0200
+Index: DBD-SQLite-1.26_02/Makefile.PL
+--- DBD-SQLite-1.26_02/Makefile.PL.orig	2009-04-14 17:43:16 +0200
++++ DBD-SQLite-1.26_02/Makefile.PL	2009-04-15 18:18:30 +0200
 @@ -17,46 +17,7 @@
  	return @_;
  }
@@ -118,9 +118,9 @@ Index: DBD-cego/Makefile.PL
      'MYEXTLIB'    => $opt->{'prefix'} . "/lib/libcego.a " 
  	      . $opt->{'prefix'} . "/lib/libXML.a " 
  	      . $opt->{'prefix'} . "/lib/libBase.a",
-Index: DBD-mysql-4.011/dbdimp.h
---- DBD-mysql-4.011/dbdimp.h.orig	2009-04-13 14:10:40 +0200
-+++ DBD-mysql-4.011/dbdimp.h	2009-04-15 18:18:30 +0200
+Index: DBD-mysql-4.012/dbdimp.h
+--- DBD-mysql-4.012/dbdimp.h.orig	2009-04-13 14:10:40 +0200
++++ DBD-mysql-4.012/dbdimp.h	2009-04-15 18:18:30 +0200
 @@ -19,6 +19,7 @@
   *  Header files we use
   */
