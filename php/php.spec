@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_php                     5.2.9
+%define       V_php                     5.2.10
 %define       V_php_suhosin_p           5.2.9-0.9.7
 %define       V_php_suhosin_e           0.9.27
 %define       V_php_kolab               5.2.8
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20090306
+Release:      20090619
 
 #   package options
 %option       with_suhosin              no
@@ -65,7 +65,7 @@ Release:      20090306
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
-%option       with_mhash                no
+%option       with_hash                 no
 %option       with_mm                   no
 %option       with_mysql                no
 %option       with_oci8                 no
@@ -231,7 +231,7 @@ PreReq:       libxml, libxslt
 BuildPreReq:  curl
 PreReq:       curl
 %endif
-%if "%{with_mhash}" == "yes"
+%if "%{with_hash}" == "yes"
 BuildPreReq:  mhash
 PreReq:       mhash
 %endif
@@ -503,8 +503,8 @@ AutoReqProv:  no
 %if "%{with_bc}" == "yes"
         --enable-bcmath \
 %endif
-%if "%{with_mhash}" == "yes"
-        --with-mhash=%{l_prefix} \
+%if "%{with_hash}" == "yes"
+        --with-hash=%{l_prefix} \
 %endif
 %if "%{with_mcrypt}" == "yes"
         --with-mcrypt=%{l_prefix} \
