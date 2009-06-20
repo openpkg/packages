@@ -1,19 +1,7 @@
-Index: lib/argp-help.c
---- lib/argp-help.c.orig	2007-06-28 19:18:55 +0200
-+++ lib/argp-help.c	2007-06-30 09:44:04 +0200
-@@ -570,7 +570,7 @@
-   return val;
- }
- 
--static inline int
-+static int
- __attribute__ ((always_inline))
- hol_entry_long_iterate (const struct hol_entry *entry,
- 			int (*func)(const struct argp_option *opt,
 Index: lib/rtapelib.c
---- lib/rtapelib.c.orig	2007-06-27 15:49:45 +0200
-+++ lib/rtapelib.c	2007-06-30 09:44:04 +0200
-@@ -625,7 +625,7 @@
+--- lib/rtapelib.c.orig	2009-03-19 12:47:19 +0100
++++ lib/rtapelib.c	2009-06-20 17:36:22 +0200
+@@ -628,7 +628,7 @@
  {
    char command_buffer[COMMAND_BUFFER_SIZE];
    char operand_buffer[UINTMAX_STRSIZE_BOUND];
@@ -22,7 +10,7 @@ Index: lib/rtapelib.c
    char *p = operand_buffer + sizeof operand_buffer;
  
    *--p = 0;
-@@ -667,9 +667,9 @@
+@@ -670,9 +670,9 @@
        {
  	char command_buffer[COMMAND_BUFFER_SIZE];
  	char operand_buffer[UINTMAX_STRSIZE_BOUND];
@@ -36,8 +24,8 @@ Index: lib/rtapelib.c
  
          *--p = 0;
 Index: lib/system.h
---- lib/system.h.orig	2007-06-27 15:49:45 +0200
-+++ lib/system.h	2007-06-30 09:44:04 +0200
+--- lib/system.h.orig	2009-06-20 10:29:22 +0200
++++ lib/system.h	2009-06-20 17:36:22 +0200
 @@ -425,7 +425,7 @@
  
  #include <intprops.h>
@@ -48,13 +36,13 @@ Index: lib/system.h
  /* Prototypes for external functions.  */
  
 Index: src/userspec.c
---- src/userspec.c.orig	2007-06-27 16:00:13 +0200
-+++ src/userspec.c	2007-06-30 09:44:04 +0200
-@@ -22,6 +22,7 @@
+--- src/userspec.c.orig	2009-02-14 19:15:50 +0100
++++ src/userspec.c	2009-06-20 17:41:54 +0200
+@@ -20,7 +20,6 @@
+ /* Written by David MacKenzie <djm@gnu.ai.mit.edu>.  */
+ 
  #include <system.h>
- 
- #ifdef __GNUC__
-+#undef  alloca
- #define alloca __builtin_alloca
- #else
- #ifdef HAVE_ALLOCA_H
+-#include <alloca.h>
+ #include <stdio.h>
+ #include <ctype.h>
+ #include <sys/types.h>
