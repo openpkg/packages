@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.16
-Release:      20081026
+Version:      1.16.1
+Release:      20090620
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/netrik/netrik-%{version}.tar.gz
@@ -62,6 +62,10 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    %{l_shtool} subst \
+        -e 's;ncursesw/curses\.h;ncurses/curses.h;' \
+        -e 's;ncursesw/term\.h;ncurses/term.h;' \
+        *.[ch]
     %{l_shtool} subst \
         -e 's;test -z $CFLAGS;test -z "$CFLAGS";' \
         configure
