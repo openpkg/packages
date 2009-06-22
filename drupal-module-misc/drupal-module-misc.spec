@@ -197,7 +197,7 @@
 #   package versions (auxilliary libraries)
 %define       V_aux_fckeditor              2.6.4
 %define       V_aux_geshi                  1.0.8.4
-%define       V_aux_simplepie              1.1.1
+%define       V_aux_simplepie              1.1.3
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              2.0
@@ -1466,13 +1466,13 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/simplefeed || exit $?
       unzip -q -x %{SOURCE302}
-      mv "SimplePie %{V_aux_simplepie}/simplepie.inc" .
-      rm -rf "SimplePie %{V_aux_simplepie}"
+      mv "%{V_aux_simplepie}/simplepie.inc" .
+      rm -rf "%{V_aux_simplepie}"
     ) || exit $?
     ( cd sites/all/modules/feedapi || exit $?
       unzip -q -x %{SOURCE302}
-      mv "SimplePie %{V_aux_simplepie}/simplepie.inc" parser_simplepie/
-      rm -rf "SimplePie %{V_aux_simplepie}"
+      mv "%{V_aux_simplepie}/simplepie.inc" parser_simplepie/
+      rm -rf "%{V_aux_simplepie}"
     ) || exit $?
     ( cd sites/all/modules/tinytinymce || exit $?
       unzip -q -x %{SOURCE303}
