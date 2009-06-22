@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.0.6
-Release:      20090521
+Version:      10.1.0
+Release:      20090622
 
 #   list of sources
-Source0:      http://newlisp.nfshost.com/downloads/development/newlisp-%{version}.tgz
+Source0:      http://newlisp.nfshost.com/downloads/newlisp-%{version}.tgz
+Patch0:       newlisp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,6 +61,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ./build
