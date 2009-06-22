@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      4.0
-Release:      20090207
+Version:      4.1
+Release:      20090622
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/premake/premake-%{version}-src.zip
