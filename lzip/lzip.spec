@@ -23,7 +23,7 @@
 
 #   package information
 Name:         lzip
-Summary:      LZMA Compression
+Summary:      LZMA Compression Tool
 URL:          http://www.nongnu.org/lzip/lzip.html
 Vendor:       Antonio Diaz Diaz
 Packager:     OpenPKG Foundation e.V.
@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.5
-Release:      20090415
+Version:      1.6
+Release:      20090623
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/lzip/lzip-%{version}.tar.gz
