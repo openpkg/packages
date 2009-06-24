@@ -1,6 +1,6 @@
 Index: gettext-runtime/intl/libgnuintl.h.in
 --- gettext-runtime/intl/libgnuintl.h.in.orig	2007-11-02 01:23:43 +0100
-+++ gettext-runtime/intl/libgnuintl.h.in	2007-11-07 08:24:35 +0100
++++ gettext-runtime/intl/libgnuintl.h.in	2009-06-24 22:51:37 +0200
 @@ -88,7 +88,7 @@
     If he doesn't, we choose the method.  A third possible method is
     _INTL_REDIRECT_ASM, supported only by GCC.  */
@@ -21,7 +21,7 @@ Index: gettext-runtime/intl/libgnuintl.h.in
  # define _INTL_MAY_RETURN_STRING_ARG(n)
 Index: gettext-runtime/intl/plural-exp.c
 --- gettext-runtime/intl/plural-exp.c.orig	2007-10-13 17:51:52 +0200
-+++ gettext-runtime/intl/plural-exp.c	2007-11-07 08:25:11 +0100
++++ gettext-runtime/intl/plural-exp.c	2009-06-24 22:51:37 +0200
 @@ -27,7 +27,7 @@
  
  #include "plural-exp.h"
@@ -33,7 +33,7 @@ Index: gettext-runtime/intl/plural-exp.c
  /* These structs are the constant expression for the germanic plural
 Index: gettext-tools/gnulib-lib/execute.c
 --- gettext-tools/gnulib-lib/execute.c.orig	2007-10-07 22:29:19 +0200
-+++ gettext-tools/gnulib-lib/execute.c	2007-11-07 08:24:35 +0100
++++ gettext-tools/gnulib-lib/execute.c	2009-06-24 22:51:37 +0200
 @@ -196,6 +196,9 @@
       dependent which error is reported which way.  We treat both cases as
       equivalent.  */
@@ -44,3 +44,15 @@ Index: gettext-tools/gnulib-lib/execute.c
    sigset_t blocked_signals;
    posix_spawn_file_actions_t actions;
    bool actions_allocated;
+Index: gettext-tools/src/write-catalog.c
+--- gettext-tools/src/write-catalog.c.orig	2007-10-07 21:37:39 +0200
++++ gettext-tools/src/write-catalog.c	2009-06-24 22:51:37 +0200
+@@ -220,7 +220,7 @@
+       /* Open the output file.  */
+       if (!to_stdout)
+ 	{
+-	  fd = open (filename, O_WRONLY | O_CREAT);
++	  fd = open (filename, O_WRONLY | O_CREAT, S_IRUSR|S_IWUSR);
+ 	  if (fd < 0)
+ 	    {
+ 	      const char *errno_description = strerror (errno);

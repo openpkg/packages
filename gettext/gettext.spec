@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      0.17
-Release:      20080101
+Release:      20090624
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
