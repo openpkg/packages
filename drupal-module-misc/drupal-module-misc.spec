@@ -181,7 +181,7 @@
 %define       V_module_views               6.x-2.5
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.1
-%define       V_module_votingapi           6.x-2.0-rc2
+%define       V_module_votingapi           6.x-2.0
 %define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090622
+Release:      20090625
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
