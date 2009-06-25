@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      Open Source
-Version:      14.4.5
-Release:      20090614
+Version:      14.5.0
+Release:      20090625
 
 #   list of sources
 Source0:      http://www.panix.com/~gesslein/mathomatic-%{version}.tar.bz2
