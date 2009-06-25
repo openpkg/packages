@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.6.0
-Release:      20080908
+Version:      2.7.0
+Release:      20090625
 
 #   package options
 %option       with_x11  no
@@ -46,8 +46,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  libiconv, freetype, expat
-PreReq:       libiconv, freetype, expat
+BuildPreReq:  libiconv, freetype, expat, libxml
+PreReq:       libiconv, freetype, expat, libxml
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -77,15 +77,12 @@ AutoReqProv:  no
 %if "%{with_x11}" == "yes"
     x11inc=`%{l_rc} --query x11_incdir`
     x11lib=`%{l_rc} --query x11_libdir`
-%endif
     %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-%if "%{with_x11}" == "yes"
         -e "s;/usr/X11R6/lib/X11;$x11lib/X11;g" \
         -e 's;/usr/X11/lib/X11;;g' \
         -e 's;/usr/lib/X11;;g' \
-%endif
         configure
+%endif
     ( echo 'ac_cv_prog_HASDOCBOOK=${ac_cv_prog_HASDOCBOOK=no}'
     ) >config.cache
     CC="%{l_cc}" \

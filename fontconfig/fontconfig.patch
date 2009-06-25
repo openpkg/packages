@@ -1,12 +1,11 @@
 Index: fontconfig.pc.in
---- fontconfig.pc.in.orig	2008-05-25 01:30:47 +0200
-+++ fontconfig.pc.in	2008-05-25 09:45:54 +0200
-@@ -6,6 +6,7 @@
- Name: Fontconfig
+--- fontconfig.pc.in.orig	2009-06-24 19:52:14 +0200
++++ fontconfig.pc.in	2009-06-25 20:30:31 +0200
+@@ -7,5 +7,6 @@
  Description: Font configuration and customization library
  Version: @VERSION@
-+Requires: freetype2
  Libs: -L${libdir} -lfontconfig
--Libs.private: @EXPAT_LIBS@ @FREETYPE_LIBS@
-+Libs.private: -liconv @EXPAT_LIBS@
+-Libs.private: @LIBXML2_LIBS@ @EXPAT_LIBS@ @FREETYPE_LIBS@ @ICONV_LIBS@
++Libs.private: @EXPAT_LIBS@ @ICONV_LIBS@
++Requires: freetype2 libxml-2.0
  Cflags: -I${includedir}
