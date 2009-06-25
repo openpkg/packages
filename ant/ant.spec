@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20090608
+Release:      20090625
 
 #   package options
 %option       with_docs  no
@@ -52,6 +52,7 @@ Source4:      ant.conf
 Source5:      rc.ant
 Source6:      ant.1
 Source7:      build.xml.5
+Patch0:       ant.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,6 +93,7 @@ AutoReqProv:  no
     %setup -q -n apache-ant-%{V_ant}
     %setup -q -n apache-ant-%{V_ant} -T -D -a 1
     %{l_prefix}/bin/unzip -q %{SOURCE junit%{V_junit}.zip}
+    %patch -p0
 
 %build
     #   Note that there is nothing to build since the Ant binary distribution
@@ -131,7 +133,7 @@ AutoReqProv:  no
       echo "for jar in %{l_prefix}/libexec/ant/lib/ivy-*.jar; do"
       echo "    CP=\"\${CP}:\${jar}\""
       echo "done"
-      echo "%{l_prefix}/bin/java -cp \$CP org.apache.ivy.Main \${1+\"\$@\"}"
+      echo "%{l_prefix}/bin/java -Djava.awt.headless=true -cp \$CP org.apache.ivy.Main \${1+\"\$@\"}"
     ) >ivy.sh
     %{l_shtool} install -c -m 755 \
         ivy.sh $RPM_BUILD_ROOT%{l_prefix}/bin/ivy
