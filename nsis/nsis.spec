@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      2.45
-Release:      20090608
+Release:      20090625
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/nsis/nsis-%{version}-src.tar.bz2

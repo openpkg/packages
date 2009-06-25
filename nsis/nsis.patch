@@ -35,3 +35,29 @@ Index: SCons/Config/gnu
  conf = FlagsConfigure(cp_util_env)
  conf.CheckCompileFlag('-m32')
  conf.CheckLinkFlag('-m32')
+Index: nsis-2.45/Include/MUI.nsh
+--- nsis-2.45/Include/MUI.nsh.orig	2007-12-01 13:43:02 +0100
++++ nsis-2.45/Include/MUI.nsh	2009-06-25 19:43:58 +0200
+@@ -1 +1 @@
+-!include "${NSISDIR}\Contrib\Modern UI\System.nsh"
+\ No newline at end of file
++!include "${NSISDIR}/Contrib/Modern-UI/System.nsh"
+Index: nsis-2.45/Include/MUI2.nsh
+--- nsis-2.45/Include/MUI2.nsh.orig	2007-12-01 13:43:02 +0100
++++ nsis-2.45/Include/MUI2.nsh	2009-06-25 19:44:07 +0200
+@@ -1 +1 @@
+-!include "${NSISDIR}\Contrib\Modern UI 2\MUI2.nsh"
+\ No newline at end of file
++!include "${NSISDIR}/Contrib/Modern-UI-2/MUI2.nsh"
+Index: nsis-2.45/Contrib/Modern UI 2/MUI2.nsh
+--- nsis-2.45/Contrib/Modern UI 2/MUI2.nsh.orig	2009-02-01 16:44:30 +0100
++++ nsis-2.45/Contrib/Modern UI 2/MUI2.nsh	2009-06-25 19:48:57 +0200
+@@ -22,7 +22,7 @@
+ 
+ !verbose ${MUI_VERBOSE}
+ 
+-!addincludedir "${NSISDIR}\Contrib\Modern UI 2"
++!addincludedir "${NSISDIR}\Contrib\Modern-UI-2"
+ 
+ ;--------------------------------
+ ;Header files required by MUI
