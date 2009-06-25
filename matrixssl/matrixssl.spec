@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.8.6
-%define       V_dist  1-8-6
+%define       V_opkg  1.8.7
+%define       V_dist  1-8-7
 
 #   package information
 Name:         matrixssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080911
+Release:      20090625
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/matrixssl/matrixssl-%{V_dist}-open.tgz
