@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-06-08 05:53:40 +0200
-+++ Makefile.in	2009-06-19 21:03:21 +0200
+--- Makefile.in.orig	2009-06-24 19:24:54 +0200
++++ Makefile.in	2009-06-25 09:12:56 +0200
 @@ -41,8 +41,8 @@
  OPTS = $(DEFS) $(CFLAGS)
  INCL = -I . @INCL@
@@ -12,21 +12,24 @@ Index: Makefile.in
  MAKEDEPEND = $(OPTS) -O0 -M -DDEPEND
  BISON = bison
  LEX = @LEX@
-@@ -150,11 +150,11 @@
-           grep -v three_\* | grep -v featpost3D | xargs $(ASY) -l >> asy.list
- 	./asy-list.pl asy.list @VERSION@
+@@ -152,14 +152,14 @@
  
--install: asy-keywords.el install-asy install-man
-+install: asy-keywords.el install-asy
+ install: asy-keywords.el install-texhash install-man
  
- install-all: asy-keywords.el install-asy install-html
+-install-all: asy-keywords.el install-texhash install-html
++install-all: asy-keywords.el
+ 
+ install-texhash: install-asy
+ 	-if test -z "$(DESTDIR)"; then \
+ 	  texhash; \
+ 	fi
  
 -install-asy: asy
 +install-asy:
  	${INSTALL} -d $(bindir) $(asydir) $(GUIdir) $(exampledir) \
            $(animationsdir)
  	-${INSTALL} -d $(latexdir)
-@@ -162,7 +162,7 @@
+@@ -167,7 +167,7 @@
  	${INSTALL} -p -m 755 $(NAME) $(bindir)
  	${INSTALL} -p -m 644 asy-keywords.el base/*.asy $(addprefix base/,$(EXTRA)) $(asydir)
  	${INSTALL} -p -m 755 GUI/*.py $(GUIdir)
@@ -36,8 +39,8 @@ Index: Makefile.in
  	  doc/extra/*.asy $(addprefix doc/,$(DOCEXTRA)) $(exampledir)
  	${INSTALL} -p -m 644 examples/animations/*.asy \
 Index: doc/Makefile.in
---- doc/Makefile.in.orig	2009-06-08 04:11:06 +0200
-+++ doc/Makefile.in	2009-06-19 20:59:36 +0200
+--- doc/Makefile.in.orig	2009-06-22 05:24:26 +0200
++++ doc/Makefile.in	2009-06-25 09:11:55 +0200
 @@ -4,10 +4,10 @@
  ASY = ../asy -dir ../base -config "" -render=0
  DOCFILES = asymptote.pdf CAD.pdf
