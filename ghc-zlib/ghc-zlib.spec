@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      0.5.0.0
-Release:      20090503
+Version:      0.5.2.0
+Release:      20090625
 
 #   list of sources
 Source0:      http://hackage.haskell.org/packages/archive/zlib/%{version}/zlib-%{version}.tar.gz
