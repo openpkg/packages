@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      1.6
-Release:      20080101
+Version:      1.7
+Release:      20090625
 
 #   package option
 %option       with_db  no
 
 #   list of sources
-Source0:      ftp://ftp.daemon.de/scip/Apps/dbtool/dbtool-%{version}.tar.gz
-Patch0:       dbtool.patch
+Source0:      http://www.daemon.de/idisk/Apps/dbtool/dbtool-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,9 +74,12 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
+    AUTOCONF="true" \
+    ACLOCAL="true" \
+    AUTOHEADER="true" \
+    AUTOMAKE="true" \
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -86,6 +88,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_db}" == "yes"
         --with-berkeley=%{l_prefix} \
 %else
