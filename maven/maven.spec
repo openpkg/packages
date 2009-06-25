@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      2.1.0
-Release:      20090326
+Release:      20090625
 
 #   list of sources
 Source0:      http://archive.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.bz2

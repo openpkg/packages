@@ -23,6 +23,7 @@ exec @l_prefix@/bin/java \
     -Dclassworlds.conf="@l_prefix@/etc/maven/maven.conf" \
     -Dmaven.home=@l_prefix@ \
     -Dorg.apache.maven.user-settings=@l_prefix@/etc/maven/settings.xml \
+    -Djava.awt.headless=true \
     org.codehaus.classworlds.Launcher \
     "$@"
 
