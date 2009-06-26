@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                     5.10.0
-%define       V_asterisk_perl            0.10
+%define       V_asterisk_perl            1.01
 %define       V_asterisk_config          0.97
 
 #   package information
@@ -37,12 +37,11 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090602
+Release:      20090626
 
 #   list of sources
 Source0:      http://asterisk.gnuinter.net/files/asterisk-perl-%{V_asterisk_perl}.tar.gz
 Source1:      http://www.cpan.org/authors/id/H/HO/HOOWA/Asterisk-config-%{V_asterisk_config}.tar.gz
-Patch0:       perl-asterisk.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,7 +71,6 @@ AutoReqProv:  no
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %patch -p0
 
 %build
 
