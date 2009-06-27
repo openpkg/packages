@@ -107,6 +107,7 @@ AutoReqProv:  no
     rm -f nsis-%{version}/makensis.exe
     rm -f nsis-%{version}/makensisw.exe
     rm -f nsis-%{version}/COPYING
+    find nsis-%{version} -name "*.orig" -print | xargs rm -f
     cp -rp nsis-%{version}/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/nsis/
 
