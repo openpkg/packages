@@ -1,6 +1,6 @@
 Index: SCons/Config/gnu
 --- SCons/Config/gnu.orig	2009-02-05 01:52:28 +0100
-+++ SCons/Config/gnu	2009-06-26 20:15:19 +0200
++++ SCons/Config/gnu	2009-06-27 14:02:32 +0200
 @@ -1,5 +1,7 @@
  print "Using GNU tools configuration"
  
@@ -26,15 +26,27 @@ Index: SCons/Config/gnu
  conf.CheckLinkFlag('$MAP_FLAG')                   # generate map file
  if not defenv['DEBUG'] and defenv['STRIP'] and defenv['STRIP_CP']:
  	TestStrip(conf)                                 # strip
-@@ -148,6 +149,8 @@
+@@ -148,9 +149,9 @@
  
  ### cross-platform util environment adjustments
  
 +cp_util_env.Append(CCFLAGS = os.getenv('OPENPKG_CCFLAGS'))
 +cp_util_env.Append(LINKFLAGS = os.getenv('OPENPKG_LINKFLAGS'))
  conf = FlagsConfigure(cp_util_env)
- conf.CheckCompileFlag('-m32')
- conf.CheckLinkFlag('-m32')
+-conf.CheckCompileFlag('-m32')
+-conf.CheckLinkFlag('-m32')
+ if not defenv['DEBUG'] and defenv['STRIP'] and defenv['STRIP_CP']:
+ 	TestStrip(conf)                                 # strip
+ conf.Finish()
+@@ -160,8 +161,6 @@
+ test_env = defenv.Clone()
+ test_env.Append(CPPPATH = ['#$BUILD_CONFIG'])
+ conf = FlagsConfigure(test_env)
+-conf.CheckCompileFlag('-m32')
+-conf.CheckLinkFlag('-m32')
+ conf.Finish()
+ 
+ ### weird GCC requirements
 Index: nsis-2.45/Contrib/Modern UI 2/Deprecated.nsh
 --- nsis-2.45/Contrib/Modern UI 2/Deprecated.nsh.orig	2007-12-22 12:13:28 +0100
 +++ nsis-2.45/Contrib/Modern UI 2/Deprecated.nsh	2009-06-26 20:20:56 +0200
