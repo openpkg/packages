@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-06-12 04:37:45 +0200
-+++ Makefile.in	2009-06-15 19:55:06 +0200
+--- Makefile.in.orig	2009-06-25 13:35:50 +0200
++++ Makefile.in	2009-06-28 09:39:10 +0200
 @@ -187,6 +187,17 @@
  USE_AMALGAMATION = @USE_AMALGAMATION@
  LIBOBJ = $(OBJS$(USE_AMALGAMATION))
@@ -45,8 +45,8 @@ Index: Makefile.in
  # copies of all of the C source code and header files needed to
  # build on the target system.  Some of the C source code and header
 Index: configure
---- configure.orig	2009-06-15 02:04:07 +0200
-+++ configure	2009-06-15 19:55:06 +0200
+--- configure.orig	2009-06-25 13:45:57 +0200
++++ configure	2009-06-28 09:39:10 +0200
 @@ -6012,11 +6012,7 @@
  if $ac_preproc_ok; then
    :
@@ -62,7 +62,7 @@ Index: configure
  ac_ext=c
 Index: sqlite3.pc.in
 --- sqlite3.pc.in.orig	2009-05-05 05:39:51 +0200
-+++ sqlite3.pc.in	2009-06-15 19:55:06 +0200
++++ sqlite3.pc.in	2009-06-28 09:39:10 +0200
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
