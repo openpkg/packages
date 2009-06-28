@@ -40,7 +40,7 @@
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.37
 %define       V_datetime_format_w3cdtf  0.04
-%define       V_time_piece              1.14
+%define       V_time_piece              1.15
 %define       V_time_duration           1.06
 %define       V_time_progress           1.5
 
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090615
+Release:      20090628
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
