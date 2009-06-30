@@ -42,6 +42,7 @@
 %define       V_tuffy      20071106
 %define       V_luxi       1.0.0
 %define       V_droid      20080314
+%define       V_cm_unicode 0.7.0
 
 #   package information
 Name:         fonts-free
@@ -77,13 +78,14 @@ Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
 Source17:     http://tulrich.com/fonts/tuffy-%{V_tuffy}.tar.gz
 Source18:     http://xorg.freedesktop.org/releases/individual/font/font-bh-ttf-%{V_luxi}.tar.bz2
 Source19:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/droid-%{V_droid}.tar.gz
-Source20:     fonts-free.txt
-Source21:     fonts-free.conf
+Source20:     http://switch.dl.sourceforge.net/sourceforge/cm-unicode/cm-unicode-%{V_cm_unicode}-otf.tar.xz
+Source21:     fonts-free.txt
+Source22:     fonts-free.conf
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, cabextract
+BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, cabextract, xz
 PreReq:       OpenPKG, openpkg >= 20060823, fontconfig
 AutoReq:      no
 AutoReqProv:  no
@@ -197,6 +199,11 @@ AutoReqProv:  no
         url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
         regex     = droid-(__VER__)\.tar\.bz2
     }
+    prog fonts-free:cm-unicode = {
+        version   = %{V_cm_unicode}
+        url       = http://sourceforge.net/projects/cm-unicode/files/
+        regex     = cm-unicode-(__VER__)\.tar\.(?:gz|xz)
+    }
 
 %prep
     (
@@ -219,6 +226,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 17
     %setup -q -T -D -a 18
     %setup -q -T -D -a 19
+    xz -d -c %{SOURCE20} | %{l_tar} xf -
 
 %build
 
@@ -355,6 +363,12 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid
     cp  base/Droid*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Droid/
+
+    #   install font: Computer Modern (Unicode)
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ComputerModernUnicode
+    cp  cm-unicode-*/*.otf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/ComputerModernUnicode/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \

@@ -109,3 +109,8 @@
     Publisher: Google & Open Handset Alliance
     Author:    Ascender Corporation, Steve Matteson
 
+  o Font:      Computer Modern Unicode
+    Homepage:  http://canopus.iacp.dvo.ru/~panov/cm-unicode/
+    Publisher: Andrey V. Panov
+    Author:    Donald E. Knuth
+
