@@ -142,7 +142,7 @@
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.3
 %define       V_module_schema              6.x-1.4
-%define       V_module_search404           6.x-1.6
+%define       V_module_search404           6.x-1.7
 %define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-0.13
 %define       V_module_shadowbox           6.x-2.1
@@ -155,7 +155,7 @@
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.0
 %define       V_module_table_altrow        6.x-1.1
-%define       V_module_tableofcontents     6.x-2.2
+%define       V_module_tableofcontents     6.x-3.0
 %define       V_module_tabs                6.x-1.0
 %define       V_module_tagadelic           6.x-1.2
 %define       V_module_tagtool             6.x-1.0
@@ -181,7 +181,7 @@
 %define       V_module_views               6.x-2.5
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.1
-%define       V_module_votingapi           6.x-2.0
+%define       V_module_votingapi           6.x-2.1
 %define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090628
+Release:      20090630
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
