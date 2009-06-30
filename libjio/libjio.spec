@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      OSL
-Version:      0.25
-Release:      20090330
+Version:      0.51
+Release:      20090630
 
 #   list of sources
 Source0:      http://blitiri.com.ar/p/libjio/files/%{version}/libjio-%{version}.tar.gz
