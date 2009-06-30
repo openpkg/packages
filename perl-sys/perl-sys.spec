@@ -25,7 +25,7 @@
 %define       V_perl                5.10.0
 %define       V_unix_syslog         1.1
 %define       V_archive_tar         1.52
-%define       V_archive_zip         1.28
+%define       V_archive_zip         1.29
 %define       V_archive_cpio        0.07
 %define       V_expect              1.21
 %define       V_storable            2.20
@@ -37,7 +37,7 @@
 %define       V_ipc_signal          1.00
 %define       V_ipc_filter          0.002
 %define       V_file_tail           0.99.3
-%define       V_file_temp           0.21
+%define       V_file_temp           0.22
 %define       V_file_remove         1.42
 %define       V_file_rename         0.05
 %define       V_freezethaw          0.45
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090617
+Release:      20090630
 
 #   package options
 %option       with_pam   no
