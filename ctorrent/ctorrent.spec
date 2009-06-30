@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog ctorrent = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ctorrent/
+        url       = http://sourceforge.net/projects/ctorrent/files/
         regex     = ctorrent-(__VER__)\.tar\.(gz|bz2)
     }
 

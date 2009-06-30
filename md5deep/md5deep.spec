@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog md5deep = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/md5deep/
+        url       = http://sourceforge.net/projects/md5deep/files/
         regex     = md5deep-(__VER__)\.tar\.gz
     }
 

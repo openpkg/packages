@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog whoson = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/whoson/
+        url       = http://sourceforge.net/projects/whoson/files/
         regex     = whoson-(__VER__)\.tar\.gz
     }
 

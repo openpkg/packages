@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog asterisk-flite = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/asterisk-flite/
+        url       = http://sourceforge.net/projects/asterisk-flite/files/
         regex     = asterisk-flite-(__VER__)\.tar\.gz
     }
 

@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog txt2html = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/txt2html/
+        url       = http://sourceforge.net/projects/txt2html/files/
         regex     = txt2html-(__VER__)\.tar\.gz
     }
 

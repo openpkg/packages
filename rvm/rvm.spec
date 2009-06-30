@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog rvm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/rvm/
+        url       = http://sourceforge.net/projects/rvm/files/
         regex     = rvm[-_](__VER__)\.tar\.gz
     }
 

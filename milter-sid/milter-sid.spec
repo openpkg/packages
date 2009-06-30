@@ -68,7 +68,7 @@ AutoReqProv:  no
 %track
     prog milter-sid = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sid-milter/
+        url       = http://sourceforge.net/projects/sid-milter/files/
         regex     = sid-milter-(__VER__)\.tar\.gz
     }
 

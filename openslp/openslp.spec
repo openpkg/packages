@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog openslp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/openslp/
+        url       = http://sourceforge.net/projects/openslp/files/
         regex     = openslp-(\d+\.[02468]\.\d+)\.tar\.gz
     }
 

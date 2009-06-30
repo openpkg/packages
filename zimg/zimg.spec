@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog zimg = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/zimg/
+        url       = http://sourceforge.net/projects/zimg/files/
         regex     = zimg-(__VER__)\.tar\.gz
     }
 

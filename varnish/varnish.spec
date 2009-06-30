@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog varnish = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/varnish/
+        url       = http://sourceforge.net/projects/varnish/files/
         regex     = varnish-(__VER__)\.tar\.gz
     }
 

@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog ccide = {
         version   = %{V_major}-%{V_minor}
-        url       = http://prdownloads.sourceforge.net/ccide/
+        url       = http://sourceforge.net/projects/ccide/files/
         regex     = ccide-(__VER__)\.tar\.gz
     }
 

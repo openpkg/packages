@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog ustl = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ustl/
+        url       = http://sourceforge.net/projects/ustl/files/
         regex     = ustl-(__VER__)\.tar\.bz2
     }
 

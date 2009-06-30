@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog asterisk-conference = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/appconference/
+        url       = http://sourceforge.net/projects/appconference/files/
         regex     = appconference-(__VER__)\.tar\.gz
     }
 

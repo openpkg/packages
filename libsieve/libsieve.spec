@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog libsieve = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libsieve/
+        url       = http://sourceforge.net/projects/libsieve/files/
         regex     = libsieve-(\d+(\.\d+)+)\.tar\.(gz|bz2)
     }
 

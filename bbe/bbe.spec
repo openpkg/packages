@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog bbe = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/bbe-/
+        url       = http://sourceforge.net/projects/bbe-/files/
         regex     = bbe-(__VER__)\.tar\.gz
     }
 

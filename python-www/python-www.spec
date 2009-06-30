@@ -66,7 +66,7 @@ AutoReqProv:  no
     }
     prog python-www:cheetah = {
         version   = %{V_cheetah}
-        url       = http://prdownloads.sourceforge.net/cheetahtemplate/
+        url       = http://sourceforge.net/projects/cheetahtemplate/files/
         regex     = Cheetah-(__VER__)\.tar\.gz
     }
     prog python-www:genshi = {

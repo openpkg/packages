@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog ditaa = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/ditaa/
+        url       = http://sourceforge.net/projects/ditaa/files/
         regex     = ditaa(__VER__)\.jar
     }
 

@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog mtx = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mtx/
+        url       = http://sourceforge.net/projects/mtx/files/
         regex     = mtx-(__VER__)\.tar\.gz
     }
 

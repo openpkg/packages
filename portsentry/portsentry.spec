@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog portsentry = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sentrytools/
+        url       = http://sourceforge.net/projects/sentrytools/files/
         regex     = portsentry-(__VER__)\.tar\.gz
     }
 

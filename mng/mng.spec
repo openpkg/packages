@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog mng = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libmng/
+        url       = http://sourceforge.net/projects/libmng/files/
         regex     = libmng-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog pearpc = {
         comment   = "rse: 0.4: broken ppc_cpu.h?!"
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pearpc/
+        url       = http://sourceforge.net/projects/pearpc/files/
         regex     = pearpc-(__VER__)\.tar\.bz2
     }
 

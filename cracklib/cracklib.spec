@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog cracklib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cracklib/
+        url       = http://sourceforge.net/projects/cracklib/files/
         regex     = cracklib-(__VER__)\.tar\.gz
     }
 

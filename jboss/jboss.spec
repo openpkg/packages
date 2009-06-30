@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog jboss = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jboss/
+        url       = http://sourceforge.net/projects/jboss/files/
         regex     = jboss-(3\.\d+\.\d+)-src.tar.bz2
     }
 

@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog sqlitedbms = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sqlitedbms/
+        url       = http://sourceforge.net/projects/sqlitedbms/files/
         regex     = sqlitedbms-(__VER__)\.tar\.gz
     }
 

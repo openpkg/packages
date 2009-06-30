@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog gnuplot = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gnuplot/
+        url       = http://sourceforge.net/projects/gnuplot/files/
         regex     = gnuplot-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

@@ -72,7 +72,7 @@ AutoReqProv:  no
     }
     prog xterm:xtermset = {
         version   = %{V_xtermset}
-        url       = http://prdownloads.sourceforge.net/clts/
+        url       = http://sourceforge.net/projects/clts/files/
         regex     = xtermset-(__VER__)\.tar\.gz
     }
 

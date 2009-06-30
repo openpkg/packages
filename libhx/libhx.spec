@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog libhx = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libhx/
+        url       = http://sourceforge.net/projects/libhx/files/
         regex     = libHX-(__VER__)\.tar\.bz2
     }
 

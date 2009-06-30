@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog nsis = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nsis/
+        url       = http://sourceforge.net/projects/nsis/files/
         regex     = nsis-(__VER__)-src\.tar\.bz2
     }
 

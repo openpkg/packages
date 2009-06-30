@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog eli = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/eli-project/
+        url       = http://sourceforge.net/projects/eli-project/files/
         regex     = eli-(__VER__)\.tar\.gz
     }
 

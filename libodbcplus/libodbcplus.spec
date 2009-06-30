@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog libodbcplus = {
         comment   = "cs: 0.2.4pre1: doc/progref/Makefile.in is missing in vendor tarball"
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libodbcxx/
+        url       = http://sourceforge.net/projects/libodbcxx/files/
         regex     = libodbc\+\+-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

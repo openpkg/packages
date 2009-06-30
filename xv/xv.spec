@@ -69,7 +69,7 @@ AutoReqProv:  no
     }
     prog xv:patchset = {
         version   = %{V_patches}
-        url       = http://prdownloads.sourceforge.net/png-mng/
+        url       = http://sourceforge.net/projects/png-mng/files/
         regex     = xv-%{V_base}-jumbo-patches-(__VER__)\.tar\.gz
     }
 

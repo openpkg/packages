@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog jxplorer = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jxplorer/
+        url       = http://sourceforge.net/projects/jxplorer/files/
         regex     = JXv(\d+\.\d+(?:\.\d+)?)deploy\.tar\.bz2
     }
 

@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog libnids = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libnids/
+        url       = http://sourceforge.net/projects/libnids/files/
         regex     = libnids-(__VER__)\.tar\.gz
     }
 

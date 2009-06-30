@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog nfdump = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nfdump/
+        url       = http://sourceforge.net/projects/nfdump/files/
         regex     = nfdump-(__VER__)\.tar\.gz
     }
 

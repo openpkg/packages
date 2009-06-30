@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog netrik = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/netrik/
+        url       = http://sourceforge.net/projects/netrik/files/
         regex     = netrik-(__VER__)\.tar\.gz
     }
 

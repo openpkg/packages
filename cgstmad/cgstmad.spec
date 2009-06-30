@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog cgstmad = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cgstmad/
+        url       = http://sourceforge.net/projects/cgstmad/files/
         regex     = cgstmad-(__VER__)\.tar\.gz
     }
 

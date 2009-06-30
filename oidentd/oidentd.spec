@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog oidentd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ojnk/
+        url       = http://sourceforge.net/projects/ojnk/files/
         regex     = oidentd-(__VER__)\.tar\.gz
     }
 

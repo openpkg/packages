@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog libmsgque = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libmsgque/
+        url       = http://sourceforge.net/projects/libmsgque/files/
         regex     = libmsgque-(__VER__)\.tar\.gz
     }
 

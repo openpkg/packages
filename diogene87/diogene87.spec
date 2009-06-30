@@ -78,14 +78,14 @@ AutoReqProv:  no
         disabled
         comment   = "Diogene87 project is dead"
         version   = %{V_diogene87}
-        url       = http://prdownloads.sourceforge.net/diogene87/
+        url       = http://sourceforge.net/projects/diogene87/files/
         regex     = diogene87-(__VER__)\.tar\.gz
     }
     prog diogene87:narcisse81 = {
         disabled
         comment   = "Diogene87 project is dead"
         version   = %{V_narcisse81}
-        url       = http://prdownloads.sourceforge.net/narcisse81/
+        url       = http://sourceforge.net/projects/narcisse81/files/
         regex     = narcisse81-(__VER__)\.tar\.gz
     }
 

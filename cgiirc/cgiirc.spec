@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog cgiirc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cgiirc/
+        url       = http://sourceforge.net/projects/cgiirc/files/
         regex     = cgiirc-(__VER__)\.tar\.gz
     }
 

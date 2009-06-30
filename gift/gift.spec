@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog gift = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gift/
+        url       = http://sourceforge.net/projects/gift/files/
         regex     = gift-(__VER__)\.tar\.bz2
     }
 

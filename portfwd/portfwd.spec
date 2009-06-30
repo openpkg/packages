@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog portfwd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/portfwd/
+        url       = http://sourceforge.net/projects/portfwd/files/
         regex     = portfwd-(__VER__)\.tar\.gz
     }
 

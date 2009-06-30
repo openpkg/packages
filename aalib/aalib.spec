@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog aalib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/aa-project/
+        url       = http://sourceforge.net/projects/aa-project/files/
         regex     = aalib-(__VER__)\.tar\.gz
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog tightvnc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/vnc-tight/
+        url       = http://sourceforge.net/projects/vnc-tight/files/
         regex     = tightvnc-(__VER__)_unixsrc\.tar\.bz2
     }
 

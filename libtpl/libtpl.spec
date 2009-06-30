@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog libtpl = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tpl/
+        url       = http://sourceforge.net/projects/tpl/files/
         regex     = libtpl-(__VER__)\.tar\.bz2
     }
 

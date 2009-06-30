@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog expat = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/expat/
+        url       = http://sourceforge.net/projects/expat/files/
         regex     = expat-(__VER__)\.tar\.gz
     }
 

@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog tmpp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tmplusplus/
+        url       = http://sourceforge.net/projects/tmplusplus/files/
         regex     = TMPlusPlus_(__VER__)_beta\.zip
     }
 

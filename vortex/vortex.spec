@@ -74,7 +74,7 @@ AutoReqProv:  no
 %track
     prog vortex = {
         version   = %{V_external}.%{V_internal}
-        url       = http://prdownloads.sourceforge.net/vortexlibrary/
+        url       = http://sourceforge.net/projects/vortexlibrary/files/
         regex     = vortex-(__VER__)\.tar\.gz
     }
 

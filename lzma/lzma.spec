@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog lzma = {
         version   = %{V_sdk}
-        url       = http://prdownloads.sourceforge.net/sevenzip/
+        url       = http://sourceforge.net/projects/sevenzip/files/
         regex     = 7z(__VER__)\.tar\.bz2
     }
 

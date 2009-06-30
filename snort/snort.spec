@@ -102,7 +102,7 @@ AutoReqProv:  no
     }
     prog snort:oinkmaster = {
         version   = %{V_oinkmaster}
-        url       = http://prdownloads.sourceforge.net/oinkmaster/
+        url       = http://sourceforge.net/projects/oinkmaster/files/
         regex     = oinkmaster-(__VER__)\.tar\.gz
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog jikes = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jikes/
+        url       = http://sourceforge.net/projects/jikes/files/
         regex     = jikes-(__VER__)\.tar\.bz2
     }
 

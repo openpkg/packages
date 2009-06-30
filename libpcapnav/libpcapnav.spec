@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog libpcapnav = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/netdude/
+        url       = http://sourceforge.net/projects/netdude/files/
         regex     = libpcapnav-(__VER__)\.tar\.gz
     }
 

@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog autogen = {
         comment   = "rse: 5.8.7 segfaults at build-time under at least FreeBSD"
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/autogen/
+        url       = http://sourceforge.net/projects/autogen/files/
         regex     = autogen-(__VER__)\.tar\.gz
     }
 

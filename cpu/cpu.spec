@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog cpu = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cpu/
+        url       = http://sourceforge.net/projects/cpu/files/
         regex     = cpu-(__VER__)\.tar\.gz
     }
 

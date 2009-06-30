@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog grepmail = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/grepmail/
+        url       = http://sourceforge.net/projects/grepmail/files/
         regex     = grepmail-(__VER__)\.tar\.gz
     }
 

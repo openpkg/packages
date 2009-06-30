@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog pangoxsl = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pangopdf/
+        url       = http://sourceforge.net/projects/pangopdf/files/
         regex     = pangoxsl-(__VER__)\.tar\.(gz|bz2)
     }
 

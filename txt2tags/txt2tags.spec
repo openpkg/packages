@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog txt2tags = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/txt2tags/
+        url       = http://sourceforge.net/projects/txt2tags/files/
         regex     = txt2tags-(__VER__)\.tgz
     }
 

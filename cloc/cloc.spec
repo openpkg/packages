@@ -51,7 +51,7 @@ AutoReqProv:  no
 %track
     prog cloc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cloc/
+        url       = http://sourceforge.net/projects/cloc/files/
         regex     = cloc-(__VER__)\.pl
     }
 

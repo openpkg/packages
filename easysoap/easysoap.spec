@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog easysoap = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/easysoap/
+        url       = http://sourceforge.net/projects/easysoap/files/
         regex     = EasySoap\+\+-(__VER__)\.tar\.gz
     }
 

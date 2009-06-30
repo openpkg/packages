@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog pidgin = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/pidgin/
+        url       = http://sourceforge.net/projects/pidgin/files/
         regex     = pidgin-(__VER__)\.tar\.bz2
     }
 

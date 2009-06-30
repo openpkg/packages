@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog opensp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/openjade/
+        url       = http://sourceforge.net/projects/openjade/files/
         regex     = OpenSP-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog bs = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/bigsister/
+        url       = http://sourceforge.net/projects/bigsister/files/
         regex     = big-sister-(__VER__)\.tar\.gz
     }
 

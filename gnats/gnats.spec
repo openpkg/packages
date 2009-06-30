@@ -85,7 +85,7 @@ AutoReqProv:  no
     }
     prog gnats:gnatsperl = {
         version   = %{V_gnatsperl}
-        url       = http://prdownloads.sourceforge.net/gnatsperl/
+        url       = http://sourceforge.net/projects/gnatsperl/files/
         regex     = Net-Gnats-(__VER__)\.tgz
     }
 

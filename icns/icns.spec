@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog libicns = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/icns/
+        url       = http://sourceforge.net/projects/icns/files/
         regex     = libicns-(__VER__)\.tar\.gz
     }
 

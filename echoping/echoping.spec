@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog echoping = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/echoping/
+        url       = http://sourceforge.net/projects/echoping/files/
         regex     = echoping-(__VER__)\.tar\.gz
     }
 

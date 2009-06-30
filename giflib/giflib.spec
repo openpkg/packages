@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog giflib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/giflib/
+        url       = http://sourceforge.net/projects/giflib/files/
         regex     = giflib-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

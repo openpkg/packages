@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog gift-gnutella = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gift/
+        url       = http://sourceforge.net/projects/gift/files/
         regex     = gift-gnutella-(__VER__)\.tar\.bz2
     }
 

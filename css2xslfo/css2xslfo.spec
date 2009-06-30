@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog css2xslfo = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/css2xslfo/
+        url       = http://sourceforge.net/projects/css2xslfo/files/
         regex     = css2xslfo(__VER__)\.jar
     }
 

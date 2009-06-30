@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog swatch = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/swatch/
+        url       = http://sourceforge.net/projects/swatch/files/
         regex     = swatch-(__VER__)\.tar\.gz
     }
 

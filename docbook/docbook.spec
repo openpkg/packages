@@ -79,7 +79,7 @@ AutoReqProv:  no
 %track
     prog docbook:docbook-dsssl = {
         version   = %{V_ss_dsssl}
-        url       = http://prdownloads.sourceforge.net/docbook/
+        url       = http://sourceforge.net/projects/docbook/files/
         regex     = docbook-dsssl-(__VER__)\.tar\.gz
     }
     prog docbook:docbook-sgml = {
@@ -99,7 +99,7 @@ AutoReqProv:  no
     }
     prog docbook:docbook-xsl = {
         version   = %{V_ss_xsl}
-        url       = http://prdownloads.sourceforge.net/docbook/
+        url       = http://sourceforge.net/projects/docbook/files/
         regex     = docbook-xsl-(__VER__)\.tar\.gz
     }
 

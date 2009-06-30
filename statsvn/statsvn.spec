@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog statsvn = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/statsvn/
+        url       = http://sourceforge.net/projects/statsvn/files/
         regex     = statsvn-(__VER__)\.zip
     }
 

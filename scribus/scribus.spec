@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog scribus = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/scribus/
+        url       = http://sourceforge.net/projects/scribus/files/
         regex     = scribus-(__VER__)\.tar\.bz2
     }
 

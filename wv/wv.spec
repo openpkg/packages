@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog wv = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/wvware/
+        url       = http://sourceforge.net/projects/wvware/files/
         regex     = wv-(__VER__)\.tar\.gz
     }
 

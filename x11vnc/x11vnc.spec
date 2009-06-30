@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog x11vnc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libvncserver/
+        url       = http://sourceforge.net/projects/libvncserver/files/
         regex     = x11vnc-(__VER__)\.tar\.gz
     }
 

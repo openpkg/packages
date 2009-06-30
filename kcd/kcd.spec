@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog kcd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/kcd/
+        url       = http://sourceforge.net/projects/kcd/files/
         regex     = kcd-(__VER__)\.tar\.gz
     }
 

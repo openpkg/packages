@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog bar = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/clpbar/
+        url       = http://sourceforge.net/projects/clpbar/files/
         regex     = bar_(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

@@ -85,7 +85,7 @@ AutoReqProv:  no
     }
     prog ant:junit = {
         version   = %{V_junit}
-        url       = http://prdownloads.sourceforge.net/junit/
+        url       = http://sourceforge.net/projects/junit/files/
         regex     = junit(\d+\.\d+(?:\.\d+)?)\.zip
     }
 

@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog aide = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/aide/
+        url       = http://sourceforge.net/projects/aide/files/
         regex     = aide-(\d+\.\d+)\.tar\.gz
     }
 

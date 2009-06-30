@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog espeak = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/espeak/
+        url       = http://sourceforge.net/projects/espeak/files/
         regex     = espeak-(__VER__)-source\.zip
     }
 

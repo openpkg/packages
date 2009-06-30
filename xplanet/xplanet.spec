@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog xplanet = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/xplanet/
+        url       = http://sourceforge.net/projects/xplanet/files/
         regex     = xplanet-(__VER__)\.tar\.gz
     }
 

@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog stlport = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/stlport/
+        url       = http://sourceforge.net/projects/stlport/files/
         regex     = STLport-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

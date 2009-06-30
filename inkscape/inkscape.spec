@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog inkscape = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/inkscape/
+        url       = http://sourceforge.net/projects/inkscape/files/
         regex     = inkscape-(\d+(\.\d+)+)\.tar\.gz
     }
 

@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog sswf = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sswf/
+        url       = http://sourceforge.net/projects/sswf/files/
         regex     = sswf-(__VER__)-src\.tar\.bz2
     }
 

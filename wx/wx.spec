@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog wx = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/wxwindows/
+        url       = http://sourceforge.net/projects/wxwindows/files/
         regex     = wxGTK-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 

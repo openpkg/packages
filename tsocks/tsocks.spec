@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog tsocks = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/tsocks/
+        url       = http://sourceforge.net/projects/tsocks/files/
         regex     = tsocks-(__VER__)\.tar\.gz
     }
 

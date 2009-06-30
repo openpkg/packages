@@ -68,7 +68,7 @@ AutoReqProv:  no
 %track
     prog phpbb = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/phpbb/
+        url       = http://sourceforge.net/projects/phpbb/files/
         regex     = phpBB-(__VER__)\.tar\.(gz|bz2)
     }
 

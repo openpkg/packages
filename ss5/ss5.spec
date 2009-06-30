@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog ss5 = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ss5/
+        url       = http://sourceforge.net/projects/ss5/files/
         regex     = ss5-(__VER__)\.tar\.gz
     }
 

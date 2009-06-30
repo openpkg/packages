@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog ctags = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ctags/
+        url       = http://sourceforge.net/projects/ctags/files/
         regex     = ctags-(__VER__)\.tar\.gz
     }
 

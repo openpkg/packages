@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog cocom = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cocom/
+        url       = http://sourceforge.net/projects/cocom/files/
         regex     = cocom-(__VER__)\.tar\.gz
     }
 

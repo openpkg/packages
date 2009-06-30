@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog beecrypt = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/beecrypt/
+        url       = http://sourceforge.net/projects/beecrypt/files/
         regex     = beecrypt-(__VER__)\.tar\.gz
     }
 

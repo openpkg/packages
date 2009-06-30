@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog qore = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/qore/
+        url       = http://sourceforge.net/projects/qore/files/
         regex     = qore-(__VER__)\.tar\.gz
     }
 

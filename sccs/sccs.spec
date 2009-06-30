@@ -63,12 +63,12 @@ AutoReqProv:  no
 %track
     prog sccs:sccs = {
         version   = %{V_sccs}
-        url       = http://prdownloads.sourceforge.net/heirloom/
+        url       = http://sourceforge.net/projects/heirloom/files/
         regex     = heirloom-devtools-(__VER__)\.tar\.bz2
     }
     prog sccs:cssc = {
         version   = %{V_cssc}
-        url       = http://prdownloads.sourceforge.net/cssc/
+        url       = http://sourceforge.net/projects/cssc/files/
         regex     = CSSC-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

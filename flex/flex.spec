@@ -71,7 +71,7 @@ AutoReqProv:  no
 %track
     prog flex:new = {
         version   = %{V_new}
-        url       = http://prdownloads.sourceforge.net/flex/
+        url       = http://sourceforge.net/projects/flex/files/
         regex     = flex-(__VER__)\.tar\.gz
     }
     prog flex:old = {

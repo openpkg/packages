@@ -85,7 +85,7 @@ AutoReqProv:  no
 %track
     prog libpki = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libpki/
+        url       = http://sourceforge.net/projects/libpki/files/
         regex     = libpki-(__VER__)\.tar\.gz
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog xmlcatmgr = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/xmlcatmgr/
+        url       = http://sourceforge.net/projects/xmlcatmgr/files/
         regex     = xmlcatmgr-(__VER__)\.tar\.gz
     }
 

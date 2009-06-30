@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog giftoxic = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/giftoxic/
+        url       = http://sourceforge.net/projects/giftoxic/files/
         regex     = giFToxic-(__VER__)\.tar\.gz
     }
 

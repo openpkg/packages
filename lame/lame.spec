@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog lame = {
         version   = %{V_real}
-        url       = http://prdownloads.sourceforge.net/lame/
+        url       = http://sourceforge.net/projects/lame/files/
         regex     = lame-(__VER__)\.tar\.gz
     }
 

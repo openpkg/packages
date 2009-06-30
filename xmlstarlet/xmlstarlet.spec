@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog xmlstarlet = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/xmlstar/
+        url       = http://sourceforge.net/projects/xmlstar/files/
         regex     = xmlstarlet-(__VER__)\.tar\.gz
     }
 

@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog python-net:pydns = {
         version   = %{V_pydns}
-        url       = http://prdownloads.sourceforge.net/pydns/
+        url       = http://sourceforge.net/projects/pydns/files/
         regex     = pydns-(__VER__)\.tar\.gz
     }
     prog python-net:dnspython = {

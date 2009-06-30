@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog libnetdude = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/netdude/
+        url       = http://sourceforge.net/projects/netdude/files/
         regex     = libnetdude-(__VER__)\.tar\.gz
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog proxytunnel = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/proxytunnel/
+        url       = http://sourceforge.net/projects/proxytunnel/files/
         regex     = proxytunnel-(__VER__)\.tgz
     }
 

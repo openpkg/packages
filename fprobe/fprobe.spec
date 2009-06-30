@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog fprobe = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/fprobe/
+        url       = http://sourceforge.net/projects/fprobe/files/
         regex     = fprobe-(__VER__)\.tar\.bz2
     }
 

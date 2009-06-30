@@ -68,7 +68,7 @@ AutoReqProv:  no
 %track
     prog mldonkey = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mldonkey/
+        url       = http://sourceforge.net/projects/mldonkey/files/
         regex     = mldonkey-(__VER__)\.tar\.bz2
     }
 

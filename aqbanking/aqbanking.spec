@@ -68,22 +68,22 @@ AutoReqProv:  no
 %track
     prog aqbanking:aqbanking = {
         version   = %{V_aqbanking}
-        url       = http://prdownloads.sourceforge.net/aqbanking/
+        url       = http://sourceforge.net/projects/aqbanking/files/
         regex     = aqbanking-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
     prog aqbanking:gwenhywfar = {
         version   = %{V_gwenhywfar}
-        url       = http://prdownloads.sourceforge.net/gwenhywfar/
+        url       = http://sourceforge.net/projects/gwenhywfar/files/
         regex     = gwenhywfar-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog aqbanking:openhbci2 = {
         version   = %{V_openhbci2}
-        url       = http://prdownloads.sourceforge.net/openhbci/
+        url       = http://sourceforge.net/projects/openhbci/files/
         regex     = openhbci2-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog aqbanking:openhbci1 = {
         version   = %{V_openhbci1}
-        url       = http://prdownloads.sourceforge.net/openhbci/
+        url       = http://sourceforge.net/projects/openhbci/files/
         regex     = openhbci-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

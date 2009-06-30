@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog mpop = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mpop/
+        url       = http://sourceforge.net/projects/mpop/files/
         regex     = mpop-(__VER__)\.tar\.bz2
     }
 

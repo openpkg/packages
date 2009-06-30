@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog libssh2 = {
         version   = %{V_libssh2}
-        url       = http://prdownloads.sourceforge.net/libssh2/
+        url       = http://sourceforge.net/projects/libssh2/files/
         regex     = libssh2-(__VER__)\.tar\.gz
     }
     prog libssh2:libssh = {

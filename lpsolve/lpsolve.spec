@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog lpsolve = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/lpsolve/
+        url       = http://sourceforge.net/projects/lpsolve/files/
         regex     = lp_solve_(__VER__)_source\.tar\.gz
     }
 

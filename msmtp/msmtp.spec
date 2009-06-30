@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog msmtp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/msmtp/
+        url       = http://sourceforge.net/projects/msmtp/files/
         regex     = msmtp-(__VER__)\.tar\.bz2
     }
 

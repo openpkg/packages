@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog fm-submit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/fm-submit/
+        url       = http://sourceforge.net/projects/fm-submit/files/
         regex     = fm-submit-(__VER__)\.tar\.gz
     }
 

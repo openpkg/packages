@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
     prog python-crypto:pyopenssl = {
         version   = %{V_pyopenssl}
-        url       = http://prdownloads.sourceforge.net/pyopenssl/
+        url       = http://sourceforge.net/projects/pyopenssl/files/
         regex     = pyOpenSSL-(__VER__)\.tar\.gz
     }
 

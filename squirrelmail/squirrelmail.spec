@@ -105,12 +105,12 @@ AutoReqProv:  no
 %track
     prog squirrelmail = {
         version   = %{V_squirrelmail}
-        url       = http://prdownloads.sourceforge.net/squirrelmail/
+        url       = http://sourceforge.net/projects/squirrelmail/files/
         regex     = squirrelmail-(\d+\.[02468]\.\d+[a-z]?)\.tar\.bz2
     }
     prog squirrelmail:locales = {
         version   = %{V_locale}
-        url       = http://prdownloads.sourceforge.net/squirrelmail/
+        url       = http://sourceforge.net/projects/squirrelmail/files/
         regex     = all_locales-(\d+\.[02468]\.\d+-\d+)\.tar\.bz2
     }
     prog squirrelmail:compat = {

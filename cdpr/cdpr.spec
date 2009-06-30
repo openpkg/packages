@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog cdpr = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cdpr/
+        url       = http://sourceforge.net/projects/cdpr/files/
         regex     = cdpr-(__VER__)\.tgz
     }
 

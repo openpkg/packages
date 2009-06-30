@@ -57,12 +57,12 @@ AutoReqProv:  no
 %track
     prog mesa:MesaLib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mesa3d/
+        url       = http://sourceforge.net/projects/mesa3d/files/
         regex     = MesaLib-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
     prog mesa:MesaGLUT = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mesa3d/
+        url       = http://sourceforge.net/projects/mesa3d/files/
         regex     = MesaGLUT-(7\.\d+(?:\.\d+)?)\.tar\.bz2
     }
 

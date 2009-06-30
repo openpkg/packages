@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog jsdoc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jsdoc/
+        url       = http://sourceforge.net/projects/jsdoc/files/
         regex     = JSDoc-(__VER__)\.tgz
     }
 

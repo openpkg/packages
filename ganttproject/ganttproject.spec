@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog ganttproject = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ganttproject/
+        url       = http://sourceforge.net/projects/ganttproject/files/
         regex     = ganttproject-(\d+\.\d+(\.\d+)*)\.zip
     }
 

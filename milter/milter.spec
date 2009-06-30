@@ -76,12 +76,12 @@ AutoReqProv:  no
     }
     prog milter:Sendmail-PMilter = {
         version   = %{V_sendmail_pmilter}
-        url       = http://prdownloads.sourceforge.net/pmilter/
+        url       = http://sourceforge.net/projects/pmilter/files/
         regex     = Sendmail-PMilter-(__VER__)\.tar\.gz
     }
     prog milter:Mail-Milter = {
         version   = %{V_mail_milter}
-        url       = http://prdownloads.sourceforge.net/pmilter/
+        url       = http://sourceforge.net/projects/pmilter/files/
         regex     = Mail-Milter-(__VER__)\.tar\.gz
     }
 

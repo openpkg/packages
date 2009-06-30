@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog icewm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/icewm/
+        url       = http://sourceforge.net/projects/icewm/files/
         regex     = icewm-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

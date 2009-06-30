@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog lesstif = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/lesstif/
+        url       = http://sourceforge.net/projects/lesstif/files/
         regex     = lesstif-(__VER__)\.tar\.gz
     }
 

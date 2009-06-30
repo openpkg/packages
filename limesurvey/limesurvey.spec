@@ -86,7 +86,7 @@ AutoReqProv:  no
 %track
     prog limesurvey = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/limesurvey/
+        url       = http://sourceforge.net/projects/limesurvey/files/
         regex     = limesurvey(.+?)\.tar\.gz
     }
 

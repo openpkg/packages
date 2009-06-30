@@ -67,7 +67,7 @@ AutoReqProv:  no
     }
     prog expect:tcl = {
         version   = %{V_tcl}
-        url       = http://prdownloads.sourceforge.net/tcl/
+        url       = http://sourceforge.net/projects/tcl/files/
         regex     = tcl(8\.4\.\d+)-src\.tar\.gz
     }
 

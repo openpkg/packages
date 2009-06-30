@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog ettercap = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ettercap/
+        url       = http://sourceforge.net/projects/ettercap/files/
         regex     = ettercap-NG-(\d+\.\d+\.[\da-z]+)\.tar\.gz
         transform = "s/^(\\d+\\.\\d+\\.)([a-z])$/$1.sprintf(\"%d\",10+(ord($2)-ord('a')))/e; $_"
     }

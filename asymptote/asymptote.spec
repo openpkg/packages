@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog asymptote = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/asymptote/
+        url       = http://sourceforge.net/projects/asymptote/files/
         regex     = asymptote-(\d+\.\d+(\.\d+)*)\.src\.tgz
     }
 

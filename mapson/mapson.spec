@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog mapson = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mapson/
+        url       = http://sourceforge.net/projects/mapson/files/
         regex     = mapson-(__VER__)\.tar\.gz
     }
 

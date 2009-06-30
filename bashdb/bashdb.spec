@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog bashdb = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/bashdb/
+        url       = http://sourceforge.net/projects/bashdb/files/
         regex     = bashdb-(__VER__)\.tar\.bz2
     }
 

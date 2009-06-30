@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog sablecc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sablecc/
+        url       = http://sourceforge.net/projects/sablecc/files/
         regex     = sablecc-(\d+\.\d+)\.zip
     }
 

@@ -77,7 +77,7 @@ AutoReqProv:  no
     prog abiword = {
         comment   = "thl/2.4.1: error: libgnomeprintui/gnome-print-dialog.h No such file or directory"
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/abiword/
+        url       = http://sourceforge.net/projects/abiword/files/
         regex     = abiword-(\d+\.\d+\.\d+(-\d+)?)\.tar\.gz
     }
 

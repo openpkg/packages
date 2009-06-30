@@ -78,12 +78,12 @@ AutoReqProv:  no
 %track
     prog libdbi = {
         version   = %{V_dbi}
-        url       = http://prdownloads.sourceforge.net/libdbi/
+        url       = http://sourceforge.net/projects/libdbi/files/
         regex     = libdbi-(__VER__)\.tar\.gz
     }
     prog libdbi:drivers = {
         version   = %{V_dbi_drivers}
-        url       = http://prdownloads.sourceforge.net/libdbi-drivers/
+        url       = http://sourceforge.net/projects/libdbi-drivers/files/
         regex     = libdbi-drivers-(__VER__)\.tar\.gz
     }
 

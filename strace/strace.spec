@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog strace = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/strace/
+        url       = http://sourceforge.net/projects/strace/files/
         regex     = strace-(__VER__)\.tar\.bz2
     }
 

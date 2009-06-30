@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog integrit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/integrit/
+        url       = http://sourceforge.net/projects/integrit/files/
         regex     = integrit-(__VER__)\.tar\.gz
     }
 

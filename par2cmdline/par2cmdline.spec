@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog par2cmdline = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/parchive/
+        url       = http://sourceforge.net/projects/parchive/files/
         regex     = par2cmdline-(__VER__)\.tar\.gz
     }
 

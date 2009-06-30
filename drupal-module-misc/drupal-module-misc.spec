@@ -1253,12 +1253,12 @@ AutoReqProv:  no
     }
     prog drupal-module-misc:aux_fckeditor = {
         version   = %{V_aux_fckeditor}
-        url       = http://prdownloads.sourceforge.net/fckeditor/
+        url       = http://sourceforge.net/projects/fckeditor/files/
         regex     = FCKeditor-(__VER__)\.tar\.gz
     }
     prog drupal-module-misc:aux_geshi = {
         version   = %{V_aux_geshi}
-        url       = http://prdownloads.sourceforge.net/geshi/
+        url       = http://sourceforge.net/projects/geshi/files/
         regex     = geshi-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog drupal-module-misc:aux_simplepie = {

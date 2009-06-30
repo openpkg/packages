@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog nail = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/heirloom/
+        url       = http://sourceforge.net/projects/heirloom/files/
         regex     = mailx-(__VER__)\.tar\.bz2
     }
 

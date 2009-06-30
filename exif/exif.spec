@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog exif = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libexif/
+        url       = http://sourceforge.net/projects/libexif/files/
         regex     = exif-(__VER__)\.tar\.bz2
     }
 

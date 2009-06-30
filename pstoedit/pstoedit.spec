@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog pstoedit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pstoedit/
+        url       = http://sourceforge.net/projects/pstoedit/files/
         regex     = pstoedit-(__VER__)\.tar\.gz
     }
 

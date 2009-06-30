@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog unfsd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/unfs3/
+        url       = http://sourceforge.net/projects/unfs3/files/
         regex     = unfs3-(__VER__)\.tar\.gz
     }
 

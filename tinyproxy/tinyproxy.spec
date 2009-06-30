@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog tinyproxy = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tinyproxy/
+        url       = http://sourceforge.net/projects/tinyproxy/files/
         regex     = tinyproxy-(__VER__)\.tar\.gz
     }
 

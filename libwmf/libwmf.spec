@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog libwmf = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/wvware/
+        url       = http://sourceforge.net/projects/wvware/files/
         regex     = libwmf-(__VER__)\.tar\.gz
     }
 

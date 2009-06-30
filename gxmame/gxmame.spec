@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog gxmame = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/gxmame/
+        url       = http://sourceforge.net/projects/gxmame/files/
         regex     = gxmame-(__VER__)\.tar\.gz
     }
 

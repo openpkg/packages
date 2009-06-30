@@ -119,7 +119,7 @@ AutoReqProv:  no
     }
     prog git:gcutils = {
         version   = %{V_gcutils}
-        url       = http://prdownloads.sourceforge.net/gcutils/
+        url       = http://sourceforge.net/projects/gcutils/files/
         regex     = gcutils-v(__VER__)\.tar\.gz
     }
 

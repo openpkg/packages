@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog mixmaster = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mixmaster/
+        url       = http://sourceforge.net/projects/mixmaster/files/
         regex     = mixmaster-(__VER__)\.tar\.gz
     }
 

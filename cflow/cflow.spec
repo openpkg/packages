@@ -64,7 +64,7 @@ AutoReqProv:  no
     }
     prog cflow:cflow2vcg = {
         version   = %{V_cflow2vcg}
-        url       = http://prdownloads.sourceforge.net/cflow2vcg/
+        url       = http://sourceforge.net/projects/cflow2vcg/files/
         regex     = cflow2vcg-(__VER__)\.tar\.gz
     }
 

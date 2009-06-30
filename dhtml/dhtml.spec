@@ -173,17 +173,17 @@ AutoReqProv:  no
     }
     prog dhtml:ie7 = {
         version   = %{V_ie7}
-        url       = http://prdownloads.sourceforge.net/ie7/
+        url       = http://sourceforge.net/projects/ie7/files/
         regex     = IE7_(__VER__)\.zip
     }
     prog dhtml:tinymce = {
         version   = %{V_tinymce}
-        url       = http://prdownloads.sourceforge.net/tinymce/
+        url       = http://sourceforge.net/projects/tinymce/files/
         regex     = tinymce_(__VER__)\.zip
     }
     prog dhtml:os3grid = {
         version   = %{V_os3grid}
-        url       = http://prdownloads.sourceforge.net/os3grid/
+        url       = http://sourceforge.net/projects/os3grid/files/
         regex     = os3grid-(__VER__)\.tar\.bz2
     }
     prog dhtml:toolman = {
@@ -308,7 +308,7 @@ AutoReqProv:  no
     }
     prog dhtml:ajaxslt = {
         version   = %{V_ajaxslt}
-        url       = http://prdownloads.sourceforge.net/goog-ajaxslt/
+        url       = http://sourceforge.net/projects/goog-ajaxslt/files/
         regex     = ajaxslt-(__VER__)\.tar\.gz
     }
     prog dhtml:spry = {
@@ -333,7 +333,7 @@ AutoReqProv:  no
     }
     prog dhtml:dwt = {
         version   = %{V_dwt}
-        url       = http://prdownloads.sourceforge.net/dwt/
+        url       = http://sourceforge.net/projects/dwt/files/
         regex     = dwt-(__VER__)\.tar\.gz
     }
     prog dhtml:jquery = {
@@ -353,7 +353,7 @@ AutoReqProv:  no
     }
     prog dhtml:oat = {
         version   = %{V_oat}
-        url       = http://prdownloads.sourceforge.net/oat/
+        url       = http://sourceforge.net/projects/oat/files/
         regex     = oat-(__VER__)\.tar\.gz
     }
     prog dhtml:extjs = {

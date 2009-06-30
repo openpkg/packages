@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog lbreakout = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/lgames/
+        url       = http://sourceforge.net/projects/lgames/files/
         regex     = lbreakout2-(\d+\.\d+(\.\d+)?)\.tar\.gz
     }
 

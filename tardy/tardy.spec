@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog tardy = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tardy/
+        url       = http://sourceforge.net/projects/tardy/files/
         regex     = tardy-(__VER__)\.tar\.gz
     }
 

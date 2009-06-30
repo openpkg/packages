@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog w3m = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/w3m/
+        url       = http://sourceforge.net/projects/w3m/files/
         regex     = w3m-(__VER__)\.tar\.gz
     }
 

@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog flac = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/flac/
+        url       = http://sourceforge.net/projects/flac/files/
         regex     = flac-(__VER__)\.tar\.gz
     }
 

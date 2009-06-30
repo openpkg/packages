@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog cscope = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cscope/
+        url       = http://sourceforge.net/projects/cscope/files/
         regex     = cscope-(__VER__)\.tar\.bz2
     }
 

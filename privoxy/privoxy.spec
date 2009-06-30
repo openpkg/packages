@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog privoxy = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ijbswa/
+        url       = http://sourceforge.net/projects/ijbswa/files/
         regex     = privoxy-(\d+\.\d+(\.\d+)*)-stable-src\.tar\.gz
     }
 

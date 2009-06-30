@@ -73,7 +73,7 @@ AutoReqProv:  no
 %track
     prog tripwire = {
         version   = %{V_vendor}
-        url       = http://prdownloads.sourceforge.net/tripwire/
+        url       = http://sourceforge.net/projects/tripwire/files/
         regex     = tripwire-(__VER__)\.tar\.gz
     }
 

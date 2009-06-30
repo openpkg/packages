@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog bogofilter = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/bogofilter/
+        url       = http://sourceforge.net/projects/bogofilter/files/
         regex     = bogofilter-(__VER__)\.tar\.gz
     }
 

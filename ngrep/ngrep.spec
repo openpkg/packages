@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog ngrep = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ngrep/
+        url       = http://sourceforge.net/projects/ngrep/files/
         regex     = ngrep-(__VER__)\.tar\.bz2
     }
 

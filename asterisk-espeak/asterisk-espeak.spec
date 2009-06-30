@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog asterisk-espeak = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/asterisk-espeak/
+        url       = http://sourceforge.net/projects/asterisk-espeak/files/
         regex     = asterisk-espeak-(__VER__)\.tar\.gz
     }
 

@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog libmcrypt = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mcrypt/
+        url       = http://sourceforge.net/projects/mcrypt/files/
         regex     = libmcrypt-(__VER__)\.tar\.gz
     }
 

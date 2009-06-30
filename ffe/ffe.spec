@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog ffe = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ff-extractor/
+        url       = http://sourceforge.net/projects/ff-extractor/files/
         regex     = ffe-(__VER__)\.tar\.gz
     }
 

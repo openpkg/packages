@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog mhash = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mhash/
+        url       = http://sourceforge.net/projects/mhash/files/
         regex     = (?<!-)mhash-(__VER__)\.tar\.gz
     }
 

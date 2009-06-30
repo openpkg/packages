@@ -64,17 +64,17 @@ AutoReqProv:  no
 %track
     prog rolo = {
         version   = %{V_rolo}
-        url       = http://prdownloads.sourceforge.net/rolo/
+        url       = http://sourceforge.net/projects/rolo/files/
         regex     = rolo-(__VER__)\.tar\.gz
     }
     prog rolo:libvc = {
         version   = %{V_libvc}
-        url       = http://prdownloads.sourceforge.net/rolo/
+        url       = http://sourceforge.net/projects/rolo/files/
         regex     = libvc-(__VER__)\.tar\.gz
     }
     prog rolo:mutt_vc_query = {
         version   = %{V_muttvcquery}
-        url       = http://prdownloads.sourceforge.net/rolo/
+        url       = http://sourceforge.net/projects/rolo/files/
         regex     = mutt_vc_query-(__VER__)\.tar\.gz
     }
 

@@ -74,7 +74,7 @@ AutoReqProv:  no
     }
     prog jam:bjam = {
         version   = %{V_boost}
-        url       = http://prdownloads.sourceforge.net/boost/
+        url       = http://sourceforge.net/projects/boost/files/
         regex     = boost-jam-(__VER__)\.tgz
     }
     prog jam:ftjam = {

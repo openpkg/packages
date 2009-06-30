@@ -87,17 +87,17 @@ AutoReqProv:  no
     }
     prog perl-gtk:Gtk2-Perl:Glib = {
         version   = %{V_glib}
-        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        url       = http://sourceforge.net/projects/gtk2-perl/files/
         regex     = Glib-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Gtk = {
         version   = %{V_gtk2}
-        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        url       = http://sourceforge.net/projects/gtk2-perl/files/
         regex     = Gtk2-(__VER__)\.tar\.gz
     }
     prog perl-gtk:Gtk2-Perl:Cairo = {
         version   = %{V_cairo}
-        url       = http://prdownloads.sourceforge.net/gtk2-perl/
+        url       = http://sourceforge.net/projects/gtk2-perl/files/
         regex     = Cairo-(__VER__)\.tar\.gz
     }
 

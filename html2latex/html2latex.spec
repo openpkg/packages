@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog html2latex = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/html2latex/
+        url       = http://sourceforge.net/projects/html2latex/files/
         regex     = html2latex-(__VER__)\.tar\.gz
     }
 

@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog cmph = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cmph/
+        url       = http://sourceforge.net/projects/cmph/files/
         regex     = cmph-(__VER__)\.tar\.gz
     }
 

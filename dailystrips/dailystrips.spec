@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog dailystrips = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dailystrips/
+        url       = http://sourceforge.net/projects/dailystrips/files/
         regex     = dailystrips-(1\.0\.\d+)\.tar\.gz
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog argtable = {
         version   = %{V_major}-%{V_minor}
-        url       = http://prdownloads.sourceforge.net/argtable/
+        url       = http://sourceforge.net/projects/argtable/files/
         regex     = argtable(__VER__)\.tar\.gz
     }
 

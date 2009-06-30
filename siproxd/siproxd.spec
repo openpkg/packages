@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog siproxd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/siproxd/
+        url       = http://sourceforge.net/projects/siproxd/files/
         regex     = siproxd-(__VER__)\.tar\.gz
     }
 

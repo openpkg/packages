@@ -65,12 +65,12 @@ AutoReqProv:  no
 %track
     prog tcl:tcl = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tcl/
+        url       = http://sourceforge.net/projects/tcl/files/
         regex     = tcl(\d+\.\d+(\.\d+)?)-src\.tar.gz
     }
     prog tcl:tk = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tcl/
+        url       = http://sourceforge.net/projects/tcl/files/
         regex     = tk(\d+\.\d+(\.\d+)?)-src\.tar.gz
     }
 

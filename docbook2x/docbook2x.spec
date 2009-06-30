@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog docbook2x = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/docbook2x/
+        url       = http://sourceforge.net/projects/docbook2x/files/
         regex     = docbook2X-(__VER__)\.tar\.gz
     }
 

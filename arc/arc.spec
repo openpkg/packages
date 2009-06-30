@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog arc = {
         version   = %{V_arc}
-        url       = http://prdownloads.sourceforge.net/arc/
+        url       = http://sourceforge.net/projects/arc/files/
         regex     = arc-(__VER__)\.(tgz|tar\.gz)
     }
     prog arc:nomarch = {

@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog apache-kerberos = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/modauthkerb/
+        url       = http://sourceforge.net/projects/modauthkerb/files/
         regex     = mod_auth_kerb-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

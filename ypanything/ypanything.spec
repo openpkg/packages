@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog ypanything = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ypanything/
+        url       = http://sourceforge.net/projects/ypanything/files/
         regex     = ypanything-(__VER__)\.tar\.gz
     }
 

@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog png = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libpng/
+        url       = http://sourceforge.net/projects/libpng/files/
         regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

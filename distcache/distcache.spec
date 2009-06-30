@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog distcache = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/distcache/
+        url       = http://sourceforge.net/projects/distcache/files/
         regex     = distcache-(__VER__)\.tar\.bz2
     }
 

@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog pv = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pipeviewer/
+        url       = http://sourceforge.net/projects/pipeviewer/files/
         regex     = pv-(__VER__)\.tar\.gz
     }
 

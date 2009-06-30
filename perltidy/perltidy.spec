@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog perltidy = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/perltidy/
+        url       = http://sourceforge.net/projects/perltidy/files/
         regex     = Perl-Tidy-(__VER__)\.tar\.gz
     }
 

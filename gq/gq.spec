@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog gq = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/gqclient/
+        url       = http://sourceforge.net/projects/gqclient/files/
         regex     = gq-(__VER__)\.tar\.gz
     }
 

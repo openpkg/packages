@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog steghide = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/steghide/
+        url       = http://sourceforge.net/projects/steghide/files/
         regex     = steghide-(__VER__)\.tar\.gz
     }
 

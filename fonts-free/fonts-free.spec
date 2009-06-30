@@ -171,7 +171,7 @@ AutoReqProv:  no
     }
     prog fonts-free:libertine = {
         version   = %{V_libertine}
-        url       = http://prdownloads.sourceforge.net/linuxlibertine/
+        url       = http://sourceforge.net/projects/linuxlibertine/files/
         regex     = LinLibertineFont-(__VER__)\.tgz
     }
     prog fonts-free:asanamath = {

@@ -66,17 +66,17 @@ AutoReqProv:  no
 %track
     prog avis:server = {
         version   = %{V_avis_server}
-        url       = http://prdownloads.sourceforge.net/avis/
+        url       = http://sourceforge.net/projects/avis/files/
         regex     = avis-src-(__VER__)\.zip
     }
     prog avis:client = {
         version   = %{V_avis_client}
-        url       = http://prdownloads.sourceforge.net/avis/
+        url       = http://sourceforge.net/projects/avis/files/
         regex     = avis-client-(__VER__)\.zip
     }
     prog avis:client_c = {
         version   = %{V_avis_client_c}
-        url       = http://prdownloads.sourceforge.net/avis/
+        url       = http://sourceforge.net/projects/avis/files/
         regex     = avis-client-(__VER__)\.tar\.gz
     }
 

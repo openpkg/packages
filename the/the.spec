@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog the = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/hessling-editor/
+        url       = http://sourceforge.net/projects/hessling-editor/files/
         regex     = THE-(\d+\.\d+(\.\d+)*(?:B\d+)?)\.tar\.gz
     }
 

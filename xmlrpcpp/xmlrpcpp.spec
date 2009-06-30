@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog xmlrpcpp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/xmlrpcpp/
+        url       = http://sourceforge.net/projects/xmlrpcpp/files/
         regex     = xmlrpc\+\+(__VER__)\.tar\.gz
     }
 

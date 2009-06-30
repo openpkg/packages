@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog joe = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/joe-editor/
+        url       = http://sourceforge.net/projects/joe-editor/files/
         regex     = joe-(__VER__)\.tar\.gz
     }
 

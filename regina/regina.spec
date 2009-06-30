@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog regina = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/regina-rexx/
+        url       = http://sourceforge.net/projects/regina-rexx/files/
         regex     = Regina-REXX-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog librsync = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/librsync/
+        url       = http://sourceforge.net/projects/librsync/files/
         regex     = librsync-(__VER__)\.tar\.gz
     }
 

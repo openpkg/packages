@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog cgdb = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cgdb/
+        url       = http://sourceforge.net/projects/cgdb/files/
         regex     = cgdb-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

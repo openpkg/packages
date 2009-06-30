@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog openrdate = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/openrdate/
+        url       = http://sourceforge.net/projects/openrdate/files/
         regex     = openrdate-(__VER__)\.tar\.gz
     }
 

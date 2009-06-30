@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog dchk = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dchk/
+        url       = http://sourceforge.net/projects/dchk/files/
         regex     = dchk-(__VER__)\.tar\.gz
     }
 

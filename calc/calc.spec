@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog calc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/calc/
+        url       = http://sourceforge.net/projects/calc/files/
         regex     = calc-(__VER__)\.tar\.bz2
     }
 

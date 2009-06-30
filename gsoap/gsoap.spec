@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog gsoap = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gsoap2/
+        url       = http://sourceforge.net/projects/gsoap2/files/
         regex     = gsoap_(__VER__)\.tar\.gz
     }
 

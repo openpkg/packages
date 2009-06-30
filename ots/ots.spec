@@ -62,7 +62,7 @@ AutoReqProv:  no
 %track
     prog ots = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libots/
+        url       = http://sourceforge.net/projects/libots/files/
         regex     = ots-(__VER__)\.tar\.gz
     }
 

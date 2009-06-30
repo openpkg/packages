@@ -131,7 +131,7 @@ AutoReqProv:  no
     }
     prog js:jsapigen = {
         version   = %{V_jsapigen}
-        url       = http://prdownloads.sourceforge.net/jsapigen/
+        url       = http://sourceforge.net/projects/jsapigen/files/
         regex     = jsapigen-(__VER__)\.tar\.gz
     }
     prog js:jsmin = {

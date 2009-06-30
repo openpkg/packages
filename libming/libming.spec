@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog libming = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/ming/
+        url       = http://sourceforge.net/projects/ming/files/
         regex     = ming-(__VER__)\.tar\.bz2
     }
 

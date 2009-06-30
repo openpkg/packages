@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog linkchecker = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/linkchecker/
+        url       = http://sourceforge.net/projects/linkchecker/files/
         regex     = LinkChecker-(__VER__)\.tar\.gz
     }
 

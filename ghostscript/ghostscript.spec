@@ -79,7 +79,7 @@ AutoReqProv:  no
 %track
     prog ghostscript = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ghostscript/
+        url       = http://sourceforge.net/projects/ghostscript/files/
         regex     = ghostscript-(__VER__)\.tar\.bz2
     }
     prog ghostscript:jpegsrc = {
@@ -89,7 +89,7 @@ AutoReqProv:  no
     }
     prog ghostscript:png = {
         version   = %{V_png}
-        url       = http://prdownloads.sourceforge.net/libpng/
+        url       = http://sourceforge.net/projects/libpng/files/
         regex     = libpng-(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog ghostscript:zlib = {

@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog poweradmin = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/poweradmin/
+        url       = http://sourceforge.net/projects/poweradmin/files/
         regex     = poweradmin-(__VER__)\.tar\.gz
     }
 

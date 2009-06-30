@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog pdcurses = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pdcurses/
+        url       = http://sourceforge.net/projects/pdcurses/files/
         regex     = PDCurses-(__VER__)\.tar\.gz
     }
 

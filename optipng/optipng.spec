@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog optipng = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/optipng/
+        url       = http://sourceforge.net/projects/optipng/files/
         regex     = optipng-(__VER__)\.tar\.gz
     }
 

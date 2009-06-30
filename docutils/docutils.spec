@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog docutils = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/docutils/
+        url       = http://sourceforge.net/projects/docutils/files/
         regex     = docutils-(__VER__)\.tar\.gz
     }
 

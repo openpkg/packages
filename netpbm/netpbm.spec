@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog netpbm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/netpbm/
+        url       = http://sourceforge.net/projects/netpbm/files/
         regex     = netpbm-(\d+\.\d+\.\d+)\.tgz
     }
 

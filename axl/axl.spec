@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog axl = {
         version   = %{V_external}.%{V_internal}
-        url       = http://prdownloads.sourceforge.net/vortexlibrary/
+        url       = http://sourceforge.net/projects/vortexlibrary/files/
         regex     = axl-(__VER__)\.tar\.gz
     }
 

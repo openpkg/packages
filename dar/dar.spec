@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog dar = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dar/
+        url       = http://sourceforge.net/projects/dar/files/
         regex     = dar-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

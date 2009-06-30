@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog apache-sasl = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mod-authn-sasl/
+        url       = http://sourceforge.net/projects/mod-authn-sasl/files/
         regex     = mod_authn_sasl-(__VER__)\.tar\.bz2
     }
 

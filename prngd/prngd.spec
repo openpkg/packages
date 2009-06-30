@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog prngd = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/prngd/
+        url       = http://sourceforge.net/projects/prngd/files/
         regex     = prngd-(__VER__)\.tar\.gz
     }
 

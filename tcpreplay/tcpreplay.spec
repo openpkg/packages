@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog tcpreplay = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/tcpreplay/
+        url       = http://sourceforge.net/projects/tcpreplay/files/
         regex     = tcpreplay-(__VER__)\.tar\.gz
     }
 

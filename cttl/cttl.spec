@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog cttl = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/cttl/
+        url       = http://sourceforge.net/projects/cttl/files/
         regex     = cttl(__VER__)\.zip
     }
 

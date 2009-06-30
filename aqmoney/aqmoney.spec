@@ -61,12 +61,12 @@ AutoReqProv:  no
 %track
     prog aqmoney = {
         version   = %{V_aqmoney}
-        url       = http://prdownloads.sourceforge.net/aqmoney/
+        url       = http://sourceforge.net/projects/aqmoney/files/
         regex     = aqmoney2-(__VER__)\.tar\.gz
     }
     prog aqmoney:ktoblzcheck = {
         version   = %{V_ktoblzcheck}
-        url       = http://prdownloads.sourceforge.net/ktoblzcheck/
+        url       = http://sourceforge.net/projects/ktoblzcheck/files/
         regex     = ktoblzcheck-(__VER__)\.tar\.gz
     }
 

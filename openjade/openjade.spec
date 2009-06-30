@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog openjade = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/openjade/
+        url       = http://sourceforge.net/projects/openjade/files/
         regex     = openjade-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

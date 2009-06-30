@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog re2c = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/re2c/
+        url       = http://sourceforge.net/projects/re2c/files/
         regex     = re2c-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

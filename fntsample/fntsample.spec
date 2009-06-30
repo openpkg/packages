@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog fntsample = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/fntsample/
+        url       = http://sourceforge.net/projects/fntsample/files/
         regex     = fntsample-(__VER__)\.tar\.gz
     }
 

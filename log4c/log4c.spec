@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog log4c = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/log4c/
+        url       = http://sourceforge.net/projects/log4c/files/
         regex     = log4c-(__VER__)\.tar\.gz
     }
 

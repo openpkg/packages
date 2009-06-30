@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog milter-dk = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dk-milter/
+        url       = http://sourceforge.net/projects/dk-milter/files/
         regex     = dk-milter-(__VER__)\.tar\.gz
     }
 

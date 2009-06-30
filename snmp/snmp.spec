@@ -79,7 +79,7 @@ AutoReqProv:  no
 %track
     prog snmp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/net-snmp/
+        url       = http://sourceforge.net/projects/net-snmp/files/
         regex     = net-snmp-(\d+\.\d+\.\d+[a-z]?)\.tar\.gz
     }
 

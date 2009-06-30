@@ -194,7 +194,7 @@ AutoReqProv:  no
     }
     prog proftpd:mod_gss = {
         version   = %{V_mod_gss}
-        url       = http://prdownloads.sourceforge.net/gssmod/
+        url       = http://sourceforge.net/projects/gssmod/files/
         regex     = mod_gss-(__VER__)\.tar\.gz
     }
     prog proftpd:mod_sftp = {

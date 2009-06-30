@@ -219,7 +219,7 @@ AutoReqProv:  no
     }
     prog perl-parse:OGDL = {
         version   = %{V_ogdl}
-        url       = http://prdownloads.sourceforge.net/ogdl/
+        url       = http://sourceforge.net/projects/ogdl/files/
         regex     = ogdlutils-(__VER__)\.tgz
     }
     prog perl-parse:String-Tokenizer = {

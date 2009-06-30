@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog pdfsam = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/pdfsam/
+        url       = http://sourceforge.net/projects/pdfsam/files/
         regex     = pdfsam-(__VER__)-out\.zip
     }
 

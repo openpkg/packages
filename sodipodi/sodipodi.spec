@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog sodipodi = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sodipodi/
+        url       = http://sourceforge.net/projects/sodipodi/files/
         regex     = sodipodi-(__VER__)\.tar\.gz
     }
 

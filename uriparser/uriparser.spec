@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog uriparser = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/uriparser/
+        url       = http://sourceforge.net/projects/uriparser/files/
         regex     = uriparser-(__VER__)\.tar\.gz
     }
 

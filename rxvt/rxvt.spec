@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog rxvt = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/rxvt/
+        url       = http://sourceforge.net/projects/rxvt/files/
         regex     = rxvt-(__VER__)\.tar\.gz
     }
 

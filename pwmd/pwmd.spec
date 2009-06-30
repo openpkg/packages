@@ -66,12 +66,12 @@ AutoReqProv:  no
 %track
     prog pwmd:pwmd = {
         version   = %{V_pwmd}
-        url       = http://prdownloads.sourceforge.net/bjk/
+        url       = http://sourceforge.net/projects/bjk/files/
         regex     = [^b]pwmd-(__VER__)\.tar\.gz
     }
     prog pwmd:libpwmd = {
         version   = %{V_libpwmd}
-        url       = http://prdownloads.sourceforge.net/bjk/
+        url       = http://sourceforge.net/projects/bjk/files/
         regex     = libpwmd-(__VER__)\.tar\.gz
     }
 

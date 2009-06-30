@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog clamav = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/clamav/
+        url       = http://sourceforge.net/projects/clamav/files/
         regex     = clamav-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 

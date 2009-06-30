@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog rdesktop = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/rdesktop/
+        url       = http://sourceforge.net/projects/rdesktop/files/
         regex     = rdesktop-(__VER__)\.tar\.gz
     }
 

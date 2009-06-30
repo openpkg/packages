@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog nasm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nasm/
+        url       = http://sourceforge.net/projects/nasm/files/
         regex     = nasm-(\d+\.\d+)\.tar\.bz2
     }
 

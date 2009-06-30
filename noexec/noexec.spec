@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog noexec = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/noexec/
+        url       = http://sourceforge.net/projects/noexec/files/
         regex     = noexec-(__VER__)\.tar\.gz
     }
 

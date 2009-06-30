@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog check = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/check/
+        url       = http://sourceforge.net/projects/check/files/
         regex     = check-(__VER__)\.tar\.gz
     }
 

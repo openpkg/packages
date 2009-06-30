@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog libical = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/freeassociation/
+        url       = http://sourceforge.net/projects/freeassociation/files/
         regex     = libical-(__VER__)\.tar\.gz
     }
 

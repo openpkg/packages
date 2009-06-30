@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog metalink = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/metalinks/
+        url       = http://sourceforge.net/projects/metalinks/files/
         regex     = metalink-(__VER__)\.tar\.gz
     }
 

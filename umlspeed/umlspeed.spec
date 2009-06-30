@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog umlspeed = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/umlspeed/
+        url       = http://sourceforge.net/projects/umlspeed/files/
         regex     = umlspeed-(__VER__)\.tar\.gz
     }
 

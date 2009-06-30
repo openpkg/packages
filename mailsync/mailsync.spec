@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog mailsync = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mailsync/
+        url       = http://sourceforge.net/projects/mailsync/files/
         regex     = mailsync_(__VER__)\.orig\.tar\.gz
     }
 

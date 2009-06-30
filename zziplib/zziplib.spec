@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog zziplib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/zziplib/
+        url       = http://sourceforge.net/projects/zziplib/files/
         regex     = zziplib-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 

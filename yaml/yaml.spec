@@ -153,7 +153,7 @@ AutoReqProv:  no
     }
     prog yaml:yaml-javascript = {
         version   = %{V_yaml_javascript}
-        url       = http://prdownloads.sourceforge.net/yaml-javascript/
+        url       = http://sourceforge.net/projects/yaml-javascript/files/
         regex     = yaml-javascript-(__VER__)\.tar\.gz
     }
     prog yaml:yaml-spec = {
@@ -170,7 +170,7 @@ AutoReqProv:  no
     }
     prog yaml:java-jyaml = {
         version   = %{V_java_jyaml}
-        url       = http://prdownloads.sourceforge.net/jyaml/
+        url       = http://sourceforge.net/projects/jyaml/files/
         regex     = jyaml-src-(__VER__)\.tgz
     }
     prog yaml:YAML-Object = {

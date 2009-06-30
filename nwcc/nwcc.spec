@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog nwcc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nwcc/
+        url       = http://sourceforge.net/projects/nwcc/files/
         regex     = nwcc_(__VER__)\.tar\.gz
     }
 

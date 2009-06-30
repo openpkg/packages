@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog id3lib = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/id3lib/
+        url       = http://sourceforge.net/projects/id3lib/files/
         regex     = id3lib-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

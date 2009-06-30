@@ -106,12 +106,12 @@ AutoReqProv:  no
     }
     prog python-db:mysql-python = {
         version   = %{V_mysql_python}
-        url       = http://prdownloads.sourceforge.net/mysql-python/
+        url       = http://sourceforge.net/projects/mysql-python/files/
         regex     = MySQL-python-(__VER__)\.tar\.gz
     }
     prog python-db:cx_oracle = {
         version   = %{V_cx_oracle}
-        url       = http://prdownloads.sourceforge.net/cx-oracle/
+        url       = http://sourceforge.net/projects/cx-oracle/files/
         regex     = cx_Oracle-(__VER__)\.tar\.gz
     }
     prog python-db:sqlobject = {

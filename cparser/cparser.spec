@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog cparser = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cparser/
+        url       = http://sourceforge.net/projects/cparser/files/
         regex     = cparser-(__VER__)\.tar\.bz2
     }
 

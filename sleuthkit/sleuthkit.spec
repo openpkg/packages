@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog sleuthkit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sleuthkit/
+        url       = http://sourceforge.net/projects/sleuthkit/files/
         regex     = sleuthkit-(__VER__)\.tar\.gz
     }
 

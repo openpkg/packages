@@ -81,7 +81,7 @@ AutoReqProv:  no
 %track
     prog boost = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/boost/
+        url       = http://sourceforge.net/projects/boost/files/
         regex     = boost_(\d+_\d+\_\d+)\.tar\.bz2
     }
 

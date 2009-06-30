@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog libfirm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libfirm/
+        url       = http://sourceforge.net/projects/libfirm/files/
         regex     = libfirm-(__VER__)\.tar\.bz2
     }
 

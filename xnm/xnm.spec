@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog xnm = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/xnm/
+        url       = http://sourceforge.net/projects/xnm/files/
         regex     = libxnm-(__VER__)\.tar\.gz
     }
 

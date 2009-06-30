@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog webmin = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/webadmin/
+        url       = http://sourceforge.net/projects/webadmin/files/
         regex     = webmin-(__VER__)\.tar\.gz
     }
 

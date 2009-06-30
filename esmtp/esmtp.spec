@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog esmtp = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/esmtp/
+        url       = http://sourceforge.net/projects/esmtp/files/
         regex     = esmtp-(__VER__)\.tar\.bz2
     }
 

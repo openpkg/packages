@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog p7zip = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/p7zip/
+        url       = http://sourceforge.net/projects/p7zip/files/
         regex     = p7zip_(__VER__)_src_all\.tar\.bz2
     }
 

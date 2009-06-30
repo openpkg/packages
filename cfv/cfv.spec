@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog cfv = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/cfv/
+        url       = http://sourceforge.net/projects/cfv/files/
         regex     = cfv-(__VER__)\.tar\.gz
     }
 

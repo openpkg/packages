@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog pmk = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pmk/
+        url       = http://sourceforge.net/projects/pmk/files/
         regex     = pmk-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

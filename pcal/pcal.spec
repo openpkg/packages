@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog pcal = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pcal/
+        url       = http://sourceforge.net/projects/pcal/files/
         regex     = pcal-(__VER__)\.tgz
     }
 

@@ -39,7 +39,7 @@ Version:      3.38
 Release:      20080101
 
 #   list of sources
-Source0:      http://prdownloads.sourceforge.net/ups/ups-%{V_dist}.tar.gz
+Source0:      http://sourceforge.net/projects/ups/files/ups-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: broken on FreeBSD >= 4.5-STABLE because ptrace' PT_READ_U missing"
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ups/
+        url       = http://sourceforge.net/projects/ups/files/
         regex     = ups-(\d+\.\d+)\.tar\.gz
     }
 

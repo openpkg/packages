@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog aria2 = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/aria2/
+        url       = http://sourceforge.net/projects/aria2/files/
         regex     = aria2c?-(\d(\.\d+)+)\.tar\.bz2
     }
 

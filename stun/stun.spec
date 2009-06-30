@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog stun = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/stun/
+        url       = http://sourceforge.net/projects/stun/files/
         regex     = stund_(.+?)\.tgz
     }
 

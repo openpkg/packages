@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog swig = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/swig/
+        url       = http://sourceforge.net/projects/swig/files/
         regex     = swig-(\d+\.\d+\.\d+)\.tar\.gz
     }
 

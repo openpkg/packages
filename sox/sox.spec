@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog sox = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/sox/
+        url       = http://sourceforge.net/projects/sox/files/
         regex     = sox-(__VER__)\.tar\.gz
     }
 

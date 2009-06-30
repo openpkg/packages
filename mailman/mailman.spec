@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog mailman = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/mailman/
+        url       = http://sourceforge.net/projects/mailman/files/
         regex     = mailman-(\d+\.\d+\.\d+)\.tgz
     }
 

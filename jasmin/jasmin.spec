@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog jasmin = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jasmin/
+        url       = http://sourceforge.net/projects/jasmin/files/
         regex     = jasmin-(__VER__)\.zip
     }
 

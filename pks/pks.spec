@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog pks = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/pks/
+        url       = http://sourceforge.net/projects/pks/files/
         regex     = pks-(__VER__)\.tar\.gz
     }
 

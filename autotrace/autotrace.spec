@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog autotrace = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/autotrace/
+        url       = http://sourceforge.net/projects/autotrace/files/
         regex     = autotrace-(__VER__)\.tar\.gz
     }
 

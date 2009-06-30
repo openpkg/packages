@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog saxon = {
         version   = %{V_real}
-        url       = http://prdownloads.sourceforge.net/saxon/
+        url       = http://sourceforge.net/projects/saxon/files/
         regex     = saxon(6[\d_]+)\.zip
     }
 

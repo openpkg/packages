@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog scons = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/scons/
+        url       = http://sourceforge.net/projects/scons/files/
         regex     = scons-(__VER__)\.tar\.gz
     }
 

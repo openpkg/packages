@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog libuuid = {
         version   = %{V_major}-WIP-%{V_minor}
-        url       = http://prdownloads.sourceforge.net/e2fsprogs/
+        url       = http://sourceforge.net/projects/e2fsprogs/files/
         regex     = e2fsprogs-(\d+(\.\d+)+)\.tar\.gz
     }
 

@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog jclazz = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/jclazz/
+        url       = http://sourceforge.net/projects/jclazz/files/
         regex     = jclazz-(__VER__)-full\.tar\.bz2
     }
 

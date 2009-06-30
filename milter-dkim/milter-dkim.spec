@@ -68,7 +68,7 @@ AutoReqProv:  no
 %track
     prog milter-dkim = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dkim-milter/
+        url       = http://sourceforge.net/projects/dkim-milter/files/
         regex     = dkim-milter-(\d+(\.\d+)+)\.tar\.gz
     }
 

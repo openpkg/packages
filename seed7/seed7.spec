@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog seed7 = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/seed7/
+        url       = http://sourceforge.net/projects/seed7/files/
         regex     = seed7_(\d+_\d+)\.tgz
     }
 

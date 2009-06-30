@@ -57,7 +57,7 @@ Conflicts:    bison
 %track
     prog yacc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/heirloom/
+        url       = http://sourceforge.net/projects/heirloom/files/
         regex     = heirloom-devtools-(__VER__)\.tar\.bz2
     }
 

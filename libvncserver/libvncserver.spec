@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog libvncserver = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/libvncserver/
+        url       = http://sourceforge.net/projects/libvncserver/files/
         regex     = LibVNCServer-(__VER__)\.tar\.gz
     }
 

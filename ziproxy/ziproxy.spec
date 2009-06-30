@@ -63,7 +63,7 @@ AutoReqProv:  no
 %track
     prog ziproxy = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/ziproxy/
+        url       = http://sourceforge.net/projects/ziproxy/files/
         regex     = ziproxy-(__VER__)\.tar\.bz2
     }
 

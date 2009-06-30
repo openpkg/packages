@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog sh = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/heirloom/
+        url       = http://sourceforge.net/projects/heirloom/files/
         regex     = heirloom-sh-(__VER__)\.tar\.bz2
     }
 

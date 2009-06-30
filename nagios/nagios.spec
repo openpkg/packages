@@ -85,12 +85,12 @@ AutoReqProv:  no
 %track
     prog nagios = {
         version   = %{V_nagios}
-        url       = http://prdownloads.sourceforge.net/nagios/
+        url       = http://sourceforge.net/projects/nagios/files/
         regex     = nagios-(\d+(\.\d+)+)\.tar\.gz
     }
     prog nagios:plugins = {
         version   = %{V_nagios_plugins}
-        url       = http://prdownloads.sourceforge.net/nagiosplug/
+        url       = http://sourceforge.net/projects/nagiosplug/files/
         regex     = nagios-plugins-(\d+(\.\d+)+)\.tar\.gz
     }
     prog nagios:Nagios-Plugin = {

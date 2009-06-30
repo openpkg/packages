@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog apache-timedout = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/modtimedout/
+        url       = http://sourceforge.net/projects/modtimedout/files/
         regex     = mod_timedout-(__VER__)\.tar\.gz
     }
 

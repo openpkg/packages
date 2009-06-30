@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog nedit = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/nedit/
+        url       = http://sourceforge.net/projects/nedit/files/
         regex     = nedit-(__VER__)\-src\.tar\.bz2
     }
 

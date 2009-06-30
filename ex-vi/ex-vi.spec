@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog ex-vi = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/ex-vi/
+        url       = http://sourceforge.net/projects/ex-vi/files/
         regex     = ex-(__VER__)\.tar\.bz2
     }
 

@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog dparser = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/dparser/
+        url       = http://sourceforge.net/projects/dparser/files/
         regex     = d-(__VER__)-src\.tar\.gz
     }
 

@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog gentoo = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/gentoo/
+        url       = http://sourceforge.net/projects/gentoo/files/
         regex     = gentoo-(__VER__)\.tar\.gz
     }
 

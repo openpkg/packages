@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog fann = {
         version   = %{V_dist}
-        url       = http://prdownloads.sourceforge.net/fann/
+        url       = http://sourceforge.net/projects/fann/files/
         regex     = fann-(__VER__)\.zip
     }
 

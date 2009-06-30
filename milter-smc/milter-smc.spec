@@ -66,7 +66,7 @@ AutoReqProv:  no
 %track
     prog milter-smc = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/milter/
+        url       = http://sourceforge.net/projects/milter/files/
         regex     = smc-milter-(\d+(\.\d+)+)\.tar\.gz
     }
 
