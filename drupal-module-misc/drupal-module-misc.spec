@@ -38,7 +38,7 @@
 %define       V_module_backup_migrate      6.x-1.2
 %define       V_module_biblio              6.x-1.5
 %define       V_module_calendar            6.x-2.1
-%define       V_module_captcha             6.x-1.0-rc2
+%define       V_module_captcha             6.x-2.0-rc1
 %define       V_module_captcha_pack        6.x-1.0-beta2
 %define       V_module_cck                 6.x-2.4
 %define       V_module_cck_blocks          6.x-1.1
@@ -187,7 +187,7 @@
 %define       V_module_wysiwyg             6.x-2.0
 %define       V_module_wysiwyg_filter      6.x-1.2
 %define       V_module_xmlcontent          6.x-1.x-dev
-%define       V_module_xmlsitemap          6.x-1.0-beta5
+%define       V_module_xmlsitemap          6.x-1.0-beta6
 %define       V_module_xstandard           6.x-1.1
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
@@ -1254,17 +1254,17 @@ AutoReqProv:  no
     prog drupal-module-misc:aux_fckeditor = {
         version   = %{V_aux_fckeditor}
         url       = http://sourceforge.net/projects/fckeditor/files/
-        regex     = FCKeditor-(__VER__)\.tar\.gz
+        regex     = FCKeditor_(__VER__)\.tar\.gz
     }
     prog drupal-module-misc:aux_geshi = {
         version   = %{V_aux_geshi}
         url       = http://sourceforge.net/projects/geshi/files/
-        regex     = geshi-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = GeSHi-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog drupal-module-misc:aux_simplepie = {
         version   = %{V_aux_simplepie}
         url       = http://simplepie.org/downloads/?download
-        regex     = simplepie-(\d+\.\d+(\.\d+)*)\.zip
+        regex     = simplepie_(\d+\.\d+(\.\d+)*)\.zip
     }
     prog drupal-module-misc:aux_dashplayer = {
         version   = %{V_aux_dashplayer}
