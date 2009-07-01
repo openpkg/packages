@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080323
+Release:      20090701
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
 %track
     prog openvpn = {
         version   = %{V_dist}
-        url       = http://openvpn.net/index.php/downloads.html
+        url       = http://openvpn.net/index.php/open-source/downloads.html
         regex     = openvpn-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
