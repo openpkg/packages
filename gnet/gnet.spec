@@ -21,31 +21,36 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.0
+%define       V_minor 8
+
 #   package information
 Name:         gnet
 Summary:      Networking Library
-URL:          http://www.gnetlibrary.org/
+URL:          http://live.gnome.org/GNetLibrary
 Vendor:       David Helder
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      LGPL
-Version:      2.0.7
-Release:      20080101
+Version:      %{V_major}.%{V_minor}
+Release:      20090701
 
 #   package options
 %option       with_threads yes
 
 #   list of sources
-Source0:      http://www.gnetlibrary.org/src/gnet-%{version}.tar.gz
-Patch0:       gnet.patch
+Source0:      http://ftp.gnome.org/pub/GNOME/sources/gnet/%{V_major}/gnet-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib2, config
-PreReq:       OpenPKG, openpkg >= 20040130, glib2
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  glib2
+PreReq:       glib2
 %if "%{with_threads}" == "yes"
 BuildPreReq:  glib2::with_threads = yes
 PreReq:       glib2::with_threads = yes
@@ -70,8 +75,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_prefix}/bin/config install
 
 %build
     CC="%{l_cc}" \
