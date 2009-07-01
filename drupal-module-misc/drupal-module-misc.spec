@@ -71,7 +71,7 @@
 %define       V_module_feedapi             6.x-1.6
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha5
-%define       V_module_fivestar            6.x-1.15
+%define       V_module_fivestar            6.x-1.16
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.1
 %define       V_module_flashvideo          6.x-1.4
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090630
+Release:      20090701
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
