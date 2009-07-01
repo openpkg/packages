@@ -32,7 +32,7 @@
 %define       V_benchmark_timer         0.7101
 %define       V_time_modules            2006.0814
 %define       V_time_tai64              2.11
-%define       V_datetime_locale         0.42
+%define       V_datetime_locale         0.43
 %define       V_datetime                0.4501
 %define       V_datetime_timezone       0.91
 %define       V_datetime_businesshours  1.01a
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090628
+Release:      20090701
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
