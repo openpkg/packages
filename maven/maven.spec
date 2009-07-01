@@ -23,7 +23,7 @@
 
 #   package information
 Name:         maven
-Summary:      Java Building Tool
+Summary:      Java Build Management Tool
 URL:          http://maven.apache.org/
 Vendor:       Apache Software Foundation
 Packager:     OpenPKG Foundation e.V.
@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
-Version:      2.1.0
-Release:      20090625
+Version:      2.2.0
+Release:      20090701
 
 #   list of sources
-Source0:      http://archive.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.bz2
+Source0:      http://www.apache.org/dist/maven/binaries/apache-maven-%{version}-bin.tar.bz2
 Source1:      maven.sh
 Source2:      maven.conf
 
@@ -43,7 +43,7 @@ Source2:      maven.conf
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
 AutoReq:      no
 AutoReqProv:  no
 
@@ -56,8 +56,8 @@ AutoReqProv:  no
 %track
     prog maven = {
         version   = %{version}
-        url       = http://archive.apache.org/dist/maven/binaries/
-        regex     = apache-maven-(__VER__)-bin\.tar\.bz2
+        url       = http://www.apache.org/dist/maven/binaries/
+        regex     = apache-maven-(\d+\.\d+\.\d+)-bin\.tar\.bz2
     }
 
 %prep
