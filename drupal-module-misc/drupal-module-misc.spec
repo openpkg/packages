@@ -71,7 +71,7 @@
 %define       V_module_feedapi             6.x-1.6
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha5
-%define       V_module_fivestar            6.x-1.16
+%define       V_module_fivestar            6.x-1.17
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.1
 %define       V_module_flashvideo          6.x-1.4
@@ -195,8 +195,8 @@
 %define       V_module_yuimenu             6.x-1.1
 
 #   package versions (auxilliary libraries)
-%define       V_aux_fckeditor              2.6.4
-%define       V_aux_geshi                  1.0.8.4
+%define       V_aux_fckeditor              2.6.4b
+%define       V_aux_geshi                  1.1.1
 %define       V_aux_simplepie              1.1.3
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090701
+Release:      20090702
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
@@ -1461,8 +1461,8 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/geshifilter || exit $?
       %{l_tar} xfz %{SOURCE301}
-      rm -rf gehsi/docs
-      rm -rf gehsi/contrib
+      rm -rf geshi/docs
+      rm -rf geshi/contrib
     ) || exit $?
     ( cd sites/all/modules/simplefeed || exit $?
       unzip -q -x %{SOURCE302}
