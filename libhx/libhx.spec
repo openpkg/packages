@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL/LGPL
-Version:      2.7
-Release:      20090608
+Version:      2.8
+Release:      20090702
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libhx/libHX-%{version}.tar.bz2
