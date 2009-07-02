@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      Commercial
-Version:      6.0r8
-Release:      20090216
+Version:      7.0b1
+Release:      20090702
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.gz
