@@ -29,7 +29,7 @@
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
 %define       V_ie7                      0_9
-%define       V_tinymce                  3_2_4_1
+%define       V_tinymce                  3_2_5
 %define       V_os3grid                  0.6
 %define       V_toolman                  0.2
 %define       V_behaviour                1.1
@@ -78,7 +78,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20090608
+Release:      20090702
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -464,7 +464,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 \
         %{SOURCE DynamicOptionList-%{V_dol}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/dol/dol.js
-    cp -r tinymce-*/jscripts/tiny_mce/* \
+    cp -r tinymce-*/tinymce/jscripts/tiny_mce/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/tinymce/
     %{l_shtool} install -c -m 644 \
         os3grid/os3grid.css os3grid/os3grid.js \
