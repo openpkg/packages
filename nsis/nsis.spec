@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      2.45
-Release:      20090627
+Release:      20090702
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/nsis/nsis-%{version}-src.tar.bz2
@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog nsis = {
         version   = %{version}
         url       = http://sourceforge.net/projects/nsis/files/
-        regex     = nsis-(__VER__)-src\.tar\.bz2
+        regex     = nsis-(\d+\.\d+)-src\.tar\.bz2
     }
 
 %prep
