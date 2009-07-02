@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_drupal                     6.12
+%define       V_drupal                     6.13
 
 #   package information
 Name:         drupal
@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090608
+Release:      20090702
 
 #   package options
 %option       with_mysql   yes
