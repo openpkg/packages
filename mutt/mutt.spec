@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.20
-%define       V_mutt_patches          1.5.20
-%define       V_mutt_patches_sidebar  1.5.20.sidebar.20090619
+%define       V_mutt                  1.5.19
+%define       V_mutt_patches          1.5.19
+%define       V_mutt_patches_sidebar  1.5.19.sidebar.20090618
 
 #   package information
 Name:         mutt
