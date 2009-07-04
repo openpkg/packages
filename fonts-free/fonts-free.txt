@@ -114,3 +114,8 @@
     Publisher: Andrey V. Panov
     Author:    Donald E. Knuth
 
+  o Font:      Envy Code R
+    Homepage:  http://damieng.com/blog/2008/05/26/envy-code-r-preview-7-coding-font-released
+    Publisher: Damien Guard
+    Author:    Damien Guard
+
