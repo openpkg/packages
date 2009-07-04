@@ -119,3 +119,13 @@
     Publisher: Damien Guard
     Author:    Damien Guard
 
+  o Font:      Inconsolata
+    Homepage:  http://www.levien.com/type/myfonts/inconsolata.html
+    Publisher: Raph Levien
+    Author:    Raph Levien
+
+  o Font:      Anonymous Pro
+    Homepage:  http://www.ms-studio.com/FontSales/anonymouspro.html
+    Publisher: Mark Simonson
+    Author:    Mark Simonson
+
