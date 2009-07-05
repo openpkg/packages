@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.6.8
-Release:      20080808
+Release:      20090705
 
 #   list of sources
 Source0:      http://wiki.guruj.net/pages/Clamshell/_files/clamshell-%{version}.zip
@@ -46,13 +46,12 @@ PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_bc = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_session = yes
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    clamshell is the most badly packaged program in the OpenPKG world.
+    Clamshell is an OpenID server.
 
 %track
     prog clamshell = {
