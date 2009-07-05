@@ -37,12 +37,13 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20090604
+Release:      20090705
 
 #   package options
 %option       with_fsl       yes
 %option       with_ssl       no
 %option       with_sasl      no
+%option       with_sqlite    no
 %option       with_mysql     no
 %option       with_pgsql     no
 %option       with_ldap      no
@@ -57,7 +58,8 @@ Source3:      fsl.postfix
 Source4:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
-Patch2:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
+Patch2:       postfix.patch.sqlite
+Patch3:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,6 +79,10 @@ PreReq:       openssl
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
 PreReq:       sasl
+%endif
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
 %endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql
@@ -111,6 +117,7 @@ Conflicts:    exim, sendmail, ssmtp
     o PCRE matching support
     o Optional STARTTLS encryption support   (see package options)
     o Optional SASL2 authentication support  (see package options)
+    o Optional SQLite dictionary support     (see package options)
     o Optional MySQL dictionary support      (see package options)
     o Optional PostgreSQL dictionary support (see package options)
     o Optional OpenLDAP dictionary support   (see package options)
@@ -142,9 +149,14 @@ Conflicts:    exim, sendmail, ssmtp
     %patch -p0
     ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 -b <%{PATCH1} ) || exit $?
 
+    #   apply vendor SQLite patch
+%if "%{with_sqlite}" == "yes"
+    %patch -p0 -P 2
+%endif
+
     #   apply vendor WHOSON patch
 %if "%{with_whoson}" == "yes"
-    %patch -p0 -P 2
+    %patch -p0 -P 3
 %endif
 
 %build
@@ -177,6 +189,10 @@ Conflicts:    exim, sendmail, ssmtp
     AUXLIBS="$AUXLIBS -ldb"
     CCARGS="$CCARGS -DHAS_PCRE"
     AUXLIBS="$AUXLIBS -lpcre"
+%if "%{with_sqlite}" == "yes"
+    CCARGS="$CCARGS -DHAS_SQLITE"
+    AUXLIBS="$AUXLIBS -lsqlite3"
+%endif
 %if "%{with_mysql}" == "yes"
     CCARGS="$CCARGS -DHAS_MYSQL %{l_cppflags mysql .}"
     AUXLIBS="$AUXLIBS %{l_ldflags mysql .} -lmysqlclient -lz -lm"
