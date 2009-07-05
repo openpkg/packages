@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Monitoring
 License:      GPL
 Version:      0.8.7e
-Release:      20090630
+Release:      20090705
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
@@ -51,7 +51,6 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_mm = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       php
 PreReq:       php::with_mysql = yes
