@@ -57,6 +57,13 @@ sub logbook ($;@) {
     }
 }
 
+#   catch run-time warnings from Sendmail::PMilter
+$SIG{__WARN__} = sub {
+    my ($err) = @_;
+    $err =~ s/\r?\n$//s;
+    logbook("MILTER Warning: %s", $err);
+};
+
 #   create milter
 umask(002);
 unlink($socket);
