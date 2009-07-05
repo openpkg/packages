@@ -1,7 +1,16 @@
 Index: Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm
---- Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm.orig	2004-08-04 19:07:51 +0200
-+++ Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm	2007-02-13 22:36:55 +0100
-@@ -245,6 +245,12 @@
+--- Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm.orig	2009-02-24 00:38:20 +0100
++++ Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm	2009-07-05 20:09:37 +0200
+@@ -200,6 +200,8 @@
+ 				$this->call_hooks('abort');
+ 			} elsif ($cmd eq SMFIC_BODY) {
+ 				$this->call_hooks('body', $buf, length($buf));
++                        } elsif ($cmd eq SMFIC_DATA) {
++				$this->call_hooks('data', $buf, length($buf));
+ 			} elsif ($cmd eq SMFIC_CONNECT) {
+ 				# Perl RE doesn't like matching multiple \0 instances.
+ 				# To avoid problems, we slice the string to the first null,
+@@ -245,6 +247,12 @@
  					$this->{symbols}{$code}{$name} = $value;
  				}
  			} elsif ($cmd eq SMFIC_BODYEOB) {
@@ -15,8 +24,8 @@ Index: Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm
  			} elsif ($cmd eq SMFIC_HELO) {
  				my $helo = &$split_buf;
 Index: sendmail-8.14.3/include/libmilter/mfapi.h
---- sendmail-8.14.3/include/libmilter/mfapi.h.orig	2006-11-02 03:44:07 +0100
-+++ sendmail-8.14.3/include/libmilter/mfapi.h	2007-02-13 22:37:32 +0100
+--- sendmail-8.14.3/include/libmilter/mfapi.h.orig	2008-02-27 23:30:34 +0100
++++ sendmail-8.14.3/include/libmilter/mfapi.h	2009-07-05 20:08:58 +0200
 @@ -28,7 +28,7 @@
  # include <sys/types.h>
  # include <sys/socket.h>
@@ -28,7 +37,7 @@ Index: sendmail-8.14.3/include/libmilter/mfapi.h
  
 Index: sendmail-8.14.3/include/libmilter/milter.h
 --- sendmail-8.14.3/include/libmilter/milter.h.orig	2006-05-23 01:23:55 +0200
-+++ sendmail-8.14.3/include/libmilter/milter.h	2007-02-13 22:37:42 +0100
++++ sendmail-8.14.3/include/libmilter/milter.h	2009-07-05 20:08:58 +0200
 @@ -18,7 +18,7 @@
  # define _LIBMILTER_MILTER_H	1
  
