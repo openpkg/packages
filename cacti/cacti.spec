@@ -55,7 +55,6 @@ PreReq:       apache-php::with_xml = yes
 PreReq:       php
 PreReq:       php::with_mysql = yes
 PreReq:       php::with_mm = yes
-PreReq:       php::with_pcre = yes
 PreReq:       php::with_xml = yes
 AutoReq:      no
 AutoReqProv:  no
