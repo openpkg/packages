@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libmilter        8.14.3
-%define       V_sendmail_pmilter 0.95
+%define       V_sendmail_pmilter 0.97
 %define       V_mail_milter      0.07
 
 #   package information
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20080504
+Release:      20090705
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
 Source0:      ftp://ftp.sendmail.org/pub/sendmail/sendmail.%{V_libmilter}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/sourceforge/pmilter/Sendmail-PMilter-%{V_sendmail_pmilter}.tar.gz
+Source1:      http://www.cpan.org/authors/id/A/AV/AVAR/Sendmail-PMilter-%{V_sendmail_pmilter}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/sourceforge/pmilter/Mail-Milter-%{V_mail_milter}.tar.gz
 Source3:      milter.pc
 Patch0:       milter.patch
@@ -76,7 +76,7 @@ AutoReqProv:  no
     }
     prog milter:Sendmail-PMilter = {
         version   = %{V_sendmail_pmilter}
-        url       = http://sourceforge.net/projects/pmilter/files/
+        url       = http://www.cpan.org/authors/id/A/AV/AVAR/
         regex     = Sendmail-PMilter-(__VER__)\.tar\.gz
     }
     prog milter:Mail-Milter = {

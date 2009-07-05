@@ -1,6 +1,6 @@
-Index: Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm
---- Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm.orig	2004-08-04 19:07:51 +0200
-+++ Sendmail-PMilter-0.95/lib/Sendmail/PMilter/Context.pm	2007-02-13 22:36:55 +0100
+Index: Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm
+--- Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm.orig	2004-08-04 19:07:51 +0200
++++ Sendmail-PMilter-0.97/lib/Sendmail/PMilter/Context.pm	2007-02-13 22:36:55 +0100
 @@ -245,6 +245,12 @@
  					$this->{symbols}{$code}{$name} = $value;
  				}
