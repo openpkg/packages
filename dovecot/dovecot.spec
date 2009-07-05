@@ -81,7 +81,6 @@ BuildPreReq:  openldap
 PreReq:       openldap
 %endif
 %if "%{with_managesieve}" == "yes"
-BuildPreReq:  autoconf, automake, pkgconfig, libtool
 BuildPreReq:  gettext
 PreReq:       gettext
 %endif
