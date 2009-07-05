@@ -22,11 +22,14 @@
 ##
 
 #   package version
-%define       V_major             1.1
-%define       V_minor             16
-%define       V_minor_sieve       6
-%define       V_minor_managesieve 1
-%define       V_managesieve       0.10.3
+%define       V_major             1.2
+%define       V_minor             0
+%define       V_sieve_base        1.2
+%define       V_sieve             0.1.6
+%define       V_managesieve_base  1.2.rc5
+%define       V_managesieve       0.11.5
+%define       V_managesieved_base 1.2
+%define       V_managesieved      0.11.5
 
 #   package information
 Name:         dovecot
@@ -39,32 +42,34 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090602
+Release:      20090705
 
 #   package options
 %option       with_fsl          yes
 %option       with_pam          yes
+%option       with_sieve        yes
+%option       with_managesieve  yes
 %option       with_ldap         no
 %option       with_mysql        no
 %option       with_pgsql        no
 %option       with_sqlite       no
 %option       with_pop3d        no
-%option       with_managesieve  no
-%option       with_sieve        yes
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      http://www.dovecot.org/releases/sieve/dovecot-sieve-%{V_major}.%{V_minor_sieve}.tar.gz
-Source2:      fsl.dovecot
-Source3:      rc.dovecot
+Source1:      http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_sieve_base}-sieve-%{V_sieve}.tar.gz
+Source2:      http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}.tar.gz
+Source3:      fsl.dovecot
+Source4:      rc.dovecot
+Source5:      dovecot.conf
 Patch0:       dovecot.patch
-Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_major}.%{V_minor_managesieve}-managesieve-%{V_managesieve}.diff.gz
+Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_managesieve_base}-managesieve-%{V_managesieve}.diff.gz
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+PreReq:       OpenPKG, openpkg >= 20060823, MTA, x509
 BuildPreReq:  libiconv, openssl
 PreReq:       libiconv, openssl
 %if "%{with_fsl}" == "yes"
@@ -109,17 +114,22 @@ AutoReqProv:  no
     prog dovecot = {
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(1\.1(\.\d+)+)\.tar\.gz
+        regex     = dovecot-(__VER__)\.tar\.gz
     }
     prog dovecot:sieve = {
-        version   = %{V_major}.%{V_minor_sieve}
-        url       = http://www.dovecot.org/download.html
-        regex     = dovecot-sieve-(%{V_major}(\.\d+)+)\.tar\.gz
+        version   = %{V_sieve}
+        url       = http://www.rename-it.nl/dovecot/%{V_major}/
+        regex     = dovecot-%{V_sieve_base}-sieve-(__VER__)\.tar\.gz
+    }
+    prog dovecot:managesieved = {
+        version   = %{V_managesieved}
+        url       = http://www.rename-it.nl/dovecot/%{V_major}/
+        regex     = dovecot-%{V_managesieved_base}-managesieve-(__VER__)\.tar\.gz
     }
     prog dovecot:managesieve = {
         version   = %{V_managesieve}
         url       = http://www.rename-it.nl/dovecot/%{V_major}/
-        regex     = dovecot-%{V_major}\.%{V_minor_managesieve}-managesieve-(__VER__)\.diff\.gz
+        regex     = dovecot-%{V_managesieve_base}-managesieve-(__VER__)\.diff\.gz
     }
 
 %prep
@@ -127,13 +137,15 @@ AutoReqProv:  no
 %if "%{with_sieve}" == "yes"
     %setup -q -T -D -a 1
 %endif
-    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 %if "%{with_managesieve}" == "yes"
-    sleep 1
+    %setup -q -T -D -a 2
     %{l_gzip} -dc <%{PATCH1} | %{l_patch} -p1 -b
-    sleep 1
-    autoreconf -i --force || true
+    %{l_shtool} subst \
+        -e 's;\(CLIENT_LOGIN_IDLE_TIMEOUT_MSECS.*\)(3\*60\*1000);\1(2*60*1000);' \
+        dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}/src/managesieve-login/client.h
+
 %endif
+    %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 
 %build
     cppflags="%{l_cppflags}"
@@ -164,6 +176,7 @@ AutoReqProv:  no
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/dovecot \
         --with-ssldir=%{l_prefix}/etc/dovecot/ssl \
         --datadir=%{l_prefix}/share/dovecot \
@@ -223,14 +236,30 @@ AutoReqProv:  no
 
 %if "%{with_sieve}" == "yes"
     #   build optional Dovecot LDA sieve plugin
-    ( cd dovecot-sieve-%{V_major}.%{V_minor_sieve}
+    ( cd dovecot-%{V_sieve_base}-sieve-%{V_sieve}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
-          --with-dovecot=..
+          --mandir=%{l_prefix}/man \
+          --with-dovecot=`pwd`/..
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
+%if "%{with_managesieve}" == "yes"
+    #   build optional Dovecot LDA managesieve daemon
+    ( cd dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --with-dovecot-sieve=`pwd`/../dovecot-%{V_sieve_base}-sieve-%{V_sieve} \
+          --with-dovecot=`pwd`/..
       %{l_make} %{l_mflags -O}
     ) || exit $?
 %endif
@@ -241,17 +270,16 @@ AutoReqProv:  no
 
 %if "%{with_sieve}" == "yes"
     #   install optional Dovecot LDA sieve plugin
-    ( cd dovecot-sieve-%{V_major}.%{V_minor_sieve}
+    ( cd dovecot-%{V_sieve_base}-sieve-%{V_sieve}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
 %endif
-
-    #   adjust file names of configuration files
-    ( cd $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot
-      for i in dovecot dovecot-ldap dovecot-sql; do
-          mv ${i}{-example,}.conf
-      done
+%if "%{with_managesieve}" == "yes"
+    #   install optional Dovecot LDA managesieve daemon
+    ( cd dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
+%endif
 
     #   create additional dirctories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -272,13 +300,8 @@ AutoReqProv:  no
         %{SOURCE rc.dovecot} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
-    #   install OSSP fsl configuration
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE fsl.dovecot} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
-
     #   strip installation
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/dovecot*example.conf
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/dovecot/{,*}/*.la \
         >/dev/null 2>&1 || true
     strip \
@@ -286,12 +309,26 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/libexec/dovecot/* \
         >/dev/null 2>&1 || true
 
+    #   install default server configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE dovecot.conf} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/dovecot/
+
+    #   install OSSP fsl configuration
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE fsl.dovecot} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/fsl/
+
     #   generate file list
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} \
         '%not %dir %{l_prefix}/etc/fsl' \
         '%config %{l_prefix}/etc/fsl/fsl.dovecot' \
         '%config %attr(0600,%{l_musr},%{l_mgrp}) %{l_prefix}/etc/dovecot/*' \
-        '%config %attr(0640,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/dovecot/dovecot.conf' \
+        '%config %attr(0644,%{l_musr},%{l_rgrp}) %{l_prefix}/etc/dovecot/dovecot.conf' \
         '%dir %attr(0700,%{l_susr},%{l_mgrp}) %{l_prefix}/etc/dovecot/ssl' \
         '%dir %attr(0755,%{l_susr},%{l_mgrp}) %{l_prefix}/var/dovecot' \
         '%dir %attr(0770,%{l_susr},%{l_rgrp}) %{l_prefix}/var/dovecot/log' \
