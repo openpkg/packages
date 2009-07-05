@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090520
+Release:      20090705
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
@@ -54,7 +54,6 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
 PreReq:       apache-php::with_zlib = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       pcre
 PreReq:       pcre::with_utf8 = yes

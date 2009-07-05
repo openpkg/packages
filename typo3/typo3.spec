@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      4.2.8
-Release:      20090704
+Release:      20090705
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/typo3/typo3_src-%{version}.tar.gz
@@ -49,7 +49,6 @@ PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_sendmail = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_freetype = yes

@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20090329
+Release:      20090705
 
 #   list of sources
 Source0:      http://downloads.joomlacode.org/frsrelease/%{V_subdir}/Joomla_%{V_dist}-Stable-Full_Package.zip
@@ -54,7 +54,6 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_zlib = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_session = yes

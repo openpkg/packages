@@ -35,7 +35,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090702
+Release:      20090705
 
 #   package options
 %option       with_mysql   yes
@@ -72,7 +72,6 @@ PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_xslt = yes
 PreReq:       apache-php::with_sendmail = yes

@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090430
+Release:      20090705
 
 #   package options
 %option       with_pgsql   yes
@@ -69,7 +69,6 @@ PreReq:       apache-php::with_mysql = yes
 %if "%{with_pgsql}" == "yes"
 PreReq:       apache-php::with_pgsql = yes
 %endif
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_iconv = yes

@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_pgfouine}
-Release:      20090428
+Release:      20090705
 
 #   list of sources
 Source0:      http://pgfoundry.org/frs/download.php/%{V_pgfouine_dir}/pgfouine-%{V_pgfouine}.tar.gz
@@ -47,7 +47,7 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130
 PreReq:       OpenPKG, openpkg >= 20040130
-PreReq:       php, php::with_gd = yes, php::with_pcre = yes
+PreReq:       php, php::with_gd = yes
 AutoReq:      no
 AutoReqProv:  no
 

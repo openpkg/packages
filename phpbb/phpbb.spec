@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      3.0.5
-Release:      20090608
+Release:      20090705
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/phpbb/phpBB-%{version}.tar.bz2
@@ -48,7 +48,6 @@ PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       apache
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_zlib = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_ftp = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_sqlite = yes

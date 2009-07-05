@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090610
+Release:      20090705
 
 #   list of sources
 Source0:      http://download.wikimedia.org/mediawiki/%{V_major}/mediawiki-%{version}.tar.gz
@@ -55,7 +55,6 @@ PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_xml = yes
-PreReq:       apache-php::with_pcre = yes
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       pcre, pcre::with_utf8 = yes
