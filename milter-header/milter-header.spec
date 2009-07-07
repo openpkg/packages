@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      20090705
-Release:      20090705
+Release:      20090707
 
 #   list of sources
 Source0:      milter-header.pl
@@ -62,7 +62,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: OpenPKG package is upstream source"
         version   = %{version}
-        url       = -
+        url       = http://www.openpkg.org/
         regex     = milter-header
     }
 
