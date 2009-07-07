@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      2.62
-Release:      20080813
+Version:      2.63
+Release:      20090707
 
 #   package options
 %option       with_fsl  yes
@@ -79,7 +79,7 @@ Conflicts:    exim, postfix, sendmail
     }
 
 %prep
-    %setup -q -n ssmtp
+    %setup -q
     %patch -p0
 
 %build
