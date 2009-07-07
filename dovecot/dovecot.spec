@@ -25,11 +25,11 @@
 %define       V_major             1.2
 %define       V_minor             0
 %define       V_sieve_base        1.2
-%define       V_sieve             0.1.6
-%define       V_managesieve_base  1.2.rc5
-%define       V_managesieve       0.11.5
+%define       V_sieve             0.1.7
+%define       V_managesieve_base  1.2.0
+%define       V_managesieve       0.11.6
 %define       V_managesieved_base 1.2
-%define       V_managesieved      0.11.5
+%define       V_managesieved      0.11.6
 
 #   package information
 Name:         dovecot
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090705
+Release:      20090707
 
 #   package options
 %option       with_fsl          yes
@@ -53,7 +53,6 @@ Release:      20090705
 %option       with_mysql        no
 %option       with_pgsql        no
 %option       with_sqlite       no
-%option       with_pop3d        no
 
 #   list of sources
 Source0:      http://www.dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
@@ -139,10 +138,6 @@ AutoReqProv:  no
 %if "%{with_managesieve}" == "yes"
     %setup -q -T -D -a 2
     %{l_gzip} -dc <%{PATCH1} | %{l_patch} -p1 -b
-    %{l_shtool} subst \
-        -e 's;\(CLIENT_LOGIN_IDLE_TIMEOUT_MSECS.*\)(3\*60\*1000);\1(2*60*1000);' \
-        dovecot-%{V_managesieved_base}-managesieve-%{V_managesieved}/src/managesieve-login/client.h
-
 %endif
     %{l_sed} <%{PATCH0} %{l_value -s -a} | %{l_patch} -p0 -b
 
@@ -183,7 +178,6 @@ AutoReqProv:  no
         --with-rundir=%{l_prefix}/var/dovecot/run \
         --with-libiconv-prefix=%{l_prefix} \
         --with-ssl=openssl \
-        --with-deliver \
         --with-docs \
 %if "%{with_ldap}" == "yes"
         --with-ldap \
@@ -219,11 +213,6 @@ AutoReqProv:  no
         --with-pam \
 %else
         --without-pam \
-%endif
-%if "%{with_pop3d}" == "yes"
-        --with-pop3d \
-%else
-        --without-pop3d \
 %endif
         --without-gc \
         --without-gssapi \
@@ -289,13 +278,7 @@ AutoReqProv:  no
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
-%if "%{with_pop3d}" == "yes"
-    cmd='/<\/\{0,1\}with_pop3d>/d'
-%else
-    cmd='/<with_pop3d>/,/<\/with_pop3d>/d'
-%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e "$cmd" \
         %{SOURCE rc.dovecot} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 

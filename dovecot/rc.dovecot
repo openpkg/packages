@@ -15,10 +15,6 @@
     dovecot_deliver_log_numfiles="10"
     dovecot_deliver_log_minsize="1M"
     dovecot_deliver_log_complevel="9"
-<with_pop3d>
-    POP_type="dovecot"
-    POP_logfile="@l_prefix@/var/dovecot/log/dovecot.log"
-</with_pop3d>
 
 %common
     dovecot_pidfile="@l_prefix@/var/dovecot/run/master.pid"
