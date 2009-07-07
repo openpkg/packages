@@ -71,7 +71,7 @@
 %define       V_module_feedapi             6.x-1.6
 %define       V_module_filebrowser         6.x-1.4
 %define       V_module_fileframework       6.x-1.0-alpha5
-%define       V_module_fivestar            6.x-1.17
+%define       V_module_fivestar            6.x-1.18
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.1
 %define       V_module_flashvideo          6.x-1.4
@@ -108,7 +108,7 @@
 %define       V_module_jq_maphilight       6.x-1.0-beta1
 %define       V_module_jump                6.x-1.0
 %define       V_module_lightbox2           6.x-1.9
-%define       V_module_link                6.x-2.5
+%define       V_module_link                6.x-2.6
 %define       V_module_local_menu          6.x-1.5
 %define       V_module_logging_alerts      6.x-1.3
 %define       V_module_login_destination   6.x-2.3
@@ -153,7 +153,7 @@
 %define       V_module_stringoverrides     6.x-1.7
 %define       V_module_subscriptions       6.x-1.0-beta5
 %define       V_module_supernav            6.x-1.0
-%define       V_module_switchtheme         6.x-1.0
+%define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-3.0
 %define       V_module_tabs                6.x-1.0
@@ -195,7 +195,7 @@
 %define       V_module_yuimenu             6.x-1.1
 
 #   package versions (auxilliary libraries)
-%define       V_aux_fckeditor              2.6.4b
+%define       V_aux_fckeditor              2.6.4.1
 %define       V_aux_geshi                  1.1.1
 %define       V_aux_simplepie              1.1.3
 %define       V_aux_tinymce                2_1_3
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090702
+Release:      20090707
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
