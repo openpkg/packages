@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      4.1.2
-Release:      20080101
+Version:      4.2.0
+Release:      20090708
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
@@ -70,9 +70,6 @@ AutoReqProv:  no
        -e 's;cppglue\.cxx;;g' \
        -e '/^CXX = /s;@CXX@;@CC@;g' \
        Makefile.in
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     ( echo 'ac_cv_have_dev_dsp=no'
@@ -98,6 +95,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/beecrypt/c++ >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
