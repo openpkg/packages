@@ -185,7 +185,7 @@
 %define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
-%define       V_module_wysiwyg_filter      6.x-1.2
+%define       V_module_wysiwyg_filter      6.x-1.3
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-1.0-beta6
 %define       V_module_xstandard           6.x-1.1
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090707
+Release:      20090709
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
