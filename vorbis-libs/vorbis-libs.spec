@@ -25,7 +25,7 @@
 %define       V_whole     1.2.2
 %define       V_libao     0.8.8
 %define       V_libogg    1.1.4
-%define       V_libvorbis 1.2.2
+%define       V_libvorbis 1.2.3
 
 #   package information
 Name:         vorbis-libs
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Audio
 License:      LGPL
 Version:      %{V_whole}
-Release:      20090625
+Release:      20090710
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/ao/libao-%{V_libao}.tar.gz
