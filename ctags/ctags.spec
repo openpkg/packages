@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      5.7
-Release:      20080101
+Version:      5.8
+Release:      20090710
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
