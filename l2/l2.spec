@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Libraries
 License:      MIT-style
 Version:      0.9.13
-Release:      20080101
+Release:      20090710
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/lib/l2/l2-%{version}.tar.gz
@@ -86,6 +86,7 @@ AutoReqProv:  no
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags}
 
