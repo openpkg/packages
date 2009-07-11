@@ -37,7 +37,10 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090711
+Release:      20090712
+
+#   package options
+%define       with_ssl  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/rscds/davical_%{V_davical}.tar.gz
@@ -55,6 +58,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
+%if "%{with_ssl}" == "yes"
+PreReq:       apache::with_mod_ssl = yes, x509
+%endif
 PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
 PreReq:       apache-php::with_gettext = yes
@@ -125,7 +131,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/davical/
 
     #   install run-command script
+%if "%{with_ssl}" == "yes"
+    with_ssl="-DSSL"
+%else
+    with_ssl=""
+%endif
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e "s;@with_ssl@;$with_ssl;" \
         %{SOURCE rc.davical} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
@@ -154,15 +166,28 @@ AutoReqProv:  no
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc postgresql start"
           echo "     \$ $RPM_INSTALL_PREFIX/sbin/davical-setup install"
           echo ""
-          echo "2. By default, DAViCal runs its own Apache server on IPv4 address"
-          echo "   127.0.0.1, TCP port 8080. Please change this by editing the"
-          echo "   \"Listen 127.0.0.1:8080\" directive in:"
+          echo "2. By default, DAViCal runs its own SSL/TLS based Apache server"
+          echo "   under 127.0.0.1, TCP port 8443. Please change this by editing"
+          echo "   the \"Listen 127.0.0.1:8443\" directive in:"
           echo "     $RPM_INSTALL_PREFIX/etc/davical/davical-apache.conf"
           echo ""
           echo "3. Now start DAViCal by running the command"
           echo "     \$ $RPM_INSTALL_PREFIX/bin/openpkg rc davical start"
-          echo "   and connect with a CalDAV client to the URL:"
-          echo "     http://127.0.0.1:8080/caldav.php"
+          echo "   and connect with a browser to the URL"
+%if "%{with_ssl}" == "yes"
+          echo "     https://127.0.0.1:8443/"
+%else
+          echo "     https://127.0.0.1:8080/"
+%endif
+          echo "   and create user accounts."
+          echo ""
+          echo "4. Now you are able to subscribe to user \"example\"'s \"home\""
+          echo "   calendar with a CalDAV client through the URL"
+%if "%{with_ssl}" == "yes"
+          echo "     https://127.0.0.1:8443/caldav/example/home"
+%else
+          echo "     http://127.0.0.1:8080/caldav/example/home"
+%endif
         ) | %{l_rpmtool} msg -b -t notice
     fi
     if [ $1 -eq 2 ]; then

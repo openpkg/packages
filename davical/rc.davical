@@ -22,7 +22,7 @@
 %start -u @l_susr@
     rcService davical enable yes || exit 0
     rcService davical active yes && exit 0
-    @l_prefix@/sbin/apache \
+    @l_prefix@/sbin/apache @with_ssl@ \
         -f @l_prefix@/etc/davical/davical-apache.conf
 
 %stop -u @l_susr@
