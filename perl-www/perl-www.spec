@@ -59,13 +59,13 @@
 %define       V_cgi_ajax                              0.707
 %define       V_cgi_pathrequest                       1.19
 %define       V_fcgi                                  0.67
-%define       V_rpc_xml                               0.66
+%define       V_rpc_xml                               0.67
 %define       V_soap_lite                             0.710.08
 %define       V_soap_lite_smartproxy                  0.11
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
 %define       V_www_curl                              4.09
-%define       V_www_mechanize                         1.54
+%define       V_www_mechanize                         1.56
 %define       V_www_mechanize_cached                  1.32
 %define       V_www_mechanize_formfi                  0.10
 %define       V_www_mechanize_shell                   0.48
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090710
+Release:      20090711
 
 #   package options
 %option       with_curl  no
