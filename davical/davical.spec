@@ -57,6 +57,7 @@ PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
+PreReq:       apache-php::with_gettext = yes
 PreReq:       postgresql
 AutoReq:      no
 AutoReqProv:  no
