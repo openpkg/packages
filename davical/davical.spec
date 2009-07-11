@@ -100,12 +100,17 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/davical/log
 
     #   install program components
-    cp -r awl-%{V_awl}/dba awl-%{V_awl}/inc \
+    cp -r \
+        awl-%{V_awl}/dba \
+        awl-%{V_awl}/inc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/awl/
     rm -f davical-%{V_davical}/inc/always.php.in
     %{l_shtool} subst %{l_value -s -a} \
         davical-%{V_davical}/inc/always.php
-    cp -r davical-%{V_davical}/dba davical-%{V_davical}/inc davical-%{V_davical}/htdocs \
+    cp -r \
+        davical-%{V_davical}/dba \
+        davical-%{V_davical}/inc \
+        davical-%{V_davical}/htdocs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/davical/
 
     #   install DAViCal application configuration file
