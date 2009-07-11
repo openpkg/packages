@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.3
-%define       V_opkg 1.3
+%define       V_dist 1.4
+%define       V_opkg 1.4
 
 #   package information
 Name:         ed
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090524
+Release:      20090711
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.gz
