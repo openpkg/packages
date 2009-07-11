@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.10
-Release:      20090223
+Version:      1.11
+Release:      20090711
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/ddrescue/ddrescue-%{version}.tar.gz
