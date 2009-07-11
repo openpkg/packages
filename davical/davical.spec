@@ -86,6 +86,7 @@ AutoReqProv:  no
 %build
 
 %install
+    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -96,6 +97,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/davical/db \
         $RPM_BUILD_ROOT%{l_prefix}/var/davical/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/davical/log
+
+    #   install program components
     cp -r awl-%{V_awl}/dba awl-%{V_awl}/inc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/awl/
     rm -f davical-%{V_davical}/inc/always.php.in
@@ -103,18 +106,28 @@ AutoReqProv:  no
         davical-%{V_davical}/inc/always.php
     cp -r davical-%{V_davical}/dba davical-%{V_davical}/inc davical-%{V_davical}/htdocs \
         $RPM_BUILD_ROOT%{l_prefix}/lib/davical/davical/
+
+    #   install DAViCal application configuration file
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE davical-config.php} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/davical/
+
+    #   install DAViCal Apache configuration file
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE davical-apache.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/davical/
+
+    #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.davical} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   install RDBMS setup script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE davical-setup.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/davical-setup
+
+    #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/davical/*' \
