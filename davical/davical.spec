@@ -100,6 +100,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/davical/log
 
     #   install program components
+    find . -name "*.orig" -print | xargs rm -f
     cp -r \
         awl-%{V_awl}/dba \
         awl-%{V_awl}/inc \
