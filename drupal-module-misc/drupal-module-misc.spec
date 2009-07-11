@@ -1466,13 +1466,13 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/simplefeed || exit $?
       unzip -q -x %{SOURCE302}
-      mv "%{V_aux_simplepie}/simplepie.inc" .
-      rm -rf "%{V_aux_simplepie}"
+      mv simplepie_%{V_aux_simplepie}/simplepie.inc .
+      rm -rf simplepie_%{V_aux_simplepie}
     ) || exit $?
     ( cd sites/all/modules/feedapi || exit $?
       unzip -q -x %{SOURCE302}
-      mv "%{V_aux_simplepie}/simplepie.inc" parser_simplepie/
-      rm -rf "%{V_aux_simplepie}"
+      mv simplepie_%{V_aux_simplepie}/simplepie.inc parser_simplepie/
+      rm -rf simplepie_%{V_aux_simplepie}
     ) || exit $?
     ( cd sites/all/modules/tinytinymce || exit $?
       unzip -q -x %{SOURCE303}
