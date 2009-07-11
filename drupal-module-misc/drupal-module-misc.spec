@@ -197,7 +197,7 @@
 #   package versions (auxilliary libraries)
 %define       V_aux_fckeditor              2.6.4.1
 %define       V_aux_geshi                  1.1.1
-%define       V_aux_simplepie              1.1.3
+%define       V_aux_simplepie              1.2
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              2.0
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090710
+Release:      20090711
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
