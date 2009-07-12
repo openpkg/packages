@@ -1,18 +1,18 @@
-Index: Makefile.in
---- Makefile.in.orig	2009-06-18 23:20:45 +0200
-+++ Makefile.in	2009-06-19 08:25:51 +0200
-@@ -1,7 +1,7 @@
+Index: Makefile.common.in
+--- Makefile.common.in.orig	2009-07-12 12:59:21 +0200
++++ Makefile.common.in	2009-07-12 20:06:40 +0200
+@@ -16,7 +16,7 @@
  CXX = @CXX@
  CXXFLAGS = @CXXFLAGS@ @DJVULIBRE_CFLAGS@ @POPPLER_CFLAGS@ @GRAPHICSMAGICK_CFLAGS@
  LDFLAGS = @LDFLAGS@
 -LDLIBS = @LIBS@ @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@
 +LDLIBS = @DJVULIBRE_LIBS@ @POPPLER_LIBS@ @GRAPHICSMAGICK_LIBS@ @LIBINTL@ @LIBS@ 
  
+ # Utilitiles:
  INSTALL = @INSTALL@
- WINDRES = @WINDRES@
 Index: configure
---- configure.orig	2009-06-18 23:21:05 +0200
-+++ configure	2009-06-19 08:14:23 +0200
+--- configure.orig	2009-07-12 12:59:30 +0200
++++ configure	2009-07-12 20:06:02 +0200
 @@ -2996,7 +2996,7 @@
  $as_echo "buggy" >&6; }
    { { $as_echo "$as_me:$LINENO: error: See $result for details." >&5

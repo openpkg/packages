@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.5.9
-Release:      20090619
+Version:      0.5.10
+Release:      20090712
 
 #   list of sources
 Source0:      http://pdf2djvu.googlecode.com/files/pdf2djvu_%{version}.tar.gz
@@ -73,7 +73,6 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
