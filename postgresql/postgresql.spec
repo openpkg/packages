@@ -22,14 +22,14 @@
 ##
 
 #   package versions
-%define       V_postgresql      8.3.7
-%define       V_postgresql_dist 8.3.7
-%define       V_postgresql_dir  8.3.7
+%define       V_postgresql      8.4.0
+%define       V_postgresql_dist 8.4.0
+%define       V_postgresql_dir  8.4.0
 %define       V_libpqxx         3.0
 %define       V_perl            5.8.8
 %define       V_pgperl          2.0.2
 %define       V_psqlodbc        08.03.0400
-%define       V_pgjdbc          8.3-604
+%define       V_pgjdbc          8.4-701
 %define       V_slony1_major    1.2
 %define       V_slony1_minor    16
 %define       V_pgcluster       1.9.0rc5
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_postgresql}
-Release:      20090509
+Release:      20090712
 
 #   package options
 %option       with_server       yes
@@ -62,7 +62,6 @@ Release:      20090509
 %option       with_pgcluster    no
 %option       with_kerberos     no
 %option       with_mysqlcompat  no
-%option       with_int_datetime no
 %option       with_xml          no
 %option       with_conversion   no
 
@@ -238,10 +237,6 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e '/^all:/{x;s/.*/enable_shared = yes/;G;}' \
         src/backend/utils/mb/conversion_procs/proc.mk
-%else
-    %{l_shtool} subst \
-        -e 's;$(INSTALL_SHLIB);#$(INSTALL_SHLIB);g' \
-        src/backend/utils/mb/conversion_procs/proc.mk
 %endif
     %{l_shtool} subst \
         -e 's;# Shared library stuff;enable_shared = yes;g' \
@@ -281,6 +276,7 @@ AutoReqProv:  no
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/postgresql \
         --includedir=%{l_prefix}/include/postgresql \
         --with-openssl \
@@ -298,14 +294,10 @@ AutoReqProv:  no
         --with-krb5 \
         --with-krb-srvnam=postgresql \
 %endif
-%if "%{with_int_datetime}" == "yes"
-        --enable-integer-datetimes \
-%endif
 %if "%{with_xml}" == "yes"
         --with-libxml \
         --with-libxslt \
 %endif
-        --disable-syslog \
         --disable-shared
 
     #   build package
@@ -431,7 +423,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
     #   strip down installation
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgaccess.1
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/pgtclsh.1
@@ -440,7 +432,7 @@ AutoReqProv:  no
     #   namespace adjustments to installation
     for prog in \
         createdb createlang createuser dropdb droplang clusterdb \
-        dropuser initdb ipcclean vacuumdb reindexdb; do
+        dropuser initdb vacuumdb reindexdb; do
 %if "%{with_compat}" == "yes"
         cmd="ln"
 %else
