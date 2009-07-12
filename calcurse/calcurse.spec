@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      2.5
-Release:      20090125
+Version:      2.6
+Release:      20090712
 
 #   list of sources
 Source0:      http://culot.org/cgi-bin/get.cgi?calcurse-%{version}.tar.gz
