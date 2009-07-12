@@ -646,21 +646,32 @@ AutoReqProv:  no
         v_new_all="%{V_postgresql}"
         v_new_maj=`echo "$v_new_all" | sed -e 's/^\([0-9]*\.[0-9]*\).*/\1/'`
         if [ ".$v_old_maj" != ".$v_new_maj" ]; then
-           if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 -a ".$RPM_POSTGRESQL_MIGRATE" != .ignore ]; then
-                ( echo "You are upgrading from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
-                  echo "which is a major version change. We expect a database incompatibility,"
-                  echo "so we strongly recommend that you backup your existing database"
-                  echo "($RPM_INSTALL_PREFIX/var/postgresql/db/) first by running:"
-                  echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_migrate dump"
-                  echo "If this fails for some reasons, try to dump your data manually:"
-                  echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_dumpall -U postgresql -o | \\ "
-                  echo "      $RPM_INSTALL_PREFIX/lib/openpkg/bzip2 -9 \\ "
-                  echo "      >$RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2"
-                  echo "Alternatively, if you want to force this package to be installed without"
-                  echo "performing a database dump, run the following command before upgrading:"
-                  echo "    \$ RPM_POSTGRESQL_MIGRATE=ignore; export RPM_POSTGRESQL_MIGRATE"
-                ) | %{l_rpmtool} msg -b -t error
-                exit 1
+            ( echo "You are upgrading from PostgreSQL $v_old_all to PostgresSQL $v_new_all,"
+              echo "which is a major version change. We expect a database incompatibility,"
+              echo "so a full database backup and restore is required!"
+            ) | %{l_rpmtool} msg -b -t notice
+            if [ ".$RPM_POSTGRESQL_MIGRATE" != .ignore ]; then
+                if [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 ]; then
+                    ( echo "We are performing a full backup of your existing database"
+                      echo "($RPM_INSTALL_PREFIX/var/postgresql/db/) for you by running:"
+                      echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_migrate dump"
+                      echo "If this fails for some reasons, try to dump your data manually:"
+                      echo "    \$ $RPM_INSTALL_PREFIX/bin/pg_dumpall -U postgresql -o | \\ "
+                      echo "      $RPM_INSTALL_PREFIX/lib/openpkg/bzip2 -9 \\ "
+                      echo "      >$RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2"
+                      echo "Alternatively, if you want to force this package to be installed without"
+                      echo "a previously created database dump, run the following command"
+                      echo "before trying this package upgrade again:"
+                      echo "    \$ RPM_POSTGRESQL_MIGRATE=ignore; export RPM_POSTGRESQL_MIGRATE"
+                    ) | %{l_rpmtool} msg -b -t notice
+                    $RPM_INSTALL_PREFIX/bin/pg_migrate dump
+                    if [ $? -ne 0 ] || [ ! -f $RPM_INSTALL_PREFIX/var/postgresql/db.dump.sql.bz2 ]; then
+                        ( echo "Automatic database dump creation failed!"
+                          echo "PLEASE INVESTIGATE MANUALLY YOURSELF!"
+                        ) | %{l_rpmtool} msg -b -t error
+                        exit 1
+                    fi
+                fi
             fi
         fi
     fi
