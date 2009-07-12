@@ -63,6 +63,7 @@ Release:      20090712
 %option       with_kerberos     no
 %option       with_mysqlcompat  no
 %option       with_xml          no
+%option       with_uuid         no
 %option       with_conversion   no
 
 #   list of sources
@@ -109,6 +110,10 @@ PreReq:       KERBEROS
 %if "%{with_xml}" == "yes"
 BuildPreReq:  libxml, libxslt, zlib
 PreReq:       libxml, libxslt, zlib
+%endif
+%if "%{with_uuid}" == "yes"
+BuildPreReq:  uuid
+PreReq:       uuid
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -238,6 +243,11 @@ AutoReqProv:  no
         -e '/^all:/{x;s/.*/enable_shared = yes/;G;}' \
         src/backend/utils/mb/conversion_procs/proc.mk
 %endif
+%if "%{with_uuid}" == "yes"
+    %{l_shtool} subst \
+        -e '/^SHLIB_LINK/{x;s/.*/enable_shared = yes/;G;}' \
+        contrib/uuid-ossp/Makefile
+%endif
     %{l_shtool} subst \
         -e 's;# Shared library stuff;enable_shared = yes;g' \
         src/pl/plpgsql/src/Makefile
@@ -297,6 +307,9 @@ AutoReqProv:  no
 %if "%{with_xml}" == "yes"
         --with-libxml \
         --with-libxslt \
+%endif
+%if "%{with_uuid}" == "yes"
+        --with-ossp-uuid \
 %endif
         --disable-shared
 
@@ -403,6 +416,14 @@ AutoReqProv:  no
           --with-pgpkglibdir=../src/pl/plpgsql/src \
           --with-pgsharedir=../src/backend/utils/misc
       %{l_make} %{l_mflags -O}
+    ) || exit $?
+%endif
+
+    #   build OSSP uuid based UUID generator functions
+%if "%{with_uuid}" == "yes"
+    ( cd contrib/uuid-ossp
+      %{l_make} %{l_mflags}
+      %{l_make} %{l_mflags} uuid-ossp.so
     ) || exit $?
 %endif
 
@@ -535,6 +556,15 @@ AutoReqProv:  no
         echo "SLON_SYNC_GROUPSIZE=\"6\""
         echo "SLON_SYNC_LOGLEVEL=\"1\""
       ) >$RPM_BUILD_ROOT%{l_prefix}/etc/postgresql/slony1.conf
+    ) || exit $?
+%endif
+
+    #   install OSSP uuid based UUID generator functions
+%if "%{with_uuid}" == "yes"
+    ( cd contrib/uuid-ossp
+      %{l_shtool} install -c -m 644 \
+          uuid-ossp.sql uuid-ossp.so \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     ) || exit $?
 %endif
 
