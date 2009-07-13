@@ -32,11 +32,11 @@ l_rgrp="@l_rgrp@"
 l_pgdata=""
 l_pguser=""
 l_pgpass=""
-if [ ! -r $l_prefix/var/db/postgresql/pg_superuser.conf ]; then
-    echo "$0:ERROR: unable to read file \"$l_prefix/var/db/postgresql/pg_superuser.conf\" (use pg_passwd(1) to create)" 1>&2
+if [ ! -r $l_prefix/var/postgresql/db/pg_superuser.conf ]; then
+    echo "$0:ERROR: unable to read file \"$l_prefix/var/postgresql/db/pg_superuser.conf\" (use pg_passwd(1) to create)" 1>&2
     exit 1
 fi
-eval `. $l_prefix/var/db/postgresql/pg_superuser.conf; \
+eval `. $l_prefix/var/postgresql/db/pg_superuser.conf; \
       echo l_pgdata=\"$superuser_database\"; \
       echo l_pguser=\"$superuser_username\"; \
       echo l_pgpass=\"$superuser_password\"`
