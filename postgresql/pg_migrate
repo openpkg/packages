@@ -63,8 +63,8 @@ case $cmd in
         echo "++ enforcing full-superuser access policy"
         cp -p $l_prefix/var/postgresql/db/pg_hba.conf \
               $l_prefix/var/postgresql/db/pg_hba.conf.orig
-        ( echo "local all trust"
-          echo "host all 127.0.0.1 255.255.255.255 trust"
+        ( echo "local all all trust"
+          echo "host all all 127.0.0.1/32 trust"
         ) >$l_prefix/var/postgresql/db/pg_hba.conf
 
         ( eval `${l_prefix}/bin/openpkg rc postgresql status 2>/dev/null`
@@ -177,8 +177,8 @@ case $cmd in
         echo "++ enforcing full-superuser access policy"
         cp -p $l_prefix/var/postgresql/db/pg_hba.conf \
               $l_prefix/var/postgresql/db/pg_hba.conf.orig
-        ( echo "local all trust"
-          echo "host all 127.0.0.1 255.255.255.255 trust"
+        ( echo "local all all trust"
+          echo "host all all 127.0.0.1/32 trust"
         ) >$l_prefix/var/postgresql/db/pg_hba.conf
 
         if [ ".$epilog" = .start ]; then
