@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libssh2    1.1
-%define       V_libssh     0.2
+%define       V_libssh     0.3.1
 
 #   package information
 Name:         libssh2
@@ -36,20 +36,20 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20090404
+Release:      20090714
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
-Source1:      http://0xbadc0de.be/libssh/libssh-%{V_libssh}.tgz
+Source1:      http://www.libssh.org/files/libssh-%{V_libssh}.tar.gz
 Patch0:       libssh2.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
@@ -69,8 +69,8 @@ AutoReqProv:  no
     }
     prog libssh2:libssh = {
         version   = %{V_libssh}
-        url       = http://0xbadc0de.be/wiki/libssh:libssh
-        regex     = libssh-(__VER__)\.tgz
+        url       = http://www.libssh.org/files/
+        regex     = libssh-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -93,13 +93,16 @@ AutoReqProv:  no
       %{l_make} %{l_mflags -O}
     ) || exit $?
     ( cd libssh-%{V_libssh}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O} %{l_cppflags}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --disable-shared
+      mkdir build
+      cd build
+      cmake \
+          -DCMAKE_C_COMPILER=%{l_cc} \
+          -DCMAKE_CXX_COMPILER=%{l_cxx} \
+          -DCMAKE_INSTALL_PREFIX=%{l_prefix} \
+          -DCMAKE_BUILD_TYPE=Release \
+          -DWITH_STATIC_LIB=ON \
+          -DWITH_LIBZ=OFF \
+          ..
       %{l_make} %{l_mflags}
     ) || exit $?
 
@@ -108,7 +111,7 @@ AutoReqProv:  no
     ( cd libssh2-%{V_libssh2}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
-    ( cd libssh-%{V_libssh}
+    ( cd libssh-%{V_libssh}/build
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
