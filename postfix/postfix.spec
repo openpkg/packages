@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20090713
+Release:      20090715
 
 #   package options
 %option       with_fsl       yes

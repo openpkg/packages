@@ -102,7 +102,7 @@ Index: src/util/sys_defs.h
  #define HAS_DUPLEX_PIPE			/* 4.1 breaks with kqueue(2) */
  #endif
  
-+#if __FreeBSD_version >= 800100
++#if (__FreeBSD_version < 800000 && __FreeBSD_version >= 702104) || (__FreeBSD_version >= 800100)
 +#define HAS_CLOSEFROM
 +#endif
 +
