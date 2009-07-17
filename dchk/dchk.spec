@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      GPL
-Version:      0.5.5
-Release:      20090608
+Version:      0.5.6
+Release:      20090718
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dchk/dchk-%{version}.tar.gz
