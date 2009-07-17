@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      BSD
-Version:      1.1.0.80
-Release:      20090428
+Version:      1.1.0.81
+Release:      20090718
 
 #   list of sources
 Source0:      ftp://ftp.planix.com/pub/local/newsyslog-%{version}.tar.gz
