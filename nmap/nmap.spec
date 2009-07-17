@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      4.76
-Release:      20080912
+Version:      5.00
+Release:      20090717
 
 #   list of sources
-Source0:      http://nmap.org/dist/nmap-%{version}.tgz
+Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog nmap = {
         version   = %{version}
         url       = http://nmap.org/dist/
-        regex     = nmap-(\d+\.\d+)\.tgz
+        regex     = nmap-(\d+\.\d+)\.(?:tgz|tar\.bz2)
     }
 
 %prep
