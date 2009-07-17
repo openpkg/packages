@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      Artistic/GPL
-Version:      0.41
-Release:      20080101
+Version:      0.42
+Release:      20090717
 
 #   list of sources
 Source0:      http://perl.jonallen.info/pub/Main/Pod2Pdf/pod2pdf-%{version}.tar.gz
