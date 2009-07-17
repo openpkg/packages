@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      GPL
-Version:      3.3.5
-Release:      20090616
+Version:      3.4.0
+Release:      20090718
 
 #   list of sources
 Source0:      http://us1.samba.org/samba/ftp/samba-%{version}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    cd source
+    cd source3
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT" \
@@ -86,10 +86,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 644 \
-        source/include/libsmbclient.h \
+        source3/include/libsmbclient.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
-        source/bin/libsmbclient.a \
+        source3/bin/libsmbclient.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
