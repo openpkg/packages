@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.3.5
-Release:      20090616
+Version:      3.4.0
+Release:      20090718
 
 #   package options
 %option       with_pam   no
@@ -99,12 +99,12 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/.winbindd;' \
-        source/nsswitch/winbind_struct_protocol.h
+        source3/nsswitch/winbind_struct_protocol.h
     perl -e '$txt = join("", <STDIN>); $txt =~ s/(\$\(LIBS\))((?:[^\n]*\\\n)*[^\n]*)(\n)/$2 $1$3/sg; print STDOUT $txt;' \
-        <source/Makefile.in >source/Makefile.in.new && mv source/Makefile.in.new source/Makefile.in
+        <source3/Makefile.in >source3/Makefile.in.new && mv source3/Makefile.in.new source3/Makefile.in
 
 %build
-    cd source
+    cd source3
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
     CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
@@ -188,7 +188,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/netlogon \
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/tmp \
         $RPM_BUILD_ROOT%{l_prefix}/var/samba/profiles
-    ( cd source
+    ( cd source3
       %{l_make} %{l_mflags} \
           DESTDIR=$RPM_BUILD_ROOT \
           LIBDIR=%{l_prefix}/lib/samba \
