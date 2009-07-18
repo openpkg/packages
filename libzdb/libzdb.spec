@@ -32,12 +32,12 @@ Class:        EVAL
 Group:        Database
 License:      GPL (with exceptions)
 Version:      2.6
-Release:      20090703
+Release:      20090718
 
 #   package options
+%option       with_sqlite         yes
 %option       with_mysql          no
 %option       with_pgsql          no
-%option       with_sqlite         yes
 
 #   list of sources
 Source0:      http://www.tildeslash.com/libzdb/dist/libzdb-%{version}.tar.gz
@@ -47,6 +47,10 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+%if "%{with_sqlite}" == "yes"
+BuildPreReq:  sqlite
+PreReq:       sqlite
+%endif
 %if "%{with_mysql}" == "yes"
 BuildPreReq:  mysql, zlib
 PreReq:       mysql, zlib
@@ -54,10 +58,6 @@ PreReq:       mysql, zlib
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  openssl, postgresql
 PreReq:       openssl, postgresql
-%endif
-%if "%{with_sqlite}" == "yes"
-BuildPreReq:  sqlite
-PreReq:       sqlite
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -91,8 +91,6 @@ AutoReqProv:  no
     LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
-        --includedir=%{l_prefix}/include/libzdb \
-        --libdir=%{l_prefix}/lib/libzdb \
 %if "%{with_sqlite}" == "yes"
         --with-sqlite=%{l_prefix} \
 %else
