@@ -1,6 +1,15 @@
 Index: configure
 --- configure.orig	2009-07-12 09:19:15 +0200
-+++ configure	2009-07-12 20:08:49 +0200
++++ configure	2009-07-18 19:26:24 +0200
+@@ -2821,7 +2821,7 @@
+ # Check whether --enable-expert-mode was given.
+ if test "${enable_expert_mode+set}" = set; then
+   enableval=$enable_expert_mode;
+-  ac_enable_expert_mode=yes
++  ac_enable_expert_mode=$enableval
+ 
+ else
+ 
 @@ -4502,13 +4502,7 @@
  if $ac_preproc_ok; then
    :
@@ -18,7 +27,7 @@ Index: configure
  ac_ext=c
 Index: gnu.h.in
 --- gnu.h.in.orig	2009-06-18 21:56:25 +0200
-+++ gnu.h.in	2009-07-12 20:08:49 +0200
++++ gnu.h.in	2009-07-18 19:24:37 +0200
 @@ -59,15 +59,6 @@
  @TYPEDEF_UINT32_T@
  @TYPEDEF_UINT64_T@
