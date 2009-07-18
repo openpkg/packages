@@ -91,8 +91,8 @@ Conflicts:    pnet
         mono/arch/arm/dpiops.sh \
         mono/arch/arm/fpaops.sh \
         mono/arch/arm/vfpops.sh \
-        scripts/mono-find-provides \
-        scripts/mono-find-requires \
+        scripts/mono-find-provides.in \
+        scripts/mono-find-requires.in \
         web/mono-build-w32.sh \
         mcs/class/Mono.WebBrowser/build-csproj2k5 \
         mcs/class/Managed.Windows.Forms/build-csproj \
@@ -101,7 +101,6 @@ Conflicts:    pnet
         mcs/class/Mono.Cairo/Samples/png/compile.sh \
         mcs/class/Mono.Cairo/Samples/win32/compile.sh \
         mcs/class/Mono.Cairo/Samples/x11/compile.sh \
-        mcs/class/Mono.Mozilla/build-csproj2k5 \
         mcs/tools/tinderbox/tinderbox.sh
 
     #   configure program
