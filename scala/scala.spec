@@ -36,6 +36,7 @@ Release:      20090719
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tgz
+Source1:      scala.c
 Patch0:       scala.patch
 
 #   build information
@@ -66,6 +67,9 @@ AutoReqProv:  no
 
 %build
     rm -f bin/*.bat
+    cp %{SOURCE scala.c} .
+    %{l_shtool} subst %{l_value -s -a} scala.c
+    %{l_cc} %{l_cflags} %{l_ldflags} -o scala scala.c
 
 %install
     rm -rf $RPM_BUILD_ROOT
@@ -73,13 +77,15 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/scala \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    for prog in `find bin -type f -print | sed -e 's;^bin/;;'`; do
+    for prog in `find bin -type f -print | sed -e 's;^bin/;;' | grep -v '^scala$'`; do
         ( echo "#!/bin/sh"
           echo "PATH=\"%{l_prefix}/bin:\$PATH\"; export PATH"
           echo "exec %{l_prefix}/lib/scala/bin/$prog \${1+\"\$@\"}"
         ) >$RPM_BUILD_ROOT%{l_prefix}/bin/$prog
         chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
     done
+    %{l_shtool} install -c -s -m 755 \
+        scala $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         man/man1/* $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     cp -rp bin lib meta \
