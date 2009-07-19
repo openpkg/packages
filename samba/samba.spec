@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Filesystem
 License:      GPL
 Version:      3.4.0
-Release:      20090718
+Release:      20090719
 
 #   package options
 %option       with_pam   no
@@ -99,7 +99,7 @@ AutoReqProv:  no
     %patch -p0
     %{l_shtool} subst \
         -e '/WINBINDD_SOCKET_DIR/s;/tmp/\.winbindd;%{l_prefix}/var/samba/tmp/.winbindd;' \
-        source3/nsswitch/winbind_struct_protocol.h
+        nsswitch/winbind_struct_protocol.h
     perl -e '$txt = join("", <STDIN>); $txt =~ s/(\$\(LIBS\))((?:[^\n]*\\\n)*[^\n]*)(\n)/$2 $1$3/sg; print STDOUT $txt;' \
         <source3/Makefile.in >source3/Makefile.in.new && mv source3/Makefile.in.new source3/Makefile.in
 
@@ -133,7 +133,7 @@ AutoReqProv:  no
         --libexecdir=%{l_prefix}/libexec/samba \
         --localstatedir=%{l_prefix}/var/samba/run \
         --sysconfdir=%{l_prefix}/etc/samba \
-        --with-libdir=%{l_prefix}/lib/samba \
+        --libdir=%{l_prefix}/lib/samba \
         --with-privatedir=%{l_prefix}/etc/samba \
         --with-configdir=%{l_prefix}/etc/samba \
         --with-lockdir=%{l_prefix}/var/samba/run/locks \
@@ -171,8 +171,10 @@ AutoReqProv:  no
 %else
         --without-ads \
 %endif
-        --with-vfs \
+        --without-wbclient \
         --disable-dnssd \
+        --disable-fam \
+        --disable-avahi \
         --disable-pie \
         --disable-cups \
         $options
