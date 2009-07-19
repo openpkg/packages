@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      2.7.5
-Release:      20090603
+Release:      20090719
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tgz
+Patch0:       scala.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,6 +62,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n scala-%{version}.final
+    %patch -p0
 
 %build
     rm -f bin/*.bat
