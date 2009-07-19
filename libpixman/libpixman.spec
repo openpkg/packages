@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.15.16
-Release:      20090714
+Release:      20090719
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
@@ -46,7 +46,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    pixman is the pixel manipulation library of the Cairo project.
+    Pixman is the pixel manipulation library of the Cairo project.
     It provides pixel region and image compositing APIs.
 
 %track
@@ -66,14 +66,14 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-gtk \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
