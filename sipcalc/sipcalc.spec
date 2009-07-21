@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mapping
 License:      GPL
-Version:      1.1.4
-Release:      20080101
+Version:      1.1.5
+Release:      20090721
 
 #   list of sources
 Source0:      http://www.routemeister.net/projects/sipcalc/files/sipcalc-%{version}.tar.gz
