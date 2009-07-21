@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache
-Version:      0.6.1
-Release:      20090602
+Version:      0.7
+Release:      20090721
 
 #   list of sources
 Source0:      http://dist.codehaus.org/gradle/gradle-%{version}-bin.zip
