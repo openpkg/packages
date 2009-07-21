@@ -34,7 +34,7 @@
 %define       V_module_archive             6.x-1.3
 %define       V_module_atom                6.x-1.1
 %define       V_module_autologout          6.x-2.2
-%define       V_module_avatar_selection    6.x-1.5
+%define       V_module_avatar_selection    6.x-1.6
 %define       V_module_backup_migrate      6.x-1.2
 %define       V_module_biblio              6.x-1.5
 %define       V_module_calendar            6.x-2.1
@@ -181,7 +181,7 @@
 %define       V_module_views               6.x-2.5
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.1
-%define       V_module_votingapi           6.x-2.1
+%define       V_module_votingapi           6.x-2.2
 %define       V_module_weather             6.x-5.5
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090713
+Release:      20090721
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
