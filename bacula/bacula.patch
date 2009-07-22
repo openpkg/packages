@@ -1,6 +1,6 @@
 Index: manpages/Makefile.in
---- manpages/Makefile.in.orig	2007-04-24 17:47:01 +0200
-+++ manpages/Makefile.in	2009-01-13 16:55:33 +0100
+--- manpages/Makefile.in.orig	2009-02-18 12:40:09 +0100
++++ manpages/Makefile.in	2009-07-22 19:56:15 +0200
 @@ -20,23 +20,21 @@
  install:
  	$(MKDIR) $(DESTDIR)/$(mandir)/man8
@@ -30,13 +30,13 @@ Index: manpages/Makefile.in
 +	  do (rm -f $(DESTDIR)$(mandir)/man1/$$I); \
  	done
  
- clean:	dummy
+ clean:
 Index: scripts/bacula.in
---- scripts/bacula.in.orig	2008-07-06 15:06:15 +0200
-+++ scripts/bacula.in	2009-01-13 16:55:33 +0100
-@@ -15,30 +15,36 @@
- #  
- SCRIPTDIR=@scriptdir@
+--- scripts/bacula.in.orig	2008-07-24 17:02:06 +0200
++++ scripts/bacula.in	2009-07-22 19:56:15 +0200
+@@ -20,30 +20,36 @@
+ MALLOC_CHECK_=0
+ export MALLOC_CHECK_
  
 +action=$1
 +debug=$2
@@ -83,8 +83,8 @@ Index: scripts/bacula.in
  
     *)
 Index: scripts/btraceback.in
---- scripts/btraceback.in.orig	2008-10-31 09:32:10 +0100
-+++ scripts/btraceback.in	2009-01-13 22:59:41 +0100
+--- scripts/btraceback.in.orig	2008-10-28 17:34:52 +0100
++++ scripts/btraceback.in	2009-07-22 19:56:15 +0200
 @@ -13,6 +13,9 @@
  WD="@working_dir@"
  if test `uname -s` = SunOS ; then
@@ -96,11 +96,11 @@ Index: scripts/btraceback.in
    cat ${WD}/bacula.$$.traceback \
     | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
 Index: src/dird/bacula-dir.conf.in
---- src/dird/bacula-dir.conf.in.orig	2008-06-19 21:44:34 +0200
-+++ src/dird/bacula-dir.conf.in	2009-01-13 16:55:33 +0100
+--- src/dird/bacula-dir.conf.in.orig	2009-07-15 19:05:40 +0200
++++ src/dird/bacula-dir.conf.in	2009-07-22 19:57:06 +0200
 @@ -29,7 +29,8 @@
    Level = Incremental
-   Client = @hostname@-fd 
+   Client = @basename@-fd 
    FileSet = "Full Set"
 -  Schedule = "WeeklyCycle"
 + #Schedule = "WeeklyCycle"
@@ -108,16 +108,7 @@ Index: src/dird/bacula-dir.conf.in
    Storage = File
    Messages = Standard
    Pool = Default
-@@ -109,7 +110,7 @@
- #    directory to give a reasonable FileSet to backup to
- #    disk storage during initial testing.
- #
--    File = @BUILD_DIR@
-+    File = @scriptdir@
-   }
- 
- #
-@@ -124,6 +125,11 @@
+@@ -126,6 +127,11 @@
    }
  }
  
