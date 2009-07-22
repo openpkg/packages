@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 20090314
-%define       V_subdir  2009-03-14
+%define       V_tarball 20090722
+%define       V_subdir  2009-07-22
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20090314
+Release:      20090722
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
@@ -47,8 +47,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2
-PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2
+BuildPreReq:  x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg
+PreReq:       x264, dirac, speex, vorbis-libs, faac, faad, lame, xvid, theora, libnut, gsm, zlib, bzip2, openjpeg
 AutoReq:      no
 AutoReqProv:  no
 
@@ -90,6 +90,7 @@ AutoReqProv:  no
         --enable-libtheora \
         --enable-libgsm \
         --enable-libnut \
+        --enable-libopenjpeg \
         --enable-bzlib \
         --enable-zlib \
         --disable-protocol=udp \
