@@ -110,7 +110,7 @@
 %define       V_module_lightbox2           6.x-1.9
 %define       V_module_link                6.x-2.6
 %define       V_module_local_menu          6.x-1.6
-%define       V_module_logging_alerts      6.x-1.3
+%define       V_module_logging_alerts      6.x-1.4
 %define       V_module_login_destination   6.x-2.3
 %define       V_module_markitup            6.x-2.x-dev
 %define       V_module_marksmarty          6.x-1.0
