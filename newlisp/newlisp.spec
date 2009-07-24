@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      10.1.0
-Release:      20090622
+Version:      10.1.1
+Release:      20090724
 
 #   list of sources
 Source0:      http://newlisp.nfshost.com/downloads/newlisp-%{version}.tgz
@@ -64,7 +64,20 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    ./build
+    ./configure
+    case "%{l_platform -t}" in
+        amd64-*bsd*    ) makefile="makefile_bsdLP64"   ;;
+        sparc64-*bsd*  ) makefile="makefile_bsdLP64"   ;;
+        *-*bsd*        ) makefile="makefile_bsd"       ;;
+        amd64-linux*   ) makefile="makefile_linuxLP64" ;;
+        sparc64-linux* ) makefile="makefile_linuxLP64" ;;
+        *-linux*       ) makefile="makefile_linux"     ;;
+        amd64-sunos*   ) makefile="makefile_sunosLP64" ;;
+        sparc64-sunos* ) makefile="makefile_sunosLP64" ;;
+        *-sunos*       ) makefile="makefile_sunos"     ;;
+        *              ) makefile="makefile"           ;;
+    esac
+    %{l_make} %{l_mflags} -f $makefile
 
 %install
     rm -rf $RPM_BUILD_ROOT
