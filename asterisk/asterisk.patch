@@ -78,7 +78,7 @@ Index: apps/app_backticks.c
 +
 +#include "asterisk.h"
 +
-+ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.48 $")
++ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.49 $")
 +
 +#include <stdio.h> 
 +#include <asterisk/file.h>
@@ -252,18 +252,6 @@ Index: apps/app_meetme.c
  	}
  
  	ast_mutex_lock(&conf->playlock);
-Index: asterisk-addons-1.6.1.0/Makefile
---- asterisk-addons-1.6.1.0/Makefile.orig	2008-11-06 18:44:05 +0100
-+++ asterisk-addons-1.6.1.0/Makefile	2009-05-04 12:48:53 +0200
-@@ -185,7 +185,7 @@
- 
- install-xmldoc: doc/addons-en_US.xml
- 	@echo "Installing XML documentation"
--	@$(INSTALL) -m 644 doc/addons-*.xml $(ASTDATADIR)/documentation
-+	@$(INSTALL) -m 644 doc/addons-*.xml $(DESTDIR)$(ASTDATADIR)/documentation
- 
- cleantest:
- 
 Index: build_tools/make_defaults_h
 --- build_tools/make_defaults_h.orig	2008-01-24 23:58:10 +0100
 +++ build_tools/make_defaults_h	2009-05-04 12:48:53 +0200
