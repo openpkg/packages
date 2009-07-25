@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 6.5.4
-%define       V_minor 4
+%define       V_minor 5
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20090724
+Release:      20090725
 
 #   package options
 %option       with_perl   no
@@ -53,8 +53,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep, sed
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, libxml, libiconv
-PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, libxml, libiconv
+BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
+PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -127,7 +127,9 @@ AutoReqProv:  no
         --with-png \
         --with-xml \
         --with-lcms \
+        --with-lqr \
         --with-freetype \
+        --without-fftw \
         --without-gvc \
         --without-perl \
 %if "%{with_x11}" == "yes"
