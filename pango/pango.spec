@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_glib_major   2.14
+%define       V_glib_major   2.21
 %define       V_pango_major  1.24
 %define       V_pango_minor  5
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20090721
+Release:      20090725
 
 #   package options
 %option       with_x11  no
