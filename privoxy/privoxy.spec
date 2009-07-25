@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      3.0.12
-Release:      20090327
+Version:      3.0.14
+Release:      20090725
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-stable-src.tar.gz
+Source0:      http://switch.dl.sourceforge.net/ijbswa/privoxy-%{version}-beta-src.tar.gz
 Source1:      rc.privoxy
 Patch0:       privoxy.patch
 
@@ -61,11 +61,11 @@ AutoReqProv:  no
     prog privoxy = {
         version   = %{version}
         url       = http://sourceforge.net/projects/ijbswa/files/
-        regex     = privoxy-(\d+\.\d+(\.\d+)*)-stable-src\.tar\.gz
+        regex     = privoxy-(\d+\.\d+(\.\d+)*)-(?:stable|beta)-src\.tar\.gz
     }
 
 %prep
-    %setup -q -n privoxy-%{version}-stable
+    %setup -q -n privoxy-%{version}-beta
     %patch -p0
 
 %build
