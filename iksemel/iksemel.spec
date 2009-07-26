@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      LGPL
-Version:      1.3
-Release:      20080308
+Version:      1.4
+Release:      20090726
 
 #   list of sources
 Source0:      http://iksemel.googlecode.com/files/iksemel-%{version}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info \
         --without-libgnutls-prefix \
         --disable-shared
     %{l_make} %{l_mflags -O}
@@ -73,6 +74,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/info/iksemel $RPM_BUILD_ROOT%{l_prefix}/info/iksemel.info
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
