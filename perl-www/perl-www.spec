@@ -78,7 +78,7 @@
 %define       V_www_search_alltheweb                  1.5
 %define       V_www_wikipedia                         1.95
 %define       V_http_daemon_ssl                       1.04
-%define       V_http_proxy                            0.23
+%define       V_http_proxy                            0.24
 %define       V_http_request_params                   1.01
 %define       V_http_recorder                         0.05
 %define       V_http_response_encoding                0.05
