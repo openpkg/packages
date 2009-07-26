@@ -32,13 +32,13 @@ Class:        BASE
 Group:        System
 License:      GPL
 Version:      3.0.1
-Release:      20090430
+Release:      20090726
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://www.cfengine.org/downloads/cfengine-%{version}.tar.gz
+Source0:      http://www.cfengine.org/tarballs/cfengine-%{version}.tar.gz
 Source1:      rc.cfengine
 Source2:      fsl.cfengine
 
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog cfengine = {
         version   = %{version}
-        url       = http://www.cfengine.org/downloads/
+        url       = http://www.cfengine.org/pages/downloads
         regex     = \bcfengine-(\d+.\d+\.\d+(p\d+)?)\.tar\.gz
     }
 
