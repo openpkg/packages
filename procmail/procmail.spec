@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      3.22
-Release:      20080101
+Release:      20090727
 
 #   package options
 %option       with_fsl  yes
@@ -88,6 +88,9 @@ AutoReqProv:  no
         -e 's;\(#define.*ETCRC[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/procmailrc\2;' \
         -e 's;\(#define.*ETCRCS[^"]"\)[^"]*\(".*\);\1%{l_prefix}/etc/procmail/\2;' \
         config.h
+    %{l_shtool} subst \
+        -e 's;getline;procmail_getline;g' \
+        src/formisc.h src/formisc.c src/formail.c src/fields.c
 %if "%{with_fsl}" == "yes"
     %{l_shtool} subst \
         -e 's;openlog(ident,logopt,facility);openlog(ident,logopt,LOG_USER);' \
