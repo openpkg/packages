@@ -37,7 +37,7 @@
 %define       V_net_telnet            3.03
 %define       V_net_telnet_cisco      1.10
 %define       V_plrpc                 0.2020
-%define       V_net_imap_simple       1.1905
+%define       V_net_imap_simple       1.1907
 %define       V_net_bgp               0.13
 %define       V_net_pcap              0.16
 %define       V_net_radius            1.56
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090726
+Release:      20090727
 
 #   package options
 %option       with_pcap   no
