@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.7.0
-Release:      20090625
+Version:      2.7.1
+Release:      20090728
 
 #   package options
 %option       with_x11  no
