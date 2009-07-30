@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major 0.52.10
-%define       V_minor 3
-%define       V_tag   fc11
+%define       V_minor 4
+%define       V_tag   fc12
 
 #   package information
 Name:         newt
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Terminal
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090301
+Release:      20090730
 
 #   list of sources
 Source0:      ftp://download.fedora.redhat.com/pub/fedora/linux/development/source/SRPMS/newt-%{V_major}-%{V_minor}.%{V_tag}.src.rpm
