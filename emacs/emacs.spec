@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emacs  22.3
-%define       V_subdir 22.3
+%define       V_emacs  23.1
+%define       V_subdir 23.1
 %define       V_leim   21.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_emacs}
-Release:      20080906
+Release:      20090730
 
 #   package options
 %option       with_x11       no
@@ -58,7 +58,6 @@ Release:      20080906
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
-Patch0:       emacs.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -119,7 +118,6 @@ AutoReqProv:  no
 %if "%{with_leim}" == "yes"
     %setup -q -n emacs-%{V_subdir} -T -D -b 1
 %endif
-    %patch -p0
     case "%{l_platform -p}" in
         ix86-fedora[4-7] ) %{l_shtool} subst -e 's;/\* \(#define CANNOT_DUMP\) \*/;\1 1;' src/m/intel386.h ;;
     esac
