@@ -23,7 +23,7 @@
 
 #   packaqge version
 %define       V_groovy 1.6.4
-%define       V_gant   1.6.1
+%define       V_gant   1.7.0
 
 #   package information
 Name:         groovy
