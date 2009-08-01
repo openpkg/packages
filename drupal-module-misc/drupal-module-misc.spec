@@ -54,7 +54,7 @@
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_daily               6.x-1.1
 %define       V_module_date                6.x-2.3
-%define       V_module_dashplayer          6.x-1.6
+%define       V_module_dashplayer          6.x-1.7
 %define       V_module_devel               6.x-1.16
 %define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.0
@@ -201,7 +201,7 @@
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
 %define       V_aux_shadowbox              2.0
-%define       V_aux_dashplayer             133
+%define       V_aux_dashplayer             134
 
 #   package information
 Name:         drupal-module-misc
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090730
+Release:      20090801
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
