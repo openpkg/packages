@@ -34,8 +34,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.99.6
-Release:      20090728
+Version:      1.99.7
+Release:      20090803
 
 #   list of sources
 Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
