@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20080521
+Release:      20090805
 
 #   package options
 %option       with_binutils  yes
@@ -216,7 +216,7 @@ AutoReqProv:  no
     l_boot_cflags="$l_boot_cflags -O0"
     l_libcxxflags="$l_libcxxflags -O0"
 %endif
-    maketarget="bootstrap-lean"
+    maketarget="bootstrap2-lean"
 %if "%{with_profile}" == "yes"
     #   GCC >= 3.4 supports a "profiledbootstrap" target to build an
     #   optimized version of itself through profiling. Because this
@@ -234,6 +234,7 @@ AutoReqProv:  no
     esac
 
     #   build the package
+    MAKE="%{l_make} %{l_mflags}" \
     %{l_make} %{l_mflags} \
         MAKE="%{l_make} %{l_mflags}" \
         BOOT_CFLAGS="${l_boot_cflags}" \
