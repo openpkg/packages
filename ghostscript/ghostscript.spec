@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       8.64
-%define       V_comp       864
+%define       V_real       8.70
+%define       V_comp       870
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       6b
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20090718
+Release:      20090805
 
 #   package options
 %option       with_x11     yes
