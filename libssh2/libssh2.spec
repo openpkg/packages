@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libssh2    1.1
-%define       V_libssh     0.3.1
+%define       V_libssh     0.3.2
 
 #   package information
 Name:         libssh2
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20090714
+Release:      20090805
 
 #   package options
 %option       with_perl  no
@@ -113,6 +113,7 @@ AutoReqProv:  no
     ) || exit $?
     ( cd libssh-%{V_libssh}/build
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libssh.so* >/dev/null 2>&1 || true
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
