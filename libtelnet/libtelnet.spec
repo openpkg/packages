@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Public Domain
-Version:      0.9
-Release:      20090324
+Version:      0.10
+Release:      20090806
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/elanthis/libtelnet/libtelnet-%{version}.tar.gz
@@ -66,24 +66,19 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags} -DHAVE_ZLIB -DENABLE_COLOR" \
-        LDFLAGS="%{l_ldflags}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags} -DHAVE_ZLIB -DENABLE_COLOR" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lz" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat3
-    %{l_shtool} install -c -m 644 \
-        libtelnet.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libtelnet.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        README $RPM_BUILD_ROOT%{l_prefix}/man/cat3/libtelnet.3
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
