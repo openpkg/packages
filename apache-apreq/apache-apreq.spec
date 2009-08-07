@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASF
-Version:      2.08
-Release:      20081027
+Version:      2.12
+Release:      20090807
 
 #   package options
 %option       with_perl  no
@@ -78,6 +78,9 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lapr" \
     ./configure \
         --prefix="%{l_prefix}" \
 %if "%{with_perl}" == "yes"
