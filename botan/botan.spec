@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20090724
+Release:      20090807
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
@@ -68,7 +68,7 @@ AutoReqProv:  no
 %build
     perl -p -i.bak -e \
         's;(0x[\da-fA-F]{16});\1ULL;g' \
-        src/*.cpp
+        src/*/*.cpp
     rm -f src/*.bak
     %{l_shtool} subst \
         -e 's;-mcpu=;-mtune=;g' \
