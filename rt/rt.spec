@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      GPL
 Version:      %{V_rt}
-Release:      20090611
+Release:      20090807
 
 #   package options
 %option       with_db_sqlite       no

@@ -1,66 +1,16 @@
-Index: html/Ticket/Elements/ShowMessageStanza
---- html/Ticket/Elements/ShowMessageStanza.orig	2007-04-24 19:21:42 +0200
-+++ html/Ticket/Elements/ShowMessageStanza	2007-07-06 09:24:49 +0200
-@@ -48,12 +48,40 @@
- % if (ref($Message)) {
- <div class="message-stanza-depth-<% $Depth %>">
- <%perl>
--foreach my $stanza (@$Message) {
--    if ( ref $stanza eq "ARRAY" ) {
--        $m->comp( 'ShowMessageStanza',
--                  Depth   => $Depth + 1,
--                  Transaction => $Transaction,
--                  Message => $stanza );
-+    my $msg='';
-+    my $wrapfunc = sub {
-+        my $max = 0;
-+        foreach ( split ( /\n/, $_[0] ) ) {
-+            $max = length if length > $max;
-+        }
-+        if ( $max > 76 ) {
-+            require Text::Wrapper;
-+            my $wrapper = new Text::Wrapper(
-+                columns    => 70,
-+                body_start => ( $max > 70 * 3 ? '   ' : '' ),
-+                par_start  => '');
-+            $_[0] = $wrapper->wrap($_[0]);
-+        }
-+        RT::Interface::Web::EscapeUTF8(\$_[0]);
-+        $m->comp('/Elements/Callback', content => \$_[0], %ARGS);
-+    };
-+    foreach my $stanza (@$Message) {
-+        if ( ref $stanza eq "ARRAY" ) {
-+            if ($msg ne '') {
-+                $wrapfunc->($msg);
-+</%perl>
-+<font color="<%$colors[$Depth]%>"><pre><%$msg |n%></pre></font>
-+<%perl>
-+                $msg = '';
-+            }
-+            $m->comp( 'ShowMessageStanza',
-+                      Depth   => $Depth + 1,
-+                      Transaction => $Transaction,
-+                      Message => $stanza );
-+        }
-+        elsif ( ref $stanza eq "HASH" ) {
-+            $msg .= "$stanza->{raw}\n";
-+        }
-     }
-     elsif ( ref $stanza eq "HASH" ) {
-         my $content = $stanza->{raw};
 Index: lib/RT/Attachment_Overlay.pm
---- lib/RT/Attachment_Overlay.pm.orig	2007-04-24 19:21:42 +0200
-+++ lib/RT/Attachment_Overlay.pm	2007-07-06 09:24:49 +0200
-@@ -297,10 +297,12 @@
-     eval {return( Encode::decode_utf8($content))} || return ($content);
-   }
-   
-+  if (!$enc) {
-   eval { Encode::from_to($content, 'utf8' => $enc) } if $enc;
-   if ($@) {
- 	$RT::Logger->error("Could not convert attachment from assumed utf8 to '$enc' :".$@);
-   }
-+  }
-   return $content;
+--- lib/RT/Attachment_Overlay.pm.orig	2009-06-10 20:40:33 +0200
++++ lib/RT/Attachment_Overlay.pm	2009-08-07 16:57:05 +0200
+@@ -313,10 +313,12 @@
+         eval { return( Encode::decode_utf8($content)) } || return ($content);
+     }
+ 
++    if (!$enc) {
+     eval { Encode::from_to($content, 'utf8' => $enc) } if $enc;
+     if ($@) {
+         $RT::Logger->error("Could not convert attachment from assumed utf8 to '$enc' :".$@);
+     }
++    }
+     return $content;
  }
  
