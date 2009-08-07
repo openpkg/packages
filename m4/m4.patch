@@ -1,0 +1,12 @@
+Index: lib/fseeko.c
+--- lib/fseeko.c.orig	2009-03-01 16:29:12 +0100
++++ lib/fseeko.c	2009-08-07 15:59:36 +0200
+@@ -79,7 +79,7 @@
+       && ((fp->__modeflags & (__FLAG_READONLY | __FLAG_READING)) == 0
+ 	  || fp->__bufpos == fp->__bufread))
+ #elif defined __QNX__               /* QNX */
+-  if ((fp->_Mode & _MWRITE ? fp->_Next == fp->_Buf : fp->_Next == fp->_Rend)
++  if ((fp->_Mode & 0x2000 /* _MWRITE */ ? fp->_Next == fp->_Buf : fp->_Next == fp->_Rend)
+       && fp->_Rback == fp->_Back + sizeof (fp->_Back)
+       && fp->_Rsave == NULL)
+ #elif defined __MINT__              /* Atari FreeMiNT */
