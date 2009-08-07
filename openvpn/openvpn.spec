@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.0.9
-%define       V_opkg 2.0.9
+%define       V_dist 2.1_rc19
+%define       V_opkg 2.1rc19
 
 #   package information
 Name:         openvpn
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090701
+Release:      20090807
 
 #   package options
 %option       with_fsl  yes
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20060823, perl
 BuildPreReq:  openssl, lzo >= 1.08
 PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"
-BuildPreReq:  fsl
-PreReq:       fsl
+BuildPreReq:  fsl >= 1.3.0
+PreReq:       fsl >= 1.3.0
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -71,7 +71,7 @@ AutoReqProv:  no
     prog openvpn = {
         version   = %{V_dist}
         url       = http://openvpn.net/index.php/open-source/downloads.html
-        regex     = openvpn-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = openvpn-(2\.[12](?:\.\d+|_rc\d+))\.tar\.gz
     }
 
 %prep
@@ -87,6 +87,7 @@ AutoReqProv:  no
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-ssl-headers=%{l_prefix}/include/openssl \
         --with-ssl-lib=%{l_prefix}/lib \
         --with-lzo-headers=%{l_prefix}/include/lzo \
@@ -102,15 +103,12 @@ AutoReqProv:  no
 
     #   strip down installation files
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
 
     #   install additional files
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' \
         sample-scripts/verify-cn $RPM_BUILD_ROOT%{l_prefix}/sbin/openvpn-verify-cn
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat8
-    %{l_shtool} install -c -m 644 \
-        management/management-notes.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat8/openvpn-management.8
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
