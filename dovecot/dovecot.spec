@@ -23,13 +23,13 @@
 
 #   package version
 %define       V_major             1.2
-%define       V_minor             2
+%define       V_minor             3
 %define       V_sieve_base        1.2
-%define       V_sieve             0.1.10
+%define       V_sieve             0.1.11
 %define       V_managesieve_base  1.2.2
 %define       V_managesieve       0.11.7
 %define       V_managesieved_base 1.2
-%define       V_managesieved      0.11.7
+%define       V_managesieved      0.11.8
 
 #   package information
 Name:         dovecot
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090804
+Release:      20090808
 
 #   package options
 %option       with_fsl          yes
