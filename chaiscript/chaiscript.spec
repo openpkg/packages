@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.1
-Release:      20090728
+Version:      1.2
+Release:      20090809
 
 #   list of sources
 Source0:      http://chaiscript.googlecode.com/files/chaiscript-%{version}-src.tar.bz2
