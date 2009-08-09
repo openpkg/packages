@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      0.6.14
-Release:      20090808
+Release:      20090809
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog dvdauthor = {
         version   = %{version}
-        url       = ftp://ftp.dvdauthor.org/pub/dvdauthor/
+        url       = http://sourceforge.net/projects/dvdauthor/files/
         regex     = dvdauthor-(__VER__)\.tar\.gz
     }
 
