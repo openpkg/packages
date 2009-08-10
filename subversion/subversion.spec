@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20090809
+Release:      20090810
 
 #   package options
 %option       with_fsl      yes
@@ -168,7 +168,7 @@ Provides:     subversion = %{version}-%{release}
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags libxml2 .}" \
+    CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes"
     LDFLAGS="%{l_ldflags} `pkg-config db sasl --libs-only-L` %{l_fsl_ldflags}" \
     LIBS="`pkg-config db sasl --libs-only-l` -lz %{l_fsl_libs}" \
@@ -182,6 +182,7 @@ Provides:     subversion = %{version}-%{release}
         --mandir=%{l_prefix}/man \
         --with-berkeley-db="db.h:%{l_prefix}/include:%{l_prefix}/lib:db" \
         --with-dbm=db45 \
+        --with-sqlite="`pwd`/sqlite-amalgamation/sqlite3.c" \
         --with-ssl=openssl \
         --with-zlib=%{l_prefix} \
         --without-libxml2 \
