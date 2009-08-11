@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libssh2    1.1
+%define       V_libssh2    1.2
 %define       V_libssh     0.3.2
 
 #   package information
@@ -36,13 +36,13 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20090805
+Release:      20090811
 
 #   package options
 %option       with_perl  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/libssh2/libssh2-%{V_libssh2}.tar.gz
+Source0:      http://www.libssh2.org/download/libssh2-%{V_libssh2}.tar.gz
 Source1:      http://www.libssh.org/files/libssh-%{V_libssh}.tar.gz
 Patch0:       libssh2.patch
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog libssh2 = {
         version   = %{V_libssh2}
-        url       = http://sourceforge.net/projects/libssh2/files/
+        url       = http://www.libssh2.org/
         regex     = libssh2-(__VER__)\.tar\.gz
     }
     prog libssh2:libssh = {
