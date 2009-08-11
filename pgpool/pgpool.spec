@@ -22,8 +22,9 @@
 ##
 
 #   package versions
-%define       V_pgpool       3.4.1
-%define       V_pgpool_dir   1446
+%define       V_openpkg      2.2.3
+%define       V_pgpool       2.2.3
+%define       V_pgpool_dir   2329
 
 #   package information
 Name:         pgpool
@@ -35,20 +36,21 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      GPL
-Version:      %{V_pgpool}
-Release:      20080101
+Version:      %{V_openpkg}
+Release:      20090811
 
 #   list of sources
-Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-%{V_pgpool}.tar.gz
+Source0:      http://pgfoundry.org/frs/download.php/%{V_pgpool_dir}/pgpool-II-%{V_pgpool}.tar.gz
 Source1:      rc.pgpool
+Patch0:       pgpool.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  getopt
-PreReq:       getopt
+BuildPreReq:  postgresql, openssl, getopt
+PreReq:       postgresql, openssl, getopt
 AutoReq:      no
 AutoReqProv:  no
 
@@ -66,12 +68,13 @@ AutoReqProv:  no
     prog pgpool = {
         version   = %{V_pgpool_dir}-%{V_pgpool}
         url       = http://pgfoundry.org/frs/?group_id=1000055
-        regex     = /(\d+/pgpool-__VER__)\.tar\.gz
-        transform = "s/^(\\d+)\/pgpool-(\d+(\.\d+)+)/$1-$2/; $_"
+        regex     = /(\d+/pgpool-II-__VER__)\.tar\.gz
+        transform = "s/^(\\d+)\/pgpool-II-(\d+(\.\d+)+)/$1-$2/; $_"
     }
 
 %prep
-    %setup -q -n pgpool-%{V_pgpool}
+    %setup -q -n pgpool-II-%{V_pgpool}
+    %patch -p0
 
 %build
     #   configure program
@@ -79,46 +82,45 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lgetopt" \
+    LIBS="-lgetopt -lssl -lcrypto -lcrypt" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/pgpool \
-        --with-pgsrc=/dummy
+        --with-pgsrc=/dummy \
+        --disable-shared
 
     #   build program
     %{l_make} %{l_mflags -O}
 
 %install
-    #   create installation hierarchy
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool \
-        $RPM_BUILD_ROOT%{l_prefix}/var/pgpool \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/cat8
 
     #   install program
-    %{l_shtool} install -c -s -m 755 \
-        pgpool $RPM_BUILD_ROOT%{l_prefix}/sbin/
-
-    #   install documentation
-    %{l_shtool} install -c -m 644 \
-        pgpool.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    %{l_shtool} install -c -m 644 \
-        README $RPM_BUILD_ROOT%{l_prefix}/man/cat8/pgpool_readme.8
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   install default configuration
-    %{l_shtool} install -c -m 644 \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pcp.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pcp.conf
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pgpool.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pgpool.conf
+    mv  $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pool_hba.conf.sample \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pool_hba.conf
+    %{l_shtool} subst \
         -e 's;\(logdir = .\).*\(.\)$;\1%{l_prefix}/var/pgpool\2;' \
         -e 's;\(socket_dir = .\).*\(.\)$;\1%{l_prefix}/var/pgpool\2;' \
         -e 's;\(backend_socket_dir = .\).*\(.\)$;\1%{l_prefix}/var/postgresql/run\2;' \
-        pgpool.conf.sample $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pgpool.conf
+        $RPM_BUILD_ROOT%{l_prefix}/etc/pgpool/pgpool.conf
 
     #   install run-command script
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.pgpool} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
+    #   create run-time directory
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/pgpool
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
