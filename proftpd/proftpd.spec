@@ -33,7 +33,7 @@
 %define       V_mod_gss         1.3.2
 %define       V_mod_sftp        0.9.6
 %define       V_mod_sftp_sql    0.1
-%define       V_mod_md5         0.3.3
+%define       V_mod_md5         0.3.4
 
 #   package information
 Name:         proftpd
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        FTP
 License:      GPL
 Version:      %{V_proftpd}
-Release:      20090701
+Release:      20090811
 
 #   package options
 %option       with_ifsession  no
