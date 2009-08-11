@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      LGPL
-Version:      0.25
-Release:      20090608
+Version:      0.26
+Release:      20090811
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgstmad/cgstmad-%{version}.tar.gz
