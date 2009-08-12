@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.15.18
-Release:      20090722
+Version:      0.15.20
+Release:      20090812
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
+Patch0:       libpixman.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,6 +59,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n pixman-%{version}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \

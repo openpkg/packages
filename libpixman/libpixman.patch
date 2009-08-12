@@ -1,0 +1,23 @@
+Index: Makefile.in
+--- Makefile.in.orig	2009-08-11 19:54:00 +0200
++++ Makefile.in	2009-08-12 12:26:47 +0200
+@@ -209,7 +209,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = pixman test
++SUBDIRS = pixman
+ pkgconfigdir = $(libdir)/pkgconfig
+ pkgconfig_DATA = pixman-1.pc
+ GPGKEY = 6FF7C1A8
+Index: test/blitters-test.c
+--- test/blitters-test.c.orig	2009-08-11 08:04:40 +0200
++++ test/blitters-test.c	2009-08-12 12:25:15 +0200
+@@ -24,7 +24,6 @@
+ #include <assert.h>
+ #include <stdlib.h>
+ #include <stdio.h>
+-#include <malloc.h>
+ #include "pixman.h"
+ 
+ /* A primitive pseudorandom number generator, taken from POSIX.1-2001 example */
