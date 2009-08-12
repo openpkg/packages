@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20090811
+Release:      20090812
 
 #   package options
 %option       with_debug           no
