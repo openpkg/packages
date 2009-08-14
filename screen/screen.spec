@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.3
-Release:      20080101
+Release:      20090814
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
@@ -78,7 +78,8 @@ AutoReqProv:  no
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags ncurses}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags ncurses}" \
+    LIBS="-lncurses" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-sys-screenrc=%{l_prefix}/etc/screen/screenrc \
