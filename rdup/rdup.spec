@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.0.0
-Release:      20090531
+Version:      1.0.2
+Release:      20090815
 
 #   list of sources
 Source0:      http://www.miek.nl/projects/rdup/rdup-%{version}.tar.bz2
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, make
 PreReq:       OpenPKG, openpkg >= 20060823
-BuildPreReq:  glib2, pcre, libarchive
-PreReq:       glib2, pcre, libarchive
+BuildPreReq:  glib2, pcre, libarchive, nettle
+PreReq:       glib2, pcre, libarchive, nettle
 AutoReq:      no
 AutoReqProv:  no
 
