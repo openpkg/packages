@@ -78,7 +78,7 @@ Index: apps/app_backticks.c
 +
 +#include "asterisk.h"
 +
-+ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.50 $")
++ASTERISK_FILE_VERSION(__FILE__, "$Revision: 1.51 $")
 +
 +#include <stdio.h> 
 +#include <asterisk/file.h>
@@ -288,9 +288,9 @@ Index: cdr/cdr_sqlite3_custom.c
  	res = sqlite3_open(filename, &db);
  	if (res != SQLITE_OK) {
  		ast_log(LOG_ERROR, "Could not open database %s.\n", filename);
-Index: chan_capi-1.1.3/Makefile
---- chan_capi-1.1.3/Makefile.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.3/Makefile	2009-08-05 20:40:23 +0200
+Index: chan_capi-1.1.4/Makefile
+--- chan_capi-1.1.4/Makefile.orig	2009-07-23 16:11:08 +0200
++++ chan_capi-1.1.4/Makefile	2009-08-05 20:40:23 +0200
 @@ -90,6 +90,9 @@
  CFLAGS+=-O6
  CFLAGS+=$(shell if $(CC) -march=$(PROC) -S -o /dev/null -xc /dev/null >/dev/null 2>&1; then echo "-march=$(PROC)"; fi)
@@ -301,9 +301,9 @@ Index: chan_capi-1.1.3/Makefile
  
  LIBS=-ldl -lpthread -lm
  CC=gcc
-Index: chan_capi-1.1.3/chan_capi20.h
---- chan_capi-1.1.3/chan_capi20.h.orig	2005-09-20 20:33:40 +0200
-+++ chan_capi-1.1.3/chan_capi20.h	2009-08-05 20:40:23 +0200
+Index: chan_capi-1.1.4/chan_capi20.h
+--- chan_capi-1.1.4/chan_capi20.h.orig	2005-09-20 20:33:40 +0200
++++ chan_capi-1.1.4/chan_capi20.h	2009-08-05 20:40:23 +0200
 @@ -8,6 +8,8 @@
  
  #undef CAPI_OS_HINT
@@ -322,9 +322,9 @@ Index: chan_capi-1.1.3/chan_capi20.h
  #ifndef HEADER_CID
  #define HEADER_CID(x) ((x)->adr.adrNCCI)
  #endif
-Index: chan_capi-1.1.3/chan_capi_utils.c
---- chan_capi-1.1.3/chan_capi_utils.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.3/chan_capi_utils.c	2009-08-05 20:41:26 +0200
+Index: chan_capi-1.1.4/chan_capi_utils.c
+--- chan_capi-1.1.4/chan_capi_utils.c.orig	2009-07-23 16:11:08 +0200
++++ chan_capi-1.1.4/chan_capi_utils.c	2009-08-05 20:41:26 +0200
 @@ -1087,6 +1087,9 @@
  {
  	MESSAGE_EXCHANGE_ERROR error;
@@ -335,9 +335,9 @@ Index: chan_capi-1.1.3/chan_capi_utils.c
  	unsigned char manbuf[CAPI_MANUFACTURER_LEN];
  	_cmsg CMSG;
  
-Index: chan_capi-1.1.3/libcapi20/capi20.c
---- chan_capi-1.1.3/libcapi20/capi20.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.3/libcapi20/capi20.c	2009-08-05 20:40:23 +0200
+Index: chan_capi-1.1.4/libcapi20/capi20.c
+--- chan_capi-1.1.4/libcapi20/capi20.c.orig	2009-07-23 16:11:08 +0200
++++ chan_capi-1.1.4/libcapi20/capi20.c	2009-08-05 20:40:23 +0200
 @@ -19,8 +19,10 @@
  #include <stdio.h>
  #include <ctype.h>
@@ -647,9 +647,9 @@ Index: chan_capi-1.1.3/libcapi20/capi20.c
  }
  /*
   * functions added to the CAPI2.0 spec
-Index: chan_capi-1.1.3/libcapi20/convert.c
---- chan_capi-1.1.3/libcapi20/convert.c.orig	2009-07-23 16:11:08 +0200
-+++ chan_capi-1.1.3/libcapi20/convert.c	2009-08-05 20:40:23 +0200
+Index: chan_capi-1.1.4/libcapi20/convert.c
+--- chan_capi-1.1.4/libcapi20/convert.c.orig	2009-07-23 16:11:08 +0200
++++ chan_capi-1.1.4/libcapi20/convert.c	2009-08-05 20:40:23 +0200
 @@ -11,7 +11,14 @@
  #include <stddef.h>
  #include <time.h>
