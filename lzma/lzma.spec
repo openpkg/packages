@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg      9.04
-%define       V_sdk       904
+%define       V_opkg      9.06
+%define       V_sdk       906
 
 #   package information
 Name:         lzma
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20090727
+Release:      20090817
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sevenzip/7z%{V_sdk}.tar.bz2
-Patch0:       lzma.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -70,7 +69,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -c
-    %patch -p0
 
 %build
     ( cd CPP/7zip/Compress/LZMA_Alone
