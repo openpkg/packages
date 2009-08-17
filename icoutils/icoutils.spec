@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.27.0
-Release:      20090701
+Version:      0.28.0
+Release:      20090817
 
 #   list of sources
 Source0:      http://savannah.nongnu.org/download/icoutils/icoutils-%{version}.tar.gz
