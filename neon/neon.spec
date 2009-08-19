@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      LGPL
-Version:      0.28.5
-Release:      20090704
+Version:      0.28.6
+Release:      20090819
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
@@ -46,7 +46,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    neon is an HTTP and WebDAV client library with a C interface.
+    NEON is an HTTP and WebDAV client library with a C interface.
     It supports persistent connections, RFC2617 basic and digest
     authentication, proxy support, SSL/TLS support, XML parsing, WebDAV
     resource manipulation, WebDAV metadata support, etc.
