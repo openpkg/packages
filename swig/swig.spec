@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      1.3.39
-Release:      20090614
+Version:      1.3.40
+Release:      20090819
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/swig/swig-%{version}.tar.gz
