@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.5
-%define       V_minor 4
+%define       V_minor 5
 
 #   package information
 Name:         apacheds
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        LDAP
 License:      Apache
 Version:      %{V_major}.%{V_minor}
-Release:      20080912
+Release:      20090819
 
 #   list of sources
 Source0:      http://www.apache.org/dist/directory/apacheds/unstable/%{V_major}/%{V_major}.%{V_minor}/apacheds-%{V_major}.%{V_minor}.tar.gz
