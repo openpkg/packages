@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_bzr_major 1.17
-%define       V_bzr_full  1.17
-%define       V_bzrtools  1.17.0
+%define       V_bzr_major      1.17
+%define       V_bzr_full       1.17
+%define       V_bzrtools_major 1.18
+%define       V_bzrtools_full  1.18.0
 
 #   package information
 Name:         bazaar
@@ -37,11 +38,11 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20090721
+Release:      20090821
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
-Source1:      http://launchpad.net/bzrtools/stable/%{V_bzrtools}/+download/bzrtools-%{V_bzrtools}.tar.gz
+Source1:      http://launchpad.net/bzrtools/stable/%{V_bzrtools_major}/+download/bzrtools-%{V_bzrtools_full}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,7 +76,7 @@ AutoReqProv:  no
         regex     = bzr-(\d+(\.\d+)+)\.tar\.gz
     }
     prog bazaar:bzrtools = {
-        version   = %{V_bzrtools}
+        version   = %{V_bzrtools_full}
         url       = http://bazaar-vcs.org/BzrTools
         regex     = bzrtools-(__VER__)\.tar\.gz
     }
