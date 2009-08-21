@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      3.8.2
-Release:      20080101
+Version:      3.9.0
+Release:      20090821
 
 #   package options
 %option       with_cxx  no
@@ -120,6 +120,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --includedir=%{l_prefix}/include/tiff \
         --disable-shared \
         --enable-static \
