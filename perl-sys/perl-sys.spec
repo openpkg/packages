@@ -28,7 +28,7 @@
 %define       V_archive_zip         1.30
 %define       V_archive_cpio        0.07
 %define       V_expect              1.21
-%define       V_storable            2.20
+%define       V_storable            2.21
 %define       V_ipc_sharelite       0.17
 %define       V_ipc_shareable       0.60
 %define       V_ipc_sharedcache     1.3
@@ -58,7 +58,7 @@
 %define       V_error               0.17015
 %define       V_file_fnmatch        0.02
 %define       V_user                1.8
-%define       V_file_rsync          0.42
+%define       V_file_rsync          0.43
 %define       V_storable_amf        0.63
 
 #   package information
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090713
+Release:      20090823
 
 #   package options
 %option       with_pam   no
