@@ -23,12 +23,12 @@
 
 #   versions of individual parts
 %define       V_perl                                  5.10.0
-%define       V_libwww_perl                           5.830
-%define       V_uri                                   1.38
+%define       V_libwww_perl                           5.831
+%define       V_uri                                   1.40
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              20090319
 %define       V_uri_find_simple                       1.01
-%define       V_cgi                                   3.44
+%define       V_cgi                                   3.45
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            0.077
@@ -65,7 +65,7 @@
 %define       V_soap_payload                          1.02
 %define       V_net_google                            1.0.1
 %define       V_www_curl                              4.09
-%define       V_www_mechanize                         1.58
+%define       V_www_mechanize                         1.60
 %define       V_www_mechanize_cached                  1.33
 %define       V_www_mechanize_formfi                  0.10
 %define       V_www_mechanize_shell                   0.48
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090802
+Release:      20090823
 
 #   package options
 %option       with_curl  no
