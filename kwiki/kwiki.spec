@@ -29,7 +29,7 @@
 %define       V_kwiki                       0.39
 %define       V_kwiki_modperl               0.09
 %define       V_kwiki_anchorlink            0.03
-%define       V_kwiki_archive_rcs           0.15
+%define       V_kwiki_archive_rcs           0.16
 %define       V_kwiki_archive_cvs           0.104
 %define       V_kwiki_autoformat            0.03
 %define       V_kwiki_cache                 0.11
@@ -118,7 +118,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL/Artistic
 Version:      %{V_kwiki}
-Release:      20090718
+Release:      20090823
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/I/IN/INGY/Spoon-%{V_spoon}.tar.gz
