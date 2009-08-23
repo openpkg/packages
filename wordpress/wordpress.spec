@@ -31,7 +31,7 @@
 %define       V_plugin_print         2.50
 %define       V_plugin_relativedate  1.50
 %define       V_plugin_ban           1.50
-%define       V_plugin_ela           0.10
+%define       V_plugin_ela           0.20alpha3
 %define       V_plugin_stats         1.5
 %define       V_plugin_peterantispam 3.1.3
 %define       V_plugin_hashcash      4.3
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20090812
+Release:      20090823
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
@@ -63,12 +63,11 @@ Source14:     http://downloads.wordpress.org/plugin/wp-postviews.%{V_plugin_post
 Source15:     http://downloads.wordpress.org/plugin/wp-print.%{V_plugin_print}.zip
 Source16:     http://downloads.wordpress.org/plugin/wp-relativedate.%{V_plugin_relativedate}.zip
 Source17:     http://downloads.wordpress.org/plugin/wp-ban.%{V_plugin_ban}.zip
-Source18:     http://www.sonsofskadi.net/wp-content/upload/af-extended-live-archive-%{V_plugin_ela}.zip
+Source18:     http://extended-live-archive.googlecode.com/files/af-extended-live-archive_v%{V_plugin_ela}.zip
 Source19:     http://downloads.wordpress.org/plugin/stats.%{V_plugin_stats}.zip
 Source20:     http://downloads.wordpress.org/plugin/peters-custom-anti-spam-image.%{V_plugin_peterantispam}.zip
 Source21:     http://downloads.wordpress.org/plugin/wp-hashcash.%{V_plugin_hashcash}.zip
 Patch0:       wordpress.patch
-Patch1:       wordpress.patch.ela
 
 #   build information
 Prefix:       %{l_prefix}
@@ -136,7 +135,7 @@ AutoReqProv:  no
     }
     prog wordpress:plugin-ela = {
         version   = %{V_plugin_ela}
-        url       = http://www.sonsofskadi.net/extended-live-archive/
+        url       = http://code.google.com/p/extended-live-archive/downloads/list
         regex     = af-extended-live-archive-(__VER__)\.zip
     }
     prog wordpress:plugin-stats = {
@@ -170,9 +169,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE20}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE21}
     %patch -p0
-    %patch -p0 -d af-extended-live-archive -P 1
-    rm -f af-extended-live-archive/*.orig
-    rm -f af-extended-live-archive/*/*.orig
 
 %build
     #   create configuration file
