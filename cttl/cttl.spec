@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.00
-%define       V_dist   300
-%define       V_subdir 300
+%define       V_opkg   3.01
+%define       V_dist   301
+%define       V_subdir 301
 
 #   package information
 Name:         cttl
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20090818
+Release:      20090824
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cttl/cttl%{V_dist}.zip
