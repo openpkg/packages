@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_clojure}
-Release:      20090823
+Release:      20090824
 
 #   list of sources
 Source0:      http://clojure.googlecode.com/files/clojure_%{V_clojure}.zip
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog clojure = {
         version   = %{V_clojure}
         url       = http://code.google.com/p/clojure/downloads/list
-        regex     = clojure-(__VER__)\.tar\.gz
+        regex     = clojure_(__VER__)\.zip
     }
     prog clojure:jline = {
         version   = %{V_jline}
