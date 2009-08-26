@@ -1,44 +1,44 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-10-14 17:52:18 +0200
-+++ Makefile.in	2008-10-26 19:30:20 +0100
-@@ -210,7 +210,7 @@
- # other stuff here
- EXTRA_DIST = autogen.sh sigc++config.h.in libsigc++-2.0.spec.in
- # ACLOCAL_FLAGS = -I scripts
--SUBDIRS = sigc++ tests docs examples scripts MSVC_Net2005 MSVC_Net2008
+--- Makefile.in.orig	2009-08-25 16:39:33 +0200
++++ Makefile.in	2009-08-26 19:42:30 +0200
+@@ -239,7 +239,7 @@
+ ACLOCAL_AMFLAGS = -I build ${ACLOCAL_FLAGS}
+ @ENABLE_DOCUMENTATION_FALSE@doc_subdirs = 
+ @ENABLE_DOCUMENTATION_TRUE@doc_subdirs = docs
+-SUBDIRS = sigc++ tests examples $(doc_subdirs)
 +SUBDIRS = sigc++
- DIST_SUBDIRS = $(SUBDIRS)
- sigc_configdir = $(libdir)/sigc++-2.0/include
- sigc_config_DATA = sigc++config.h
-Index: sigc++-2.0.pc.in
---- sigc++-2.0.pc.in.orig	2008-02-26 20:44:35 +0100
-+++ sigc++-2.0.pc.in	2008-10-26 19:29:59 +0100
-@@ -6,5 +6,5 @@
- Name: libsigc++ 2
+ sigc_configdir = $(libdir)/$(SIGCXX_MODULE_NAME)/include
+ nodist_sigc_config_HEADERS = sigc++config.h
+ pkgconfigdir = $(libdir)/pkgconfig
+Index: sigc++.pc.in
+--- sigc++.pc.in.orig	2009-08-25 16:06:32 +0200
++++ sigc++.pc.in	2009-08-26 19:42:56 +0200
+@@ -14,5 +14,5 @@
  Description: Typesafe signal and callback system for C++
- Version: @VERSION@
--Libs: -L${libdir} -lsigc-2.0
--Cflags: -I${includedir}/sigc++-2.0 -I${libdir}/sigc++-2.0/include
+ Version: @PACKAGE_VERSION@
+ URL: http://libsigc.sourceforge.net/
+-Libs: -L${libdir} -lsigc-@SIGCXX_API_VERSION@
+-Cflags: -I${includedir}/sigc++-@SIGCXX_API_VERSION@ -I${libdir}/sigc++-@SIGCXX_API_VERSION@/include
 +Libs: -L${libdir} -lsigc
 +Cflags: -I${includedir}/sigc++
 Index: sigc++/Makefile.in
---- sigc++/Makefile.in.orig	2008-10-14 17:52:18 +0200
-+++ sigc++/Makefile.in	2008-10-26 19:29:59 +0100
-@@ -267,7 +267,7 @@
- @PLATFORM_WIN32_TRUE@win32_dlls_ldflags = -no-undefined -Wl,--export-all-symbols
- 
- # build the library
--lib_LTLIBRARIES = libsigc-2.0.la
+--- sigc++/Makefile.in.orig	2009-08-25 16:39:33 +0200
++++ sigc++/Makefile.in	2009-08-26 19:43:34 +0200
+@@ -299,7 +299,7 @@
+ dist_noinst_DATA = $(sigc_m4)
+ library_includedir = $(includedir)/$(SIGCXX_MODULE_NAME)/sigc++
+ nobase_library_include_HEADERS = sigc++.h $(sigc_public_h) $(sigc_built_h)
+-lib_LTLIBRARIES = libsigc-@SIGCXX_API_VERSION@.la
 +lib_LTLIBRARIES = libsigc.la
- libsigc_2_0_la_SOURCES = signal.cc signal_base.cc trackable.cc connection.cc \
-                          functors/slot.cc functors/slot_base.cc \
- 			 adaptors/lambda/lambda.cc
-@@ -345,7 +345,7 @@
- 	  echo "rm -f \"$${dir}/so_locations\""; \
- 	  rm -f "$${dir}/so_locations"; \
- 	done
--libsigc-2.0.la: $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_DEPENDENCIES) 
-+libsigc.la: $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_DEPENDENCIES) 
- 	$(libsigc_2_0_la_LINK) -rpath $(libdir) $(libsigc_2_0_la_OBJECTS) $(libsigc_2_0_la_LIBADD) $(LIBS)
+ libsigc_@SIGCXX_API_VERSION@_la_SOURCES = \
+ 	signal.cc				\
+ 	signal_base.cc				\
+@@ -397,7 +397,7 @@
+ 	@: > adaptors/lambda/$(DEPDIR)/$(am__dirstamp)
+ adaptors/lambda/lambda.lo: adaptors/lambda/$(am__dirstamp) \
+ 	adaptors/lambda/$(DEPDIR)/$(am__dirstamp)
+-libsigc-@SIGCXX_API_VERSION@.la: $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) 
++libsigc.la: $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_DEPENDENCIES) 
+ 	$(libsigc_@SIGCXX_API_VERSION@_la_LINK) -rpath $(libdir) $(libsigc_@SIGCXX_API_VERSION@_la_OBJECTS) $(libsigc_@SIGCXX_API_VERSION@_la_LIBADD) $(LIBS)
  
  mostlyclean-compile:
