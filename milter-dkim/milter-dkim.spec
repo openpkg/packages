@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      Open Source
 Version:      2.8.3
-Release:      20090608
+Release:      20090826
 
 #   package options
 %option       with_fsl  yes
@@ -152,7 +152,6 @@ AutoReqProv:  no
         rm -f $RPM_INSTALL_PREFIX/etc/milter-dkim/mail.example.com.pem >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.log      >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.pid      >/dev/null 2>&1 || true
-        rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.socket   >/dev/null 2>&1 || true
         rm -f $RPM_INSTALL_PREFIX/var/milter-dkim/milter-dkim.tmp/*    >/dev/null 2>&1 || true
     fi
     exit 0
