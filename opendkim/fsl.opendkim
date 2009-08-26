@@ -1,0 +1,16 @@
+##
+##  fsl.opendkim -- OSSP fsl configuration
+##
+
+ident (opendkim)/.+ q{
+    prefix(
+        prefix="%b %d %H:%M:%S %N <%L> $1[%P]: "
+    )
+    -> {
+        debug: file(
+            path="@l_prefix@/var/opendkim/opendkim.log",
+            perm=0644
+        )
+    }
+};
+
