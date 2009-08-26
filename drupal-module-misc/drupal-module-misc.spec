@@ -115,7 +115,7 @@
 %define       V_module_markitup            6.x-2.x-dev
 %define       V_module_marksmarty          6.x-1.0
 %define       V_module_menu_breadcrumb     6.x-1.1
-%define       V_module_menutree            6.x-1.3
+%define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.1
 %define       V_module_multisite_manager   6.x-1.0-alpha1
 %define       V_module_multisite_search    6.x-1.1
@@ -151,7 +151,7 @@
 %define       V_module_slideshow_creator   6.x-1.32
 %define       V_module_splash              6.x-2.4
 %define       V_module_stringoverrides     6.x-1.7
-%define       V_module_subscriptions       6.x-1.0-beta5
+%define       V_module_subscriptions       6.x-1.0
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.1
@@ -187,7 +187,7 @@
 %define       V_module_wysiwyg             6.x-2.0
 %define       V_module_wysiwyg_filter      6.x-1.3
 %define       V_module_xmlcontent          6.x-1.x-dev
-%define       V_module_xmlsitemap          6.x-1.0
+%define       V_module_xmlsitemap          6.x-1.1
 %define       V_module_xstandard           6.x-1.1
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090824
+Release:      20090826
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
