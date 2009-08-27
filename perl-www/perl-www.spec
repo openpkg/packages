@@ -47,7 +47,7 @@
 %define       V_cgi_formmagick                        0.89
 %define       V_cgi_minimal                           1.29
 %define       V_cgi_safe                              1.25
-%define       V_cgi_session                           4.41
+%define       V_cgi_session                           4.42
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
 %define       V_cgi_paramcomposite                    0.02
@@ -89,7 +89,7 @@
 %define       V_www_scraper                           3.05
 %define       V_web_scraper                           0.31
 %define       V_net_oauth                             0.19
-%define       V_net_oauth_simple                      1.1
+%define       V_net_oauth_simple                      1.2
 
 #   package information
 Name:         perl-www
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090823
+Release:      20090827
 
 #   package options
 %option       with_curl  no
