@@ -86,7 +86,7 @@
 %define       V_module_geshifilter         6.x-1.2
 %define       V_module_globalredirect      6.x-1.2
 %define       V_module_glossary            6.x-1.6
-%define       V_module_gotwo               6.x-1.0
+%define       V_module_gotwo               6.x-1.1
 %define       V_module_headerimage         6.x-1.x-dev
 %define       V_module_helpers             6.x-1.1
 %define       V_module_htmlawed            6.x-2.7
@@ -156,7 +156,7 @@
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.1
 %define       V_module_tableofcontents     6.x-3.1
-%define       V_module_tabs                6.x-1.1
+%define       V_module_tabs                6.x-1.2
 %define       V_module_tagadelic           6.x-1.2
 %define       V_module_tagtool             6.x-1.0
 %define       V_module_taxonomy_browser    6.x-1.4
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090826
+Release:      20090827
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
