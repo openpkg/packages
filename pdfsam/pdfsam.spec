@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 2.0.0
-%define       V_dist 2.0.0-rc1
+%define       V_dist 2.0.0
 
 #   package information
 Name:         pdfsam
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090702
+Release:      20090827
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/pdfsam/pdfsam-%{V_dist}-out.zip
