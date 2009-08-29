@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.39.0
-%define       V_dist       1_39_0
+%define       V_openpkg    1.40.0
+%define       V_dist       1_40_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20090608
+Release:      20090829
 
 #   package options
 %option       with_debug     yes
