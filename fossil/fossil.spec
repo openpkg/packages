@@ -108,10 +108,10 @@ AutoReqProv:  no
         ( echo "The Fossil repository can be reached under the URL"
           echo "  http://localhost/openpkg-cgi/fossil"
           echo "In order to operate with it you have to create users in it."
-          echo "For this either use the Web interface under Setup->User" or"
+          echo "For this either use the Web interface under Setup->User or"
           echo "configure the repository from the command-line:"
           echo "  $RPM_INSTALL_PREFIX/bin/fossil user new setup"
-          echo    $RPM_INSTALL_PREFIX/bin/fossil user capabilities setup 's'"
+          echo "  $RPM_INSTALL_PREFIX/bin/fossil user capabilities setup 's'"
           echo "  $RPM_INSTALL_PREFIX/bin/fossil user default setup"
         ) | %{l_rpmtool} msg -b -t notice
     fi
