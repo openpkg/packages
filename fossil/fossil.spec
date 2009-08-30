@@ -59,7 +59,7 @@ AutoReqProv:  no
 
 %track
     prog fossil = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.fossil-scm.org/download.html
         regex     = fossil-src-(\d+)\.tar\.gz
     }
