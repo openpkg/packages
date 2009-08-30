@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.999.8
-%define       V_dist 4.999.8beta
+%define       V_opkg 4.999.9
+%define       V_dist 4.999.9beta
 
 #   package information
 Name:         xz
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20090306
+Release:      20090830
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
@@ -85,6 +85,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

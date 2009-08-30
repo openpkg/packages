@@ -1,31 +1,31 @@
 Index: configure
---- configure.orig	2009-02-02 20:18:58 +0100
-+++ configure	2009-03-06 19:06:51 +0100
-@@ -27992,26 +27992,7 @@
- 	# The flags are in reverse order below so they end up in "beautiful"
- 	# order on the actual command line.
+--- configure.orig	2009-08-27 17:37:29 +0200
++++ configure	2009-08-30 10:02:42 +0200
+@@ -16371,26 +16371,7 @@
+ 	#     don't seem so useful here; at least the last one gives some
+ 	#     warnings which are not bugs.
  	for NEW_FLAG in \
--			-Wredundant-decls \
--			-Wmissing-noreturn \
--			-Wmissing-declarations \
--			-Wmissing-prototypes \
--			-Wold-style-definition \
--			-Wstrict-prototypes \
--			-Waggregate-return \
--			-Wlogical-op \
--			-Wwrite-strings \
--			-Wbad-function-cast \
--			-Wpointer-arith \
--			-Wshadow \
--			-Wundef \
--			-Wfloat-equal \
--			-Wstrict-aliasing \
--			-Wmissing-include-dirs \
--			-Winit-self \
--			-Wformat=2 \
+-			-Wall \
 -			-Wextra \
--			-Wall
+-			-Wformat=2 \
+-			-Winit-self \
+-			-Wmissing-include-dirs \
+-			-Wstrict-aliasing \
+-			-Wfloat-equal \
+-			-Wundef \
+-			-Wshadow \
+-			-Wpointer-arith \
+-			-Wbad-function-cast \
+-			-Wwrite-strings \
+-			-Wlogical-op \
+-			-Waggregate-return \
+-			-Wstrict-prototypes \
+-			-Wold-style-definition \
+-			-Wmissing-prototypes \
+-			-Wmissing-declarations \
+-			-Wmissing-noreturn \
+-			-Wredundant-decls
 +        none
  	do
- 		{ $as_echo "$as_me:$LINENO: checking if $CC accepts $NEW_FLAG" >&5
+ 		{ $as_echo "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
  $as_echo_n "checking if $CC accepts $NEW_FLAG... " >&6; }
