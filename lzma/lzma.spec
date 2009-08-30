@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg      9.06
-%define       V_sdk       906
+%define       V_opkg      9.07
+%define       V_sdk       907
 
 #   package information
 Name:         lzma
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20090817
+Release:      20090830
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sevenzip/7z%{V_sdk}.tar.bz2
