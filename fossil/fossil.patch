@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2008-10-18 13:04:08 +0200
-+++ Makefile	2008-10-18 16:52:03 +0200
+--- Makefile.orig	2009-08-29 01:17:16 +0200
++++ Makefile	2009-08-30 09:55:26 +0200
 @@ -11,7 +11,7 @@
  #    to compile code-generator programs as part of the build process.
  #    See TCC below for the C compiler for building the finished binary.

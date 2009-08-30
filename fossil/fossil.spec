@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_date  20090718
-%define       V_sha1  e124881a70
+%define       V_opkg  20090828
+%define       V_dist  20090828225927
 
 #   package information
 Name:         fossil
@@ -35,18 +35,18 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      %{V_date}
-Release:      20090718
+Version:      %{V_opkg}
+Release:      20090830
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/fossil/Fossil-%{V_sha1}.zip
+Source0:      http://www.fossil-scm.org/download/fossil-src-%{V_dist}.tar.gz
 Source1:      fossil.cgi
 Patch0:       fossil.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
@@ -60,18 +60,15 @@ AutoReqProv:  no
 %track
     prog fossil = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fossil/
-        regex     = Fossil-([\da-f]+)\.zip
+        url       = http://www.fossil-scm.org/download.html
+        regex     = fossil-src-(\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
-    unzip -q -x %{SOURCE0}
-    cd Fossil-%{V_sha1}
+    %setup -q -n fossil-src-%{V_dist}
     %patch -p0
 
 %build
-    cd Fossil-%{V_sha1}
     libs="-lz"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
@@ -89,7 +86,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/var/fossil
     %{l_shtool} install -c -s -m 755 \
-        Fossil-%{V_sha1}/fossil $RPM_BUILD_ROOT%{l_prefix}/bin/
+        fossil $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE fossil.cgi} $RPM_BUILD_ROOT%{l_prefix}/cgi/fossil
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
