@@ -22,9 +22,9 @@
 ##
 
 #   versions of individual parts
-%define       V_perl            5.10.0
+%define       V_perl            5.10
 %define       V_b_c             1.04_20
-%define       V_b_utils         0.07
+%define       V_b_utils         0.08
 %define       V_b_recdeparse    0.04
 %define       V_b_generate      1.20
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090119
+Release:      20090902
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/R/RU/RURBAN/B-C-%{V_b_c}.tar.gz
@@ -52,6 +52,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
 PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  perl-module
+PreReq:       perl-module
 AutoReq:      no
 AutoReqProv:  no
 
