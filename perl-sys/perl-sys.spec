@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                5.10.0
+%define       V_perl                5.10
 %define       V_unix_syslog         1.1
 %define       V_archive_tar         1.52
 %define       V_archive_zip         1.30
@@ -46,7 +46,7 @@
 %define       V_weakref             0.01
 %define       V_filehandle_deluxe   0.92
 %define       V_filehandle_rollback 1.06
-%define       V_filehandle_unget    0.1622
+%define       V_filehandle_unget    0.1623
 %define       V_spiffy              0.30
 %define       V_io                  1.2301
 %define       V_io_all              0.39
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090823
+Release:      20090902
 
 #   package options
 %option       with_pam   no
