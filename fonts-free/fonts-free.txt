@@ -129,3 +129,8 @@
     Publisher: Mark Simonson
     Author:    Mark Simonson
 
+  o Font:      TeX Gyre
+    Homepage:  http://www.gust.org.pl/projects/e-foundry/tex-gyre/
+    Publisher: GUST e-foundry
+    Author:    URW++ Design and Development GmbH & GUST e-foundry
+
