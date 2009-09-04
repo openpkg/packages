@@ -22,8 +22,8 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                            5.10.0
-%define       V_aspect                          0.14
+%define       V_perl         5.10
+%define       V_aspect       0.14
 
 #   package information
 Name:         perl-aop
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080725
+Release:      20090904
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/M/MA/MARCEL/Aspect-%{V_aspect}.tar.gz

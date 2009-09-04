@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.10.0
+%define       V_perl                    5.10
 %define       V_font_ttf                0.45
 %define       V_font_afm                1.20
 %define       V_font_tfm                0.130
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090115
+Release:      20090904
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Font/Font-TTF-%{V_font_ttf}.tar.gz

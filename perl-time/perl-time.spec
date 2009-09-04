@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                    5.10.0
+%define       V_perl                    5.10
 %define       V_time_date               1.16
 %define       V_time_hires              1.9719
 %define       V_time_local              1.1901
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090902
+Release:      20090904
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz

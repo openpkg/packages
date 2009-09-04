@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                 5.10.0
+%define       V_perl                 5.10
 %define       V_tk                   804.028
 %define       V_tk_tiff              0.10
 %define       V_tk_jpeg              2.014
@@ -65,7 +65,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090203
+Release:      20090904
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Tk/Tk-%{V_tk}.tar.gz

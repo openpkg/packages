@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                            5.10.0
+%define       V_perl                            5.10
 %define       V_kolab                           1.02
 %define       V_kolab_util                      1.01
 %define       V_kolab_ldap                      1.02
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20080101
+Release:      20090904
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STEPHANB/Kolab-%{V_kolab}.tar.gz
