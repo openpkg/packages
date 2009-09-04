@@ -22,7 +22,7 @@
 ##
 
 #   versions of individual parts
-%define       V_perl                  5.10.0
+%define       V_perl                  5.10
 %define       V_math_base85           0.2
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
@@ -31,7 +31,7 @@
 %define       V_net_ext               1.011
 %define       V_libnet                1.22
 %define       V_net_netmask           1.9015
-%define       V_net_ftp_common        6.1
+%define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.17
 %define       V_net_telnet            3.03
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090727
+Release:      20090904
 
 #   package options
 %option       with_pcap   no
