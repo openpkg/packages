@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_epic4      2.10
+%define       V_epic4      2.10.1
 %define       V_epic4_help 20050315
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_epic4}
-Release:      20080329
+Release:      20090906
 
 #   package options
 %option       with_ssl  no
