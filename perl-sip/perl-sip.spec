@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.10
-%define       V_net_sip               0.53
+%define       V_net_sip               0.54
 
 #   package information
 Name:         perl-sip
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20090906
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-SIP-%{V_net_sip}.tar.gz
