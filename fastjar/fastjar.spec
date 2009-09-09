@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      0.97
-Release:      20081016
+Version:      0.98
+Release:      20090909
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/fastjar/fastjar-%{version}.tar.gz
