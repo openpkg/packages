@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20090816
+Release:      20090909
 
 #   package options
 %option       with_suhosin              no
@@ -79,6 +79,7 @@ Release:      20090816
 %option       with_session              no
 %option       with_simplexml            no
 %option       with_snmp                 no
+%option       with_soap                 no
 %option       with_sqlite               no
 %option       with_ssl                  no
 %option       with_tidy                 no
@@ -116,6 +117,10 @@ Release:      20090816
 %define       with_dom           yes
 %endif
 %if "%{with_dom}" == "yes"
+%undefine     with_xml
+%define       with_xml           yes
+%endif
+%if "%{with_soap}" == "yes"
 %undefine     with_xml
 %define       with_xml           yes
 %endif
@@ -496,6 +501,9 @@ AutoReqProv:  no
 %endif
 %if "%{with_wddx}" == "yes"
         --enable-wddx \
+%endif
+%if "%{with_soap}" == "yes"
+        --enable-soap \
 %endif
 %if "%{with_bc}" == "yes"
         --enable-bcmath \
