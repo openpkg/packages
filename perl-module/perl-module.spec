@@ -43,7 +43,7 @@
 %define       V_class_inspector          1.24
 %define       V_cpan                     1.9402
 %define       V_cpan_wait                0.27-2
-%define       V_version                  0.7701
+%define       V_version                  0.7702
 
 #   package information
 Name:         perl-module
@@ -56,7 +56,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20090909
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/ExtUtils/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
