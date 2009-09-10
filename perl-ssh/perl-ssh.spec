@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl               5.10
-%define       V_net_ssh2           0.25
+%define       V_net_ssh2           0.27
 %define       V_net_ssh            0.09
 %define       V_net_ssh_expect     1.09
 %define       V_net_scp            0.08
@@ -42,7 +42,7 @@ Class:        PLUS
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090909
+Release:      20090910
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Net/Net-SSH2-%{V_net_ssh2}.tar.gz
