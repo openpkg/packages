@@ -366,3 +366,23 @@ Index: Configure
  last=`echo $package | sed -e 's/^.\(.*\)/\1/'`
  case "`echo AbyZ | tr '[:lower:]' '[:upper:]' 2>/dev/null`" in
 
+-----------------------------------------------------------------------------
+
+Linking against just libgdbm_compat under at least SUSE fails 
+because it also needs libgdbm (which Perl doesn't pick up, too)
+
+Index: hints/linux.sh
+--- hints/linux.sh.orig	2009-02-12 23:58:12 +0100
++++ hints/linux.sh	2009-09-09 21:01:05 +0200
+@@ -55,7 +55,9 @@
+ libswanted="$*"
+ 
+ # Debian 4.0 puts ndbm in the -lgdbm_compat library.
+-libswanted="$libswanted gdbm_compat"
++if [ -f /etc/debian_version -o -f /etc/ubuntu_version ]; then
++    libswanted="$libswanted gdbm_compat"
++fi
+ 
+ # If you have glibc, then report the version for ./myconfig bug reporting.
+ # (Configure doesn't need to know the specific version since it just uses
+
