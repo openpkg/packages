@@ -74,7 +74,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/activemq \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/activemq \
-        $RPM_BUILD_ROOT%{l_prefix}/share/activemq/rest/WEB-INF \
+        $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/WEB-INF \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/activemq/data
@@ -102,7 +102,10 @@ AutoReqProv:  no
             sed -e "1,/^<file name=\"$name\">/d" -e "/<\/file>/,\$d" >$name
         if [ ".$name" = ".web.xml" ]; then
             %{l_shtool} install -c -m 644 %{l_value -s -a} \
-                $name $RPM_BUILD_ROOT%{l_prefix}/share/activemq/rest/WEB-INF/
+                $name $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/WEB-INF/
+        elif [ ".$name" = ".activemq.conf" ]; then
+            %{l_shtool} install -c -m 644 %{l_value -s -a} \
+                $name $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
         else
             %{l_shtool} install -c -m 644 %{l_value -s -a} \
                 $name $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/

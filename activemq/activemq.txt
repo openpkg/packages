@@ -11,14 +11,14 @@
     xsi:schemaLocation="http://www.springframework.org/schema/beans
         http://www.springframework.org/schema/beans/spring-beans-2.0.xsd
         http://activemq.apache.org/schema/core
-        http://activemq.apache.org/schema/core/activemq-core.xsd   
+        http://activemq.apache.org/schema/core/activemq-core.xsd
         http://activemq.apache.org/camel/schema/spring
         http://activemq.apache.org/camel/schema/spring/camel-spring.xsd">
 
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
          <property name="locations">
              <value>file:///@l_prefix@/etc/activemq/activemq.properties</value>
-         </property>      
+         </property>
     </bean>
 
     <broker
@@ -65,7 +65,7 @@
                 trustStore="file:@l_prefix@/etc/activemq/activemq.broker.ts" trustStorePassword="password"
             />
         </sslContext>
-        
+
         <systemUsage>
             <systemUsage>
                 <memoryUsage>
@@ -117,13 +117,13 @@
 
     <jetty xmlns="http://mortbay.com/schemas/jetty/1.0">
         <connectors>
-            <nioConnector port="8161"/>
+            <nioConnector host="localhost" port="8161"/>
         </connectors>
         <handlers>
-            <webAppContext contextPath="/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
-            <webAppContext contextPath="/rest"  resourceBase="@l_prefix@/share/activemq/rest"  logUrlOnStart="true"/>
-            <!-- <webAppContext contextPath="/demo" resourceBase="@l_prefix@/share/activemq/demo"  logUrlOnStart="true"/> -->
-            <!-- <webAppContext contextPath="/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
+            <webAppContext contextPath="/activemq/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
+            <webAppContext contextPath="/activemq/service" resourceBase="@l_prefix@/share/activemq/service" logUrlOnStart="true"/>
+            <!-- <webAppContext contextPath="/activemq/demo" resourceBase="@l_prefix@/share/activemq/demo" logUrlOnStart="true"/> -->
+            <!-- <webAppContext contextPath="/activemq/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
         </handlers>
     </jetty>
 </beans>
@@ -180,35 +180,36 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
     </context-param>
 
     <servlet>
-        <servlet-name>AjaxServlet</servlet-name>
-        <servlet-class>org.apache.activemq.web.AjaxServlet</servlet-class>
-        <load-on-startup>1</load-on-startup>
-    </servlet>
-    <servlet>
         <servlet-name>MessageServlet</servlet-name>
         <servlet-class>org.apache.activemq.web.MessageServlet</servlet-class>
         <load-on-startup>1</load-on-startup>
         <init-param>
             <param-name>destinationOptions</param-name>
             <param-value>consumer.prefetchSize=1</param-value>
-        </init-param> 
+        </init-param>
+    </servlet>
+    <servlet>
+        <servlet-name>MessageServlet4Ajax</servlet-name>
+        <servlet-class>org.apache.activemq.web.MessageServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet>
         <servlet-name>QueueBrowseServlet</servlet-name>
         <servlet-class>org.apache.activemq.web.QueueBrowseServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
     </servlet>
 
     <servlet-mapping>
-        <servlet-name>AjaxServlet</servlet-name>
+        <servlet-name>MessageServlet</servlet-name>
+        <url-pattern>/rest/*</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>MessageServlet4Ajax</servlet-name>
         <url-pattern>/ajax/*</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>MessageServlet</servlet-name>
-        <url-pattern>/message/*</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>QueueBrowseServlet</servlet-name>
-        <url-pattern>/queue-browse/*</url-pattern>
+        <url-pattern>/browse/*</url-pattern>
     </servlet-mapping>
 
     <filter>
@@ -220,4 +221,16 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
         <url-pattern>/*</url-pattern>
     </filter-mapping>
 </web-app>
+</file>
+<file name="activemq.conf">
+##
+##  activemq.conf: ActiveMQ Apache configuration
+##
+
+#   global URL integration mapping
+#   (mainly to circumvent cross-browser access control checks
+#   and to allow correct path mapping for JSESSIONID cookie)
+ProxyPass         /activemq/  http://localhost:8161/activemq/
+ProxyPassReverse  /activemq/  http://localhost:8161/activemq/
+
 </file>
