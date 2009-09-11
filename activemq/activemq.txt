@@ -189,8 +189,8 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
         </init-param>
     </servlet>
     <servlet>
-        <servlet-name>MessageServlet4Ajax</servlet-name>
-        <servlet-class>org.apache.activemq.web.MessageServlet</servlet-class>
+        <servlet-name>AjaxServlet</servlet-name>
+        <servlet-class>org.apache.activemq.web.AjaxServlet</servlet-class>
         <load-on-startup>1</load-on-startup>
     </servlet>
     <servlet>
@@ -204,7 +204,7 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
         <url-pattern>/rest/*</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>MessageServlet4Ajax</servlet-name>
+        <servlet-name>AjaxServlet</servlet-name>
         <url-pattern>/ajax/*</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
