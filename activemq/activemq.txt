@@ -120,8 +120,8 @@
             <nioConnector port="8161"/>
         </connectors>
         <handlers>
-            <webAppContext contextPath="/admin"resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
-            <webAppContext contextPath="/rest" resourceBase="@l_prefix@/share/activemq/rest"  logUrlOnStart="true"/>
+            <webAppContext contextPath="/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
+            <webAppContext contextPath="/rest"  resourceBase="@l_prefix@/share/activemq/rest"  logUrlOnStart="true"/>
             <!-- <webAppContext contextPath="/demo" resourceBase="@l_prefix@/share/activemq/demo"  logUrlOnStart="true"/> -->
             <!-- <webAppContext contextPath="/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
         </handlers>
