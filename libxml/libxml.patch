@@ -1,6 +1,24 @@
+Index: configure
+--- configure.orig	2009-09-10 18:10:26 +0200
++++ configure	2009-09-11 21:54:51 +0200
+@@ -4291,13 +4291,7 @@
+ if $ac_preproc_ok; then
+   :
+ else
+-  { { $as_echo "$as_me:$LINENO: error: in \`$ac_pwd':" >&5
+-$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+-{ { $as_echo "$as_me:$LINENO: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&5
+-$as_echo "$as_me: error: C preprocessor \"$CPP\" fails sanity check
+-See \`config.log' for more details." >&2;}
+-   { (exit 1); exit 1; }; }; }
++  :
+ fi
+ 
+ ac_ext=c
 Index: nanoftp.c
---- nanoftp.c.orig	2007-04-17 14:43:53 +0200
-+++ nanoftp.c	2008-06-15 14:15:08 +0200
+--- nanoftp.c.orig	2009-08-07 16:16:23 +0200
++++ nanoftp.c	2009-09-11 21:54:26 +0200
 @@ -1381,7 +1381,7 @@
  
      memset (&dataAddr, 0, sizeof(dataAddr));
