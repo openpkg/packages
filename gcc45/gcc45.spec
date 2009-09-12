@@ -27,7 +27,7 @@
 #   package version
 %define       V_full         4.5
 %define       V_comp         45
-%define       V_snap         20090903
+%define       V_snap         20090910
 
 #   package information
 Name:         gcc45
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090905
+Release:      20090912
 
 #   package options
 %option       with_binutils  yes
