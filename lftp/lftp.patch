@@ -1,6 +1,18 @@
+Index: src/Torrent.cc
+--- src/Torrent.cc.orig	2009-08-21 14:09:56 +0200
++++ src/Torrent.cc	2009-09-13 21:09:30 +0200
+@@ -23,6 +23,8 @@
+ #include <config.h>
+ #include <stdlib.h>
+ #include <assert.h>
++#include <sys/types.h>
++#include <sys/stat.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <arpa/inet.h>
 Index: src/lftp_tinfo.cc
---- src/lftp_tinfo.cc.orig	2006-02-06 12:00:41 +0100
-+++ src/lftp_tinfo.cc	2008-11-18 19:58:43 +0100
+--- src/lftp_tinfo.cc.orig	2008-11-27 06:56:39 +0100
++++ src/lftp_tinfo.cc	2009-09-13 21:09:13 +0200
 @@ -23,20 +23,20 @@
  #include <config.h>
  
