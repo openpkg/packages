@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      BSD
-Version:      1.0
-Release:      20090110
+Version:      1.4
+Release:      20090913
 
 #   list of sources
 Source0:      http://google-perftools.googlecode.com/files/google-perftools-%{version}.tar.gz
@@ -68,6 +68,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
