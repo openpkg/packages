@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      OSL
-Version:      0.90
-Release:      20090808
+Version:      1.00
+Release:      20090913
 
 #   list of sources
 Source0:      http://blitiri.com.ar/p/libjio/files/%{version}/libjio-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog libjio = {
         version   = %{version}
-        url       = ftp://ftp.libjio.org/pub/libjio/
+        url       = http://blitiri.com.ar/p/libjio/
         regex     = libjio-(__VER__)\.tar\.gz
     }
 
@@ -74,7 +74,7 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} \
           CC="%{l_cc}" \
           CFLAGS="%{l_cflags -O} -std=c99" \
-          libjio.a libjio.pc jiofsck
+          build/libjio.a build/libjio.pc build/jiofsck
     ) || exit $?
 
 %install
@@ -87,13 +87,13 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/cat3
     ( cd libjio
       %{l_shtool} install -c -s -m 755 \
-          jiofsck $RPM_BUILD_ROOT%{l_prefix}/bin/
+          build/jiofsck $RPM_BUILD_ROOT%{l_prefix}/bin/
       %{l_shtool} install -c -m 644 \
           libjio.h $RPM_BUILD_ROOT%{l_prefix}/include/
       %{l_shtool} install -c -m 644 \
-          libjio.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+          build/libjio.a $RPM_BUILD_ROOT%{l_prefix}/lib/
       %{l_shtool} install -c -m 644 \
-          libjio.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+          build/libjio.pc $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     ) || exit $?
     %{l_shtool} install -c -m 644 \
         doc/libjio.rst $RPM_BUILD_ROOT%{l_prefix}/man/cat3/libjio.1
