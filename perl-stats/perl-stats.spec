@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                         5.10
-%define       V_statistics_basic             1.6600
+%define       V_statistics_basic             1.6601
 %define       V_statistics_lite              3.2
 %define       V_statistics_maxentropy        0.9
 %define       V_statistics_descriptive       3.0100
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090910
+Release:      20090913
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Statistics/Statistics-Basic-%{V_statistics_basic}.tar.gz
