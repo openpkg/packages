@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 0.5.7
-%define       V_internal b3918.g3941
+%define       V_external 0.6.0
+%define       V_internal b4046.g4055
 
 #   package information
 Name:         axl
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        XML
 License:      LGPL
 Version:      %{V_external}
-Release:      20090628
+Release:      20090913
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/vortexlibrary/axl-%{V_external}.%{V_internal}.tar.gz
+Patch0:       axl.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,12 +63,15 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n axl-%{V_external}.%{V_internal}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --disable-axl-doc \
+        --disable-axl-test \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

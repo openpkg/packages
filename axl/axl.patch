@@ -1,0 +1,12 @@
+Index: configure
+--- configure.orig	2009-09-03 15:36:48 +0200
++++ configure	2009-09-13 10:29:56 +0200
+@@ -21396,7 +21396,7 @@
+ 
+ 
+ 
+-if test "x$python_devel_found" = "xyes"; then
++if false; then
+   ENABLE_PY_AXL_TRUE=
+   ENABLE_PY_AXL_FALSE='#'
+ else
