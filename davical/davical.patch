@@ -1,6 +1,6 @@
-Index: davical-0.9.7-0/dba/appuser_permissions.txt
---- davical-0.9.7-0/dba/appuser_permissions.txt.orig	2009-06-22 11:09:57 +0200
-+++ davical-0.9.7-0/dba/appuser_permissions.txt	2009-07-11 23:09:37 +0200
+Index: davical-0.9.7.2/dba/appuser_permissions.txt
+--- davical-0.9.7.2/dba/appuser_permissions.txt.orig	2009-06-22 11:09:57 +0200
++++ davical-0.9.7.2/dba/appuser_permissions.txt	2009-07-11 23:09:37 +0200
 @@ -1,57 +1,44 @@
 -#
 -# This file is used by update-rscds-database to set the correct
@@ -93,9 +93,9 @@ Index: davical-0.9.7-0/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
-Index: davical-0.9.7-0/inc/always.php
---- davical-0.9.7-0/inc/always.php.orig	2009-06-22 11:09:57 +0200
-+++ davical-0.9.7-0/inc/always.php	2009-07-11 23:08:50 +0200
+Index: davical-0.9.7.2/inc/always.php
+--- davical-0.9.7.2/inc/always.php.orig	2009-06-22 11:09:57 +0200
++++ davical-0.9.7.2/inc/always.php	2009-07-11 23:08:50 +0200
 @@ -67,17 +67,8 @@
  * access which could break DAViCal completely by causing output to start
  * too early.

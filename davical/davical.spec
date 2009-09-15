@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    0.9.7
-%define       V_davical 0.9.7-0
+%define       V_opkg    0.9.7.2
+%define       V_davical 0.9.7.2
 %define       V_awl     0.37
 
 #   package information
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090712
+Release:      20090915
 
 #   package options
 %define       with_ssl  no
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/rscds/davical_%{V_davical}.tar.gz
-Source1:      http://switch.dl.sourceforge.net/rscds/awl_%{V_awl}.tar.gz
+Source0:      http://debian.mcmillan.net.nz/packages/davical/davical-%{V_davical}.tar.gz
+Source1:      http://debian.mcmillan.net.nz/packages/awl/awl_%{V_awl}.tar.gz
 Source2:      davical-config.php
 Source3:      davical-apache.conf
 Source4:      davical-setup.sh
@@ -76,12 +76,12 @@ AutoReqProv:  no
 %track
     prog davical:davical = {
         version   = %{V_davical}
-        url       = http://sourceforge.net/projects/rscds/files/
-        regex     = davical_(__VER__)\.tar\.gz
+        url       = http://debian.mcmillan.net.nz/packages/davical/
+        regex     = davical-(__VER__)\.tar\.gz
     }
     prog davical:awl = {
         version   = %{V_awl}
-        url       = http://sourceforge.net/projects/rscds/files/
+        url       = http://debian.mcmillan.net.nz/packages/awl/
         regex     = awl_(__VER__)\.tar\.gz
     }
 
