@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Adobe Cross-Domain Policy Specification
+     http://www.adobe.com/devnet/articles/crossdomain_policy_file_spec.html -->
+<cross-domain-policy 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:noNamespaceSchemaLocation="http://www.adobe.com/xml/schemas/PolicyFileSocket.xsd">
+    <site-control permitted-cross-domain-policies="master-only"/>
+    <allow-access-from domain="*.example.com" to-ports="*"/>
+</cross-domain-policy>
