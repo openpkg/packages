@@ -1,7 +1,7 @@
 Index: lib/uuid/Makefile.in
---- lib/uuid/Makefile.in.orig	2005-12-30 04:19:32 +0100
-+++ lib/uuid/Makefile.in	2006-05-30 15:03:48 +0200
-@@ -1,14 +1,18 @@
+--- lib/uuid/Makefile.in.orig	2009-08-13 03:39:57 +0200
++++ lib/uuid/Makefile.in	2009-09-18 09:27:03 +0200
+@@ -1,14 +1,20 @@
  # Makefile for the UUID library
  #
  
@@ -20,10 +20,12 @@ Index: lib/uuid/Makefile.in
 -INSTALL = @INSTALL@
 -
 -@MCONFIG@
++E=@echo
++Q=
  
  all:: 
  
-@@ -53,24 +57,15 @@
+@@ -53,21 +59,15 @@
  BSDLIB_MYDIR = uuid
  BSDLIB_INSTALL_DIR = $(root_libdir)
  
@@ -34,26 +36,23 @@ Index: lib/uuid/Makefile.in
 -@MAKEFILE_CHECKER@
 -
  .c.o:
- 	@echo "	CC $<"
- 	@$(CC) $(ALL_CFLAGS) -c $< -o $@
--@PROFILE_CMT@	@$(CC) $(ALL_CFLAGS) -g -pg -o profiled/$*.o -c $<
--@CHECKER_CMT@	@$(CC) $(ALL_CFLAGS) -checker -g -o checker/$*.o -c $<
--@ELF_CMT@	@$(CC) $(ALL_CFLAGS) -fPIC -o elfshared/$*.o -c $<
--@BSDLIB_CMT@	@$(CC) $(ALL_CFLAGS) $(BSDLIB_PIC_FLAG) -o pic/$*.o -c $<
--
--all:: tst_uuid uuid_time $(SMANPAGES) uuid.pc
+ 	$(E) "	CC $<"
+ 	$(Q) $(CC) $(ALL_CFLAGS) -c $< -o $@
+-@PROFILE_CMT@	$(Q) $(CC) $(ALL_CFLAGS) -g -pg -o profiled/$*.o -c $<
+-@CHECKER_CMT@	$(Q) $(CC) $(ALL_CFLAGS) -checker -g -o checker/$*.o -c $<
+-@ELF_CMT@	$(Q) $(CC) $(ALL_CFLAGS) -fPIC -o elfshared/$*.o -c $<
+-@BSDLIB_CMT@	$(Q) $(CC) $(ALL_CFLAGS) $(BSDLIB_PIC_FLAG) -o pic/$*.o -c $<
  
--$(top_builddir)/lib/uuid/uuid_types.h: $(srcdir)/uuid_types.h.in $(top_builddir)/config.status
--	cd $(top_builddir); CONFIG_FILES=$(my_dir)/uuid_types.h ./config.status
+-all:: tst_uuid uuid_time $(SMANPAGES) uuid.pc
 +libuuid.a: $(OBJS)
 +	ar cr libuuid.a $(OBJS)
 +	ranlib libuuid.a
 +  
 +all:: tst_uuid uuid_time $(SMANPAGES)
  
- tst_uuid.o: $(srcdir)/tst_uuid.c
- 	@echo "	CC $@"
-@@ -172,15 +167,6 @@
+ $(top_builddir)/lib/uuid/uuid_types.h: $(srcdir)/uuid_types.h.in $(top_builddir)/config.status
+ 	cd $(top_builddir); CONFIG_FILES=$(my_dir)/uuid_types.h ./config.status
+@@ -172,15 +172,6 @@
  	$(RM) -f .depend Makefile uuid.pc \
  		$(srcdir)/TAGS $(srcdir)/Makefile.in.old
  
@@ -70,8 +69,8 @@ Index: lib/uuid/Makefile.in
  # 
  # Makefile dependencies follow.  This must be the last section in
 Index: lib/uuid/configure.in
---- lib/uuid/configure.in.orig	2005-09-06 11:40:14 +0200
-+++ lib/uuid/configure.in	2006-05-30 15:02:49 +0200
+--- lib/uuid/configure.in.orig	2009-08-13 03:39:57 +0200
++++ lib/uuid/configure.in	2009-09-18 09:26:44 +0200
 @@ -7,4 +7,31 @@
  
  AC_CHECK_HEADERS(stdlib.h unistd.h sys/sockio.h net/if.h netinet/in.h)
@@ -105,3 +104,14 @@ Index: lib/uuid/configure.in
 +
 +AC_OUTPUT(Makefile uuid_types.h)
 +
+Index: lib/uuid/gen_uuid.c
+--- lib/uuid/gen_uuid.c.orig	2009-08-13 03:39:57 +0200
++++ lib/uuid/gen_uuid.c	2009-09-18 09:28:51 +0200
+@@ -53,6 +53,7 @@
+ #include <string.h>
+ #include <fcntl.h>
+ #include <errno.h>
++#include <limits.h>
+ #include <sys/types.h>
+ #ifdef HAVE_SYS_TIME_H
+ #include <sys/time.h>

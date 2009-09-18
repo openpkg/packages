@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.41
-%define       V_minor 4
+%define       V_minor 9
 
 #   package information
 Name:         libuuid
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090327
+Release:      20090918
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 
 %track
     prog libuuid = {
-        version   = %{V_major}-WIP-%{V_minor}
+        version   = %{V_major}.%{V_minor}
         url       = http://sourceforge.net/projects/e2fsprogs/files/
         regex     = e2fsprogs-(\d+(\.\d+)+)\.tar\.gz
     }
@@ -76,7 +76,6 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix}
       %{l_make} %{l_mflags} libuuid.a
-      %{l_make} %{l_mflags} all
     ) || exit $?
     ( cd misc
       %{l_cc} %{l_cflags -O} -I../lib \
@@ -102,11 +101,14 @@ AutoReqProv:  no
         lib/uuid/uuid.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
         lib/uuid/libuuid.a $RPM_BUILD_ROOT%{l_prefix}/lib/
-    %{l_shtool} install -c -m 644 \
-        -e 's;@E2FSPROGS_YEAR@;;' \
-        -e 's;@E2FSPROGS_MONTH@;;' \
-        -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
-        lib/uuid/*.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
+    for man in lib/uuid/*.3.in; do
+        basename=`echo $man | sed -e 's;^.*/\([^/]*\)\.in$;\1;'`
+        %{l_shtool} install -c -m 644 \
+            -e 's;@E2FSPROGS_YEAR@;;' \
+            -e 's;@E2FSPROGS_MONTH@;;' \
+            -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
+            $man $RPM_BUILD_ROOT%{l_prefix}/man/man3/$basename
+    done
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
