@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090903
+Release:      20090918
 
 #   package options
 %option       with_server      yes
@@ -119,6 +119,12 @@ AutoReqProv:  no
     #   patch file search path
     %{l_shtool} subst %{l_value -s -a} \
         mysys/default.c
+
+    #   fix shebang on supplemental Perl scripts
+    rm -f scripts/*.orig
+    %{l_shtool} subst \
+        -e 's;^#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
+        scripts/*
 
     #   determine additional configure options
     case "%{l_platform -t}" in
