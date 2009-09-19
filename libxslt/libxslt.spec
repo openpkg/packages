@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      1.1.24
-Release:      20080709
+Version:      1.1.25
+Release:      20090919
 
 #   package options
 %option       with_regexp  no
@@ -75,9 +75,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     export CC="%{l_cc}"
