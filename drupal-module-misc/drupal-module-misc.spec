@@ -180,7 +180,7 @@
 %define       V_module_util                6.x-2.3
 %define       V_module_views               6.x-2.5
 %define       V_module_virtual_site        6.x-1.3
-%define       V_module_vocabindex          6.x-2.1
+%define       V_module_vocabindex          6.x-2.2
 %define       V_module_votingapi           6.x-2.3
 %define       V_module_weather             6.x-5.6
 %define       V_module_wishlist            6.x-2.3
