@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.5.11
-Release:      20090319
+Version:      1.5.12
+Release:      20090919
 
 #   list of sources
 Source0:      http://kiza.kcore.de/software/snownews/download/snownews-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, libxml, gettext, libiconv
-PreReq:       ncurses, libxml, gettext, libiconv
+BuildPreReq:  ncurses, libxml, gettext, libiconv, openssl
+PreReq:       ncurses, libxml, gettext, libiconv, openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -70,7 +70,7 @@ AutoReqProv:  no
         -e 's;^\(CC=\).*$;\1%{l_cc};' \
         -e 's;^\(MAKE=\).*$;\1%{l_make};' \
         -e 's;^\(CFLAGS=\)\(.*\)$;\1%{l_cflags} %{l_cppflags ncurses} -DOS=\\"$(shell uname)\\" `%{l_prefix}/bin/xml2-config --cflags`;' \
-        -e 's;^\(LDFLAGS=\)\(.*\)$;\1%{l_ldflags} -lncurses `%{l_prefix}/bin/xml2-config --libs` -lintl -liconv;' \
+        -e 's;^\(LDFLAGS=\)\(.*\)$;\1%{l_ldflags} -lncurses `%{l_prefix}/bin/xml2-config --libs` -lintl -liconv -lcrypto;' \
         -e 's;^\(INSTALL=\).*$;\1%{l_shtool} install;' \
         -e 's;^\(PREFIX=\).*$;\1%{l_prefix};' \
         -e 's;^\(LANGS=\).*$;\1;' \
