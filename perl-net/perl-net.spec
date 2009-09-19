@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20090919
 
 #   package options
 %option       with_pcap   no
@@ -290,6 +290,8 @@ AutoReqProv:  no
         regex     = Math-Base85-(__VER__)\.tar\.gz
     }
     prog perl-net:Net-IRC = {
+        disabled
+        comment   = "rse: version >= 0.76 no longer supported by author"
         version   = %{V_net_irc}
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-IRC-(__VER__)\.tar\.gz
