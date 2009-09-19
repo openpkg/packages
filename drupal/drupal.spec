@@ -21,9 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package versions
-%define       V_drupal                     6.13
-
 #   package information
 Name:         drupal
 Summary:      Content Management Platform
@@ -34,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
-Version:      %{V_drupal}
-Release:      20090712
+Version:      6.14
+Release:      20090919
 
 #   package options
 %option       with_mysql   yes
@@ -51,7 +48,7 @@ Release:      20090712
 %endif
 
 #   list of sources
-Source0:      http://ftp.drupal.org/files/projects/drupal-%{V_drupal}.tar.gz
+Source0:      http://ftp.drupal.org/files/projects/drupal-%{version}.tar.gz
 Source1:      drupal-setup.sh
 Source2:      drupal-cron.sh
 Source3:      drupal-apache.conf
@@ -97,7 +94,7 @@ AutoReqProv:  no
 
 %track
     prog drupal = {
-        version   = %{V_drupal}
+        version   = %{version}
         url       = http://ftp.drupal.org/files/projects/
         regex     = drupal-(6\.\d+)\.tar\.gz
     }

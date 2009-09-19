@@ -333,8 +333,8 @@ Index: modules/blog/blog.module
          $block['content'] = $node_title_list;
          $block['content'] .= theme('more_link', url('blog'), t('Read the latest blog entries.'));
 Index: modules/blog/blog.pages.inc
---- modules/blog/blog.pages.inc.orig	2008-02-08 22:15:12 +0100
-+++ modules/blog/blog.pages.inc	2008-06-26 17:19:49 +0200
+--- modules/blog/blog.pages.inc.orig	2009-09-14 17:08:00 +0200
++++ modules/blog/blog.pages.inc	2009-09-19 08:53:18 +0200
 @@ -25,7 +25,7 @@
  
    $output = theme('item_list', $items);
@@ -359,7 +359,7 @@ Index: modules/blog/blog.pages.inc
  function blog_feed_user($account) {
 -  $result = db_query_range(db_rewrite_sql("SELECT n.nid, n.created FROM {node} n  WHERE n.type = 'blog' AND n.uid = %d AND n.status = 1 ORDER BY n.created DESC"), $account->uid, 0, variable_get('feed_default_items', 10));
 +  $result = db_query_range("SELECT n.nid, n.created FROM {node} n  WHERE n.type = 'blog' AND n.uid = %d AND n.status = 1 ORDER BY n.created DESC", $account->uid, 0, variable_get('feed_default_items', 10));
-   $channel['title'] = $account->name ."'s blog";
+   $channel['title'] = t("!name's blog", array('!name' => $account->name));
    $channel['link'] = url('blog/'. $account->uid, array('absolute' => TRUE));
  
 @@ -102,7 +102,7 @@
@@ -368,6 +368,6 @@ Index: modules/blog/blog.pages.inc
  function blog_feed_last() {
 -  $result = db_query_range(db_rewrite_sql("SELECT n.nid, n.created FROM {node} n WHERE n.type = 'blog' AND n.status = 1 ORDER BY n.created DESC"), 0, variable_get('feed_default_items', 10));
 +  $result = db_query_range("SELECT n.nid, n.created FROM {node} n WHERE n.type = 'blog' AND n.status = 1 ORDER BY n.created DESC", 0, variable_get('feed_default_items', 10));
-   $channel['title'] = variable_get('site_name', 'Drupal') .' blogs';
+   $channel['title'] = t('!site_name blogs', array('!site_name' => variable_get('site_name', 'Drupal')));
    $channel['link'] = url('blog', array('absolute' => TRUE));
  
