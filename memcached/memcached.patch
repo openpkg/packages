@@ -1,44 +1,6 @@
-Index: libmemcached-0.30/configure
---- libmemcached-0.30/configure.orig	2009-04-15 03:56:46 +0200
-+++ libmemcached-0.30/configure	2009-05-03 19:32:12 +0200
-@@ -21054,7 +21054,7 @@
- 
-     { $as_echo "$as_me:$LINENO: result: $have_htoll" >&5
- $as_echo "$have_htoll" >&6; }
--     if test "x$have_htoll" == "xno"; then
-+     if test "x$have_htoll" = "xno"; then
-   BUILD_BYTEORDER_TRUE=
-   BUILD_BYTEORDER_FALSE='#'
- else
-@@ -21395,14 +21395,14 @@
-     MEMC_BINARY="$withval"
-   fi
- 
--  if test x$withval == xyes
-+  if test x$withval = xyes
-   then
-     MEMC_BINARY=memcached
-   fi
- 
-   # just ignore the user if --without-memcached is passed.. it is
-   # only used by make test
--  if test x$withval == xno
-+  if test x$withval = xno
-   then
-     MEMC_BINARY=memcached
-   fi
-@@ -21454,7 +21454,7 @@
- fi
- 
- 
--if test x$MEMC_BINARY == "xno"
-+if test x$MEMC_BINARY = "xno"
- then
-   { { $as_echo "$as_me:$LINENO: error: \"could not find memcached binary\"" >&5
- $as_echo "$as_me: error: \"could not find memcached binary\"" >&2;}
-Index: libmemcached-0.30/libmemcached/memcached.h
---- libmemcached-0.30/libmemcached/memcached.h.orig	2009-04-15 03:56:22 +0200
-+++ libmemcached-0.30/libmemcached/memcached.h	2009-05-03 19:30:01 +0200
+Index: libmemcached-0.32/libmemcached/memcached.h
+--- libmemcached-0.32/libmemcached/memcached.h.orig	2009-07-10 18:05:27 +0200
++++ libmemcached-0.32/libmemcached/memcached.h	2009-07-11 08:29:27 +0200
 @@ -10,6 +10,7 @@
  #ifndef __MEMCACHED_H__
  #define __MEMCACHED_H__
@@ -48,9 +10,9 @@ Index: libmemcached-0.30/libmemcached/memcached.h
  #include <inttypes.h>
  #if !defined(__cplusplus)
 Index: memcached-1.4.0/memcached.h
---- memcached-1.4.0/memcached.h.orig	2008-03-30 10:40:44 +0200
-+++ memcached-1.4.0/memcached.h	2009-05-03 19:30:01 +0200
-@@ -8,6 +8,7 @@
+--- memcached-1.4.0/memcached.h.orig	2009-07-09 19:16:24 +0200
++++ memcached-1.4.0/memcached.h	2009-07-11 08:29:27 +0200
+@@ -12,6 +12,7 @@
  #include <sys/types.h>
  #include <sys/socket.h>
  #include <sys/time.h>
@@ -59,9 +21,9 @@ Index: memcached-1.4.0/memcached.h
  #include <event.h>
  #include <netdb.h>
 Index: memcached-1.4.0/thread.c
---- memcached-1.4.0/thread.c.orig	2008-03-30 10:40:44 +0200
-+++ memcached-1.4.0/thread.c	2009-05-03 19:30:01 +0200
-@@ -641,6 +641,7 @@
+--- memcached-1.4.0/thread.c.orig	2009-07-09 19:16:24 +0200
++++ memcached-1.4.0/thread.c	2009-07-11 08:29:27 +0200
+@@ -598,6 +598,7 @@
          perror("Can't allocate thread descriptors");
          exit(1);
      }
