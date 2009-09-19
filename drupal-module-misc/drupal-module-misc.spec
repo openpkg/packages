@@ -53,7 +53,7 @@
 %define       V_module_css_injector        6.x-1.3
 %define       V_module_custom_breadcrumbs  6.x-1.4
 %define       V_module_daily               6.x-1.1
-%define       V_module_date                6.x-2.3
+%define       V_module_date                6.x-2.4
 %define       V_module_dashplayer          6.x-1.7
 %define       V_module_devel               6.x-1.17
 %define       V_module_dhtml_menu          6.x-3.5
