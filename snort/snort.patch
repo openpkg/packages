@@ -1,14 +1,12 @@
 Index: src/snort.h
---- src/snort.h.orig	2005-07-22 05:03:55 +0200
-+++ src/snort.h	2005-07-29 09:50:11 +0200
-@@ -64,9 +64,7 @@
- 
- #define MAX_PIDFILE_SUFFIX 11 /* uniqueness extension to PID file, see '-R' */
- 
--#ifndef _PATH_VARRUN
--extern char _PATH_VARRUN[STD_BUF];
--#endif
-+#define _PATH_VARRUN "@l_prefix@/var/snort"
+--- src/snort.h.orig	2009-09-14 21:12:14 +0200
++++ src/snort.h	2009-09-19 09:27:59 +0200
+@@ -92,7 +92,7 @@
+ #define RF_ANY_FLAGS  0x20
  
  #ifndef WIN32
-     #define DEFAULT_LOG_DIR            "/var/log/snort"
+-# define DEFAULT_LOG_DIR            "/var/log/snort"
++# define DEFAULT_LOG_DIR            "@l_prefix@/var/snort"
+ # define DEFAULT_DAEMON_ALERT_FILE  "alert"
+ #else
+ # define DEFAULT_LOG_DIR            "log"
