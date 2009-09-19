@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      Open Source
 Version:      20090917
-Release:      20090917
+Release:      20090919
 
 #   list of sources
 Source0:      flashpolicyd.pl
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog flashpolicyd = {
-        disable
+        disabled
         version   = %{version}
         url       = http://www.openpkg.org/
         regex     = .*
