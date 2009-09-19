@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.4
-%define       V_minor   1
+%define       V_minor   2
 %define       V_mysql   %{V_major}.%{V_minor}-beta
 %define       V_opkg    %{V_major}.%{V_minor}
 %define       V_jdbc    5.1.7
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090626
+Release:      20090919
 
 #   package options
 %option       with_server      yes
@@ -120,6 +120,12 @@ Provides:     mysql = %{version}-%{release}
     #   patch file search path
     %{l_shtool} subst %{l_value -s -a} \
         mysys/default.c
+
+    #   fix shebang on supplemental Perl scripts
+    rm -f scripts/*.orig
+    %{l_shtool} subst \
+        -e 's;^#!/usr/bin/perl;#!%{l_prefix}/bin/perl;' \
+        scripts/*
 
     #   determine additional configure options
     case "%{l_platform -t}" in
