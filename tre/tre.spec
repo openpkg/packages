@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        RegExp
 License:      GPL
-Version:      0.7.6
-Release:      20090524
+Version:      0.8.0
+Release:      20090920
 
 #   package options
 %option       with_agrep  no
