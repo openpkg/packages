@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.1
-%define       V_minor   38
+%define       V_minor   39
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 %define       V_jdbc    5.1.9
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090919
+Release:      20090921
 
 #   package options
 %option       with_server      yes
