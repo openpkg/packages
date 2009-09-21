@@ -123,7 +123,7 @@ Index: bindings/perl-shared/Makefile.PL
 -else {
 -        $librrd = "-L../../src/.libs/ $R -lrrd";
 -}
-+my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lfreetype -lpng -lz -lart_lgpl";
++my $librrd = "-L../../src/.libs/ -lrrd -L$Config{prefix}/lib -lcairo -lpangocairo -lpixman-1 -lpango -lpangoft2 -lfreetype -lpng -lgobject2 -lgio2 -lgmodule2 -lglib2 -lfontconfig -lfreetype -lxml2 -lexpat -lpcre -lz -liconv -lintl";
  
  WriteMakefile(
      'NAME'         => 'RRDs',

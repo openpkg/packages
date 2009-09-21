@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Database
 License:      LGPL
 Version:      %{V_rrdtool}
-Release:      20090521
+Release:      20090921
 
 #   package options
 %option       with_perl        no
