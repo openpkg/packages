@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Open Source
 Version:      0
-Release:      20090321
+Release:      20090922
 
 #   list of sources
 
@@ -72,10 +72,8 @@ Provides:     JAVA-JDK
         ( echo "This package just provides the virtual package \"JAVA-JDK\"".
           echo "In order to work, you now have to manually register and activate"
           echo "your external Sun Java Standard Edition JDK via:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/java-toolkit \\"
-          echo "     --register=sun-jdk-0.0:/path/to/external/jdk"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/java-toolkit \\"
-          echo "     --activate=sun-jdk-0.0"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/java-toolkit --register=sun-jdk-0.0:/path/to/external/jdk"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/java-toolkit --activate=sun-jdk-0.0"
         ) | %{l_rpmtool} msg -b -t notice
     fi
 
