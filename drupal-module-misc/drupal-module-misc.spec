@@ -195,7 +195,7 @@
 %define       V_module_yuimenu             6.x-1.1
 
 #   package versions (auxilliary libraries)
-%define       V_aux_fckeditor              2.6.4.1
+%define       V_aux_fckeditor              2.6.5
 %define       V_aux_geshi                  1.1.1
 %define       V_aux_simplepie              1.2
 %define       V_aux_tinymce                2_1_3
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090919
+Release:      20090923
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
