@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                     5.10
 %define       V_alias                    2.32
-%define       V_attribute_handlers       0.86
+%define       V_attribute_handlers       0.87
 %define       V_class_container          0.12
 %define       V_class_data_inheritable   0.08
 %define       V_class_factory            1.06
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090919
+Release:      20090923
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
