@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      MIT-style
-Version:      1.0
-Release:      20090301
+Version:      1.1.0
+Release:      20090925
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/theora/libtheora-%{version}.tar.bz2
