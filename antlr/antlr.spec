@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_antlr          3.1.3
+%define       V_antlr          3.2
 %define       V_antlrworks     1.2.3
 
 #   package information
@@ -36,13 +36,14 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20090318
+Release:      20090925
 
 #   list of sources
-Source0:      http://www.antlr.org/download/antlr-%{V_antlr}.tar.gz
-Source1:      http://www.antlr.org/download/antlrworks-%{V_antlrworks}.jar
-Source2:      antlr.sh
-Source3:      antlrworks.sh
+Source0:      http://www.antlr.org/download/antlr-%{V_antlr}.jar
+Source1:      http://www.antlr.org/download/antlr-runtime-%{V_antlr}.jar
+Source2:      http://www.antlr.org/download/antlrworks-%{V_antlrworks}.jar
+Source3:      antlr.sh
+Source4:      antlrworks.sh
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,7 +67,7 @@ AutoReqProv:  no
     prog antlr = {
         version   = %{V_antlr}
         url       = http://www.antlr.org/download.html
-        regex     = antlr-(__VER__)\.tar\.gz
+        regex     = antlr-(__VER__)\.jar
     }
     prog antlr:antrlworks = {
         version   = %{V_antlrworks}
@@ -75,7 +76,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
 
 %build
 
@@ -85,9 +86,10 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr
     %{l_shtool} install -c -m 644 \
-        lib/*.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr/
-    %{l_shtool} install -c -m 644 \
-        %{SOURCE1} $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr/
+        %{SOURCE antlr-%{V_antlr}.jar} \
+        %{SOURCE antlr-runtime-%{V_antlr}.jar} \
+        %{SOURCE antlrworks-%{V_antlrworks}.jar} \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/antlr/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE antlr.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/antlr
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
