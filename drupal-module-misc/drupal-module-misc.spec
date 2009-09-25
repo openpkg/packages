@@ -38,7 +38,7 @@
 %define       V_module_backup_migrate      6.x-1.2
 %define       V_module_biblio              6.x-1.6
 %define       V_module_calendar            6.x-2.2
-%define       V_module_captcha             6.x-2.0-rc3
+%define       V_module_captcha             6.x-2.0
 %define       V_module_captcha_pack        6.x-1.0-beta3
 %define       V_module_cck                 6.x-2.5
 %define       V_module_cck_blocks          6.x-1.1
@@ -55,7 +55,7 @@
 %define       V_module_daily               6.x-1.1
 %define       V_module_date                6.x-2.4
 %define       V_module_dashplayer          6.x-1.7
-%define       V_module_devel               6.x-1.17
+%define       V_module_devel               6.x-1.18
 %define       V_module_dhtml_menu          6.x-3.5
 %define       V_module_diff                6.x-2.0
 %define       V_module_download_count      6.x-1.3
@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20090923
+Release:      20090925
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
