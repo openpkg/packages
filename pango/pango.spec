@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_glib_major   2.21
+%define       V_glib_major   2.22
 %define       V_pango_major  1.25
 %define       V_pango_minor  6
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20090910
+Release:      20090925
 
 #   package options
 %option       with_x11  no
@@ -117,6 +117,7 @@ AutoReqProv:  no
         --disable-debug \
         --disable-rebuilds \
         --disable-shared \
+        --with-pic \
         --with-included-modules="arabic-fc,basic-fc,basic-x,hangul-fc,hebrew-fc,indic-fc,khmer-fc,syriac-fc,thai-fc,tibetan-fc"
 
     %{l_make} %{l_mflags -O}
