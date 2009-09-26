@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      3.4
-Release:      20090703
+Version:      3.5
+Release:      20090926
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/libmsgque/libmsgque-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-tclcfg-path=`pwd` \
         --disable-shared
     %{l_make} %{l_mflags -O}

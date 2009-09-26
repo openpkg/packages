@@ -1,21 +1,21 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-06-30 08:36:53 +0200
-+++ Makefile.in	2009-07-03 19:42:50 +0200
-@@ -253,9 +253,7 @@
+--- Makefile.in.orig	2009-09-25 16:29:35 +0200
++++ Makefile.in	2009-09-26 17:24:54 +0200
+@@ -255,9 +255,7 @@
  uudecode = @uudecode@
  AUTOMAKE_OPTIONS = check-news 
  ACLOCAL_AMFLAGS = -I m4
--SUBDIRS = src win example/c example/tcl tclmsgque ccmsgque \
--	$(am__append_1) $(am__append_2) $(am__append_3) acmds tests \
+-SUBDIRS = src win example/c example/tcl tclmsgque $(am__append_1) \
+-	$(am__append_2) $(am__append_3) $(am__append_4) acmds tests \
 -	docs
 +SUBDIRS = src
  CTAGSFLAGS = --c-kinds=+p
  mann_MANS = man/mann/libmsgque.n man/mann/tclmsgque.n man/mann/javamsgque.n \
- 	      man/mann/pymsgque.n man/mann/csmsgque.n
+ 	      man/mann/pymsgque.n man/mann/csmsgque.n man/mann/ccmsgque.n
 Index: configure
---- configure.orig	2009-06-30 08:36:50 +0200
-+++ configure	2009-07-03 19:46:31 +0200
-@@ -19137,11 +19137,6 @@
+--- configure.orig	2009-09-25 16:29:36 +0200
++++ configure	2009-09-26 17:24:33 +0200
+@@ -19300,11 +19300,6 @@
  	fi
  
  	## check if a public 'tcl.h' header file is available
@@ -27,7 +27,7 @@ Index: configure
  
  	## check for empty TCL_INCLUDE_SPEC
  	test -z ${TCL_INCLUDE_SPEC} && TCL_INCLUDE_SPEC="-I${TCL_INCLUDE_DIR}"
-@@ -19152,13 +19147,6 @@
+@@ -19315,13 +19310,6 @@
    done
  done
  
