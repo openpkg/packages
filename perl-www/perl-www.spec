@@ -28,7 +28,7 @@
 %define       V_uri_fetch                             0.08
 %define       V_uri_find                              20090319
 %define       V_uri_find_simple                       1.01
-%define       V_cgi                                   3.47
+%define       V_cgi                                   3.48
 %define       V_cgi_untaint                           1.26
 %define       V_cgi_auth                              3.00
 %define       V_cgi_simple                            0.077
@@ -102,7 +102,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090923
+Release:      20090927
 
 #   package options
 %option       with_curl  no
