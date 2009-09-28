@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_external 1.1.1
-%define       V_internal b3817.g3817
+%define       V_external 1.1.2
+%define       V_internal b4069.g4070
 
 #   package information
 Name:         vortex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_external}
-Release:      20090429
+Release:      20090928
 
 #   package options
 %option       with_ssl     yes
@@ -117,6 +117,8 @@ AutoReqProv:  no
 %endif
         --disable-vortex-log \
         --disable-vortex-doc \
+        --disable-py-vortex \
+        --disable-py-vortex-log \
         --disable-shared
 
     %{l_make} %{l_mflags -O}
