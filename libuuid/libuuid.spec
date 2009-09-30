@@ -109,6 +109,8 @@ AutoReqProv:  no
             -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
             $man $RPM_BUILD_ROOT%{l_prefix}/man/man3/$basename
     done
+    mv  $RPM_BUILD_ROOT%{l_prefix}/man/man3/uuid.3 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3/uuid-ef2s.3
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
