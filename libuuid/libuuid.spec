@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090918
+Release:      20090930
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/e2fsprogs/e2fsprogs-%{V_major}.%{V_minor}.tar.gz
@@ -86,8 +86,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/include/e2fs/uuid \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/e2fs \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_shtool} install -c -s -m 755 \
@@ -98,9 +98,9 @@ AutoReqProv:  no
         -e 's;E2fsprogs version @E2FSPROGS_VERSION@;;' \
         misc/uuidgen.1.in $RPM_BUILD_ROOT%{l_prefix}/man/man1/uuidgen.1
     %{l_shtool} install -c -m 644 \
-        lib/uuid/uuid.h $RPM_BUILD_ROOT%{l_prefix}/include/
+        lib/uuid/uuid.h $RPM_BUILD_ROOT%{l_prefix}/include/e2fs/uuid/
     %{l_shtool} install -c -m 644 \
-        lib/uuid/libuuid.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        lib/uuid/libuuid.a $RPM_BUILD_ROOT%{l_prefix}/lib/e2fs/
     for man in lib/uuid/*.3.in; do
         basename=`echo $man | sed -e 's;^.*/\([^/]*\)\.in$;\1;'`
         %{l_shtool} install -c -m 644 \
