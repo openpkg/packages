@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_build 2245
-%define       V_date  20090502
+%define       V_date  20090929
 
 #   package information
 Name:         x264
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_build}
-Release:      20090503
+Release:      20090930
 
 #   list of sources
 Source0:      ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-%{V_date}-%{V_build}.tar.bz2
