@@ -25,7 +25,7 @@
 %define       V_typetools   2.79
 %define       V_t1utils     1.34
 %define       V_autofont    0.96
-%define       V_fontools    20070807
+%define       V_fontools    20090409
 
 #   package information
 Name:         lcdf-typetools
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20090614
+Release:      20090930
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
