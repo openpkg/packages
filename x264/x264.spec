@@ -28,7 +28,7 @@
 #   package information
 Name:         x264
 Summary:      H.264 Codec Library
-URL:          http://www.videolan.org/developers/x264.html
+URL:          http://x264.nl/
 Vendor:       Laurent Aimar, Loren Merritt et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
