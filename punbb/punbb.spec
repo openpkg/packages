@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CMS
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090705
+Release:      20091002
 
 #   list of sources
 Source0:      http://punbb.informer.com/download/punbb-%{V_dist}.tar.gz
@@ -95,6 +95,7 @@ AutoReqProv:  no
 
     #   install main program files
     find . -name ".svn" -type d -print | xargs rm -rf
+    find . -name "*.orig" -type f -print | xargs rm -f
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/
     cp -p .htaccess.dist $RPM_BUILD_ROOT%{l_prefix}/lib/punbb/.htaccess
 
@@ -146,9 +147,9 @@ AutoReqProv:  no
           echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc punbb start"
           echo "4. install the PunBB database by accessing the"
           echo "   following URL and proceeding through its menus:"
-          echo "   http://localhost:8080/punbb/install.php"
+          echo "   http://localhost:8080/punbb/admin/install.php"
           echo "5. cleanup after installation to enable run-time:"
-          echo "   \$ rm -f $RPM_INSTALL_PREFIX/lib/punbb/install.php"
+          echo "   \$ rm -f $RPM_INSTALL_PREFIX/lib/punbb/admin/install.php"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
