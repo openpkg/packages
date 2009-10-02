@@ -1,6 +1,6 @@
 Index: auth1.c
---- auth1.c.orig	2008-07-09 12:54:05 +0200
-+++ auth1.c	2009-02-25 11:20:14 +0100
+--- auth1.c.orig	2009-03-08 01:40:28 +0100
++++ auth1.c	2009-10-02 13:10:17 +0200
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -11,7 +11,7 @@ Index: auth1.c
  
  /* import */
  extern ServerOptions options;
-@@ -392,6 +395,10 @@
+@@ -384,6 +387,10 @@
  {
  	u_int ulen;
  	char *user, *style = NULL;
@@ -22,7 +22,7 @@ Index: auth1.c
  
  	/* Get the name of the user that we wish to log in as. */
  	packet_read_expect(SSH_CMSG_USER);
-@@ -403,6 +410,25 @@
+@@ -395,6 +402,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = '\0';
  
@@ -49,8 +49,8 @@ Index: auth1.c
  	authctxt->style = style;
  
 Index: auth2.c
---- auth2.c.orig	2008-11-05 06:20:46 +0100
-+++ auth2.c	2009-02-25 11:20:14 +0100
+--- auth2.c.orig	2009-06-22 08:11:07 +0200
++++ auth2.c	2009-10-02 13:10:17 +0200
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -99,8 +99,8 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
---- servconf.c.orig	2009-01-28 06:31:23 +0100
-+++ servconf.c	2009-02-25 12:21:31 +0100
+--- servconf.c.orig	2009-06-21 12:26:17 +0200
++++ servconf.c	2009-10-02 13:10:17 +0200
 @@ -128,6 +128,9 @@
  	options->adm_forced_command = NULL;
  	options->chroot_directory = NULL;
@@ -160,7 +160,7 @@ Index: servconf.c
  		    filename, linenum, arg);
 Index: servconf.h
 --- servconf.h.orig	2009-01-28 06:31:23 +0100
-+++ servconf.h	2009-02-25 11:20:14 +0100
++++ servconf.h	2009-10-02 13:10:17 +0200
 @@ -151,6 +151,14 @@
  	int	num_permitted_opens;
  
@@ -177,8 +177,8 @@ Index: servconf.h
  
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
---- sshd_config.5.orig	2009-02-23 01:00:24 +0100
-+++ sshd_config.5	2009-02-25 11:20:14 +0100
+--- sshd_config.5.orig	2009-08-28 02:27:08 +0200
++++ sshd_config.5	2009-10-02 13:10:17 +0200
 @@ -104,6 +104,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

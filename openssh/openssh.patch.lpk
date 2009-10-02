@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-11-05 06:20:46 +0100
-+++ Makefile.in	2009-02-25 12:22:32 +0100
-@@ -86,7 +86,7 @@
- 	auth-krb5.o \
+--- Makefile.in.orig	2009-08-28 02:47:38 +0200
++++ Makefile.in	2009-10-02 13:11:31 +0200
+@@ -88,7 +88,7 @@
  	auth2-gss.o gss-serv.o gss-serv-krb5.o \
  	loginrec.o auth-pam.o auth-shadow.o auth-sia.o md5crypt.o \
--	audit.o audit-bsm.o platform.o sftp-server.o sftp-common.o
-+	audit.o audit-bsm.o platform.o sftp-server.o sftp-common.o ldapauth.o
+ 	audit.o audit-bsm.o platform.o sftp-server.o sftp-common.o \
+-	roaming_common.o
++	roaming_common.o ldapauth.o
  
  MANPAGES	= moduli.5.out scp.1.out ssh-add.1.out ssh-agent.1.out ssh-keygen.1.out ssh-keyscan.1.out ssh.1.out sshd.8.out sftp-server.8.out sftp.1.out ssh-rand-helper.8.out ssh-keysign.8.out sshd_config.5.out ssh_config.5.out
  MANPAGES_IN	= moduli.5 scp.1 ssh-add.1 ssh-agent.1 ssh-keygen.1 ssh-keyscan.1 ssh.1 sshd.8 sftp-server.8 sftp.1 ssh-rand-helper.8 ssh-keysign.8 sshd_config.5 ssh_config.5
 Index: README.lpk
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ README.lpk	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ README.lpk	2009-10-02 13:11:08 +0200
 @@ -0,0 +1,267 @@
 +OpenSSH LDAP PUBLIC KEY PATCH 
 +Copyright (c) 2003 Eric AUGE (eau@phear.org)
@@ -283,7 +283,7 @@ Index: README.lpk
 +  - Andrea Barisani <andrea@inversepath.com>
 Index: auth-rsa.c
 --- auth-rsa.c.orig	2008-07-02 14:37:30 +0200
-+++ auth-rsa.c	2009-02-25 12:22:32 +0100
++++ auth-rsa.c	2009-10-02 13:11:08 +0200
 @@ -174,10 +174,96 @@
  	FILE *f;
  	u_long linenum = 0;
@@ -382,8 +382,8 @@ Index: auth-rsa.c
  	file = authorized_keys_file(pw);
  	debug("trying public RSA key file %s", file);
 Index: auth2-pubkey.c
---- auth2-pubkey.c.orig	2008-07-04 04:54:25 +0200
-+++ auth2-pubkey.c	2009-02-25 12:22:32 +0100
+--- auth2-pubkey.c.orig	2009-03-08 01:40:28 +0100
++++ auth2-pubkey.c	2009-10-02 13:11:08 +0200
 @@ -55,6 +55,10 @@
  #include "monitor_wrap.h"
  #include "misc.h"
@@ -395,7 +395,7 @@ Index: auth2-pubkey.c
  /* import */
  extern ServerOptions options;
  extern u_char *session_id2;
-@@ -187,10 +191,79 @@
+@@ -183,10 +187,79 @@
  	u_long linenum = 0;
  	Key *found;
  	char *fp;
@@ -476,9 +476,9 @@ Index: auth2-pubkey.c
  	f = auth_openkeyfile(file, pw, options.strict_modes);
  
 Index: config.h.in
---- config.h.in.orig	2009-02-23 01:18:12 +0100
-+++ config.h.in	2009-02-25 12:22:32 +0100
-@@ -563,6 +563,9 @@
+--- config.h.in.orig	2009-09-26 08:31:14 +0200
++++ config.h.in	2009-10-02 13:11:08 +0200
+@@ -575,6 +575,9 @@
  /* Define to 1 if you have the <linux/if_tun.h> header file. */
  #undef HAVE_LINUX_IF_TUN_H
  
@@ -489,9 +489,9 @@ Index: config.h.in
  #undef HAVE_LOGIN
  
 Index: configure.ac
---- configure.ac.orig	2009-02-16 05:37:03 +0100
-+++ configure.ac	2009-02-25 12:22:32 +0100
-@@ -1314,6 +1314,37 @@
+--- configure.ac.orig	2009-09-11 06:56:08 +0200
++++ configure.ac	2009-10-02 13:11:08 +0200
+@@ -1319,6 +1319,37 @@
  	esac ]
  )
  
@@ -529,7 +529,7 @@ Index: configure.ac
  dnl    Checks for library functions. Please keep in alphabetical order
  AC_CHECK_FUNCS( \
  	arc4random \
-@@ -4163,6 +4194,7 @@
+@@ -4229,6 +4260,7 @@
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
  echo "              TCP Wrappers support: $TCPW_MSG"
@@ -538,9 +538,9 @@ Index: configure.ac
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: configure
---- configure.orig	2009-02-23 01:18:14 +0100
-+++ configure	2009-02-25 12:22:32 +0100
-@@ -1340,6 +1340,7 @@
+--- configure.orig	2009-09-26 08:31:15 +0200
++++ configure	2009-10-02 13:11:09 +0200
+@@ -1468,6 +1468,7 @@
    --with-tcp-wrappers[=PATH] Enable tcpwrappers support (optionally in PATH)
    --with-libedit[=PATH]   Enable libedit support for sftp
    --with-audit=module     Enable EXPERIMENTAL audit support (modules=debug,bsm)
@@ -548,7 +548,7 @@ Index: configure
    --with-ssl-dir=PATH     Specify path to OpenSSL installation
    --without-openssl-header-check Disable OpenSSL version consistency check
    --with-ssl-engine       Enable OpenSSL (hardware) ENGINE support
-@@ -12767,6 +12768,85 @@
+@@ -13411,6 +13412,85 @@
  fi
  
  
@@ -634,7 +634,7 @@ Index: configure
  
  
  
-@@ -30543,6 +30623,7 @@
+@@ -32225,6 +32305,7 @@
  echo "                 Smartcard support: $SCARD_MSG"
  echo "                     S/KEY support: $SKEY_MSG"
  echo "              TCP Wrappers support: $TCPW_MSG"
@@ -643,11 +643,11 @@ Index: configure
  echo "                   libedit support: $LIBEDIT_MSG"
  echo "  Solaris process contract support: $SPC_MSG"
 Index: ldapauth.c
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ ldapauth.c	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ ldapauth.c	2009-10-02 13:11:09 +0200
 @@ -0,0 +1,576 @@
 +/* 
-+ * $Id: openssh.patch.lpk,v 1.2 2009/02/25 11:30:07 rse Exp $
++ * $Id: openssh.patch.lpk,v 1.3 2009/10/02 11:17:28 rse Exp $
 + */
 +
 +/*
@@ -1223,11 +1223,11 @@ Index: ldapauth.c
 +
 +#endif /* WITH_LDAP_PUBKEY */
 Index: ldapauth.h
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ ldapauth.h	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ ldapauth.h	2009-10-02 13:11:09 +0200
 @@ -0,0 +1,124 @@
 +/*
-+ * $Id: openssh.patch.lpk,v 1.2 2009/02/25 11:30:07 rse Exp $ 
++ * $Id: openssh.patch.lpk,v 1.3 2009/10/02 11:17:28 rse Exp $ 
 + */
 +
 +/*
@@ -1351,8 +1351,8 @@ Index: ldapauth.h
 +
 +#endif
 Index: lpk-user-example.txt
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ lpk-user-example.txt	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ lpk-user-example.txt	2009-10-02 13:11:09 +0200
 @@ -0,0 +1,117 @@
 +
 +Post to ML -> User Made Quick Install Doc.
@@ -1472,8 +1472,8 @@ Index: lpk-user-example.txt
 +
 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 Index: openssh-lpk_openldap.schema
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ openssh-lpk_openldap.schema	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ openssh-lpk_openldap.schema	2009-10-02 13:11:09 +0200
 @@ -0,0 +1,19 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1495,8 +1495,8 @@ Index: openssh-lpk_openldap.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: openssh-lpk_sun.schema
---- /dev/null	2009-02-25 12:22:00 +0100
-+++ openssh-lpk_sun.schema	2009-02-25 12:22:32 +0100
+--- /dev/null	2009-10-02 13:11:22 +0200
++++ openssh-lpk_sun.schema	2009-10-02 13:11:09 +0200
 @@ -0,0 +1,21 @@
 +#
 +# LDAP Public Key Patch schema for use with openssh-ldappubkey
@@ -1520,8 +1520,8 @@ Index: openssh-lpk_sun.schema
 +	MUST ( sshPublicKey $ uid ) 
 +	)
 Index: servconf.c
---- servconf.c.orig	2009-01-28 06:31:23 +0100
-+++ servconf.c	2009-02-25 12:24:13 +0100
+--- servconf.c.orig	2009-06-21 12:26:17 +0200
++++ servconf.c	2009-10-02 13:11:59 +0200
 @@ -42,6 +42,10 @@
  #include "channels.h"
  #include "groupaccess.h"
@@ -1623,7 +1623,7 @@ Index: servconf.c
 +	{ _DEFAULT_STI_TOKEN, sSearchTimeout, SSHCFG_GLOBAL },
 +	{ _DEFAULT_LDP_TOKEN, sLdapConf, SSHCFG_GLOBAL },
 +#endif
- 	{ "useprivilegeseparation", sUsePrivilegeSeparation, SSHCFG_GLOBAL },
+ 	{ "useprivilegeseparation", sUsePrivilegeSeparation, SSHCFG_GLOBAL},
  	{ "acceptenv", sAcceptEnv, SSHCFG_GLOBAL },
  	{ "permittunnel", sPermitTunnel, SSHCFG_GLOBAL },
 @@ -1307,6 +1376,107 @@
@@ -1736,7 +1736,7 @@ Index: servconf.c
  		fatal("%s line %d: Missing handler for opcode %s (%d)",
 Index: servconf.h
 --- servconf.h.orig	2009-01-28 06:31:23 +0100
-+++ servconf.h	2009-02-25 12:22:32 +0100
++++ servconf.h	2009-10-02 13:11:09 +0200
 @@ -16,6 +16,10 @@
  #ifndef SERVCONF_H
  #define SERVCONF_H
@@ -1759,9 +1759,9 @@ Index: servconf.h
  	int	num_permitted_opens;
  
 Index: sshd.c
---- sshd.c.orig	2009-01-28 06:31:23 +0100
-+++ sshd.c	2009-02-25 12:22:32 +0100
-@@ -126,6 +126,10 @@
+--- sshd.c.orig	2009-06-21 12:26:17 +0200
++++ sshd.c	2009-10-02 13:11:09 +0200
+@@ -127,6 +127,10 @@
  int deny_severity;
  #endif /* LIBWRAP */
  
@@ -1772,7 +1772,7 @@ Index: sshd.c
  #ifndef O_NOCTTY
  #define O_NOCTTY	0
  #endif
-@@ -1483,6 +1487,16 @@
+@@ -1484,6 +1488,16 @@
  		exit(1);
  	}
  
@@ -1790,9 +1790,9 @@ Index: sshd.c
  
  	/* Store privilege separation user for later use if required. */
 Index: sshd_config.5
---- sshd_config.5.orig	2009-02-23 01:00:24 +0100
-+++ sshd_config.5	2009-02-25 12:22:32 +0100
-@@ -1005,6 +1005,62 @@
+--- sshd_config.5.orig	2009-08-28 02:27:08 +0200
++++ sshd_config.5	2009-10-02 13:11:09 +0200
+@@ -1010,6 +1010,62 @@
  program.
  The default is
  .Pa /usr/X11R6/bin/xauth .
@@ -1857,7 +1857,7 @@ Index: sshd_config.5
  .Xr sshd 8
 Index: sshd_config
 --- sshd_config.orig	2008-07-02 14:35:43 +0200
-+++ sshd_config	2009-02-25 12:22:32 +0100
++++ sshd_config	2009-10-02 13:11:09 +0200
 @@ -109,6 +109,19 @@
  # no default banner path
  #Banner none
