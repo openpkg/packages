@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Filesystem
 License:      GPL
-Version:      3.4.0
-Release:      20090719
+Version:      3.4.2
+Release:      20091002
 
 #   package options
 %option       with_pam   no
@@ -107,7 +107,7 @@ AutoReqProv:  no
     cd source3
     CC="%{l_cc}"
     CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="%{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
+    CPPFLAGS="-I`pwd`/iniparser/src %{l_cppflags openssl} -DOPENSSL_DISABLE_OLD_DES_SUPPORT"
     LDFLAGS="%{l_ldflags}"
     LIBS=""
 %if "%{with_pam}" == "yes"
