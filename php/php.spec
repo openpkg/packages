@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20090909
+Release:      20091002
 
 #   package options
 %option       with_suhosin              no
@@ -61,6 +61,7 @@ Release:      20090909
 %option       with_imap                 no
 %option       with_imap_annotate        no
 %option       with_json                 no
+%option       with_tokenizer            no
 %option       with_mbregex              no
 %option       with_mbstring             no
 %option       with_mcrypt               no
@@ -481,6 +482,11 @@ AutoReqProv:  no
         --enable-json \
 %else
         --disable-json \
+%endif
+%if "%{with_tokenizer}" == "yes"
+        --enable-tokenizer \
+%else
+        --disable-tokenizer \
 %endif
 %if "%{with_xml}" == "yes"
         --enable-xml \
