@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      0.4
-Release:      20090930
+Release:      20091002
 
 #   list of sources
 Source0:      http://launchpad.net/libdrizzle/trunk/%{version}/+download/libdrizzle-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog libdrizzle = {
         version   = %{version}
-        url       = https://launchpad.net/libdrizzle/+download
+        url       = http://launchpad.net/libdrizzle/+download
         regex     = libdrizzle-(__VER__)\.tar\.gz
     }
 
