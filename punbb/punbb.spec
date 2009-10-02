@@ -55,6 +55,7 @@ PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
 PreReq:       apache-php::with_zlib = yes
 PreReq:       apache-php::with_xml = yes
+PreReq:       apache-php::with_tokenizer = yes
 PreReq:       pcre
 PreReq:       pcre::with_utf8 = yes
 PreReq:       postgresql >= 8.2.4-20070906
