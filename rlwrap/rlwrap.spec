@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      0.30
-Release:      20080108
+Version:      0.32
+Release:      20091003
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-%{version}.tar.gz
