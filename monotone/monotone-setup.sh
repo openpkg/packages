@@ -47,8 +47,8 @@ case "$cmd" in
         ) | @l_prefix@/bin/mtn \
             --keydir="@l_prefix@/etc/monotone/monotone-server/keys/" \
             genkey "$server_address" >/dev/null 2>&1
-        chown @l_rusr@:@l_rgrp@ "@l_prefix@/etc/monotone/monotone-server/keys/$server_address"
-        chmod 664 "@l_prefix@/etc/monotone/monotone-server/keys/$server_address"
+        chown @l_rusr@:@l_rgrp@ @l_prefix@/etc/monotone/monotone-server/keys/$server_address.*
+        chmod 664 @l_prefix@/etc/monotone/monotone-server/keys/$server_address.*
 
         #   setting up ACLs
         echo "++ setting up server ACLs \"@l_prefix@/etc/monotone/monotone-server/{read,write}-permissions\""
