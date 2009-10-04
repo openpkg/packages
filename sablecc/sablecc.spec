@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 4.0b1
+%define       V_dist 4-beta.1
+
 #   package information
 Name:         sablecc
 Summary:      Parser Generator for Java
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      Apache
-Version:      3.2
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20091004
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sablecc/sablecc-%{version}.zip
+Source0:      http://switch.dl.sourceforge.net/sablecc/sablecc-%{V_dist}.zip
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,9 +60,9 @@ AutoReqProv:  no
 
 %track
     prog sablecc = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://sourceforge.net/projects/sablecc/files/
-        regex     = sablecc-(\d+\.\d+)\.zip
+        regex     = sablecc-(\d+\.\d+|\d+-beta\.\d+)\.zip
     }
 
 %prep
