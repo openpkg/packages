@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      3.1.1
-Release:      20090921
+Release:      20091005
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
@@ -81,7 +81,7 @@ AutoReqProv:  no
         --with-bash-completion=%{l_prefix}/etc/source-highlight \
         --with-boost=%{l_prefix} \
         --with-boost-libdir=%{l_prefix}/lib \
-        --with-boost-regex=boost_regex-mt \
+        --with-boost-regex=boost_regex \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
