@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      GPL
-Version:      1.3.12
-Release:      20080101
+Version:      1.3.13
+Release:      20091007
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
