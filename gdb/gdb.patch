@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2007-10-10 19:09:32 +0200
-+++ Makefile.in	2007-10-11 08:17:24 +0200
-@@ -478,10 +478,6 @@
+--- Makefile.in.orig	2009-10-06 18:38:07 +0200
++++ Makefile.in	2009-10-07 19:36:16 +0200
+@@ -610,10 +610,6 @@
  	"CXX_FOR_BUILD=$(CXX_FOR_BUILD)" \
  	"EXPECT=$(EXPECT)" \
  	"FLEX=$(FLEX)" \
@@ -9,18 +9,18 @@ Index: Makefile.in
 -	"INSTALL_DATA=$(INSTALL_DATA)" \
 -	"INSTALL_PROGRAM=$(INSTALL_PROGRAM)" \
 -	"INSTALL_SCRIPT=$(INSTALL_SCRIPT)" \
+ 	"LDFLAGS_FOR_BUILD=$(LDFLAGS_FOR_BUILD)" \
  	"LEX=$(LEX)" \
  	"M4=$(M4)" \
- 	"MAKE=$(MAKE)" \
 Index: gdb/configure
---- gdb/configure.orig	2007-09-29 22:54:13 +0200
-+++ gdb/configure	2007-10-11 08:17:24 +0200
-@@ -10908,7 +10908,7 @@
+--- gdb/configure.orig	2009-10-01 21:37:31 +0200
++++ gdb/configure	2009-10-07 19:37:09 +0200
+@@ -9732,7 +9732,7 @@
  
- 
- 
--for ac_header in curses.h cursesX.h ncurses.h ncurses/ncurses.h
-+for ac_header in ncurses.h ncurses/ncurses.h curses.h cursesX.h
- do
- as_ac_Header=`echo "ac_cv_header_$ac_header" | $as_tr_sh`
- if eval "test \"\${$as_ac_Header+set}\" = set"; then
+     fi ;;
+ esac
+-for ac_header in curses.h cursesX.h ncurses.h ncurses/ncurses.h ncurses/term.h
++for ac_header in ncurses.h ncurses/ncurses.h ncurses/term.h curses.h cursesX.h 
+ do :
+   as_ac_Header=`$as_echo "ac_cv_header_$ac_header" | $as_tr_sh`
+ ac_fn_c_check_header_mongrel "$LINENO" "$ac_header" "$as_ac_Header" "$ac_includes_default"
