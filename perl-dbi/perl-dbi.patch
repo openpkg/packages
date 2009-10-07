@@ -1,6 +1,6 @@
-Index: DBD-SQLite-1.26_03/Makefile.PL
---- DBD-SQLite-1.26_03/Makefile.PL.orig	2009-08-12 07:53:19 +0200
-+++ DBD-SQLite-1.26_03/Makefile.PL	2009-09-16 12:13:17 +0200
+Index: DBD-SQLite-1.26_04/Makefile.PL
+--- DBD-SQLite-1.26_04/Makefile.PL.orig	2009-08-12 07:53:19 +0200
++++ DBD-SQLite-1.26_04/Makefile.PL	2009-09-16 12:13:17 +0200
 @@ -17,46 +17,7 @@
  	return @_;
  }
