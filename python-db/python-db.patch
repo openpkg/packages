@@ -1,9 +1,9 @@
-Index: psycopg2-2.0.12/psycopg/config.h
---- psycopg2-2.0.12/psycopg/config.h.orig	2007-04-11 14:12:37 +0200
-+++ psycopg2-2.0.12/psycopg/config.h	2007-05-17 17:50:16 +0200
-@@ -115,10 +115,11 @@
+Index: psycopg2-2.0.13/psycopg/config.h
+--- psycopg2-2.0.13/psycopg/config.h.orig	2009-04-26 14:09:21 +0200
++++ psycopg2-2.0.13/psycopg/config.h	2009-10-08 22:31:01 +0200
+@@ -140,10 +140,11 @@
  
- #if defined(__FreeBSD__) || (defined(_WIN32) && !defined(__GNUC__)) || defined(__sun__)
+ #if (defined(__FreeBSD__) && __FreeBSD_version < 503000) || (defined(_WIN32) && !defined(__GNUC__)) || defined(__sun__) || defined(sun)
  /* what's this, we have no round function either? */
 -static double round(double num)
 +static double my_round(double num)
@@ -14,16 +14,16 @@ Index: psycopg2-2.0.12/psycopg/config.h
  #endif
  
  /* postgresql < 7.4 does not have PQfreemem */
-Index: psycopg2-2.0.12/setup.py
---- psycopg2-2.0.12/setup.py.orig	2007-04-11 17:03:50 +0200
-+++ psycopg2-2.0.12/setup.py	2007-05-17 17:51:26 +0200
-@@ -191,6 +191,9 @@
- 
-         self.include_dirs.append(".")
-         self.libraries.append("pq")
-+        self.libraries.append("ssl")
-+        self.libraries.append("crypto")
-+        self.libraries.append("crypt")
+Index: psycopg2-2.0.13/setup.py
+--- psycopg2-2.0.13/setup.py.orig	2009-10-04 23:37:14 +0200
++++ psycopg2-2.0.13/setup.py	2009-10-08 23:15:48 +0200
+@@ -203,6 +203,9 @@
+                     os.path.join(self.get_pg_config("libdir"), "libpq.a"))
+         else:
+             self.libraries.append("pq")
++            self.libraries.append("ssl")
++            self.libraries.append("crypto")
++            self.libraries.append("crypt")
  
          try:
              self.library_dirs.append(self.get_pg_config("libdir"))
