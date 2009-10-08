@@ -1,6 +1,6 @@
-Index: davical-0.9.7.2/dba/appuser_permissions.txt
---- davical-0.9.7.2/dba/appuser_permissions.txt.orig	2009-06-22 11:09:57 +0200
-+++ davical-0.9.7.2/dba/appuser_permissions.txt	2009-07-11 23:09:37 +0200
+Index: davical-0.9.7.4/dba/appuser_permissions.txt
+--- davical-0.9.7.4/dba/appuser_permissions.txt.orig	2009-09-13 05:16:08 +0200
++++ davical-0.9.7.4/dba/appuser_permissions.txt	2009-10-08 22:27:36 +0200
 @@ -1,57 +1,44 @@
 -#
 -# This file is used by update-rscds-database to set the correct
@@ -93,26 +93,24 @@ Index: davical-0.9.7.2/dba/appuser_permissions.txt
 +     principal_type
 +  TO davical;
  
-Index: davical-0.9.7.2/inc/always.php
---- davical-0.9.7.2/inc/always.php.orig	2009-06-22 11:09:57 +0200
-+++ davical-0.9.7.2/inc/always.php	2009-07-11 23:08:50 +0200
-@@ -67,17 +67,8 @@
+Index: davical-0.9.7.4/inc/always.php
+--- davical-0.9.7.4/inc/always.php.orig	2009-10-08 02:10:04 +0200
++++ davical-0.9.7.4/inc/always.php	2009-10-08 22:31:37 +0200
+@@ -79,15 +79,8 @@
  * access which could break DAViCal completely by causing output to start
  * too early.
  */
 -if ( @file_exists("/etc/davical/".$_SERVER['SERVER_NAME']."-conf.php") ) {
 -  include_once("/etc/davical/".$_SERVER['SERVER_NAME']."-conf.php");
 -}
--else if ( @file_exists("/etc/rscds/".$_SERVER['SERVER_NAME']."-conf.php") ) {
--  include_once("/etc/rscds/".$_SERVER['SERVER_NAME']."-conf.php");
--}
 -else if ( @file_exists("/etc/davical/config.php") ) {
 -  include_once("/etc/davical/config.php");
 -}
 -else if ( @file_exists("../config/config.php") ) {
 -  include_once("../config/config.php");
+-}
 +if ( @file_exists("@l_prefix@/etc/davical/davical-config.php") ) {
 +  include_once("@l_prefix@/etc/davical/davical-config.php");
- }
  else {
    include_once("davical_configuration_missing.php");
+   exit;
