@@ -27,12 +27,11 @@
 %define       V_compress_raw_bzip2   2.021
 %define       V_compress_lzo         1.08
 %define       V_compress_lzf         3.43
-%define       V_io_compress_base     2.015
+%define       V_io_compress          2.021
 %define       V_io_compress_bzip2    2.015
 %define       V_io_compress_zlib     2.015
 %define       V_io_compress_lzop     2.021
 %define       V_io_compress_lzf      2.021
-%define       V_compress_zlib        2.015
 %define       V_compress_bzip2       2.09
 %define       V_io_zlib              1.10
 
@@ -47,21 +46,18 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090902
+Release:      20091009
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Compress/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Compress/Compress-Raw-Bzip2-%{V_compress_raw_bzip2}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Compress/Compress-LZO-%{V_compress_lzo}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Compress/Compress-LZF-%{V_compress_lzf}.tar.gz
-Source4:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Base-%{V_io_compress_base}.tar.gz
-Source5:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Zlib-%{V_io_compress_zlib}.tar.gz
-Source6:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Bzip2-%{V_io_compress_bzip2}.tar.gz
-Source7:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Lzop-%{V_io_compress_lzop}.tar.gz
-Source8:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Lzf-%{V_io_compress_lzf}.tar.gz
-Source9:      http://www.cpan.org/modules/by-module/Compress/Compress-Zlib-%{V_compress_zlib}.tar.gz
-Source10:     http://www.cpan.org/modules/by-module/Compress/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
-Source11:     http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.gz
+Source4:      http://www.cpan.org/modules/by-module/IO/IO-Compress-%{V_io_compress}.tar.gz
+Source5:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Lzop-%{V_io_compress_lzop}.tar.gz
+Source6:      http://www.cpan.org/modules/by-module/IO/IO-Compress-Lzf-%{V_io_compress_lzf}.tar.gz
+Source7:      http://www.cpan.org/modules/by-module/Compress/Compress-Bzip2-%{V_compress_bzip2}.tar.gz
+Source8:      http://www.cpan.org/modules/by-module/IO/IO-Zlib-%{V_io_zlib}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,12 +75,9 @@ AutoReqProv:  no
     - Compress::Raw::Bzip2 (%{V_compress_raw_bzip2})
     - Compress::LZO (%{V_compress_lzo})
     - Compress::LZF (%{V_compress_lzf})
-    - IO::Compress::Base (%{V_io_compress_base})
-    - IO::Compress::Zlib (%{V_io_compress_zlib})
-    - IO::Compress::Bzip2 (%{V_io_compress_bzip2})
+    - IO::Compress (%{V_io_compress})
     - IO::Compress::Lzop (%{V_io_compress_lzop})
     - IO::Compress::Lzf (%{V_io_compress_lzf})
-    - Compress::Zlib (%{V_compress_zlib})
     - Compress::Bzip2 (%{V_compress_bzip2})
     - IO::Zlib (%{V_io_zlib})
 
@@ -109,20 +102,10 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Compress/
         regex     = Compress-LZF-(__VER__)\.tar\.gz
     }
-    prog perl-comp:IO-Compress-Base = {
-        version   = %{V_io_compress_base}
+    prog perl-comp:IO-Compress = {
+        version   = %{V_io_compress}
         url       = http://www.cpan.org/modules/by-module/IO/
-        regex     = IO-Compress-Base-(__VER__)\.tar\.gz
-    }
-    prog perl-comp:IO-Compress-Zlib = {
-        version   = %{V_io_compress_zlib}
-        url       = http://www.cpan.org/modules/by-module/IO/
-        regex     = IO-Compress-Zlib-(__VER__)\.tar\.gz
-    }
-    prog perl-comp:IO-Compress-Bzip2 = {
-        version   = %{V_io_compress_bzip2}
-        url       = http://www.cpan.org/modules/by-module/IO/
-        regex     = IO-Compress-Bzip2-(__VER__)\.tar\.gz
+        regex     = IO-Compress-(__VER__)\.tar\.gz
     }
     prog perl-comp:IO-Compress-Lzop = {
         version   = %{V_io_compress_lzop}
@@ -133,11 +116,6 @@ AutoReqProv:  no
         version   = %{V_io_compress_lzf}
         url       = http://www.cpan.org/modules/by-module/IO/
         regex     = IO-Compress-Lzf-(__VER__)\.tar\.gz
-    }
-    prog perl-comp:Compress-Zlib = {
-        version   = %{V_compress_zlib}
-        url       = http://www.cpan.org/modules/by-module/Compress/
-        regex     = Compress-Zlib-(__VER__)\.tar\.gz
     }
     prog perl-comp:Compress-Bzip2 = {
         version   = %{V_compress_bzip2}
@@ -160,9 +138,6 @@ AutoReqProv:  no
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
-    %setup -q -T -D -a 9
-    %setup -q -T -D -a 10
-    %setup -q -T -D -a 11
 
 %build
 
@@ -175,7 +150,7 @@ AutoReqProv:  no
       echo "INCLUDE    = %{l_prefix}/include"
       echo "LIB        = %{l_prefix}/lib"
     ) >>Compress-Raw-Zlib-%{V_compress_raw_zlib}/config.in
-    %{l_prefix}/bin/perl-openpkg -d Compress-Raw-Zlib-%{V_compress_zlib} \
+    %{l_prefix}/bin/perl-openpkg -d Compress-Raw-Zlib-%{V_compress_raw_zlib} \
         configure build install
 
     #   build XS-based Compress::Raw::Bzip2
@@ -200,9 +175,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE6}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE7}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE8}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE9}  configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE10} configure build install
-    %{l_prefix}/bin/perl-openpkg -d %{SOURCE11} configure build install
 
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
