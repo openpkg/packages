@@ -21,13 +21,12 @@
 ##  SUCH DAMAGE.
 ##
 
-#   FIXME: rse: GCC since 4.3 now officially and unconditionally requires gmp/mpfr!
-#   FIXME: rse: This requires blessing "gmp" and "mpfr" to CORE or include copies into "gcc"
+#   FIXME: rse: with_cxx=yes still broken because tries to partly unconditionally include <iconv.h>
 
 #   package version
 %define       V_full         4.5
 %define       V_comp         45
-%define       V_snap         20090924
+%define       V_snap         20091008
 
 #   package information
 Name:         gcc45
@@ -40,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20090925
+Release:      20091009
 
 #   package options
 %option       with_binutils  yes
@@ -247,6 +246,10 @@ Provides:     gcc = %{version}-%{release}
         ia64-*           ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
         sparc64-freebsd* ) l_cflags="$l_cflags -fPIC"; l_cxxflags="$l_cxxflags -fPIC" ;;
     esac
+%if "%{with_cxx}" == "yes"
+    l_cxxflags="$l_cxxflags %{l_cppflags}"
+    l_libcxxflags="$l_libcxxflags %{l_ldflags}"
+%endif
 
     #   build the package
     MAKE="%{l_make} %{l_mflags}" \
