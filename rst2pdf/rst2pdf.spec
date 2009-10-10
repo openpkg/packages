@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      0.11
-Release:      20090620
+Version:      0.12
+Release:      20091010
 
 #   list of sources
 Source0:      http://rst2pdf.googlecode.com/files/rst2pdf-%{version}.tar.gz
