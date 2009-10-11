@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090919
+Release:      20091011
 
 #   package options
 %option       with_pcap   no
