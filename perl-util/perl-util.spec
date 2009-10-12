@@ -44,7 +44,7 @@
 %define       V_class_contract           1.14
 %define       V_class_declare            0.13
 %define       V_class_declare_attributes 0.07
-%define       V_class_trigger            0.13
+%define       V_class_trigger            0.14
 %define       V_class_errorhandler       0.01
 %define       V_class_whitehole          0.04
 %define       V_class_singleton          1.4
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091008
+Release:      20091012
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
