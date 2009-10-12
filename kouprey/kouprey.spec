@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog kouprey = {
         version   = %{version}
         url       = http://www.deadpixi.com/software/kouprey/
-        regex     = kouprey-(__VER__)\.tar\.gz
+        regex     = kouprey-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
