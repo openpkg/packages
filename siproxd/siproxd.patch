@@ -1,18 +1,18 @@
 Index: src/plugin_shortdial.c
---- src/plugin_shortdial.c.orig	2008-02-02 18:13:31 +0100
-+++ src/plugin_shortdial.c	2008-07-24 08:44:56 +0200
-@@ -23,6 +23,7 @@
+--- src/plugin_shortdial.c.orig	2009-03-24 18:38:42 +0100
++++ src/plugin_shortdial.c	2009-10-12 09:03:16 +0200
+@@ -26,6 +26,7 @@
  #include <stdio.h>
  #include <stdlib.h>
  #include <string.h>
 +#include <unistd.h>
- #include <netinet/in.h>
- #include <arpa/inet.h>
  
+ #include <sys/types.h>
+ #include <netinet/in.h>
 Index: src/proxy.c
---- src/proxy.c.orig	2008-02-24 19:29:38 +0100
-+++ src/proxy.c	2008-07-24 08:44:56 +0200
-@@ -1048,6 +1048,7 @@
+--- src/proxy.c.orig	2009-07-30 19:20:55 +0200
++++ src/proxy.c	2009-10-12 09:02:53 +0200
+@@ -1084,6 +1084,7 @@
                 memcpy(&addr_media, &addr_sess, sizeof(addr_sess));
              }
  
@@ -20,7 +20,7 @@ Index: src/proxy.c
              /*
               * Am I running in front of the routing device? Then I cannot
               * use the external IP to bind a listen socket to, but should
-@@ -1067,6 +1068,7 @@
+@@ -1103,6 +1104,7 @@
                    memcpy(&map_addr, &inside_addr, sizeof (map_addr));
                 }
              }
@@ -29,8 +29,8 @@ Index: src/proxy.c
              sts = rtp_start_fwd(osip_message_get_call_id(mymsg),
                                  client_id,
 Index: src/siproxd.c
---- src/siproxd.c.orig	2008-02-04 21:38:47 +0100
-+++ src/siproxd.c	2008-07-24 08:46:29 +0200
+--- src/siproxd.c.orig	2009-01-07 21:37:11 +0100
++++ src/siproxd.c	2009-10-12 09:02:53 +0200
 @@ -29,6 +29,7 @@
  #include <signal.h>
  #include <netinet/in.h>
@@ -39,7 +39,7 @@ Index: src/siproxd.c
  
  #ifdef  HAVE_GETOPT_H
  #include <getopt.h>
-@@ -144,6 +145,7 @@
+@@ -145,6 +146,7 @@
  
     log_init();
  
@@ -47,7 +47,7 @@ Index: src/siproxd.c
     log_set_stderr(1);
  
  /*
-@@ -232,6 +234,9 @@
+@@ -233,6 +235,9 @@
     if (read_config(configfile, config_search, main_cfg_opts, "") == STS_FAILURE) {
        exit(1);
     }
@@ -58,8 +58,8 @@ Index: src/siproxd.c
      * can load it as well - if required */
     configuration.configfile = strdup(configfile);
 Index: src/utils.c
---- src/utils.c.orig	2008-01-19 17:07:14 +0100
-+++ src/utils.c	2008-07-24 08:44:56 +0200
+--- src/utils.c.orig	2009-07-30 19:02:28 +0200
++++ src/utils.c	2009-10-12 09:02:53 +0200
 @@ -43,6 +43,11 @@
  
  #include <osipparser2/osip_parser.h>

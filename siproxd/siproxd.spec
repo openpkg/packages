@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      GPL
-Version:      0.7.1
-Release:      20080724
+Version:      0.7.2
+Release:      20091012
 
 #   package options
 %option       with_fsl  yes
