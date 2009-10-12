@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      1.6.0
-Release:      20090920
+Version:      1.7.0
+Release:      20091012
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog rabbitmq = {
         version   = %{version}
-        url       = http://www.rabbitmq.com/download.html
+        url       = http://www.rabbitmq.com/server.html
         regex     = rabbitmq-server-generic-unix-(__VER__)\.tar\.gz
     }
 
