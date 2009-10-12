@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.6.4.4
+%define       V_git       1.6.5
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.32.1
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20090919
+Release:      20091012
 
 #   package options
 %option       with_cogito  no
@@ -135,29 +135,30 @@ AutoReqProv:  no
 %build
     #   build GIT core
     ( cd git-%{V_git}
-      libs="-liconv"
-      case "%{l_platform -t}" in
-          *-linux* ) libs="$libs -ldl" ;;
-      esac
-      ( echo "CC                := %{l_cc}"
-        echo "ALL_CFLAGS        := %{l_cflags -O} %{l_cppflags} \$(ALL_CFLAGS)"
-        echo "ALL_LDFLAGS       := %{l_ldflags} \$(ALL_LDFLAGS) $libs"
-        echo "INSTALL            = %{l_shtool} install -c"
-        echo "TAR                = %{l_tar}"
-        echo "CURLDIR            = %{l_prefix}"
-        echo "OPENSSLDIR         = %{l_prefix}"
-        echo "SHELL_PATH         = %{l_prefix}/bin/bash"
-        echo "PERL_PATH          = %{l_prefix}/bin/perl"
-        echo "PYTHON_PATH        = %{l_prefix}/bin/python"
-        echo "GITWEB_CONFIG      = %{l_prefix}/etc/git/gitweb.config.pl"
-        echo "GITWEB_BASE_URL    = /openpkg-cgi/gitweb.d"
-        echo "GITWEB_CSS         = /openpkg-cgi/gitweb.d/gitweb.css"
-        echo "GITWEB_LOGO        = /openpkg-cgi/gitweb.d/git-logo.png"
-        echo "GITWEB_FAVICON     = /openpkg-cgi/gitweb.d/git-favicon.png"
-        echo "GITWEB_PROJECTROOT = %{l_prefix}/var/git"
-        echo "NO_TCLTK           = yes"
-        echo "prefix             = %{l_prefix}"
+      ( echo "GITWEB_CONFIG         = %{l_prefix}/etc/git/gitweb.config.pl"
+        echo "GITWEB_BASE_URL       = /openpkg-cgi/gitweb.d"
+        echo "GITWEB_CSS            = /openpkg-cgi/gitweb.d/gitweb.css"
+        echo "GITWEB_LOGO           = /openpkg-cgi/gitweb.d/git-logo.png"
+        echo "GITWEB_FAVICON        = /openpkg-cgi/gitweb.d/git-favicon.png"
+        echo "GITWEB_PROJECTROOT    = %{l_prefix}/var/git"
+        echo "NEEDS_CRYPTO_WITH_SSL = YesPlease"
       ) >config.mak
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="%{l_cppflags}" \
+      LDFLAGS="%{l_ldflags}" \
+      ./configure \
+          --prefix=%{l_prefix} \
+          --mandir=%{l_prefix}/man \
+          --with-openssl=%{l_prefix} \
+          --with-curl=%{l_prefix} \
+          --with-expat=%{l_prefix} \
+          --with-iconv=%{l_prefix} \
+          --with-zlib=%{l_prefix} \
+          --with-perl=%{l_prefix}/bin/bash \
+          --with-perl=%{l_prefix}/bin/perl \
+          --without-tcltk \
+          --disable-pthreads
       %{l_make} %{l_mflags}
 %if "%{with_doc}" == "yes"
       %{l_make} %{l_mflags} doc
@@ -293,6 +294,7 @@ AutoReqProv:  no
 
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    strip $RPM_BUILD_ROOT%{l_prefix}/libexec/git-core/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
 
     #   create additional directories

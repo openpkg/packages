@@ -1,6 +1,6 @@
 Index: cogito-0.18.2/Makefile
 --- cogito-0.18.2/Makefile.orig	2006-11-17 01:37:24 +0100
-+++ cogito-0.18.2/Makefile	2009-03-04 22:55:27 +0100
++++ cogito-0.18.2/Makefile	2009-10-12 08:59:30 +0200
 @@ -2,8 +2,8 @@
  prefix="$(HOME)"
  
@@ -14,7 +14,7 @@ Index: cogito-0.18.2/Makefile
  
 Index: gc-utils/doc/Makefile
 --- gc-utils/doc/Makefile.orig	2008-08-01 17:39:15 +0200
-+++ gc-utils/doc/Makefile	2009-03-04 22:55:27 +0100
++++ gc-utils/doc/Makefile	2009-10-12 08:59:30 +0200
 @@ -29,17 +29,17 @@
  
  .PHONY: gen install clean uninstall
@@ -37,10 +37,10 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.6.4.4/Documentation/Makefile
---- git-1.6.4.4/Documentation/Makefile.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.4.4/Documentation/Makefile	2009-03-04 22:59:49 +0100
-@@ -50,10 +50,10 @@
+Index: git-1.6.5/Documentation/Makefile
+--- git-1.6.5/Documentation/Makefile.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5/Documentation/Makefile	2009-10-12 08:59:30 +0200
+@@ -51,10 +51,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
  INSTALL_INFO=install-info
@@ -53,10 +53,10 @@ Index: git-1.6.4.4/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.6.4.4/Makefile
---- git-1.6.4.4/Makefile.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.4.4/Makefile	2009-03-04 23:00:34 +0100
-@@ -198,7 +198,7 @@
+Index: git-1.6.5/Makefile
+--- git-1.6.5/Makefile.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5/Makefile	2009-10-12 08:59:52 +0200
+@@ -239,7 +239,7 @@
  infodir = share/info
  gitexecdir = libexec/git-core
  sharedir = $(prefix)/share
@@ -65,7 +65,7 @@ Index: git-1.6.4.4/Makefile
  htmldir = share/doc/git-doc
  ifeq ($(prefix),/usr)
  sysconfdir = /etc
-@@ -844,10 +844,10 @@
+@@ -1045,10 +1045,10 @@
  else
  	ifdef CURLDIR
  		# Try "-Wl,-rpath=$(CURLDIR)/$(lib)" in such a case.
@@ -77,12 +77,21 @@ Index: git-1.6.4.4/Makefile
 -		CURL_LIBCURL = -lcurl
 +		CURL_LIBCURL = -lcurl -lssl -lcrypto
  	endif
- 	BUILTIN_OBJS += builtin-http-fetch.o
- 	EXTLIBS += $(CURL_LIBCURL)
-Index: git-1.6.4.4/perl/Makefile.PL
---- git-1.6.4.4/perl/Makefile.PL.orig	2009-03-04 09:18:50 +0100
-+++ git-1.6.4.4/perl/Makefile.PL	2009-03-04 22:55:27 +0100
-@@ -26,5 +26,6 @@
+ 	PROGRAMS += git-remote-curl$X git-http-fetch$X
+ 	curl_check := $(shell (echo 070908; curl-config --vernum) | sort -r | sed -ne 2p)
+@@ -1086,7 +1086,7 @@
+ 		OPENSSL_LINK =
+ 	endif
+ 	ifdef NEEDS_CRYPTO_WITH_SSL
+-		OPENSSL_LINK += -lcrypto
++		OPENSSL_LIBSSL += -lcrypto
+ 	endif
+ else
+ 	BASIC_CFLAGS += -DNO_OPENSSL
+Index: git-1.6.5/perl/Makefile.PL
+--- git-1.6.5/perl/Makefile.PL.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5/perl/Makefile.PL	2009-10-12 08:59:30 +0200
+@@ -34,5 +34,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
  	MAKEFILE	=> 'perl.mak',
@@ -92,7 +101,7 @@ Index: git-1.6.4.4/perl/Makefile.PL
  );
 Index: stgit-0.14.3/setup.py
 --- stgit-0.14.3/setup.py.orig	2008-06-09 00:26:03 +0200
-+++ stgit-0.14.3/setup.py	2009-03-04 22:55:27 +0100
++++ stgit-0.14.3/setup.py	2009-10-12 08:59:30 +0200
 @@ -61,10 +61,10 @@
        long_description = 'Push/pop utility on top of GIT',
        scripts = ['stg'],
@@ -110,7 +119,7 @@ Index: stgit-0.14.3/setup.py
                      ('share/doc/stgit', glob.glob('doc/*.txt'))]
 Index: stgit-0.14.3/stg
 --- stgit-0.14.3/stg.orig	2006-04-07 23:38:54 +0200
-+++ stgit-0.14.3/stg	2009-03-04 22:55:27 +0100
++++ stgit-0.14.3/stg	2009-10-12 08:59:30 +0200
 @@ -26,12 +26,13 @@
  # It is assumed that the user installed StGIT using the --prefix= option
  prefix, bin = os.path.split(sys.path[0])
