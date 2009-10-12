@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20090928
+Release:      20091012
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog bazaar:bzr = {
         version   = %{V_bzr_full}
-        url       = http://bazaar-vcs.org/Download
+        url       = http://bazaar-vcs.org/SourceDownloads
         regex     = bzr-(\d+(\.\d+)+)\.tar\.gz
     }
     prog bazaar:bzrtools = {
