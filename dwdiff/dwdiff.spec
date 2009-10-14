@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      GPL
-Version:      1.6
-Release:      20091010
+Version:      1.6.1
+Release:      20091014
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tgz
