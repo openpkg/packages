@@ -66,6 +66,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    2.2.1
+%define       V_raphael                  1.0
 
 #   package information
 Name:         dhtml
@@ -78,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20091008
+Release:      20091014
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -125,7 +126,8 @@ Source40:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interfac
 Source41:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/excanvas-%{V_excanvas}.js
 Source42:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
 Source43:     http://extjs.com/deploy/ext-%{V_extjs}.zip
-Source44:     dhtml.txt
+Source44:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/raphael-%{V_raphael}.js
+Source45:     dhtml.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -361,6 +363,11 @@ AutoReqProv:  no
         url       = http://extjs.com/products/extjs/download.php
         regex     = ext-(__VER__)\.zip
     }
+    prog dhtml:raphael = {
+        version   = %{V_raphael}
+        url       = http://raphaeljs.com/
+        regex     = Download\s+v\.\&nbsp;(__VER__)
+    }
 
 %prep
     %setup -q -c -T
@@ -441,7 +448,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/jquery \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/excanvas \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael
     %{l_shtool} install -c -m 644 \
         %{SOURCE prototype-%{V_prototype}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype/
@@ -577,6 +585,9 @@ AutoReqProv:  no
         ext-%{V_extjs}/[A-Z]*
     cp -rp ext-%{V_extjs}/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE raphael-%{V_raphael}.js} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael/raphael.js
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

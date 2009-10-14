@@ -152,3 +152,7 @@ To use these JavaScript libraries...
      <script type="text/javascript" src="/ext/adapter/jquery/ext-jquery-adapter.js"><script>
      <script type="text/javascript" src="/ext/ext-all.js"><script>
 
+   - Raphael
+     <!-- Raphael (http://raphaeljs.com/) -->
+     <script type="text/javascript" src="/dhtml/raphael/raphael.js"><script>
+
