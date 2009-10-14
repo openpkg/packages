@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_base     20060909
-%define       V_subdir   060909
-%define       V_revision 2
+%define       V_base     20091011
+%define       V_subdir   091011
+%define       V_revision 0
 
 #   package information
 Name:         microemacs
@@ -37,11 +37,11 @@ Class:        EVAL
 Group:        Editor
 License:      GPL
 Version:      %{V_base}.%{V_revision}
-Release:      20080101
+Release:      20091014
 
 #   list of sources
-Source0:      http://www.jasspa.com/release_%{V_base}/jasspa-mesrc-%{V_base}-%{V_revision}.tar.gz
-Source1:      http://www.jasspa.com/release_%{V_base}/jasspa-metree-%{V_base}-%{V_revision}.tar.gz
+Source0:      http://www.jasspa.com/release_%{V_base}/jasspa-mesrc-%{V_base}.tar.gz
+Source1:      http://www.jasspa.com/release_%{V_base}/jasspa-metree-%{V_base}.tar.gz
 Source2:      http://www.jasspa.com/release_%{V_base}/me.1
 Patch0:       microemacs.patch
 

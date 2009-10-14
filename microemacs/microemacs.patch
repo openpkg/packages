@@ -14,9 +14,9 @@ Index: jasspa/macros/newuser.emf
      set-variable .newuser.pathdiv ";"
  !endif    
  
-Index: me060909/src/unixterm.c
---- me060909/src/unixterm.c.orig	2006-11-06 00:39:55 +0100
-+++ me060909/src/unixterm.c	2007-06-11 20:43:43 +0200
+Index: me091011/src/unixterm.c
+--- me091011/src/unixterm.c.orig	2006-11-06 00:39:55 +0100
++++ me091011/src/unixterm.c	2007-06-11 20:43:43 +0200
 @@ -430,11 +430,11 @@
              evalResult[0] = '\0' ;
          ll = meStrlen(evalResult) ;
