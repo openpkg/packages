@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      LGPL
-Version:      1.4.1
-Release:      20090902
+Version:      1.5.0
+Release:      20091014
 
 #   list of sources
 Source0:      http://www.zerozone.it/Software/Linux/imap2mbox/imap2mbox-%{version}.tar.gz
