@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %build
     find . -name "*.orig" -print | xargs rm -f
+    rm -f patterns/gmon.out
     cd src
     %{l_shtool} subst \
         -e 's;/usr/share/dict/words;%{l_prefix}/share/cwc/dict/jargon;' \
