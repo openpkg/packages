@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compiler
 License:      GPL
-Version:      2.19.1
-Release:      20090409
+Version:      2.20
+Release:      20091016
 
 #   list of sources
 Source0:      ftp://sources.redhat.com/pub/binutils/releases/binutils-%{version}.tar.bz2
@@ -96,6 +96,8 @@ AutoReqProv:  no
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --includedir=%{l_prefix}/include/binutils \
         --libdir=%{l_prefix}/lib/binutils \
         --disable-werror \
@@ -112,6 +114,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
+        infodir=$RPM_BUILD_ROOT%{l_prefix}/info \
         includedir=$RPM_BUILD_ROOT%{l_prefix}/include/binutils \
         libdir=$RPM_BUILD_ROOT%{l_prefix}/lib/binutils
 
