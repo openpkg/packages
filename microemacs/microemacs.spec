@@ -24,7 +24,6 @@
 #   package version
 %define       V_base     20091011
 %define       V_subdir   091011
-%define       V_revision 0
 
 #   package information
 Name:         microemacs
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      %{V_base}.%{V_revision}
-Release:      20091014
+Version:      %{V_base}
+Release:      20091017
 
 #   list of sources
 Source0:      http://www.jasspa.com/release_%{V_base}/jasspa-mesrc-%{V_base}.tar.gz
@@ -60,12 +59,12 @@ AutoReqProv:  no
 
 %track
     prog microemacs = {
-        version   = %{V_base}-%{V_revision}
+        version   = %{V_base}
         url       = http://www.jasspa.com/downsrc.html
         regex     = jasspa-mesrc-(__VER__)\.tar\.gz
     }
     prog microemacs:macros = {
-        version   = %{V_base}-%{V_revision}
+        version   = %{V_base}
         url       = http://www.jasspa.com/downsrc.html
         regex     = jasspa-metree-(__VER__)\.tar\.gz
     }
