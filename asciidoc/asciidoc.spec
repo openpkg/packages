@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      8.4.4
-Release:      20090427
+Release:      20091017
 
 #   list of sources
 Source0:      http://www.methods.co.nz/asciidoc/asciidoc-%{version}.tar.gz
@@ -48,11 +48,10 @@ AutoReqProv:  no
 %description
     AsciiDoc is a text document format for writing short documents,
     articles, books and UNIX man pages. AsciiDoc files can be translated
-    to HTML and DocBook markups using the asciidoc(1) command.
-
-    AsciiDoc is highly configurable: both the AsciiDoc source file
-    syntax and the backend output markups (which can be almost any type
-    of SGML/XML markup) can be customized and extended by the user.
+    to HTML and DocBook markups using the asciidoc(1) command. AsciiDoc
+    is highly configurable: both the AsciiDoc source file syntax and the
+    backend output markups (which can be almost any type of SGML/XML
+    markup) can be customized and extended by the user.
 
 %track
     prog asciidoc = {
@@ -63,14 +62,8 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst -e 's;\r$;;' \
-        *.conf \
-        docbook-xsl/*.{patch,txt,xsl} \
-        filters/*.{conf,py,txt} \
-        stylesheets/*.css
 
 %build
-    :
 
 %install
     rm -rf $RPM_BUILD_ROOT
