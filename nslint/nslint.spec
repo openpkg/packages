@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      MIT-style
-Version:      2.1a8
-Release:      20080101
+Version:      3.0a2
+Release:      20091017
 
 #   list of sources
 Source0:      ftp://ftp.ee.lbl.gov/nslint-%{version}.tar.gz
