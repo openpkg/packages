@@ -37,9 +37,9 @@ Index: gc-utils/doc/Makefile
  endif
  
  uninstall:
-Index: git-1.6.5/Documentation/Makefile
---- git-1.6.5/Documentation/Makefile.orig	2009-10-11 03:42:04 +0200
-+++ git-1.6.5/Documentation/Makefile	2009-10-12 08:59:30 +0200
+Index: git-1.6.5.1/Documentation/Makefile
+--- git-1.6.5.1/Documentation/Makefile.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5.1/Documentation/Makefile	2009-10-12 08:59:30 +0200
 @@ -51,10 +51,10 @@
  infodir?=$(prefix)/share/info
  MAKEINFO=makeinfo
@@ -53,9 +53,9 @@ Index: git-1.6.5/Documentation/Makefile
  endif
  
  -include ../config.mak.autogen
-Index: git-1.6.5/Makefile
---- git-1.6.5/Makefile.orig	2009-10-11 03:42:04 +0200
-+++ git-1.6.5/Makefile	2009-10-12 08:59:52 +0200
+Index: git-1.6.5.1/Makefile
+--- git-1.6.5.1/Makefile.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5.1/Makefile	2009-10-12 08:59:52 +0200
 @@ -239,7 +239,7 @@
  infodir = share/info
  gitexecdir = libexec/git-core
@@ -88,9 +88,9 @@ Index: git-1.6.5/Makefile
  	endif
  else
  	BASIC_CFLAGS += -DNO_OPENSSL
-Index: git-1.6.5/perl/Makefile.PL
---- git-1.6.5/perl/Makefile.PL.orig	2009-10-11 03:42:04 +0200
-+++ git-1.6.5/perl/Makefile.PL	2009-10-12 08:59:30 +0200
+Index: git-1.6.5.1/perl/Makefile.PL
+--- git-1.6.5.1/perl/Makefile.PL.orig	2009-10-11 03:42:04 +0200
++++ git-1.6.5.1/perl/Makefile.PL	2009-10-12 08:59:30 +0200
 @@ -34,5 +34,6 @@
  	VERSION_FROM    => 'Git.pm',
  	PM		=> \%pm,
