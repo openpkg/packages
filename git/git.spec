@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20091017
+Release:      20091018
 
 #   package options
 %option       with_doc     yes
@@ -63,19 +63,26 @@ Patch0:       git.patch
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, python, perl, gcc, make, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130, bash, python, perl, diffutils, rcs
+BuildPreReq:  OpenPKG, openpkg >= 20040130
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gcc, make, perl-openpkg
+%if "%{with_doc}" == "yes"
+BuildPreReq:  asciidoc, xmlto
+%endif
+BuildPreReq:  bash, perl, diffutils
+PreReq:       bash, perl, diffutils
 BuildPreReq:  zlib, openssl, curl, expat, libiconv
 PreReq:       zlib, openssl, curl, expat, libiconv
+%if "%{with_stgit}" == "yes"
+BuildPreReq:  python
+PreReq:       python
+%endif
 %if "%{with_tig}" == "yes"
 BuildPreReq:  ncurses
 PreReq:       ncurses
 %endif
 %if "%{with_gcutils}" == "yes"
 BuildPreReq:  gzip
-%endif
-%if "%{with_doc}" == "yes"
-BuildPreReq:  asciidoc, xmlto
 %endif
 AutoReq:      no
 AutoReqProv:  no
@@ -155,13 +162,15 @@ AutoReqProv:  no
           --with-expat=%{l_prefix} \
           --with-iconv=%{l_prefix} \
           --with-zlib=%{l_prefix} \
-          --with-perl=%{l_prefix}/bin/bash \
+          --with-bash=%{l_prefix}/bin/bash \
           --with-perl=%{l_prefix}/bin/perl \
           --without-tcltk \
           --disable-pthreads
       %{l_make} %{l_mflags}
 %if "%{with_doc}" == "yes"
-      ( cd Documentation; %{l_make} %{l_mflags} man ) || exit $?
+      ( cd Documentation
+        %{l_make} %{l_mflags} man
+      ) || exit $?
 %endif
     ) || exit $?
 
