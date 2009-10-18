@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Patching
 License:      MIT-style
 Version:      1.1.0
-Release:      20090625
+Release:      20091018
 
 #   list of sources
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
@@ -64,7 +64,8 @@ AutoReqProv:  no
 
 %build
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man
 
 %install
     rm -rf $RPM_BUILD_ROOT
