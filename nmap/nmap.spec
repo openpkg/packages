@@ -32,18 +32,19 @@ Class:        BASE
 Group:        Mapping
 License:      GPL
 Version:      5.00
-Release:      20090717
+Release:      20091018
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
+Patch0:       nmap.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc, gcc::with_cxx = yes, bison, flex
 PreReq:       OpenPKG, openpkg >= 20050615
-BuildPreReq:  libpcap, openssl, getopt, pcre
-PreReq:       libpcap, openssl, getopt, pcre
+BuildPreReq:  python, libpcap, openssl, getopt, pcre
+PreReq:       python, libpcap, openssl, getopt, pcre
 AutoReq:      no
 AutoReqProv:  no
 
@@ -67,6 +68,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/;%{l_prefix}/;g' \
         configure */configure
