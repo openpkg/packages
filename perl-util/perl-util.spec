@@ -94,7 +94,7 @@
 %define       V_capitalization           0.03
 %define       V_check_isa                0.04
 %define       V_package_constants        0.02
-%define       V_carp_clan                6.02
+%define       V_carp_clan                6.03
 
 #   package information
 Name:         perl-util
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091017
+Release:      20091018
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Test/Test-%{V_test}.tar.gz
