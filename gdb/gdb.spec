@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      7.0
-Release:      20091007
+Release:      20091018
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
@@ -75,6 +75,8 @@ AutoReqProv:  no
     LIBS="%{l_ldflags} -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --without-expat \
         --with-libiconv-prefix=%{l_prefix} \
         --disable-werror \
@@ -83,9 +85,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install \
-        prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir

@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Development
 License:      GPL
 Version:      5.8
-Release:      20090710
+Release:      20091018
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ctags/ctags-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-custom-config=%{l_prefix}/etc/ctags/ctags.conf
     %{l_make} %{l_mflags -O}
 
@@ -81,7 +82,8 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
+        exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
