@@ -32,7 +32,7 @@
 %define       V_digest_md5_perl       1.8
 %define       V_digest_hmac           1.01
 %define       V_digest_emac           1.2
-%define       V_digest_whirlpool      1.0.6
+%define       V_digest_whirlpool      1.0.8
 %define       V_crypt_ripemd160       0.04
 %define       V_crypt_enigma          1.3
 %define       V_crypt_unixcrypt       1.0
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20091019
 
 #   package options
 %option       with_pari  no
