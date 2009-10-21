@@ -48,9 +48,9 @@ Index: modules/permissions/parse_config.c
  		*e_exceptions = NULL;
  	}
  
-Index: rtpproxy-1.2.0/main.c
---- rtpproxy-1.2.0/main.c.orig	2009-03-24 05:46:13 +0100
-+++ rtpproxy-1.2.0/main.c	2009-03-24 19:10:36 +0100
+Index: rtpproxy-1.2.1/main.c
+--- rtpproxy-1.2.1/main.c.orig	2009-03-24 05:46:13 +0100
++++ rtpproxy-1.2.1/main.c	2009-03-24 19:10:36 +0100
 @@ -88,7 +88,11 @@
  	bindhost = NULL;
  
