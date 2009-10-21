@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_beanutils     1.8.0
+%define       V_beanutils     1.8.1
 %define       V_cli           1.1
 %define       V_collections   3.2.1
 %define       V_configuration 1.6
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache
 Version:      0
-Release:      20081225
+Release:      20091021
 
 #   list of sources
 Source0:      http://www.apache.org/dist/commons/beanutils/binaries/commons-beanutils-%{V_beanutils}-bin.tar.gz
