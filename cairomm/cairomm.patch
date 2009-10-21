@@ -1,22 +1,21 @@
-Index: data/cairomm-1.0.pc.in
---- data/cairomm-1.0.pc.in.orig	2006-04-21 18:01:30 +0200
-+++ data/cairomm-1.0.pc.in	2006-11-21 15:30:37 +0100
-@@ -8,5 +8,5 @@
- Requires: cairo
- Version: @VERSION@
- Libs: -L${libdir} -lcairomm-1.0
--Cflags: -I${includedir}/cairomm-1.0
-+Cflags: -I${includedir}
- 
 Index: cairomm/Makefile.in
---- cairomm/Makefile.in.orig	2006-08-21 21:17:17 +0200
-+++ cairomm/Makefile.in	2006-11-21 15:31:02 +0100
-@@ -230,7 +230,7 @@
- libcairomm_1_0_la_SOURCES = $(cc_sources) $(h_sources_public) $(h_sources_private) $(cc_sources_private)
+--- cairomm/Makefile.in.orig	2009-10-19 16:07:30 +0200
++++ cairomm/Makefile.in	2009-10-21 17:40:42 +0200
+@@ -312,7 +312,7 @@
+ libcairomm_1_0_la_SOURCES = $(cairomm_cc) $(cairomm_private_h)
+ libcairomm_1_0_la_LDFLAGS = -no-undefined -version-info $(CAIROMM_SO_VERSION)
+ libcairomm_1_0_la_LIBADD = $(CAIROMM_LIBS)
+-cairomm_includedir = $(includedir)/$(CAIROMM_MODULE_NAME)/cairomm
++cairomm_includedir = $(includedir)/cairomm
+ cairomm_include_HEADERS = $(cairomm_public_h)
+ all: all-am
  
- # Install the headers:
--library_includedir = $(includedir)/cairomm-1.0/cairomm
-+library_includedir = $(includedir)/cairomm
- library_include_HEADERS = $(h_sources_public)
- all: all-recursive
- 
+Index: data/cairomm-1.0.pc.in
+--- data/cairomm-1.0.pc.in.orig	2009-08-13 18:08:52 +0200
++++ data/cairomm-1.0.pc.in	2009-10-21 17:41:07 +0200
+@@ -16,4 +16,4 @@
+ URL: http://www.cairographics.org/cairomm/
+ Requires: @CAIROMM_MODULES@
+ Libs: -L${libdir} -lcairomm-@CAIROMM_API_VERSION@
+-Cflags: -I${includedir}/@CAIROMM_MODULE_NAME@ -I${libdir}/@CAIROMM_MODULE_NAME@/include
++Cflags: -I${includedir}
