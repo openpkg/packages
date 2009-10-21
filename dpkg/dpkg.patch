@@ -1,6 +1,6 @@
-Index: lib/dpkg-db.h
---- lib/dpkg-db.h.orig	2009-07-08 11:06:36 +0200
-+++ lib/dpkg-db.h	2009-07-09 11:29:46 +0200
+Index: lib/dpkg/dpkg-db.h
+--- lib/dpkg/dpkg-db.h.orig	2009-07-08 11:06:36 +0200
++++ lib/dpkg/dpkg-db.h	2009-07-09 11:29:46 +0200
 @@ -29,6 +29,7 @@
  
  #include <sys/types.h>
@@ -9,9 +9,9 @@ Index: lib/dpkg-db.h
  
  struct versionrevision {
    unsigned long epoch;
-Index: lib/tarfn.c
---- lib/tarfn.c.orig	2009-07-08 11:06:36 +0200
-+++ lib/tarfn.c	2009-07-09 11:29:46 +0200
+Index: lib/dpkg/tarfn.c
+--- lib/dpkg/tarfn.c.orig	2009-07-08 11:06:36 +0200
++++ lib/dpkg/tarfn.c	2009-07-09 11:29:46 +0200
 @@ -66,7 +66,9 @@
  	int	len;
  	char *	str;
