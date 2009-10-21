@@ -37,7 +37,8 @@ Release:      20091021
 #   list of sources
 Source0:      http://www.apache.org/dist/activemq/apache-activemq/%{version}/apache-activemq-%{version}-bin.tar.gz
 Source1:      activemq.txt
-Source2:      rc.activemq
+Source2:      activemq-ajax.js
+Source3:      rc.activemq
 
 #   build information
 Prefix:       %{l_prefix}
@@ -116,6 +117,9 @@ AutoReqProv:  no
         conf/broker.ks $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/activemq.broker.ks
     %{l_shtool} install -c -m 644 \
         conf/broker.ts $RPM_BUILD_ROOT%{l_prefix}/etc/activemq/activemq.broker.ts
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE activemq-ajax.js} \
+        $RPM_BUILD_ROOT%{l_prefix}/share/activemq/service/ajax.js
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
