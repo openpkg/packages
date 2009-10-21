@@ -152,6 +152,12 @@ AutoReqProv:  no
         json.js json2.js $RPM_BUILD_ROOT%{l_prefix}/share/json/
     %{l_shtool} install -c -m 644 \
         %{SOURCE rfc4627.txt} $RPM_BUILD_ROOT%{l_prefix}/share/json/
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
+    ( echo "Alias /json/ %{l_prefix}/share/json/"
+    ) >json.conf
+    %{l_shtool} install -c -m 644 \
+        json.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
     %{l_prefix}/bin/perl-openpkg -d JSON-%{V_api_pl1} install
     %{l_prefix}/bin/perl-openpkg -d JSON-PC-%{V_api_pl2} install
     %{l_prefix}/bin/perl-openpkg -d JSON-DWIW-%{V_api_pl3} install
@@ -159,7 +165,8 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d JavaScript-Dumper-%{V_api_pl5} install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} `cat perl-openpkg-files`
+        %{l_files_std} `cat perl-openpkg-files` \
+        '%config %{l_prefix}/etc/apache/apache.d/*'
 
 %files -f files
 
