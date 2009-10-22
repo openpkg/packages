@@ -65,7 +65,7 @@
 %define       V_module_exhibit             6.x-1.0-beta1
 %define       V_module_extlink             6.x-1.7
 %define       V_module_faq                 6.x-1.8
-%define       V_module_faq_ask             6.x-1.2
+%define       V_module_faq_ask             6.x-2.0
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.4
 %define       V_module_feedapi             6.x-1.8
