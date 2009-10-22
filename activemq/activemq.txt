@@ -231,7 +231,7 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
 #   global URL integration mapping
 #   (mainly to circumvent cross-browser access control checks
 #   and to allow correct path mapping for JSESSIONID cookie)
-ProxyPass         /openpkg-activemq/  http://localhost:8161/activemq/
-ProxyPassReverse  /openpkg-activemq/  http://localhost:8161/activemq/
+ProxyPass         /openpkg-activemq/  http://localhost:8161/openpkg-activemq/
+ProxyPassReverse  /openpkg-activemq/  http://localhost:8161/openpkg-activemq/
 
 </file>
