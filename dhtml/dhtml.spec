@@ -417,6 +417,7 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/scriptaculous \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/rico \
@@ -450,6 +451,16 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael
+    ( echo "Alias /openpkg-dhtml/ %{l_prefix}/share/dhtml/"
+      echo "<Directory %{l_prefix}/share/dhtml/>"
+      echo "    Options       Indexes"
+      echo "    AllowOverride none"
+      echo "    Order         allow,deny"
+      echo "    Allow         from all"
+      echo "</Directory>"
+    ) >dhtml.conf
+    %{l_shtool} install -c -m 644 \
+        dhtml.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
     %{l_shtool} install -c -m 644 \
         %{SOURCE prototype-%{V_prototype}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype/
