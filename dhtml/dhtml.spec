@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20091016
+Release:      20091022
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -409,7 +409,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/unzip -q -x %{SOURCE40}
     %setup -q -T -D -a 42
     mkdir ext-%{V_extjs}
-    ( cd ext-%{V_extjs}; %{l_prefix}/bin/unzip -q -x %{SOURCE43} ) || exit $?
+    %{l_prefix}/bin/unzip -q -x %{SOURCE43}
     chmod -R a+r MochiKit-%{V_mochikit}
 
 %build
@@ -578,8 +578,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat/
     rm -rf \
         ext-%{V_extjs}/docs \
-        ext-%{V_extjs}/source \
-        ext-%{V_extjs}/package \
+        ext-%{V_extjs}/src \
+        ext-%{V_extjs}/pkgs \
         ext-%{V_extjs}/examples \
         ext-%{V_extjs}/build \
         ext-%{V_extjs}/[A-Z]*
