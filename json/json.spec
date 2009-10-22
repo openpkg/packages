@@ -43,7 +43,7 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js2}
-Release:      20091021
+Release:      20091022
 
 #   list of sources
 Source0:      http://oss.metaparadigm.com/json-c/json-c-%{V_api_c}.tar.gz
@@ -173,6 +173,12 @@ AutoReqProv:  no
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
     ( echo "Alias /json/ %{l_prefix}/share/json/"
+      echo "<Directory %{l_prefix}/share/json/>"
+      echo "    Options       Indexes"
+      echo "    AllowOverride none"
+      echo "    Order         allow,deny"
+      echo "    Allow         from all"
+      echo "</Directory>"
     ) >json.conf
     %{l_shtool} install -c -m 644 \
         json.conf $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d/
