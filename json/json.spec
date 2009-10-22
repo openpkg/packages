@@ -172,7 +172,7 @@ AutoReqProv:  no
         %{SOURCE rfc4627.txt} $RPM_BUILD_ROOT%{l_prefix}/share/json/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
-    ( echo "Alias /json/ %{l_prefix}/share/json/"
+    ( echo "Alias /openpkg-json/ %{l_prefix}/share/json/"
       echo "<Directory %{l_prefix}/share/json/>"
       echo "    Options       Indexes"
       echo "    AllowOverride none"
