@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
-Version:      1.4.0
-Release:      20090724
+Version:      1.7.0
+Release:      20091022
 
 #   package options
 %option       with_gmp     yes
@@ -41,7 +41,7 @@ Release:      20090724
 %option       with_icu     no
 
 #   list of sources
-Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-%{version}.tar.gz
+Source0:      ftp://ftp.parrot.org/pub/parrot/releases/devel/%{version}/parrot-%{version}.tar.gz
 Patch0:       parrot.patch
 
 #   build information
