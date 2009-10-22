@@ -121,10 +121,10 @@
             <nioConnector host="localhost" port="8161"/>
         </connectors>
         <handlers>
-            <webAppContext contextPath="/activemq/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
-            <webAppContext contextPath="/activemq/service" resourceBase="@l_prefix@/share/activemq/service" logUrlOnStart="true"/>
-            <!-- <webAppContext contextPath="/activemq/demo" resourceBase="@l_prefix@/share/activemq/demo" logUrlOnStart="true"/> -->
-            <!-- <webAppContext contextPath="/activemq/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
+            <webAppContext contextPath="/openpkg-activemq/admin" resourceBase="@l_prefix@/share/activemq/admin" logUrlOnStart="true"/>
+            <webAppContext contextPath="/openpkg-activemq/service" resourceBase="@l_prefix@/share/activemq/service" logUrlOnStart="true"/>
+            <!-- <webAppContext contextPath="/openpkg-activemq/demo" resourceBase="@l_prefix@/share/activemq/demo" logUrlOnStart="true"/> -->
+            <!-- <webAppContext contextPath="/openpkg-activemq/fileserver" resourceBase="@l_prefix@/share/activemq/fileserver" logUrlOnStart="true"/> -->
         </handlers>
     </jetty>
 </beans>
@@ -231,7 +231,7 @@ log4j.appender.logfile.layout.ConversionPattern=%d [%-15.15t] %-5p %-30.30c{1} -
 #   global URL integration mapping
 #   (mainly to circumvent cross-browser access control checks
 #   and to allow correct path mapping for JSESSIONID cookie)
-ProxyPass         /activemq/  http://localhost:8161/activemq/
-ProxyPassReverse  /activemq/  http://localhost:8161/activemq/
+ProxyPass         /openpkg-activemq/  http://localhost:8161/activemq/
+ProxyPassReverse  /openpkg-activemq/  http://localhost:8161/activemq/
 
 </file>
