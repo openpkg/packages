@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.0.4
-Release:      20090722
+Version:      5.1.0
+Release:      20091023
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/wcd-%{version}-src.tar.gz
-Patch0:       wcd.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -65,12 +64,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     cd src
     %{l_make} %{l_mflags -O} \
-        -f Makefile.ncurses.gcc \
         CC="%{l_cc}" \
         NCFLAG="%{l_cppflags ncurses .}" \
         NLFLAG="%{l_ldflags}"
