@@ -34,7 +34,7 @@
 %define       V_rcs_parser      0.03
 %define       V_text_diff       1.37
 %define       V_text_patch      1.4
-%define       V_svn_look        0.14.12
+%define       V_svn_look        0.15
 %define       V_mtn_automate    0.04
 
 #   package information
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20091025
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
