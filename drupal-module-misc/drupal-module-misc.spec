@@ -202,7 +202,7 @@
 %define       V_aux_simplepie              1.2
 %define       V_aux_tinymce                2_1_3
 %define       V_aux_dompdf                 0.5.1
-%define       V_aux_shadowbox              2.0
+%define       V_aux_shadowbox              3.0b
 %define       V_aux_dashplayer             134
 
 #   package information
@@ -394,7 +394,7 @@ Source301:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
 Source302:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
 Source303:    http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_aux_tinymce}.zip
 Source304:    http://switch.dl.sourceforge.net/dompdf/dompdf-%{V_aux_dompdf}.tar.gz
-Source305:    http://michaeljackson.googlecode.com/files/shadowbox-%{V_aux_shadowbox}-code.zip
+Source305:    ftp://ftp.openpkg.org/sources/CPY/VERSIONED/shadowbox/shadowbox-build-%{V_aux_shadowbox}.zip
 Source306:    http://www.tmtdigital.com/system/files/dashplayer_v%{V_aux_dashplayer}.zip
 Patch0:       drupal-module-misc.patch
 
@@ -1493,8 +1493,10 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/shadowbox || exit $?
       unzip -q -x %{SOURCE305}
-      mv shadowbox-%{V_aux_shadowbox}-code/build shadowbox
-      rm -rf shadowbox-%{V_aux_shadowbox}-code
+      mv shadowbox-build-%{V_aux_shadowbox} shadowbox
+      %{l_shtool} subst \
+          -e 's;sites/all/plugins/shadowbox;sites/all/modules/shadowbox/shadowbox;g' \
+          shadowbox.module
     ) || exit $?
     ( cd sites/all/modules/dashplayer || exit $?
       unzip -q -x %{SOURCE306}
