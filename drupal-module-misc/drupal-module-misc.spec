@@ -214,7 +214,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20091024
+Release:      20091026
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
@@ -1487,7 +1487,8 @@ AutoReqProv:  no
     ) || exit $?
     ( cd sites/all/modules/shadowbox || exit $?
       unzip -q -x %{SOURCE305}
-      mv shadowbox-%{V_aux_shadowbox}-code shadowbox
+      mv shadowbox-%{V_aux_shadowbox}-code/build shadowbox
+      rm -rf shadowbox-%{V_aux_shadowbox}-code
     ) || exit $?
     ( cd sites/all/modules/dashplayer || exit $?
       unzip -q -x %{SOURCE306}
