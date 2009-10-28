@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Games
 License:      GPL
-Version:      2.5.2
-Release:      20080101
+Version:      2.6
+Release:      20091028
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
