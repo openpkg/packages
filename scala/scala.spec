@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.7.6
-Release:      20090913
+Version:      2.7.7
+Release:      20091028
 
 #   list of sources
 Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tgz
