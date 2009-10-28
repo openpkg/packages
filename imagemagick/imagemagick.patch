@@ -6,7 +6,7 @@ Index: PerlMagick/Makefile.PL.in
  # defaults for LIBS & INC & CCFLAGS params that we later pass to Writemakefile
  my $INC_magick = '-I../ -I@top_srcdir@ @CPPFLAGS@ -I"' . $Config{'usrinc'} . '/ImageMagick"';
 -my $LIBS_magick = '-L../magick/.libs -lMagickCore -lperl @MATH_LIBS@';
-+my $LIBS_magick = '-L../magick/.libs -lMagickCore -lMagickWand -lperl @MATH_LIBS@ @LDFLAGS@ -llcms -ltiff -lfreetype -ljasper -ljpeg -lpng -lbz2 -lxml2 -liconv -lz -lm';
++my $LIBS_magick = '-L../magick/.libs -lMagickCore -lMagickWand -lperl @MATH_LIBS@ @LDFLAGS@ -llcms -ltiff -lfreetype -llqr-1 -ljasper -ljpeg -lpng -lbz2 -lxml2 -liconv -lz -lm';
  my $CCFLAGS_magick = "$Config{'ccflags'} @CFLAGS@";
  my $LDFLAGS_magick   = "-L../magick/.libs -lMagickCore $Config{'ldflags'} @LDFLAGS@";
  my $LDDLFLAGS_magick = "-L../magick/.libs -lMagickCore $Config{'lddlflags'} @LDFLAGS@";
