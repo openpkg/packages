@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 2.3
 %define       V_minor 4
-%define       V_perl  2.010801
+%define       V_perl  2.010802
 
 #   package information
 Name:         pari
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090211
+Release:      20091030
 
 #   package options
 %option       with_perl  no
