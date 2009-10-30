@@ -59,7 +59,7 @@
 %define       V_file_fnmatch        0.02
 %define       V_user                1.8
 %define       V_file_rsync          0.43
-%define       V_storable_amf        0.63
+%define       V_storable_amf        0.64
 
 #   package information
 Name:         perl-sys
@@ -72,7 +72,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090913
+Release:      20091030
 
 #   package options
 %option       with_pam   no
