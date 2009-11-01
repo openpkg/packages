@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      1.1.2
-Release:      20090329
+Version:      1.1.5
+Release:      20091101
 
 #   list of sources
 Source0:      http://download.berlios.de/tcforge/transcode-%{version}.tar.bz2
