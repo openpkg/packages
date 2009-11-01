@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20091026
+Release:      20091101
 
 #   package options
 %option       with_doc     yes
@@ -142,6 +142,9 @@ AutoReqProv:  no
 %build
     #   build GIT core
     ( cd git-%{V_git}
+      find . -name "*.[ch]" -print |\
+      xargs %{l_shtool} subst \
+          -e 's;struct option;struct git_option;g'
       ( echo "GITWEB_CONFIG         = %{l_prefix}/etc/git/gitweb.config.pl"
         echo "GITWEB_BASE_URL       = /openpkg-cgi/gitweb.d"
         echo "GITWEB_CSS            = /openpkg-cgi/gitweb.d/gitweb.css"
