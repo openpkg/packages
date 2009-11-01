@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      0.8.12
-Release:      20090707
+Version:      0.8.13
+Release:      20091101
 
 #   list of sources
 Source0:      http://www.mr511.de/software/libelf-%{version}.tar.gz
