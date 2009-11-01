@@ -1,21 +1,22 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-10-19 15:41:43 +0200
-+++ Makefile.in	2009-10-19 22:17:51 +0200
-@@ -267,9 +267,7 @@
+--- Makefile.in.orig	2009-10-30 19:55:43 +0100
++++ Makefile.in	2009-11-01 10:26:58 +0100
+@@ -277,10 +277,7 @@
  uudecode = @uudecode@
  AUTOMAKE_OPTIONS = check-news 
  ACLOCAL_AMFLAGS = -I m4
 -SUBDIRS = src win performance example/c $(am__append_1) \
 -	$(am__append_3) $(am__append_5) $(am__append_7) \
--	$(am__append_9) $(am__append_11) $(am__append_13) acmds docs
-+SUBDIRS = src 
+-	$(am__append_9) $(am__append_11) $(am__append_13) \
+-	$(am__append_15) acmds docs
++SUBDIRS = src
  mann_MANS = man/mann/libmsgque.n $(am__append_2) $(am__append_4) \
  	$(am__append_6) $(am__append_8) $(am__append_10) \
- 	$(am__append_12) $(am__append_14)
+ 	$(am__append_12) $(am__append_14) $(am__append_16)
 Index: configure
---- configure.orig	2009-10-19 15:41:44 +0200
-+++ configure	2009-10-19 22:17:34 +0200
-@@ -19435,13 +19435,6 @@
+--- configure.orig	2009-10-30 19:30:25 +0100
++++ configure	2009-11-01 10:26:38 +0100
+@@ -19476,13 +19476,6 @@
        done
      done
  
