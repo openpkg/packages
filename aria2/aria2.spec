@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.6.2
-Release:      20091012
+Version:      1.6.3
+Release:      20091102
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aria2/aria2-%{version}.tar.bz2
