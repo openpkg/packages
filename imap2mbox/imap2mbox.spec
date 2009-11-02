@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      LGPL
 Version:      1.5.0
-Release:      20091014
+Release:      20091102
 
 #   list of sources
 Source0:      http://www.zerozone.it/Software/Linux/imap2mbox/imap2mbox-%{version}.tar.gz
@@ -64,10 +64,21 @@ AutoReqProv:  no
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/imap2mbox
     %{l_shtool} install -c -m 755 \
-        -e 's;/usr/bin/env python;%{l_prefix}/bin/python;' \
-        imap2mbox.py $RPM_BUILD_ROOT%{l_prefix}/bin/imap2mbox
+        imap2mbox.py $RPM_BUILD_ROOT%{l_prefix}/libexec/imap2mbox/
+    cp -rp \
+        imap2mbox $RPM_BUILD_ROOT%{l_prefix}/libexec/imap2mbox/
+    ( echo "#!/bin/sh"
+      echo "PYTHONPATH=%{l_prefix}/libexec/imap2mbox:%{l_prefix}/lib/python"
+      echo "export PYTHONPATH"
+      echo "exec %{l_prefix}/bin/python \\"
+      echo "    %{l_prefix}/libexec/imap2mbox/imap2mbox.py \\"
+      echo "    \${1+\"\$@\"}"
+    ) >imap2mbox.sh
+    %{l_shtool} install -c -m 755 \
+        imap2mbox.sh $RPM_BUILD_ROOT%{l_prefix}/bin/imap2mbox
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
