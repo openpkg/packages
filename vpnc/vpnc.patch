@@ -1,0 +1,33 @@
+Index: Makefile
+--- Makefile.orig	2008-11-19 21:36:12 +0100
++++ Makefile	2009-11-03 19:41:11 +0100
+@@ -21,11 +21,11 @@
+ 
+ DESTDIR=
+ PREFIX=/usr/local
+-ETCDIR=/etc/vpnc
++ETCDIR=$(PREFIX)/etc/vpnc
+ BINDIR=$(PREFIX)/bin
+ SBINDIR=$(PREFIX)/sbin
+-MANDIR=$(PREFIX)/share/man
+-DOCDIR=$(PREFIX)/share/doc/vpnc
++MANDIR=$(PREFIX)/man
++DOCDIR=$(PREFIX)/share/vpnc
+ 
+ SRCS = sysdep.c vpnc-debug.c isakmp-pkt.c tunip.c config.c dh.c math_group.c supp.c decrypt-utils.c
+ BINS = vpnc cisco-decrypt
+@@ -52,11 +52,10 @@
+ 
+ CC=gcc
+ CFLAGS ?= -O3 -g
+-CFLAGS += -W -Wall -Wmissing-declarations -Wwrite-strings
+-CFLAGS +=  $(shell libgcrypt-config --cflags)
+-CPPFLAGS += -DVERSION=\"$(VERSION)\" $(OPENSSL_GPL_VIOLATION)
++override CFLAGS +=  $(shell libgcrypt-config --cflags)
++override CPPFLAGS += -DVERSION=\"$(VERSION)\" $(OPENSSL_GPL_VIOLATION)
+ LDFLAGS ?= -g
+-LDFLAGS += $(shell libgcrypt-config --libs) $(OPENSSLLIBS)
++override LDFLAGS += $(shell libgcrypt-config --libs) $(OPENSSLLIBS)
+ 
+ ifeq ($(shell uname -s), SunOS)
+ LDFLAGS += -lnsl -lresolv -lsocket
