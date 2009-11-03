@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      1.7.0
-Release:      20091012
+Release:      20091103
 
 #   list of sources
 Source0:      http://www.rabbitmq.com/releases/rabbitmq-server/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.gz

@@ -33,7 +33,14 @@
 %start -u @l_rusr@
     rcService rabbitmq enable yes || exit 0
     rcService rabbitmq active yes && exit 0
-    ( export RABBITMQ_LOG_BASE="$rabbitmq_logdir"
+    ( export RABBITMQ_NODENAME="example"
+      export RABBITMQ_NODE_IP_ADDRESS="127.0.0.1"
+      export RABBITMQ_NODE_PORT="5672"
+      export RABBITMQ_SERVER_ERL_ARGS=""
+      export RABBITMQ_SERVER_START_ARGS=""
+      export RABBITMQ_CLUSTER_CONFIG_FILE=""
+      . @l_prefix@/etc/rabbitmq/rabbitmq.conf
+      export RABBITMQ_LOG_BASE="$rabbitmq_logdir"
       export RABBITMQ_MNESIA_DIR="$rabbitmq_dbdir"
       export HOME="$rabbitmq_rundir"
       eval "nohup @l_prefix@/bin/rabbitmq-server </dev/null >$rabbitmq_logfile 2>&1 &"
