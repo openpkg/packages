@@ -1,6 +1,6 @@
 Index: Makefile
 --- Makefile.orig	2008-11-19 21:36:12 +0100
-+++ Makefile	2009-11-03 19:41:11 +0100
++++ Makefile	2009-11-04 18:44:22 +0100
 @@ -21,11 +21,11 @@
  
  DESTDIR=
@@ -31,3 +31,54 @@ Index: Makefile
  
  ifeq ($(shell uname -s), SunOS)
  LDFLAGS += -lnsl -lresolv -lsocket
+@@ -69,7 +68,7 @@
+ all : $(BINS) vpnc.8 vpnc-script
+ 
+ vpnc : $(OBJS) vpnc.o
+-	$(CC) -o $@ $^ $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+ 
+ vpnc.8 : vpnc.8.template makeman.pl vpnc
+ 	./makeman.pl
+@@ -78,7 +77,7 @@
+ 	sed -e 's,@''PREFIX''@,$(PREFIX),g' $< > $@ && chmod 755 $@
+ 
+ cisco-decrypt : cisco-decrypt.o decrypt-utils.o
+-	$(CC) -o $@ $^ $(LDFLAGS)
++	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+ 
+ .depend: $(SRCS) $(BINSRCS)
+ 	$(CC) -MM $(SRCS) $(BINSRCS) $(CFLAGS) $(CPPFLAGS) > $@
+Index: sysdep.h
+--- sysdep.h.orig	2008-11-19 21:36:12 +0100
++++ sysdep.h	2009-11-04 18:44:22 +0100
+@@ -86,6 +86,10 @@
+ #define HAVE_FGETLN    1
+ #define HAVE_UNSETENV  1
+ #define HAVE_SETENV    1
++#include <sys/param.h>
++#if __FreeBSD_version >= 800067
++#define HAVE_GETLINE   1
++#endif
+ #endif
+ 
+ /***************************************************************************/
+Index: vpnc-script.in
+--- vpnc-script.in.orig	2008-11-19 21:55:51 +0100
++++ vpnc-script.in	2009-11-04 18:44:22 +0100
+@@ -420,11 +420,13 @@
+ 			fi
+ 		fi
+ 	elif [ "$OS" = "FreeBSD" ]; then
+-		if [ ! -e /dev/tun ]; then
++		kldstat -q -m if_tun
++		if [ ${?} != 0 ]; then
+ 			kldload if_tun
+ 		fi
+ 	elif [ "$OS" = "GNU/kFreeBSD" ]; then
+-		if [ ! -e /dev/tun ]; then
++		kldstat -q -m if_tun
++		if [ ${?} != 0 ]; then
+ 			kldload if_tun
+ 		fi
+ 	elif [ "$OS" = "NetBSD" ]; then

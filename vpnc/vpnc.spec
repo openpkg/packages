@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Network
 License:      GPL
 Version:      0.5.3
-Release:      20091103
+Release:      20091104
 
 #   package options
 %option       with_hybrid  yes
@@ -86,6 +86,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;/etc/vpnc/vpnc-script;%{l_prefix}/etc/vpnc/vpnc-script;' \
         -e 's;/var/run/vpnc/pid;%{l_prefix}/var/vpnc/vpnc.pid;' \
+        -e 's;/etc/vpnc/default.conf;%{l_prefix}/etc/vpnc/vpnc.conf;' \
+        -e 's;/etc/vpnc.conf;%{l_prefix}/etc/vpnc/vpnc.conf;' \
+        -e 's;"/etc/vpnc/";"%{l_prefix}/etc/vpnc/";' \
         config.c
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
