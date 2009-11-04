@@ -49,7 +49,7 @@
 %define       V_net_patricia          1.15
 %define       V_net_irc               0.75
 %define       V_ip_country            2.27
-%define       V_io_socket_multicast   1.07
+%define       V_io_socket_multicast   1.11
 %define       V_net_growlclient       0.02
 %define       V_net_dhcp              0.66
 %define       V_net_proxy             0.12
@@ -67,7 +67,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091028
+Release:      20091104
 
 #   package options
 %option       with_pcap   no
