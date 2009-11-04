@@ -90,6 +90,9 @@ AutoReqProv:  no
         -e 's;/etc/vpnc.conf;%{l_prefix}/etc/vpnc/vpnc.conf;' \
         -e 's;"/etc/vpnc/";"%{l_prefix}/etc/vpnc/";' \
         config.c
+    %{l_shtool} subst \
+        -e 's;/var/run/vpnc/;%{l_prefix}/var/vpnc;g' \
+        vpnc-script.in
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
