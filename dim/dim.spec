@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT-style
-Version:      0.5.2
-Release:      20090212
+Version:      0.5.4
+Release:      20091104
 
 #   list of sources
 Source0:      http://www.oligem.com/dim/dim-%{version}.tgz
