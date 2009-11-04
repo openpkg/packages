@@ -60,7 +60,7 @@
 %define       V_crypt_dh              0.06
 %define       V_digest_crc            0.14
 %define       V_string_crc32          1.4
-%define       V_data_uuid             1.202
+%define       V_data_uuid             1.203
 %define       V_crypt_random          1.25
 %define       V_crypt_primes          0.50
 
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091019
+Release:      20091104
 
 #   package options
 %option       with_pari  no
