@@ -46,7 +46,7 @@
 %define       V_envycoder    PR7
 %define       V_inconsolata  20090207
 %define       V_anonymouspro 1.0
-%define       V_gyre         2.004
+%define       V_gyre         2.005
 
 #   package information
 Name:         fonts-free
@@ -59,7 +59,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20091019
+Release:      20091104
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
