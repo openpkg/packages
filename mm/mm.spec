@@ -24,7 +24,7 @@
 #   package version
 %define       V_mm        1.4.2
 %define       V_ipc_mm    0.03
-%define       V_ipc_mma   0.54
+%define       V_ipc_mma   0.58001
 
 #   package information
 Name:         mm
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      BSD
 Version:      1.4.2
-Release:      20090227
+Release:      20091105
 
 #   package options
 %option       with_perl  no
