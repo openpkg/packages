@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      LGPL
-Version:      0.2.29
-Release:      20090130
+Version:      1.3.91
+Release:      20091106
 
 #   package options
 %option       with_kerberos  no
