@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      3.0
-Release:      20090327
+Version:      3.1
+Release:      20091106
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/fntsample/fntsample-%{version}.tar.gz
