@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      0.2.29
-Release:      20090130
+Version:      1.3.91
+Release:      20091106
 
 #   package options
 %option       with_kerberos  no
@@ -70,10 +70,12 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    mv lib/build-aux .
     rm -rf lib/*
     ( echo "#!/bin/sh"
       echo "true"
     ) >lib/configure
+    mv build-aux lib/
     chmod a+x lib/configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
