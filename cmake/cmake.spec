@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_major  2.6
-%define       V_minor  4
+%define       V_major  2.8
+%define       V_opkg   2.8.0rc5
+%define       V_dist   2.8.0-rc5
 
 #   package information
 Name:         cmake
@@ -35,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      %{V_major}.%{V_minor}
-Release:      20090502
+Version:      %{V_opkg}
+Release:      20091108
 
 #   list of sources
-Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_major}.%{V_minor}.tar.gz
+Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,13 +72,13 @@ AutoReqProv:  no
 
 %track
     prog cmake = {
-        version   = %{version}
-        url       = http://www.cmake.org/HTML/Download.html
+        version   = %{V_dist}
+        url       = http://www.cmake.org/cmake/resources/software.html
         regex     = cmake-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n cmake-%{V_dist}
 
 %build
     CC="%{l_cc}" \
