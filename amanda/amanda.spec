@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      BSD-style
-Version:      2.6.1p1
-Release:      20090411
+Version:      2.6.1p2
+Release:      20091108
 
 #   package options
 %option       with_server      no
@@ -43,7 +43,7 @@ Release:      20090411
 %option       with_tape_dev    default
 
 #   list of sources
-Source0:      http://osdn.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/amanda/amanda-%{version}.tar.gz
 Source1:      amanda.conf
 Source2:      amanda.disklist
 Source3:      xinetd.amanda
