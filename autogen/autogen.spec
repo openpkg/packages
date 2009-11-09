@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      5.8.4
-Release:      20080101
+Version:      5.10
+Release:      20091109
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
@@ -40,8 +40,10 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{ver
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, guile, libtool, texinfo, make, gzip
-PreReq:       OpenPKG, openpkg >= 20040130, guile
+BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, texinfo, make, gzip
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  guile, libxml
+PreReq:       guile, libxml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -59,7 +61,6 @@ AutoReqProv:  no
 
 %track
     prog autogen = {
-        comment   = "rse: 5.8.7 segfaults at build-time under at least FreeBSD"
         version   = %{version}
         url       = http://sourceforge.net/projects/autogen/files/
         regex     = autogen-(__VER__)\.tar\.gz
@@ -67,20 +68,21 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    case "%{l_platform -t}" in
-        *-freebsd* ) %{l_shtool} subst -e 's/regcomp=no/regcomp=yes/g' configure ;;
-    esac
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
+        --with-libguile=yes \
+        --with-libxml2=yes \
         --disable-shared
     %{l_make} %{l_mflags}
 
