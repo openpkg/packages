@@ -33,6 +33,7 @@
 %define       V_dbix_simple                     1.32
 %define       V_dbix_wrapper                    0.25
 %define       V_dbix_contextualfetch            1.03
+%define       V_dbix_connector                  0.31
 %define       V_ima_dbi                         0.35
 %define       V_class_dbi                       3.0.17
 %define       V_class_dbi_plugin                0.03
@@ -53,7 +54,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20090904
+Release:      20091109
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/DBIx/DBIx-DBSchema-%{V_dbix_dbschema}.tar.gz
@@ -74,6 +75,7 @@ Source14:     http://www.cpan.org/modules/by-module/Class/Class-DBI-Plugin-Retri
 Source15:     http://www.cpan.org/modules/by-module/Class/Class-DBI-AsForm-%{V_class_dbi_asform}.tar.gz
 Source16:     http://www.cpan.org/modules/by-module/Class/Class-DBI-View-%{V_class_dbi_view}.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/DBIx/DBIx-Wrapper-%{V_dbix_wrapper}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/DBIx/DBIx-Connector-%{V_dbix_connector}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -97,6 +99,7 @@ AutoReqProv:  no
     - DBIx::Simple (%{V_dbix_simple})
     - DBIx::Wrapper (%{V_dbix_wrapper})
     - DBIx::ContextualFetch (%{V_dbix_contextualfetch})
+    - DBIx::Connector (%{V_dbix_connector})
     - Ima::DBI (%{V_ima_dbi})
     - Class::DBI (%{V_class_dbi})
     - Class::DBI::Plugin (%{V_class_dbi_plugin})
@@ -156,6 +159,11 @@ AutoReqProv:  no
         version   = %{V_dbix_contextualfetch}
         url       = http://www.cpan.org/modules/by-module/DBIx/
         regex     = DBIx-ContextualFetch-(__VER__)\.tar\.gz
+    }
+    prog perl-dbix:DBIx-Connector = {
+        version   = %{V_dbix_connector}
+        url       = http://www.cpan.org/modules/by-module/DBIx/
+        regex     = DBIx-Connector-(__VER__)\.tar\.gz
     }
     prog perl-dbix:Ima-DBI = {
         version   = %{V_ima_dbi}
@@ -217,6 +225,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 15
     %setup -q -T -D -a 16
     %setup -q -T -D -a 17
+    %setup -q -T -D -a 18
 
 %build
 
@@ -241,6 +250,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE15} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE16} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE17} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE18} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
