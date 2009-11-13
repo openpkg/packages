@@ -23,7 +23,7 @@
 
 #   package component versions
 %define       V_major     2.2
-%define       V_minor     11
+%define       V_minor     13
 
 #   package information
 Name:         dbmail
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20090501
+Release:      20091113
 
 #   package options
 %option       with_fsl    yes
@@ -114,7 +114,7 @@ AutoReqProv:  no
 %build
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
+    export CPPFLAGS="%{l_cppflags gmime-2.0 .}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
     export LIBS="%{l_fsl_libs}"
 %if "%{with_pgsql}" == "yes"
