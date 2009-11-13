@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.4
-Release:      20091002
+Version:      0.5
+Release:      20091113
 
 #   list of sources
 Source0:      http://launchpad.net/libdrizzle/trunk/%{version}/+download/libdrizzle-%{version}.tar.gz
