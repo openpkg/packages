@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Patching
 License:      GPL
-Version:      2.5.9
-Release:      20090318
+Version:      2.6
+Release:      20091113
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/patch/patch-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +52,7 @@ AutoReqProv:  no
 
 %track
     prog patch = {
-        version   = 2.5.9
+        version   = %{version}
         url       = ftp://ftp.gnu.org/gnu/patch/
         regex     = patch-(__VER__)\.tar\.gz
     }
@@ -68,13 +68,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --cache-file=./config.cache \
-        --prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-largefile
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
