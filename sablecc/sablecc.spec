@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.0b1
-%define       V_dist 4-beta.1
+%define       V_opkg 4.0b2
+%define       V_dist 4-beta.2
 
 #   package information
 Name:         sablecc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      Apache
 Version:      %{V_opkg}
-Release:      20091004
+Release:      20091113
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sablecc/sablecc-%{V_dist}.zip
