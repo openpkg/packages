@@ -1,12 +1,14 @@
 Index: Makefile.in
---- Makefile.in.orig	2008-12-18 15:09:29 +0100
-+++ Makefile.in	2009-03-28 00:40:47 +0100
-@@ -131,8 +131,6 @@
- destclean:	uninstall
+--- Makefile.in.orig	2009-08-18 17:04:43 +0200
++++ Makefile.in	2009-11-13 23:47:42 +0100
+@@ -142,10 +142,6 @@
+ 	fi
  
  install-manpages:	manpages
 -		${INSTALL} -d $(DESTDIR)$(mandir)/man3
--		cp -Rp doc/man/man3/* $(DESTDIR)$(mandir)/man3/
+-		for f in doc/man/man3/*; do \
+-			${INSTALL} -c -m 444 $$f $(DESTDIR)$(mandir)/man3/; \
+-		done
  
  uninstall-manpages:
  		for i in `cat doc/ldns_manpages`; do \
