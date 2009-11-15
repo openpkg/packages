@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                      5.10
-%define       V_config_inifiles           2.52
+%define       V_config_inifiles           2.53
 %define       V_config_general            2.44
 %define       V_config_simple             4.58
 %define       V_config_context            0.10
@@ -44,7 +44,7 @@
 %define       V_appconfig_std             1.07
 %define       V_ogdl                      20041124
 %define       V_text_csv_pp               1.06
-%define       V_text_csv_xs               0.68
+%define       V_text_csv_xs               0.69
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.38
 %define       V_getopt_attribute          1.44
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091006
+Release:      20091115
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -84,7 +84,7 @@ Source14:     http://www.cpan.org/modules/by-module/String/String-Tokenizer-%{V_
 Source15:     http://www.cpan.org/modules/by-module/Config/Config-Context-%{V_config_context}.tar.gz
 Source16:     http://www.cpan.org/modules/by-module/Config/Config-Scoped-%{V_config_scoped}.tar.gz
 Source17:     http://www.cpan.org/modules/by-module/Text/Text-CSV_PP-%{V_text_csv_pp}.tar.gz
-Source18:     http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-%{V_text_csv_xs}.tar.gz
+Source18:     http://www.cpan.org/modules/by-module/Text/Text-CSV_XS-%{V_text_csv_xs}.tgz
 Source19:     http://www.cpan.org/modules/by-module/Text/Text-CSV-Simple-%{V_text_csv_simple}.tar.gz
 Source20:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Long-%{V_getopt_long}.tar.gz
 Source21:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Attribute-%{V_getopt_attribute}.tar.gz
