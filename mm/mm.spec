@@ -24,7 +24,7 @@
 #   package version
 %define       V_mm        1.4.2
 %define       V_ipc_mm    0.03
-%define       V_ipc_mma   0.58001
+%define       V_ipc_mma   0.59005
 
 #   package information
 Name:         mm
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      BSD
 Version:      1.4.2
-Release:      20091105
+Release:      20091115
 
 #   package options
 %option       with_perl  no
@@ -46,6 +46,7 @@ Release:      20091105
 Source0:      ftp://ftp.ossp.org/pkg/lib/mm/mm-%{V_mm}.tar.gz
 Source1:      http://www.cpan.org/authors/id/A/AC/ACHOUNG/IPC-MM-%{V_ipc_mm}.tar.gz
 Source2:      http://www.cpan.org/authors/id/M/MA/MACKENNA/IPC-MMA-%{V_ipc_mma}.tar.gz
+Patch0:       mm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -88,10 +89,9 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-%if "%{with_perl}" == "yes"
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
-%endif
+    %patch -p0
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         configure
@@ -100,8 +100,7 @@ AutoReqProv:  no
         -e 's;`mm-config --cflags`;"-I..";' \
         -e 's;`mm-config --ldflags`;"-L../.libs";' \
         -e 's;`mm-config --libs`;"-lmm";' \
-        IPC-MM-%{V_ipc_mm}/Makefile.PL \
-        IPC-MMA-%{V_ipc_mma}/Makefile.PL
+        IPC-MM-%{V_ipc_mm}/Makefile.PL
 %endif
 
 %build
