@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      4.69
-Release:      20080411
+Version:      4.70
+Release:      20091115
 
 #   package options
 %option       with_auth_cram_md5  no
@@ -54,7 +54,7 @@ Release:      20080411
 %option       with_wrap           no
 
 #   list of sources
-Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/exim-%{version}.tar.bz2
+Source0:      ftp://gd.tuwien.ac.at/infosys/mail/exim/exim/exim4/exim-%{version}.tar.bz2
 Source1:      rc.exim
 Source2:      exim.conf
 Source3:      aliases
@@ -115,7 +115,7 @@ Conflicts:    postfix, sendmail, ssmtp
 %track
     prog exim = {
         version   = %{version}
-        url       = ftp://ftp.csx.cam.ac.uk/pub/software/email/exim/exim4/
+        url       = ftp://gd.tuwien.ac.at/infosys/mail/exim/exim/exim4/
         regex     = exim-(__VER__)\.tar\.bz2
     }
 
