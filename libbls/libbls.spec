@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      0.2.0
-Release:      20090508
+Version:      0.3.0
+Release:      20091116
 
 #   list of sources
 Source0:      http://libbls.hellug.gr/libbls-%{version}.tar.gz
