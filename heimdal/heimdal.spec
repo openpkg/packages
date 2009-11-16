@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      1.2.1
-Release:      20080730
+Version:      1.3.0
+Release:      20091116
 
 #   package options
 %option       with_fsl     yes
