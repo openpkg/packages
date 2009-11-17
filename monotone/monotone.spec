@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.45
-Release:      20091004
+Release:      20091117
 
 #   package options
 %option       with_rse  yes
@@ -83,6 +83,10 @@ AutoReqProv:  no
 
 %build
     #   configure program
+    libs=""
+    case "%{l_platform -t}" in
+        *-linux* ) libs="$libs -ldl" ;;
+    esac
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
@@ -93,6 +97,7 @@ AutoReqProv:  no
     CPPFLAGS="%{l_cppflags}" \
 %endif
     LDFLAGS="%{l_ldflags}" \
+    LIBS="$libs" \
     ./configure \
         --prefix=%{l_prefix} \
         --infodir=%{l_prefix}/info \
