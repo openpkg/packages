@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   1.18a
-%define       V_subdir 1.18
+%define       V_dist   1.19
+%define       V_subdir 1.19
 
 #   package information
 Name:         lcms
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Graphics
 License:      MIT
 Version:      %{V_dist}
-Release:      20090423
+Release:      20091118
 
 #   list of sources
 Source0:      http://www.littlecms.com/lcms-%{V_dist}.tar.gz
