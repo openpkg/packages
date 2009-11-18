@@ -1,7 +1,7 @@
-Index: IPC-MMA-0.59005/Makefile.PL
---- IPC-MMA-0.59005/Makefile.PL.orig	2009-11-15 11:31:02 +0100
-+++ IPC-MMA-0.59005/Makefile.PL	2009-11-15 11:33:14 +0100
-@@ -3,31 +3,8 @@
+Index: IPC-MMA-0.59007/Makefile.PL
+--- IPC-MMA-0.59007/Makefile.PL.orig	2009-11-17 17:07:28 +0100
++++ IPC-MMA-0.59007/Makefile.PL	2009-11-18 20:35:10 +0100
+@@ -5,31 +5,8 @@
  use Config;
  use ExtUtils::MakeMaker;
  
@@ -32,11 +32,11 @@ Index: IPC-MMA-0.59005/Makefile.PL
 -my $libs   = `$binpath --ldflags --libs`;
 +my $cflags = "-I..";
 +my $libs   = "-L../.libs -lmm";
- chomp $cflags, $libs;
+ chomp ($cflags, $libs);
  
  # test cc optimize by size (OK in gcc, possibly others)
-@@ -54,3 +31,4 @@
-     'PREREQ_PM'    => {'Test::Warn'=>'0.11', 'ExtUtils::ParseXS'=>'2.200401'},
-     'VERSION_FROM' => 'MMA.pm',           # finds $VERSION
+@@ -64,3 +41,4 @@
+                             'Time::HiRes'      =>0},
+     'VERSION_FROM'      => 'MMA.pm',      # finds $VERSION
      @moreStuff);
 +
