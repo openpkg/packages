@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      BSD
-Version:      2.2.0
-Release:      20090821
+Version:      2.2.0a
+Release:      20091121
 
 #   list of sources
 Source0:      http://protobuf.googlecode.com/files/protobuf-%{version}.tar.bz2
