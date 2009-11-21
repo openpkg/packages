@@ -22,8 +22,8 @@
 ##
 
 #   version numbers
-%define       V_latest       2.64
-%define       V_latest_comp  264
+%define       V_latest       2.65
+%define       V_latest_comp  265
 %define       V_older        2.59
 %define       V_older_comp   259
 %define       V_ancient      2.13
@@ -40,7 +40,7 @@ Class:        CORE
 Group:        Building
 License:      GPL
 Version:      %{V_latest}
-Release:      20090727
+Release:      20091121
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_latest}.tar.gz
