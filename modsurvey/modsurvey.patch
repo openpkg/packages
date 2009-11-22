@@ -1,6 +1,6 @@
 Index: installer.pl
---- modsurvey-3.2.5/installer.pl.orig	2006-01-23 13:05:47 +0100
-+++ modsurvey-3.2.5/installer.pl	2006-03-05 15:35:07 +0100
+--- modsurvey-3.2.6/installer.pl.orig	2006-01-23 13:05:47 +0100
++++ modsurvey-3.2.6/installer.pl	2006-03-05 15:35:07 +0100
 @@ -184,12 +184,13 @@
  $windows                   = 0;
  $distrib                   = "unix/generic";
