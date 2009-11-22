@@ -1,20 +1,20 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-04-12 19:23:52 +0200
-+++ Makefile.in	2009-04-13 09:33:02 +0200
-@@ -1044,8 +1044,6 @@
- 	else                                                                  \
- 	  sed -e '/^#ifdef  *HAVE_PAM$$/,/^#endif$$/d' "$$src" >"$@";         \
- 	fi
+--- Makefile.in.orig	2009-11-21 23:47:39 +0100
++++ Makefile.in	2009-11-22 23:21:53 +0100
+@@ -1218,8 +1218,6 @@
+ 	  sed -e '/^#ifdef  *DPKGBUILD$$/,/^#endif$$/d';                      \
+ 	fi |                                                                  \
+ 	sed -e '/^#/d' >"$@"
 -	@out=`echo "$@" 2>/dev/null|sed -e 's/\.[^.]*$$/.ps/'`;               \
 -	man -Tps "./$@" >"$${out}" 2>/dev/null || rm -f "$${out}"
  
  clean-local:
  	-rm -rf shellinaboxd.1                                                \
 Index: libhttp/httpconnection.c
---- libhttp/httpconnection.c.orig	2009-03-21 19:58:34 +0100
-+++ libhttp/httpconnection.c	2009-04-13 09:33:02 +0200
-@@ -49,6 +49,7 @@
- #include <arpa/inet.h>
+--- libhttp/httpconnection.c.orig	2009-11-18 17:55:51 +0100
++++ libhttp/httpconnection.c	2009-11-22 23:21:19 +0100
+@@ -51,6 +51,7 @@
+ #include <math.h>
  #include <netdb.h>
  #include <netinet/in.h>
 +#include <sys/socket.h>
@@ -22,8 +22,8 @@ Index: libhttp/httpconnection.c
  #include <stdlib.h>
  #include <string.h>
 Index: libhttp/server.c
---- libhttp/server.c.orig	2009-03-21 05:22:46 +0100
-+++ libhttp/server.c	2009-04-13 09:33:02 +0200
+--- libhttp/server.c.orig	2009-11-18 17:55:51 +0100
++++ libhttp/server.c	2009-11-22 23:21:19 +0100
 @@ -46,6 +46,7 @@
  #include "config.h"
  
