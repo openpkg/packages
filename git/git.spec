@@ -40,10 +40,10 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20091121
+Release:      20091123
 
 #   package options
-%option       with_doc     yes
+%option       with_doc     no
 %option       with_cogito  no
 %option       with_stgit   no
 %option       with_guilt   no
