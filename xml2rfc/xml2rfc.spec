@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tool    1.34
-%define       V_library 20080929
+%define       V_library 20091123
 
 #   package information
 Name:         xml2rfc
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        XML
 License:      Open Source
 Version:      %{V_tool}
-Release:      20091030
+Release:      20091123
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
