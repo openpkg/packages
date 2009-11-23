@@ -42,11 +42,11 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20091113
+Release:      20091123
 
 #   package options
 %option       with_fsl          yes
-%option       with_pam          yes
+%option       with_pam          no
 %option       with_sieve        no
 %option       with_managesieve  no
 %option       with_ldap         no
