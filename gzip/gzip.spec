@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compression
 License:      GPL
 Version:      1.3.13
-Release:      20091007
+Release:      20091123
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gzip/gzip-%{version}.tar.gz
@@ -70,7 +70,6 @@ AutoReqProv:  no
 %build
     #   configure package
     echo "ac_cv_path_shell=%{l_bash}" >config.cache
-    %{l_shtool} subst -e 's/futimens/gzip_&/' gzip.c lib/utimens.[ch]
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     GREP="grep" \
