@@ -26,7 +26,7 @@
 %define       V_time_date               1.18
 %define       V_time_hires              1.9719
 %define       V_time_local              1.1901
-%define       V_date_manip              5.54
+%define       V_date_manip              6.01
 %define       V_date_calc               6.3
 %define       V_class_date              1.1.9
 %define       V_benchmark_timer         0.7102
@@ -36,7 +36,7 @@
 %define       V_datetime                0.4501
 %define       V_datetime_timezone       1.05
 %define       V_datetime_businesshours  1.01a
-%define       V_datetime_format_natural 0.80
+%define       V_datetime_format_natural 0.81
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.37
 %define       V_datetime_format_w3cdtf  0.05
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091118
+Release:      20091126
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Time/TimeDate-%{V_time_date}.tar.gz
