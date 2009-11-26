@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.0b3
-%define       V_dist  1.0.0-beta3
+%define       V_opkg  1.0.0b4
+%define       V_dist  1.0.0-beta4
 
 #   package information
 Name:         openssl10
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20090920
+Release:      20091126
 
 #   package options
 %option       with_zlib     no
