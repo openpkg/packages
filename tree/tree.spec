@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      1.5.2.2
-Release:      20090807
+Version:      1.5.3
+Release:      20091126
 
 #   list of sources
 Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
