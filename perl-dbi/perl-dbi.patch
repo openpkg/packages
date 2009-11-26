@@ -126,9 +126,9 @@ Index: DBD-mysql-4.013/dbdimp.h
  #include <mysql.h>  /* Comes with MySQL-devel */
  #include <mysqld_error.h>  /* Comes MySQL */
  
-Index: SQL-Statement-1.22/Makefile.PL
---- SQL-Statement-1.22/Makefile.PL.orig	2009-10-12 08:29:18 +0200
-+++ SQL-Statement-1.22/Makefile.PL	2009-10-12 08:32:31 +0200
+Index: SQL-Statement-1.23/Makefile.PL
+--- SQL-Statement-1.23/Makefile.PL.orig	2009-10-12 08:29:18 +0200
++++ SQL-Statement-1.23/Makefile.PL	2009-10-12 08:32:31 +0200
 @@ -3,52 +3,6 @@
  use strict;
  require ExtUtils::MakeMaker;
