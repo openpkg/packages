@@ -32,10 +32,11 @@ Class:        CORE
 Group:        Patching
 License:      GPL
 Version:      2.6
-Release:      20091113
+Release:      20091127
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
+Patch0:       patch.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,8 +60,10 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    echo '#!' >update-version.sh
     echo "ac_cv_func_setmode=\${ac_cv_func_setmode=no}" >config.cache
     false=`%{l_shtool} path false`
     echo "ac_cv_path_ed_PROGRAM=\${ac_cv_path_ed_PROGRAM=$false}" >>config.cache
