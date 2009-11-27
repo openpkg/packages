@@ -63,6 +63,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
+    chmod a+x install-sh
     echo '#!' >update-version.sh
     echo "ac_cv_func_setmode=\${ac_cv_func_setmode=no}" >config.cache
     false=`%{l_shtool} path false`
