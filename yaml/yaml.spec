@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_libsyck             20070218
+%define       V_libsyck             0.70
 %define       V_libyaml             0.1.3
 %define       V_perl_yaml           0.70
 %define       V_perl_yaml_syck      1.07
@@ -48,7 +48,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20091004
+Release:      20091127
 
 #   package options
 %option       with_perl   no
@@ -57,7 +57,7 @@ Release:      20091004
 %option       with_java   no
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/yaml/syck-%{V_libsyck}.tar.gz
+Source0:      http://cloud.github.com/downloads/indeyets/syck/syck-%{V_libsyck}.tar.gz
 Source1:      http://pyyaml.org/download/libyaml/yaml-%{V_libyaml}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/YAML/YAML-%{V_perl_yaml}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/YAML/YAML-Syck-%{V_perl_yaml_syck}.tar.gz
@@ -108,7 +108,7 @@ AutoReqProv:  no
 %track
     prog yaml:libsyck = {
         version   = %{V_libsyck}
-        url       = ftp://ftp.openpkg.org/sources/CPY/yaml/
+        url       = http://github.com/indeyets/syck/downloads
         regex     = syck-(__VER__)\.tar\.gz
     }
     prog yaml:libyaml = {
@@ -213,7 +213,7 @@ AutoReqProv:  no
       ./configure \
           --prefix=%{l_prefix} \
           --disable-shared
-      %{l_make} %{l_mflags -O}
+      %{l_make} %{l_mflags}
     ) || exit $?
 
     #   build PHP API
