@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_libssh2    1.2.1
-%define       V_libssh     0.3.4
+%define       V_libssh2    1.2.2
+%define       V_libssh     0.3.91
 
 #   package information
 Name:         libssh2
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD-style
 Version:      %{V_libssh2}
-Release:      20090929
+Release:      20091128
 
 #   package options
 %option       with_perl  no
@@ -102,6 +102,8 @@ AutoReqProv:  no
           -DCMAKE_BUILD_TYPE=Release \
           -DWITH_STATIC_LIB=ON \
           -DWITH_LIBZ=OFF \
+          -DWITH_SFTP=OFF \
+          -DWITH_SERVER=OFF \
           ..
       %{l_make} %{l_mflags}
     ) || exit $?
