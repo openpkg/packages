@@ -67,6 +67,7 @@
 %define       V_oat                      2.8
 %define       V_extjs                    3.0.3
 %define       V_raphael                  1.2.4
+%define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
 #   package information
 Name:         dhtml
@@ -79,7 +80,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20091127
+Release:      20091128
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
@@ -127,7 +128,8 @@ Source41:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/excanvas-%{V_exc
 Source42:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
 Source43:     http://extjs.com/deploy/ext-%{V_extjs}.zip
 Source44:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/raphael-%{V_raphael}.js
-Source45:     dhtml.txt
+Source45:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
+Source46:     dhtml.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -368,6 +370,11 @@ AutoReqProv:  no
         url       = http://raphaeljs.com/
         regex     = Download\s+v\.\&nbsp;(__VER__)
     }
+    prog dhtml:svgweb = {
+        version   = %{V_svgweb}
+        url       = http://code.google.com/p/svgweb/downloads/list
+        regex     = svgweb-(.*?)\.zip
+    }
 
 %prep
     %setup -q -c -T
@@ -411,6 +418,7 @@ AutoReqProv:  no
     mkdir ext-%{V_extjs}
     %{l_prefix}/bin/unzip -q -x %{SOURCE43}
     chmod -R a+r MochiKit-%{V_mochikit}
+    %{l_prefix}/bin/unzip -q -x %{SOURCE45}
 
 %build
 
@@ -450,7 +458,8 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/excanvas \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/oat \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext \
-        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/svgweb
     ( echo "Alias /openpkg-dhtml/ %{l_prefix}/share/dhtml/"
       echo "<Directory %{l_prefix}/share/dhtml/>"
       echo "    Options       Indexes"
@@ -596,6 +605,8 @@ AutoReqProv:  no
         ext-%{V_extjs}/[A-Z]*
     cp -rp ext-%{V_extjs}/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
+    cp -rp svgweb/src/svg* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/svgweb/
     %{l_shtool} install -c -m 644 \
         %{SOURCE raphael-%{V_raphael}.js} \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/raphael/raphael.js
