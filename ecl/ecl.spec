@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      9.10.2
-Release:      20091010
+Version:      9.12.1
+Release:      20091202
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ecls/ecl-%{version}.tgz
