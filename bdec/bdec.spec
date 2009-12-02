@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
-Version:      0.5.3
-Release:      20090401
+Version:      0.6.0
+Release:      20091202
 
 #   list of sources
 Source0:      http://www.hl.id.au/projects/bdec/files/bdec-%{version}.tar.gz
