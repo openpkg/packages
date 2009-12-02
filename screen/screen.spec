@@ -32,17 +32,21 @@ Class:        CORE
 Group:        Terminal
 License:      GPL
 Version:      4.0.3
-Release:      20090814
+Release:      20091202
 
 #   list of sources
 Source0:      ftp://ftp.uni-erlangen.de/pub/utilities/screen/screen-%{version}.tar.gz
+Source1:      screen-multiuser.sh
+Source2:      screen-multiuser.1
 Patch0:       screen.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  ncurses
+PreReq:       ncurses
 AutoReq:      no
 AutoReqProv:  no
 
@@ -114,6 +118,17 @@ AutoReqProv:  no
         -e 's;^#\(startup_message.off\);\1;' \
         etc/etcscreenrc \
         $RPM_BUILD_ROOT%{l_prefix}/etc/screen/screenrc
+
+    #   install screen-multiuser(1) utility
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE screen-multiuser.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/screen-multiuser
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE screen-multiuser.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
