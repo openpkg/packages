@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      Open Source
-Version:      0.0.378
-Release:      20091105
+Version:      0.0.381
+Release:      20091202
 
 #   list of sources
 Source0:      http://www.aqute.biz/repo/biz/aQute/bnd/%{version}/bnd-%{version}.jar
