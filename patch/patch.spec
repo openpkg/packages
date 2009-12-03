@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Patching
 License:      GPL
 Version:      2.6
-Release:      20091127
+Release:      20091203
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
@@ -74,6 +74,7 @@ AutoReqProv:  no
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-merge \
         --disable-largefile
     %{l_make} %{l_mflags -O}
 

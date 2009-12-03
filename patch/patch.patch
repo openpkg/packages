@@ -1,6 +1,39 @@
+Index: Makefile.in
+--- Makefile.in.orig	2009-11-02 20:09:57 +0100
++++ Makefile.in	2009-12-03 08:44:32 +0100
+@@ -45,9 +45,7 @@
+ PACKAGE_NAME = @PACKAGE_NAME@
+ PACKAGE_VERSION = @PACKAGE_VERSION@
+ STDBOOL_H = @STDBOOL_H@
+-ifneq (@GETOPT_H@,)
+ GETOPT_H = gl/lib/@GETOPT_H@
+-endif
+ HAVE__BOOL = @HAVE__BOOL@
+ ENABLE_MERGE = @ENABLE_MERGE@
+ 
+@@ -107,9 +105,7 @@
+ 	src/util.c \
+ 	src/version.c
+ 
+-ifeq ($(ENABLE_MERGE),1)
+ MERGEOBJ = src/merge.$(OBJEXT)
+-endif
+ 
+ OBJS = $(LIBOBJS) $(MERGEOBJ) \
+ 	src/inp.$(OBJEXT) \
+@@ -222,9 +218,7 @@
+ 	@echo "[$@]"
+ 	@srcdir=$(srcdir)/tests $(TEST_SHELL) $@
+ 
+-ifeq ($(ENABLE_MERGE),1)
+ DEFINE_ENABLE_MERGE = -DENABLE_MERGE
+-endif
+ COMPILE = $(CC) -c $(CPPFLAGS) $(DEFS) -Ded_PROGRAM=\"$(ed_PROGRAM)\" \
+ 	$(DEFINE_ENABLE_MERGE) -I. -I$(srcdir)/src -I$(srcdir)/gl/lib $(CFLAGS)
+ 
 Index: gl/lib/xstrndup.c
 --- gl/lib/xstrndup.c.orig	2009-11-02 20:09:57 +0100
-+++ gl/lib/xstrndup.c	2009-11-27 22:49:55 +0100
++++ gl/lib/xstrndup.c	2009-12-03 08:42:53 +0100
 @@ -23,13 +23,37 @@
  #include <string.h>
  #include "xalloc.h"
