@@ -111,3 +111,17 @@ Index: test/programs
  demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field
  demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
  demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
+Index: ncurses/tinfo/comp_parse.c
+--- ncurses/tinfo/comp_parse.c.orig	2009-12-04 16:12:09 +0100
++++ ncurses/tinfo/comp_parse.c	2009-12-04 16:14:28 +0100
+@@ -202,8 +202,10 @@
+ 		&& _nc_entry_match(qp->tterm.term_names, rp->tterm.term_names)) {
+ 		matchcount++;
+ 		if (matchcount == 1) {
++#if 0
+ 		    (void) fprintf(stderr, "Name collision between %s",
+ 				   _nc_first_name(qp->tterm.term_names));
++#endif
+ 		    multiples++;
+ 		}
+ 		if (matchcount >= 1)
