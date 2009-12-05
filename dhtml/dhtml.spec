@@ -66,7 +66,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    3.0.3
-%define       V_raphael                  1.2.4
+%define       V_raphael                  1.2.5
 %define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
 #   package information
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20091128
+Release:      20091205
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
