@@ -19,12 +19,10 @@ determine_variables () {
         fi
     elif [ ".$JAVA_PLATFORM" = . ] && [ ".$JAVA_HOME" != . ]; then
         #   use user supplied platform
-        if [ ".`(grep 'Sun Microsystems' $JAVA_HOME/COPYRIGHT) 2>/dev/null`" != . ]; then
-            if [ -f "$JAVA_HOME/bin/javac" ]; then
-                JAVA_PLATFORM="sun-jdk"
-            else
-                JAVA_PLATFORM="sun-jre"
-            fi
+        if [ -f "$JAVA_HOME/lib/tools.jar" ] && [ -f "$JAVA_HOME/bin/javac" ]; then
+            JAVA_PLATFORM="sun-jdk"
+        elif [ -f "$JAVA_HOME/lib/rt.jar" ] && [ -f "$JAVA_HOME/bin/java" ]; then
+            JAVA_PLATFORM="sun-jre"
         elif [ ".`(grep 'GCJ' $JAVA_HOME/README) 2>/dev/null`" != . ]; then
             JAVA_PLATFORM="gnu-gcj"
         else
