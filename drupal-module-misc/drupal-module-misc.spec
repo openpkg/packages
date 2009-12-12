@@ -134,7 +134,7 @@
 %define       V_module_pingback            6.x-1.0
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.3
-%define       V_module_porterstemmer       6.x-2.4
+%define       V_module_porterstemmer       6.x-2.5
 %define       V_module_print               6.x-1.0
 %define       V_module_protected_node      6.x-1.5
 %define       V_module_quotes              6.x-1.40
