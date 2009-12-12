@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      2.7
-Release:      20090810
+Version:      2.8
+Release:      20091212
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libsigsegv/libsigsegv-%{version}.tar.gz
