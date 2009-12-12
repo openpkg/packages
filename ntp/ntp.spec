@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 4
 %define       V_minor 2
-%define       V_micro 4p7
+%define       V_micro 6
 
 #   package information
 Name:         ntp
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20090607
+Release:      20091212
 
 #   package options
 %option       with_fsl     yes
@@ -51,7 +51,6 @@ Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
-Patch0:       ntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -92,7 +91,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    %patch -p0
 
 %build
     #   configure program
@@ -110,10 +108,15 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     LDFLAGS="%{l_fsl_ldflags}" \
+%if "%{with_crypto}" == "yes"
+    LIBS="%{l_fsl_libs} -lcrypto" \
+%else
     LIBS="%{l_fsl_libs}" \
+%endif
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
 %if "%{with_sntp}" == "yes"
         --with-sntp \
 %endif
@@ -129,7 +132,9 @@ AutoReqProv:  no
         --without-openssl-libdir \
         --without-openssl-incdir \
 %endif
-        --enable-ntpdate-step
+        --enable-ntpdate-step \
+        --without-net-snmp-config \
+        --without-ntpsnmpd
     %{l_shtool} subst \
         -e 's;\(CONFIG_FILE[^"]*"\)/etc/ntp.conf;\1%{l_prefix}/etc/ntp/ntp.conf;' \
         include/ntp_config.h ntpdate/ntptime_config.c
