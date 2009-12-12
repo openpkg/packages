@@ -57,7 +57,7 @@
 %define       V_cssquery                 2.0.2
 %define       V_ajaxslt                  0.4
 %define       V_spry                     p1-6-1_022508
-%define       V_dojo                     1.3.2
+%define       V_dojo                     1.4.0
 %define       V_mochikit                 1.4.2
 %define       V_ffjs                     1.11
 %define       V_dwt                      0.2
@@ -66,7 +66,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    3.0.3
-%define       V_raphael                  1.2.5
+%define       V_raphael                  1.2.6
 %define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
 #   package information
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20091205
+Release:      20091212
 
 #   list of sources
 Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
