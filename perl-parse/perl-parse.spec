@@ -27,7 +27,7 @@
 %define       V_config_general            2.44
 %define       V_config_simple             4.58
 %define       V_config_context            0.10
-%define       V_config_scoped             0.12
+%define       V_config_scoped             0.13
 %define       V_string_tokenizer          0.05
 %define       V_parse_recdescent          1.962.2
 %define       V_parse_recdescent_faq      6.0.i
@@ -47,7 +47,7 @@
 %define       V_text_csv_xs               0.69
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.38
-%define       V_getopt_attribute          1.44
+%define       V_getopt_attribute          1.46
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
 %define       V_getopt_ll                 1.0.0
@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091121
+Release:      20091212
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Config/Config-IniFiles-%{V_config_inifiles}.tar.gz
