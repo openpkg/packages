@@ -66,8 +66,8 @@ PreReq:       OpenPKG, openpkg >= 20060622
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
 %endif
-BuildPreReq:  mpfr, gmp
-PreReq:       mpfr, gmp
+BuildPreReq:  mpc, mpfr, gmp
+PreReq:       mpc, mpfr, gmp
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
@@ -197,6 +197,7 @@ Provides:     gcc = %{version}-%{release}
 %endif
         --with-gmp=%{l_prefix} \
         --with-mpfr=%{l_prefix} \
+        --with-mpc=%{l_prefix} \
         ${l_with_gnu_ld_as}
 
     #   determine build flags
