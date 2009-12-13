@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20091212
+Release:      20091213
 
 #   package options
 %option       with_fsl     yes
@@ -133,6 +133,7 @@ AutoReqProv:  no
         --without-openssl-incdir \
 %endif
         --enable-ntpdate-step \
+        --without-lineeditlibs \
         --without-net-snmp-config \
         --without-ntpsnmpd
     %{l_shtool} subst \
