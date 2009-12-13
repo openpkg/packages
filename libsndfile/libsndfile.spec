@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      1.0.20
-Release:      20090514
+Version:      1.0.21
+Release:      20091213
 
 #   list of sources
-Source0:      http://www.mega-nerd.com/libsndfile/libsndfile-%{version}.tar.gz
+Source0:      http://www.mega-nerd.com/libsndfile/files/libsndfile-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
