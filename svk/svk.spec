@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_svk                    2.2.1
-%define       V_svn_simple             0.27
+%define       V_svn_simple             0.28
 %define       V_svn_mirror             0.75
 %define       V_internals              1.1
 %define       V_perlio_via_dynamic     0.13
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_svk}
-Release:      20090226
+Release:      20091214
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CL/CLKAO/SVK-v%{V_svk}.tar.gz
