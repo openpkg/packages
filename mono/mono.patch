@@ -1,6 +1,6 @@
 Index: mcs/jay/Makefile
---- mcs/jay/Makefile.orig	2009-02-14 00:37:55 +0100
-+++ mcs/jay/Makefile	2009-03-28 18:53:47 +0100
+--- mcs/jay/Makefile.orig	2009-09-25 16:58:21 +0200
++++ mcs/jay/Makefile	2009-12-16 19:57:37 +0100
 @@ -2,7 +2,7 @@
  SUBDIRS := 
  include ../build/rules.make
@@ -29,21 +29,21 @@ Index: mcs/jay/Makefile
  uninstall-local:
  	-rm -f $(DESTDIR)$(prefix)/bin/jay
 Index: mono/Makefile.in
---- mono/Makefile.in.orig	2009-03-13 15:51:07 +0100
-+++ mono/Makefile.in	2009-03-28 18:56:41 +0100
-@@ -240,7 +240,7 @@
+--- mono/Makefile.in.orig	2009-12-14 23:36:37 +0100
++++ mono/Makefile.in	2009-12-16 19:58:31 +0100
+@@ -252,7 +252,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
- SUBDIRS = utils io-layer os cil metadata \
+ SUBDIRS = utils io-layer cil metadata \
 -      arch interpreter mini dis monograph tests benchmark profiler
 +      arch interpreter mini dis monograph benchmark profiler
  
  all: all-recursive
  
 Index: mono/mini/mini-x86.c
---- mono/mini/mini-x86.c.orig	2009-03-13 15:50:07 +0100
-+++ mono/mini/mini-x86.c	2009-03-28 18:53:47 +0100
-@@ -476,6 +476,34 @@
+--- mono/mini/mini-x86.c.orig	2009-11-13 19:23:07 +0100
++++ mono/mini/mini-x86.c	2009-12-16 19:57:37 +0100
+@@ -486,6 +486,34 @@
  	return cinfo;
  }
  
@@ -79,9 +79,9 @@ Index: mono/mini/mini-x86.c
   * mono_arch_get_argument_info:
   * @csig:  a method signature
 Index: mono/utils/mono-codeman.c
---- mono/utils/mono-codeman.c.orig	2009-02-14 00:33:07 +0100
-+++ mono/utils/mono-codeman.c	2009-03-28 18:53:47 +0100
-@@ -43,7 +43,7 @@
+--- mono/utils/mono-codeman.c.orig	2009-09-25 16:58:11 +0200
++++ mono/utils/mono-codeman.c	2009-12-16 19:57:37 +0100
+@@ -44,7 +44,7 @@
  #define MAX_WASTAGE 32
  #define MIN_BSIZE 32
  
@@ -91,8 +91,8 @@ Index: mono/utils/mono-codeman.c
  #else
  #define ARCH_MAP_FLAGS 0
 Index: mono/utils/mono-proclib.c
---- mono/utils/mono-proclib.c.orig	2009-02-14 00:33:07 +0100
-+++ mono/utils/mono-proclib.c	2009-03-28 18:53:47 +0100
+--- mono/utils/mono-proclib.c.orig	2009-10-31 05:22:03 +0100
++++ mono/utils/mono-proclib.c	2009-12-16 19:57:37 +0100
 @@ -16,6 +16,7 @@
  #if defined(__APPLE__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__)
  #include <sys/types.h>
@@ -102,8 +102,8 @@ Index: mono/utils/mono-proclib.c
  #ifdef HAVE_SYS_USER_H
  #include <sys/user.h>
 Index: support/stdio.c
---- support/stdio.c.orig	2009-02-14 00:34:54 +0100
-+++ support/stdio.c	2009-03-28 18:53:47 +0100
+--- support/stdio.c.orig	2009-09-25 16:58:14 +0200
++++ support/stdio.c	2009-12-16 19:57:37 +0100
 @@ -146,13 +146,13 @@
  Mono_Posix_Stdlib_setvbuf (void* stream, void *buf, int mode, mph_size_t size)
  {
