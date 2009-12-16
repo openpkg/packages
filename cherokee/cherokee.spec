@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 0.99
-%define       V_minor 35
+%define       V_minor 37
 
 #   package information
 Name:         cherokee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20091213
+Release:      20091216
 
 #   package options
 %option       with_ssl     no
