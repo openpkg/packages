@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.0
-Release:      20081011
+Version:      1.1
+Release:      20091216
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/esmtp/esmtp-%{version}.tar.bz2
