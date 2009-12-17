@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20091213
+Release:      20091217
 
 #   package options
 %option       with_fsl     yes
@@ -51,6 +51,7 @@ Source1:      ntp-doc.tar.gz
 Source2:      ntp.conf
 Source3:      rc.ntp
 Source4:      fsl.ntp
+Patch0:       ntp.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -91,6 +92,7 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
     #   configure program
