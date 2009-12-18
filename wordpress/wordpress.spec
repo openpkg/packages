@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_wordpress            2.8.6
-%define       V_plugin_akismet       2.2.6
+%define       V_plugin_akismet       2.2.7
 %define       V_plugin_dbmanager     2.50
 %define       V_plugin_pagenavi      2.50
 %define       V_plugin_polls         2.50
@@ -32,7 +32,7 @@
 %define       V_plugin_relativedate  1.50
 %define       V_plugin_ban           1.50
 %define       V_plugin_ela           0.20alpha3
-%define       V_plugin_stats         1.5.4
+%define       V_plugin_stats         1.6
 %define       V_plugin_peterantispam 3.1.3
 %define       V_plugin_hashcash      4.3
 
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20091113
+Release:      20091218
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
