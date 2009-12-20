@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_wordpress            2.8.6
+%define       V_wordpress            2.9
 %define       V_plugin_akismet       2.2.7
 %define       V_plugin_dbmanager     2.50
 %define       V_plugin_pagenavi      2.50
@@ -47,7 +47,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20091218
+Release:      20091220
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{V_wordpress}.tar.gz
