@@ -22,24 +22,24 @@
 ##
 
 #   package version
-%define       V_opkg 20090426
-%define       V_dist 2009-04-26
+%define       V_opkg 20091216
+%define       V_dist 2009.12.16
 
 #   package information
 Name:         autoconf-archive
 Summary:      Autoconf Macro Archive
-URL:          http://autoconf-archive.cryp.to/
-Vendor:       Peter Simons
+URL:          http://www.nongnu.org/autoconf-archive/
+Vendor:       Peter Simons et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090428
+Release:      20091220
 
 #   list of sources
-Source0:      http://autoconf-archive.cryp.to/autoconf-archive-%{V_dist}.tar.bz2
+Source0:      http://download.savannah.nongnu.org/releases/autoconf-archive/autoconf-archive-%{V_dist}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog autoconf-archive = {
         version   = %{V_dist}
-        url       = http://autoconf-archive.cryp.to/
+        url       = http://www.nongnu.org/autoconf-archive/
         regex     = autoconf-archive-(__VER__)\.tar\.bz2
     }
 
@@ -68,19 +68,16 @@ AutoReqProv:  no
 
 %build
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --infodir=%{l_prefix}/info
     %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive/[A-Z]*
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive/html/* \
-        $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive/
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive/html
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%doc %{l_prefix}/share/autoconf-archive/*'
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
