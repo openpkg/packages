@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_base   2008
-%define       V_source 20080816
-%define       V_texmf  20080822
+%define       V_base   2009
+%define       V_source 20091107
+%define       V_texmf  20091107
 
 #   package information
 Name:         texlive
@@ -37,14 +37,14 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_base}
-Release:      20090522
+Release:      20091221
 
 #   package options
 %option       with_x11  no
 
 #   list of sources
-Source0:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_source}-source.tar.lzma
-Source1:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_texmf}-texmf.tar.lzma
+Source0:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_source}-source.tar.xz
+Source1:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_texmf}-texmf.tar.xz
 Patch0:       texlive.patch
 
 #   build information
@@ -70,17 +70,17 @@ AutoReqProv:  no
     prog texlive:source = {
         version   = %{V_source}
         url       = ftp://tug.org/historic/systems/texlive/%{V_base}/
-        regex     = texlive-(__VER__)-source\.tar\.lzma
+        regex     = texlive-(__VER__)-source\.tar\.xz
     }
     prog texlive:texmf = {
         version   = %{V_texmf}
         url       = ftp://tug.org/historic/systems/texlive/%{V_base}/
-        regex     = texlive-(__VER__)-texmf\.tar\.lzma
+        regex     = texlive-(__VER__)-texmf\.tar\.xz
     }
 
 %prep
     %setup -q -T -c
-    lzma -d -c %{SOURCE0} | %{l_tar} xf -
+    xz -d -c %{SOURCE0} | %{l_tar} xf -
     cd texlive-%{V_source}-source
     %patch -p0
 
@@ -168,7 +168,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/man/man5
 
     #   install TeX and MetaFont data
-    lzma -d -c %{SOURCE1} |\
+    xz -d -c %{SOURCE1} |\
         ( umask 0 && cd $RPM_BUILD_ROOT%{l_prefix}/share && %{l_tar} xf - ) || exit $?
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/texlive-%{V_texmf}-texmf/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/
