@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      GPL
-Version:      2.32
-Release:      20080730
+Version:      2.33
+Release:      20091221
 
 #   list of sources
 Source0:      http://miller.emu.id.au/pmiller/software/cook/cook-%{version}.tar.gz
