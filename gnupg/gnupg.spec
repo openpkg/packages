@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.0.13
-Release:      20090906
+Version:      2.0.14
+Release:      20091222
 
 #   package options
 %option       with_curl  yes
