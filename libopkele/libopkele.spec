@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT-style
-Version:      2.0.3
-Release:      20090902
+Version:      2.0.4
+Release:      20091223
 
 #   list of sources
 Source0:      http://kin.klever.net/dist/libopkele-%{version}.tar.bz2
