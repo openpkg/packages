@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 7.2a4
+%define       V_dist 7.2alpha4
+
 #   package information
 Name:         gc
 Summary:      Conservative Garbage Collector Library for C/C++
@@ -31,12 +35,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT-style
-Version:      6.8
-Release:      20080101
+Version:      %{V_opkg}
+Release:      20091224
 
 #   list of sources
-Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc%{version}.tar.gz
-Patch0:       gc.patch
+Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,14 +57,13 @@ AutoReqProv:  no
 
 %track
     prog gc = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/
-        regex     = gc(\d+\.\d+)\.tar\.gz
+        regex     = gc-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n gc%{version}
-    %patch -p0
+    %setup -q -n gc-%{V_dist}
 
 %build
     CC="%{l_cc}" \
