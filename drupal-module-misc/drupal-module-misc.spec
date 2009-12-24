@@ -33,7 +33,7 @@
 %define       V_module_alt_login           6.x-1.1
 %define       V_module_archive             6.x-1.3
 %define       V_module_atom                6.x-1.1
-%define       V_module_autologout          6.x-2.2
+%define       V_module_autologout          6.x-2.3
 %define       V_module_avatar_selection    6.x-1.6
 %define       V_module_backup_migrate      6.x-2.2
 %define       V_module_biblio              6.x-1.9
@@ -65,7 +65,7 @@
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.0-beta1
 %define       V_module_extlink             6.x-1.9
-%define       V_module_faq                 6.x-1.10
+%define       V_module_faq                 6.x-1.11
 %define       V_module_faq_ask             6.x-2.0
 %define       V_module_fasttoggle          6.x-1.3
 %define       V_module_fckeditor           6.x-1.4
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20091221
+Release:      20091224
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
