@@ -45,7 +45,9 @@ Provides:     binutils = %{version}
 Provides:     gcc = %{version}
 
 %description
-    openpkg-darwin is the most badly packaged program in the OpenPKG world.
+    This package is a cruel hack until GNU binutils and GNU gcc really
+    support Darwin / Mac OS X: it proxies the Darwin occtools and gcc
+    tools as the OpenPKG "binutils" and "gcc" virtual packages.
 
 %track
     prog openpkg-darwin = {
@@ -66,14 +68,30 @@ Provides:     gcc = %{version}
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    for tool in cpp gcov c%{l_nil}c gcc c++ g++ \
-        ar ld as gprof nm ranlib size strip strings; do
-        %{l_shtool} mkln -s \
-            /usr/bin/$tool \
-            $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
-        %{l_shtool} mkln -s \
-            /usr/share/man/man1/$tool.1 \
-            $RPM_BUILD_ROOT%{l_prefix}/man/man1/$tool.1
+    for tool in c%{l_nil}c gcc c++ g++; do
+        (   echo "#!/bin/sh"
+            echo "case \" \$* \" in"
+            echo "    *\" -c \"* | *\" -E \"* ) exec /usr/bin/$tool \${1+\"\$@\"} ;;"
+            echo "    * ) exec /usr/bin/$tool -Wl,-search_paths_first \${1+\"\$@\"} ;;"
+            echo "esac"
+        ) >$tool
+        %{l_shtool} install -c -m 755 \
+            $tool $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
+    done
+    for tool in ld; do
+        (   echo "#!/bin/sh"
+            echo "exec /usr/bin/ld -search_paths_first \${1+\"\$@\"}"
+        ) >$tool
+        %{l_shtool} install -c -m 755 \
+            $tool $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
+    done
+    for tool in cpp gcov \
+        ar as gprof nm ranlib size strip strings; do
+        (   echo "#!/bin/sh"
+            echo "exec /usr/bin/$tool \${1+\"\$@\"}"
+        ) >$tool
+        %{l_shtool} install -c -m 755 \
+            $tool $RPM_BUILD_ROOT%{l_prefix}/bin/$tool
     done
     for tool in objcopy objdump readelf; do
         (   echo "#!/bin/sh"
