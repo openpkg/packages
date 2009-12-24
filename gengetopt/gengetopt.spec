@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      2.22.3
-Release:      20091001
+Version:      2.22.4
+Release:      20091224
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/gengetopt/gengetopt-%{version}.tar.gz
