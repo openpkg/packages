@@ -64,6 +64,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n gc-%{V_dist}
+    chmod a+x install-sh
 
 %build
     CC="%{l_cc}" \
