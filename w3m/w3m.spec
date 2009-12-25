@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.2
-Release:      20080101
+Release:      20091225
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.tar.gz
@@ -43,8 +43,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, openssl, zlib, gc
-PreReq:       ncurses, openssl, zlib, gc
+BuildPreReq:  ncurses, openssl, zlib, gc >= 7.2
+PreReq:       ncurses, openssl, zlib, gc >= 7.2
 AutoReq:      no
 AutoReqProv:  no
 
@@ -107,7 +107,7 @@ AutoReqProv:  no
         --disable-unicode \
         --disable-m17n \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT

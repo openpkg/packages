@@ -1,6 +1,6 @@
 Index: Makefile.in
 --- Makefile.in.orig	2007-05-29 14:01:04 +0200
-+++ Makefile.in	2007-06-02 13:11:37 +0200
++++ Makefile.in	2009-12-24 22:39:59 +0100
 @@ -119,7 +119,7 @@
  
  DEFUNS=$(top_srcdir)/main.c $(top_srcdir)/menu.c
@@ -28,3 +28,16 @@ Index: Makefile.in
  	-rm -f functable.tab
  
  mktable$(EXT): mktable.o dummy.o $(ALIB)
+Index: main.c
+--- main.c.orig	2007-05-31 03:19:50 +0200
++++ main.c	2009-12-25 10:21:26 +0100
+@@ -842,7 +842,8 @@
+     mySignal(SIGPIPE, SigPipe);
+ #endif
+ 
+-    orig_GC_warn_proc = GC_set_warn_proc(wrap_GC_warn_proc);
++    orig_GC_warn_proc = GC_get_warn_proc();
++    GC_set_warn_proc(wrap_GC_warn_proc);
+     err_msg = Strnew();
+     if (load_argc == 0) {
+ 	/* no URL specified */
