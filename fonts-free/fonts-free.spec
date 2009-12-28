@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_liberation   1.05.1.20090721
+%define       V_liberation   1.05.2.20091227
 %define       V_vera         1.10
 %define       V_dejavu       2.30
 %define       V_cardo        98
@@ -59,7 +59,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20091104
+Release:      20091228
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
