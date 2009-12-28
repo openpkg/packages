@@ -144,7 +144,7 @@
 %define       V_module_revisiontags        6.x-1.0
 %define       V_module_scheduler           6.x-1.6
 %define       V_module_schema              6.x-1.6
-%define       V_module_search404           6.x-1.7
+%define       V_module_search404           6.x-1.8
 %define       V_module_sections            6.x-1.2
 %define       V_module_services            6.x-0.13
 %define       V_module_shadowbox           6.x-3.5
