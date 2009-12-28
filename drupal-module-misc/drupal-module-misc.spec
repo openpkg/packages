@@ -75,7 +75,7 @@
 %define       V_module_fivestar            6.x-1.19
 %define       V_module_flag_content        6.x-1.x-dev
 %define       V_module_flashnode           6.x-3.1
-%define       V_module_flashvideo          6.x-1.4
+%define       V_module_flashvideo          6.x-1.5
 %define       V_module_flexifilter         6.x-1.1
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.5
@@ -187,7 +187,7 @@
 %define       V_module_weather             6.x-5.7
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
-%define       V_module_wysiwyg_filter      6.x-1.3
+%define       V_module_wysiwyg_filter      6.x-1.4
 %define       V_module_xmlcontent          6.x-1.x-dev
 %define       V_module_xmlsitemap          6.x-1.1
 %define       V_module_xstandard           6.x-1.1
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20091224
+Release:      20091228
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
