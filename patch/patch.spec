@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Patching
 License:      GPL
-Version:      2.6
-Release:      20091203
+Version:      2.6.1
+Release:      20091230
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/patch/patch-%{version}.tar.gz
