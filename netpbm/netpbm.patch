@@ -111,3 +111,17 @@ Index: converter/other/Makefile
  
  pngtopnm: %: %.o $(NETPBMLIB) $(LIBOPT)
  	$(LD) -o $@ $@.o \
+Index: lib/libsystem.c
+--- lib/libsystem.c.orig	2009-12-29 21:46:34 +0100
++++ lib/libsystem.c	2009-12-30 09:41:53 +0100
+@@ -216,8 +216,10 @@
+             return "SIGWINCH";
+         case SIGIO:
+             return "SIGIO";
++#ifdef SIGPWR
+         case SIGPWR:
+             return "SIGPWR";
++#endif
+         case SIGSYS:
+             return "SIGSYS";
+         default:
