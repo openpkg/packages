@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      CPL/LGPL
 Version:      2.3.1
-Release:      20091221
+Release:      20091230
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/silgraphite/silgraphite-%{version}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog graphite = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/graphite/
+        url       = http://prdownloads.sourceforge.net/silgraphite/
         regex     = silgraphite-(__VER__)\.tar\.gz
     }
 
