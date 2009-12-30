@@ -55,6 +55,7 @@
 %define       V_net_proxy             0.12
 %define       V_net_stomp             0.34
 %define       V_net_stomp_receipt     0.36
+%define       V_net_rabbitmq          0.0.4
 
 #   package information
 Name:         perl-net
@@ -67,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091202
+Release:      20091230
 
 #   package options
 %option       with_pcap   no
@@ -105,6 +106,7 @@ Source28:     http://www.cpan.org/modules/by-module/Net/Net-DHCP-%{V_net_dhcp}.t
 Source29:     http://www.cpan.org/modules/by-module/Net/Net-Proxy-%{V_net_proxy}.tar.gz
 Source30:     http://www.cpan.org/modules/by-module/Net/Net-Stomp-%{V_net_stomp}.tar.gz
 Source31:     http://www.cpan.org/modules/by-module/Net/Net-Stomp-Receipt-%{V_net_stomp_receipt}.tar.gz
+Source32:     http://www.cpan.org/authors/id/J/JE/JESUS/Net-RabbitMQ-%{V_net_rabbitmq}.tar.gz
 Patch0:       perl-net.patch
 
 #   build information
@@ -167,6 +169,7 @@ AutoReqProv:  no
     - Net::Proxy (%{V_net_proxy})
     - Net::Stomp (%{V_net_stomp})
     - Net::Stomp::Receipt (%{V_net_stomp_receipt})
+    - Net::RabbitMQ (%{V_net_rabbitmq})
 
 %track
     prog perl-net:Net-Netmask = {
@@ -331,6 +334,11 @@ AutoReqProv:  no
         url       = http://www.cpan.org/modules/by-module/Net/
         regex     = Net-Stomp-Receipt-(__VER__)\.tar\.gz
     }
+    prog perl-net:Net-RabbitMQ = {
+        version   = %{V_net_rabbitmq}
+        url       = http://www.cpan.org/modules/by-module/Net/
+        regex     = Net-RabbitMQ-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -367,6 +375,7 @@ AutoReqProv:  no
     %setup -q -T -D -a 29
     %setup -q -T -D -a 30
     %setup -q -T -D -a 31
+    %setup -q -T -D -a 32
     sed <%{PATCH0} -e 's;@l_prefix@;%{l_prefix};g' | %{l_patch} -p0 -b
 
 %build
@@ -411,6 +420,7 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE29} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE30} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE31} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE32} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
