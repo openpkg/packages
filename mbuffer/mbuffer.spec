@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      20091122
-Release:      20091122
+Version:      20091227
+Release:      20091230
 
 #   list of sources
 Source0:      http://www.maier-komor.de/software/mbuffer/mbuffer-%{version}.tgz
