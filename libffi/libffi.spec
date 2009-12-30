@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      LGPL
-Version:      3.0.9rc11
-Release:      20091228
+Version:      3.0.9rc12
+Release:      20091230
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/libffi/libffi-%{version}.tar.gz
+Patch0:       libffi.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -79,6 +80,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     chmod a+x install-sh
 
 %build
