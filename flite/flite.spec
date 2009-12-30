@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      1.3
-Release:      20080320
+Version:      1.4
+Release:      20091230
 
 #   list of sources
-Source0:      http://www.speech.cs.cmu.edu/flite/packed/flite-%{version}/flite-%{version}-release.tar.gz
+Source0:      http://www.speech.cs.cmu.edu/flite/packed/flite-%{version}/flite-%{version}-release.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +67,7 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
