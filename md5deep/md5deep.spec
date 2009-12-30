@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      3.5
-Release:      20091222
+Version:      3.5.1
+Release:      20091230
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/md5deep/md5deep-%{version}.tar.gz
