@@ -63,7 +63,10 @@ AutoReqProv:  no
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     sh configure.sh \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --enable-all-features \
+        --enable-alpha-list \
+        --enable-superscript
     %{l_make} %{l_mflags -O}
 
 %install
