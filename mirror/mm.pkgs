@@ -1,0 +1,7 @@
+
+package=openpkg
+    comment=OpenPKG [*]
+    site=ftp.openpkg.org
+    remote_dir=/
+    local_dir+openpkg
+
