@@ -1,0 +1,54 @@
+#!/usr/opkg/bin/perl
+
+#   configure official upload URL
+my $upload_url = "openpkg-upload\@download.openpkg.org:/";
+
+#   list of positional arguments
+my @spec = (
+    "openpkg-prefix",
+    "spec-dir",
+    "source-dir",
+    "binary-rpm-file",
+    "source-rpm-file",
+    "package-name",
+    "package-version",
+    "package-release",
+    "package-version-old",
+    "package-release-old",
+    "commit-message",
+    "vcs"
+);
+
+#   convert positional arguments back into names
+my $info = {};
+for (my $i = 0; $i < @ARGV; $i++) {
+    $info->{$spec[$i]} = $ARGV[$i];
+    # printf(STDOUT "%s=\"%s\"\n", $spec[$i], $ARGV[$i]);
+}
+
+#   commit changeset to Monotone repository
+print STDOUT "\033[31m++ commiting changeset to OpenPKG VCS repository\033[0m\n";
+if ($info->{"vcs"} ne "mtn") {
+    print STDERR "openpkg-dev-release: ERROR: Ops, not Montone VCS?!\n";
+    exit(1);
+}
+if (! -f $info->{"spec-dir"} . "/" . $info->{"package-name"} . ".spec") {
+    print STDERR "openpkg-dev-release: ERROR: package specification not known\n";
+    exit(1);
+}
+print STDOUT "-- local:  " . $info->{"spec-dir"} . "\n";
+my $cmd = "cd " . $info->{"spec-dir"} . " && mtn";
+$cmd .= " -m '" . $info->{"commit-message"} . "' .";
+print STDOUT "\$ $cmd\n";
+# system($cmd);
+
+#   upload file to download.openpkg.org
+print STDOUT "\033[31m++ uploading source RPM package to OpenPKG download repository\033[0m\n";
+print STDOUT "-- local:  " . $info->{"source-rpm-file"} . "\n";
+print STDOUT "-- remote: " . $upload_url . "\n";
+my $cmd = "scp -o 'Compression no'";
+$cmd .= " " . $info->{"source-rpm-file"};
+$cmd .= " " . $upload_url;
+print STDOUT "\$ $cmd\n";
+# system($cmd);
+
