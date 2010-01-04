@@ -37,10 +37,10 @@ if (! -f $info->{"spec-dir"} . "/" . $info->{"package-name"} . ".spec") {
     exit(1);
 }
 print STDOUT "-- local:  " . $info->{"spec-dir"} . "\n";
-my $cmd = "cd " . $info->{"spec-dir"} . " && mtn";
-$cmd .= " -m '" . $info->{"commit-message"} . "' .";
+my $cmd = "cd " . $info->{"spec-dir"} . " && ";
+$cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' .";
 print STDOUT "\$ $cmd\n";
-# system($cmd);
+system($cmd);
 
 #   upload file to download.openpkg.org
 print STDOUT "\033[31m++ uploading source RPM package to OpenPKG download repository\033[0m\n";
@@ -50,5 +50,5 @@ my $cmd = "scp -o 'Compression no'";
 $cmd .= " " . $info->{"source-rpm-file"};
 $cmd .= " " . $upload_url;
 print STDOUT "\$ $cmd\n";
-# system($cmd);
+system($cmd);
 
