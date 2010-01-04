@@ -1,6 +1,6 @@
 Index: include/curses.h.in
---- include/curses.h.in.orig	2009-03-15 10:42:25 +0100
-+++ include/curses.h.in	2009-03-15 10:42:25 +0100
+--- include/curses.h.in.orig	2010-01-04 22:27:13 +0100
++++ include/curses.h.in	2010-01-04 22:27:15 +0100
 @@ -63,7 +63,11 @@
   * User-definable tweak to disable the include of <stdbool.h>.
   */
@@ -15,9 +15,9 @@ Index: include/curses.h.in
  
  /*
 Index: ncurses/Makefile.in
---- ncurses/Makefile.in.orig	2009-03-15 10:42:25 +0100
-+++ ncurses/Makefile.in	2009-03-15 10:42:25 +0100
-@@ -154,7 +154,7 @@
+--- ncurses/Makefile.in.orig	2010-01-04 22:27:13 +0100
++++ ncurses/Makefile.in	2010-01-04 22:27:15 +0100
+@@ -155,7 +155,7 @@
  	keys.list
  
  TEST_DEPS	= ../lib/@LIB_PREFIX@ncurses@DFT_DEP_SUFFIX@
@@ -26,7 +26,7 @@ Index: ncurses/Makefile.in
  TEST_LDFLAGS	= @LD_MODEL@ $(TEST_ARGS) @LIBS@ @LOCAL_LDFLAGS@ @LDFLAGS@
  
  TEST_PROGS = \
-@@ -269,7 +269,8 @@
+@@ -271,7 +271,8 @@
  	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DHASHDEBUG $(serial)/hashmap.c $(serial)/hardscroll.c $(TEST_LDFLAGS)
  
  lib_mvcur$x : $(serial)/lib_mvcur.c $(TEST_DEPS) \
@@ -36,9 +36,28 @@ Index: ncurses/Makefile.in
  	@ECHO_LINK@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DNCURSES_TEST -I$(serial)/../../progs $(serial)/lib_mvcur.c ../@DFT_OBJ_SUBDIR@/dump_entry$o $(TEST_LDFLAGS)
  
  link_test$x : ./link_test.c $(TEST_DEPS) \
+Index: ncurses/tinfo/comp_parse.c
+--- ncurses/tinfo/comp_parse.c.orig	2010-01-04 22:27:13 +0100
++++ ncurses/tinfo/comp_parse.c	2010-01-04 22:30:07 +0100
+@@ -190,6 +190,7 @@
+ 
+     DEBUG(2, ("RESOLUTION BEGINNING"));
+ 
++#if 0
+     /*
+      * Check for multiple occurrences of the same name.
+      */
+@@ -217,6 +218,7 @@
+ 	return (FALSE);
+ 
+     DEBUG(2, ("NO MULTIPLE NAME OCCURRENCES"));
++#endif
+ 
+     /*
+      * First resolution stage: compute link pointers corresponding to names.
 Index: progs/Makefile.in
---- progs/Makefile.in.orig	2009-03-15 10:42:25 +0100
-+++ progs/Makefile.in	2009-03-15 10:46:34 +0100
+--- progs/Makefile.in.orig	2010-01-04 22:27:13 +0100
++++ progs/Makefile.in	2010-01-04 22:27:15 +0100
 @@ -109,10 +109,10 @@
  
  LDFLAGS_DEFAULT	= $(LDFLAGS_@DFT_UPR_MODEL@)
@@ -80,7 +99,7 @@ Index: progs/Makefile.in
  	@ECHO_LINK@ $(LINK) $(DEPS_INFOCMP) $(LDFLAGS_TIC) -o $@
 Index: test/Makefile.in
 --- test/Makefile.in.orig	2008-09-07 15:58:29 +0200
-+++ test/Makefile.in	2009-03-15 10:42:25 +0100
++++ test/Makefile.in	2010-01-04 22:27:15 +0100
 @@ -88,7 +88,7 @@
  LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
  LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) @LD_SHARED_OPTS@
@@ -100,8 +119,8 @@ Index: test/Makefile.in
  
  LINT		= @LINT@
 Index: test/programs
---- test/programs.orig	2009-03-15 10:42:25 +0100
-+++ test/programs	2009-03-15 10:42:25 +0100
+--- test/programs.orig	2010-01-04 22:27:13 +0100
++++ test/programs	2010-01-04 22:27:15 +0100
 @@ -38,7 +38,7 @@
  clip_printw	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	clip_printw
  color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set
@@ -111,17 +130,3 @@ Index: test/programs
  demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field
  demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
  demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
-Index: ncurses/tinfo/comp_parse.c
---- ncurses/tinfo/comp_parse.c.orig	2009-12-04 16:12:09 +0100
-+++ ncurses/tinfo/comp_parse.c	2009-12-04 16:14:28 +0100
-@@ -202,8 +202,10 @@
- 		&& _nc_entry_match(qp->tterm.term_names, rp->tterm.term_names)) {
- 		matchcount++;
- 		if (matchcount == 1) {
-+#if 0
- 		    (void) fprintf(stderr, "Name collision between %s",
- 				   _nc_first_name(qp->tterm.term_names));
-+#endif
- 		    multiples++;
- 		}
- 		if (matchcount >= 1)
