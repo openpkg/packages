@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD/Artistic
 Version:      %{V_libmilter}
-Release:      20091231
+Release:      20100104
 
 #   package options
 %option       with_perl  no
