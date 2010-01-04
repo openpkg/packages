@@ -52,3 +52,6 @@ $cmd .= " " . $upload_url;
 print STDOUT "\$ $cmd\n";
 system($cmd);
 
+#   final hint
+print STDOUT "\033[32m++ PACKAGE RELEASED\033[0m\n";
+
