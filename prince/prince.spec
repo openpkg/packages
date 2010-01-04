@@ -32,14 +32,15 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      7.0
-Release:      20091022
+Release:      20100104
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{version}-freebsd63.tar.gz
 Source1:      http://www.princexml.com/download/prince-%{version}-linux.tar.gz
 Source2:      http://www.princexml.com/download/prince-%{version}-sol10x86.tar.gz
-Source3:      prince.sh
-Source4:      prince.txt
+Source3:      http://www.princexml.com/download/prince-%{version}-macosx.tar.gz
+Source4:      prince.sh
+Source5:      prince.txt
 
 #   build information
 Prefix:       %{l_prefix}
@@ -71,6 +72,7 @@ AutoReqProv:  no
         *-freebsd* ) source="%{SOURCE0}" ;;
         *-linux*   ) source="%{SOURCE1}" ;;
         *-sunos*   ) source="%{SOURCE2}" ;;
+        *-darwin*  ) source="%{SOURCE3}" ;;
         * ) echo "Sorry, platform %{l_platform -t} not supported" 1>&2; exit 1 ;;
     esac
     %{l_gzip} -d -c $source | %{l_tar} xf -
