@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Auditing
 License:      BSD
-Version:      1.5.8
-Release:      20090608
+Version:      1.6
+Release:      20100104
 
 #   package options
 %option       with_fsl  yes
@@ -69,7 +69,6 @@ AutoReqProv:  no
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst -e 's;-o root -g bin; ;g' Makefile.in
 
 %build
     #   configure program
