@@ -39,7 +39,7 @@ if (! -f $info->{"spec-dir"} . "/" . $info->{"package-name"} . ".spec") {
 }
 print STDOUT "-- local:  " . $info->{"spec-dir"} . "\n";
 my $cmd = "cd " . $info->{"spec-dir"} . " && ";
-$cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' .";
+$cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' . && mtn push";
 print STDOUT "\$ $cmd\n";
 system($cmd);
 
