@@ -32,11 +32,10 @@ Class:        EVAL
 Group:        Networking
 License:      Artistic
 Version:      0.6.1
-Release:      20090429
+Release:      20100105
 
 #   list of sources
 Source0:      http://zsync.moria.org.uk/download/zsync-%{version}.tar.bz2
-Patch0:       zsync.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -67,7 +66,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     endian="-DLITTLE_ENDIAN=0 -DBIG_ENDIAN=1"
