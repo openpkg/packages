@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      LGPL
-Version:      0.5.0
-Release:      20090608
+Version:      0.7.0
+Release:      20100105
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/statsvn/statsvn-%{version}.zip
