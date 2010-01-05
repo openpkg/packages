@@ -27,7 +27,7 @@
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 %define       V_jpeg       6b
-%define       V_png        1.2.41
+%define       V_png        1.4.0
 %define       V_zlib       1.2.3
 
 #   package information
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20091203
+Release:      20100105
 
 #   package options
 %option       with_x11     yes

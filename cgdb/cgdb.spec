@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      GPL
-Version:      0.6.4
-Release:      20080101
+Version:      0.6.5
+Release:      20100105
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgdb/cgdb-%{version}.tar.gz
@@ -74,6 +74,8 @@ AutoReqProv:  no
     LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --with-ncurses-prefix=%{l_prefix}
     %{l_make} %{l_mflags}
 
@@ -81,6 +83,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
