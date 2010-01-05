@@ -24,7 +24,7 @@
 #   package versions
 %define       V_major    3
 %define       V_minor    43
-%define       V_revision 4
+%define       V_revision 9
 
 #   package information
 Name:         httrack
@@ -36,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      %{V_major}.%{V_minor}
-Release:      20090320
+Version:      %{V_major}.%{V_minor}.%{V_revision}
+Release:      20100105
 
 #   list of sources
-Source0:      http://www.httrack.com/httrack-%{version}.tar.gz
+Source0:      http://www.httrack.com/httrack-%{V_major}.%{V_minor}-%{V_revision}.tar.gz
 Source1:      httrack.conf
 Patch0:       httrack.patch
 
@@ -68,13 +68,13 @@ AutoReqProv:  no
 
 %track
     prog httrack = {
-        version = %{version}
+        version = %{V_major}.%{V_minor}-%{V_revision}
         url     = http://www.httrack.com/page/2/en/index.html
         regex   = httrack-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n httrack-%{version}.%{V_revision}
+    %setup -q -n httrack-%{V_major}.%{V_minor}.%{V_revision}
     %patch -p0
 
 %build
