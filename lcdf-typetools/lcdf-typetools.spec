@@ -44,7 +44,7 @@ Release:      20091113
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
 Source1:      http://www.lcdf.org/type/t1utils-%{V_t1utils}.tar.gz
 Source2:      http://www.lcdf.org/type/Autofont-%{V_autofont}.tar.gz
-Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/fontools/fontools-%{V_fontools}.zip
+Source3:      http://download.openpkg.org/components/versioned/fontools/fontools-%{V_fontools}.zip
 
 #   build information
 Prefix:       %{l_prefix}
@@ -80,7 +80,7 @@ AutoReqProv:  no
     }
     prog lcdf-typetools:fontools = {
         version   = %{V_fontools}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/fontools/
+        url       = http://download.openpkg.org/components/versioned/fontools/
         regex     = fontools-(__VER__)\.zip
     }
 

@@ -35,7 +35,7 @@ Version:      0.47
 Release:      20091123
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/sam2p-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/sam2p/sam2p-%{version}.tar.gz
 Patch0:       sam2p.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog sam2p = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sam2p/
+        url       = http://download.openpkg.org/components/versioned/sam2p/
         regex     = sam2p-(__VER__)\.tar\.gz
     }
 

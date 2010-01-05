@@ -39,7 +39,7 @@ Version:      %{V_tarball}
 Release:      20090930
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/ffmpeg/ffmpeg-export-snapshot-%{V_tarball}.tar.bz2
 Patch0:       ffmpeg.patch
 
 #   build information
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog ffmpeg = {
         version   = %{V_tarball}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/ffmpeg/
+        url       = http://download.openpkg.org/components/versioned/ffmpeg/
         regex     = ffmpeg-export-snapshot-(__VER__)\.tar\.bz2
     }
 

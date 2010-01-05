@@ -35,7 +35,7 @@ Version:      20051227
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/iburg-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/iburg/iburg-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog iburg = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/iburg/
+        url       = http://download.openpkg.org/components/versioned/iburg/
         regex     = iburg-(__VER__)\.tar\.gz
     }
 

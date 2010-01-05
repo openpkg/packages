@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog cvs2cl = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/
+        url       = http://download.openpkg.org/components/versioned/cvs2cl/
         regex     = cvs2cl-(__VER__)\.pl
     }
 

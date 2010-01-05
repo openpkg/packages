@@ -35,7 +35,7 @@ Version:      20090314
 Release:      20090314
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libnut/libnut-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/libnut/libnut-%{version}.tar.gz
 Patch0:       libnut.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog libnut = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libnut/
+        url       = http://download.openpkg.org/components/versioned/libnut/
         regex     = libnut-(__VER__)\.tar\.gz
     }
 

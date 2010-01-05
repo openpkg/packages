@@ -62,7 +62,7 @@ Source4:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-Code-%
 Source5:      http://www.cpan.org/modules/by-module/JavaScript/JavaScript-JSLint-%{V_javascript_jslint}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/JavaScript/JE-%{V_javascript_engine}.tar.gz
 Source7:      http://switch.dl.sourceforge.net/jsapigen/jsapigen-%{V_jsapigen}.tar.gz
-Source8:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/jsmin/jsmin-%{V_jsmin}.c
+Source8:      http://download.openpkg.org/components/versioned/jsmin/jsmin-%{V_jsmin}.c
 Patch0:       js.patch
 
 #   build information
@@ -136,7 +136,7 @@ AutoReqProv:  no
     }
     prog js:jsmin = {
         version   = %{V_jsmin}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/jsmin/
+        url       = http://download.openpkg.org/components/versioned/jsmin/
         regex     = jsmin-(__VER__)\.c
     }
 

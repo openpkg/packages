@@ -42,7 +42,7 @@ Release:      20080101
 %option       with_readline  no
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cint/cint-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/cint/cint-%{version}.tar.gz
 Patch0:       cint.patch
 
 #   build information
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog cint = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cint/
+        url       = http://download.openpkg.org/components/versioned/cint/
         regex     = cint-(__VER__)\.tar\.gz
     }
 

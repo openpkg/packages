@@ -35,7 +35,7 @@ Version:      2.0.6
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bonnie/bonnie-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/bonnie/bonnie-%{version}.tar.gz
 Patch0:       bonnie.patch
 
 #   build information
@@ -69,7 +69,7 @@ AutoReqProv:  no
 %track
     prog bonnie = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/bonnie/
+        url       = http://download.openpkg.org/components/versioned/bonnie/
         regex     = bonnie-(__VER__)\.tar\.gz
     }
 

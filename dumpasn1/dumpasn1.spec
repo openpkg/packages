@@ -35,7 +35,7 @@ Version:      20091028
 Release:      20091126
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dumpasn1/dumpasn1-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/dumpasn1/dumpasn1-%{version}.tar.gz
 Source1:      dumpasn1.1
 
 #   build information
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog dumpasn1 = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dumpasn1/
+        url       = http://download.openpkg.org/components/versioned/dumpasn1/
         regex     = dumpasn1-(__VER__)\.tar\.gz
     }
 

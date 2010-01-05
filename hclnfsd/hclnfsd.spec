@@ -35,7 +35,7 @@ Version:      10.0.0.2
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/hclnfsd/hclnfsd-%{version}.tar
+Source0:      http://download.openpkg.org/components/versioned/hclnfsd/hclnfsd-%{version}.tar
 Source1:      hclnfsd.acl
 Source2:      rc.hclnfsd
 Patch0:       hclnfsd.patch
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog hclnfsd = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/hclnfsd/
+        url       = http://download.openpkg.org/components/versioned/hclnfsd/
         regex     = hclnfsd-(__VER__)\.tar
     }
 

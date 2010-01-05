@@ -43,7 +43,7 @@ Release:      20080101
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/gated/gated-%{V_minus}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/gated/gated-%{V_minus}.tar.gz
 Source1:      gated.8
 Source2:      gdc.8
 Source3:      rc.gated
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog gated = {
         version   = %{V_minus}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/gated/
+        url       = http://download.openpkg.org/components/versioned/gated/
         regex     = gated-(\d+-\d+)\.tar\.gz
     }
 

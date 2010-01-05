@@ -35,8 +35,8 @@ Version:      1.14.4
 Release:      20090930
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/rats/xtc-%{version}.jar
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/rats/rats-runtime-%{version}.jar
+Source0:      http://download.openpkg.org/components/versioned/rats/xtc-%{version}.jar
+Source1:      http://download.openpkg.org/components/versioned/rats/rats-runtime-%{version}.jar
 Source2:      rats.sh
 
 #   build information

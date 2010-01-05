@@ -35,7 +35,7 @@ Version:      9.7
 Release:      20080606
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/txt2pdf-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/txt2pdf/txt2pdf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog txt2pdf = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/txt2pdf/
+        url       = http://download.openpkg.org/components/versioned/txt2pdf/
         regex     = txt2pdf-(__VER__)\.tar\.gz
     }
 

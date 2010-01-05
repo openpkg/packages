@@ -38,7 +38,7 @@ Release:      20080101
 %option       with_fsl     yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/drac/drac-%{version}.tar.Z
+Source0:      http://download.openpkg.org/components/versioned/drac/drac-%{version}.tar.Z
 Source1:      rc.drac
 Source2:      fsl.drac
 Source3:      drac.h
@@ -72,7 +72,7 @@ AutoReqProv:  no
 %track
     prog drac = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/drac/
+        url       = http://download.openpkg.org/components/versioned/drac/
         regex     = drac-(__VER__)\.tar\.Z
     }
 

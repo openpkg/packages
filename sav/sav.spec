@@ -40,9 +40,9 @@ Version:      %{V_engine}.%{V_ides_maj}.%{V_ides_min}
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-linux.intel.libc6.tar.Z
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/sav-%{V_ides_maj}.%{V_ides_min}-solaris.sparc.tar.Z
+Source0:      http://download.openpkg.org/components/versioned/sav/sav-%{V_ides_maj}.%{V_ides_min}-freebsd.elf.tar.Z
+Source1:      http://download.openpkg.org/components/versioned/sav/sav-%{V_ides_maj}.%{V_ides_min}-linux.intel.libc6.tar.Z
+Source2:      http://download.openpkg.org/components/versioned/sav/sav-%{V_ides_maj}.%{V_ides_min}-solaris.sparc.tar.Z
 Source3:      rc.sav
 Source4:      sav.conf
 Source5:      sweep.sh
@@ -67,12 +67,12 @@ AutoReqProv:  no
 %track
     prog sav:local = {
         version   = %{V_ides_maj}.%{V_ides_min}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/
+        url       = http://download.openpkg.org/components/versioned/sav/
         regex     = sav-(__VER__)-.*
     }
     prog sav:vendor = {
         #   download file from vendor, rename according to content and save versioned copy
-        #   automated with script ftp://ftp.openpkg.org/sources/CPY/VERSIONED/sav/drs.sh
+        #   automated with script http://download.openpkg.org/components/versioned/sav/drs.sh
         comment   = "thl: download, rename and save instructions see spec"
         version   = %{V_ides_maj}%{V_ides_min}
         url       = http://www.sophos.com/downloads/ide/

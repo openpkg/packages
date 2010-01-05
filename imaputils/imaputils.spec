@@ -35,7 +35,7 @@ Version:      2002
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/imap-utils-%{version}.tar.Z
+Source0:      http://download.openpkg.org/components/versioned/imaputils/imap-utils-%{version}.tar.Z
 Patch0:       imaputils.patch
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog imaputils = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/imaputils/
+        url       = http://download.openpkg.org/components/versioned/imaputils/
         regex     = imap-utils-(__VER__)\.tar\.Z
     }
 

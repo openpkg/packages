@@ -41,8 +41,8 @@ Release:      20091123
 
 #   list of sources
 Source0:      http://www.dewn.com/rfc/rfc-%{V_rfctool}.tar.gz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/rfc/rfc-index-%{V_rfcindex}.txt
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/rfc/nmap-services-%{V_services}
+Source1:      http://download.openpkg.org/components/versioned/rfc/rfc-index-%{V_rfcindex}.txt
+Source2:      http://download.openpkg.org/components/versioned/rfc/nmap-services-%{V_services}
 
 #   build information
 Prefix:       %{l_prefix}

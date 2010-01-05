@@ -47,8 +47,8 @@ Release:      20090521
 #   list of sources
 Source0:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-src-%{V_src}.tar.gz
 Source1:      ftp://tug.ctan.org/tex-archive/systems/unix/teTeX/%{V_base}/distrib/tetex-texmf-%{V_texmf}.tar.gz
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tetex/passivetex-%{V_passivetex}.zip
-Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tetex/base-%{V_xmltex}.zip
+Source2:      http://download.openpkg.org/components/versioned/tetex/passivetex-%{V_passivetex}.zip
+Source3:      http://download.openpkg.org/components/versioned/tetex/base-%{V_xmltex}.zip
 Patch0:       tetex.patch
 
 #   build information

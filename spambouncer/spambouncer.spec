@@ -35,7 +35,7 @@ Version:      2.0.20050624
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/sb-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/spambouncer/sb-%{version}.tar.gz
 Source1:      spambouncer.rc
 
 #   build information
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog spambouncer = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/spambouncer/
+        url       = http://download.openpkg.org/components/versioned/spambouncer/
         regex     = sb-(__VER__)\.tar\.gz
     }
 

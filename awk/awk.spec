@@ -35,7 +35,7 @@ Version:      20071023
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/awk-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/awk/awk-%{version}.tar.gz
 Patch0:       awk.patch
 
 #   build information
@@ -54,7 +54,7 @@ Conflicts:    gawk
 %track
     prog awk = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/awk/
+        url       = http://download.openpkg.org/components/versioned/awk/
         regex     = awk-(__VER__)\.tar\.gz
     }
 

@@ -83,17 +83,17 @@ Version:      0
 Release:      20091220
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/prototype-%{V_prototype}.js
+Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
 Source1:      http://script.aculo.us/dist/scriptaculous-js-%{V_scriptaculous}.tar.gz
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/mktree-%{V_mktree}.tar.gz
-Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/rico-%{V_rico}.js
-Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/rico-%{V_rico}-prototype-%{V_rico_prototype}.js
-Source5:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/DynamicOptionList-%{V_dol}.js
+Source2:      http://download.openpkg.org/components/versioned/dhtml/mktree-%{V_mktree}.tar.gz
+Source3:      http://download.openpkg.org/components/versioned/dhtml/rico-%{V_rico}.js
+Source4:      http://download.openpkg.org/components/versioned/dhtml/rico-%{V_rico}-prototype-%{V_rico_prototype}.js
+Source5:      http://download.openpkg.org/components/versioned/dhtml/DynamicOptionList-%{V_dol}.js
 Source6:      http://switch.dl.sourceforge.net/ie7/IE7_%{V_ie7}.zip
 Source7:      http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_tinymce}.zip
 Source8:      http://switch.dl.sourceforge.net/os3grid/os3grid-%{V_os3grid}.tar.bz2
 Source9:      http://tool-man.org/examples/ToolManDHTML-%{V_toolman}.zip
-Source10:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/behaviour-%{V_behaviour}.js
+Source10:     http://download.openpkg.org/components/versioned/dhtml/behaviour-%{V_behaviour}.js
 Source11:     http://openjsan.org/dist/i/in/ingy/Wikiwyg-%{V_wikiwyg}.tar.gz
 Source12:     http://openjsan.org/dist/c/cw/cwest/JSAN-%{V_jsan}.tar.gz
 Source13:     http://openjsan.org/dist/c/cw/cwest/Digest.MD5-%{V_jsan_digestmd5}.tar.gz
@@ -115,19 +115,19 @@ Source28:     http://openjsan.org/dist/t/ty/typester/CSS.Change-%{V_jsan_csschan
 Source29:     http://openjsan.org/dist/a/ad/adamk/Display-%{V_jsan_display}.tar.gz
 Source30:     http://jsolait.net/download/jsolait.%{V_jsolait}.small.zip
 Source31:     http://yuilibrary.com/downloads/yui3/yui_%{V_yui}.zip
-Source32:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/cssQuery-%{V_cssquery}.zip
+Source32:     http://download.openpkg.org/components/versioned/dhtml/cssQuery-%{V_cssquery}.zip
 Source33:     http://switch.dl.sourceforge.net/goog-ajaxslt/ajaxslt-%{V_ajaxslt}.tar.gz
-Source34:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/spry_%{V_spry}.zip
+Source34:     http://download.openpkg.org/components/versioned/dhtml/spry_%{V_spry}.zip
 Source35:     http://download.dojotoolkit.org/release-%{V_dojo}/dojo-release-%{V_dojo}.tar.gz
 Source36:     http://mochikit.com/dist/MochiKit-%{V_mochikit}.zip
 Source37:     http://fforw.de/static/files/ffjs-r%{V_ffjs}.zip
 Source38:     http://switch.dl.sourceforge.net/dwt/dwt-%{V_dwt}.tar.gz
 Source39:     http://jqueryjs.googlecode.com/files/jquery-%{V_jquery}.min.js
 Source40:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interface}.zip
-Source41:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/excanvas-%{V_excanvas}.js
+Source41:     http://download.openpkg.org/components/versioned/dhtml/excanvas-%{V_excanvas}.js
 Source42:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
 Source43:     http://extjs.com/deploy/ext-%{V_extjs}.zip
-Source44:     ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/raphael-%{V_raphael}.js
+Source44:     http://download.openpkg.org/components/versioned/dhtml/raphael-%{V_raphael}.js
 Source45:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
 Source46:     dhtml.txt
 
@@ -157,22 +157,22 @@ AutoReqProv:  no
     }
     prog dhtml:rico-prototype = {
         version   = %{V_rico_prototype}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = rico-%{V_rico}-prototype-(__VER__)\.js
     }
     prog dhtml:rico = {
         version   = %{V_rico}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = rico-(\d+\.\d+\.\d)\.js
     }
     prog dhtml:mktree = {
         version   = %{V_mktree}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = mktree-(__VER__)\.tar\.gz
     }
     prog dhtml:dol = {
         version   = %{V_dol}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = DynamicOptionList-(__VER__)\.js
     }
     prog dhtml:ie7 = {
@@ -197,7 +197,7 @@ AutoReqProv:  no
     }
     prog dhtml:behaviour = {
         version   = %{V_behaviour}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = behaviour-(__VER__)\.js
     }
     prog dhtml:wikiwyg = {
@@ -307,7 +307,7 @@ AutoReqProv:  no
     }
     prog dhtml:cssquery = {
         version   = %{V_cssquery}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = cssQuery-(__VER__)\.zip
     }
     prog dhtml:ajaxslt = {
@@ -317,7 +317,7 @@ AutoReqProv:  no
     }
     prog dhtml:spry = {
         version   = %{V_spry}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = spry_(__VER__)\.zip
     }
     prog dhtml:dojo = {
@@ -352,7 +352,7 @@ AutoReqProv:  no
     }
     prog dhtml:excanvas = {
         version   = %{V_excanvas}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/dhtml/
+        url       = http://download.openpkg.org/components/versioned/dhtml/
         regex     = excanvas-(__VER__)\.js
     }
     prog dhtml:oat = {

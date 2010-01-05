@@ -38,7 +38,7 @@ Release:      20091123
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/samhain/samhain-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/samhain/samhain-%{version}.tar.gz
 Source1:      rc.samhain
 Source2:      fsl.samhain
 Patch0:       samhain.patch
@@ -65,7 +65,7 @@ AutoReqProv:  no
 %track
     prog samhain = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/samhain/
+        url       = http://download.openpkg.org/components/versioned/samhain/
         regex     = samhain-(__VER__)\.tar\.gz
     }
 

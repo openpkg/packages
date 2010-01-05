@@ -35,7 +35,7 @@ Version:      20081018
 Release:      20081018
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/pngslice/pngslice-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/pngslice/pngslice-%{version}.tar.gz
 Patch0:       pngslice.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
 %track
     prog pngslice = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/pngslice/
+        url       = http://download.openpkg.org/components/versioned/pngslice/
         regex     = pngslice-(__VER__)\.tar\.gz
     }
 

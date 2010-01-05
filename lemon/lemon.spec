@@ -35,7 +35,7 @@ Version:      1.0.20090718
 Release:      20090718
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/lemon/lemon-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/lemon/lemon-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog lemon = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/lemon/
+        url       = http://download.openpkg.org/components/versioned/lemon/
         regex     = lemon-(__VER__)\.tar\.gz
     }
 

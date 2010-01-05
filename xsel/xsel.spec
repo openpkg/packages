@@ -35,7 +35,7 @@ Version:      0.04.1
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/xsel-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/xsel/xsel-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog xsel = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsel/
+        url       = http://download.openpkg.org/components/versioned/xsel/
         regex     = xsel-(__VER__)\.tar\.gz
     }
 

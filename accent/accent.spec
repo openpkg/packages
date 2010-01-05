@@ -35,7 +35,7 @@ Version:      20060330
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/accent-%{version}.tar
+Source0:      http://download.openpkg.org/components/versioned/accent/accent-%{version}.tar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog accent = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/accent/
+        url       = http://download.openpkg.org/components/versioned/accent/
         regex     = accent-(__VER__)\.tar
     }
 

@@ -42,7 +42,7 @@ Release:      20080312
 %option       with_perl  no
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tidy/tidy-%{V_tidy}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/tidy/tidy-%{V_tidy}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/HTML/HTML-Tidy-%{V_perl}.tar.gz
 Patch0:       tidy.patch
 
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog tidy:tidy = {
         version   = %{V_tidy}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/tidy/
+        url       = http://download.openpkg.org/components/versioned/tidy/
         regex     = tidy-(__VER__)\.tar\.gz
     }
     prog tidy:perl = {

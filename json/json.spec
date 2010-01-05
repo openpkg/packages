@@ -55,8 +55,8 @@ Source4:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-PC-%{V_api_pl2}.
 Source5:      http://www.cpan.org/authors/id/D/DO/DOWENS/JSON-DWIW-%{V_api_pl3}.tar.gz
 Source6:      http://www.cpan.org/authors/id/M/ML/MLEHMANN/JSON-XS-%{V_api_pl4}.tar.gz
 Source7:      http://www.cpan.org/authors/id/P/PE/PERLER/JavaScript-Dumper-%{V_api_pl5}.tar.gz
-Source8:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/json-%{V_api_js1}.js
-Source9:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/json2-%{V_api_js2}.js
+Source8:      http://download.openpkg.org/components/versioned/json/json-%{V_api_js1}.js
+Source9:      http://download.openpkg.org/components/versioned/json/json2-%{V_api_js2}.js
 Source10:     http://www.ietf.org/rfc/rfc4627.txt
 Patch0:       json.patch
 
@@ -121,12 +121,12 @@ AutoReqProv:  no
     }
     prog json:json-js1 = {
         version   = %{V_api_js1}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/
+        url       = http://download.openpkg.org/components/versioned/json/
         regex     = json-(__VER__)\.js
     }
     prog json:json-js2 = {
         version   = %{V_api_js2}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/json/
+        url       = http://download.openpkg.org/components/versioned/json/
         regex     = json2-(__VER__)\.js
     }
 

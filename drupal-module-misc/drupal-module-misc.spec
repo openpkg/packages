@@ -394,7 +394,7 @@ Source301:    http://switch.dl.sourceforge.net/geshi/GeSHi-%{V_aux_geshi}.tar.gz
 Source302:    http://simplepie.org/downloads/simplepie_%{V_aux_simplepie}.zip
 Source303:    http://switch.dl.sourceforge.net/tinymce/tinymce_%{V_aux_tinymce}.zip
 Source304:    http://switch.dl.sourceforge.net/dompdf/dompdf-%{V_aux_dompdf}.tar.gz
-Source305:    ftp://ftp.openpkg.org/sources/CPY/VERSIONED/shadowbox/shadowbox-build-%{V_aux_shadowbox}.zip
+Source305:    http://download.openpkg.org/components/versioned/shadowbox/shadowbox-build-%{V_aux_shadowbox}.zip
 Source306:    http://www.tmtdigital.com/system/files/dashplayer_v%{V_aux_dashplayer}.zip
 Patch0:       drupal-module-misc.patch
 

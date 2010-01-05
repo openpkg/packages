@@ -43,7 +43,7 @@ Release:      20090626
 
 #   list of sources
 Source0:      http://www.ijs.si/software/amavisd/amavisd-new-%{version}.tar.gz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/amavislogsumm-%{V_logsumm}
+Source1:      http://download.openpkg.org/components/versioned/amavisd/amavislogsumm-%{V_logsumm}
 Source2:      rc.amavisd
 Patch0:       amavisd.patch
 
@@ -77,7 +77,7 @@ AutoReqProv:  no
     }
     prog amavislogsumm = {
         version   = %{V_logsumm}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/amavisd/
+        url       = http://download.openpkg.org/components/versioned/amavisd/
         regex     = amavislogsumm-(__VER__)
     }
 

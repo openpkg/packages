@@ -35,7 +35,7 @@ Version:      20081229
 Release:      20090130
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsugar/xsugar-all-%{version}.jar
+Source0:      http://download.openpkg.org/components/versioned/xsugar/xsugar-all-%{version}.jar
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog xsugar = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xsugar/
+        url       = http://download.openpkg.org/components/versioned/xsugar/
         regex     = xsugar-all-(__VER__)\.jar
     }
 

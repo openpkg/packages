@@ -38,7 +38,7 @@ Release:      20091220
 %option       with_gcj  no
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/frink/frink-%{version}.jar
+Source0:      http://download.openpkg.org/components/versioned/frink/frink-%{version}.jar
 Source1:      frink.sh
 
 #   build information
@@ -67,7 +67,7 @@ AutoReqProv:  no
 %track
     prog frink = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/frink/
+        url       = http://download.openpkg.org/components/versioned/frink/
         regex     = frink-(__VER__)\.jar
     }
 

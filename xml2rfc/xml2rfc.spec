@@ -40,11 +40,11 @@ Release:      20091123
 
 #   list of sources
 Source0:      http://xml.resource.org/authoring/xml2rfc-%{V_tool}.tgz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml-%{V_library}.tgz
-Source2:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml2-%{V_library}.tgz
-Source3:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml3-%{V_library}.tgz
-Source4:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml4-%{V_library}.tgz
-Source5:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/bibxml5-%{V_library}.tgz
+Source1:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml-%{V_library}.tgz
+Source2:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml2-%{V_library}.tgz
+Source3:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml3-%{V_library}.tgz
+Source4:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml4-%{V_library}.tgz
+Source5:      http://download.openpkg.org/components/versioned/xml2rfc/bibxml5-%{V_library}.tgz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +68,7 @@ AutoReqProv:  no
     }
     prog xml2rfc:library = {
         version   = %{V_library}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/xml2rfc/
+        url       = http://download.openpkg.org/components/versioned/xml2rfc/
         regex     = bibxml-(\d+)\.tgz
     }
 

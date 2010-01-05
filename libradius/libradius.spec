@@ -24,7 +24,7 @@
 #   package information
 Name:         libradius
 Summary:      RADIUS Client Library
-URL:          ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/
+URL:          http://download.openpkg.org/components/versioned/libradius/
 Vendor:       John Polstra
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -35,7 +35,7 @@ Version:      20040920
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/libradius-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/libradius/libradius-%{version}.tar.gz
 Source1:      radius.conf
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog libradius = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/VERSIONED/libradius/
+        url       = http://download.openpkg.org/components/versioned/libradius/
         regex     = libradius-(__VER__)\.tar\.gz
     }
 
