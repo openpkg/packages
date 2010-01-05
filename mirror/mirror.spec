@@ -35,7 +35,7 @@ Version:      2.9
 Release:      20080208
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/mirror/mirror-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/orphaned/mirror-%{version}.tar.gz
 Source1:      mirror-summary
 Source2:      mirror.defaults
 Source3:      Makefile

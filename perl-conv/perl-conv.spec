@@ -49,7 +49,7 @@ Source0:      http://www.cpan.org/modules/by-module/Convert/Convert-ASN1-%{V_con
 Source1:      http://www.cpan.org/modules/by-module/Convert/Convert-BER-%{V_convert_ber}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/Convert/Convert-EBCDIC-%{V_convert_ebcdic}.tar.gz
 Source3:      http://www.cpan.org/modules/by-module/Convert/Convert-Scalar-%{V_convert_scalar}.tar.gz
-Source4:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/Convert-Units-%{V_convert_units}.tar.gz
+Source4:      http://download.openpkg.org/components/orphaned/Convert-Units-%{V_convert_units}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/Convert/Convert-UUlib-%{V_convert_uulib}.tar.gz
 Source6:      http://www.cpan.org/modules/by-module/Convert/Convert-TNEF-%{V_convert_tnef}.tar.gz
 
@@ -96,7 +96,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: disappeared from CPAN"
         version   = %{V_convert_units}
-        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/
+        url       = http://download.openpkg.org/components/orphaned/
         regex     = Convert-Units-(__VER__)\.tar\.gz
     }
     prog perl-conv:Convert-UUlib = {

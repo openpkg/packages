@@ -35,7 +35,7 @@ Version:      0.9.1
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/roadrunner/roadrunner-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/orphaned/roadrunner-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: orphaned upstream sources, no longer available on the net"
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/roadrunner/
+        url       = http://download.openpkg.org/components/orphaned/
         regex     = roadrunner-(__VER__)\.tar\.gz
     }
 

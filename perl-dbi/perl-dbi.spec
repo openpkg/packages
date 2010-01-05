@@ -107,7 +107,7 @@ Source0:      http://www.cpan.org/modules/by-module/DBI/DBI-%{V_dbi}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/SQL/SQL-Statement-%{V_sql_statement}.tar.gz
 Source2:      http://www.cpan.org/modules/by-module/SQL/SQL-Abstract-%{V_sql_abstract}.tar.gz
 Source3:      http://www.darrenduncan.net/d/perl/archives/SQL-Routine-v%{V_sql_routine}.tar.gz
-Source4:      ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/SQL-Builder-%{V_sql_builder}.tar.gz
+Source4:      http://download.openpkg.org/components/orphaned/SQL-Builder-%{V_sql_builder}.tar.gz
 Source5:      http://www.cpan.org/modules/by-module/SQL/SQL-Interpolate-%{V_sql_interpolate}.tar.gz
 Source6:      http://www.cpan.org/authors/id/J/JR/JROBINSON/SQL-Translator-%{V_sql_translator}.tar.gz
 Source7:      http://www.cpan.org/modules/by-module/DBD/DBD-Mock-%{V_dbd_mock}.tar.gz
@@ -209,7 +209,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: disappeared from CPAN"
         version   = %{V_sql_builder}
-        url       = ftp://ftp.openpkg.org/sources/CPY/ORPHANED/perl/
+        url       = http://download.openpkg.org/components/orphaned/
         regex     = SQL-Builder-(__VER__)\.tar\.gz
     }
     prog perl-dbi:SQL-Interpolate = {
