@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      0.8.7a
-Release:      20080114
+Version:      0.8.7e
+Release:      20100105
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
@@ -40,7 +40,7 @@ Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, libtool, autoconf, automake
+BuildPreReq:  OpenPKG, openpkg >= 20060823, libtool, autoconf, automake, config
 PreReq:       OpenPKG, openpkg >= 20060823, cacti
 BuildPreReq:  mysql, snmp
 PreReq:       mysql, snmp
@@ -61,10 +61,12 @@ AutoReqProv:  no
     %setup -q
 
 %build
+    rm -f config/config.*
     aclocal
     libtoolize --copy --force
     autoheader
     autoconf
+    config install config
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
