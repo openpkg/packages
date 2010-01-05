@@ -24,7 +24,15 @@ my @spec = (
 my $info = {};
 for (my $i = 0; $i < @ARGV; $i++) {
     $info->{$spec[$i]} = $ARGV[$i];
-    # printf(STDOUT "%s=\"%s\"\n", $spec[$i], $ARGV[$i]);
+    #printf(STDOUT "%s=\"%s\"\n", $spec[$i], $ARGV[$i]);
+}
+
+#   sanity check situation
+my ($sec, $min, $hour, $mday, $mon, $year, $wday, $yday, $isdst) = localtime(time());
+my $today = sprintf("%04d%02d%02d", $year+1900, $mon+1, $mday);
+if ($info->{"package-release"} ne $today) {
+    print STDERR "openpkg-dev-release: ERROR: package release not matching current date\n";
+    exit(1);
 }
 
 #   commit changeset to Monotone repository
