@@ -32,10 +32,10 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      2.72
-Release:      20090314
+Release:      20100105
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/VERSIONED/cvs2cl/cvs2cl-%{version}.pl
+Source0:      http://download.openpkg.org/components/versioned/cvs2cl/cvs2cl-%{version}.pl
 
 #   build information
 Prefix:       %{l_prefix}
