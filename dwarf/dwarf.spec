@@ -35,7 +35,7 @@ Version:      20090422
 Release:      20090422
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/dwarf/dwarf-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/dwarf/dwarf-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog dwarf = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/dwarf/
+        url       = http://download.openpkg.org/components/versioned/dwarf/
         regex     = dwarf-(__VER__)\.tar\.gz
     }
 

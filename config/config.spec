@@ -35,7 +35,7 @@ Version:      20090411
 Release:      20090411
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/config/config-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/config/config-%{version}.tar.gz
 Source1:      config.sh
 
 #   build information
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog config = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/config/
+        url       = http://download.openpkg.org/components/versioned/config/
         regex     = config-(__VER__)\.tar\.gz
     }
 

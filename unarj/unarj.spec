@@ -39,8 +39,8 @@ Version:      %{V_base}
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/unarj/unarj_%{V_base}.orig.tar.gz
-Patch0:       ftp://ftp.openpkg.org/sources/CPY/unarj/unarj_%{V_base}-%{V_diff}.diff.gz
+Source0:      http://download.openpkg.org/components/versioned/unarj/unarj_%{V_base}.orig.tar.gz
+Patch0:       http://download.openpkg.org/components/versioned/unarj/unarj_%{V_base}-%{V_diff}.diff.gz
 Patch1:       unarj.patch
 
 #   build information
@@ -57,12 +57,12 @@ AutoReqProv:  no
 %track
     prog unarj = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/unarj/
+        url       = http://download.openpkg.org/components/versioned/unarj/
         regex     = unarj_(__VER__)\.orig\.tar\.gz
     }
     prog unarj:patch = {
         version   = %{version}-%{V_diff}
-        url       = ftp://ftp.openpkg.org/sources/CPY/unarj/
+        url       = http://download.openpkg.org/components/versioned/unarj/
         regex     = unarj_(__VER__)\.diff\.gz
     }
 

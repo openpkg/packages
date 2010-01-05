@@ -39,7 +39,7 @@ Version:      %{V_release}.%{V_snapshot}
 Release:      20090727
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/haxe/haxe-%{V_snapshot}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/haxe/haxe-%{V_snapshot}.tar.bz2
 Source1:      haxe.sh
 Source2:      haxe.vim
 Patch0:       haxe.patch

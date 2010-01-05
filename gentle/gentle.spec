@@ -35,7 +35,7 @@ Version:      97
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/gentle/gentle-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/gentle/gentle-%{version}.tar.gz
 Patch0:       gentle.patch
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: vendor changed license and our original version will not change anymore"
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/gentle/
+        url       = http://download.openpkg.org/components/versioned/gentle/
         regex     = gentle-(__VER__)\.tar\.gz
     }
 

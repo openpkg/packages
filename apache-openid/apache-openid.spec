@@ -35,7 +35,7 @@ Version:      20090404
 Release:      20090404
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/apache-openid/mod_auth_openid-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/apache-openid/mod_auth_openid-%{version}.tar.gz
 Source1:      apache-openid.conf
 Patch0:       apache-openid.patch
 

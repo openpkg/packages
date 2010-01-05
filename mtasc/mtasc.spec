@@ -39,7 +39,7 @@ Version:      %{V_release}.%{V_snapshot}
 Release:      20080914
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/mtasc/mtasc-%{V_snapshot}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/mtasc/mtasc-%{V_snapshot}.tar.bz2
 Source1:      mtasc.sh
 Patch0:       mtasc.patch
 

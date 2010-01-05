@@ -35,7 +35,7 @@ Version:      20081225
 Release:      20081225
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/shrinksafe/shrinksafe-%{version}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/shrinksafe/shrinksafe-%{version}.tar.bz2
 Source1:      shrinksafe.sh
 
 #   build information
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog shrinksafe = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/shrinksafe/
+        url       = http://download.openpkg.org/components/versioned/shrinksafe/
         regex     = shrinksafe-(__VER__)\.tar\.bz2
     }
 

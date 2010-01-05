@@ -35,7 +35,7 @@ Version:      20070828
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/jode/jode-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/jode/jode-%{version}.tar.gz
 Source1:      jode.sh
 
 #   build information
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog jode = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/jode/
+        url       = http://download.openpkg.org/components/versioned/jode/
         regex     = jode-(__VER__)\.tar\.gz
     }
 

@@ -36,7 +36,7 @@ Release:      20081110
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
-Source1:      ftp://ftp.openpkg.org/sources/CPY/clang/clang-20080620.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/clang/clang-20080620.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}

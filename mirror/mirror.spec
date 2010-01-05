@@ -59,7 +59,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: orphaned upstream sources, no longer available on the net"
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/mirror/ORPHANED/
+        url       = http://download.openpkg.org/components/versioned/mirror/ORPHANED/
         regex     = mirror-(__VER__)\.tar\.gz
     }
 

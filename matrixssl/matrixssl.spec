@@ -39,7 +39,7 @@ Version:      %{V_opkg}
 Release:      20090625
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/matrixssl/matrixssl-%{V_dist}-open.tgz
+Source0:      http://download.openpkg.org/components/versioned/matrixssl/matrixssl-%{V_dist}-open.tgz
 Patch0:       matrixssl.patch
 
 #   build information

@@ -35,7 +35,7 @@ Version:      1.6
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/mk/mk-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/mk/mk-%{version}.tar.gz
 Patch0:       mk.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
         disabled
         comment   = "rse: no need to track OpenPKG location"
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/CPY/mk/
+        url       = http://download.openpkg.org/components/versioned/mk/
         regex     = mk-(__VER__)\.tar\.gz
     }
 

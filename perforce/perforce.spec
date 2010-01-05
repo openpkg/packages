@@ -39,7 +39,7 @@ Version:      %{V_full}
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/perforce/perforce-%{V_full}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/perforce/perforce-%{V_full}.tar.bz2
 Source1:      ftp://ftp.perforce.com/perforce/utils/c4/c4.tar.gz
 Source2:      http://www.perforce.com/perforce/doc.042/man/p4.1
 Source3:      http://www.perforce.com/perforce/doc.042/man/p4d.1

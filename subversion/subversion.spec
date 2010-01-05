@@ -55,10 +55,10 @@ Release:      20091022
 #   list of sources
 Source0:      http://subversion.tigris.org/downloads/subversion-%{V_dist}.tar.bz2
 Source1:      http://subversion.tigris.org/downloads/subversion-deps-%{V_dist}.tar.bz2
-Source2:      ftp://ftp.openpkg.org/sources/CPY/subversion/cvs2svn-%{V_cvs2svn}.tar.gz
-Source3:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn2cvs.pl-%{V_svn2cvs}
-Source4:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_html}.html
-Source5:      ftp://ftp.openpkg.org/sources/CPY/subversion/svn-book-%{V_book_pdf}.pdf
+Source2:      http://download.openpkg.org/components/versioned/subversion/cvs2svn-%{V_cvs2svn}.tar.gz
+Source3:      http://download.openpkg.org/components/versioned/subversion/svn2cvs.pl-%{V_svn2cvs}
+Source4:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_html}.html
+Source5:      http://download.openpkg.org/components/versioned/subversion/svn-book-%{V_book_pdf}.pdf
 Source6:      subversion.config
 Source7:      subversion.config.apache
 Source8:      subversion.servers
@@ -126,12 +126,12 @@ Provides:     subversion = %{version}-%{release}
     }
     prog subversion:cvs2svn = {
         version   = %{V_cvs2svn}
-        url       = ftp://ftp.openpkg.org/sources/CPY/subversion/
+        url       = http://download.openpkg.org/components/versioned/subversion/
         regex     = cvs2svn-(__VER__)\.tar\.gz
     }
     prog subversion:svn2cvs = {
         version   = %{V_svn2cvs}
-        url       = ftp://ftp.openpkg.org/sources/CPY/subversion/
+        url       = http://download.openpkg.org/components/versioned/subversion/
         regex     = svn2cvs.pl-(__VER__)
     }
 

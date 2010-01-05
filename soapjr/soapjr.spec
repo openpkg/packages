@@ -39,7 +39,7 @@ Version:      %{V_javascript}
 Release:      20090326
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/CPY/soapjr/soapjr-%{V_javascript}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/soapjr/soapjr-%{V_javascript}.tar.gz
 Source1:      http://www.cpan.org/authors/id/R/RO/ROBMAN/SOAPjr-%{V_perl}.tar.gz
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog soapjr:javascript = {
         version   = %{V_javascript}
-        url       = ftp://ftp.openpkg.org/sources/CPY/soapjr/
+        url       = http://download.openpkg.org/components/versioned/soapjr/
         regex     = soapjr-(__VER__)\.tar\.gz
     }
     prog soapjr:perl = {

@@ -66,26 +66,26 @@ Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-f
 Source1:      http://ftp.gnome.org/pub/GNOME/sources/ttf-bitstream-vera/%{V_vera}/ttf-bitstream-vera-%{V_vera}.tar.bz2
 Source2:      http://switch.dl.sourceforge.net/dejavu/dejavu-fonts-ttf-%{V_dejavu}.tar.bz2
 Source3:      http://scholarsfonts.net/cardo%{V_cardo}.zip
-Source4:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/GentiumBasic_%{V_gentium}.zip
-Source5:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/Lido-STF-%{V_lido}.zip
-Source6:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/Union-%{V_union}.tar.gz
-Source7:      ftp://ftp.openpkg.org/sources/CPY/fonts-free/delicious-%{V_delicious}.zip
+Source4:      http://download.openpkg.org/components/versioned/fonts-free/GentiumBasic_%{V_gentium}.zip
+Source5:      http://download.openpkg.org/components/versioned/fonts-free/Lido-STF-%{V_lido}.zip
+Source6:      http://download.openpkg.org/components/versioned/fonts-free/Union-%{V_union}.tar.gz
+Source7:      http://download.openpkg.org/components/versioned/fonts-free/delicious-%{V_delicious}.zip
 Source8:      http://www.josbuivenga.demon.nl/pc/fontin%{V_fontin}_pc.zip
 Source9:      http://www.josbuivenga.demon.nl/FontinSans_%{V_fontinsans}.zip
 Source10:     ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/AFPL/GhostPCL/urwfonts-%{V_urw}.tar.bz2
 Source11:     ftp://ftp.gnu.org/pub/gnu/freefont/freefont-ttf-%{V_freefont}.tar.gz
 Source12:     http://www.users.bigpond.net.au/gavindi/ttf-arkpandora-%{V_arkpandora}.tgz
-Source13:     ftp://ftp.openpkg.org/sources/CPY/corefonts/corefonts-%{V_corefonts}.tar
+Source13:     http://download.openpkg.org/components/versioned/corefonts/corefonts-%{V_corefonts}.tar
 Source14:     http://switch.dl.sourceforge.net/linuxlibertine/LinLibertineFont-%{V_libertine}.tgz
-Source15:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/asanamath-%{V_asanamath}.otf
+Source15:     http://download.openpkg.org/components/versioned/fonts-free/asanamath-%{V_asanamath}.otf
 Source16:     http://unifoundry.com/unifont-%{V_unifont}.ttf.gz
 Source17:     http://tulrich.com/fonts/tuffy-%{V_tuffy}.tar.gz
 Source18:     http://xorg.freedesktop.org/releases/individual/font/font-bh-ttf-%{V_luxi}.tar.bz2
-Source19:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/droid-%{V_droid}.tar.gz
+Source19:     http://download.openpkg.org/components/versioned/fonts-free/droid-%{V_droid}.tar.gz
 Source20:     http://switch.dl.sourceforge.net/sourceforge/cm-unicode/cm-unicode-%{V_cm_unicode}-otf.tar.xz
 Source21:     http://download.damieng.com/fonts/original/EnvyCodeR-%{V_envycoder}.zip
-Source22:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/Inconsolata-%{V_inconsolata}.otf
-Source23:     ftp://ftp.openpkg.org/sources/CPY/fonts-free/AnonymousPro-%{V_anonymouspro}.zip
+Source22:     http://download.openpkg.org/components/versioned/fonts-free/Inconsolata-%{V_inconsolata}.otf
+Source23:     http://download.openpkg.org/components/versioned/fonts-free/AnonymousPro-%{V_anonymouspro}.zip
 Source24:     http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-%{V_gyre}otf.zip
 Source25:     fonts-free.txt
 Source26:     fonts-free.conf
@@ -129,22 +129,22 @@ AutoReqProv:  no
     }
     prog fonts-free:gentium = {
         version   = %{V_gentium}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = GentiumBasic_(.+)\.zip
     }
     prog fonts-free:lido = {
         version   = %{V_lido}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = Lido-STF-(\d+)\.zip
     }
     prog fonts-free:union = {
         version   = %{V_union}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = Union-(\d+)\.tar\.gz
     }
     prog fonts-free:delicious = {
         version   = %{V_delicious}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = delicious-(\d+)\.zip
     }
     prog fonts-free:fontin = {
@@ -174,7 +174,7 @@ AutoReqProv:  no
     }
     prog fonts-free:corefonts = {
         version   = %{V_corefonts}
-        url       = ftp://ftp.openpkg.org/sources/CPY/corefonts/
+        url       = http://download.openpkg.org/components/versioned/corefonts/
         regex     = corefonts-(__VER__)\.tar
     }
     prog fonts-free:libertine = {
@@ -184,7 +184,7 @@ AutoReqProv:  no
     }
     prog fonts-free:asanamath = {
         version   = %{V_asanamath}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = asanamath-(__VER__)\.otf
     }
     prog fonts-free:unifont = {
@@ -204,7 +204,7 @@ AutoReqProv:  no
     }
     prog fonts-free:droid = {
         version   = %{V_droid}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = droid-(__VER__)\.tar\.gz
     }
     prog fonts-free:cm-unicode = {
@@ -219,12 +219,12 @@ AutoReqProv:  no
     }
     prog fonts-free:inconsolata = {
         version   = %{V_inconsolata}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = inconsolata-(\d+)\.otf
     }
     prog fonts-free:anonymouspro = {
         version   = %{V_anonymouspro}
-        url       = ftp://ftp.openpkg.org/sources/CPY/fonts-free/
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = AnonymousPro-(__VER__)\.zip
     }
     prog fonts-free:gyre = {

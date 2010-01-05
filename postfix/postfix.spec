@@ -59,7 +59,7 @@ Source4:      rc.postfix
 Patch0:       postfix.patch
 Patch1:       postfix.patch.pfls
 Patch2:       postfix.patch.sqlite
-Patch3:       ftp://ftp.openpkg.org/sources/CPY/postfix/postfix-%{V_whoson}-whoson.patch
+Patch3:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -136,7 +136,7 @@ Conflicts:    exim, sendmail, ssmtp
     }
     prog postfix:whoson = {
         version   = %{V_whoson}
-        url       = ftp://ftp.openpkg.org/sources/CPY/postfix/
+        url       = http://download.openpkg.org/components/versioned/postfix/
         regex     = postfix-(__VER__)-whoson.patch
     }
 
