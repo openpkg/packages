@@ -1,11 +1,11 @@
 Index: src/internal.h
---- src/internal.h.orig	2008-12-24 05:47:26 +0100
-+++ src/internal.h	2008-12-30 22:43:21 +0100
-@@ -26,7 +26,6 @@
- #define DEBUG
+--- src/internal.h.orig	2009-11-17 07:55:59 +0100
++++ src/internal.h	2010-01-05 17:59:23 +0100
+@@ -24,7 +24,6 @@
+ #define INTERNAL_H_
  
  #include "list.h"
 -#include "datadir.h"
+ #include "augeas.h"
  
  #include <stdio.h>
- #include <string.h>

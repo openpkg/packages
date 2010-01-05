@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      LGPL
-Version:      0.5.2
-Release:      20090714
+Version:      0.6.0
+Release:      20100105
 
 #   list of sources
 Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
@@ -74,7 +74,8 @@ AutoReqProv:  no
         --prefix=%{l_prefix} \
         --enable-compile-warnings=no \
         --disable-shared
-    cd src && %{l_make} %{l_mflags} libfa.la
+    ( cd gnulib/lib && %{l_make} %{l_mflags} ) || exit $?
+    ( cd src && %{l_make} %{l_mflags} libfa.la ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
