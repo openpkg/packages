@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_dist 20080326
-%define       V_opkg 20080326
-%define       V_name BlameSentansoken
+%define       V_dist 20091209
+%define       V_opkg 20091209
+%define       V_name BlameMichelson
 
 #   package information
 Name:         crm114
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20080404
+Release:      20100105
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -78,9 +78,9 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;-ltre;%{l_ldflags} -ltre -lutf8;' \
         -e 's;-static;;' \
+        -e 's;-O3 -Wall;%{l_cflags -O} -I. %{l_cppflags};' \
         Makefile
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc}" CFLAGS="%{l_cflags -O} -I. %{l_cppflags}" LIBS="-lm"
+    %{l_make} %{l_mflags} CC="%{l_cc}"
     cat INTRO.txt QUICKREF.txt FAQ.txt >crm114.1
 
 %install
