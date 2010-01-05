@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.1
-Release:      20090228
+Release:      20100105
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/modtimedout/mod_timedout-%{version}.tar.gz
