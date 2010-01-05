@@ -36,6 +36,7 @@ Release:      20080101
 
 #   list of sources
 Source0:      ftp://ftp.ilog.fr/pub/Users/haible/utf8/libutf8-%{version}.tar.gz
+Patch0:       libutf8.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,6 +65,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
     %{l_prefix}/bin/config install autoconf
     %{l_shtool} subst \
         -e 's;case "$host_os" in;case "NO$host_os" in;' \
