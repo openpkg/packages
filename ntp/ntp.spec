@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Network
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20091217
+Release:      20100105
 
 #   package options
 %option       with_fsl     yes
