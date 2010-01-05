@@ -32,11 +32,10 @@ Class:        EVAL
 Group:        Audio
 License:      LGPL
 Version:      0.26
-Release:      20090811
+Release:      20100105
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cgstmad/cgstmad-%{version}.tar.gz
-Patch0:       cgstmad.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
