@@ -63,13 +63,6 @@ AutoReqProv:  no
     set of a standard Oracle 9i Client Run-Time installation.
 
 %track
-    prog oracle-barebone = {
-        disabled
-        comment   = "rse: commercial package, no download URL"
-        version   = 0
-        url       = ftp://ftp.openpkg.org/
-        regex     = .*
-    }
 
 %prep
     %setup -T -D -c

@@ -22,8 +22,10 @@
 ##
 
 #   package versions
-%define       V_ispell    3.3.02
-%define       V_igerman98 20091006
+%define       V_ispell     3.3.02
+%define       V_igerman98  20091006
+%define       V_hk_deutsch 20050408
+%define       V_words      20050408
 
 #   package information
 Name:         ispell
@@ -36,13 +38,13 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20091129
+Release:      20100105
 
 #   list of sources
 Source0:      http://fmg-www.cs.ucla.edu/geoff/tars/ispell-%{V_ispell}.tar.gz
-Source1:      ftp://ftp.informatik.uni-kiel.de/pub/kiel/dicts/hk-deutsch.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/ispell/hk-deutsch-%{V_hk_deutsch}.tar.gz
 Source2:      http://www.j3e.de/ispell/igerman98/dict/igerman98-%{V_igerman98}.tar.bz2
-Source3:      ftp://ftp.openpkg.org/DST/ispell/words.gz
+Source3:      http://download.openpkg.org/components/versioned/ispell/words-%{V_words}.gz
 Patch0:       ispell.patch
 
 #   build information

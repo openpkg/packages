@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        XML
 License:      BSD
 Version:      1.0
-Release:      20080101
+Release:      20100105
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/DST/instant/instant-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/orphaned/instant-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog instant = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/DST/instant/
+        url       = http://download.openpkg.org/components/orphaned/
         regex     = instant-(__VER__)\.tar\.gz
     }
 

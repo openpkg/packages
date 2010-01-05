@@ -54,12 +54,6 @@ AutoReqProv:  no
     This packages provides X.509 Certificates.
 
 %track
-    prog x509 = {
-        disabled
-        version   = %{version}
-        url       = ftp://ftp.openpkg.org/
-        regex     = .*
-    }
 
 %prep
     %setup -q -T -c

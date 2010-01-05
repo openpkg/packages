@@ -35,7 +35,7 @@ Version:      1.6.2.3
 Release:      20080101
 
 #   list of sources
-Source0:      ftp://ftp.openpkg.org/sources/DST/jitterbug/ossp-jitterbug-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/derived/jitterbug/ossp-jitterbug-%{version}.tar.gz
 Source1:      config.tar
 
 #   build information
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog jitterbug = {
         version   = %{version}
-        url       = ftp://ftp.openpkg.org/sources/DST/jitterbug/
+        url       = http://download.openpkg.org/components/derived/jitterbug/
         regex     = ossp-jitterbug-(__VER__)\.tar\.gz
     }
 
