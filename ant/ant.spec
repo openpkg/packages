@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Building
 License:      Apache Software License
 Version:      %{V_ant}
-Release:      20091212
+Release:      20100105
 
 #   package options
 %option       with_docs  no
@@ -81,7 +81,7 @@ AutoReqProv:  no
     prog ant:ivy = {
         version   = %{V_ivy}
         url       = http://www.apache.org/dist/ant/ivy/
-        regex     = (\d+\.\d+(?:\.\d+)?-(?:(?:rc|beta)\d+)?)
+        regex     = (\d+\.\d+(?:\.\d+))/
     }
     prog ant:junit = {
         version   = %{V_junit}
