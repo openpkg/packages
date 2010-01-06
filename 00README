@@ -1,44 +1,6 @@
 
-   This is the official OpenPKG package source tree.
-   It contains all package source files provided by the OpenPKG project.
-   It is originally located in the OpenPKG CVS repository.
-
-   o  Web: http://cvs.openpkg.org/openpkg-src/
-   o  CVS: openpkg-cvs@cvs.openpkg.org:/v/openpkg/cvs [module openpkg-src]
-
-   Although OpenPKG packages always have to be created from scratch
-   (for licensing, cleanness, etc reasons), you nevertheless can get
-   impressions and hints from the packages of other vendors:
-
-   o  FreeBSD Ports
-      http://www.freebsd.org/cgi/cvsweb.cgi/ports/ 
-
-   o  NetBSD Packages
-      http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/
-
-   o  Debian GNU/Linux
-      http://packages.qa.debian.org/
-      http://packages.debian.org/unstable/
-
-   o  Ubuntu GNU/Linux
-      http://archive.ubuntu.com/ubuntu/pool/main/
-
-   o  Fedora Linux
-      http://cvs.fedora.redhat.com/viewcvs/devel/
-      http://cvs.fedora.redhat.com/viewcvs/rpms/
-      http://download.fedora.redhat.com/pub/fedora/linux/core/development/SRPMS/
-
-   o  Gentoo Linux
-      http://www.gentoo.org/cgi-bin/viewcvs.cgi/
-
-   o  Mandriva Linux
-      http://cvs.mandriva.com/cgi-bin/cvsweb.cgi/SPECS/
-
-   o  Novell SUSE Linux
-      http://download.opensuse.org/distribution/SL-OSS-factory/inst-source/suse/src/
-      ftp://ftp.suse.com/pub/suse/i386/current/suse/src/
-
-   o  Apple Darwin
-      http://www.opensource.apple.com/darwinsource/
-      http://cvs.opendarwin.org/cgi-bin/cvsweb.cgi/src/
+   This is the official OpenPKG Package source tree.
+   It contains all OpenPKG RPM package source files provided by 
+   the OpenPKG Foundation e.V. It is originally located in the 
+   Monotone based OpenPKG Packages version control repository.
 
