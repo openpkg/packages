@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      3.1.1
-Release:      20091005
+Version:      3.1.2
+Release:      20100106
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/src-highlite/source-highlight-%{version}.tar.gz
@@ -66,6 +66,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    chmod a+x build-aux/install-sh
 
 %build
     CC="%{l_cc}" \
@@ -89,6 +90,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/src-hilite-lesspipe.sh >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/aclocal >/dev/null 2>&1 || true
