@@ -50,7 +50,11 @@ my $cmd = "cd " . $info->{"spec-dir"} . " && ";
 $info->{"commit-message"} =~ s/'/\\'/sg;
 $cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' . && mtn push";
 print STDOUT "\$ $cmd\n";
-system($cmd);
+my $rc = system($cmd);
+if ($rc != 0) {
+    print STDERR "openpkg-dev-release: ERROR: failed to commit to VCS repository\n";
+    exit(1);
+}
 
 #   upload file to download.openpkg.org
 print STDOUT "\033[31m++ uploading source RPM package to OpenPKG download repository\033[0m\n";
