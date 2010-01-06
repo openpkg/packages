@@ -32,11 +32,11 @@ URL:          http://www.nongnu.org/cvs/
 Vendor:       B. Berliner, D.D. Zuhn, J. Polk
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
-Class:        CORE
+Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      %{V_cvs}
-Release:      20080101
+Release:      20100106
 
 #   package options
 %option       with_fsl         yes
