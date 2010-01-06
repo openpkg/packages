@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.86
-%define       V_dist 186-build7697-20090930
+%define       V_opkg 1.87
+%define       V_dist 187-build8214-20091229
 
 #   package information
 Name:         limesurvey
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20091002
+Release:      20100106
 
 #   package options
 %option       with_pgsql   yes
@@ -86,7 +86,7 @@ AutoReqProv:  no
     prog limesurvey = {
         version   = %{V_dist}
         url       = http://sourceforge.net/projects/limesurvey/files/
-        regex     = limesurvey(.+?)\.tar\.gz
+        regex     = limesurvey(\d+-.+?)\.tar\.gz
     }
 
 %prep
@@ -108,6 +108,7 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/var/limesurvey/db
 
     #   install base system
+    mv "fonts/fireflysung - Chinese.ttf.txt" "fonts/fireflysung-Chinese.ttf.txt"
     cp -rp * $RPM_BUILD_ROOT%{l_prefix}/libexec/limesurvey/
 
     #   adjust default configuration
