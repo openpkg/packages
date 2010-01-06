@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      Shareware
-Version:      9.7
-Release:      20080606
+Version:      10.1
+Release:      20100106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/txt2pdf/txt2pdf-%{version}.tar.gz
@@ -71,10 +71,7 @@ AutoReqProv:  no
         -e 's;txt2pdf\.cfg;%{l_prefix}/etc/txt2pdf/txt2pdf.cfg;' \
         txt2pdf.pl $RPM_BUILD_ROOT%{l_prefix}/bin/txt2pdf
     %{l_shtool} install -c -m 644 \
-        -e 's;colour\.cfg;%{l_prefix}/etc/txt2pdf/colour.cfg;' \
         txt2pdf.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/txt2pdf/
-    %{l_shtool} install -c -m 644 \
-        colour.cfg $RPM_BUILD_ROOT%{l_prefix}/etc/txt2pdf/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/txt2pdf/*'
