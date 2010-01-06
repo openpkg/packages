@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major             1.2
-%define       V_minor             8
+%define       V_minor             9
 %define       V_sieve_base        1.2
 %define       V_sieve             0.1.14
 %define       V_managesieve_base  1.2.8
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20091220
+Release:      20100106
 
 #   package options
 %option       with_fsl          yes
@@ -112,7 +112,7 @@ AutoReqProv:  no
     prog dovecot = {
         version   = %{V_major}.%{V_minor}
         url       = http://www.dovecot.org/download.html
-        regex     = dovecot-(__VER__)\.tar\.gz
+        regex     = dovecot-(\d+\.\d+(?:\.\d+))\.tar\.gz
     }
     prog dovecot:sieve = {
         version   = %{V_sieve}
