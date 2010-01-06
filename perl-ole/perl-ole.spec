@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091202
+Release:      20100106
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/OLE/OLE-Storage-%{V_ole_storage}.tar.gz
@@ -122,7 +122,7 @@ AutoReqProv:  no
     prog perl-ole:Spreadsheet-ParseExcel = {
         version   = %{V_spreadsheet_parseexcel}
         url       = http://www.cpan.org/modules/by-module/Spreadsheet/
-        regex     = Spreadsheet-ParseExcel-(__VER__)\.tar\.gz
+        regex     = Spreadsheet-ParseExcel-(\d+.\d\d)\.tar\.gz
     }
     prog perl-ole:Spreadsheet-ParseExcel-Simple = {
         version   = %{V_spreadsheet_parseexcel_simple}
