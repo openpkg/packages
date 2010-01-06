@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Libraries
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20091108
+Release:      20100106
 
 #   package options
 %option       with_perl  no
@@ -70,9 +70,9 @@ AutoReqProv:  no
     prog gmime = {
         version   = %{version}
         url       = http://download.gnome.org/sources/gmime
-        regex     = (\d+\.\d+)/
+        regex     = (\d+\.[02468])/
         url       = http://download.gnome.org/sources/gmime/__NEWVER__/
-        regex     = gmime-(__VER__)\.tar\.gz
+        regex     = gmime-(\d+\.[02468]\.\d+)\.tar\.gz
     }
     prog gmime:MIME-Fast = {
         version   = %{V_perl}
