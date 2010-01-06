@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_snort      2.8.5
+%define       V_snort      2.8.5.2
 %define       V_rules      2.4
 %define       V_oinkmaster 2.0
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Monitoring
 License:      GPL
 Version:      %{V_snort}
-Release:      20090919
+Release:      20100106
 
 #   package options
 %option       with_fsl    yes
@@ -45,7 +45,7 @@ Release:      20090919
 %option       with_pgsql  no
 
 #   list of sources
-Source0:      http://www.snort.org/dl/snort-%{V_snort}.tar.gz
+Source0:      http://dl.snort.org/snort-current/snort-%{V_snort}.tar.gz
 Source1:      http://www.snort.org/pub-bin/downloads.cgi/Download/vrt_pr/snortrules-pr-%{V_rules}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/sourceforge/oinkmaster/oinkmaster-%{V_oinkmaster}.tar.gz
 Source3:      snort.conf
@@ -92,7 +92,7 @@ AutoReqProv:  no
 %track
     prog snort = {
         version   = %{V_snort}
-        url       = http://www.snort.org/dl/
+        url       = http://www.snort.org/downloads
         regex     = snort-(\d+\.\d+\.\d+(\.\d+)*)\.tar\.gz
     }
     prog snort:rules = {
