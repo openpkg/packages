@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.4
-Release:      20080101
+Version:      3.5
+Release:      20100106
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
@@ -60,10 +60,10 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n Regina-%{version}
+    %setup -q -n Regina-REXX-%{version}
 
 %build
-    CC="gcc" \
+    CC="gcc %{l_cflags -O} %{l_cppflags}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
