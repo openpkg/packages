@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      14.2.0
-Release:      20090327
+Version:      14.3.0
+Release:      20100106
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sox/sox-%{version}.tar.gz
+Patch0:       sox.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,11 +57,12 @@ AutoReqProv:  no
     prog sox = {
         version   = %{version}
         url       = http://sourceforge.net/projects/sox/files/
-        regex     = sox-(__VER__)\.tar\.gz
+        regex     = sox-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
@@ -73,7 +75,8 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
