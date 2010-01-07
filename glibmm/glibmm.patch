@@ -1,19 +1,19 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-03-16 06:11:30 +0100
-+++ Makefile.in	2009-03-27 12:05:55 +0100
-@@ -212,7 +212,7 @@
- top_builddir = @top_builddir@
- top_srcdir = @top_srcdir@
- ACLOCAL_AMFLAGS = -I scripts
--SUBDIRS = tools glib gio examples scripts tests MSVC_Net2005 MSVC_Net2008 docs
-+SUBDIRS = tools glib gio scripts
- DIST_SUBDIRS = $(SUBDIRS)
- EXTRA_DIST = build_shared/Makefile_build.am_fragment \
- 		  build_shared/Makefile_build_gensrc.am_fragment \
+--- Makefile.in.orig	2009-09-16 16:29:45 +0200
++++ Makefile.in	2010-01-07 09:09:22 +0100
+@@ -283,7 +283,7 @@
+ @MAINTAINER_MODE_TRUE@src_subdirs = glib/src gio/src
+ @ENABLE_DOCUMENTATION_FALSE@doc_subdirs = 
+ @ENABLE_DOCUMENTATION_TRUE@doc_subdirs = docs
+-SUBDIRS = tools $(src_subdirs) glib/glibmm gio/giomm tests examples $(doc_subdirs)
++SUBDIRS = tools $(src_subdirs) glib/glibmm gio/giomm
+ glibmm_includedir = $(includedir)/$(GLIBMM_MODULE_NAME)
+ glibmm_include_HEADERS = glib/glibmm.h
+ glibmm_libincludedir = $(libdir)/$(GLIBMM_MODULE_NAME)/include
 Index: glib/glibmm/date.h
---- glib/glibmm/date.h.orig	2009-02-20 23:40:06 +0100
-+++ glib/glibmm/date.h	2009-03-27 12:05:14 +0100
-@@ -164,7 +164,7 @@
+--- glib/glibmm/date.h.orig	2009-09-16 16:29:55 +0200
++++ glib/glibmm/date.h	2010-01-07 09:08:43 +0100
+@@ -162,7 +162,7 @@
    void set_parse (const Glib::ustring& str);
  
  
@@ -22,15 +22,3 @@ Index: glib/glibmm/date.h
  
    
    //Avoid a build problem in the case that time_t is equivalent to guint32 (GTime is also guint32)
-Index: tests/glibmm_value/Makefile.in
---- tests/glibmm_value/Makefile.in.orig	2009-03-16 05:56:57 +0100
-+++ tests/glibmm_value/Makefile.in	2009-03-27 12:05:14 +0100
-@@ -85,7 +85,7 @@
- CCDEPMODE = @CCDEPMODE@
- CFLAGS = @CFLAGS@
- CPP = @CPP@
--CPPFLAGS = @CPPFLAGS@
-+CPPFLAGS = @CPPFLAGS@ $(DISABLE_DEPRECATED_CFLAGS) $(DISABLE_DEPRECATED_API_CFLAGS)
- CXX = @CXX@
- CXXCPP = @CXXCPP@
- CXXDEPMODE = @CXXDEPMODE@
