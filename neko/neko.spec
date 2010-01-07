@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      1.7.0
-Release:      20080530
+Version:      1.8.1
+Release:      20100107
 
 #   list of sources
 Source0:      http://nekovm.org/_media/neko-%{version}.tar.gz
@@ -77,7 +77,7 @@ AutoReqProv:  no
         INSTALL_PREFIX=%{l_prefix} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags} -fPIC -Ivm -DNEKO_NO_THREADS" \
-        EXTFLAGS="%{l_cppflags} %{l_ldflags} -pthread" \
+        EXTFLAGS="%{l_cppflags} %{l_ldflags}" \
         MAKESO="\$(CC) -shared" \
         LIBNEKO_LIBS="%{l_ldflags} -lgc -lm" \
         NEKOVM_FLAGS="-Lbin -lneko \$(LIBNEKO_LIBS)"
