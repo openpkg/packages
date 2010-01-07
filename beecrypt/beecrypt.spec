@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      4.2.1
-Release:      20090718
+Release:      20100107
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/beecrypt/beecrypt-%{version}.tar.gz
