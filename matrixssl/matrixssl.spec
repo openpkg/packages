@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.8.7
-%define       V_dist  1-8-7
+%define       V_opkg  1.8.8
+%define       V_dist  1-8-8
 
 #   package information
 Name:         matrixssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20090625
+Release:      20100107
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/matrixssl/matrixssl-%{V_dist}-open.tgz
