@@ -41,11 +41,11 @@
 %define       V_unifont      5.1.20080907
 %define       V_tuffy        20071106
 %define       V_luxi         1.0.1
-%define       V_droid        20080314
+%define       V_droid        20100107
 %define       V_cm_unicode   0.7.0
 %define       V_envycoder    PR7
 %define       V_inconsolata  20090207
-%define       V_anonymouspro 1.0
+%define       V_anonymouspro 1.001
 %define       V_gyre         2.005
 
 #   package information
@@ -59,7 +59,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20091228
+Release:      20100107
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
