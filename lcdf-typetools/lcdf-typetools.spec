@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_typetools   2.80
+%define       V_typetools   2.81
 %define       V_t1utils     1.35
 %define       V_autofont    0.96
 %define       V_fontools    20090409
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL+MIT-style
 Version:      %{V_typetools}
-Release:      20091113
+Release:      20100108
 
 #   list of sources
 Source0:      http://www.lcdf.org/type/lcdf-typetools-%{V_typetools}.tar.gz
@@ -49,7 +49,7 @@ Source3:      http://download.openpkg.org/components/versioned/fontools/fontools
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, perl, perl-openpkg, gcc, infozip
+BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20040130, tetex, perl
 AutoReq:      no
 AutoReqProv:  no
