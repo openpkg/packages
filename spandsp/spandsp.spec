@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  0.0.6
-%define       V_minor  pre16
+%define       V_minor  pre17
 %define       V_subdir 0.0.6
 
 #   package information
