@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      CPL/LGPL
 Version:      2.3.1
-Release:      20091230
+Release:      20100108
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/silgraphite/silgraphite-%{version}.tar.gz
@@ -40,7 +40,7 @@ Source0:      http://switch.dl.sourceforge.net/silgraphite/silgraphite-%{version
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
