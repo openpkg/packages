@@ -175,10 +175,21 @@ org.activemq.Amq = function() {
                     continue;
                 }
 
-                // Loop thru and handle each <message>
+                // Loop thru and handle each <message> element or (defragmented) text elements
+                var text = "";
                 for (var j = 0; j < responseElement.childNodes.length; j++) {
-                    handler(responseElement.childNodes[j]);
+                    if (responseElement.childNodes[j].nodeType == 3 /* TextNode */)
+                        text += responseElement.childNodes[j].nodeValue;
+                    else {
+                        if (text != "") {
+                            handler(text);
+                            text = "";
+                        }
+                        handler(responseElement.childNodes[j]);
+                    }
                 }
+                if (text != "")
+                    handler(text);
             }
         }
     };
