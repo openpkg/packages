@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog graphite = {
         version   = %{version}
-        url       = http://prdownloads.sourceforge.net/silgraphite/
+        url       = http://sourceforge.net/projects/silgraphite/files/
         regex     = silgraphite-(__VER__)\.tar\.gz
     }
 
