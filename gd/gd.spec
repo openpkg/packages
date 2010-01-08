@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.0.35
-Release:      20080612
+Release:      20100108
 
 #   package options
 %option       with_xpm         no

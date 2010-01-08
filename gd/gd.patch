@@ -110,3 +110,15 @@ Index: gdkanji.c
      {
        error ("iconv_close() error");
      }
+Index: gd_png.c
+--- gd_png.c.orig	2007-06-14 21:51:41 +0200
++++ gd_png.c	2010-01-08 10:47:16 +0100
+@@ -149,7 +149,7 @@
+ 	return NULL;
+   }
+ 
+-	if (!png_check_sig (sig, 8)) { /* bad signature */
++	if (png_sig_cmp(sig, 0, 8) > 0) { /* bad signature */
+     	return NULL;		/* bad signature */
+ 	}
+ 
