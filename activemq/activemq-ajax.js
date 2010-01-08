@@ -59,7 +59,8 @@ org.activemq.AmqAdapter = {
                      * a bug where XMLHttpRequest sends an incorrect Content-length
                      * header. See Mozilla Bugzilla #246651.
                      */
-                    xhr.setRequestHeader("Connection", 'close');
+                    if (jQuery.browser.mozilla)
+                        xhr.setRequestHeader("Connection", 'close');
                 }
             });
         } else {        
@@ -291,8 +292,22 @@ org.activemq.Amq = function() {
             timeout = typeof options.timeout == 'number' ? options.timeout : 25;
             logging = options.logging;
             adapter.init(options);
-            sendJmsMessage("topic://ActiveMQ.Ajax", 'ping', 'send'); // RSE
-            sendPoll();
+
+            var data = 'destination=' + encodeURIComponent("topic://ActiveMQ.Ajax") + "&message=ping&type=send";
+            if (logging)
+                adapter.log("AJAX call: method=POST uri=\"" + uri + "\" data=\"" + data + "\"");
+            adapter.ajax(uri, {
+                method: 'post',
+                data: data,
+                error: function () {
+                    adapter.log("FAILED TO SEND INITIAL PING MESSAGE");
+                },
+                success: function () {
+                    sendPoll();
+                    if (typeof options.callback != "undefined")
+                        options.callback();
+                }
+            });
         },
 
         startBatch: function() {
