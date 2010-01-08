@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.0.14
-Release:      20091222
+Release:      20100108
 
 #   package options
 %option       with_curl  yes
@@ -121,13 +121,11 @@ AutoReqProv:  no
         --with-agent-pgm=%{l_prefix}/bin/gpg-agent \
         --with-pinentry-pgm=%{l_prefix}/bin/pinentry \
         --with-dirmngr-pgm=%{l_prefix}/bin/dirmngr \
-        --with-included-regex \
 %if "%{with_curl}" == "yes"
         --with-libcurl=%{l_prefix} \
 %else
         --without-libcurl \
 %endif
-        --without-included-gettext \
         --without-libintl-prefix \
         --disable-nls \
         --disable-scdaemon \
