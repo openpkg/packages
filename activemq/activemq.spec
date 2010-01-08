@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog activemq = {
         version   = %{version}
         url       = http://activemq.apache.org/download.html
-        regex     = ActiveMQ\s+(\d+\.\d+\.\d+)\+Release
+        regex     = ActiveMQ\s+(\d+\.\d+\.\d+)\s+Release
     }
 
 %prep
