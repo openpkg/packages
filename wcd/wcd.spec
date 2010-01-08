@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      5.1.0
-Release:      20091023
+Version:      5.1.1
+Release:      20100108
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/wcd-%{version}-src.tar.gz
