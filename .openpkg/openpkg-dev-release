@@ -40,7 +40,7 @@ if ($info->{"package-name"} eq "") {
 }
 
 #   commit changeset to Monotone repository
-print STDOUT "\033[31m++ commiting changeset to OpenPKG VCS repository\033[0m\n";
+print STDOUT "\033[31m++ committing changeset to OpenPKG VCS repository\033[0m\n";
 if ($info->{"vcs"} ne "mtn") {
     print STDERR "openpkg-dev-release: ERROR: Ops, not Montone VCS?!\n";
     exit(1);
