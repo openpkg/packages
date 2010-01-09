@@ -137,3 +137,20 @@ Index: print-token.c
  	u_int route_len = 0, hdr_len = TOKEN_HDRLEN;
  	int seg;
  
+Index: print-rrcp.c
+--- print-rrcp.c.orig	2008-09-01 04:44:34 +0200
++++ print-rrcp.c	2010-01-09 11:14:24 +0100
+@@ -82,11 +82,11 @@
+ {
+ 	const struct rrcp_packet_t *rrcp;
+ 	const struct rrcp_helloreply_packet_t *rrcp_hello;
+-	register const struct ether_header *ep;
++	register const struct tcpdump_ether_header *ep;
+ 	char proto_str[16];
+ 	char opcode_str[32];
+ 
+-	ep = (const struct ether_header *)cp;
++	ep = (const struct tcpdump_ether_header *)cp;
+ 	rrcp = (const struct rrcp_packet_t *)(cp+12);
+ 	rrcp_hello = (const struct rrcp_helloreply_packet_t *)(cp+12);
+ 

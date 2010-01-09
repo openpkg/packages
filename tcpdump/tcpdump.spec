@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Capturing
 License:      GPL
-Version:      3.9.8
-Release:      20080101
+Version:      4.0.0
+Release:      20100109
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
@@ -65,13 +65,14 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    %{l_prefix}/bin/autoconf
     options=""
     case "%{l_platform -t}" in
-        *-freebsd[5-8].* | *-sunos5.1[01] | *-sunos5.9 | *-linux2.[46]* ) options="--enable-ipv6" ;;
+        *-freebsd[5-8].* | *-sunos5.1[01] | *-sunos5.9 | *-linux2.[46]* )
+            options="--enable-ipv6"
+            ;;
     esac
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags openssl} -DOPENSSL_DES_LIBDES_COMPATIBILITY" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl}" \
     CPPFLAGS="%{l_cppflags openssl}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
@@ -86,6 +87,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/tcpdump.* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
