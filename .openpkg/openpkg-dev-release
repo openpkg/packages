@@ -17,7 +17,8 @@ my @spec = (
     "package-version-old",
     "package-release-old",
     "commit-message",
-    "vcs"
+    "vcs",
+    "option-force"
 );
 
 #   convert positional arguments back into names
@@ -61,10 +62,12 @@ for (my $i = 0; i < 10; $i++) {
     print STDERR "openpkg-dev-release: WARNING: failed to commit to VCS repository (retrying in 2 seconds)\n";
     sleep(2);
 }
-#if ($rc != 0) {
-#    print STDERR "openpkg-dev-release: ERROR: failed to commit to VCS repository\n";
-#    exit(1);
-#}
+if ($info->{"option-force"} eq "no") {
+    if ($rc != 0) {
+        print STDERR "openpkg-dev-release: ERROR: failed to commit to VCS repository\n";
+        exit(1);
+    }
+}
 
 #   upload file to download.openpkg.org
 print STDOUT "\033[31m++ uploading source RPM package to OpenPKG download repository\033[0m\n";
