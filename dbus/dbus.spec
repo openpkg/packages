@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RPC
 License:      AFL/GPL
 Version:      1.2.16
-Release:      20100105
+Release:      20100109
 
 #   list of sources
 Source0:      http://dbus.freedesktop.org/releases/dbus/dbus-%{version}.tar.gz
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog dbus = {
         version   = %{version}
         url       = http://dbus.freedesktop.org/releases/dbus/
-        regex     = dbus-(__VER__)\.tar\.gz
+        regex     = dbus-(\d+\.[02468]\.\d+)\.tar\.gz
     }
 
 %prep
