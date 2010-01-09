@@ -34,7 +34,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      3.0
-Release:      20080428
+Release:      20100109
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog mixmaster = {
         version   = %{version}
         url       = http://sourceforge.net/projects/mixmaster/files/
-        regex     = mixmaster-(__VER__)\.tar\.gz
+        regex     = mixmaster-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
