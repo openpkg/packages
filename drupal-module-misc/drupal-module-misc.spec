@@ -135,7 +135,7 @@
 %define       V_module_pngfix              6.x-1.0
 %define       V_module_popups              6.x-1.3
 %define       V_module_porterstemmer       6.x-2.5
-%define       V_module_print               6.x-1.0
+%define       V_module_print               6.x-1.10
 %define       V_module_protected_node      6.x-1.5
 %define       V_module_quotes              6.x-1.40
 %define       V_module_rdf                 6.x-1.0-alpha7
@@ -145,8 +145,8 @@
 %define       V_module_scheduler           6.x-1.6
 %define       V_module_schema              6.x-1.6
 %define       V_module_search404           6.x-1.8
-%define       V_module_sections            6.x-1.2
-%define       V_module_services            6.x-0.13
+%define       V_module_sections            6.x-1.4
+%define       V_module_services            6.x-0.15
 %define       V_module_shadowbox           6.x-3.5
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
@@ -180,7 +180,7 @@
 %define       V_module_twikifilter         6.x-1.x-dev
 %define       V_module_upload_image        6.x-1.0
 %define       V_module_util                6.x-2.3
-%define       V_module_views               6.x-2.5
+%define       V_module_views               6.x-2.8
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.2
 %define       V_module_votingapi           6.x-2.3
@@ -448,7 +448,7 @@ AutoReqProv:  no
     prog drupal-module-misc:module_archive = {
         version   = %{V_module_archive}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = archive-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = \barchive-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_atom = {
         version   = %{V_module_atom}
@@ -758,7 +758,7 @@ AutoReqProv:  no
     prog drupal-module-misc:module_image = {
         version   = %{V_module_image}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = image-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = [^-]\bimage-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_image_caption = {
         version   = %{V_module_image_caption}
@@ -963,7 +963,7 @@ AutoReqProv:  no
     prog drupal-module-misc:module_print = {
         version   = %{V_module_print}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = print-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = \bprint-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_protected_node = {
         version   = %{V_module_protected_node}
@@ -1008,12 +1008,12 @@ AutoReqProv:  no
     prog drupal-module-misc:module_sections = {
         version   = %{V_module_sections}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = sections-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = \bsections-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_services = {
         version   = %{V_module_services}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = services-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = \bservices-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_shadowbox = {
         version   = %{V_module_shadowbox}
@@ -1183,7 +1183,7 @@ AutoReqProv:  no
     prog drupal-module-misc:module_views = {
         version   = %{V_module_views}
         url       = http://ftp.drupal.org/files/projects/
-        regex     = views-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
+        regex     = \bviews-(6\.x-\d+(?:\.\d+)+)\.tar\.gz
     }
     prog drupal-module-misc:module_virtual_site = {
         version   = %{V_module_virtual_site}
