@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      GPL
-Version:      0.6
-Release:      20080406
+Version:      0.7
+Release:      20100109
 
 #   list of sources
 Source0:      http://www.infodrom.org/projects/cgilib/download/cgilib-%{version}.tar.gz
@@ -61,26 +61,24 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_make} %{l_mflags -O} \
-       CC="%{l_cc}" \
-       CFLAGS="%{l_cflags -O} -I. %{l_cppflags}" \
-       LDFLAGS="-L. %{l_ldflags}" \
-       LIBS="-lcgi"
+    AUTOCONF="true" \
+    AUTOMAKE="true" \
+    ACLOCAL="true" \
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man3
-    %{l_shtool} install -c -m 644 \
-        cgi.h $RPM_BUILD_ROOT%{l_prefix}/include/
-    %{l_shtool} install -c -m 644 \
-        libcgi.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE cgilib.pc} $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
-    %{l_shtool} install -c -m 644 \
-        *.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
