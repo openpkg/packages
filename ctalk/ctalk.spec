@@ -22,8 +22,9 @@
 ##
 
 #   package versions
-%define       V_ctalk 0.0.94a
-%define       V_ctpp  1.0.49
+%define       V_opkg  0.0.96a.20091217
+%define       V_ctalk 0.0.96a-20091217
+%define       V_ctpp  1.0.55
 
 #   package information
 Name:         ctalk
@@ -35,8 +36,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      %{V_ctalk}
-Release:      20090417
+Version:      %{V_opkg}
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.ctalklang.org/files/ctalk-%{V_ctalk}.tar.gz
@@ -60,12 +61,12 @@ AutoReqProv:  no
 %track
     prog ctalk = {
         version   = %{V_ctalk}
-        url       = http://www.ctalklang.org/files/index.shtml
+        url       = http://www.ctalklang.org/files/index.php
         regex     = ctalk-(__VER__)\.tar\.gz
     }
     prog ctalk:ctpp = {
         version   = %{V_ctpp}
-        url       = http://www.ctalklang.org/files/index.shtml
+        url       = http://www.ctalklang.org/files/index.php
         regex     = ctpp-(__VER__)\.tar\.gz
     }
 
@@ -84,10 +85,12 @@ AutoReqProv:  no
     ( cd ctalk-*
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="-DWITHOUT_X11" \
       ./configure \
           --prefix=%{l_prefix} \
           --mandir=%{l_prefix}/man \
           --infodir=%{l_prefix}/info \
+          --without-x \
           --disable-shared
       %{l_make} %{l_mflags}
     ) || exit $?
