@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      GPL
-Version:      2.1.6
-Release:      20080101
+Version:      2.1.14
+Release:      20100110
 
 #   list of sources
-Source0:      http://freedesktop.org/~ajax/xlibs-release/libXft-%{version}.tar.bz2
-Patch0:       xft.patch
+Source0:      http://xorg.freedesktop.org/releases/individual/lib/libXft-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,16 +55,12 @@ AutoReqProv:  no
 %track
     prog xft = {
         version   = %{version}
-        url       = http://freedesktop.org/~ajax/xlibs-release/
+        url       = http://xorg.freedesktop.org/releases/individual/lib/
         regex     = libXft-(__VER__)\.tar\.(gz|bz2)
     }
 
 %prep
     %setup -q -n libXft-%{version}
-    %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
 
 %build
     CC="%{l_cc}" \
@@ -74,6 +69,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags} -L`%{l_rc} --query x11_libdir`" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --with-x \
         --x-includes=`%{l_rc} --query x11_incdir` \
         --x-libraries=`%{l_rc} --query x11_libdir` \
