@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091222
+Release:      20100110
 
 #   package options
 %option       with_pthreads  no
