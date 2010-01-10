@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20090312
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.openjpeg.org/openjpeg_v%{V_dist}.tar.gz
+Source0:      http://openjpeg.googlecode.com/files/openjpeg_v%{V_dist}.tar.gz
 Patch0:       openjpeg.patch
 
 #   build information
@@ -58,8 +58,8 @@ AutoReqProv:  no
 %track
     prog openjpeg = {
         version   = %{version}
-        url       = ftp://ftp.openjpeg.org/pub/openjpeg/
-        regex     = openjpeg-(__VER__)\.tar\.gz
+        url       = http://code.google.com/p/openjpeg/downloads/list
+        regex     = openjpeg_v(__VER__)\.tar\.gz
     }
 
 %prep
