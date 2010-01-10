@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        LDAP
 License:      GPL
 Version:      0.9
-Release:      20090409
+Release:      20100110
 
 #   list of sources
 Source0:      ftp://ftp.unixdev.net/pub/unixdev/ldapuseradd/%{version}/ldapuseradd-%{version}.tar.bz2
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog ldapuseradd = {
         version   = %{version}
         url       = http://www.unixdev.net/projects/ldapuseradd
-        regex     = ldapuseradd-(__VER__)\.tar\.gz
+        regex     = ldapuseradd-(__VER__)\.tar\.bz2
     }
 
 %prep
