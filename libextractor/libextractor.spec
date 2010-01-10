@@ -31,21 +31,20 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.20c
-Release:      20080714
+Version:      0.5.23
+Release:      20100110
 
 #   list of sources
-Source0:      http://gnunet.org/libextractor/download/libextractor-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
 Source1:      libextractor.pc
-Patch0:       libextractor.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  gettext, libiconv, bzip2, zlib
-PreReq:       gettext, libiconv, bzip2, zlib
+BuildPreReq:  gettext, libiconv, bzip2, zlib, flac
+PreReq:       gettext, libiconv, bzip2, zlib, flac
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,13 +60,12 @@ AutoReqProv:  no
 %track
     prog libextractor = {
         version   = %{version}
-        url       = http://gnunet.org/libextractor/download.php3
+        url       = ftp://ftp.gnu.org/gnu/libextractor/
         regex     = libextractor-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -98,13 +96,13 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;^\(dlname=.\).*\(.\);\1\2;' \
         -e 's;^\(library_names=.\).*\(.\);\1\2;' \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.la
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.la \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_common.la
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.so*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor.la
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.so*
+    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_common.so*
     mv     $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.a \
            $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_ltdl.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.*
