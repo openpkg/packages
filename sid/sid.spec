@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT-style
 Version:      1.10
-Release:      20080806
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.tendra.org/downloads/releases/sid/sid-%{version}.tar.gz
@@ -54,6 +54,7 @@ AutoReqProv:  no
 
 %track
     prog sid = {
+        comment   = "rse: tendra.org project website dead?"
         version   = %{version}
         url       = http://www.tendra.org/downloads
         regex     = sid-(__VER__)\.tar\.gz
