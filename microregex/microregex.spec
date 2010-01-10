@@ -24,7 +24,7 @@
 #   package information
 Name:         microregex
 Summary:      Micro Regular Expression Library
-URL:          http://www.kite-language.org/trac/wiki/Microregex
+URL:          http://trac.kite-language.org/wiki/Microregex
 Vendor:       Mooneer Salem
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RegExp
 License:      MIT-style
 Version:      1.0b7
-Release:      20081229
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.kite-language.org/files/microregex-%{version}.tar.gz
@@ -53,7 +53,7 @@ AutoReqProv:  no
 %track
     prog microregex = {
         version   = %{version}
-        url       = http://www.kite-language.org/trac/wiki/Microregex
+        url       = http://trac.kite-language.org/wiki/Microregex
         regex     = microregex-(__VER__)\.tar\.gz
     }
 
