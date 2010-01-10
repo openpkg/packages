@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.37
-%define       V_git  b80a954
+%define       V_opkg 1.39
+%define       V_git  9dfdbb7
 
 #   package information
 Name:         cppcheck
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Debugging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20091022
+Release:      20100110
 
 #   list of sources
 Source0:      http://download.github.com/danmar-cppcheck-%{V_git}.tar.gz
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog cppcheck = {
         version   = %{version}
-        url       = http://github.com/danmar/cppcheck/
+        url       = http://github.com/danmar/cppcheck/downloads
         regex     = cppcheck-(__VER__)\.tar\.gz
     }
 
