@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_here 6.5.5
-%define       V_real 6-5-5
+%define       V_here 9.2.0.3
+%define       V_real 9-2-0-3j
 
 #   package information
 Name:         saxon
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20090327
+Release:      20100110
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxon%{V_real}.zip
+Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxonhe%{V_real}.zip
 Source1:      saxon.sh
 
 #   build information
@@ -60,7 +60,7 @@ AutoReqProv:  no
     prog saxon = {
         version   = %{V_real}
         url       = http://sourceforge.net/projects/saxon/files/
-        regex     = saxon(6[\d_]+)\.zip
+        regex     = saxonhe(\d-\d-\d-\d)j\.zip
     }
 
 %prep
@@ -78,7 +78,7 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE saxon.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/saxon
     %{l_shtool} install -c -m 644 \
-        saxon.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/saxon/
+        saxon9he.jar $RPM_BUILD_ROOT%{l_prefix}/libexec/saxon/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
