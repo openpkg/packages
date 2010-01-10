@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 20080120
-%define       V_dist 2008-01-20
+%define       V_opkg 20080330
+%define       V_dist 2008-03-30
+%define       V_git  6a5f734
 
 #   package information
 Name:         io
@@ -36,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20080121
+Release:      20100110
 
 #   package options
 %option       with_threads no
@@ -45,7 +46,8 @@ Release:      20080121
 %option       with_sqlite  no
 
 #   list of sources
-Source0:      http://io.urbanape.com/release/Io-%{V_dist}.tar.gz
+Source0:      http://download.github.com/stevedekorte-io-%{V_git}.tar.gz
+Patch0:       io.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,12 +79,13 @@ AutoReqProv:  no
 %track
     prog io = {
         version   = %{V_dist}
-        url       = http://www.iolanguage.com/downloads/
-        regex     = Io-(__VER__)\.tar\.gz
+        url       = http://github.com/stevedekorte/io/downloads
+        regex     = (2\d\d\d\.\d\d\.\d\d)
     }
 
 %prep
-    %setup -q -n Io-%{V_dist}
+    %setup -q -n stevedekorte-io-%{V_git}
+    %patch -p0
 
 %build
     #   prepare addon directory
