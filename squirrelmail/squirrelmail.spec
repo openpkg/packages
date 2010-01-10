@@ -50,11 +50,10 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_squirrelmail}
-Release:      20090608
+Release:      20100110
 
 #   package options
 %option       with_plugins  no
-%option       with_kolab    no
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/squirrelmail/squirrelmail-%{V_squirrelmail}.tar.bz2
@@ -79,8 +78,7 @@ Source18:     opkg_large.png
 Source19:     opkg_small.png
 Source20:     rc.squirrelmail
 Source21:     squirrelmail.conf
-Source22:     config_local_kolab.php
-Source23:     index.php
+Source22:     index.php
 Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
@@ -414,13 +412,6 @@ AutoReqProv:  no
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE index.php} \
         $RPM_BUILD_ROOT%{l_prefix}/share/squirrelmail/
-
-    #   optional KOLAB configuration
-%if "%{with_kolab}" == "yes"
-    %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE config_local_kolab.php} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/squirrelmail/config_local.php
-%endif
 
     #   determine package ingredients and tag config files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
