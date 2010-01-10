@@ -56,7 +56,7 @@ AutoReqProv:  no
 
 %track
     prog zmq = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.zeromq.org/area:download-v20
         regex     = zeromq-(__VER__)\.tar\.gz
     }
