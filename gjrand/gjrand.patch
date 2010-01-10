@@ -1,15 +1,14 @@
 Index: src/compile
---- src/compile.orig	2009-11-04 13:14:49 +0100
-+++ src/compile	2009-11-06 21:54:50 +0100
-@@ -6,20 +6,9 @@
+--- src/compile.orig	2010-01-06 05:46:19 +0100
++++ src/compile	2010-01-10 14:55:31 +0100
+@@ -10,18 +10,9 @@
  # I don't like -fpic much except in dynamic libraries.
  
  # static link
 -rm *.o gjrand.a
- eval $CC $CFLAGS -c *.c
--rm biasedcoins.o binom.o logfac.o poisson.o
-+rm -f biasedcoins.o binom.o logfac.o poisson.o
- eval $CC $C2FLAGS -c biasedcoins.c binom.c logfac.c poisson.c
++rm -f *.o gjrand.a
+ eval $CC $CFLAGS -c $SRC1
+ eval $CC $C2FLAGS -c $SRC2
  
 -ar rs gjrand.a *.o
 +ar rc libgjrand.a *.o
@@ -17,10 +16,9 @@ Index: src/compile
 -# dynamic link
 -rm *.o gjrand.so
 -
--eval $CC $CFLAGS -fPIC -c *.c
--rm biasedcoins.o binom.o logfac.o poisson.o
--eval $CC $C2FLAGS -fPIC -c biasedcoins.c binom.c logfac.c poisson.c
+-eval $CC -combine $CFLAGS -fPIC -c $SRC1 -o obj1.o
+-eval $CC -combine $C2FLAGS -fPIC -c $SRC2 -o obj2.o
 -
--$CC -shared -fPIC *.o -o gjrand.so
+-$CC -shared -fPIC obj1.o obj2.o -o gjrand.so
 -
 -rm *.o
