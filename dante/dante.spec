@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      BSD/CMU-type
-Version:      1.1.19
-Release:      20080101
+Version:      1.2.0
+Release:      20100110
 
 #   list of sources
 Source0:      ftp://ftp.inet.no/pub/socks/dante-%{version}.tar.gz
