@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_spring_framework  2.5.6
+%define       V_spring_framework  3.0.0
 
 #   package information
 Name:         spring
@@ -35,10 +35,10 @@ Class:        EVAL
 Group:        Library
 License:      ASF
 Version:      %{V_spring_framework}
-Release:      20090327
+Release:      20100110
 
 #   list of sources
-Source0:      http://s3.amazonaws.com/dist.springframework.org/release/SPR/spring-framework-%{V_spring_framework}.zip
+Source0:      http://s3.amazonaws.com/dist.springframework.org/release/SPR/spring-framework-%{V_spring_framework}.RELEASE.zip
 
 #   build information
 Prefix:       %{l_prefix}
@@ -59,8 +59,8 @@ AutoReqProv:  no
 %track
     prog spring = {
         version   = %{V_spring_framework}
-        url       = http://www.springsource.com/download/community?project=Spring%20Framework
-        regex     = spring-framework-(__VER__)\.zip
+        url       = http://www.springsource.com/download/community
+        regex     = spring-framework-(__VER__)\.RELEASE\.zip
     }
 
 %prep
@@ -73,7 +73,7 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/spring
-    cp -rp spring-framework-%{V_spring_framework}/dist/* \
+    cp -rp spring-framework-%{V_spring_framework}.RELEASE/dist/* \
         $RPM_BUILD_ROOT%{l_prefix}/lib/spring/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
