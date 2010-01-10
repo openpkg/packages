@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      0.13.1
-Release:      20090327
+Release:      20100110
 
 #   package options
 %option       with_fsl  yes
@@ -66,7 +66,7 @@ AutoReqProv:  no
     prog aide = {
         version   = %{version}
         url       = http://sourceforge.net/projects/aide/files/
-        regex     = aide-(\d+\.\d+)\.tar\.gz
+        regex     = aide-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
