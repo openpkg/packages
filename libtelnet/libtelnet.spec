@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      Public Domain
-Version:      0.10
-Release:      20090806
+Version:      0.12
+Release:      20100110
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/elanthis/libtelnet/libtelnet-%{version}.tar.gz
@@ -57,8 +57,8 @@ AutoReqProv:  no
 %track
     prog libtelnet = {
         version   = %{version}
-        url       = http://github.com/elanthis/libtelnet/tree/master
-        regex     = libtelnet\s+(\d+\.\d+(\.\d+)?)
+        url       = http://github.com/elanthis/libtelnet/downloads
+        regex     = libtelnet-(__VER__)\.tar\.gz
     }
 
 %prep
