@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Postscript
 License:      PDFlib
 Version:      %{V_long}
-Release:      20090610
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_long}.tar.gz
@@ -60,7 +60,7 @@ AutoReqProv:  no
 %track
     prog pdflib = {
         version   = %{version}
-        url       = http://www.pdflib.com/download/pdflib-family/pdflib-lite/
+        url       = http://www.pdflib.com/download/pdflib-family/pdflib-lite-7/
         regex     = PDFlib-Lite-(__VER__)\.tar\.gz
     }
 
