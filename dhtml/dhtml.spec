@@ -65,7 +65,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    3.0.3
+%define       V_extjs                    3.1.0
 %define       V_raphael                  1.3.0
 %define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100109
+Release:      20100110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -362,7 +362,7 @@ AutoReqProv:  no
     }
     prog dhtml:extjs = {
         version   = %{V_extjs}
-        url       = http://extjs.com/products/extjs/download.php
+        url       = http://www.extjs.com/products/extjs/download.php
         regex     = ext-(__VER__)\.zip
     }
     prog dhtml:raphael = {
