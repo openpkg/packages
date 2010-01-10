@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                                  5.8.8
 %define       V_axkit                                 1.7
-%define       V_apache_axkit_language_xsp_objectaglib 0.08
+%define       V_apache_axkit_language_xsp_objectaglib 0.09000
 %define       V_apache_axkit_plugin_session           1
 %define       V_axkit_app_gallery                     0.5
 %define       V_axkit_app_taboo                       0.51
@@ -37,9 +37,9 @@
 %define       V_axkit_xsp_esql                        1.4
 %define       V_axkit_xsp_exception                   1.6
 %define       V_axkit_xsp_ifparam                     1.4
-%define       V_axkit_xsp_l10n                        0.04
+%define       V_axkit_xsp_l10n                        0.05000
 %define       V_axkit_xsp_md5                         0.01
-%define       V_axkit_xsp_minisession                 1.09
+%define       V_axkit_xsp_minisession                 1.10000
 %define       V_axkit_xsp_param                       1.4
 %define       V_axkit_xsp_perform                     1.83
 %define       V_axkit_xsp_queryparam                  0.02
@@ -60,7 +60,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL/Artistic
 Version:      %{V_axkit}
-Release:      20080101
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xml/axkit/AxKit-%{V_axkit}.tar.gz
