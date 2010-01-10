@@ -1,0 +1,84 @@
+##
+##  python-xml.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2010 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package versions
+%define       V_python        2.5
+%define       V_lxml          2.2.4
+
+#   package information
+Name:         python-xml
+Summary:      Python Modules for XML Parsing
+URL:          http://www.python.org/
+Vendor:       Python Community
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        BASE
+Group:        Language
+License:      GPL
+Version:      %{V_python}
+Release:      20100110
+
+#   list of sources
+Source0:      http://codespeak.net/lxml/lxml-%{V_lxml}.tgz
+
+#   build information
+Prefix:       %{l_prefix}
+BuildRoot:    %{l_buildroot}
+BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
+BuildPreReq:  libxml, libxslt
+PreReq:       libxml, libxslt
+AutoReq:      no
+AutoReqProv:  no
+
+%description
+    This is a set of Python extension modules for XML.
+
+%track
+    prog python-xml:lxml = {
+        version   = %{V_lxml}
+        url       = http://codespeak.net/lxml/
+        regex     = lxml-(__VER__)\.tar\.gz
+    }
+
+%prep
+    %setup -q -c
+
+%build
+
+%install
+    rm -rf $RPM_BUILD_ROOT
+    ( cd lxml-%{V_lxml}
+      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+    rm -rf $RPM_BUILD_ROOT
+
