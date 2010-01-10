@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.6.110
-Release:      20090223
+Version:      1.8.130
+Release:      20100110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/portablesigner/PortableSigner-Generic-%{version}.zip
@@ -53,8 +53,8 @@ AutoReqProv:  no
 %track
     prog portablesigner = {
         version   = %{version}
-        url       = ftp://ftp.portablesigner.org/pub/portablesigner/
-        regex     = portablesigner-(__VER__)\.tar\.gz
+        url       = http://sourceforge.net/projects/portablesigner/files/
+        regex     = PortableSigner-Generic-(__VER__)\.zip
     }
 
 %prep
