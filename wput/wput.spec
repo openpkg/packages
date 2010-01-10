@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      0.6.2
-Release:      20081217
+Release:      20100110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/wput/wput-%{version}.tgz
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog wput = {
         version   = %{version}
-        url       = http://wput.sourceforge.net/
+        url       = http://sourceforge.net/projects/wput/files/
         regex     = wput-(__VER__)\.tgz
     }
 
