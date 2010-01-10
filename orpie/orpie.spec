@@ -24,7 +24,7 @@
 #   package information
 Name:         orpie
 Summary:      Full-Screen RPN Calculator
-URL:          http://www.eecs.umich.edu/~pelzlpj/orpie/
+URL:          http://pessimization.com/software/orpie/
 Vendor:       Paul Pelzl
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      1.5.1
-Release:      20080101
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.eecs.umich.edu/~pelzlpj/orpie/orpie-%{version}.tar.gz
+Source0:      http://pessimization.com/software/orpie/orpie-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog orpie = {
         version   = %{version}
-        url       = http://www.eecs.umich.edu/~pelzlpj/orpie/
+        url       = http://pessimization.com/software/orpie/
         regex     = orpie-(__VER__)\.tar\.gz
     }
 
