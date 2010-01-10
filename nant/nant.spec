@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      0.85
-Release:      20080125
+Release:      20100110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/nant/nant-%{version}-src.tar.gz
@@ -53,8 +53,8 @@ AutoReqProv:  no
 %track
     prog nant = {
         version   = %{version}
-        url       = http://nant.sourceforge.net/release/
-        regex     = HREF="(\d+\.\d+)/"
+        url       = http://nant.sourceforge.net/
+        regex     = >(\d\.\d\d)<
     }
 
 %prep
