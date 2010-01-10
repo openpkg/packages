@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      2.67
-Release:      20090128
+Release:      20100110
 
 #   package options
 %option       with_clamav    no
@@ -64,7 +64,7 @@ AutoReqProv:  no
 %track
     prog mimedefang = {
         version   = %{version}
-        url       = http://www.mimedefang.org/node.php?id=1
+        url       = http://www.mimedefang.org/download
         regex     = mimedefang-(\d+\.\d+)\.tar\.gz
     }
 
