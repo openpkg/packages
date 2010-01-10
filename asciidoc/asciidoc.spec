@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      8.4.4
-Release:      20091017
+Version:      8.5.2
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.methods.co.nz/asciidoc/asciidoc-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog asciidoc = {
         version   = %{version}
-        url       = http://www.methods.co.nz/asciidoc/downloads.html
+        url       = http://sourceforge.net/projects/asciidoc/files/
         regex     = asciidoc-(__VER__)\.tar\.gz
     }
 
