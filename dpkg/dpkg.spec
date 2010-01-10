@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball   1.15.4.1
-%define       V_subdir    1.15.4.1
+%define       V_tarball   1.15.5.6
+%define       V_subdir    1.15.5.6
 
 #   package information
 Name:         dpkg
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Archiver
 License:      GPL
 Version:      %{V_tarball}
-Release:      20091021
+Release:      20100110
 
 #   list of sources
-Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.gz
+Source0:      http://ftp.debian.org/debian/pool/main/d/dpkg/dpkg_%{version}.tar.bz2
 Patch0:       dpkg.patch
 
 #   build information
@@ -61,7 +61,7 @@ AutoReqProv:  no
     prog dpkg = {
         version   = %{version}
         url       = http://ftp.debian.org/debian/pool/main/d/dpkg/
-        regex     = dpkg_(__VER__)\.tar\.gz
+        regex     = dpkg_(__VER__)\.tar\.bz2
     }
 
 %prep
