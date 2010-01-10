@@ -24,7 +24,7 @@
 #   package information
 Name:         unhash
 Summary:      MD5/SHA1 Brute-Force Cracking Utility
-URL:          http://www.geocities.com/dxp2532/
+URL:          http://www.dxp2532.info/index.php?fid=tools
 Vendor:       DXP
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      1.0
-Release:      20080519
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.geocities.com/dxp2532/unhash-%{version}.tgz
+Source0:      http://www.dxp2532.info/tools/unhash-%{version}.tar.bz2
 Patch0:       unhash.patch
 
 #   build information
@@ -55,8 +55,8 @@ AutoReqProv:  no
 %track
     prog unhash = {
         version   = %{version}
-        url       = http://www.geocities.com/dxp2532/
-        regex     = unhash-(__VER__)\.tgz
+        url       = http://www.dxp2532.info/index.php?fid=tools
+        regex     = unhash-(__VER__)\.tar\.bz2
     }
 
 %prep
