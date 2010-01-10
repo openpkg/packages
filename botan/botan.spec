@@ -58,7 +58,7 @@ AutoReqProv:  no
     prog botan = {
         version   = %{version}
         url       = http://botan.randombit.net/download.html
-        regex     = Botan-(__VER__)\.tgz
+        regex     = Botan-(\d+\.\d?[0248]\.\d+)\.tgz
     }
 
 %prep
