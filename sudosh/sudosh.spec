@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
 Version:      1.8.2
-Release:      20080101
+Release:      20100110
 
 #   package options
 %option       with_fsl  yes
@@ -68,6 +68,7 @@ AutoReqProv:  no
 
 %track
     prog sudosh = {
+        comment   = "rse: versions have disappeared from the net?"
         version   = %{version}
         url       = http://sudosh.sourceforge.net/
         regex     = sudosh-(__VER__)\.tar\.bz2
