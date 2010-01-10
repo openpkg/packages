@@ -24,18 +24,18 @@
 #   package information
 Name:         libutf8proc
 Summary:      Unicode UTF-8 Processing Library
-URL:          http://www.flexiguided.de/publications.utf8proc.en.html
+URL:          http://www.public-software-group.org/utf8proc
 Vendor:       Jan Behrens
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      MIT-style
-Version:      1.1.3
-Release:      20090603
+Version:      1.1.5
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.flexiguided.de/pub/utf8proc-v%{version}.tar.gz
+Source0:      http://www.public-software-group.org/pub/projects/utf8proc/v%{version}/utf8proc-v%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,12 +57,12 @@ AutoReqProv:  no
 %track
     prog libutf8proc = {
         version   = %{version}
-        url       = http://www.flexiguided.de/publications.utf8proc.en.html
+        url       = http://www.public-software-group.org/utf8proc
         regex     = utf8proc-v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n utf8proc
+    %setup -q -n utf8proc-v%{version}
 
 %build
     %{l_make} %{l_mflags -O} \
