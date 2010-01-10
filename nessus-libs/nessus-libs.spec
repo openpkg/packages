@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Monitoring
 License:      GPL
 Version:      2.2.9
-Release:      20080101
+Release:      20100110
 
 #   list of sources
 Source0:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/nessus-libraries-%{version}.tar.gz
@@ -55,6 +55,8 @@ AutoReqProv:  no
 
 %track
     prog nessus-libs:libnasl = {
+        disabled
+        comment   = "rse: Nessus is now a commercial tool"
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
         regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
@@ -62,6 +64,8 @@ AutoReqProv:  no
         regex     = libnasl-(__VER__)\.tar\.gz
     }
     prog nessus-libs:nessus-libraries = {
+        disabled
+        comment   = "rse: Nessus is now a commercial tool"
         version   = %{version}
         url       = ftp://ftp.nessus.org/pub/nessus/
         regex     = (nessus-\d+\.\d+\.\d+[a-z]?)
