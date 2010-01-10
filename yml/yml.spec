@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      1.6.3
-Release:      20081221
+Version:      2.1.13
+Release:      20100110
 
 #   list of sources
-Source0:      http://fdik.org/yml/yml-%{version}.tar.bz2
-Patch0:       yml.patch
+Source0:      http://fdik.org/yml-%{version}.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, python, xmlstarlet, libxslt, mktemp
+PreReq:       OpenPKG, openpkg >= 20060823, python, python-xml
 AutoReq:      no
 AutoReqProv:  no
 
@@ -61,8 +60,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -c
-    %patch -p0
+    %setup -q -n yml2
 
 %build
 
@@ -70,11 +68,21 @@ AutoReqProv:  no
     rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/yml \
         $RPM_BUILD_ROOT%{l_prefix}/lib/yml
+    for prog in yml2c yml2proc; do
+        ( echo "#!/bin/sh"
+          echo "PYTHONPATH=\"%{l_prefix}/lib/yml\""
+          echo "export PYTHONPATH"
+          echo "exec %{l_prefix}/bin/python %{l_prefix}/libexec/yml/$prog \${1+\"\$@\"}"
+        ) >$prog.sh
+        %{l_shtool} install -c -m 755 \
+            $prog.sh $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
+    done
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        yml ysltproc $RPM_BUILD_ROOT%{l_prefix}/bin/
+        yml2c yml2proc $RPM_BUILD_ROOT%{l_prefix}/libexec/yml/
     %{l_shtool} install -c -m 644 \
-        *.py *.yml *.ysl $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
+        *.py *.yml2 *.ysl2 $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
