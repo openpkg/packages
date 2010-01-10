@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20091127
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.noodles.org.uk/files/ns%{V_dist}.tar.gz
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog ns4 = {
         version   = %{V_dist}
         url       = http://www.noodles.org.uk/
-        regex     = ns4(__VER__)\.tar\.gz
+        regex     = ns(\d\d\d)\.tar\.gz
     }
 
 %prep
