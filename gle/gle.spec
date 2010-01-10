@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_dist   4.2.2f
+%define       V_subdir 4.2.2
+
 #   package information
 Name:         gle
 Summary:      Graphics Layout Engine (GLE)
@@ -31,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Diagram
 License:      BSD
-Version:      4.2.0
-Release:      20090516
+Version:      %{V_dist}
+Release:      20100110
 
 #   package options
 %option       with_x11  no
@@ -45,8 +49,7 @@ Release:      20090516
 %endif
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/glx/GLE-%{version}-src.zip
-Patch0:       gle.patch
+Source0:      http://switch.dl.sourceforge.net/sourceforge/glx/gle-graphics-%{version}-src.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -78,16 +81,13 @@ AutoReqProv:  no
     prog gle = {
         version   = %{version}
         url       = http://www.gle-graphics.org/downloads/downloads.html
-        regex     = GLE-(__VER__)-src\.zip
+        regex     = gle-graphics-(__VER__)-src\.tar\.gz
     }
 
 %prep
-    %setup -q -T -c
-    %{l_prefix}/bin/unzip -q -x %{SOURCE0}
-    %patch -p0
+    %setup -q -n gle-graphics-%{V_subdir}
 
 %build
-    cd gle4
 %if "%{with_qt}" == "yes"
     export QTDIR=%{l_prefix}
     case "%{l_platform -t}" in
@@ -124,9 +124,7 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd gle4
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
