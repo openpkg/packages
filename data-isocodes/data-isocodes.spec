@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.12
-%define       V_dist   3.12
-%define       V_subdir 3.12
+%define       V_opkg   3.12.1
+%define       V_dist   3.12.1
+%define       V_subdir 3.12.1
 
 #   package information
 Name:         data-isocodes
