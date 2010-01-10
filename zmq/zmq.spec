@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.0b1
+%define       V_dist 2.0-beta1
+
 #   package information
 Name:         zmq
 Summary:      Zero Message Queue
@@ -31,11 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      1.0.1
-Release:      20090917
+Version:      %{V_opkg}
+Release:      20100110
 
 #   list of sources
-Source0:      http://zeromq.wdfiles.com/local--files/area:download/zmq-%{version}.tar.gz
+Source0:      http://zeromq.wdfiles.com/local--files/area:download/zeromq-%{V_dist}.tar.gz
+Patch0:       zmq.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,12 +57,13 @@ AutoReqProv:  no
 %track
     prog zmq = {
         version   = %{version}
-        url       = http://www.zeromq.org/area:download-v06
-        regex     = zmq-(__VER__)\.tar\.gz
+        url       = http://www.zeromq.org/area:download-v20
+        regex     = zeromq-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n zeromq-%{V_dist}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
