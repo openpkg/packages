@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        VoIP
 License:      LGPL
-Version:      3.0.1
-Release:      20080120
+Version:      3.1.0
+Release:      20100110
 
 #   list of sources
-Source0:      http://www.antisip.com/download/libosip2-%{version}.tar.gz
+Source0:      http://www.antisip.com/download/exosip2/libosip2-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -55,7 +55,7 @@ AutoReqProv:  no
 %track
     prog osip = {
         version   = %{version}
-        url       = http://www.antisip.com/download/
+        url       = http://www.antisip.com/download/exosip2/
         regex     = libosip2-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
