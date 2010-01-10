@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Open Source
-Version:      20090404
-Release:      20090404
+Version:      20100110
+Release:      20100110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/apache-openid/mod_auth_openid-%{version}.tar.gz
