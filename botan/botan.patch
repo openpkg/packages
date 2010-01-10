@@ -10,9 +10,9 @@ Index: configure.pl
          my $cpu = guess_cpu_from_this($uname);
  
          if($cpu ne '')
-Index: src/build-data/cc/gcc
---- src/build-data/cc/gcc.orig	2009-07-23 20:03:05 +0200
-+++ src/build-data/cc/gcc	2009-08-07 14:01:16 +0200
+Index: src/build-data/cc/gcc.txt
+--- src/build-data/cc/gcc.txt.orig	2009-07-23 20:03:05 +0200
++++ src/build-data/cc/gcc.txt	2009-08-07 14:01:16 +0200
 @@ -10,8 +10,8 @@
  add_lib_dir_option "-L"
  add_lib_option "-l"

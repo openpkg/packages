@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 1.8
-%define       V_minor 7
+%define       V_minor 8
 
 #   package information
 Name:         botan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_major}.%{V_minor}
-Release:      20090913
+Release:      20100110
 
 #   list of sources
 Source0:      http://files.randombit.net/botan/v%{V_major}/Botan-%{version}.tgz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog botan = {
         version   = %{version}
-        url       = http://botan.randombit.net/download.php
+        url       = http://botan.randombit.net/download.html
         regex     = Botan-(__VER__)\.tgz
     }
 
@@ -72,7 +72,7 @@ AutoReqProv:  no
     rm -f src/*.bak
     %{l_shtool} subst \
         -e 's;-mcpu=;-mtune=;g' \
-        src/build-data/cc/gcc
+        src/build-data/cc/gcc.txt
     CC="gcc" \
     perl ./configure.pl \
         --prefix=%{l_prefix} \
