@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        CompilerCompiler
 License:      LGPL
 Version:      2.3.0
-Release:      20081114
+Release:      20100110
 
 #   list of sources
 Source0:      http://www.sable.mcgill.ca/software/sootclasses-%{version}.jar
@@ -56,7 +56,7 @@ AutoReqProv:  no
     prog soot = {
         version   = %{version}
         url       = http://www.sable.mcgill.ca/soot/soot_download.html
-        regex     = soot-(__VER__)\.jar
+        regex     = sootclasses-(__VER__)\.jar
     }
 
 %prep
