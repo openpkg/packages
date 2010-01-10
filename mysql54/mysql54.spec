@@ -26,7 +26,7 @@
 %define       V_minor   3
 %define       V_mysql   %{V_major}.%{V_minor}-beta
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.1.7
+%define       V_jdbc    5.1.10
 
 #   package information
 Name:         mysql54
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20091014
+Release:      20100110
 
 #   package options
 %option       with_server      yes
