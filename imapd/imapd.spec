@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.3.14
-Release:      20090326
+Version:      2.3.16
+Release:      20100110
 
 #   package options
 %option       with_fsl           yes
@@ -79,8 +79,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg, make, config
 PreReq:       OpenPKG, openpkg >= 20060823, perl, MTA
-BuildPreReq:  sasl, db >= 4.4, openssl
-PreReq:       sasl, db >= 4.4, openssl
+BuildPreReq:  sasl, db >= 4.4, openssl, pcre
+PreReq:       sasl, db >= 4.4, openssl, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -239,7 +239,7 @@ AutoReqProv:  no
     export CPPFLAGS="%{l_cppflags}"
     export CFLAGS="%{l_cflags -O}"
     export LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}"
-    export LIBS="%{l_fsl_libs}"
+    export LIBS="%{l_fsl_libs} -lpcreposix -lpcre"
 %if "%{with_atvdom}" == "yes"
     CPPFLAGS="$CPPFLAGS -DATVDOM"
 %endif

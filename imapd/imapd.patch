@@ -202,3 +202,15 @@ Index: perl/sieve/lib/isieve.c
  
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>
+Index: lib/util.h
+--- lib/util.h.orig	2009-03-31 06:11:23 +0200
++++ lib/util.h	2010-01-10 16:21:31 +0100
+@@ -64,6 +64,8 @@
+ #define TOUPPER(c) (convert_to_uppercase[(unsigned char)(c)])
+ #define TOLOWER(c) (convert_to_lowercase[(unsigned char)(c)])
+ 
++#include <sys/stat.h>
++
+ typedef struct keyvalue {
+     char *key, *value;
+ } keyvalue;
