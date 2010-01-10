@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_aqmoney     1.9.5
-%define       V_ktoblzcheck 1.22
+%define       V_ktoblzcheck 1.24
 
 #   package information
 Name:         aqmoney
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Finance
 License:      GPL
 Version:      %{V_aqmoney}
-Release:      20090702
+Release:      20100110
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aqmoney/aqmoney2-%{V_aqmoney}.tar.gz
