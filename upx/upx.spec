@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      2.90
-Release:      20080101
+Version:      3.04
+Release:      20100110
 
 #   list of sources
-Source0:      http://upx.sourceforge.net/download/unstable/upx-%{version}-src.tar.gz
+Source0:      http://upx.sourceforge.net/download/upx-%{version}-src.tar.bz2
 
 #   build information
 Prefix:       %{l_prefix}
@@ -57,8 +57,8 @@ AutoReqProv:  no
 %track
     prog upx = {
         version   = %{version}
-        url       = http://upx.sourceforge.net/download/unstable/
-        regex     = upx-(__VER__)-src\.tar\.gz
+        url       = http://upx.sourceforge.net/
+        regex     = upx-(__VER__)-src\.tar\.bz2
     }
 
 %prep
