@@ -24,7 +24,7 @@
 #   package information
 Name:         doodle
 Summary:      Filesystem Searching Tool
-URL:          http://gnunet.org/doodle/
+URL:          http://grothoff.org/christian/doodle/
 Vendor:       Christian Grothoff
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Searching
 License:      GPL
 Version:      0.6.7
-Release:      20080101
+Release:      20100110
 
 #   list of sources
-Source0:      http://gnunet.org/doodle/download/doodle-%{version}.tar.gz
+Source0:      http://grothoff.org/christian/doodle/download/doodle-%{version}.tar.gz
 Patch0:       doodle.patch
 
 #   build information
@@ -59,7 +59,7 @@ AutoReqProv:  no
 %track
     prog doodle = {
         version   = %{version}
-        url       = http://gnunet.org/doodle/download/
+        url       = http://grothoff.org/christian/doodle/
         regex     = doodle-(__VER__)\.tar\.gz
     }
 
