@@ -33,8 +33,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.99.56
-Release:      20090709
+Version:      0.99.60
+Release:      20100110
 
 #   package options
 %option       with_kerberos   no
@@ -60,8 +60,8 @@ AutoReqProv:  no
 %track
     prog nfs-ganesha = {
         version   = %{version}
-        url       = ftp://ftp.nfs-ganesha.org/pub/nfs-ganesha/
-        regex     = nfs-ganesha-(__VER__)\.tar\.gz
+        url       = http://sourceforge.net/projects/nfs-ganesha/files
+        regex     = nfs-ganesha-(__VER__)\.tar\.bz2
     }
 
 %prep
