@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 3.9.0rc2
+%define       V_dist 3.9.0-RC2
+
 #   package information
 Name:         dspam
 Summary:      Statistical Anti-Spam Filter
-URL:          http://dspam.nuclearelephant.com/
+URL:          http://dspam.sourceforge.net/
 Vendor:       Jonathan A. Zdziarski
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      3.8.0
-Release:      20080127
+Version:      %{V_opkg}
+Release:      20100110
 
 #   list of sources
-Source0:      http://dspam.nuclearelephant.com/sources/dspam-%{version}.tar.gz
+Source0:      http://switch.dl.sourceforge.net/dspam/dspam-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -61,12 +65,12 @@ AutoReqProv:  no
 %track
     prog dspam = {
         version   = %{version}
-        url       = http://dspam.nuclearelephant.com/sources/
+        url       = http://sourceforge.net/projects/dspam/files/
         regex     = dspam-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n dspam-%{V_dist}
     %{l_shtool} subst \
         -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
         -e 's;LIBS="-lm";LIBS="$LIBS -lm";' \
