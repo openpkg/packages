@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.3.12
-Release:      20090920
+Version:      2.3.14
+Release:      20100111
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
@@ -65,6 +65,7 @@ AutoReqProv:  no
 
 %build
     ( echo "ac_cv_path_HELP2MAN=true"
+      echo "ac_cv_header_getopt_h=no"
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
@@ -82,6 +83,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
