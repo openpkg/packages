@@ -41,31 +41,34 @@ if ($info->{"package-name"} eq "") {
 }
 
 #   commit changeset to Monotone repository
-print STDOUT "\033[31m++ committing changeset to OpenPKG VCS repository\033[0m\n";
-if ($info->{"vcs"} ne "mtn") {
-    print STDERR "openpkg-dev-release: ERROR: Ops, not Montone VCS?!\n";
-    exit(1);
-}
-if (! -f $info->{"spec-dir"} . "/" . $info->{"package-name"} . ".spec") {
-    print STDERR "openpkg-dev-release: ERROR: package specification not known\n";
-    exit(1);
-}
-print STDOUT "-- local:  " . $info->{"spec-dir"} . "\n";
-my $cmd = "cd " . $info->{"spec-dir"} . " && ";
-$info->{"commit-message"} =~ s/'/\\'/sg;
-$cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' .";
-print STDOUT "\$ $cmd\n";
-my $rc;
-for (my $i = 0; $i < 10; $i++) {
-    $rc = system($cmd);
-    last if ($rc == 0);
-    print STDERR "openpkg-dev-release: WARNING: failed to commit to VCS repository (retrying in 2 seconds)\n";
-    sleep(2);
-}
-if ($info->{"option-force"} eq "no") {
-    if ($rc != 0) {
-        print STDERR "openpkg-dev-release: ERROR: failed to commit to VCS repository\n";
+my $stat = `mtn stat . 2>/dev/null`;
+if ($stat !~ m/\s+no\s+changes/s) {
+    print STDOUT "\033[31m++ committing changeset to OpenPKG VCS repository\033[0m\n";
+    if ($info->{"vcs"} ne "mtn") {
+        print STDERR "openpkg-dev-release: ERROR: Ops, not Montone VCS?!\n";
         exit(1);
+    }
+    if (! -f $info->{"spec-dir"} . "/" . $info->{"package-name"} . ".spec") {
+        print STDERR "openpkg-dev-release: ERROR: package specification not known\n";
+        exit(1);
+    }
+    print STDOUT "-- local:  " . $info->{"spec-dir"} . "\n";
+    my $cmd = "cd " . $info->{"spec-dir"} . " && ";
+    $info->{"commit-message"} =~ s/'/\\'/sg;
+    $cmd .= "mtn commit -m '" . $info->{"commit-message"} . "' .";
+    print STDOUT "\$ $cmd\n";
+    my $rc;
+    for (my $i = 0; $i < 10; $i++) {
+        $rc = system($cmd);
+        last if ($rc == 0);
+        print STDERR "openpkg-dev-release: WARNING: failed to commit to VCS repository (retrying in 2 seconds)\n";
+        sleep(2);
+    }
+    if ($info->{"option-force"} eq "no") {
+        if ($rc != 0) {
+            print STDERR "openpkg-dev-release: ERROR: failed to commit to VCS repository\n";
+            exit(1);
+        }
     }
 }
 
