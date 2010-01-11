@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      8.47
-Release:      20080803
+Version:      8.53
+Release:      20100111
 
 #   list of sources
 Source0:      http://billposer.org/Software/Downloads/msort-%{version}.tar.gz

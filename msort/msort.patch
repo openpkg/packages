@@ -1,20 +1,20 @@
 Index: compdefs.h
---- compdefs.h.orig	2007-03-23 04:51:52 +0100
-+++ compdefs.h	2008-04-11 08:12:42 +0200
+--- compdefs.h.orig	2009-08-05 05:09:21 +0200
++++ compdefs.h	2010-01-11 08:16:49 +0100
 @@ -4,9 +4,6 @@
  #if defined HAVE_LOCALE_H && defined HAVE_SETLOCALE && defined HAVE_WCSXFRM
  #define LOCALE_SORT_ORDER
  #endif
--#if defined HAVE_LOCALE_H && defined HAVE_SETLOCALE && defined HAVE_LIBINTL_H
+-#if defined HAVE_LOCALE_H && defined HAVE_SETLOCALE && defined HAVE_GETTEXT
 -#define LOCALE_GETTEXT
 -#endif
  
  #if defined USEUNINUMOK && defined HAVE_UNINUM_NSDEFS_H && defined HAVE_UNINUM_UNINUM_H
  #define USE_UNINUM
 Index: configure
---- configure.orig	2008-04-10 08:25:46 +0200
-+++ configure	2008-04-11 08:12:42 +0200
-@@ -3051,7 +3051,7 @@
+--- configure.orig	2010-01-11 01:56:47 +0100
++++ configure	2010-01-11 08:16:49 +0100
+@@ -3077,7 +3077,7 @@
    echo $ECHO_N "(cached) $ECHO_C" >&6
  else
    ac_check_lib_save_LIBS=$LIBS
@@ -23,7 +23,7 @@ Index: configure
  cat >conftest.$ac_ext <<_ACEOF
  /* confdefs.h.  */
  _ACEOF
-@@ -3114,7 +3114,7 @@
+@@ -3139,7 +3139,7 @@
  #define HAVE_LIBTRE 1
  _ACEOF
  
@@ -33,8 +33,8 @@ Index: configure
  else
    { { echo "$as_me:$LINENO: error: libtre not found. see http://laurikari.net/tre/" >&5
 Index: conversions.c
---- conversions.c.orig	2008-03-15 02:09:53 +0100
-+++ conversions.c	2008-04-11 08:12:42 +0200
+--- conversions.c.orig	2009-08-05 05:09:21 +0200
++++ conversions.c	2010-01-11 08:16:49 +0100
 @@ -22,7 +22,7 @@
  #ifdef HAVE_STDINT_H
  #include <stdint.h>
@@ -45,8 +45,8 @@ Index: conversions.c
  #ifdef HAVE_UNINUM_UNICODE_H
  #include <uninum/unicode.h>
 Index: dstr.c
---- dstr.c.orig	2008-03-15 02:10:28 +0100
-+++ dstr.c	2008-04-11 08:12:42 +0200
+--- dstr.c.orig	2009-08-05 05:09:21 +0200
++++ dstr.c	2010-01-11 08:16:49 +0100
 @@ -22,7 +22,7 @@
  #ifdef HAVE_STDINT_H
  #include <stdint.h>
@@ -57,8 +57,8 @@ Index: dstr.c
  #include <uninum/unicode.h>
  #else
 Index: input.c
---- input.c.orig	2007-10-05 11:00:44 +0200
-+++ input.c	2008-04-11 08:12:42 +0200
+--- input.c.orig	2009-08-05 05:09:21 +0200
++++ input.c	2010-01-11 08:16:49 +0100
 @@ -25,7 +25,7 @@
  #ifdef HAVE_STDINT_H
  #include <stdint.h>
@@ -68,37 +68,9 @@ Index: input.c
  #ifdef LOCALE_GETTEXT
  #include <libintl.h>
  #define _(x) gettext(x)
-@@ -60,23 +60,23 @@
-   switch (c)
-     { 
-     case UTF8_NOTENOUGHBYTES:
--      fprintf(fp,gettext("Truncated UTF-8 sequence encountered at record %ld, byte %ld.\n"),
-+      fprintf(fp,_("Truncated UTF-8 sequence encountered at record %ld, byte %ld.\n"),
- 	      RecordNumber, ByteCnt);
-       exit(1);
-       break;
-     case UTF8_BADINCODE:
--      fprintf(fp,gettext("Invalid UTF-8 code encountered at record %ld, byte %ld.\n"),
-+      fprintf(fp,_("Invalid UTF-8 code encountered at record %ld, byte %ld.\n"),
- 	      RecordNumber, ByteCnt);
-       ExplicateBadUTF8(fp,rp);
-       exit(1);
-       break;
-     case UTF8_BADOUTCODE:
--      fprintf(fp,gettext("Encountered invalid Unicode at record %ld, byte %ld.\n"),
-+      fprintf(fp,_("Encountered invalid Unicode at record %ld, byte %ld.\n"),
- 	      RecordNumber, ByteCnt);
-       exit(1);
-       break;
-     case UTF8_IOERROR:
--      snprintf(msg,MSGSIZE-1,gettext("Error reading input at record %ld, byte %ld.\n"),
-+      snprintf(msg,MSGSIZE-1,_("Error reading input at record %ld, byte %ld.\n"),
- 	       RecordNumber,ByteCnt);
-       perror(msg);
-       exit(1);
 Index: misc.c
---- misc.c.orig	2008-04-10 05:15:59 +0200
-+++ misc.c	2008-04-11 08:21:42 +0200
+--- misc.c.orig	2009-08-05 05:09:21 +0200
++++ misc.c	2010-01-11 08:16:49 +0100
 @@ -17,6 +17,7 @@
   */
  
@@ -107,7 +79,7 @@ Index: misc.c
  #include "compdefs.h"
  #include <stdlib.h>
  #ifdef HAVE_STDINT_H
-@@ -34,7 +35,6 @@
+@@ -35,7 +36,6 @@
  #define _(x) (x)
  #endif
  #include <time.h>
@@ -115,7 +87,7 @@ Index: misc.c
  #include <errno.h>
  #ifndef USEUTF8PROC
  #include <unicode/umachine.h>
-@@ -43,16 +43,16 @@
+@@ -44,16 +44,16 @@
  #include <utf8proc.h>
  #include "unorm.h"
  #endif
@@ -137,10 +109,10 @@ Index: misc.c
  #include "dstr.h"
  #include "exitcode.h"
 Index: msort.c
---- msort.c.orig	2008-04-10 08:20:48 +0200
-+++ msort.c	2008-04-11 08:12:42 +0200
-@@ -50,7 +50,7 @@
- #include <sys/file.h>
+--- msort.c.orig	2010-01-11 01:53:32 +0100
++++ msort.c	2010-01-11 08:16:49 +0100
+@@ -51,7 +51,7 @@
+ /* #include <sys/file.h> */
  #include <sys/stat.h>
  #include <wctype.h>
 -#include <wchar.h>
@@ -148,18 +120,18 @@ Index: msort.c
  #include <time.h>
  #include <errno.h>
  #ifndef USEUTF8PROC
-@@ -68,7 +68,7 @@
+@@ -69,7 +69,7 @@
  #include <uninum/nsdefs.h>
  #include <uninum/uninum.h>
  #endif
--#include <tre/regex.h>
-+#include "tre/regex.h"
+-#include <tre/tre.h>
++#include "tre/tre.h"
  
  
  #ifdef HAVE_LONG_LONG
 Index: sorts.c
---- sorts.c.orig	2008-04-11 01:16:49 +0200
-+++ sorts.c	2008-04-11 08:12:42 +0200
+--- sorts.c.orig	2009-08-05 05:09:21 +0200
++++ sorts.c	2010-01-11 08:16:49 +0100
 @@ -25,9 +25,9 @@
  #endif
  #include <stdio.h>
@@ -173,8 +145,8 @@ Index: sorts.c
  #include <uninum/unicode.h>
  #else
 Index: strs.c
---- strs.c.orig	2008-04-11 01:17:12 +0200
-+++ strs.c	2008-04-11 08:12:42 +0200
+--- strs.c.orig	2009-08-05 05:09:21 +0200
++++ strs.c	2010-01-11 08:16:49 +0100
 @@ -25,7 +25,7 @@
  #include <stdio.h>
  #include <string.h>
@@ -184,3 +156,12 @@ Index: strs.c
  #ifdef HAVE_UNINUM_UNICODE_H
  #include <uninum/unicode.h>
  #else
+Index: unicode.h
+--- unicode.h.orig	2009-08-05 05:09:21 +0200
++++ unicode.h	2010-01-11 08:16:56 +0100
+@@ -1,4 +1,4 @@
+-#ifdef OLDUDEFS
++#if 1
+ typedef unsigned long	UTF32;
+ typedef unsigned short	UTF16;
+ typedef unsigned short	UCS2;
