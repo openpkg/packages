@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pwmd     1.7
-%define       V_libpwmd  5.0.2
+%define       V_pwmd     2.2
+%define       V_libpwmd  6.0.2
 
 #   package information
 Name:         pwmd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_pwmd}.%{V_libpwmd}
-Release:      20080217
+Release:      20100111
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
@@ -115,6 +115,7 @@ AutoReqProv:  no
           --with-gpg-error-prefix=%{l_prefix} \
           --with-pinentry \
           --with-pinentry-path=%{l_prefix}/bin/pinentry \
+          --disable-ssh \
           --disable-shared \
           --disable-nls
       %{l_make} %{l_mflags}

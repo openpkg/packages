@@ -1,26 +1,42 @@
-Index: libpwmd-5.0.2/pwmc.c
---- libpwmd-5.0.2/pwmc.c.orig	2008-01-11 02:35:53 +0100
-+++ libpwmd-5.0.2/pwmc.c	2008-01-13 09:47:32 +0100
-@@ -152,8 +152,10 @@
-     char *clientname = NULL;
-     char *inquire = NULL;
+Index: libpwmd-6.0.2/src/libpwmd.c
+--- libpwmd-6.0.2/src/libpwmd.c.orig	2009-05-09 22:28:18 +0200
++++ libpwmd-6.0.2/src/libpwmd.c	2010-01-11 14:28:17 +0100
+@@ -57,6 +57,8 @@
+ #include "ssh.h"
+ #endif
  
-+#ifdef USE_NLS
-     setlocale(LC_ALL, "");
-     bindtextdomain("libpwmd", LOCALEDIR);
-+#endif
++#define N_(x) x
++
+ static gpg_error_t send_pinentry_options(pwm_t *pwm);
+ static gpg_error_t _pwmd_process(pwm_t *pwm);
+ static gpg_error_t set_pinentry_retry(pwm_t *pwm);
+Index: libpwmd-6.0.2/src/pinentry.c
+--- libpwmd-6.0.2/src/pinentry.c.orig	2009-05-08 01:37:29 +0200
++++ libpwmd-6.0.2/src/pinentry.c	2010-01-11 14:27:46 +0100
+@@ -29,6 +29,8 @@
+ #include <crack.h>
+ #endif
  
-     while ((opt = getopt(argc, argv, "c:I:XT:N:D:hvP:p:s:Sd:")) != EOF) {
- 	switch (opt) {
-Index: pwmd-1.7/src/Makefile.am
---- pwmd-1.7/src/Makefile.am.orig	2008-01-02 01:25:17 +0100
-+++ pwmd-1.7/src/Makefile.am	2008-01-13 09:47:58 +0100
-@@ -1,7 +1,7 @@
- bin_PROGRAMS = pwmd
++#define N_(x) x
++
+ static pwm_t *gpwm;
+ static int gelapsed, gtimeout;
+ static gpg_error_t grc;
+Index: pwmd-2.2/src/Makefile.am
+--- pwmd-2.2/src/Makefile.am.orig	2009-05-19 04:17:11 +0200
++++ pwmd-2.2/src/Makefile.am	2010-01-11 14:23:18 +0100
+@@ -4,11 +4,12 @@
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
- 	       commands.h common.h cache.c cache.h gettext.h misc.c misc.h
--pwmd_LDFLAGS = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@
-+pwmd_LDADD = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@
- pwmd_CFLAGS = -DLOCALEDIR=\"${prefix}/share/locale\" @XML_CPPFLAGS@ @GLIB_CFLAGS@ \
- 	      @LIBGCRYPT_CFLAGS@ @LIBASSUAN_PTH_CFLAGS@ @GPG_ERROR_CFLAGS@
+ 	       commands.h common.h cache.c cache.h gettext.h misc.c misc.h \
+ 	       status.c status.h lock.h
+-pwmd_LDFLAGS = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
++pwmd_LDFLAGS =
++pwmd_LDADD = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
+ 	       @PTH_LDFLAGS@ @PTH_LIBS@
+ pwmd_CFLAGS = -DLOCALEDIR=\"${prefix}/share/locale\" @XML_CPPFLAGS@ \
+ 	      @GLIB_CFLAGS@ @LIBGCRYPT_CFLAGS@ @GPG_ERROR_CFLAGS@ @PTH_CFLAGS@
+-pwmd_LDADD = ${top_builddir}/assuan/src/libassuan-pth.a
++pwmd_LDADD += ${top_builddir}/assuan/src/libassuan-pth.a
  
+ if NEED_GETOPT_LONG
+ pwmd_SOURCES += getopt_long.c getopt_long.h
