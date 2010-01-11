@@ -1,6 +1,55 @@
+Index: GNUmakefile
+--- GNUmakefile.orig	2010-01-11 14:43:07 +0100
++++ GNUmakefile	2010-01-11 14:47:59 +0100
+@@ -270,11 +270,7 @@
+   MERGELIBS += $(X11LIB)
+ endif
+ 
+-ifeq ($(shell libpng-config --version),)
+   PNGLD = $(shell $(LIBOPT) $(LIBOPTR) $(PNGLIB) $(ZLIB))
+-else
+-  PNGLD = $(shell libpng-config --ldflags)
+-endif
+ 
+ ifeq ($(shell xml2-config --version),)
+   XML2LD=
+Index: converter/other/Makefile
+--- converter/other/Makefile.orig	2010-01-11 14:42:51 +0100
++++ converter/other/Makefile	2010-01-11 14:48:33 +0100
+@@ -26,7 +26,6 @@
+   endif
+ endif
+ 
+-ifeq ($(shell libpng-config --version),)
+   ifneq ($(PNGLIB),NONE)
+     HAVE_PNGLIB = Y
+     ifneq ($(PNGHDR_DIR)x,x)
+@@ -36,10 +35,6 @@
+       EXTERN_INCLUDES += -I$(ZHDR_DIR)
+     endif
+   endif
+-else
+-  HAVE_PNGLIB = Y
+-  EXTERN_INCLUDES += $(shell libpng-config --cflags)
+-endif
+ 
+ ifneq ($(JPEGLIB),NONE)
+   ifneq ($(JPEGHDR_DIR)x,x)
+@@ -153,11 +148,7 @@
+ 	$(LD) -o $@ $@.o tiff.o \
+ 	  $(LIBOPTS_TIFF) $(MATHLIB) $(LDFLAGS) $(LDLIBS) $(RPATH) $(LADD)
+ 
+-ifeq ($(shell libpng-config --version),)
+   PNGLIB_LIBOPTS = $(shell $(LIBOPT) $(LIBOPTR) $(PNGLIB) $(ZLIB))
+-else
+-  PNGLIB_LIBOPTS = $(shell libpng-config --ldflags)
+-endif
+ 
+ pngtopam: %: %.o pngx.o $(NETPBMLIB) $(LIBOPT)
+ 	$(LD) -o $@ $@.o pngx.o \
 Index: converter/other/jpeg2000/jpeg2ktopam.c
---- converter/other/jpeg2000/jpeg2ktopam.c.orig	2007-12-27 23:32:59 +0100
-+++ converter/other/jpeg2000/jpeg2ktopam.c	2009-09-28 17:42:28 +0200
+--- converter/other/jpeg2000/jpeg2ktopam.c.orig	2010-01-11 14:42:31 +0100
++++ converter/other/jpeg2000/jpeg2ktopam.c	2010-01-11 14:47:59 +0100
 @@ -10,7 +10,6 @@
  
  #define _BSD_SOURCE 1      /* Make sure strdup() is in string.h */
@@ -8,10 +57,10 @@ Index: converter/other/jpeg2000/jpeg2ktopam.c
 -#define _XOPEN_SOURCE 600
  #include <string.h>
  
- #include "pam.h"
+ #include "pm_c_util.h"
 Index: converter/other/jpeg2000/pamtojpeg2k.c
---- converter/other/jpeg2000/pamtojpeg2k.c.orig	2007-12-27 23:32:59 +0100
-+++ converter/other/jpeg2000/pamtojpeg2k.c	2009-09-28 17:42:41 +0200
+--- converter/other/jpeg2000/pamtojpeg2k.c.orig	2010-01-11 14:42:31 +0100
++++ converter/other/jpeg2000/pamtojpeg2k.c	2010-01-11 14:47:59 +0100
 @@ -10,7 +10,6 @@
  
  #define _BSD_SOURCE 1    /* Make sure strdup() is in string.h */
@@ -19,31 +68,24 @@ Index: converter/other/jpeg2000/pamtojpeg2k.c
 -#define _XOPEN_SOURCE 600
  #include <string.h>
  
- #include "pam.h"
-Index: lib/libpm.c
---- lib/libpm.c.orig	2006-08-19 05:12:28 +0200
-+++ lib/libpm.c	2009-09-28 17:41:00 +0200
-@@ -669,7 +669,7 @@
- pm_openr(const char * const name) {
-     FILE* f;
- 
--    if (strcmp(name, "-") == 0)
-+    if (name == NULL || strcmp(name, "-") == 0)
-         f = stdin;
-     else {
- #ifndef VMS
-@@ -691,7 +691,7 @@
- pm_openw(const char * const name) {
-     FILE* f;
- 
--    if (strcmp(name, "-") == 0)
-+    if (name == NULL || strcmp(name, "-") == 0)
-         f = stdout;
-     else {
- #ifndef VMS
+ #include "pm_c_util.h"
+Index: lib/libsystem.c
+--- lib/libsystem.c.orig	2010-01-11 14:42:10 +0100
++++ lib/libsystem.c	2010-01-11 14:47:59 +0100
+@@ -246,8 +246,10 @@
+             return "SIGWINCH";
+         case SIGIO:
+             return "SIGIO";
++#ifdef SIGPWR
+         case SIGPWR:
+             return "SIGPWR";
++#endif
+         case SIGSYS:
+             return "SIGSYS";
+         default:
 Index: lib/pm_gamma.h
---- lib/pm_gamma.h.orig	2006-08-19 05:12:28 +0200
-+++ lib/pm_gamma.h	2009-09-28 17:41:00 +0200
+--- lib/pm_gamma.h.orig	2010-01-11 14:42:10 +0100
++++ lib/pm_gamma.h	2010-01-11 14:47:59 +0100
 @@ -12,7 +12,7 @@
  } /* to fake out automatic code indenters */
  #endif
@@ -62,66 +104,3 @@ Index: lib/pm_gamma.h
  pm_ungamma709(float const brightness) {
  
      /* These are the same parameters as in pm_gamma, above */
-Index: GNUmakefile
---- GNUmakefile.orig	2008-09-27 03:37:09 +0200
-+++ GNUmakefile	2009-12-12 12:46:13 +0100
-@@ -263,11 +263,7 @@
-   MERGELIBS += $(X11LIB)
- endif
- 
--ifeq ($(shell libpng-config --version),)
-   PNGLD = $(shell $(LIBOPT) $(LIBOPTR) $(PNGLIB) $(ZLIB))
--else
--  PNGLD = $(shell libpng-config --ldflags)
--endif
- 
- ifeq ($(shell xml2-config --version),)
-   XML2LD=
-Index: converter/other/Makefile
---- converter/other/Makefile.orig	2009-09-18 21:04:37 +0200
-+++ converter/other/Makefile	2009-12-12 12:54:11 +0100
-@@ -27,7 +27,6 @@
-   endif
- endif
- 
--ifeq ($(shell libpng-config --version),)
-   ifneq ($(PNGLIB),NONE)
-     HAVE_PNGLIB = Y
-     ifneq ($(PNGHDR_DIR)x,x)
-@@ -37,10 +36,6 @@
-       INCLUDES += -I$(ZHDR_DIR)
-     endif
-   endif
--else
--  HAVE_PNGLIB = Y
--  INCLUDES += $(shell libpng-config --cflags)
--endif
- 
- ifneq ($(JPEGLIB),NONE)
-   ifneq ($(JPEGHDR_DIR)x,x)
-@@ -148,11 +143,7 @@
- 	$(LD) -o $@ $@.o tiff.o \
- 	  $(LIBOPTS_TIFF) $(MATHLIB) $(LDFLAGS) $(LDLIBS) $(RPATH) $(LADD)
- 
--ifeq ($(shell libpng-config --version),)
-   PNGLIB_LIBOPTS = $(shell $(LIBOPT) $(LIBOPTR) $(PNGLIB) $(ZLIB))
--else
--  PNGLIB_LIBOPTS = $(shell libpng-config --ldflags)
--endif
- 
- pngtopnm: %: %.o $(NETPBMLIB) $(LIBOPT)
- 	$(LD) -o $@ $@.o \
-Index: lib/libsystem.c
---- lib/libsystem.c.orig	2009-12-29 21:46:34 +0100
-+++ lib/libsystem.c	2009-12-30 09:41:53 +0100
-@@ -216,8 +216,10 @@
-             return "SIGWINCH";
-         case SIGIO:
-             return "SIGIO";
-+#ifdef SIGPWR
-         case SIGPWR:
-             return "SIGPWR";
-+#endif
-         case SIGSYS:
-             return "SIGSYS";
-         default:

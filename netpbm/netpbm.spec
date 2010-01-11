@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT-style
-Version:      10.35.72
-Release:      20091230
+Version:      10.49.20100111
+Release:      20100111
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/sourceforge/netpbm/netpbm-%{version}.tgz
+Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{version}.tar.gz
 Patch0:       netpbm.patch
 
 #   build information
@@ -62,11 +62,11 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q
+    %setup -q -n netpbm
     %patch -p0
 
 %build
-    ( cat Makefile.config.in
+    ( cat config.mk.in
       echo ""
       echo "DEFAULT_TARGET = nonmerge"
       echo "NETPBMLIBTYPE=unixstatic"
@@ -89,7 +89,7 @@ AutoReqProv:  no
       case "%{l_platform -t}" in
           *-sunos* ) echo "NETWORKLD = -lsocket -lnsl" ;;
       esac
-    ) >Makefile.config
+    ) >config.mk
     %{l_make} %{l_mflags} -f GNUmakefile
 
 %install
@@ -111,12 +111,11 @@ AutoReqProv:  no
         $RPM_BUILD_ROOT%{l_prefix}/bin/ppmrainbow \
         $RPM_BUILD_ROOT%{l_prefix}/bin/ppmshadow
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/config_template
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/doc.url
     rm -f $RPM_BUILD_ROOT%{l_prefix}/pkginfo
     rm -f $RPM_BUILD_ROOT%{l_prefix}/README
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/web
-    mv $RPM_BUILD_ROOT%{l_prefix}/include/*.h \
-       $RPM_BUILD_ROOT%{l_prefix}/include/netpbm/
     mv $RPM_BUILD_ROOT%{l_prefix}/misc/* \
        $RPM_BUILD_ROOT%{l_prefix}/share/netpbm/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/misc
