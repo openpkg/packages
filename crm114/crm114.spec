@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 20091209
-%define       V_opkg 20091209
+%define       V_dist 20100106
+%define       V_opkg 20100106
 %define       V_name BlameMichelson
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100105
+Release:      20100111
 
 #   list of sources
 Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.src.tar.gz
@@ -67,7 +67,7 @@ AutoReqProv:  no
     prog crm114 = {
         version   = %{V_dist}-%{V_name}
         url       = http://crm114.sourceforge.net/tarballs/
-        regex     = crm114-(__VER__([-\.][^.]+)?)\.src\.tar\.gz
+        regex     = crm114-(\d{8}([-\.][^.]+)?)\.src\.tar\.gz
     }
 
 %prep
