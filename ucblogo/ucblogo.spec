@@ -23,7 +23,7 @@
 
 #   package information
 Name:         ucblogo
-Summary:      Berkeley Logo interpreter
+Summary:      Berkeley Logo Interpreter
 URL:          http://www.cs.berkeley.edu/~bh/
 Vendor:       Brian Harvey
 Packager:     OpenPKG Foundation e.V.
@@ -31,22 +31,23 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      5.5
-Release:      20080101
+Version:      6.0
+Release:      20100111
 
 #   list of sources
 Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.gz
+Patch0:       ucblogo.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, emacs, x11, make
-PreReq:       OpenPKG, openpkg >= 20040130, emacs, x11
+BuildPreReq:  OpenPKG, openpkg >= 20040130, make
+PreReq:       OpenPKG, openpkg >= 20040130
 AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Berkely Logo (ucblogo) is an interpreter for the Logo programming
+    Berkeley Logo (ucblogo) is an interpreter for the Logo programming
     language. Logo is a computer programming language designed for use
     by learners, including children. This dialect of Logo features
     random-access arrays, variable number of inputs to user-defined
@@ -63,43 +64,28 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %{l_shtool} subst \
-        -e 's;/logolib;/ucblogo;' \
-        -e 's;/helpfiles;/share/ucblogo;' \
-        -e 's;@MAKE@;%{l_make};' \
-        -e 's;^\(.*cd \(emacs\|docs\).*\);#\1;' \
-        -e 's; make-docs$;;' \
-        makefile.in
+    %patch -p0
+    find . -type d -name CVS -print | xargs rm -rf
 
 %build
-    #   configure the package
+    rm -f config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags}" \
     MAKE="%{l_make}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-x
-
-    %{l_shtool} subst -e "s;^LIBLOC.*=.*$;LIBLOC=%{l_prefix}/lib/;" makefile
-    %{l_shtool} subst \
-        -e "/texi2html/s;-expand tex;;" \
-        -e "/texi2html/s;-split chapter;-split_chapter;" \
-        docs/makefile
-    mkdir -p docs/html
-    %{l_make} %{l_mflags} logo
+        --without-x
+    %{l_make} %{l_mflags} \
+        BINDIR="%{l_prefix}/bin" \
+        LIBLOC="%{l_prefix}/lib/ucblogo"
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
-    %{l_shtool} subst -e "s;^prefix.*=.*$;prefix=$RPM_BUILD_ROOT%{l_prefix};" makefile
-    %{l_shtool} subst -e "s;^LIBLOC.*=.*$;LIBLOC=$RPM_BUILD_ROOT%{l_prefix}/lib;" makefile
-    %{l_make} install
-
-    #   FIXME these files are a challenge for "rpmtool files"
-    rm $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/file\?
-    rm $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/\?rest
-
-    #   determine installation file list
+    %{l_make} %{l_mflags} install \
+        BINDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
+        LIBLOC="$RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/file\?
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo/\?rest
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
