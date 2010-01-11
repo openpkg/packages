@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.2
-Release:      20090327
+Version:      1.3
+Release:      20100111
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ustl/ustl-%{version}.tar.bz2
-Source1:      http://switch.dl.sourceforge.net/ustl/ustl-docs-%{version}.tar.bz2
 Patch0:       ustl.patch
 
 #   build information
@@ -61,7 +60,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %setup -q -T -D -b 1
     %patch -p0
 
 %build
@@ -69,12 +67,18 @@ AutoReqProv:  no
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    ./configure \
-        --prefix=%{l_prefix}
-    %{l_make} %{l_mflags -O}
+    %{l_bash} ./configure \
+        --prefix=%{l_prefix} \
+        --with-static \
+        --without-shared
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/include/ustl \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
