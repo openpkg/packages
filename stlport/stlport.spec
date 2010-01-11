@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      STLport
-Version:      5.0.2
-Release:      20080101
+Version:      5.2.1
+Release:      20100111
 
 #   package options
 %option       with_debug  yes
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/stlport/STLport-%{version}.tar.gz
+Patch0:       stlport.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -66,13 +67,12 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n STLport
+    %setup -q -n STLport-%{version}
+    %patch -p0
     %{l_shtool} subst \
         -e 's;\(define _STLP_NATIVE_INCLUDE_PATH\).*;\1 %{l_prefix}/include/g++;' \
         stlport/config/stl_gcc.h
-    %{l_shtool} subst \
-        -e 's;^\(# if defined (__QNXNTO__) || ( defined(__GNUC__)\) && defined(__APPLE__);\1;' \
-        src/num_put_float.cpp
+    rm -f stlport/wchar.h
 
 %build
     buildtargets="release-static"
