@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_hicolor_icon_theme     0.11
+%define       V_hicolor_icon_theme     0.12
 %define       V_icon_naming_utils      0.8.90
 %define       V_gnome_icon_theme_major 2.19
 %define       V_gnome_icon_theme_minor 91
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      0
-Release:      20090926
+Release:      20100113
 
 #   list of sources
 Source0:      http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-%{V_hicolor_icon_theme}.tar.gz
@@ -52,7 +52,7 @@ Source4:      http://www.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-ic
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, perl-xml, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, perl-xml, pkgconfig, imagemagick
 PreReq:       OpenPKG, openpkg >= 20060823
 AutoReq:      no
 AutoReqProv:  no
