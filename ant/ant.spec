@@ -38,7 +38,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      Apache Software License
-Version:      %{V_ant}
+Version:      %{V_opkg}
 Release:      20100113
 
 #   package options
