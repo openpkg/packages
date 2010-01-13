@@ -1,21 +1,22 @@
 Index: configure
---- configure.orig	2009-04-03 14:28:28 +0200
-+++ configure	2009-04-04 09:25:40 +0200
-@@ -4944,10 +4944,7 @@
- if $ac_preproc_ok; then
-   :
+--- configure.orig	2010-01-12 12:31:55 +0100
++++ configure	2010-01-12 20:10:34 +0100
+@@ -5197,10 +5197,7 @@
+ if $ac_preproc_ok; then :
+ 
  else
 -  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
 -$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
 -as_fn_error "C preprocessor \"$CPP\" fails sanity check
 -See \`config.log' for more details." "$LINENO" 5; }
-+  :
++    :
  fi
  
  ac_ext=c
+Index: contrib/doxygen/Doxyfile
 Index: gl/error.c
---- gl/error.c.orig	2009-04-03 14:13:43 +0200
-+++ gl/error.c	2009-04-04 09:25:40 +0200
+--- gl/error.c.orig	2010-01-12 12:28:51 +0100
++++ gl/error.c	2010-01-12 20:10:08 +0100
 @@ -28,7 +28,7 @@
  #include <stdlib.h>
  #include <string.h>
@@ -26,9 +27,9 @@ Index: gl/error.c
  # define _(msgid) gettext (msgid)
  #endif
 Index: gl/gettext.h
---- gl/gettext.h.orig	2009-04-03 14:13:43 +0200
-+++ gl/gettext.h	2009-04-04 09:25:40 +0200
-@@ -19,7 +19,7 @@
+--- gl/gettext.h.orig	2010-01-12 12:28:51 +0100
++++ gl/gettext.h	2010-01-12 20:10:08 +0100
+@@ -20,7 +20,7 @@
  #define _LIBGETTEXT_H 1
  
  /* NLS can be disabled through the configure --disable-nls option.  */
@@ -38,9 +39,9 @@ Index: gl/gettext.h
  /* Get declarations of GNU message catalog functions.  */
  # include <libintl.h>
 Index: lib/gl/gettext.h
---- lib/gl/gettext.h.orig	2009-04-03 14:13:43 +0200
-+++ lib/gl/gettext.h	2009-04-04 09:54:12 +0200
-@@ -19,7 +19,7 @@
+--- lib/gl/gettext.h.orig	2010-01-12 12:28:51 +0100
++++ lib/gl/gettext.h	2010-01-12 20:10:08 +0100
+@@ -20,7 +20,7 @@
  #define _LIBGETTEXT_H 1
  
  /* NLS can be disabled through the configure --disable-nls option.  */
@@ -50,8 +51,8 @@ Index: lib/gl/gettext.h
  /* Get declarations of GNU message catalog functions.  */
  # include <libintl.h>
 Index: lib/gl/stdint.in.h
---- lib/gl/stdint.in.h.orig	2009-04-03 14:13:43 +0200
-+++ lib/gl/stdint.in.h	2009-04-04 10:28:44 +0200
+--- lib/gl/stdint.in.h.orig	2010-01-12 12:28:51 +0100
++++ lib/gl/stdint.in.h	2010-01-12 20:10:08 +0100
 @@ -82,7 +82,7 @@
  # include <sys/inttypes.h>
  #endif
@@ -71,8 +72,8 @@ Index: lib/gl/stdint.in.h
  
  /* wchar_t limits */
 Index: lib/stringprep.c
---- lib/stringprep.c.orig	2009-04-03 14:13:43 +0200
-+++ lib/stringprep.c	2009-04-04 10:00:25 +0200
+--- lib/stringprep.c.orig	2010-01-12 12:28:51 +0100
++++ lib/stringprep.c	2010-01-12 20:10:08 +0100
 @@ -25,6 +25,14 @@
  
  #include <stdlib.h>
