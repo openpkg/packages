@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.5.23
-Release:      20100110
+Version:      0.6.0
+Release:      20100114
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
@@ -103,10 +103,6 @@ AutoReqProv:  no
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor/libextractor_*.a
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor.so*
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_common.so*
-    mv     $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.a \
-           $RPM_BUILD_ROOT%{l_prefix}/lib/libextractor_ltdl.a
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl.*
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/include/ltdl.h
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
