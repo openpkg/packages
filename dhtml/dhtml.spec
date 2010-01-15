@@ -61,7 +61,7 @@
 %define       V_mochikit                 1.4.2
 %define       V_ffjs                     1.11
 %define       V_dwt                      0.2
-%define       V_jquery                   1.3.2
+%define       V_jquery                   1.4
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
@@ -80,7 +80,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100110
+Release:      20100115
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -122,7 +122,7 @@ Source35:     http://download.dojotoolkit.org/release-%{V_dojo}/dojo-release-%{V
 Source36:     http://mochikit.com/dist/MochiKit-%{V_mochikit}.zip
 Source37:     http://fforw.de/static/files/ffjs-r%{V_ffjs}.zip
 Source38:     http://switch.dl.sourceforge.net/dwt/dwt-%{V_dwt}.tar.gz
-Source39:     http://jqueryjs.googlecode.com/files/jquery-%{V_jquery}.min.js
+Source39:     http://code.jquery.com/jquery-%{V_jquery}.min.js
 Source40:     http://interface.eyecon.ro/interface/interface_%{V_jquery_interface}.zip
 Source41:     http://download.openpkg.org/components/versioned/dhtml/excanvas-%{V_excanvas}.js
 Source42:     http://switch.dl.sourceforge.net/oat/oat-%{V_oat}.tar.gz
