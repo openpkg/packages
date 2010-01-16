@@ -1,13 +1,16 @@
-Index: makefile.cfg
-diff -Nau makefile.cfg.orig makefile.cfg
---- makefile.cfg.orig	1998-03-21 20:08:57 +0100
-+++ makefile.cfg	2004-10-28 12:08:25 +0200
-@@ -209,6 +209,8 @@
- 	$(INSTALL_DATA) jconfig.h $(includedir)/jconfig.h
- 	$(INSTALL_DATA) $(srcdir)/jpeglib.h $(includedir)/jpeglib.h
- 	$(INSTALL_DATA) $(srcdir)/jmorecfg.h $(includedir)/jmorecfg.h
-+	$(INSTALL_DATA) $(srcdir)/jpegint.h $(includedir)/jpegint.h
-+	$(INSTALL_DATA) $(srcdir)/jinclude.h $(includedir)/jinclude.h
- 	$(INSTALL_DATA) $(srcdir)/jerror.h $(includedir)/jerror.h
+Index: Makefile.in
+--- Makefile.in.orig	2009-12-28 14:56:01 +0100
++++ Makefile.in	2010-01-16 09:54:27 +0100
+@@ -300,10 +300,10 @@
+ SYSDEPSOURCES = jmemansi.c jmemname.c jmemnobs.c jmemdos.c jmemmac.c
  
- clean:
+ # Headers which are installed to support the library
+-INSTINCLUDES = jerror.h jmorecfg.h jpeglib.h
++INSTINCLUDES = jerror.h jmorecfg.h jpeglib.h jpegint.h jinclude.h
+ 
+ # Headers which are not installed
+-OTHERINCLUDES = cderror.h cdjpeg.h jdct.h jinclude.h jmemsys.h jpegint.h \
++OTHERINCLUDES = cderror.h cdjpeg.h jdct.h jmemsys.h  \
+         jversion.h transupp.h
+ 
+ 

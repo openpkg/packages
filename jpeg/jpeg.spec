@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      6b
-Release:      20080101
+Version:      8
+Release:      20100116
 
 #   list of sources
-Source0:      ftp://ftp.uu.net/graphics/jpeg/jpegsrc.v%{version}.tar.gz
+Source0:      http://www.ijg.org/files/jpegsrc.v%{version}.tar.gz
 Patch0:       jpeg.patch
 
 #   build information
@@ -54,7 +54,7 @@ AutoReqProv:  no
 %track
     prog jpegsrc = {
         version   = v%{version}
-        url       = ftp://ftp.uu.net/graphics/jpeg/
+        url       = http://www.ijg.org/files/
         regex     = jpegsrc.(__VER__)\.tar\.gz
     }
 
@@ -68,18 +68,14 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-shared \
         --enable-maxmem=7
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib \
-        $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_make} %{l_mflags} install install-lib \
-        prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
