@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Mail
 License:      BSD
 Version:      1.2.1
-Release:      20091224
+Release:      20100116
 
 #   package options
 %option       with_fsl  yes
@@ -70,7 +70,7 @@ AutoReqProv:  no
     prog opendkim = {
         version   = %{version}
         url       = http://sourceforge.net/projects/opendkim/files/
-        regex     = opendkim-(__VER__)\.tar\.gz
+        regex     = opendkim-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
