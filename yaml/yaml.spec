@@ -49,7 +49,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20091127
+Release:      20100117
 
 #   package options
 %option       with_perl   no
@@ -144,6 +144,7 @@ AutoReqProv:  no
         regex     = YAML-LibYAML-(__VER__)\.tar\.gz
     }
     prog yaml:YAML-Active = {
+        comment   = "rse: 1.08 requires Class::Accessor::Complex and this too many others"
         version   = %{V_perl_yaml_active}
         url       = http://www.cpan.org/modules/by-module/YAML/
         regex     = YAML-Active-(__VER__)\.tar\.gz
