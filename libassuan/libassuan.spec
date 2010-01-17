@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_assuan1  1.0.5
 %define       V_assuan2  2.0.0
+%define       V_assuan1  1.0.5
 
 #   package information
 Name:         libassuan
@@ -103,25 +103,26 @@ AutoReqProv:  no
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    ( cd libassuan-%{V_assuan2}
+    ( cd libassuan-%{V_assuan1}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv  $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan-config \
-          $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan2-config
+          $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan1-config
       %{l_shtool} subst \
-          -e 's;-lassuan;-lassuan2;g' \
-          $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan2-config
+          -e 's;-lassuan;-lassuan1;g' \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan1-config
       mv  $RPM_BUILD_ROOT%{l_prefix}/include/assuan.h \
-          $RPM_BUILD_ROOT%{l_prefix}/include/assuan2.h
+          $RPM_BUILD_ROOT%{l_prefix}/include/assuan1.h
       mv  $RPM_BUILD_ROOT%{l_prefix}/info/assuan.info \
-          $RPM_BUILD_ROOT%{l_prefix}/info/assuan2.info
+          $RPM_BUILD_ROOT%{l_prefix}/info/assuan1.info
       mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan.a \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan2.a
-      mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan.la \
-          $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan2.la
+          $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan1.a
+      mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan-pth.a \
+          $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan1-pth.a
+      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libassuan.la
       mv  $RPM_BUILD_ROOT%{l_prefix}/share/aclocal/libassuan.m4 \
-          $RPM_BUILD_ROOT%{l_prefix}/share/aclocal/libassuan2.m4
+          $RPM_BUILD_ROOT%{l_prefix}/share/aclocal/libassuan1.m4
     ) || exit $?
-    ( cd libassuan-%{V_assuan1}
+    ( cd libassuan-%{V_assuan2}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
