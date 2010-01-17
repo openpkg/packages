@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Libraries
 License:      GPL/LGPL
 Version:      %{V_assuan2}
-Release:      20100108
+Release:      20100117
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libassuan/libassuan-%{V_assuan1}.tar.bz2
