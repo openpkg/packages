@@ -107,6 +107,9 @@ AutoReqProv:  no
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv  $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan-config \
           $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan2-config
+      %{l_shtool} subst \
+          -e 's;-lassuan;-lassuan2;g' \
+          $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan2-config
       mv  $RPM_BUILD_ROOT%{l_prefix}/include/assuan.h \
           $RPM_BUILD_ROOT%{l_prefix}/include/assuan2.h
       mv  $RPM_BUILD_ROOT%{l_prefix}/info/assuan.info \
