@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.0.14
-Release:      20100108
+Release:      20100117
 
 #   package options
 %option       with_curl  yes
@@ -84,6 +84,12 @@ AutoReqProv:  no
     %{l_shtool} subst \
         -e 's;PRINTABLE_OS_NAME;"%{l_openpkg_release}";g' \
         g10/armor.c
+    %{l_shtool} subst \
+        -e 's;libassuan-config;libassuan1-config;g' \
+        configure
+    %{l_shtool} subst \
+        -e 's;<assuan\.h>;<assuan1.h>;g' \
+        */*.[ch]
 
 %build
     #   configure program
