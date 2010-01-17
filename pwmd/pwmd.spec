@@ -86,9 +86,6 @@ AutoReqProv:  no
       aclocal
       automake
       autoconf
-      %{l_shtool} subst \
-          -e 's;bin/libassuan-config;bin/libassuan2-config;g' \
-          configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
