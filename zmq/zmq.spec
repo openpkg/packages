@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.0b1
-%define       V_dist 2.0-beta1
+%define       V_opkg 2.0b2
+%define       V_dist 2.0-beta2
 
 #   package information
 Name:         zmq
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20100110
+Release:      20100117
 
 #   list of sources
 Source0:      http://zeromq.wdfiles.com/local--files/area:download/zeromq-%{V_dist}.tar.gz
-Patch0:       zmq.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -63,7 +62,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n zeromq-%{V_dist}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
