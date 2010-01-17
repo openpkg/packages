@@ -31,18 +31,19 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.2.0
-Release:      20090619
+Version:      1.3.0
+Release:      20100117
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.gz
-Patch0:       gpgme.patch
 
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gnupg, gpg-error, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gnupg, gpg-error
+BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
+PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  gnupg, gpg-error, libassuan
+PreReq:       gnupg, gpg-error, libassuan
 AutoReq:      no
 AutoReqProv:  no
 
@@ -62,7 +63,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -78,6 +78,7 @@ AutoReqProv:  no
         --with-gpg-error-prefix=%{l_prefix} \
         --without-pth \
         --with-gpg=%{l_prefix}/bin/gpg \
+        --with-libassuan-prefix=%{l_prefix} \
         --disable-shared
     %{l_shtool} subst \
         -e 's;tests = tests;tests =;' \
