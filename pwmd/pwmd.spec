@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pwmd     2.2
+%define       V_pwmd     2.3
 %define       V_libpwmd  6.0.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_pwmd}.%{V_libpwmd}
-Release:      20100111
+Release:      20100117
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
@@ -86,6 +86,9 @@ AutoReqProv:  no
       aclocal
       automake
       autoconf
+      %{l_shtool} subst \
+          -e 's;bin/libassuan-config;bin/libassuan2-config;g' \
+          configure
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       CPPFLAGS="%{l_cppflags}" \
