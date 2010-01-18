@@ -70,9 +70,9 @@
 
 ===================================================================
 Index: cmd_diff_log.cc
---- cmd_diff_log.cc	aac2aabe76bf2ba7b53a07325861479f56f8ff9d
-+++ cmd_diff_log.cc	3cc3c603379b203917ace5c1f6f5fa7b76b4e458
-@@ -101,6 +101,27 @@ print_indented_set(ostream & os,
+--- cmd_diff_log.cc	fa9767c8d7388519dbccf9896ebf03749acf005a
++++ cmd_diff_log.cc	2390ea33202fd23561f954c2f57a16d0d0c9aec5
+@@ -99,6 +99,27 @@ print_indented_set(ostream & os,
                     set<file_path> const & s,
                     size_t max_cols)
  {
@@ -100,7 +100,7 @@ Index: cmd_diff_log.cc
    size_t cols = 8;
    os << "       ";
    for (set<file_path>::const_iterator i = s.begin();
-@@ -118,6 +139,7 @@ print_indented_set(ostream & os,
+@@ -116,6 +137,7 @@ print_indented_set(ostream & os,
        cols += str.size() + 1;
      }
    os << '\n';
@@ -108,7 +108,7 @@ Index: cmd_diff_log.cc
  }
  
  void
-@@ -136,7 +158,11 @@ changes_summary::print(ostream & os, siz
+@@ -134,7 +156,11 @@ changes_summary::print(ostream & os, siz
        for (map<file_path, file_path>::const_iterator
             i = cs.nodes_renamed.begin();
             i != cs.nodes_renamed.end(); i++)
@@ -120,7 +120,7 @@ Index: cmd_diff_log.cc
             << " to " << i->second << '\n';
      }
  
-@@ -231,7 +257,12 @@ static void
+@@ -229,7 +255,12 @@ static void
  }
  
  static void
@@ -133,7 +133,7 @@ Index: cmd_diff_log.cc
             database & db,
             cset const & cs,
             set<file_path> const & paths,
-@@ -242,8 +273,13 @@ dump_diffs(lua_hooks & lua,
+@@ -240,8 +271,13 @@ dump_diffs(lua_hooks & lua,
             bool show_encloser,
             bool limit_paths)
  {
@@ -147,7 +147,7 @@ Index: cmd_diff_log.cc
  
    for (map<file_path, file_id>::const_iterator
           i = cs.files_added.begin();
-@@ -252,6 +288,9 @@ dump_diffs(lua_hooks & lua,
+@@ -250,6 +286,9 @@ dump_diffs(lua_hooks & lua,
        if (limit_paths && paths.find(i->first) == paths.end())
          continue;
  
@@ -157,7 +157,7 @@ Index: cmd_diff_log.cc
        output << patch_sep << '\n';
        data unpacked;
        vector<string> lines;
-@@ -298,6 +337,9 @@ dump_diffs(lua_hooks & lua,
+@@ -296,6 +335,9 @@ dump_diffs(lua_hooks & lua,
        file_data f_old;
        data data_old, data_new;
  
@@ -167,7 +167,7 @@ Index: cmd_diff_log.cc
        output << patch_sep << '\n';
  
        if (old_is_archived)
-@@ -344,7 +386,12 @@ static void
+@@ -342,7 +384,12 @@ static void
  }
  
  static void
@@ -180,7 +180,7 @@ Index: cmd_diff_log.cc
             database & db,
             cset const & cs,
             std::ostream & output,
-@@ -354,8 +401,13 @@ dump_diffs(lua_hooks & lua,
+@@ -352,8 +399,13 @@ dump_diffs(lua_hooks & lua,
             bool show_encloser)
  {
    set<file_path> dummy;
@@ -194,7 +194,7 @@ Index: cmd_diff_log.cc
  }
  
  // common functionality for diff and automate content_diff to determine
-@@ -571,9 +623,15 @@ CMD(diff, "diff", "di", CMD_REF(informat
+@@ -569,9 +621,15 @@ CMD(diff, "diff", "di", CMD_REF(informat
      }
    else
      {
@@ -210,7 +210,7 @@ Index: cmd_diff_log.cc
      }
  }
  
-@@ -608,8 +666,13 @@ CMD_AUTOMATE(content_diff, N_("[FILE [..
+@@ -606,8 +664,13 @@ CMD_AUTOMATE(content_diff, N_("[FILE [..
        dump_header(dummy_header, included, output, false);
      }
  
@@ -224,44 +224,50 @@ Index: cmd_diff_log.cc
  }
  
  
-@@ -1087,7 +1150,11 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1049,7 +1112,11 @@ CMD(log, "log", "", CMD_REF(informative)
            else
              {
                out << string(65, '-') << '\n';
 +#if defined(RSE) /* cosmetics-diff-and-log */
-+              out << "Revision:  " << rid << '\n';
++              out << _("Revision:  ") << rid << '\n';
 +#else
-               out << "Revision: " << rid << '\n';
+               out << _("Revision: ") << rid << '\n';
 +#endif
  
                changes_summary csum;
  
-@@ -1104,10 +1171,17 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1064,12 +1131,23 @@ CMD(log, "log", "", CMD_REF(informative)
+ 
+               for (set<revision_id>::const_iterator anc = ancestors.begin();
                     anc != ancestors.end(); ++anc)
-                 out << "Ancestor: " << *anc << '\n';
++#if defined(RSE) /* cosmetics-diff-and-log */
++                out << _("Ancestor:  ") << *anc << '\n';
++#else
+                 out << _("Ancestor: ") << *anc << '\n';
++#endif
  
 +#if defined(RSE) /* cosmetics-diff-and-log */
-+              log_certs(certs, out, author_name,   "Author:    ", false);
-+              log_date_certs(certs, out, date_fmt, "Date:      ", false);
-+              log_certs(certs, out, branch_name,   "Branch:    ", false);
-+              log_certs(certs, out, tag_name,      "Tag:       ", false);
++              log_certs(certs, out, author_name,   _("Author:    "), false);
++              log_date_certs(certs, out, date_fmt, _("Date:      "), false);
++              log_certs(certs, out, branch_name,   _("Branch:    "), false);
++              log_certs(certs, out, tag_name,      _("Tag:       "), false);
 +#else
-               log_certs(certs, out, author_name, "Author: ", false);
-               log_date_certs(certs, out, date_fmt, "Date: ", false);
-               log_certs(certs, out, branch_name, "Branch: ", false);
-               log_certs(certs, out, tag_name,    "Tag: ",    false);
+               log_certs(certs, out, author_name,   _("Author: "), false);
+               log_date_certs(certs, out, date_fmt, _("Date: "), false);
+               log_certs(certs, out, branch_name,   _("Branch: "), false);
+               log_certs(certs, out, tag_name,      _("Tag: "),    false);
 +#endif
  
                if (!app.opts.no_files && !csum.cs.empty())
                  {
-@@ -1117,16 +1191,26 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1079,16 +1157,26 @@ CMD(log, "log", "", CMD_REF(informative)
                  }
  
-               log_certs(certs, out, changelog_name, "ChangeLog: ", true);
+               log_certs(certs, out, changelog_name, _("ChangeLog: "), true);
 +#if defined(RSE) /* cosmetics-diff-and-log */
-+              log_certs(certs, out, comment_name,   "Comments:  ", true);
++              log_certs(certs, out, comment_name,   _("Comments:  "), true);
 +#else
-               log_certs(certs, out, comment_name,   "Comments: ",  true);
+               log_certs(certs, out, comment_name,   _("Comments: "),  true);
 +#endif
              }
  
@@ -283,9 +289,9 @@ Index: cmd_diff_log.cc
            if (next > 0)
 ===================================================================
 Index: cmd_netsync.cc
---- cmd_netsync.cc	a45569ce4b7735f449ed9b05e3e12ac7c0457c97
-+++ cmd_netsync.cc	39d5b5db57238c9b6ee526b16870185020e4ee40
-@@ -265,7 +265,11 @@ CMD(pull, "pull", "", CMD_REF(network),
+--- cmd_netsync.cc	352b0957e54298dfa1de185aaa125f105204c762
++++ cmd_netsync.cc	e0229d34a274b2a129665141d1e672e4bda692c9
+@@ -505,7 +505,11 @@ CMD(pull, "pull", "", CMD_REF(network),
                                   args, info, false);
  
    if (!keys.have_signing_key())
@@ -295,9 +301,9 @@ Index: cmd_netsync.cc
      P(F("doing anonymous pull; use -kKEYNAME if you need authentication"));
 +#endif
  
-   run_netsync_protocol(app.opts, app.lua, project, keys,
+   run_netsync_protocol(app, app.opts, app.lua, project, keys,
                         client_voice, sink_role, info);
-@@ -400,9 +404,16 @@ CMD(clone, "clone", "", CMD_REF(network)
+@@ -684,9 +688,16 @@ CMD(clone, "clone", "", CMD_REF(network)
  
    // paths.cc's idea of the current workspace root is wrong at this point
    if (internal_db)
@@ -314,7 +320,7 @@ Index: cmd_netsync.cc
  
    // this is actually stupid, but app.opts.branch must be set here
    // otherwise it will not be written into _MTN/options, in case
-@@ -427,7 +438,11 @@ CMD(clone, "clone", "", CMD_REF(network)
+@@ -711,7 +722,11 @@ CMD(clone, "clone", "", CMD_REF(network)
                                 info, true, true, false);
  
    if (!keys.have_signing_key())
@@ -328,9 +334,9 @@ Index: cmd_netsync.cc
    change_current_working_dir(start_dir);
 ===================================================================
 Index: cmd_ws_commit.cc
---- cmd_ws_commit.cc	8e8a55dc2e283f4ee01f2b862f38f574d330a9b9
-+++ cmd_ws_commit.cc	3fd254a1e313ebcf8c84963381bdbeb356ed4426
-@@ -73,7 +73,14 @@ revision_summary(revision_t const & rev,
+--- cmd_ws_commit.cc	76029d05da2d497248cbf30c84814b7ac96e685b
++++ cmd_ws_commit.cc	067a63c21fc1f04be3f676ff8b53c57000d929b2
+@@ -94,7 +94,14 @@ revision_summary(revision_t const & rev,
  
        for (set<file_path>::const_iterator i = cs.dirs_added.begin();
              i != cs.dirs_added.end(); ++i)
@@ -345,7 +351,7 @@ Index: cmd_ws_commit.cc
  
        for (map<file_path, file_id>::const_iterator i = cs.files_added.begin();
              i != cs.files_added.end(); ++i)
-@@ -1431,12 +1438,20 @@ CMD_NO_WORKSPACE(import, "import", "", C
+@@ -1493,12 +1500,20 @@ CMD_NO_WORKSPACE(import, "import", "", C
    catch (...)
      {
        // clean up before rethrowing
@@ -392,9 +398,9 @@ Index: diff_output.cc
          ost << "--- " << filename2 << '\t'
 ===================================================================
 Index: file_io.cc
---- file_io.cc	1c79107b3af55f17b13b5dae75d1e5dc3448e59f
-+++ file_io.cc	dab3264acc2d2ebf9a5a29db8b75ad57f89a0d40
-@@ -420,16 +420,36 @@ write_data(file_path const & path, data 
+--- file_io.cc	6683cf8d459a89597caf1eb3ce01800fe4404643
++++ file_io.cc	4faf0094870242fac6a9d1543e2239448453f407
+@@ -342,16 +342,36 @@ write_data(file_path const & path, data 
  write_data(file_path const & path, data const & dat)
  {
    // use the bookkeeping root as the temporary directory.
@@ -433,8 +439,8 @@ Index: file_io.cc
  void
 ===================================================================
 Index: lua_hooks.cc
---- lua_hooks.cc	071959bce2f7b86e171fb65e35f536e32959b61c
-+++ lua_hooks.cc	db3cd988144a9547dfbd203d7cf7d123cca10e74
+--- lua_hooks.cc	91186ecf4c978d1c000103fafbc841bec2c20f85
++++ lua_hooks.cc	2d49a0a7335002a42240e226116a630cbdf6bce7
 @@ -224,7 +224,11 @@ lua_hooks::load_rcfiles(options & opts)
          {
            load_rcfile(opts.conf_dir / "monotonerc", false);
@@ -606,9 +612,9 @@ Index: migrate_work.cc
      {
 ===================================================================
 Index: options_list.hh
---- options_list.hh	556f0e2b7f83c5baece9886bcf2ef842ef2fc29e
-+++ options_list.hh	3e8b26764f9e2191a5b3bbd4e12c7dcdea80d19f
-@@ -313,6 +313,24 @@ OPTION(diff_options, with_header, false,
+--- options_list.hh	85e9dc9fe8a836c20eed806b14253ca0a557c199
++++ options_list.hh	5eed6a378ddc6255c071817213c3d72a97525d0a
+@@ -323,6 +323,24 @@ OPTION(diff_options, with_header, false,
    without_header = false;
  }
  #endif
@@ -635,8 +641,8 @@ Index: options_list.hh
  #ifdef option_bodies
 ===================================================================
 Index: paths.cc
---- paths.cc	29c4401e73c9b708fb3b95c41677c8b46e0d43af
-+++ paths.cc	bacf142f6c005eecab5944a0019f5c7b0bdd4647
+--- paths.cc	defa5bd893d6db66107e50122713ee2769ce8d15
++++ paths.cc	ca77119868c66526ccb6c6e024f9c242075774ff
 @@ -231,7 +231,11 @@ in_bookkeeping_dir(string const & path)
  static inline bool
  in_bookkeeping_dir(string const & path)
@@ -649,7 +655,7 @@ Index: paths.cc
      return false;
    if (path.size() == 1 || (path[1] != 'M' && path[1] != 'm'))
      return false;
-@@ -1000,6 +1004,9 @@ find_and_go_to_workspace(string const & 
+@@ -1024,6 +1028,9 @@ find_and_go_to_workspace(string const & 
    // first look for the current name of the bookkeeping directory.
    // if we don't find it, look for it under the old name, so that
    // migration has a chance to work.
@@ -659,7 +665,7 @@ Index: paths.cc
    if (!find_bookdir(root, bookkeeping_root_component, current, removed))
      if (!find_bookdir(root, old_bookkeeping_root_component, current, removed))
        return false;
-@@ -1030,6 +1037,13 @@ mark_std_paths_used(void)
+@@ -1054,6 +1061,13 @@ mark_std_paths_used(void)
    initial_rel_path.get();
  }
  
@@ -675,9 +681,9 @@ Index: paths.cc
  ///////////////////////////////////////////////////////////////////////////
 ===================================================================
 Index: paths.hh
---- paths.hh	7405e173fac28aa9974fd515a06b7d66e1b3fa67
-+++ paths.hh	abcea42550cdf0b63a7dfe099e14527daf1b59db
-@@ -350,6 +350,15 @@ private:
+--- paths.hh	e92b013f510afba1da74ab8f47a8f2fa799b3b5c
++++ paths.hh	38da34092ece2d3f80317b97197630711c05e393
+@@ -351,6 +351,15 @@ private:
  // for migration
  #define old_bookkeeping_root_component (path_component("MT"))
  
@@ -693,7 +699,7 @@ Index: paths.hh
  // this will always be an absolute path
  class system_path : public any_path
  {
-@@ -449,8 +458,12 @@ find_new_path_for(std::map<file_path, fi
+@@ -473,8 +482,12 @@ find_new_path_for(std::map<file_path, fi
  find_new_path_for(std::map<file_path, file_path> const & renames,
                    file_path const & old_path);
  
@@ -708,8 +714,8 @@ Index: paths.hh
  // fill-column: 76
 ===================================================================
 Index: std_hooks.lua
---- std_hooks.lua	4fd91de30f180e1c8bd1b790fa81f642ea839d55
-+++ std_hooks.lua	f948c697c2d4726f703ced401adae74897bfc4a0
+--- std_hooks.lua	6fb838946693648f5dc043c7b20bdc95604b92b3
++++ std_hooks.lua	0bf58fb5f2eaf70ecd1c5ffb98e34aa3b4213e92
 @@ -304,6 +304,15 @@ function edit_comment(basetext, user_log
     if user_log_message == "" or string.sub(user_log_message, -1) ~= "\n" then
        tmp:write("\n")
@@ -1029,9 +1035,9 @@ Index: unit-tests/paths.cc
    UNIT_TEST_CHECK(bookkeeping_path(bp.as_internal(),
 ===================================================================
 Index: work.cc
---- work.cc	7badc3da940f8ef7f9ed821adca729c8b5cad408
-+++ work.cc	fbb89f6243f4563875fe7ffc948d8c8d7bdc90be
-@@ -59,42 +59,66 @@ get_revision_path(bookkeeping_path & m_p
+--- work.cc	4624f09640eefc22a17df1a54d3c5b3350a8b83f
++++ work.cc	017018d86cc5916295ee0709938bd9686e060722
+@@ -60,42 +60,66 @@ get_revision_path(bookkeeping_path & m_p
  static void
  get_revision_path(bookkeeping_path & m_path)
  {
@@ -1098,7 +1104,7 @@ Index: work.cc
    L(FL("update path is %s") % update_path);
  }
  
-@@ -105,7 +129,11 @@ directory_is_workspace(system_path const
+@@ -113,7 +137,11 @@ directory_is_workspace(system_path const
  {
    // as far as the users of this function are concerned, a version 0
    // workspace (MT directory instead of _MTN) does not count.
@@ -1110,7 +1116,7 @@ Index: work.cc
  }
  
  bool workspace::found;
-@@ -138,13 +166,24 @@ workspace::create_workspace(options cons
+@@ -146,13 +174,24 @@ workspace::create_workspace(options cons
    go_to_workspace(new_dir);
    mark_std_paths_used();
  
@@ -1135,7 +1141,7 @@ Index: work.cc
    mkdir_p(bookkeeping_root);
  
    workspace::found = true;
-@@ -521,9 +560,16 @@ workspace::get_database_option(system_pa
+@@ -545,9 +584,16 @@ workspace::get_database_option(system_pa
    external_key_name workspace_key;
    system_path workspace_keydir;
  
@@ -1152,7 +1158,7 @@ Index: work.cc
    read_options_file(o_path,
                      workspace_database, workspace_branch,
                      workspace_key, workspace_keydir);
-@@ -605,7 +651,11 @@ workspace::get_local_dump_path(bookkeepi
+@@ -745,7 +791,11 @@ workspace::get_local_dump_path(bookkeepi
  {
    E(workspace::found, origin::user, F("workspace required but not found"));
  
@@ -1164,7 +1170,7 @@ Index: work.cc
    L(FL("local dump path is %s") % d_path);
  }
  
-@@ -1018,7 +1068,11 @@ path_for_detached_nids()
+@@ -1170,7 +1220,11 @@ path_for_detached_nids()
  static inline bookkeeping_path
  path_for_detached_nids()
  {
@@ -1176,7 +1182,7 @@ Index: work.cc
  }
  
  static inline bookkeeping_path
-@@ -1819,9 +1873,15 @@ workspace::perform_pivot_root(database &
+@@ -1968,9 +2022,15 @@ workspace::perform_pivot_root(database &
    E(is_dir_t(old_roster.get_node(new_root)), origin::user,
      F("proposed new root directory '%s' is not a directory") % new_root);
    {

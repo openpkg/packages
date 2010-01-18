@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.45
-Release:      20091117
+Version:      0.46
+Release:      20100118
 
 #   package options
 %option       with_rse  yes
