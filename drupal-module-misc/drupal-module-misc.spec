@@ -79,7 +79,7 @@
 %define       V_module_flexifilter         6.x-1.1
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.5
-%define       V_module_footnotes           6.x-2.1
+%define       V_module_footnotes           6.x-2.2
 %define       V_module_forum_access        6.x-1.2
 %define       V_module_forumthread         6.x-1.1
 %define       V_module_freelinking         6.x-1.8
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100113
+Release:      20100118
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
