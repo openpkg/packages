@@ -1,7 +1,7 @@
 Index: Configure
---- Configure.orig	2008-04-15 15:24:36 +0200
-+++ Configure	2008-04-16 08:19:20 +0200
-@@ -413,7 +413,7 @@
+--- Configure.orig	2010-01-18 20:01:14 +0100
++++ Configure	2010-01-19 20:14:11 +0100
+@@ -443,7 +443,7 @@
        fi	# }
      fi	# }
      LSOF_TGT="aix"
@@ -10,7 +10,7 @@ Index: Configure
      if test $? -eq 0	# {
      then
  
-@@ -567,7 +567,7 @@
+@@ -597,7 +597,7 @@
  
  	    rm -f dialects/aix/aix5/j2/j2_snapshot.h
  	  fi	# }
@@ -19,7 +19,7 @@ Index: Configure
  	  if test $? -eq 0	# {
  	  then
  
-@@ -605,7 +605,7 @@
+@@ -635,7 +635,7 @@
        # This is AIX >= 5 on ia64.
  
  	LSOF_TSTK64=1
@@ -28,7 +28,7 @@ Index: Configure
  	if test $? -eq 0	# {
  	then
  
-@@ -682,7 +682,7 @@
+@@ -712,7 +712,7 @@
  	  fi	# }
  	  LSOF_TSTK64=1
  	  LSOF_TMP1=1
@@ -37,7 +37,7 @@ Index: Configure
  	  if test $? -eq 0	# {
  	  then
  	    LSOF_CFGF="$LSOF_CFGF -maix64"
-@@ -729,7 +729,7 @@
+@@ -759,7 +759,7 @@
      fi	#}
      LSOF_CFGF="$LSOF_CFGF -DAIXV=$LSOF_VERS"
      LSOF_DIALECT_DIR=aix
@@ -46,7 +46,7 @@ Index: Configure
      if test $? -eq 0 	# {
      then
  
-@@ -1995,7 +1995,7 @@
+@@ -2239,7 +2239,7 @@
  	fi	# }
        fi	# }
      fi	# }
@@ -55,7 +55,7 @@ Index: Configure
      if test $? -eq 0	# {
      then
        LSOF_CCV=`$LSOF_CC -v 2>&1 | sed -n 's/.*version \(.*\)/\1/p'`
-@@ -2047,7 +2047,7 @@
+@@ -2293,7 +2293,7 @@
        then
  	LSOF_CFGF="$LSOF_CFGF -Ae +DD32"
        else
@@ -64,7 +64,7 @@ Index: Configure
  	if test $? -ne 0	# {
  	then
  	  LSOF_CFGF="$LSOF_CFGF +DD32"
-@@ -2127,7 +2127,7 @@
+@@ -2377,7 +2377,7 @@
  	    echo "* NOTICE!  Configuring for 64 bit HP-UX *"
  	    echo "*                                       *"
  	    echo "*****************************************"
@@ -73,7 +73,7 @@ Index: Configure
  	    if test $? -eq 0	# {
  	    then
  
-@@ -2196,7 +2196,7 @@
+@@ -2446,7 +2446,7 @@
  	  else
  	    LSOF_CFGF="$LSOF_CFGF -D_FILE_OFFSET_BITS=64"
  	    LSOF_CINFO="${LSOF_CINFO}, 32 bit HP-UX"
@@ -82,7 +82,7 @@ Index: Configure
  	    if test $? -ne 0	# {
  	    then
  	      LSOF_CFGF="$LSOF_CFGF +DAportable"
-@@ -3403,7 +3403,7 @@
+@@ -3655,7 +3655,7 @@
  	LSOF_CCV=`$LSOF_CC -v 2>&1 | sed -n 's/.*version \(.*\)/\1/p'`
        fi	# }
      fi	# }
@@ -90,8 +90,8 @@ Index: Configure
 +    $LSOF_CC --version | grep GCC > /dev/null
      if test $? -eq 0	# {
      then
-       LSOF_CFGL="-w"
-@@ -4040,6 +4040,9 @@
+       LSOF_CFGL="$LSOF_CFGL -w"
+@@ -4300,6 +4300,9 @@
  	LSOF_TSTBIGF=" "
  	LSOF_TSTLFLG="-lsocket -lnsl"
  	LSOF_VERS="100000"
@@ -99,9 +99,9 @@ Index: Configure
 + 	    LSOF_CFGL="$LSOF_CFGL -lmp -lmd5 -lscf -ldoor -luutil"
 + 	fi
  	;;
-       *)
- 	echo Unknown Solaris version: $LSOF_VSTR
-@@ -4118,7 +4121,7 @@
+       5.11*)
+ 	LSOF_TSTBIGF=" "
+@@ -4391,7 +4394,7 @@
  	echo "main(){" >> ${LSOF_TMPC}.c
  	echo "enum prnodetype p=PR_GWINDOWS;}" >> ${LSOF_TMPC}.c
  	echo "Testing prdata.h for PR_GWINDOWS, using $LSOF_CC"
@@ -110,7 +110,7 @@ Index: Configure
  	if test $? -eq 0	# {
  	then
  	  $LSOF_CC ${LSOF_TMPC}.c -o ${LSOF_TMPC}.x  > /dev/null 2>&1
-@@ -4143,7 +4146,7 @@
+@@ -4416,7 +4419,7 @@
  	echo "main(){" >> ${LSOF_TMPC}.c
  	echo "enum prnodetype p=PR_LDT;}" >> ${LSOF_TMPC}.c
  	echo "Testing prdata.h for PR_LDT, using $LSOF_CC"
@@ -119,7 +119,7 @@ Index: Configure
  	if test $? -eq 0	# {
  	then
  	  $LSOF_CC ${LSOF_TMPC}.c -o ${LSOF_TMPC}.x > /dev/null 2>&1
-@@ -4173,7 +4176,7 @@
+@@ -4450,7 +4453,7 @@
  	echo $SOLARIS_KERNBITS | grep 64 > /dev/null
  	if test $? -eq 0	# {
  	then
@@ -128,16 +128,16 @@ Index: Configure
  	  if test $? -eq 0	# {
  	  then
  
-@@ -4377,7 +4380,7 @@
- 
-       # Check for Solaris 10 or higher ZFS.
- 
+@@ -4669,7 +4672,7 @@
+       then
+ 	LSOF_CTFH=1
+       fi	# }
 -      if test -r ${LSOF_INCLUDE}/sys/fs/zfs.h	# {
 +      if false	# {
        then
- 	LSOF_TMP1="dmu.h zfs_acl.h zfs_debug.h zfs_rlock.h zil.h spa.h zfs_context.h zfs_dir.h zfs_vfsops.h zio.h txg.h zfs_ctldir.h zfs_ioctl.h zfs_znode.h zio_impl.h"
- 	LSOF_TMP2=""
-@@ -4460,7 +4463,7 @@
+ 	if test $LSOF_CTFH -eq 1	# {
+ 	then
+@@ -4729,7 +4732,7 @@
        echo "main(){" >> ${LSOF_TMPC}.c
        echo "enum vtype p=VSOCK;}" >> ${LSOF_TMPC}.c
        echo "Testing vnode.h for VSOCK, using $LSOF_CC"
@@ -146,7 +146,7 @@ Index: Configure
        if test $? -eq 0	# {
        then
  	$LSOF_CC ${LSOF_TMPC}.c -o ${LSOF_TMPC}.x > /dev/null 2>&1
-@@ -5139,7 +5142,7 @@
+@@ -5418,7 +5421,7 @@
      echo "$i" >> $LSOF_TSTCFLG
    done	# }
  fi	# }
@@ -156,9 +156,9 @@ Index: Configure
  then
    echo "-DLT_GCC" >> $LSOF_TSTCFLG
 Index: dialects/freebsd/machine.h
---- dialects/freebsd/machine.h.orig	2006-03-28 01:29:14 +0200
-+++ dialects/freebsd/machine.h	2008-04-16 08:17:46 +0200
-@@ -436,6 +436,11 @@
+--- dialects/freebsd/machine.h.orig	2008-10-21 18:16:15 +0200
++++ dialects/freebsd/machine.h	2010-01-19 19:16:39 +0100
+@@ -441,6 +441,11 @@
   */
  
  /* #define	HASSECURITY	1 */
@@ -171,9 +171,9 @@ Index: dialects/freebsd/machine.h
  
  /*
 Index: dialects/sun/machine.h
---- dialects/sun/machine.h.orig	2007-04-24 18:23:25 +0200
-+++ dialects/sun/machine.h	2008-04-16 08:17:46 +0200
-@@ -75,6 +75,7 @@
+--- dialects/sun/machine.h.orig	2009-03-25 20:22:23 +0100
++++ dialects/sun/machine.h	2010-01-19 19:16:39 +0100
+@@ -84,6 +84,7 @@
  #include <sys/poll.h>
  
  # if	solaris>=80000
