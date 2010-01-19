@@ -42,7 +42,7 @@
 %define       V_module_captcha             6.x-2.1
 %define       V_module_captcha_pack        6.x-1.0-beta3
 %define       V_module_cck                 6.x-2.6
-%define       V_module_cck_blocks          6.x-1.1
+%define       V_module_cck_blocks          6.x-1.2
 %define       V_module_citation_filter     6.x-2.0
 %define       V_module_clickpath           6.x-1.1
 %define       V_module_codefilter          6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100118
+Release:      20100119
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
