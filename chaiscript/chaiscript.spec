@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.3
-Release:      20090827
+Version:      2.3.2
+Release:      20100119
 
 #   list of sources
 Source0:      http://chaiscript.googlecode.com/files/chaiscript-%{version}-src.tar.bz2
@@ -40,7 +40,7 @@ Source0:      http://chaiscript.googlecode.com/files/chaiscript-%{version}-src.t
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20060823
 BuildPreReq:  boost
 PreReq:       boost
@@ -68,8 +68,22 @@ AutoReqProv:  no
     %setup -q
 
 %build
-    %{l_cxx} %{l_cxxflags -O} %{l_cppflags} %{l_ldflags} \
-        -Iinclude src/main.cpp -o chaiscript
+    %{l_shtool} subst \
+        -e 's;/usr/lib /usr/local/lib /opt/local/lib;%{l_prefix}/lib;' \
+        CMakeLists.txt
+    case "%{l_prefix}" in
+        *-linux* ) ;;
+        * ) %{l_shtool} subst -e 's;chaiscript_eval dl;chaiscript_eval;' CMakeLists.txt ;;
+    esac
+    cmake \
+        -DCMAKE_C_COMPILER=%{l_cc} \
+        -DCMAKE_CXX_COMPILER=%{l_cxx} \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_INSTALL_PREFIX=%{l_prefix} \
+        -DCMAKE_BUILD_TYPE=Release \
+        .
+    %{l_make} %{l_mflags}
 
 %install
     rm -rf $RPM_BUILD_ROOT
