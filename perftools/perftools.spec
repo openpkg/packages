@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Debugging
 License:      BSD
-Version:      1.4
-Release:      20090913
+Version:      1.5
+Release:      20100121
 
 #   list of sources
 Source0:      http://google-perftools.googlecode.com/files/google-perftools-%{version}.tar.gz
