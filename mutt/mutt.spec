@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_mutt                  1.5.19
-%define       V_mutt_patches          1.5.19
-%define       V_mutt_patches_sidebar  1.5.19.sidebar.20090618
+%define       V_mutt                  1.5.20
+%define       V_mutt_patches          1.5.20
+%define       V_mutt_patches_sidebar  1.5.20.sidebar.20090619
 
 #   package information
 Name:         mutt
@@ -37,21 +37,21 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20090703
+Release:      20100121
 
 #   build options
-%option       with_pop       no
-%option       with_imap      no
-%option       with_smtp      no
-%option       with_sasl      no
-%option       with_ssl       no
+%option       with_pop       yes
+%option       with_imap      yes
+%option       with_smtp      yes
+%option       with_sasl      yes
+%option       with_ssl       yes
+%option       with_ncurses   yes
 %option       with_hcache    no
 %option       with_comp      no
 %option       with_nntp      no
 %option       with_initials  no
 %option       with_quote     no
 %option       with_sidebar   no
-%option       with_ncurses   no
 
 #   list of sources
 Source0:      ftp://ftp.mutt.org/mutt/devel/mutt-%{V_mutt}.tar.gz
@@ -63,6 +63,7 @@ Patch2:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mu
 Patch3:       ftp://ftp.mutt.org.ua/pub/mutt/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.gz
 Patch4:       http://lunar-linux.org/~tchan/mutt/patch-%{V_mutt_patches_sidebar}.txt
 Patch5:       mutt.patch.sidebar
+Patch6:       mutt.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -172,6 +173,7 @@ AutoReqProv:  no
     %patch -p1 -P 4
     %patch -p0 -P 5
 %endif
+    %patch -p0 -P 6
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
         sendlib.c
