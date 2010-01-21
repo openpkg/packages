@@ -26,7 +26,7 @@
 %define       V_minor   42
 %define       V_mysql   %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
-%define       V_jdbc    5.1.10
+%define       V_jdbc    5.1.11
 
 #   package information
 Name:         mysql
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100105
+Release:      20100121
 
 #   package options
 %option       with_server      yes
