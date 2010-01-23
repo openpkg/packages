@@ -31,12 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      2.4
-Release:      20081110
+Version:      2.6
+Release:      20100123
 
 #   list of sources
 Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/clang/clang-20080620.tar.gz
+Source1:      http://llvm.org/releases/%{version}/clang-%{version}.tar.gz
+Patch0:       llvm.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -72,10 +73,8 @@ AutoReqProv:  no
 %prep
     %setup -q
     %setup -q -T -D -a 1
-    mv clang tools/clang
-    %{l_shtool} subst \
-        -e 's;\(llvmc2\);\1 clang;' \
-        tools/Makefile
+    mv clang-%{version} tools/clang
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -86,21 +85,20 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --enable-pic \
+        --with-pic \
+        --enable-bindings=none \
+        --enable-optimized \
+        --disable-assertions
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    %{l_shtool} mkdir -f -p -m 755 \
-       $RPM_BUILD_ROOT%{l_prefix}/share
-    mv $RPM_BUILD_ROOT%{l_prefix}/docs/llvm \
-       $RPM_BUILD_ROOT%{l_prefix}/share/llvm
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/docs
     find $RPM_BUILD_ROOT%{l_prefix} -name ".dir" -type f -print | xargs rm -f
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%config %{l_prefix}/etc/llvm/*'
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
