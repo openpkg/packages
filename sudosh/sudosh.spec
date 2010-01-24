@@ -24,21 +24,21 @@
 #   package information
 Name:         sudosh
 Summary:      SUDO Shell
-URL:          http://sudosh.sourceforge.net/
+URL:          http://sudosh2.sourceforge.net/
 Vendor:       Douglas Richard Hanks, Jr.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      Open Software License
-Version:      1.8.2
-Release:      20100110
+Version:      1.0.2
+Release:      20100124
 
 #   package options
 %option       with_fsl  yes
 
 #   list of sources
-Source0:      http://sudosh.sourceforge.net/sudosh-%{version}.tar.bz2
+Source0:      http://switch.dl.sourceforge.net/sudosh2/sudosh2-%{version}.tbz2
 Source1:      sudosh.conf
 Source2:      fsl.sudosh
 Source3:      rc.sudosh
@@ -68,14 +68,13 @@ AutoReqProv:  no
 
 %track
     prog sudosh = {
-        comment   = "rse: versions have disappeared from the net?"
         version   = %{version}
-        url       = http://sudosh.sourceforge.net/
-        regex     = sudosh-(__VER__)\.tar\.bz2
+        url       = http://sourceforge.net/projects/sudosh2/files/
+        regex     = sudosh2-(__VER__)\.tbz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n sudosh2-%{version}
     %patch -p0
 
 %build
@@ -90,6 +89,7 @@ AutoReqProv:  no
     esac
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/sudosh \
         --with-logdir=%{l_prefix}/var/sudosh
 
@@ -102,6 +102,7 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
+        mandir=$RPM_BUILD_ROOT%{l_prefix}/man \
         sysconfdir=$RPM_BUILD_ROOT%{l_prefix}/etc/sudosh
 
     #   strip down installation files
