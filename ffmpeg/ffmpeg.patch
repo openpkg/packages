@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2008-03-07 20:27:07 +0100
-+++ Makefile	2008-03-08 22:17:19 +0100
-@@ -141,7 +141,7 @@
+--- Makefile.orig	2010-01-19 05:40:13 +0100
++++ Makefile	2010-01-24 21:50:42 +0100
+@@ -91,7 +91,7 @@
  	mv $(@F) $@
  
  doc/%.pod: doc/%-doc.texi
@@ -10,3 +10,27 @@ Index: Makefile
  
  doc/%.1: doc/%.pod
  	pod2man --section=1 --center=" " --release=" " $< > $@
+Index: libavformat/tcp.c
+--- libavformat/tcp.c.orig	2010-01-11 18:32:40 +0100
++++ libavformat/tcp.c	2010-01-24 21:53:26 +0100
+@@ -26,6 +26,7 @@
+ #include <sys/select.h>
+ #endif
+ #include <sys/time.h>
++#include <sys/socket.h>
+ 
+ typedef struct TCPContext {
+     int fd;
+@@ -53,6 +54,12 @@
+         return AVERROR(EINVAL);
+ 
+     memset(&hints, 0, sizeof(hints));
++#if !defined(PF_UNSPEC) && defined(AF_UNSPEC)
++#define PF_UNSPEC AF_UNSPEC
++#endif
++#if !defined(PF_UNSPEC)
++#define PF_UNSPEC 0
++#endif
+     hints.ai_family = PF_UNSPEC;
+     hints.ai_socktype = SOCK_STREAM;
+     snprintf(portstr, sizeof(portstr), "%d", port);
