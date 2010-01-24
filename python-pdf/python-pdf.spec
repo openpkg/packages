@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_reportlab     2_3
+%define       V_reportlab     2_4
 %define       V_pypdf         1.12
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20090505
+Release:      20100124
 
 #   list of sources
 Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
@@ -57,7 +57,7 @@ AutoReqProv:  no
 %track
     prog python-pdf:reportlab = {
         version   = %{V_reportlab}
-        url       = http://www.reportlab.org/downloads.html
+        url       = http://www.reportlab.com/software/opensource/rl-toolkit/download/
         regex     = ReportLab_(__VER__)\.tar\.gz
     }
     prog python-pdf:pypdf = {
