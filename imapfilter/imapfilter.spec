@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      X11/MIT
-Version:      2.2.1
-Release:      20100121
+Version:      2.2.2
+Release:      20100124
 
 #   list of sources
 Source0:      http://imapfilter.hellug.gr/source/imapfilter-%{version}.tar.bz2
