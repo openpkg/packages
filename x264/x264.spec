@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_build 2245
-%define       V_date  20100109
+%define       V_api   83
+%define       V_date  20100124
 
 #   package information
 Name:         x264
@@ -35,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      %{V_build}
-Release:      20100110
+Version:      %{V_api}.%{V_date}
+Release:      20100124
 
 #   list of sources
-Source0:      ftp://ftp.videolan.org/pub/videolan/x264/snapshots/x264-snapshot-%{V_date}-%{V_build}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.gz
 Source1:      x264.1
 Patch0:       x264.patch
 
@@ -57,13 +57,13 @@ AutoReqProv:  no
 
 %track
     prog x264 = {
-        version   = %{V_build}
-        url       = ftp://ftp.videolan.org/pub/videolan/x264/snapshots/
-        regex     = x264-snapshot-(2009|2010)\d+-(\d+)\.tar\.bz2
+        version   = %{V_date}
+        url       = http://download.openpkg.org/components/versioned/x264/
+        regex     = x264-(\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n x264-snapshot-%{V_date}-%{V_build}
+    %setup -q -n x264
     %patch -p0
 
 %build
