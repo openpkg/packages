@@ -25,7 +25,7 @@
 %define       V_drupal                     6.x
 
 #   package versions (extension modules)
-%define       V_module_acl                 6.x-1.1
+%define       V_module_acl                 6.x-1.2
 %define       V_module_activitystream      6.x-1.0
 %define       V_module_adminrole           6.x-1.2
 %define       V_module_akismet             6.x-1.0-beta1
