@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_pil           1.1.6
+%define       V_pil           1.1.7
 
 #   package information
 Name:         python-gfx
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20090517
+Release:      20100125
 
 #   list of sources
 Source0:      http://effbot.org/media/downloads/Imaging-%{V_pil}.tar.gz
