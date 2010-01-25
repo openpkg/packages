@@ -25,11 +25,11 @@
 %define       V_major             1.2
 %define       V_minor             10
 %define       V_sieve_base        1.2
-%define       V_sieve             0.1.14
-%define       V_managesieve_base  1.2.9
-%define       V_managesieve       0.11.10
+%define       V_sieve             0.1.15
+%define       V_managesieve_base  1.2.10
+%define       V_managesieve       0.11.11
 %define       V_managesieved_base 1.2
-%define       V_managesieved      0.11.10
+%define       V_managesieved      0.11.11
 
 #   package information
 Name:         dovecot
