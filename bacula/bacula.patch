@@ -1,7 +1,7 @@
 Index: manpages/Makefile.in
---- manpages/Makefile.in.orig	2009-02-18 12:40:09 +0100
-+++ manpages/Makefile.in	2009-07-22 19:56:15 +0200
-@@ -20,23 +20,21 @@
+--- manpages/Makefile.in.orig	2010-01-25 08:56:28 +0100
++++ manpages/Makefile.in	2010-01-25 19:23:50 +0100
+@@ -21,23 +21,21 @@
  install:
  	$(MKDIR) $(DESTDIR)/$(mandir)/man8
  	for I in ${MAN8}; \
@@ -32,8 +32,8 @@ Index: manpages/Makefile.in
  
  clean:
 Index: scripts/bacula.in
---- scripts/bacula.in.orig	2008-07-24 17:02:06 +0200
-+++ scripts/bacula.in	2009-07-22 19:56:15 +0200
+--- scripts/bacula.in.orig	2010-01-25 08:56:28 +0100
++++ scripts/bacula.in	2010-01-25 19:23:50 +0100
 @@ -20,30 +20,36 @@
  MALLOC_CHECK_=0
  export MALLOC_CHECK_
@@ -83,21 +83,21 @@ Index: scripts/bacula.in
  
     *)
 Index: scripts/btraceback.in
---- scripts/btraceback.in.orig	2008-10-28 17:34:52 +0100
-+++ scripts/btraceback.in	2009-07-22 19:56:15 +0200
-@@ -13,6 +13,9 @@
- WD="@working_dir@"
+--- scripts/btraceback.in.orig	2010-01-25 08:56:28 +0100
++++ scripts/btraceback.in	2010-01-25 19:26:46 +0100
+@@ -14,6 +14,9 @@
+ WD="$3"
  if test `uname -s` = SunOS ; then
    gcore -o ${WD}/${PNAME} $2
 +fi
 +if test `uname -s` = SunOS &&
-+   test -n `which dbx 2>/dev/null` ; then
-   dbx $1 $2 <@scriptdir@/btraceback.dbx >${WD}/bacula.$$.traceback 2>&1
-   cat ${WD}/bacula.$$.traceback \
++   test -n `which dbx 2>/dev/null`; then
+   dbx $1 $2 <@scriptdir@/btraceback.dbx >${WD}/bacula.$2.traceback 2>&1
+   cat ${WD}/bacula.$2.traceback \
     | @sbindir@/bsmtp -h @smtp_host@ -f @dump_email@ -s "Bacula DBX traceback of ${PNAME}" @dump_email@
 Index: src/dird/bacula-dir.conf.in
---- src/dird/bacula-dir.conf.in.orig	2009-07-15 19:05:40 +0200
-+++ src/dird/bacula-dir.conf.in	2009-07-22 19:57:06 +0200
+--- src/dird/bacula-dir.conf.in.orig	2010-01-25 08:56:28 +0100
++++ src/dird/bacula-dir.conf.in	2010-01-25 19:23:50 +0100
 @@ -29,7 +29,8 @@
    Level = Incremental
    Client = @basename@-fd 
@@ -107,8 +107,8 @@ Index: src/dird/bacula-dir.conf.in
 +  Schedule = "NEVER"
    Storage = File
    Messages = Standard
-   Pool = Default
-@@ -126,6 +127,11 @@
+   Pool = File
+@@ -123,6 +124,11 @@
    }
  }
  
