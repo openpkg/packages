@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_lljvm  0.2
-%define       V_newlib 1.17.0
+%define       V_newlib 1.18.0
 
 #   package information
 Name:         lljvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      MIT
 Version:      %{V_lljvm}
-Release:      20100124
+Release:      20100125
 
 #   list of sources
 Source0:      http://lljvm.googlecode.com/files/lljvm-%{V_lljvm}.tar.gz
