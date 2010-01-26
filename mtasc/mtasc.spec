@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Flash
 License:      GPL/BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20080914
+Release:      20100126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mtasc/mtasc-%{V_snapshot}.tar.bz2
