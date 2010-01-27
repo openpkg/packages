@@ -189,7 +189,7 @@
 %define       V_module_wysiwyg             6.x-2.0
 %define       V_module_wysiwyg_filter      6.x-1.4
 %define       V_module_xmlcontent          6.x-1.x-dev
-%define       V_module_xmlsitemap          6.x-1.1
+%define       V_module_xmlsitemap          6.x-1.2
 %define       V_module_xstandard           6.x-1.1
 %define       V_module_yui                 6.x-1.1-2
 %define       V_module_yui_calendar        6.x-1.1-4
