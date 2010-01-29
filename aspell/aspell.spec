@@ -128,6 +128,7 @@ AutoReqProv:  no
         --libdir=%{l_prefix}/lib \
         --enable-pkglibdir=%{l_prefix}/lib/aspell \
         --enable-pkgdatadir=%{l_prefix}/share/aspell \
+        --enable-compile-in-filters \
         --disable-shared \
         --disable-nls
 
