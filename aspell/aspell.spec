@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Writing
 License:      GPL
 Version:      %{V_aspell}
-Release:      20080417
+Release:      20100129
 
 #   package options
 %option       with_perl  no
