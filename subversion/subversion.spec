@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.6.6
-%define       V_opkg      1.6.6
+%define       V_dist      1.6.9
+%define       V_opkg      1.6.9
 %define       V_cvs2svn   2.3.0
 %define       V_svn2cvs   20080504
 %define       V_book_html 20100107
@@ -32,7 +32,7 @@
 #   package information
 Name:         subversion
 Summary:      Source Revision Control System
-URL:          http://subversion.tigris.org/
+URL:          http://subversion.apache.org/
 Vendor:       Tigris
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20100107
+Release:      20100129
 
 #   package options
 %option       with_fsl      yes
@@ -122,7 +122,7 @@ Provides:     subversion = %{version}-%{release}
     prog subversion = {
         version   = %{V_dist}
         url       = http://subversion.tigris.org/servlets/ProjectDocumentList?folderID=260
-        regex     = subversion-(1\.5\.\d+)\.tar\.bz2
+        regex     = subversion-(\d+\.\d+.\d+)\.tar\.bz2
     }
     prog subversion:cvs2svn = {
         version   = %{V_cvs2svn}
