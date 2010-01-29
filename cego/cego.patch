@@ -1,6 +1,6 @@
 Index: cego/src/CegoClient.cc
 --- cego/src/CegoClient.cc.orig	2009-07-09 13:45:43 +0200
-+++ cego/src/CegoClient.cc	2009-10-06 19:39:47 +0200
++++ cego/src/CegoClient.cc	2010-01-29 08:13:55 +0100
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -9,28 +9,3 @@ Index: cego/src/CegoClient.cc
  #include <locale.h>
  #include <stdlib.h>
  #include <stdio.h>
-Index: cego/src/CegoDistCursor.h
---- cego/src/CegoDistCursor.h.orig	2009-08-03 21:03:34 +0200
-+++ cego/src/CegoDistCursor.h	2009-10-06 19:50:35 +0200
-@@ -68,8 +68,8 @@
-  private:
- 
-     void sysSetup();
--    bool CegoDistCursor::evalCondition(ListT<CegoField>& fl);
--    bool CegoDistCursor::getTuple(ListT<CegoField>& fl);
-+    bool evalCondition(ListT<CegoField>& fl);
-+    bool getTuple(ListT<CegoField>& fl);
- 
-     CegoDistManager* _pGTM;
- 
-Index: cego/src/CegoOutput.cc
---- cego/src/CegoOutput.cc.orig	2009-06-10 10:52:57 +0200
-+++ cego/src/CegoOutput.cc	2009-10-06 19:39:47 +0200
-@@ -37,6 +37,7 @@
- #include "Datetime.h"
- #include "Tokenizer.h"
- #include "XMLSuite.h"
-+#include "CegoDefs.h"
- #include "CegoOutput.h"
- #include "CegoDefs.h"
- 
