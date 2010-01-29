@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100126
+Release:      20100129
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/mp3imagetagextr/Mp3ImageTagExtractor_V_%{V_dist}.zip
@@ -62,7 +62,7 @@ AutoReqProv:  no
     prog mp3imagetagextr = {
         version   = %{V_dist}
         url       = http://sourceforge.net/projects/mp3imagetagextr/files/
-        regex     = Mp3ImageTagExtractor-V_(__VER__)\.zip
+        regex     = Mp3ImageTagExtractor_V_(__VER__)\.zip
     }
 
 %prep
