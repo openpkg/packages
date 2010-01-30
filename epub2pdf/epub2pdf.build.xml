@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<project
+    basedir="."
+    default="all"
+    name="epub2pdf">
+    <target name="compile">
+        <path id="classpath">
+            <pathelement location="obj"/>
+            <fileset dir="epub2pdf/lib" includes="*.jar"/>
+        </path>
+        <javac
+            srcdir="src"
+            destdir="obj"
+            verbose="no"
+            classpathref="classpath">
+            <include name="**/*.java"/>
+        </javac>
+    </target>
+    <target name="link">
+        <jar 
+            jarfile="epub2pdf/epub2pdf.jar" 
+            basedir="obj">
+            <manifest>
+                <attribute name="Main-Class" value="com.amphisoft.epub2pdf.Converter"/>
+            </manifest>
+        </jar>
+    </target>
+</project>
+
