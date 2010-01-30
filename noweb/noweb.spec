@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      2.11b
-Release:      20080101
+Release:      20100130
 
 #   list of sources
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
@@ -57,7 +57,6 @@ AutoReqProv:  no
 
 %track
     prog noweb = {
-        comment   = "rse: 2.11 missed some bootstrap files and hence would require an already installed noweb"
         version   = %{version}
         url       = ftp://ftp.eecs.harvard.edu/pub/nr/
         regex     = noweb-(__VER__)\.tgz
