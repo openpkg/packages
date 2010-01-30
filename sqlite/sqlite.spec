@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20100113
+Release:      20100130
 
 #   package options
 %option       with_debug           no
@@ -47,6 +47,7 @@ Release:      20100113
 %option       with_rtree           no
 %option       with_odbc            no
 %option       with_jdbc            no
+%option       with_regexp          yes
 
 #   list of sources
 Source0:      http://www.sqlite.org/sqlite-%{V_sqlite}.tar.gz
@@ -150,6 +151,9 @@ AutoReqProv:  no
         --disable-amalgamation \
         --disable-shared
     MFLAGS=""
+%if "%{with_regexp}" == "yes"
+    MFLAGS="$MFLAGS REGEXP=1"
+%endif
 %if "%{with_fts3}" == "yes"
     MFLAGS="$MFLAGS FTS3=1"
 %endif
