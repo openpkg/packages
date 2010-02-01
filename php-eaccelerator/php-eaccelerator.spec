@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg    0.9.6rc2
+%define       V_subdir  0.9.6
+%define       V_tarball 0.9.6-rc2
+
 #   package information
 Name:         php-eaccelerator
 Summary:      Zend/PHP Accelerator
@@ -31,14 +36,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      0.9.5.3
-Release:      20080519
+Version:      %{V_opkg}
+Release:      20100201
 
 #   package options
 %option       with_apache  yes
 
 #   list of sources
-Source0:      http://bart.eaccelerator.net/source/%{version}/eaccelerator-%{version}.tar.bz2
+Source0:      http://bart.eaccelerator.net/source/%{V_subdir}/eaccelerator-%{V_tarball}.tar.bz2
 Patch0:       php-eaccelerator.patch
 
 #   build information
@@ -55,17 +60,17 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    eAccelerator is an accelerator, optimizer, encoder and dynamic
-    content cache for PHP/Zend. It increases performance of PHP scripts
-    by caching them in compiled state, so that the overhead of compiling
-    is almost completely eliminated. Also it uses some optimizations to
-    speed up execution of PHP scripts. eAccelerator typically reduces
-    server load and increases the speed of PHP code by 1-10 times.
-    eAccelerator is a fork of TurckMMCache.
+    eAccelerator is an accelerator, optimizer and dynamic content cache
+    for PHP/Zend. It increases performance of PHP scripts by caching
+    them in compiled state, so that the overhead of compiling is almost
+    completely eliminated. Also it uses some optimizations to speed up
+    execution of PHP scripts. eAccelerator typically reduces server load
+    and increases the speed of PHP code by 1-10 times. eAccelerator is a
+    fork of TurckMMCache.
 
 %track
     prog php-eaccelerator = {
-        version   = %{version}
+        version   = %{V_tarball}
         url       = http://bart.eaccelerator.net/source/
         regex     = (\d+(\.\d+)+)/
         url       = http://bart.eaccelerator.net/source/__NEWVER__/
@@ -73,7 +78,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n eaccelerator-%{version}
+    %setup -q -n eaccelerator-%{V_tarball}
     %patch -p0
 
 %build
@@ -91,13 +96,9 @@ AutoReqProv:  no
         --with-eaccelerator-userid=%{l_nusr} \
         --with-eaccelerator-crash-detection \
         --with-eaccelerator-optimizer \
-        --with-eaccelerator-encoder \
-        --with-eaccelerator-loader \
-        --with-eaccelerator-sessions \
-        --with-eaccelerator-shared-memory \
-        --with-eaccelerator-content-caching \
         --with-eaccelerator-disassembler \
         --with-eaccelerator-info \
+        --without-eaccelerator-debug \
         --enable-shared \
         --disable-static
 
@@ -132,15 +133,6 @@ AutoReqProv:  no
         -e 's;shm_and_disk;shm_only;' \
         -e 's;^\(eaccelerator.allowed_admin_path = "\)\("\);\1%{l_prefix}/lib/php-''eaccelerator/\2;' \
         eaccelerator.ini $RPM_BUILD_ROOT%{l_prefix}/share/php-eaccelerator/
-
-    #   install encoder utility
-    ( echo "#!/bin/sh"
-      echo "exec %{l_prefix}/bin/php -q %{l_prefix}/libexec/php-eaccelerator/encoder.php \"\$@\""
-    ) >encoder
-    %{l_shtool} install -c -m 755 \
-        encoder $RPM_BUILD_ROOT%{l_prefix}/bin/php-encoder
-    %{l_shtool} install -c -m 644 \
-        encoder.php $RPM_BUILD_ROOT%{l_prefix}/libexec/php-eaccelerator/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
