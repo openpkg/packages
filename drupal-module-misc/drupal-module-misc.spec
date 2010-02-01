@@ -84,7 +84,7 @@
 %define       V_module_forumthread         6.x-1.1
 %define       V_module_freelinking         6.x-1.8
 %define       V_module_front               6.x-1.2
-%define       V_module_geshifilter         6.x-1.2
+%define       V_module_geshifilter         6.x-1.3
 %define       V_module_globalredirect      6.x-1.2
 %define       V_module_glossary            6.x-1.6
 %define       V_module_gotwo               6.x-1.2
