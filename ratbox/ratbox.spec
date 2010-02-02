@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_server   2.2.8
+%define       V_server   2.2.9
 %define       V_services 1.2.1
 %define       V_respond  1.0
 
@@ -37,10 +37,10 @@ Class:        BASE
 Group:        InstantMessaging
 License:      GPL
 Version:      %{V_server}
-Release:      20090423
+Release:      20100202
 
 #   list of sources
-Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tgz
+Source0:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ircd-ratbox-%{V_server}.tar.bz2
 Source1:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-services/ratbox-services-%{V_services}.tgz
 Source2:      ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/ratbox-respond/ratbox-respond-%{V_respond}.tgz
 Source3:      rc.ratbox
@@ -69,7 +69,7 @@ AutoReqProv:  no
     prog ratbox = {
         version   = %{V_server}
         url       = ftp://ftp.ircd-ratbox.org/pub/ircd-ratbox/
-        regex     = ircd-ratbox-(__VER__)\.tgz
+        regex     = ircd-ratbox-(__VER__)\.tar\.bz2
     }
     prog ratbox:services = {
         version   = %{V_services}
