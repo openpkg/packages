@@ -115,7 +115,7 @@
 %define       V_module_login_destination   6.x-2.5
 %define       V_module_markitup            6.x-2.x-dev
 %define       V_module_marksmarty          6.x-1.0
-%define       V_module_menu_breadcrumb     6.x-1.2
+%define       V_module_menu_breadcrumb     6.x-1.3
 %define       V_module_menutree            6.x-1.4
 %define       V_module_modr8               6.x-1.1
 %define       V_module_multisite_manager   6.x-1.0-alpha1
@@ -147,7 +147,7 @@
 %define       V_module_search404           6.x-1.8
 %define       V_module_sections            6.x-1.4
 %define       V_module_services            6.x-0.15
-%define       V_module_shadowbox           6.x-3.5
+%define       V_module_shadowbox           6.x-3.6
 %define       V_module_shoutbox            6.x-1.0
 %define       V_module_simplefeed          6.x-1.x-dev
 %define       V_module_slideshow_creator   6.x-1.32
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100201
+Release:      20100203
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
