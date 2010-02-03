@@ -95,7 +95,7 @@
 %define       V_module_i18n                6.x-1.2
 %define       V_module_iconizer            6.x-1.1
 %define       V_module_image               6.x-1.0-beta3
-%define       V_module_image_caption       6.x-2.4
+%define       V_module_image_caption       6.x-2.5
 %define       V_module_imce                6.x-1.3
 %define       V_module_imceimage           6.x-1.0-beta2
 %define       V_module_img_assist          6.x-2.0-alpha4
