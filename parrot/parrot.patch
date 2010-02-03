@@ -80,3 +80,15 @@ Index: lib/Parrot/Configure/Options/Conf/Shared.pm
      without-pcre
      without-threads
      yacc
+Index: config/init/install.pm
+--- config/init/install.pm.orig	2009-07-14 06:43:40 +0200
++++ config/init/install.pm	2010-02-03 09:22:13 +0100
+@@ -85,7 +85,7 @@
+     my $mandir = assign_dir( $conf, 'mandir', $prefix, '/man' );
+ 
+     #  --srcdir=DIR           source code files PREFIX/src]
+-    my $srcdir = assign_dir( $conf, 'srcdir', $prefix, '/src' );
++    my $srcdir = assign_dir( $conf, 'srcdir', $prefix, '/share/parrot/src' );
+ 
+     $conf->data->set(
+         prefix         => $prefix,

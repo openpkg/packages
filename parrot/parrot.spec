@@ -141,7 +141,6 @@ AutoReqProv:  no
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/src
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
