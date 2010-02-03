@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
 Version:      2.0.0
-Release:      20100122
+Release:      20100203
 
 #   package options
 %option       with_gmp     yes
@@ -76,7 +76,7 @@ AutoReqProv:  no
 %track
     prog parrot = {
         version   = %{version}
-        url       = ftp://ftp.parrot.org/pub/parrot/releases/devel/
+        url       = ftp://ftp.parrot.org/pub/parrot/releases/stable/
         regex     = (\d+\.\d+\.\d+)/
     }
 
@@ -103,7 +103,10 @@ AutoReqProv:  no
         --ldflags="%{l_ldflags}" \
         --lex="flex" \
         --yacc="bison -y" \
+        --make="%{l_make}" \
         --libs="" \
+        --jitcapable \
+        --execcapable \
 %if "%{with_gmp}" != "yes"
         --without-gmp \
 %endif
@@ -138,6 +141,7 @@ AutoReqProv:  no
     mv  $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot/*/parrot.pc \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot.pc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/parrot
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/src
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   determine installation files
