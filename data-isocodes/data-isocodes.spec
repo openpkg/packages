@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.12.1
-%define       V_dist   3.12.1
-%define       V_subdir 3.12.1
+%define       V_opkg   3.13
+%define       V_dist   3.13
+%define       V_subdir 3.13
 
 #   package information
 Name:         data-isocodes
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Data
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20100110
+Release:      20100203
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/i/iso-codes/iso-codes_%{V_dist}.orig.tar.bz2
