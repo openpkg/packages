@@ -23,7 +23,7 @@
         [ -f $h2_pidfile ] && kill -$1 `cat $h2_pidfile`
     }
 
-%status -u @l_susr@ -o
+%status -u @l_rusr@ -o
     h2_usable="unknown"
     h2_active="no"
     rcService h2 enable yes && \
@@ -32,7 +32,7 @@
     echo "h2_usable=\"$h2_usable\""
     echo "h2_active=\"$h2_active\""
 
-%start -u @l_susr@
+%start -u @l_rusr@
     rcService h2 enable yes || exit 0
     rcService h2 active yes && exit 0
     ( nohup @l_prefix@/bin/h2 Server \
@@ -46,14 +46,14 @@
       echo $! >$h2_pidfile
     ) >/dev/null 2>&1
 
-%stop -u @l_susr@
+%stop -u @l_rusr@
     rcService h2 enable yes || exit 0
     rcService h2 active no  && exit 0
     h2_signal TERM
     sleep 2
     rm -f $h2_pidfile >/dev/null 2>&1 || true
 
-%restart -u @l_susr@
+%restart -u @l_rusr@
     rcService h2 enable yes || exit 0
     rcService h2 active no  && exit 0
     rc h2 stop start
@@ -62,7 +62,7 @@
     rcService h2 enable yes || exit 0
     shtool rotate -f \
         -n ${h2_log_numfiles} -s ${h2_log_minsize} -d \
-        -z ${h2_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
+        -z ${h2_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
         -P "${h2_log_prolog}" \
         -E "${h2_log_epilog}; rc h2 restart" \
         $h2_logfile

@@ -92,3 +92,45 @@ AutoReqProv:  no
 %clean
     rm -rf $RPM_BUILD_ROOT
 
+%post
+    if [ $1 -eq 1 ]; then
+        su - %{l_rusr} -c \
+            "LC_CTYPE=C; export LC_CTYPE; umask 077; \
+            rm -rf $RPM_INSTALL_PREFIX/var/h2/db/*; \
+            echo \"ALTER USER sa SET PASSWORD 'sa';\" | \
+            $RPM_INSTALL_PREFIX/bin/h2 RunScript \
+                -script /dev/stdin \
+                -url 'jdbc:h2:$RPM_INSTALL_PREFIX/var/h2/db/default' \
+                -user sa"
+        if [ ! -f $RPM_INSTALL_PREFIX/var/h2/db/default.h2.db ]; then
+            echo "ERROR: failed to create initial H2 default database" 1>&2
+            exit 1
+        fi
+        ( echo "A H2 database named 'default' with the administrator user"
+          echo "\"sa\" and password \"sa\" was created for you. In order to"
+          echo "start a H2 server with this database and connect to it use:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc h2 start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/h2 Shell \\ "
+          echo "      -url \"jdbc:h2:tcp://localhost/default\" \\ "
+          echo "      -user sa -password sa"
+          echo "Then immediately set a new password with the SQL command:"
+          echo "    ALTER USER sa SET PASSWORD '<new-password>';"
+          echo "By default you can only connect from \"localhost\". For opening"
+          echo "connections from outside, use the following string for the variable"
+          echo "\"h2_server_flags\" in $RPM_INSTALL_PREFIX/etc/rc.d:"
+          echo "    h2_server_flags=\"-tcp -pg -web \\ "
+          echo "                     -tcpAllowOthers -pgAllowOthers -webAllowOthers\""
+          echo "For connecting to the web-interface use the following URL:"
+          echo "    http://localhost:8082/"
+        ) | %{l_rpmtool} msg -b -t warn
+    fi
+    exit 0
+
+%preun
+    if [ $1 -eq 0 ]; then
+        %{l_rc} h2 stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/var/h2/db/*  >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/h2/run/* >/dev/null 2>&1 || true
+    fi
+    exit 0
+
