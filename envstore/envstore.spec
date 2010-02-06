@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Terminal
 License:      WTFPL
 Version:      2.0.4
-Release:      20100124
+Release:      20100206
 
 #   list of sources
 Source0:      https://derf.homelinux.org/~derf/projects/envstore/envstore-%{version}.tar.bz2
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog envstore = {
         version   = %{version}
-        url       = ftp://ftp.envstore.org/pub/envstore/
+        url       = http://derf.homelinux.org/~derf/projects/envstore/
         regex     = envstore-(__VER__)\.tar\.gz
     }
 
