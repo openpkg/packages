@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.8.0b1
+%define       V_dist 2.8.0.Beta1-prerelease
+
 #   package information
 Name:         scala
 Summary:      Scala Programming Language
 URL:          http://www.scala-lang.org/
-Vendor:       Martin Odersky
+Vendor:       Martin Odersky et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.7.7
-Release:      20091028
+Version:      %{V_opkg}
+Release:      20100206
 
 #   list of sources
-Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{version}.final.tgz
+Source0:      http://www.scala-lang.org/downloads/distrib/files/scala-%{V_dist}.tgz
 Source1:      scala.c
 Patch0:       scala.patch
 
@@ -56,13 +60,13 @@ AutoReqProv:  no
 
 %track
     prog scala = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.scala-lang.org/downloads
         regex     = scala-(__VER__)\.final\.(tgz|tar\.gz)
     }
 
 %prep
-    %setup -q -n scala-%{version}.final
+    %setup -q -n scala-%{V_dist}
     %patch -p0
 
 %build
