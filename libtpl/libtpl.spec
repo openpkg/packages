@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      1.4
-Release:      20090426
+Version:      1.5
+Release:      20100206
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tpl/libtpl-%{version}.tar.bz2
