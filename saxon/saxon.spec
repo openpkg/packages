@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20100128
+Release:      20100206
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxonhe%{V_real}.zip
@@ -45,8 +45,8 @@ Source1:      saxon.sh
 #   build information
 Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, java
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java
 AutoReq:      no
 AutoReqProv:  no
 
@@ -60,15 +60,13 @@ AutoReqProv:  no
     prog saxon = {
         version   = %{V_real}
         url       = http://sourceforge.net/projects/saxon/files/
-        regex     = saxonhe(\d-\d-\d-\d)j\.zip
+        regex     = saxonhe(\d-\d-\d-\dj)\.zip
     }
 
 %prep
-    %setup -T -c
-    %{l_prefix}/bin/unzip -x %{SOURCE0}
+    %setup -c
 
 %build
-    #   noop
 
 %install
     rm -rf $RPM_BUILD_ROOT
