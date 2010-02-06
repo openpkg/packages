@@ -184,7 +184,7 @@
 %define       V_module_virtual_site        6.x-1.3
 %define       V_module_vocabindex          6.x-2.3
 %define       V_module_votingapi           6.x-2.3
-%define       V_module_weather             6.x-5.8
+%define       V_module_weather             6.x-5.9
 %define       V_module_wishlist            6.x-2.3
 %define       V_module_wysiwyg             6.x-2.0
 %define       V_module_wysiwyg_filter      6.x-1.4
