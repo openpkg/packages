@@ -123,10 +123,6 @@ To use these JavaScript libraries...
      <!-- FF JavaScript Library (http://fforw.de/post/ff_javascript_library/) -->
      <script type="text/javascript" src="/dhtml/ffjs/ff.js"></script>
 
-   - DWT
-     <!-- Inline DHTML Window Toolkit (http://sourceforge.net/projects/dwt/) -->
-     <script type="text/javascript" src="/dhtml/dwt/dwt.js"></script>
-
    - jQuery
      <!-- JavaScript Toolkit (http://www.jquery.com/) -->
      <script type="text/javascript" src="/dhtml/jquery/jquery.js"></script>
