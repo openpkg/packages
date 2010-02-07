@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.4.2
-%define       V_dist 0.4.2
+%define       V_opkg 0.4.3
+%define       V_dist 0.4.3
 
 #   package information
 Name:         libming
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Flash
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20090702
+Release:      20100207
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/ming/ming-%{V_dist}.tar.bz2
