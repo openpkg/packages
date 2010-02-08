@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_lua    5.1
-%define       V_curl   0.2.1
-%define       V_subdir 2142
+%define       V_curl   0.3.0
+%define       V_subdir 3788
 
 #   package information
 Name:         lua-curl
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_curl}
-Release:      20080608
+Release:      20100208
 
 #   list of sources
-Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/luacurl-%{V_curl}.tar.gz
+Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lua-curl_%{V_curl}.orig.tar.gz
 Patch0:       lua-curl.patch
 
 #   build information
@@ -69,7 +69,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n luacurl-%{V_curl}
+    %setup -q -n lua-curl-%{V_curl}
     %patch -p0
 
 %build
