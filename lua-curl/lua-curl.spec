@@ -54,7 +54,7 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    This is the Lua extension package for binding the Unix Socket API.
+    This is the Lua extension package for binding to the cURL library.
 
 %track
     prog lua-curl = {
