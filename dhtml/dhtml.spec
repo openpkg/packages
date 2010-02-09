@@ -64,7 +64,7 @@
 %define       V_jquery_interface         1.2
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
-%define       V_extjs                    3.1.0
+%define       V_extjs                    3.1.1
 %define       V_raphael                  1.3.1
 %define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100206
+Release:      20100209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
@@ -592,6 +592,7 @@ AutoReqProv:  no
         ext-%{V_extjs}/examples \
         ext-%{V_extjs}/build \
         ext-%{V_extjs}/[A-Z]*
+    find ext-%{V_extjs} -name "*Copy.gif" -type f -exec rm -f {} \;
     cp -rp ext-%{V_extjs}/* \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/ext/
     cp -rp svgweb/src/svg* \
