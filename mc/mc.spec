@@ -24,18 +24,18 @@
 #   package information
 Name:         mc
 Summary:      GNU Midnight Commander
-URL:          http://www.ibiblio.org/mc/
+URL:          http://www.midnight-commander.org/
 Vendor:       The GNOME Project
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.6.1
-Release:      20080101
+Version:      4.7.0.2
+Release:      20100209
 
 #   list of sources
-Source0:      http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/mc-%{version}.tar.gz
+Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -56,7 +56,7 @@ AutoReqProv:  no
 %track
     prog mc = {
         version   = %{version}
-        url       = http://www.ibiblio.org/pub/Linux/utils/file/managers/mc/
+        url       = http://www.midnight-commander.org/downloads
         regex     = mc-(\d+\.\d+(\.\d+)+)\.tar\.gz
     }
 
