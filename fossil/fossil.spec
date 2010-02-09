@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20100208
-%define       V_dist  20100208195900
+%define       V_opkg  20100209
+%define       V_dist  20100209115701
 
 #   package information
 Name:         fossil
@@ -48,6 +48,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20060823
 PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  openssl
+PreReq:       openssl
 AutoReq:      no
 AutoReqProv:  no
 
@@ -69,7 +71,7 @@ AutoReqProv:  no
     %patch -p0
 
 %build
-    libs="-lz"
+    libs="-lz -lssl -lcrypto"
     case "%{l_platform -t}" in
         *-sunos* ) libs="$libs -lrt -lsocket -lnsl" ;;
     esac
