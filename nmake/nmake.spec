@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_here  20081104
-%define       V_init  2008-11-04
-%define       V_base  2008-11-04
+%define       V_here  20100202
+%define       V_init  2010-02-02
+%define       V_base  2010-02-02
 
 #   package information
 Name:         nmake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      CPL
 Version:      %{V_here}
-Release:      20081105
+Release:      20100209
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
@@ -73,12 +73,9 @@ AutoReqProv:  no
     %setup -q -T -D -a 1
 
 %build
-    HOME=`pwd`; export HOME
     SHELL=/bin/sh; export SHELL
-    makeskip="3d|bzip|codexlib|coshell|cpp|cs|html|ksh93|mam|msgcc|pax|probe|proto|ss|tests|tw"
-    makeskip="$makeskip|libbz|libcmd|libcodex|libcoshell|libcs|libdll|libexpr|libmam|libodelta|libpp|librecsort|libsum|libuu|libvdelta|libz"
     $SHELL -c './bin/package "read" || true'
-    $SHELL -c './bin/package "make" CC="%{l_cc}" LDFLAGS="-static" MAKESKIP="$makeskip" || true'
+    $SHELL -c './bin/package "make" CC="%{l_cc}"'
 
 %install
     rm -rf $RPM_BUILD_ROOT
