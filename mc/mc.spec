@@ -42,8 +42,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20040130, make
 PreReq:       OpenPKG, openpkg >= 20040130
-BuildPreReq:  ncurses, glib
-PreReq:       ncurses, glib
+BuildPreReq:  ncurses, glib2, pcre
+PreReq:       ncurses, glib2, pcre
 AutoReq:      no
 AutoReqProv:  no
 
