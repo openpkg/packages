@@ -32,7 +32,7 @@
 %define       V_delicious    20061021
 %define       V_fontin       2
 %define       V_fontinsans   49
-%define       V_urw          1.41
+%define       V_urw          8.71
 %define       V_freefont     20090104
 %define       V_arkpandora   2.04
 %define       V_corefonts    20020815
@@ -59,7 +59,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100120
+Release:      20100211
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
