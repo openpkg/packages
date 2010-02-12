@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.36
-Release:      20100118
+Release:      20100212
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/uck/rlwrap/rlwrap-%{version}.tar.gz
@@ -71,6 +71,7 @@ AutoReqProv:  no
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --enable-spy-on-readline
     %{l_make} %{l_mflags -O}
 
