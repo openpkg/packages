@@ -16,7 +16,13 @@ if [ $# -ge 1 ]; then
             ;;
     esac
 fi
-exec @l_prefix@/bin/java \
+wrapper=""
+if [ ".$tool" = .Shell ]; then
+    if [ -x @l_prefix@/bin/rlwrap ]; then
+        wrapper="@l_prefix@/bin/rlwrap --command-name=h2 --history-filename=$HOME/.h2.shell.history --remember"
+    fi
+fi
+exec $wrapper @l_prefix@/bin/java \
    -Vsun-jdk \
    -cp @l_prefix@/lib/h2/h2.jar \
    "org.h2.tools.$tool" \
