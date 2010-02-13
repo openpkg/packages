@@ -1,14 +1,14 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-10-12 19:56:26 +0200
-+++ Makefile.in	2009-10-14 19:10:03 +0200
-@@ -58,8 +58,8 @@
+--- Makefile.in.orig	2010-02-13 11:03:26 +0100
++++ Makefile.in	2010-02-13 18:06:33 +0100
+@@ -62,8 +62,8 @@
  
  # Miscelaneous install paths
  bindir=$(prefix)/bin
--docdir=$(prefix)/share/doc/dwdiff-1.6.1
+-docdir=$(prefix)/share/doc/dwdiff-1.7
 -mandir=$(prefix)/share/man
 +docdir=$(prefix)/share/dwdiff
 +mandir=$(prefix)/man
  
- all: dwdiff linguas
+ all: dwdiff $(DWFILTER:yes=dwfilter) linguas
  
