@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_git       1.6.6.2
+%define       V_git       1.7.0
 %define       V_cogito    0.18.2
 %define       V_stgit     0.14.3
 %define       V_guilt     0.32.2
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_git}
-Release:      20100211
+Release:      20100213
 
 #   package options
 %option       with_doc     no
@@ -73,10 +73,8 @@ BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
 BuildPreReq:  zlib, openssl, curl, expat, libiconv
 PreReq:       zlib, openssl, curl, expat, libiconv
-%if "%{with_stgit}" == "yes"
 BuildPreReq:  python
 PreReq:       python
-%endif
 %if "%{with_tig}" == "yes"
 BuildPreReq:  ncurses
 PreReq:       ncurses
@@ -151,6 +149,7 @@ AutoReqProv:  no
         echo "GITWEB_LOGO           = /openpkg-cgi/gitweb.d/git-logo.png"
         echo "GITWEB_FAVICON        = /openpkg-cgi/gitweb.d/git-favicon.png"
         echo "GITWEB_PROJECTROOT    = %{l_prefix}/var/git"
+        echo "PYTHON_PATH           = %{l_prefix}/bin/python"
         echo "NEEDS_CRYPTO_WITH_SSL = YesPlease"
       ) >config.mak
       CC="%{l_cc}" \
