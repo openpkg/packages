@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2006-09-30 16:09:57 +0200
-+++ configure	2006-11-12 11:20:13 +0100
-@@ -23035,6 +23035,7 @@
+--- configure.orig	2010-01-21 14:26:59 +0100
++++ configure	2010-02-13 09:50:45 +0100
+@@ -23911,6 +23911,7 @@
  cat confdefs.h >>conftest.$ac_ext
  cat >>conftest.$ac_ext <<_ACEOF
  /* end confdefs.h.  */
@@ -9,10 +9,22 @@ Index: configure
  #include <stdio.h>
  #include <sys/types.h>
  #include <sys/socket.h>
+Index: src/options.c
+--- src/options.c.orig	2010-01-29 11:43:23 +0100
++++ src/options.c	2010-02-13 09:52:04 +0100
+@@ -1591,7 +1591,7 @@
+ #else
+     if((unsigned int)section->option.accept +
+             (unsigned int)section->option.program +
+-            (unsigned int)section->option.remote != 2)
++            (unsigned int)section->option.remote != (section->option.client ? 1 : 2))
+ #endif
+     {
+         config_error(line_number,
 Index: tools/Makefile.in
---- tools/Makefile.in.orig	2007-11-01 18:45:14.000000000 +0100
-+++ tools/Makefile.in	2008-03-28 18:04:57.000000000 +0100
-@@ -395,7 +395,7 @@
+--- tools/Makefile.in.orig	2010-01-21 14:26:58 +0100
++++ tools/Makefile.in	2010-02-13 09:50:45 +0100
+@@ -397,7 +397,7 @@
  		${INSTALL} -m 600 stunnel.pem $(DESTDIR)$(confdir)/stunnel.pem; \
  		rm stunnel.pem; \
  	fi
