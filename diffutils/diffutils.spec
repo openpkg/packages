@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      2.8.7
-Release:      20080101
+Version:      2.9
+Release:      20100214
 
 #   list of sources
-Source0:      ftp://alpha.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
+Source0:      ftp://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.gz
 Patch0:       diffutils.patch
 
 #   build information
@@ -52,7 +52,7 @@ AutoReqProv:  no
 %track
     prog diffutils = {
         version   = %{version}
-        url       = ftp://alpha.gnu.org/gnu/diffutils/
+        url       = ftp://ftp.gnu.org/gnu/diffutils/
         regex     = diffutils-(__VER__)\.tar\.gz
     }
 
@@ -65,13 +65,16 @@ AutoReqProv:  no
     CFLAGS="%{l_cflags -O}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --infodir=%{l_prefix}/info \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 

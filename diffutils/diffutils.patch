@@ -1,32 +1,20 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2004-03-08 00:51:09 +0100
-+++ lib/c-stack.c	2007-09-24 21:12:08 +0200
-@@ -63,6 +63,9 @@
- #include <stdlib.h>
- #include <string.h>
+--- lib/c-stack.c.orig	2010-01-08 11:35:21 +0100
++++ lib/c-stack.c	2010-02-14 14:28:22 +0100
+@@ -36,6 +36,10 @@
+ 
+ #include <config.h>
  
 +#if defined(__FreeBSD__)
 +#include <sys/types.h>
 +#endif
- #if HAVE_SYS_RESOURCE_H
- /* Include sys/time.h here, because...
-    SunOS-4.1.x <sys/resource.h> fails to include <sys/time.h>.
-
------------------------------------------------------------------------------
-
-Add option "-O" to diff3(1) in order to allow one to display information
-about the 2nd file (the ancestor/older one) not just under option "-A",
-but also under "-E" and "-X". This way one especially can get the
-consise output of "-E" (where only "unmerged" conflicts and overlaps are
-shown), but still get the verbose information (introduced with "|||||||
-<older-name>") about the ancestor/older file in the flagged/marked
-output. This way "diff3 -m -E -O" gives one the best resolution chances
-on a 3-way merge without having to deal with the useless (already
-"merged") information one would get under "diff3 -m -A". --rse 20070924
-
++
+ #ifndef __attribute__
+ # if __GNUC__ < 3
+ #  define __attribute__(x)
 Index: man/diff3.1
---- man/diff3.1.orig	2004-04-13 09:07:28 +0200
-+++ man/diff3.1	2007-09-24 21:42:43 +0200
+--- man/diff3.1.orig	2010-02-11 10:46:59 +0100
++++ man/diff3.1	2010-02-14 14:05:10 +0100
 @@ -38,6 +38,9 @@
  \fB\-a\fR  \fB\-\-text\fR
  Treat all files as text.
@@ -38,9 +26,9 @@ Index: man/diff3.1
  Strip trailing carriage return on input.
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2004-04-12 09:44:35 +0200
-+++ src/diff3.c	2007-09-24 21:21:38 +0200
-@@ -153,6 +153,9 @@
+--- src/diff3.c.orig	2010-02-11 10:39:17 +0100
++++ src/diff3.c	2010-02-14 14:05:10 +0100
+@@ -159,6 +159,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
  
@@ -50,7 +38,7 @@ Index: src/diff3.c
  /* If nonzero, include `:wq' at the end of the script
     to write out the file being edited.   */
  static bool finalwrite;
-@@ -234,7 +237,7 @@
+@@ -238,7 +241,7 @@
    textdomain (PACKAGE);
    c_stack_action (0);
  
@@ -59,7 +47,7 @@ Index: src/diff3.c
      {
        switch (c)
  	{
-@@ -269,6 +272,9 @@
+@@ -273,6 +276,9 @@
  	case 'e':
  	  incompat++;
  	  break;
@@ -69,7 +57,7 @@ Index: src/diff3.c
  	case 'T':
  	  initial_tab = true;
  	  break;
-@@ -1527,7 +1533,7 @@
+@@ -1529,7 +1535,7 @@
  	  leading_dot = false;
  	  if (type == DIFF_ALL)
  	    {
@@ -78,7 +66,7 @@ Index: src/diff3.c
  		{
  		  /* Append lines from FILE1.  */
  		  fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1665,7 +1671,7 @@
+@@ -1668,7 +1674,7 @@
  			D_RELLEN (b, mapping[FILE0], i), outputfile);
  	    }
  
@@ -87,4 +75,3 @@ Index: src/diff3.c
  	    {
  	      /* Put in lines from FILE1 with bracket.  */
  	      fprintf (outputfile, format_2nd, file1);
-
