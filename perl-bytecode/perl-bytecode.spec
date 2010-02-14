@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl            5.10
-%define       V_b_c             1.19
+%define       V_b_c             1.21
 %define       V_b_utils         0.08
 %define       V_b_recdeparse    0.04
 %define       V_b_generate      1.22
