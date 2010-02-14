@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_nhi1      0.5
+%define       V_libmsgque 4.3
+
 #   package information
 Name:         libmsgque
 Summary:      Message Queuing Infrastructure Library
-URL:          http://libmsgque.sourceforge.net/
+URL:          http://nhi1.berlios.de/
 Vendor:       Andreas Otto
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      3.8
-Release:      20091110
+Version:      %{V_libmsgque}
+Release:      20100214
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/libmsgque/libmsgque-%{version}.tar.gz
+Source0:      http://download.berlios.de/nhi1/NHI1-%{V_nhi1}.tar.gz
 Patch0:       libmsgque.patch
 
 #   build information
@@ -54,13 +58,13 @@ AutoReqProv:  no
 
 %track
     prog libmsgque = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/libmsgque/files/
-        regex     = libmsgque-(__VER__)\.tar\.gz
+        version   = %{V_nhi1}
+        url       = http://developer.berlios.de/project/showfiles.php?group_id=11384
+        regex     = NHI1-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n NHI1-%{V_nhi1}
     %patch -p0
 
 %build
@@ -77,12 +81,23 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man \
         --with-tclcfg-path=`pwd` \
         --disable-shared
-    %{l_make} %{l_mflags -O}
+    ( cd theLink/libmsgque
+      %{l_make} %{l_mflags -O}
+    ) || exit $?
 
 %install
     rm -rf $RPM_BUILD_ROOT
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    ( cd theLink/libmsgque
+      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    ) || exit $?
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man3
+    %{l_shtool} install -c -m 644 \
+        man/mann/msgque.h.n $RPM_BUILD_ROOT%{l_prefix}/man/man3/msgque.h.3
+    %{l_shtool} install -c -m 644 \
+        man/mann/libmsgqueref.n $RPM_BUILD_ROOT%{l_prefix}/man/man3/libmsgqueref.3
+    %{l_shtool} install -c -m 644 \
+        man/mann/libmsgquetut.n $RPM_BUILD_ROOT%{l_prefix}/man/man3/libmsgquetut.3
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

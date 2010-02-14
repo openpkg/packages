@@ -1,32 +1,13 @@
-Index: Makefile.in
---- Makefile.in.orig	2009-10-30 19:55:43 +0100
-+++ Makefile.in	2009-11-01 10:26:58 +0100
-@@ -277,10 +277,7 @@
- uudecode = @uudecode@
- AUTOMAKE_OPTIONS = check-news 
- ACLOCAL_AMFLAGS = -I m4
--SUBDIRS = src win performance example/c $(am__append_1) \
--	$(am__append_3) $(am__append_5) $(am__append_7) \
--	$(am__append_9) $(am__append_11) $(am__append_13) \
--	$(am__append_15) acmds docs
-+SUBDIRS = src
- mann_MANS = man/mann/libmsgque.n $(am__append_2) $(am__append_4) \
- 	$(am__append_6) $(am__append_8) $(am__append_10) \
- 	$(am__append_12) $(am__append_14) $(am__append_16)
-Index: configure
---- configure.orig	2009-10-30 19:30:25 +0100
-+++ configure	2009-11-01 10:26:38 +0100
-@@ -19476,13 +19476,6 @@
-       done
-     done
+Index: theLink/libmsgque/sys.c
+--- theLink/libmsgque/sys.c.orig	2010-01-28 10:37:47 +0100
++++ theLink/libmsgque/sys.c	2010-02-14 11:00:10 +0100
+@@ -643,7 +643,8 @@
+   pid_t pid;
  
--    if test -z "$TCL_LIBS"; then
--	{ $as_echo "$as_me:$LINENO: result: not found" >&5
--$as_echo "not found" >&6; }
--	{ { $as_echo "$as_me:$LINENO: error: Could not find tclConfig.sh in any of '$tclcnf'" >&5
--$as_echo "$as_me: error: Could not find tclConfig.sh in any of '$tclcnf'" >&2;}
--   { (exit 1); exit 1; }; }
--    fi
-   fi
-    if test x$sc_tcl = xyes; then
-   USE_TCL_TRUE=
+ #if defined(HAVE_POSIX_SPAWN)
+-  if (unlikely (posix_spawnp(&pid, name, NULL, NULL, (char *const *) argv, __environ) != 0)) {
++  extern char **environ;
++  if (unlikely (posix_spawnp(&pid, name, NULL, NULL, (char *const *) argv, environ) != 0)) {
+     goto error;
+   }
+   goto ok;
