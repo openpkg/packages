@@ -2,8 +2,8 @@ Postfix SQLite Lookup Table Support
 http://www.treibsand.com/postfix-sqlite/
 
 Index: src/global/Makefile.in
---- src/global/Makefile.in.orig	2009-02-13 02:25:05 +0100
-+++ src/global/Makefile.in	2009-07-05 21:16:55 +0200
+--- src/global/Makefile.in.orig	2009-10-07 02:09:52 +0200
++++ src/global/Makefile.in	2010-02-14 10:36:47 +0100
 @@ -4,7 +4,7 @@
  	clnt_stream.c conv_time.c db_common.c debug_peer.c debug_process.c \
  	defer.c deliver_completed.c deliver_flock.c deliver_pass.c \
@@ -31,7 +31,7 @@ Index: src/global/Makefile.in
  	dot_lockfile.h dot_lockfile_as.h dsb_scan.h dsn.h dsn_buf.h \
  	dsn_mask.h dsn_print.h dsn_util.h ehlo_mask.h ext_prop.h \
  	file_id.h flush_clnt.h header_opts.h header_token.h input_transp.h \
-@@ -862,6 +862,13 @@
+@@ -868,6 +868,13 @@
  dict_proxy.o: dict_proxy.h
  dict_proxy.o: mail_params.h
  dict_proxy.o: mail_proto.h
@@ -45,7 +45,7 @@ Index: src/global/Makefile.in
  domain_list.o: ../../include/match_list.h
  domain_list.o: ../../include/match_ops.h
  domain_list.o: ../../include/sys_defs.h
-@@ -1233,6 +1240,7 @@
+@@ -1239,6 +1246,7 @@
  mail_dict.o: dict_mysql.h
  mail_dict.o: dict_pgsql.h
  mail_dict.o: dict_proxy.h
@@ -54,8 +54,8 @@ Index: src/global/Makefile.in
  mail_dict.o: mail_dict.h
  mail_error.o: ../../include/name_mask.h
 Index: src/global/dict_sqlite.c
---- /dev/null	2009-07-05 21:16:41 +0200
-+++ src/global/dict_sqlite.c	2009-07-05 21:16:55 +0200
+--- src/global/dict_sqlite.c.orig	2010-02-14 10:36:47 +0100
++++ src/global/dict_sqlite.c	2010-02-14 10:36:47 +0100
 @@ -0,0 +1,278 @@
 +/*++
 +/* NAME
@@ -336,8 +336,8 @@ Index: src/global/dict_sqlite.c
 +}
 +#endif
 Index: src/global/dict_sqlite.h
---- /dev/null	2009-07-05 21:16:41 +0200
-+++ src/global/dict_sqlite.h	2009-07-05 21:16:55 +0200
+--- src/global/dict_sqlite.h.orig	2010-02-14 10:36:47 +0100
++++ src/global/dict_sqlite.h	2010-02-14 10:36:47 +0100
 @@ -0,0 +1,32 @@
 +#ifndef _DICT_SQLITE_H_INCLUDED_
 +#define _DICT_SQLITE_H_INCLUDED_
@@ -373,7 +373,7 @@ Index: src/global/dict_sqlite.h
 +#endif
 Index: src/global/mail_dict.c
 --- src/global/mail_dict.c.orig	2008-01-08 22:07:47 +0100
-+++ src/global/mail_dict.c	2009-07-05 21:16:55 +0200
++++ src/global/mail_dict.c	2010-02-14 10:36:47 +0100
 @@ -36,6 +36,7 @@
  #include <dict_ldap.h>
  #include <dict_mysql.h>
