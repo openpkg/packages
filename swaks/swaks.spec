@@ -24,18 +24,18 @@
 #   package information
 Name:         swaks
 Summary:      Swiss Army Knife SMTP Testing Tool
-URL:          http://www.jetmore.org/john/code/#swaks
+URL:          http://www.jetmore.org/john/code/swaks/
 Vendor:       John Jetmore
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      20061116.0
-Release:      20080220
+Version:      20100211.0
+Release:      20100214
 
 #   list of sources
-Source0:      http://www.jetmore.org/john/code/swaks.%{version}
+Source0:      http://www.jetmore.org/john/code/swaks/swaks-%{version}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -53,26 +53,26 @@ AutoReqProv:  no
 %track
     prog swaks = {
         version   = %{version}
-        url       = http://www.jetmore.org/john/code/#swaks
-        regex     = swaks\.(\d+(\.\d+)+)
+        url       = http://www.jetmore.org/john/code/swaks/
+        regex     = swaks-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -T -c
+    %setup -q
 
 %build
-    :
+    pod2man doc/ref.pod >swaks.1
 
 %install
     rm -rf $RPM_BUILD_ROOT
-
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 \
         -e 's;^#!/usr/bin/\(perl.*\)$;#!%{l_prefix}/bin/\1;' \
-       %{SOURCE swaks.%{version}} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/swaks
-
+        swaks $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        swaks.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
