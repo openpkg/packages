@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 2.2.14p2
+%define       V_dist 2.2.14-p2
+
 #   package information
 Name:         unixodbc
 Summary:      Unix ODBC Toolkit
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      2.2.14
-Release:      20081121
+Version:      %{V_opkg}
+Release:      20100216
 
 #   list of sources
-Source0:      http://www.unixodbc.org/unixODBC-%{version}.tar.gz
+Source0:      http://www.unixodbc.org/unixODBC-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -52,13 +56,13 @@ Conflicts:    iodbc
 
 %track
     prog unixodbc = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://www.unixodbc.org/download.html
         regex     = unixODBC-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n unixODBC-%{version}
+    %setup -q -n unixODBC-%{V_dist}
 
 %build
     #   configure toolkit
