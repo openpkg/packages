@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      GPL
-Version:      1.87
-Release:      20080101
+Version:      1.88
+Release:      20100216
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/gnu/units/units-%{version}.tar.gz
