@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mapping
 License:      GPL
-Version:      2.3
-Release:      20090327
+Version:      2.4
+Release:      20100217
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/cdpr/cdpr-%{version}.tgz

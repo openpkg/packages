@@ -1,15 +1,19 @@
---- cdpr.c.orig	Wed Nov 19 17:53:13 2003
-+++ cdpr.c	Wed Nov 19 17:54:06 2003
-@@ -639,7 +639,7 @@
- 	pcap_lookupnet(dev, &net, &mask, errbuf);
+Index: Makefile
+--- Makefile.orig	2010-02-15 20:39:49.000000000 +0100
++++ Makefile	2010-02-17 18:18:40.000000000 +0100
+@@ -18,7 +18,7 @@
+ #LDFLAGS = -lsocket -lnsl -lpcap
  
- 	/* Open the pcap device */
--	if((handle = pcap_open_live(dev, BUFSIZ, 1, 0, errbuf)) == NULL)
-+	if((handle = pcap_open_live(dev, BUFSIZ, 1, 1000, errbuf)) == NULL)
- 	{
- 		printf("Error opening device (%s)\n", errbuf);
- 		exit(1);
-@@ -656,11 +656,6 @@
+ cdpr: cdpr.c cdprs.c conffile.c cdp.h cdpr.h
+-	gcc $(CFLAGS) cdpr.c cdprs.c conffile.c $(LDFLAGS) -o cdpr
++	$(CC) $(CFLAGS) cdpr.c cdprs.c conffile.c $(LDFLAGS) -o cdpr $(LIBS)
+ 
+ clean:
+ 	rm -f cdpr
+Index: cdpr.c
+--- cdpr.c.orig	2010-02-15 20:49:19.000000000 +0100
++++ cdpr.c	2010-02-17 18:20:16.000000000 +0100
+@@ -713,11 +713,6 @@
  	pcap_setfilter(handle, &filter);
  	pcap_freecode(&filter);
  
@@ -21,7 +25,7 @@
  
  	/* Get the next packet that comes in, we only need one */
  	printf("Waiting for CDP advertisement:\n");
-@@ -671,11 +666,7 @@
+@@ -728,11 +723,6 @@
  	do
  	{
  		packet = pcap_next(handle, &header);
@@ -30,19 +34,6 @@
 -#else
 -		usleep(10000);
 -#endif
-+
- 	} while ((!packet) && ( timeout=((start_time+seconds) > (unsigned int)time(NULL))) );
+ 	} while ((packet == NULL) && ( timeout=((start_time+seconds) > (unsigned int)time(NULL))) );
  
  	/*
-Index: Makefile
---- Makefile.orig	2003-10-23 01:18:47.000000000 +0200
-+++ Makefile	2003-12-13 14:34:47.000000000 +0100
-@@ -17,7 +17,7 @@
- #LDFLAGS = -lsocket -lnsl -lpcap
- 
- cdpr: cdpr.c cdprs.c conffile.c cdp.h cdpr.h
--	gcc $(CFLAGS) cdpr.c cdprs.c conffile.c $(LDFLAGS) -o cdpr
-+	$(CC) $(CFLAGS) cdpr.c cdprs.c conffile.c $(LDFLAGS) -o cdpr $(LIBS)
- 
- clean:
- 	rm -f cdpr
