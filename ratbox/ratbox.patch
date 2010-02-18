@@ -10,9 +10,9 @@ Index: ratbox-respond-1.0/ratbox-respond/configure
  
  echo "$as_me:$LINENO: checking for OpenSSL" >&5
  echo $ECHO_N "checking for OpenSSL... $ECHO_C" >&6
-Index: ratbox-services-1.2.2/configure
---- ratbox-services-1.2.2/configure.orig	2010-01-03 19:58:07 +0100
-+++ ratbox-services-1.2.2/configure	2010-02-05 11:20:47 +0100
+Index: ratbox-services-1.2.3/configure
+--- ratbox-services-1.2.3/configure.orig	2010-01-03 19:58:07 +0100
++++ ratbox-services-1.2.3/configure	2010-02-05 11:20:47 +0100
 @@ -4707,7 +4707,7 @@
  
  	{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for -lsqlite3 in given path" >&5
@@ -31,9 +31,9 @@ Index: ratbox-services-1.2.2/configure
      eval ac_val=\$$ac_var
      case $ac_val in #(
      *${as_nl}*)
-Index: ratbox-services-1.2.2/include/config.h
---- ratbox-services-1.2.2/include/config.h.orig	2010-02-04 20:16:21 +0100
-+++ ratbox-services-1.2.2/include/config.h	2010-02-05 11:20:24 +0100
+Index: ratbox-services-1.2.3/include/config.h
+--- ratbox-services-1.2.3/include/config.h.orig	2010-02-04 20:16:21 +0100
++++ ratbox-services-1.2.3/include/config.h	2010-02-05 11:20:24 +0100
 @@ -9,7 +9,7 @@
  #define PID_PATH	RUNDIR "/ratbox-services.pid"
  #define LOG_PATH	LOGDIR "/ratbox-services.log"
