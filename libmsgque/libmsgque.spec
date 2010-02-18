@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nhi1      0.5
-%define       V_libmsgque 4.3
+%define       V_nhi1      0.6
+%define       V_libmsgque 4.4
 
 #   package information
 Name:         libmsgque
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      GPL
 Version:      %{V_libmsgque}
-Release:      20100214
+Release:      20100218
 
 #   list of sources
 Source0:      http://download.berlios.de/nhi1/NHI1-%{V_nhi1}.tar.gz
