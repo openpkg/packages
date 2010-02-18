@@ -80,7 +80,7 @@
 %define       V_module_flexifilter_cite    6.x-1.0
 %define       V_module_footermap           6.x-1.5
 %define       V_module_footnotes           6.x-2.2
-%define       V_module_forum_access        6.x-1.2
+%define       V_module_forum_access        6.x-1.3
 %define       V_module_forumthread         6.x-1.1
 %define       V_module_freelinking         6.x-1.8
 %define       V_module_front               6.x-1.2
@@ -153,7 +153,7 @@
 %define       V_module_slideshow_creator   6.x-1.32
 %define       V_module_splash              6.x-2.5
 %define       V_module_stringoverrides     6.x-1.7
-%define       V_module_subscriptions       6.x-1.1
+%define       V_module_subscriptions       6.x-1.2
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.1
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100216
+Release:      20100218
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
