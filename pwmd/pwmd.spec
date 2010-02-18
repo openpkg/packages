@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pwmd     2.5
+%define       V_pwmd     2.6
 %define       V_libpwmd  6.0.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      GPL
 Version:      %{V_pwmd}.%{V_libpwmd}
-Release:      20100212
+Release:      20100218
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/bjk/pwmd-%{V_pwmd}.tar.gz
