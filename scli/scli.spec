@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      0.3.1
-Release:      20080101
+Version:      0.4.0
+Release:      20100220
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/scli/scli-%{version}.tar.gz
