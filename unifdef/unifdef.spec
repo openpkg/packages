@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      1.334
-Release:      20100120
+Version:      1.347
+Release:      20100220
 
 #   list of sources
 Source0:      http://dotat.at/prog/unifdef/unifdef-%{version}.tar.gz
