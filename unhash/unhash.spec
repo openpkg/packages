@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.0
-Release:      20100110
+Version:      1.1
+Release:      20100220
 
 #   list of sources
 Source0:      http://www.dxp2532.info/tools/unhash-%{version}.tar.bz2

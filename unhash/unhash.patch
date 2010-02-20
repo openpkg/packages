@@ -1,12 +1,12 @@
 Index: Makefile
---- Makefile.orig	2008-04-29 04:44:46 +0200
-+++ Makefile	2008-05-19 20:02:19 +0200
-@@ -9,11 +9,12 @@
+--- Makefile.orig	2009-12-14 21:24:57.000000000 +0100
++++ Makefile	2010-02-20 20:17:28.000000000 +0100
+@@ -16,11 +16,12 @@
  #
- # Don't use compiler optimizations, they seem to slow the runtime.
+ # Compiler and requied object files
  #
 +LDFLAGS =
- LIBS = -lssl
+ CC = gcc
  OBJS = functions.o md5crack.o sha1crack.o unhash.o
  
  all: $(OBJS)
