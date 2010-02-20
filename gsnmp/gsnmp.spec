@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Network
 License:      GPL
-Version:      0.2.0
-Release:      20080101
+Version:      0.3.0
+Release:      20100220
 
 #   list of sources
 Source0:      ftp://ftp.ibr.cs.tu-bs.de/local/gsnmp/gsnmp-%{version}.tar.gz
