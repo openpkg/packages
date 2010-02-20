@@ -36,13 +36,14 @@ Class:        EVAL
 Group:        Network
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20100110
+Release:      20100220
 
 #   package options
 %option       with_threads yes
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gnet/%{V_major}/gnet-%{version}.tar.gz
+Patch0:       gnet.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -75,6 +76,7 @@ AutoReqProv:  no
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
