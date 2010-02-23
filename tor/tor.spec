@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.2.8-alpha
-%define       V_opkg  0.2.2.8
+%define       V_dist  0.2.2.9-alpha
+%define       V_opkg  0.2.2.9
 
 #   package information
 Name:         tor
@@ -36,13 +36,12 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20100129
+Release:      20100223
 
 #   list of sources
 Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz
 Source1:      rc.tor
 Source2:      torrc
-Patch0:       tor.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -77,7 +76,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q -n tor-%{V_dist}
-    %patch -p0
 
 %build
     libs=""
