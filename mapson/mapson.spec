@@ -31,16 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      3.0
-Release:      20080101
+Version:      3.3
+Release:      20100225
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
-Source1:      setenv.h
-Source2:      setenv.c
-Source3:      unsetenv.h
-Source4:      unsetenv.c
-Patch0:       mapson.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -64,11 +59,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
-    touch aclocal.m4
-    mkdir libsetenv libunsetenv
-    cp %{SOURCE setenv.c} %{SOURCE setenv.h} libsetenv/
-    cp %{SOURCE unsetenv.c} %{SOURCE unsetenv.h} libunsetenv/
 
 %build
     CC="%{l_cc}" \
@@ -80,6 +70,8 @@ AutoReqProv:  no
     LIBS="-lgetopt" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --datadir=%{l_prefix}/share/mapson \
         --sysconfdir=%{l_prefix}/etc/mapson \
         --with-mta=%{l_prefix}/sbin/sendmail
     %{l_make} %{l_mflags}
@@ -89,6 +81,8 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/mapson/*-sample
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mapson/*-sample
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/include/*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
