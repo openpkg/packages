@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.2.1
-%define       V_dist   3.2.1
-%define       V_subdir 3.2.1.0
+%define       V_opkg   3.2.2
+%define       V_dist   3.2.2
+%define       V_subdir 3.2.2.0
 
 #   package information
 Name:         gjrand
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100215
+Release:      20100226
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/gjrand/gjrand-%{V_dist}.tar.bz2
