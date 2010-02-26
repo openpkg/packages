@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        System
 License:      GPL
-Version:      1.7.4.2
-Release:      20100119
+Version:      1.7.5
+Release:      20100226
 
 #   list of sources
 Source0:      http://www.openwall.com/john/g/john-%{version}.tar.gz
