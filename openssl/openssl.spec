@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSL
 License:      BSD-style
-Version:      0.9.8l
-Release:      20091224
+Version:      0.9.8m
+Release:      20100226
 
 #   package options
 %option       with_zlib     no
