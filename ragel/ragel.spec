@@ -32,11 +32,10 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      6.6
-Release:      20091204
+Release:      20100227
 
 #   list of sources
 Source0:      http://www.complang.org/ragel/ragel-%{version}.tar.gz
-Patch0:       ragel.patch
 
 #   build information
 Prefix:       %{l_prefix}
@@ -68,7 +67,6 @@ AutoReqProv:  no
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
