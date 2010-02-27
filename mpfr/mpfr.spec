@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20100124
+Release:      20100227
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -74,7 +74,9 @@ PreReq:       gmp
 
 %prep
     %setup -q -n mpfr-%{V_base}
-    %patch -p1 -P 0 1 2
+    %patch -p1 -P 0
+    %patch -p1 -P 1
+    %patch -p1 -P 2
 
 %build
     CC="%{l_cc}" \
