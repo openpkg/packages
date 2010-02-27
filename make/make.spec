@@ -39,12 +39,8 @@ Source0:      ftp://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
 Patch0:       make.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050726
-PreReq:       OpenPKG, openpkg >= 20050726
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     This is the GNU variant of make(1). The purpose of this utility is
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_shtool} subst -v \
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

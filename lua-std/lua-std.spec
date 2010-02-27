@@ -43,14 +43,10 @@ Release:      20090909
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/stdlib-%{V_std}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  lua
 PreReq:       lua, lua-regex
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Lua extension package for standard library functions.
@@ -73,7 +69,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/%{V_lua}
     %{l_shtool} install -c -m 644 \
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

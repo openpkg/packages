@@ -39,14 +39,10 @@ Source0:      http://www.klomp.org/mod_roaming/mod_roaming-%{version}.tar.gz
 Source1:      apache-roaming.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ?
@@ -66,7 +62,6 @@ AutoReqProv:  no
     %{l_prefix}/sbin/apxs -c mod_roaming.c
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -91,7 +86,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -41,13 +41,9 @@ Source2:      smokeping.html
 Source3:      rc.smokeping
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       perl, perl-www, rrdtool, rrdtool::with_perl = yes, fping, MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SmokePing is a latency logging and graphing system. It consists of
@@ -80,7 +76,6 @@ AutoReqProv:  no
     :
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -131,7 +126,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -38,13 +38,9 @@ Release:      20080101
 Source0:      http://people.freebsd.org/~scop/cvsweb/cvsweb-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, rcs, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, rcs, perl
 PreReq:       perl-sys, perl-www, cvs, gzip, tar, infozip
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     cvsweb is a WWW CGI script that allows remote users to browse a CVS
@@ -73,7 +69,6 @@ AutoReqProv:  no
         cvsweb.conf
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cvsweb \
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

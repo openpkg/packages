@@ -42,12 +42,8 @@ Release:      20100121
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, gcc
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, gcc
 
 %description
     Caml is a strongly-typed functional programming language from the ML
@@ -76,7 +72,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} opt.opt
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e "s;^PREFIX=%{l_prefix};PREFIX=$RPM_BUILD_ROOT%{l_prefix};" \
         config/Makefile
@@ -108,5 +103,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

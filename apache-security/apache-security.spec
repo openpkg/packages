@@ -46,14 +46,10 @@ Source2:      apache-security.conf
 Patch0:       apache-security.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apr, libxml, pcre, curl, lua
 PreReq:       apache, apr, libxml, pcre, curl, lua
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Security extension module for the Apache HTTP webserver.
@@ -137,7 +133,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

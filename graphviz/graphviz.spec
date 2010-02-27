@@ -51,10 +51,8 @@ Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Struc
 Patch0:       graphviz.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype, png, zlib, jpeg, gd
 PreReq:       freetype, png, zlib, jpeg, gd
 %if "%{with_x11}" == "yes"
@@ -69,8 +67,6 @@ PreReq:       perl, perl-sys
 BuildPreReq:  pango, cairo
 PreReq:       pango, cairo
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Graphviz is a set of graph drawing tools. Graph drawing addresses
@@ -206,5 +202,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

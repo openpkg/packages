@@ -38,15 +38,11 @@ Release:      20080101
 Source0:      java-gcj.txt
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       java
 BuildPreReq:  gcc >= 4.2, gcc::with_java = yes, ecj, fastjar, gjdoc
 PreReq:       gcc >= 4.2, gcc::with_java = yes, ecj, fastjar, gjdoc
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a glue package to provide a minimum Sun Java JDK/JRE like
@@ -133,7 +129,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   unconditionally (re)register

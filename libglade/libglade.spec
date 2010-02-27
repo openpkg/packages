@@ -42,14 +42,10 @@ Release:      20090317
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/libglade/%{V_major}/libglade-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gtk2, libxml
 PreReq:       gtk2, libxml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libglade is a library that performs a similar job to the C source
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -44,14 +44,10 @@ Source1:      xfig.sh
 Patch0:       xfig.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, transfig
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11, transfig
 BuildPreReq:  zlib, jpeg, png, xpm, xaw3d
 PreReq:       zlib, jpeg, png, xpm, xaw3d
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     xfig is an X Window System tool for creating basic vector graphics,
@@ -101,7 +97,6 @@ AutoReqProv:  no
     %{l_make} xfig CC="%{l_cc}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install binaries
     %{l_make} install INSTALL='%{l_shtool} install'
@@ -133,5 +128,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

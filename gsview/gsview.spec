@@ -39,14 +39,10 @@ Source0:      ftp://mirror.cs.wisc.edu/pub/mirrors/ghost/ghostgum/gsview-%{versi
 Patch0:       gsview.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GSview is a graphical interface for Ghostscript, the interpreter for
@@ -86,7 +82,6 @@ AutoReqProv:  no
         PLINK="$ldflags $libs -L`%{l_rc} --query x11_libdir`"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} -f srcunx/unx.mak install \
         GSVIEW_ROOT="$RPM_BUILD_ROOT%{l_prefix}" \
         GSVIEW_ETCPATH="$RPM_BUILD_ROOT%{l_prefix}/etc" \
@@ -100,5 +95,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

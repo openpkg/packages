@@ -41,12 +41,8 @@ Source2:      rc.daemontools
 Patch0:       daemontools.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Daemontools is a small set of utilities for controlling processes
@@ -107,7 +103,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

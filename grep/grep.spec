@@ -38,14 +38,10 @@ Release:      20090211
 Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, texinfo
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  pcre
 PreReq:       pcre
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Grep searches the named input FILEs (or standard input if no files are
@@ -83,7 +79,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" install
     rm  -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

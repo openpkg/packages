@@ -40,10 +40,8 @@ Source1:      weaveserver.conf
 Patch0:       weaveserver.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_json = yes
@@ -51,8 +49,6 @@ PreReq:       apache-php::with_sqlite = yes
 PreReq:       php
 PreReq:       php::with_json = yes
 PreReq:       php::with_sqlite = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a minimum server for the Mozilla Firefox Weave Sync addon.
@@ -81,7 +77,6 @@ AutoReqProv:  no
     ) >create_user.sh
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
@@ -103,7 +98,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

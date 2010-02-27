@@ -45,10 +45,8 @@ Source1:      cvstrac.cgi
 Patch0:       cvstrac.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_cvs}" == "yes"
 PreReq:       cvs, rcs
 %endif
@@ -60,8 +58,6 @@ PreReq:       git
 %endif
 BuildPreReq:  sqlite >= 3.2
 PreReq:       sqlite >= 3.2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CVSTrac provides repository browsing, changeset tracking, issue
@@ -106,7 +102,6 @@ AutoReqProv:  no
     done
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
@@ -135,7 +130,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

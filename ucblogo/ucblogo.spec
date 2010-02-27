@@ -39,12 +39,8 @@ Source0:      ftp://anarres.cs.berkeley.edu/pub/ucblogo/ucblogo-%{version}.tar.g
 Patch0:       ucblogo.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Berkeley Logo (ucblogo) is an interpreter for the Logo programming
@@ -80,7 +76,6 @@ AutoReqProv:  no
         LIBLOC="%{l_prefix}/lib/ucblogo"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         BINDIR="$RPM_BUILD_ROOT%{l_prefix}/bin" \
         LIBLOC="$RPM_BUILD_ROOT%{l_prefix}/lib/ucblogo"
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

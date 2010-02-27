@@ -42,12 +42,8 @@ Release:      20091224
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The Boehm-Demers-Weiser conservative garbage collector can be used
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

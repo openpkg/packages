@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/grepmail/grepmail-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= 5.8.3, perl-mail >= 5.8.3, perl-sys >= 5.8.3
 
 %description
     Search for emails in a normal or compressed mailbox using a regular
@@ -63,7 +59,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/pod2man grepmail >grepmail.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -77,5 +72,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

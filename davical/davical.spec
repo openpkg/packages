@@ -52,10 +52,8 @@ Source5:      rc.davical
 Patch0:       davical.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 %if "%{with_ssl}" == "yes"
@@ -65,8 +63,6 @@ PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
 PreReq:       apache-php::with_gettext = yes
 PreReq:       postgresql
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The DAViCal CalDAV Server is a repository for calendar, schedule,
@@ -156,7 +152,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

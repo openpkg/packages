@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/mdbtools/mdbtools-%{version}.tar.
 Patch0:       mdbtools.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, ncurses, libiconv, gettext, glib2
 PreReq:       readline, ncurses, libiconv, gettext, glib2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The MDB Tools project is a effort to document the MDB file format
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

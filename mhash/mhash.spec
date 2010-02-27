@@ -39,12 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/mhash/mhash-%{version
 Patch0:       mhash.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg
 PreReq:       OpenPKG, openpkg
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mhash is a thread-safe hash library, implemented in C, and provides a
@@ -75,7 +71,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

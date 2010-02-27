@@ -61,10 +61,8 @@ Source6:      rc.git
 Patch0:       git.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gcc, make, perl-openpkg
 %if "%{with_doc}" == "yes"
 BuildPreReq:  asciidoc, xmlto
@@ -82,8 +80,6 @@ PreReq:       ncurses
 %if "%{with_gcutils}" == "yes"
 BuildPreReq:  gzip
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GIT is a "directory content manager" designed to handle absolutely
@@ -218,7 +214,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install GIT core
     ( cd git-%{V_git}
@@ -337,5 +332,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -51,16 +51,12 @@ Source7:      flowscan.cf
 Patch0:       flowscan.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 PreReq:       perl, perl-net, perl-xml, perl-sys, perl-crypto, perl-www
 BuildPreReq:  rrdtool, flowtools, flowtools::with_perl = yes
 PreReq:       rrdtool, flowtools, flowtools::with_perl = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     FlowScan analyzes and reports on Internet Protocol (IP) flow data
@@ -180,7 +176,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

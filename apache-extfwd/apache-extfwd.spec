@@ -39,14 +39,10 @@ Source0:      http://www.openinfo.co.uk/apache/extract_forwarded-%{version}.tar.
 Source1:      apache-extfwd.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apache::with_mod_proxy = yes, apr
 PreReq:       apache, apache::with_mod_proxy = yes, apr
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the X-Forwarded-For header extraction extension module for
@@ -87,7 +83,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -50,16 +50,12 @@ Source3:      milter.pc
 Patch0:       milter.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     MILTER is the mail and SMTP protocol filtering API developed with
@@ -122,7 +118,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install C API
     ( cd sendmail-%{V_libmilter}
@@ -168,7 +163,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   create run-time directory of MILTER application sockets

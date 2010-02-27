@@ -44,12 +44,8 @@ Patch0:       http://download.openpkg.org/components/versioned/unarj/unarj_%{V_b
 Patch1:       unarj.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     UNARJ is an unpacking tool for ARJ format files.
@@ -75,7 +71,6 @@ AutoReqProv:  no
     %{l_cc} %{l_cflags -O} -DUNIX -I. -o unarj unarj.c decode.c environ.c
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

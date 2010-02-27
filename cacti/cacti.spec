@@ -42,10 +42,8 @@ Source3:      cacti-apache.conf
 Source4:      rc.cacti
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       rrdtool, mysql, snmp, perl, php, dcron
 PreReq:       apache
 PreReq:       apache-php
@@ -56,8 +54,6 @@ PreReq:       php
 PreReq:       php::with_mysql = yes
 PreReq:       php::with_mm = yes
 PreReq:       php::with_xml = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Cacti is a complete PHP-driven frontend to RRDTool. It stores all
@@ -80,7 +76,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -182,7 +177,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

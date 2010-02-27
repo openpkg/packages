@@ -42,10 +42,8 @@ Release:      20090418
 %option       with_x11          yes
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_rdbms_sqlite}" == "yes"
 PreReq:       sqlite
 %endif
@@ -73,8 +71,6 @@ PreReq:       perl-dbi::with_pgsql = yes
 PreReq:       perl-dbi::with_mysql = yes
 %endif
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the OpenPKG Meta Package for RDBMS. Installing this and its

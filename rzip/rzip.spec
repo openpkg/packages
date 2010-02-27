@@ -39,12 +39,8 @@ Source0:      http://rzip.samba.org/ftp/rzip/rzip-%{version}.tar.gz
 Patch0:       rzip.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bzip2
-PreReq:       OpenPKG, openpkg >= 20040130, bzip2
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bzip2
+PreReq:       OpenPKG, openpkg >= 20100101, bzip2
 
 %description
     RZIP is a compression program, similar in functionality to GZIP
@@ -73,7 +69,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

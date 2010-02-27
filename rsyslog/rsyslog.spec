@@ -46,10 +46,8 @@ Source2:      rc.rsyslog
 Patch0:       rsyslog.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, librelp >= 0.1.1
 PreReq:       zlib, librelp >= 0.1.1
 %if "%{with_kerberos}" == "yes"
@@ -64,8 +62,6 @@ PreReq:       mysql
 BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Rsyslog is an enhanced multi-threaded syslogd(8) supporting, among
@@ -119,7 +115,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install program
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -157,7 +152,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

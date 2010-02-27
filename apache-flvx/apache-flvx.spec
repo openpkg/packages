@@ -39,12 +39,8 @@ Source0:      mod_flvx.c
 Source1:      apache-flvx.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make
-PreReq:       OpenPKG, openpkg >= 20060823, apache
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
+PreReq:       OpenPKG, openpkg >= 20100101, apache
 
 %description
     This is an Apache module for requesting Adobe Flash Video (FLV)
@@ -90,7 +86,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -42,14 +42,10 @@ Release:      20080101
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/gtkmm/%{V_gtkmm_major}/gtkmm-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gtk2, glibmm >= 2.12.9, cairomm >= 1.2
 PreReq:       gtk2, glibmm >= 2.12.9, cairomm >= 1.2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GTKmm is the official C++ API for the popular GUI library GTK+.
@@ -90,7 +86,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     mv $RPM_BUILD_ROOT%{l_prefix}/include/atkmm-*/* \
         $RPM_BUILD_ROOT%{l_prefix}/include
@@ -117,5 +112,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

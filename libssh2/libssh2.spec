@@ -47,14 +47,10 @@ Source1:      http://www.libssh.org/files/libssh-%{V_libssh}.tar.gz
 Patch0:       libssh2.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, cmake, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, cmake, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This package contains both libssh2, a C library implementing the
@@ -109,7 +105,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd libssh2-%{V_libssh2}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -122,5 +117,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

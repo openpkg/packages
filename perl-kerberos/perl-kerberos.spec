@@ -51,14 +51,10 @@ Source4:      http://www.cpan.org/authors/id/S/SH/SHUQUE/Authen-Krb5Password-%{V
 Patch0:       perl-kerberos.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  kerberos
 PreReq:       kerberos
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for use with MIT Kerberos:
@@ -106,7 +102,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     kerberos_cflags="`%{l_prefix}/bin/krb5-config --cflags`"
     kerberos_libs="`%{l_prefix}/bin/krb5-config --libs`"
@@ -148,5 +143,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

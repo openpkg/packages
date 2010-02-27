@@ -57,10 +57,8 @@ Source7:      fsl.nagios
 Patch0:       nagios.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, apache, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, apache, MTA
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl-openpkg
 BuildPreReq:  perl, perl-net, perl-util
@@ -74,8 +72,6 @@ PreReq:       traceroute, openssl, openssh, coreutils, fping, nail, snmp
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Nagios is a system and network monitoring application. It watches
@@ -176,7 +172,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -250,7 +245,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

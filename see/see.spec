@@ -44,10 +44,8 @@ Source0:      http://www.adaptive-enterprises.com.au/~d/software/see/see-%{versi
 Patch0:       see.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_gc}" == "yes"
 BuildPreReq:  gc
 PreReq:       gc
@@ -60,8 +58,6 @@ PreReq:       pcre
 BuildPreReq:  readline
 PreReq:       readline
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ECMAScript is a standardized language also known variously as
@@ -116,7 +112,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsee.so*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libsee.la
@@ -128,5 +123,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

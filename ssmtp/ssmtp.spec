@@ -46,10 +46,8 @@ Source3:      fsl.ssmtp
 Patch0:       ssmtp.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -58,8 +56,6 @@ PreReq:       fsl
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     MTA
 Conflicts:    exim, postfix, sendmail
 
@@ -99,7 +95,6 @@ Conflicts:    exim, postfix, sendmail
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/ssmtp \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -152,5 +147,4 @@ Conflicts:    exim, postfix, sendmail
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

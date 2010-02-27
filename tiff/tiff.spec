@@ -41,18 +41,14 @@ Release:      20091105
 Source0:      ftp://ftp.remotesensing.org/pub/libtiff/tiff-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  jpeg, zlib
 PreReq:       jpeg, zlib
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc
 PreReq:       gcc
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Tag Image File Format (TIFF) is a widely used format for storing
@@ -134,7 +130,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags -O} install DESTDIR=$RPM_BUILD_ROOT
 %if "%{with_cxx}" == "yes"
     #   conditionally install libtiff_cxx just like the Makefile does
@@ -158,5 +153,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

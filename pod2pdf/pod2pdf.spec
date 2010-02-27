@@ -38,14 +38,10 @@ Release:      20090717
 Source0:      http://perl.jonallen.info/pub/Main/Pod2Pdf/pod2pdf-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-gfx, perl-parse
 PreReq:       perl, perl-gfx, perl-parse
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     pod2pdf converts a document marked up in Perl's Plain Old Document
@@ -66,7 +62,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg configure build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
@@ -74,5 +69,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

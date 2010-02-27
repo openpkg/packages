@@ -41,16 +41,12 @@ Release:      20080101
 Source0:      ftp://ftp.ossp.org/pkg/lib/cfg/cfg-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OSSP cfg is a ISO-C library for parsing arbitrary C/C++-style
@@ -92,7 +88,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d perl install
@@ -106,5 +101,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -57,10 +57,8 @@ Patch0:       sqlite.patch
 Patch1:       sqlite.patch.odbc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gawk, tcl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gawk, tcl
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline
@@ -73,8 +71,6 @@ PreReq:       ODBC
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SQLite is a C library that implements an embeddable SQL database
@@ -247,7 +243,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   optionally link into ODBC

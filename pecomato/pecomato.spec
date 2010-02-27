@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://www.mollux.org/projects/pecomato/download/sources/pecomato-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, python
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, python
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     PECoMaTo stands for Picture-Embedded Contents Manipulation Tool.
@@ -94,7 +90,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -113,5 +108,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -48,14 +48,10 @@ Source6:      vtysh.conf
 Patch0:       quagga.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline
 PreReq:       readline
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    zebra
 
 %description
@@ -111,7 +107,6 @@ Conflicts:    zebra
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -151,7 +146,6 @@ Conflicts:    zebra
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -77,10 +77,8 @@ Source15:     yaml.yml
 Patch0:       yaml.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg, perl-module
 PreReq:       perl
@@ -97,8 +95,6 @@ PreReq:       ruby
 BuildPreReq:  java, JAVA-JDK, ant
 PreReq:       java, JAVA-JDK
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     YAML Ain't Markup Language (YAML) is an international collaboration
@@ -270,7 +266,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install YAML C API
     ( cd yaml-%{V_libyaml}
@@ -345,5 +340,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

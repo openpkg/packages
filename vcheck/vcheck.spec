@@ -39,12 +39,8 @@ Source0:      http://www.tu-ilmenau.de/~gomar/stuff/vcheck/vcheck-%{version}.tar
 Patch0:       vcheck.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-www
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-www
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www
 
 %description
     vcheck is a rather complex and highly configurable program designed
@@ -68,7 +64,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/pod2man vcheck >vcheck.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

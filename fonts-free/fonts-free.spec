@@ -91,12 +91,8 @@ Source25:     fonts-free.txt
 Source26:     fonts-free.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, cabextract, xz
-PreReq:       OpenPKG, openpkg >= 20060823, fontconfig
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
+PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
 
 %description
     This is a collection of high-quality fonts which are freely
@@ -263,7 +259,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install description
     %{l_shtool} mkdir -f -p -m 755 \
@@ -452,7 +447,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   update fontconfig cache

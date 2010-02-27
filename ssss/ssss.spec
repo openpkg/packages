@@ -44,14 +44,10 @@ Source1:      http://ftp.debian.org/debian/pool/main/x/xmltoman/xmltoman_%{V_xml
 Patch0:       ssss.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gmp
 PreReq:       gmp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     In cryptography, a secret sharing scheme is a method for
@@ -98,7 +94,6 @@ AutoReqProv:  no
         ssss.manpage.xml >ssss.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -114,5 +109,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

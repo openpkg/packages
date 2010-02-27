@@ -53,12 +53,8 @@ Source7:      sweep.mk
 %NoSource     2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, curl, infozip
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, curl, infozip
 
 %description
     This is the free-trial version of the Sophos Anti-Virus virus
@@ -104,7 +100,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f sweep.mk $target
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directory structure
     %{l_shtool} mkdir -f -p -m 755 \
@@ -176,7 +171,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %preun
     rm -f $RPM_INSTALL_PREFIX/var/sav/data/*.ide >/dev/null 2>&1 || true

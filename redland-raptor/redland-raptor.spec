@@ -38,14 +38,10 @@ Release:      20100131
 Source0:      http://download.librdf.org/source/raptor-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libxml, libxslt, pcre, curl
 PreReq:       libxml, libxslt, pcre, curl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Redland is a set of free software libraries that provide support for
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/gtk-doc
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://www.krasu.ru/soft/chuchelo/files/d4x-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk2, libiconv
-PreReq:       OpenPKG, openpkg >= 20040130, gtk2, libiconv
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gtk2, libiconv
+PreReq:       OpenPKG, openpkg >= 20100101, gtk2, libiconv
 
 %description
     An all purpose file downloading facility, d4x uses either FTP
@@ -88,7 +84,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/d4x/FAQ*
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/d4x/README*
@@ -100,5 +95,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

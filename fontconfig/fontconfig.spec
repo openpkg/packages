@@ -42,18 +42,14 @@ Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
 Patch0:       fontconfig.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, grep
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv, freetype, expat, libxml
 PreReq:       libiconv, freetype, expat, libxml
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Fontconfig is a library for configuring and customizing font access.
@@ -114,7 +110,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fontconfig \
         $RPM_BUILD_ROOT%{l_prefix}/share/fontconfig
@@ -132,7 +127,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   update fontconfig cache

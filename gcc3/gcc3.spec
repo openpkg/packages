@@ -54,10 +54,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.t
 Patch0:       gcc3.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060622, make
-PreReq:       OpenPKG, openpkg >= 20060622
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
@@ -66,8 +64,6 @@ PreReq:       binutils >= 2.14
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-AutoReq:      no
-AutoReqProv:  no
 %if "%{with_gcc}" == "yes"
 Provides:     gcc = %{version}-%{release}
 %endif
@@ -238,7 +234,6 @@ Provides:     gcc = %{version}-%{release}
         $maketarget
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   fetch GNU platform triple
     triple=`./config.guess`
@@ -324,5 +319,4 @@ Provides:     gcc = %{version}-%{release}
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

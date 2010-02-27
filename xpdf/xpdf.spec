@@ -49,18 +49,14 @@ Patch2:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl3.patch
 Patch3:       ftp://ftp.foolabs.com/pub/xpdf/xpdf-%{V_base}pl4.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype >= 2.2, t1lib
 PreReq:       freetype >= 2.2, t1lib
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, xpm, openmotif
 PreReq:       X11, xpm, openmotif
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Xpdf is an open source viewer for Portable Document Format (PDF)
@@ -113,7 +109,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's;/usr/local/share/ghostscript/fonts;%{l_prefix}/share/ghostscript/fonts;' \
@@ -126,5 +121,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

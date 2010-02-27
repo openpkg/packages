@@ -39,13 +39,9 @@ Source0:      asterisk-mail.pl
 Source1:      asterisk-clock.pl
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       asterisk, perl-asterisk, perl, perl-time, perl-mail
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a small set of addon utilities for the Asterisk PBX.
@@ -58,7 +54,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/agi-bin
@@ -76,5 +71,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

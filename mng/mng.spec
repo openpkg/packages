@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libmng/libmng-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, jpeg, lcms
 PreReq:       zlib, jpeg, lcms
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libmng is a library for reading, writing, displaying and examing
@@ -69,7 +65,6 @@ AutoReqProv:  no
         CFLAGS="%{l_cflags -O} %{l_cppflags} -DMNG_FULL_CMS"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

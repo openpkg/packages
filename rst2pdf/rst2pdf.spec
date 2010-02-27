@@ -38,14 +38,10 @@ Release:      20091118
 Source0:      http://rst2pdf.googlecode.com/files/rst2pdf-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, python-pdf, python-json, python-text, python-gfx
 PreReq:       python, python-pdf, python-json, python-text, python-gfx
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     rst2pdf is the most badly packaged program in the OpenPKG world.
@@ -63,7 +59,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
@@ -73,5 +68,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

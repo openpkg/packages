@@ -39,12 +39,8 @@ Source0:      http://the.earth.li/~sgtatham/putty/%{version}/putty-%{version}.ta
 Patch0:       putty.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gtk, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, gtk
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gtk, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11, gtk
 
 %description
     PuTTY is a free implementation of Telnet and SSH for Win32 and Unix
@@ -67,7 +63,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 775 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

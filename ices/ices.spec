@@ -44,14 +44,10 @@ Source1:      ices.conf
 Source2:      rc.ices
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libshout, libxml, vorbis-libs, flac, lame, perl
 PreReq:       libshout, libxml, vorbis-libs, flac, lame, perl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Ices, armed with a list of MP3 files, sends a continuous stream of
@@ -127,7 +123,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

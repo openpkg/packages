@@ -39,12 +39,8 @@ Source0:      http://www.adel.nursat.kz/apg/download/apg-%{version}.tar.gz
 Patch0:       apg.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Automated Password Generator is a set of tools for random password
@@ -92,7 +88,6 @@ AutoReqProv:  no
         CS_LIBS="$libs"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     CHOWNPROG=true \
     CHGRPPROG=true \
     %{l_make} ${l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix}
@@ -103,5 +98,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

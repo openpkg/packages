@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://www.pobox.com/~jmknoble/software/x11-ssh-askpass/x11-ssh-askpass-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     ssh-askpass is a lightweight passphrase dialog for OpenSSH or other
@@ -80,7 +76,6 @@ AutoReqProv:  no
         x11-ssh-askpass.man
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

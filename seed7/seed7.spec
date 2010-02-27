@@ -43,14 +43,10 @@ Source0:      http://switch.dl.sourceforge.net/seed7/seed7_%{V_dist}.tgz
 Patch0:       seed7.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, ncurses
 PreReq:       X11, ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Seed7 is an extensible general purpose programming language. It is
@@ -80,7 +76,6 @@ AutoReqProv:  no
         depend hi
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/seed7
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

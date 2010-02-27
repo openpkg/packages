@@ -65,10 +65,8 @@ Patch0:       dovecot.patch
 Patch1:       http://www.rename-it.nl/dovecot/%{V_major}/dovecot-%{V_managesieve_base}-managesieve-%{V_managesieve}.diff.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, MTA, x509
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, MTA, x509
 BuildPreReq:  libiconv, openssl
 PreReq:       libiconv, openssl
 %if "%{with_fsl}" == "yes"
@@ -99,8 +97,6 @@ PreReq:       postgresql
 BuildPreReq:  sqlite
 PreReq:       sqlite
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Dovecot is an Open Source IMAP and POP3 server, written with
@@ -253,7 +249,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
 %if "%{with_sieve}" == "yes"
@@ -321,7 +316,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

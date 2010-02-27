@@ -43,14 +43,10 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/glibmm/%{V_glibmm_major}/gl
 Patch0:       glibmm.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libsigcxx, glib2
 PreReq:       libsigcxx, glib2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GLibMM provides a corresponding C++ API for the GLib C API.
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     mv $RPM_BUILD_ROOT%{l_prefix}/include/glibmm-*/* \
         $RPM_BUILD_ROOT%{l_prefix}/include
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,12 +39,8 @@ Source0:      pamtool
 Source1:      rc.pam
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 Provides:     PAM
 
 %description
@@ -57,7 +53,6 @@ Provides:     PAM
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     pam_cfgloc=""
     pam_modpfx=""
@@ -167,5 +162,4 @@ Provides:     PAM
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

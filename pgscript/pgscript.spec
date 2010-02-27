@@ -44,14 +44,10 @@ Source0:      http://pgfoundry.org/frs/download.php/%{V_subdir}/pgScript-%{V_dis
 Patch0:       pgscript.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc::with_cxx = yes, flex, bison
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc::with_cxx = yes, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  postgresql, wx
 PreReq:       postgresql, wx
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     pgScript is a scripting language for pgAdmin and is based on the
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf files
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

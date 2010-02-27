@@ -38,14 +38,10 @@ Release:      20090301
 Source0:      http://downloads.xiph.org/releases/libshout/libshout-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  vorbis-libs, speex, theora
 PreReq:       vorbis-libs, speex, theora
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libshout is a library for communicating with and sending data to
@@ -98,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

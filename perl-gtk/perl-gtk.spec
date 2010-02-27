@@ -53,10 +53,8 @@ Source3:      http://switch.dl.sourceforge.net/sourceforge/gtk2-perl/Gtk2-%{V_gt
 Patch0:       perl-gtk.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 %if "%{with_gtk1}" == "yes"
 BuildPreReq:  gtk, perl-xml
 PreReq:       gtk, perl-xml
@@ -65,8 +63,6 @@ PreReq:       gtk, perl-xml
 BuildPreReq:  perl-module, perl-xml >= %{V_perl}-20030920, gtk2, pango, atk, cairo
 PreReq:       perl-module, perl-xml >= %{V_perl}-20030920, gtk2, pango, atk, cairo
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for use with Gtk GUI:
@@ -111,7 +107,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_gtk1}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
@@ -130,5 +125,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

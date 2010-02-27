@@ -40,14 +40,10 @@ Source1:      rc.privoxy
 Patch0:       privoxy.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, autoconf, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  pcre
 PreReq:       pcre
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Privoxy is a web proxy with advanced filtering capabilities for
@@ -88,7 +84,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -124,7 +119,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

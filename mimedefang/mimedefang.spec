@@ -43,18 +43,14 @@ Source1:      rc.mimedefang
 Patch0:       mimedefang.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  milter, perl, perl-mail, perl-crypto, perl-ds
 PreReq:       milter, perl, perl-mail, perl-crypto, perl-ds
 %if "%{with_clamav}" == "yes"
 BuildPreReq:  clamav
 PreReq:       clamav
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     MIMEDefang is a framework for filtering e-mail. It uses Sendmail's
@@ -142,5 +138,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -44,12 +44,8 @@ Source3:      rc.awstats
 Patch0:       awstats.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     AWStats (Advanced Web Statistics) is a powerful and featureful
@@ -79,7 +75,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/awstats \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -142,5 +137,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-     rm -rf $RPM_BUILD_ROOT
 

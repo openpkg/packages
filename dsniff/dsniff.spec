@@ -57,14 +57,10 @@ Source2:      http://www.packetfactory.net/projects/libnids/dist/libnids-%{V_lib
 Patch0:       dsniff.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  db, db::with_compat = yes, openssl, libpcap, libnet, libnids
 PreReq:       db, db::with_compat = yes, openssl, libpcap, libnet, libnids
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Dsniff is a collection of tools for network auditing and penetration
@@ -142,7 +138,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         install_prefix=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -151,5 +146,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

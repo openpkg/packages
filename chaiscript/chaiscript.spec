@@ -38,14 +38,10 @@ Release:      20100119
 Source0:      http://chaiscript.googlecode.com/files/chaiscript-%{version}-src.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, cmake
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, cmake
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  boost
 PreReq:       boost
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ChaiScript is one of the first (and perhaps only) embedded scripting
@@ -86,7 +82,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include
@@ -97,5 +92,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

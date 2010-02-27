@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.gnu.org/gnu/gnu-arch/tla-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, patch, make, gcc, grep, gawk
-PreReq:       OpenPKG, openpkg >= 20040130, diffutils, patch
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils, patch, make, gcc, grep, gawk
+PreReq:       OpenPKG, openpkg >= 20100101, diffutils, patch
 
 %description
     Tom Lord's Arch (TLA) is an implementation of the Arch revision
@@ -81,7 +77,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd src/\=build/
       %{l_shtool} subst -s \
           -e "s;\$(destdir);$RPM_BUILD_ROOT;g" \
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

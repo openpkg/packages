@@ -45,12 +45,8 @@ Source1:      http://switch.dl.sourceforge.net/sourceforge/clts/xtermset-%{V_xte
 Source2:      http://www.thrysoee.dk/xtermcontrol/xtermcontrol-%{V_xtermcontrol}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     Xterm is a terminal emulator for the X Window System. It provides
@@ -129,7 +125,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd xterm-%{V_xterm}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -148,5 +143,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

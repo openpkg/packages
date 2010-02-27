@@ -42,16 +42,12 @@ Release:      20080101
 Source0:      ftp://ftp.gnome.org/pub/gnome/sources/dia/%{V_major}/dia-%{V_major}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 BuildPreReq:  glib2, gtk2, pango, libart
 PreReq:       glib2, gtk2, pango, libart
 BuildPreReq:  libiconv, libxml, zlib, popt
 PreReq:       libiconv, libxml, zlib, popt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Dia is designed to be much like the commercial Windows program
@@ -102,7 +98,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
     #   FIXME: mlelstv: requires shared libxslt.so in /usr/lib
@@ -120,5 +115,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

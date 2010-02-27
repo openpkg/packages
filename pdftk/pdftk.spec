@@ -39,14 +39,10 @@ Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz
 Patch0:       pdftk.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_java = yes
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_java = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, libiconv
 PreReq:       zlib, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PDFTk is a toolkit for manipulating PDF files. It can merge PDF
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f Makefile.Generic
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
          $RPM_BUILD_ROOT%{l_prefix}/bin \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

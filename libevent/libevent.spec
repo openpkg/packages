@@ -44,12 +44,8 @@ Source1:      http://www.llucax.com.ar/~luca/eventxx/releases/eventxx-%{V_libeve
 Patch0:       libevent.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The libevent API provides a mechanism to execute a callback function
@@ -93,7 +89,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} SUBDIRS=.
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p $RPM_BUILD_ROOT%{l_prefix}/man/man3
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT SUBDIRS=.
     %{l_shtool} install -c -m 644 eventxx-*/eventxx $RPM_BUILD_ROOT%{l_prefix}/include/
@@ -103,5 +98,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

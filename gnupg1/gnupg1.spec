@@ -45,10 +45,8 @@ Source1:      ftp://ftp.gnupg.dk/pub/contrib-dk/idea.c.gz
 Patch0:       gnupg1.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, bzip2, readline
 PreReq:       zlib, bzip2, readline
 %if "%{with_curl}" == "yes"
@@ -59,8 +57,6 @@ PreReq:       curl, openssl
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
      GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and
@@ -133,7 +129,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/gpg \
         $RPM_BUILD_ROOT%{l_prefix}/bin/gpg1
@@ -158,5 +153,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

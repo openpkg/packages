@@ -39,14 +39,10 @@ Source0:      ftp://ftp.gnu.org/gnu/gdb/gdb-%{version}.tar.gz
 Patch0:       gdb.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, flex, m4
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, m4
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, libiconv
 PreReq:       ncurses, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The purpose of a debugger such as GDB is to allow you to see what
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include
@@ -98,5 +93,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

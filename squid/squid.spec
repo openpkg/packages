@@ -54,10 +54,8 @@ Source1:      rc.squid
 Source2:      fsl.squid
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -69,8 +67,6 @@ PreReq:       openssl
 %if "%{with_ntlm}" == "yes"
 PreReq:       samba
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Squid is a full-featured Web proxy which supports proxying and
@@ -151,7 +147,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   pregenerate some (not automatically created) installation directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -212,7 +207,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

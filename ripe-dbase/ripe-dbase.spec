@@ -50,10 +50,8 @@ Patch0:       ripe-dbase.patch
 Patch1:       ripe-dbase.patch.extobjs
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gnupg, glib, glib::with_threads = yes, mysql
 PreReq:       gnupg, glib, glib::with_threads = yes, mysql
 BuildPreReq:  libxml, libxslt, imap, zlib, openssl
@@ -62,8 +60,6 @@ PreReq:       libxml, libxslt, imap, zlib, openssl
 BuildPreReq:  java
 PreReq:       ripe-asused, perl-net
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     RIPE-dbase is the official RIPE NCC's Whois Database Server software.
@@ -135,7 +131,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -181,7 +176,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

@@ -45,14 +45,10 @@ Source2:      nss.sh
 Patch0:       nss.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  nspr
 PreReq:       nspr
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Network Security Services (NSS) is a set of libraries designed
@@ -96,7 +92,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/nss \
@@ -126,5 +121,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

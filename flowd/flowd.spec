@@ -46,10 +46,8 @@ Source3:      fsl.flowd
 Patch0:       flowd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, byacc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, byacc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -58,8 +56,6 @@ PreReq:       fsl
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Flowd is a small, fast and secure NetFlow collector. It understands
@@ -153,7 +149,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

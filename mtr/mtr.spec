@@ -42,16 +42,12 @@ Source0:      ftp://ftp.bitwizard.nl/mtr/mtr-%{version}.tar.gz
 Patch0:       mtr.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
+PreReq:       OpenPKG, openpkg >= 20100101, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mtr combines the functionality of the traceroute(8) and ping(8)
@@ -110,7 +106,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -120,5 +115,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

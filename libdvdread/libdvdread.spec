@@ -39,14 +39,10 @@ Source0:      http://www.dtek.chalmers.se/groups/dvd/dist/libdvdread-%{version}.
 Source1:      libdvdread.pc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libdvdcss
 PreReq:       libdvdcss
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libdvdread provides a simple foundation for reading DVD-Video
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

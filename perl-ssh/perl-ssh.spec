@@ -54,14 +54,10 @@ Source5:      http://www.cpan.org/modules/by-module/Net/Net-SFTP-Foreign-%{V_net
 Source6:      http://www.cpan.org/authors/id/S/SA/SALVA/Net-OpenSSH-%{V_net_openssh}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-sys, perl-term, libssh2
 PreReq:       perl-sys, perl-term, libssh2, openssh
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various Perl modules for use with Secure Shell (SSH):
@@ -122,7 +118,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's:inc = \(.\)\(.;\):inc = \1%{l_prefix}/include\2:' \
         -e 's:lib = \(.\)\(.;\):lib = \1%{l_prefix}/lib\2:' \
@@ -142,5 +137,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

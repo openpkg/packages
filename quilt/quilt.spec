@@ -39,12 +39,8 @@ Source0:      http://download.savannah.gnu.org/releases/quilt/quilt-%{version}.t
 Patch0:       quilt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
-PreReq:       OpenPKG, openpkg >= 20060823, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
+PreReq:       OpenPKG, openpkg >= 20100101, bash, patch, diffutils, diffstat, grep, coreutils, perl, sed, getopt, mktemp
 
 %description
     Quilt is a set of integrated scripts allowing to manage a series of
@@ -73,7 +69,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install BUILD_ROOT=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/doc
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

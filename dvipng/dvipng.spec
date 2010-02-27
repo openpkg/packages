@@ -39,16 +39,12 @@ Source0:      http://download.savannah.gnu.org/releases/dvipng/dvipng-%{version}
 Patch0:       dvipng.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  tetex, ghostscript
 PreReq:       tetex, ghostscript
 BuildPreReq:  gd, freetype, t1lib, jpeg, png, zlib
 PreReq:       gd, freetype, t1lib, jpeg, png, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     dvipng(1) makes PNG and/or GIF graphics from DVI page description
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

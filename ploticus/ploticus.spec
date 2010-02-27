@@ -45,18 +45,14 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/ploticus/pl%{V_dist}src.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gd, png, zlib, freetype, fontconfig
 PreReq:       gd, png, zlib, freetype, fontconfig
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Ploticus is a non-interactive tool for producing plots, charts, and
@@ -103,7 +99,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p -f -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/ploticus
@@ -116,5 +111,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

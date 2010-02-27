@@ -45,12 +45,8 @@ Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bz
 Source1:      http://launchpad.net/bzrtools/trunk/%{V_bzrtools_major}/+download/bzrtools-%{V_bzrtools_full}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, python
-PreReq:       OpenPKG, openpkg >= 20060823, python
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
+PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %description
     Bazaar is a distributed version control system that aids open
@@ -88,7 +84,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/bazaar \
@@ -121,5 +116,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

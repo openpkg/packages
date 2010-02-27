@@ -38,14 +38,10 @@ Release:      20080823
 Source0:      http://www.autistici.org/bakunin/libmrss/libmrss-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libnxml, curl
 PreReq:       libnxml, curl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mRSS is a C library for parsing, writing and creating RSS 0.91,
@@ -73,7 +69,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -81,5 +76,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

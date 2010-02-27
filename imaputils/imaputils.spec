@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/imaputils/imap-ut
 Patch0:       imaputils.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, imap, openssl
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, imap, openssl
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The IMAP utilities is a collection of binaries useful in
@@ -86,7 +82,6 @@ AutoReqProv:  no
     done
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -105,5 +100,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

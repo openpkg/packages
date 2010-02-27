@@ -48,16 +48,12 @@ Source6:      pks-apache.conf
 Patch0:       pks.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PKS is an OpenPGP (RFC 2440) compliant Public Key server, originally
@@ -95,7 +91,6 @@ AutoReqProv:  no
         -o pks-mail %{SOURCE pks-mail.c}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install programs
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -156,7 +151,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

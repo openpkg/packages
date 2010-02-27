@@ -42,14 +42,10 @@ Release:      20100214
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgsf/%{V_major}/libgsf-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-xml, pkgconfig, make, intltool
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml, pkgconfig, make, intltool
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libxml, zlib, bzip2
 PreReq:       glib2, libxml, zlib, bzip2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libgsf is the GNOME library for working with structured file
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

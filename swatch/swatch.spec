@@ -40,12 +40,8 @@ Release:      20080704
 Source0:      http://switch.dl.sourceforge.net/swatch/swatch-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-time, perl-parse
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-time, perl-parse
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-time, perl-parse
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-time, perl-parse
 
 %description
     Swatch is a logfile watching utility, designed to monitor system
@@ -65,7 +61,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/swatch
@@ -79,5 +74,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

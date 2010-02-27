@@ -47,14 +47,10 @@ Source2:      http://www.cpan.org/modules/by-module/IO/IO-Socket-SSL-%{V_io_sock
 Patch0:       perl-ssl.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  openssl, perl-ds, perl-mail
 PreReq:       openssl, perl-ds, perl-mail
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various Perl modules for use with SSL/TLS (OpenSSL):
@@ -88,7 +84,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     OPENSSL_PREFIX="%{l_prefix}"
     export OPENSSL_PREFIX
@@ -114,5 +109,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

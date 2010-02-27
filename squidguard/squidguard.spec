@@ -46,14 +46,10 @@ Source3:      squidguard.conf
 Patch0:       squidguard.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  db
 PreReq:       db
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SquidGuard is an URL redirector used to use blacklists with the web
@@ -126,7 +122,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

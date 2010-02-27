@@ -38,14 +38,10 @@ Release:      20080511
 Source0:      http://switch.dl.sourceforge.net/sourceforge/rdesktop/rdesktop-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 BuildPreReq:  openssl, libiconv
 PreReq:       openssl, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     rdesktop is an open source client for Windows NT Terminal Server and
@@ -75,7 +71,6 @@ AutoReqProv:  no
         KEYMAP_PATH=%{l_prefix}/share/rdesktop/keymaps/
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -97,5 +92,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

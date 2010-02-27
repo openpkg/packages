@@ -54,16 +54,12 @@ Source0:      http://www.openssl.org/source/openssl-%{V_dist}.tar.gz
 Patch0:       openssl10.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The OpenSSL Project is a collaborative effort to develop a robust,
@@ -142,7 +138,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
@@ -175,5 +170,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

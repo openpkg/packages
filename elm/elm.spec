@@ -48,12 +48,8 @@ Patch3:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}c.patch.gz
 Patch4:       http://www.elmme-mailer.org/elm-%{V_base}ME+PL%{V_me}d.patch.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Elm (Electronic Mail) is the most popular Mail User Agent (MUA) from
@@ -130,5 +126,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,12 +39,8 @@ Source0:      ftp://ftp.povray.org/pub/povray/Official/Unix/povray-%{version}.ta
 Patch0:       povray.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, png, jpeg, tiff, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, png, jpeg, tiff
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, png, jpeg, tiff, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11, png, jpeg, tiff
 
 %description
     The Persistence of Vision Ray-Tracer(tm) (POV-Ray) is a
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/.povray
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

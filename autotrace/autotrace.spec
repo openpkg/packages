@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autotrace/autotrace-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, pstoedit
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, pstoedit
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  imagemagick, zlib, png
 PreReq:       imagemagick, zlib, png
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     AutoTrace is a program for converting bitmap to vector graphics.
@@ -76,7 +72,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

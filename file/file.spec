@@ -47,18 +47,14 @@ Source1:      http://www.cpan.org/modules/by-module/File/File-LibMagic-%{V_api_p
 Patch0:       file.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The popular file(1) command which determines the type of a file by
@@ -107,7 +103,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d File-LibMagic-%{V_api_pl} install
@@ -121,5 +116,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

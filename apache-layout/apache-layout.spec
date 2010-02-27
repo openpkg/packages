@@ -39,12 +39,8 @@ Source0:      http://download.tangent.org/mod_layout-%{version}.tar.gz
 Source1:      apache-layout.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make
-PreReq:       OpenPKG, openpkg >= 20060823, apache
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
+PreReq:       OpenPKG, openpkg >= 20100101, apache
 
 %description
     mod_layout is an Apache module that provides both a Footer and
@@ -90,7 +86,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -39,14 +39,10 @@ Source0:      http://www.xplot.org/xplot/xplot-%{version}.tar.gz
 Source1:      http://www.tcptrace.org/useful/xpl2gpl/xpl2gpl
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, gawk
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, gawk
 BuildPreReq:  X11
 PreReq:       X11
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a small X11 tool for making TCP plots as described in the
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

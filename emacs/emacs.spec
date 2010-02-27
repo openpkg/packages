@@ -60,10 +60,8 @@ Source0:      ftp://ftp.gnu.org/gnu/emacs/emacs-%{V_emacs}.tar.gz
 Source1:      ftp://ftp.gnu.org/gnu/emacs/leim-%{V_leim}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, binutils, texinfo
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, binutils, texinfo
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
@@ -92,8 +90,6 @@ BuildPreReq:  giflib
 PreReq:       giflib
 %endif
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The popular GNU Emacs text editor, an extensible, customizable,
@@ -221,5 +217,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

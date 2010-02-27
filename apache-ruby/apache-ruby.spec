@@ -40,14 +40,10 @@ Source1:      apache-ruby.rb
 Source2:      apache-ruby.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, ruby
 PreReq:       apache, ruby
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mod_ruby brings together the full power of the Ruby programming
@@ -97,7 +93,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

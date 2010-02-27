@@ -44,14 +44,10 @@ Source0:      http://crm114.sourceforge.net/tarballs/crm114-%{V_dist}-%{V_name}.
 Patch0:       crm114.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  tre, libutf8
 PreReq:       tre, libutf8
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CRM114 is a system to examine incoming e-mail, system log streams,
@@ -84,7 +80,6 @@ AutoReqProv:  no
     cat INTRO.txt QUICKREF.txt FAQ.txt >crm114.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     %{l_shtool} mkdir -p -f -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -102,5 +97,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

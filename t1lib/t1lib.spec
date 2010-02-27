@@ -41,16 +41,12 @@ Release:      20080110
 Source0:      http://www.ibiblio.org/pub/Linux/libs/graphics/t1lib-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, config
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, config
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     t1lib is a rasterizer library for Adobe Type 1 Fonts. It supports
@@ -89,7 +85,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} without_doc
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e "s;%{l_prefix}/etc/t1lib;$RPM_BUILD_ROOT%{l_prefix}/etc/t1lib;g" \
         lib/Makefile doc/Makefile
@@ -110,5 +105,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

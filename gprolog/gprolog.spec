@@ -38,12 +38,8 @@ Release:      20090211
 Source0:      ftp://gprolog.univ-paris1.fr/pub/gprolog/gprolog-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     GNU Prolog is a free Prolog compiler with constraint solving over
@@ -77,7 +73,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd src
       %{l_make} %{l_mflags} install \
           INSTALL_DIR=$RPM_BUILD_ROOT%{l_prefix} \
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

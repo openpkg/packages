@@ -45,15 +45,11 @@ Release:      20091204
 Source0:      http://spinroot.com/spin/Src/spin%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, bison
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_x11}" == "yes"
 PreReq:       tcl, tcl::with_x11 = yes, graphviz, gcc
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Spin is a popular software tool that can be used for the formal
@@ -106,7 +102,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   make installation hierarchy
     %{l_shtool} mkdir -p -f -m 755 \
@@ -131,5 +126,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

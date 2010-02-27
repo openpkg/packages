@@ -60,12 +60,8 @@ Source9:      isoENTS.catalog
 Source10:     simple.catalog
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, sgml
-PreReq:       OpenPKG, openpkg >= 20040130, sgml
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, sgml
+PreReq:       OpenPKG, openpkg >= 20100101, sgml
 
 %description
     DocBook is a Document Type Description (DTD) for both XML and
@@ -117,7 +113,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -212,7 +207,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

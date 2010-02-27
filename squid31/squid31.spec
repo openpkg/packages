@@ -58,10 +58,8 @@ Source2:      fsl.squid
 Patch0:       squid31.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -77,8 +75,6 @@ PreReq:       samba
 PreReq:       libecap
 BuildPreReq:  libecap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     squid = %{version}
 
 %description
@@ -164,7 +160,6 @@ Provides:     squid = %{version}
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   pregenerate some (not automatically created) installation directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -225,7 +220,6 @@ Provides:     squid = %{version}
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

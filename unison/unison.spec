@@ -40,12 +40,8 @@ Source1:      http://www.seas.upenn.edu/~bcpierce/unison/download/releases/uniso
 Patch0:       unison.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Unison is a file-synchronization tool. It allows two replicas of a
@@ -70,7 +66,6 @@ AutoReqProv:  no
         UISTYLE=text NATIVE=true THREADS=false DEBUGGING=false
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/unison
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

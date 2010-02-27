@@ -45,17 +45,13 @@ Source3:      fetchmail.users
 Patch0:       fetchmail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, config
-PreReq:       OpenPKG, openpkg >= 20060823, sed
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, config
+PreReq:       OpenPKG, openpkg >= 20100101, sed
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_conf}" == "yes"
 PreReq:       python
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Fetchmail is a full-featured, robust, well-documented remote-mail
@@ -135,7 +131,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

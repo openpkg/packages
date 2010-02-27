@@ -52,14 +52,10 @@ Source4:      http://www.cpan.org/modules/by-module/Curses/CursesForms-%{V_curse
 Source5:      ftp://invisible-island.net/cdk/cdk-perl-%{V_cdk_perl}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  ncurses, cdk >= 4.9.11.20031210, perl-term
 PreReq:       ncurses, cdk >= 4.9.11.20031210, perl-term
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various modules for using the Curses library from within the Perl
@@ -114,7 +110,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build Curses
@@ -166,5 +161,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

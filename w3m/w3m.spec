@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/w3m/w3m-%{version}.ta
 Patch0:       w3m.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, openssl, zlib, gc >= 7.2
 PreReq:       ncurses, openssl, zlib, gc >= 7.2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     W3M is a text-based web browser as well as a pager like `more'
@@ -110,7 +106,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install install-helpfile \
         INSTALL="%{l_shtool} install -c" \
         DESTDIR=$RPM_BUILD_ROOT
@@ -129,5 +124,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,14 +38,10 @@ Release:      20090625
 Source0:      http://hackage.haskell.org/packages/archive/zlib/%{version}/zlib-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, ghc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ghc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This Haskell package provides a pure interface for compressing and
@@ -83,7 +79,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/runhaskell Setup build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/runhaskell Setup install
     %{l_shtool} install -c -m 644 \
         -e "s;$RPM_BUILD_ROOT%{l_prefix};%{l_prefix};g" \
@@ -95,7 +90,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

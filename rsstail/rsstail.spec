@@ -39,14 +39,10 @@ Source0:      http://www.vanheusden.com/rsstail/rsstail-%{version}.tgz
 Patch0:       rsstail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libmrss, libnxml, curl
 PreReq:       libmrss, libnxml, curl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     RSSTail is more or less an RSS reader: it monitors an RSS feed and
@@ -72,7 +68,6 @@ AutoReqProv:  no
         LIBS="`pkg-config nxml mrss --libs-only-l` `curl-config --libs`"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

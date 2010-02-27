@@ -43,12 +43,8 @@ Source0:      http://saftsack.fs.uni-bayreuth.de/~latex2ht/current/latex2html-%{
 Patch0:       latex2html.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, ghostscript, tetex, png, netpbm
-PreReq:       OpenPKG, openpkg >= 20040130, perl, ghostscript, tetex, png, netpbm
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, ghostscript, tetex, png, netpbm
+PreReq:       OpenPKG, openpkg >= 20100101, perl, ghostscript, tetex, png, netpbm
 
 %description
     LaTeX2HTML is a full-featured conversion utility which transforms
@@ -90,7 +86,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/latex2html
@@ -105,7 +100,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     echo "Running mktexlsr to rebuild teTeX ls-R database..." | %{l_rpmtool} msg -t notice

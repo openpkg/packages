@@ -49,10 +49,8 @@ Source1:      pine.conf.fixed
 Source2:      pine.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -61,8 +59,6 @@ PreReq:       openssl
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Pine - a Program for Internet News & Email - is a tool for reading,
@@ -151,7 +147,6 @@ AutoReqProv:  no
         $OS
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories and install files
     %{l_shtool} mkdir -f -p -m 755 \
@@ -185,5 +180,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

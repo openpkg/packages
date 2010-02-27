@@ -39,10 +39,8 @@ Release:      20080101
 %option       with_server  no
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       gnupg
 PreReq:       pgp
 PreReq:       pgp2
@@ -53,8 +51,6 @@ PreReq:       gpa
 %if "%{with_server}" == "yes"
 PreReq:       pks
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the OpenPKG Meta Package for Pretty Good Privacy (PGP).

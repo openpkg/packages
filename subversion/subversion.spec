@@ -67,10 +67,8 @@ Source10:     fsl.subversion
 Patch0:       subversion.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, libtool, sed, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, libtool, sed, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  diffutils, db, openssl, zlib, libiconv, expat
 PreReq:       diffutils, db, openssl, zlib, libiconv, expat
 %if "%{with_fsl}" == "yes"
@@ -107,8 +105,6 @@ PreReq:       ruby
 BuildPreReq:  sasl
 PreReq:       sasl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     subversion = %{version}-%{release}
 
 %description
@@ -416,7 +412,6 @@ Provides:     subversion = %{version}-%{release}
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   create default repository

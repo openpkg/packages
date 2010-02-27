@@ -45,14 +45,10 @@ Source2:      rc.ziproxy
 Patch0:       ziproxy.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  giflib, jpeg, jasper, png, zlib
 PreReq:       giflib, jpeg, jasper, png, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Ziproxy is forwarding HTTP proxy server aimed to speed up
@@ -123,7 +119,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

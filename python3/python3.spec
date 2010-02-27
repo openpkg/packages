@@ -50,10 +50,8 @@ Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tar.
 Patch0:       python3.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, gcc
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_readline}" == "yes"
@@ -92,8 +90,6 @@ PreReq:       gettext, libiconv
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     python = %{version}-%{release}
 
 %description
@@ -194,7 +190,6 @@ Provides:     python = %{version}-%{release}
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ln $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython*.a \
        $RPM_BUILD_ROOT%{l_prefix}/lib/python/config/libpython.a
@@ -207,5 +202,4 @@ Provides:     python = %{version}-%{release}
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,12 +38,8 @@ Release:      20100225
 Source0:      http://switch.dl.sourceforge.net/sourceforge/mapson/mapson-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, getopt, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, getopt, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 
 %description
     mapSoN is a simple but effective Spam filter for Unix, that is
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/mapson/*-sample
     rm -f $RPM_BUILD_ROOT%{l_prefix}/share/mapson/*-sample
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

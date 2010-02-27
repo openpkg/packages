@@ -44,12 +44,8 @@ Source1:      usemod-apache.conf
 Patch0:       usemod.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, perl, perl-www, MTA
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, MTA
 
 %description
     UseMod is a small implementation of the original Wiki concept
@@ -70,7 +66,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation area
     rm -rf $RPM_BUILD_ROOT
@@ -126,7 +121,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

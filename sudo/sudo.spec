@@ -47,10 +47,8 @@ Source1:      rc.sudo
 Source2:      fsl.sudo
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -71,8 +69,6 @@ PreReq:       opie
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sudo (superuser do) allows a system administrator to give certain
@@ -161,7 +157,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/sudo
     %{l_shtool} subst \
@@ -200,7 +195,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
 %if "%{with_pam}" == "yes"

@@ -40,14 +40,10 @@ Source1:      mozldap.pc
 Patch0:       mozldap.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  nspr, nss, sasl
 PreReq:       nspr, nss, sasl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The C LDAP Application Program Interface (RFC 1823) defines a set of
@@ -103,7 +99,6 @@ AutoReqProv:  no
     cp ldap/libraries/lib*/lib*.a ../../dist/lib/ >/dev/null 2>&1 || true
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mozldap \
@@ -128,5 +123,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

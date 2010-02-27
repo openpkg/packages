@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      ftp://oboe.it.uc3m.es/pub/Programs/precc-%{version}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bash, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     PRECC eXtended is an infinite-lookahead compiler-compiler for
@@ -78,7 +74,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     ( cd build
       %{l_make} %{l_mflags} \
@@ -112,5 +107,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

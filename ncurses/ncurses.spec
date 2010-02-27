@@ -79,12 +79,8 @@ Patch17:      ftp://invisible-island.net/ncurses/%{V_base}/ncurses-%{V_base}-%{V
 Patch100:     ncurses.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     NCurses is the GNU re-implementation of the popular SVR4 Curses
@@ -164,7 +160,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst -e "s;ln -s;ln;g" edit_man.sh
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}/man
@@ -186,5 +181,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

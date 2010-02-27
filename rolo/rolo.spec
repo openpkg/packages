@@ -45,14 +45,10 @@ Source1:      http://switch.dl.sourceforge.net/rolo/libvc-%{V_libvc}.tar.gz
 Source2:      http://switch.dl.sourceforge.net/rolo/mutt_vc_query-%{V_muttvcquery}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses
 PreReq:       ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Rolo keeps track of contacts and displays them with a text-based
@@ -119,7 +115,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   build vCard library
     ( cd libvc-%{V_libvc}
@@ -145,5 +140,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

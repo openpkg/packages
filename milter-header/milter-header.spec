@@ -40,18 +40,14 @@ Source1:      milter-header.cfg
 Source2:      rc.milter-header
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-util, perl-sys, perl-time
 PreReq:       perl, perl-util, perl-sys, perl-time
 BuildPreReq:  cfg, cfg::with_perl = yes
 PreReq:       cfg, cfg::with_perl = yes
 BuildPreReq:  milter, milter::with_perl = yes
 PreReq:       milter, milter::with_perl = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     milter-header is a small "milter" API based daemon that is able to
@@ -99,7 +95,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -60,10 +60,8 @@ Source4:      dbmail-folders.pl
 Patch0:       dbmail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823, MTA, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, MTA, perl
 BuildPreReq:  libiconv, gettext, gc, glib2, gmime22
 PreReq:       libiconv, gettext, gc, glib2, gmime22
 %if "%{with_fsl}" == "yes"
@@ -90,8 +88,6 @@ PreReq:       postgresql >= 8.2.4-20070906, openssl
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     DBMail is a collection of programs that enables Email to be
@@ -158,7 +154,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install DBMail
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -261,7 +256,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

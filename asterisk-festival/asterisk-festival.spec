@@ -38,14 +38,10 @@ Release:      20080321
 Source0:      festival.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  asterisk, festival
 PreReq:       asterisk, festival
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is an extension module for the Asterisk PBX which integrates
@@ -61,7 +57,6 @@ AutoReqProv:  no
     #   default Asterisk built in the "asterisk" package.
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/asterisk \
         $RPM_BUILD_ROOT%{l_prefix}/var/asterisk/spool/festival
@@ -75,5 +70,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

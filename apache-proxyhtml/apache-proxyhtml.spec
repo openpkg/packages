@@ -39,14 +39,10 @@ Source0:      http://apache.webthing.com/mod_proxy_html/mod_proxy_html.tar.bz2
 Source1:      apache-proxyhtml.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apr, libxml
 PreReq:       apache, apr, libxml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
 
@@ -71,7 +67,6 @@ AutoReqProv:  no
         -lxml2
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install module
     %{l_shtool} mkdir -f -p -m 755 \
@@ -92,7 +87,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -38,16 +38,12 @@ Release:      20100202
 Source0:      http://maatkit.googlecode.com/files/maatkit-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-dbi, perl-dbi::with_mysql = yes
 PreReq:       perl, perl-dbi, perl-dbi::with_mysql = yes
 BuildPreReq:  perl-sys, perl-util
 PreReq:       perl-sys, perl-util
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Maatkit contains essential command-line utilities for MySQL, such
@@ -70,7 +66,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg configure build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     %{l_prefix}/bin/perl-openpkg install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

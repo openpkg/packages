@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/jode/jode-%{versi
 Source1:      jode.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, java, ant
-PreReq:       OpenPKG, openpkg >= 20060823, java
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, java, ant
+PreReq:       OpenPKG, openpkg >= 20100101, java
 
 %description
     JODE is decompiler and optimizer for Java. The decompiler reads in
@@ -72,7 +68,6 @@ AutoReqProv:  no
     cp lib/java-getopt-*.jar build/java-getopt.jar
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jode
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

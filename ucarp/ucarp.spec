@@ -46,16 +46,12 @@ Source4:      vip-down.sh
 Patch0:       ucarp.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, libpcap, libiconv
-PreReq:       OpenPKG, openpkg >= 20060823, libpcap, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, libiconv
+PreReq:       OpenPKG, openpkg >= 20100101, libpcap, libiconv
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     UCARP allows a couple of hosts to share common virtual IP
@@ -135,7 +131,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

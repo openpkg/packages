@@ -38,16 +38,12 @@ Release:      20090327
 Source0:      http://switch.dl.sourceforge.net/sourceforge/wxwindows/wxGTK-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, glib2, glib2::with_threads = yes, gtk2
 PreReq:       X11, glib2, glib2::with_threads = yes, gtk2
 BuildPreReq:  zlib, png, tiff, jpeg, libiconv
 PreReq:       zlib, png, tiff, jpeg, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     wxWidgets is a cross-platform graphical user interface (GUI) library
@@ -122,5 +118,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

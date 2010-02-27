@@ -53,10 +53,8 @@ Source3:      openldap.pc
 Patch0:       openldap.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, db >= 4.5
 PreReq:       openssl, db >= 4.5
 %if "%{with_server}" == "yes" && "%{with_fsl}" == "yes"
@@ -79,8 +77,6 @@ PreReq:       sasl
 BuildPreReq:  ODBC
 PreReq:       ODBC
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OpenLDAP is an open source implementation of the Lightweight
@@ -305,7 +301,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
 %if "%{with_server}" == "yes"

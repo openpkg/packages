@@ -44,12 +44,8 @@ Source1:      http://www.antlr.org/download/antlr-%{V_antlr}.jar
 Patch0:       gjdoc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_java = yes, fastjar
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_java = yes, fastjar
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Gjdoc provides a framework for generating documentation in various
@@ -89,7 +85,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/gjdoc \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/gjdoc/gjdoc
@@ -107,5 +102,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

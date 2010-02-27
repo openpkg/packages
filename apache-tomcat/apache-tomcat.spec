@@ -40,14 +40,10 @@ Source1:      apache-tomcat.conf
 Source2:      apache-tomcat.workers
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apr
 PreReq:       apache, apr
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Apache Jakarta Tomcat webserver adapter is a glue code between the
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
@@ -110,7 +105,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

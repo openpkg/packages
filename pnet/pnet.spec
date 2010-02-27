@@ -42,14 +42,10 @@ Source0:      http://download.savannah.gnu.org/releases/dotgnu-pnet/pnet-%{versi
 Patch0:       pnet.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex, bison, treecc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison, treecc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    mono
 
 %description
@@ -100,7 +96,6 @@ Conflicts:    mono
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" SHELL="%{l_bash}"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/man/man*/*.gz
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -111,5 +106,4 @@ Conflicts:    mono
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

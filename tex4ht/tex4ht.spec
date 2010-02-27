@@ -41,12 +41,8 @@ Source2:      http://www.cis.ohio-state.edu/~gurari/fix/htf.zip
 Source3:      tex4ht.env
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, tetex, ghostscript, imagemagick
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, tetex, ghostscript, imagemagick
 
 %description
     TeX4ht is a highly configurable TeX-based authoring system for producing
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_cc} -o t4ht   t4ht.c   -DENVFILE='"%{l_prefix}/etc/tex4ht/tex4ht.env"'
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     HT_BIN_FILES="ht htlatex httex httexi"
 
     #   create directories
@@ -144,7 +139,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     echo "Running mktexlsr to rebuild teTeX ls-R database..." | %{l_rpmtool} msg -t notice

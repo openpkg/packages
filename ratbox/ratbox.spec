@@ -50,14 +50,10 @@ Source6:      ratbox-resv.conf
 Patch0:       ratbox.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, zlib, sqlite
 PreReq:       openssl, zlib, sqlite
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     IRCD-Ratbox is an advanced, stable, fast Internet Relay Chat (IRC)
@@ -164,7 +160,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install IRC server
     ( cd ircd-ratbox-%{V_server}
@@ -266,7 +261,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   on initial installation, create database

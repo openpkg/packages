@@ -38,12 +38,8 @@ Release:      20100112
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libxml, openssl, zlib, libiconv
-PreReq:       OpenPKG, openpkg >= 20040130, libxml, openssl, zlib, libiconv
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libxml, openssl, zlib, libiconv
+PreReq:       OpenPKG, openpkg >= 20100101, libxml, openssl, zlib, libiconv
 
 %description
     NEON is an HTTP and WebDAV client library with a C interface.
@@ -83,7 +79,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install install-man DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

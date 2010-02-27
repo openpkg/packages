@@ -38,12 +38,8 @@ Release:      20080204
 Source0:      http://people.apache.org/dist/incubator/log4net/%{version}/incubating-log4net-%{version}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, mono, nant, infozip
-PreReq:       OpenPKG, openpkg >= 20060823, mono
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, mono, nant, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, mono
 
 %description
     log4net is a tool to help the programmer output log statements to a
@@ -68,12 +64,10 @@ AutoReqProv:  no
     %{l_prefix}/bin/nant -buildfile:log4net.build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/nant -buildfile:log4net.build -projecthelp
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

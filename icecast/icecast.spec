@@ -40,14 +40,10 @@ Source1:      icecast.xml
 Source2:      rc.icecast
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libxml, libxslt, vorbis-libs, speex, curl, openssl, theora
 PreReq:       libxml, libxslt, vorbis-libs, speex, curl, openssl, theora
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Icecast is a server software for streaming multimedia data (audio
@@ -116,7 +112,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

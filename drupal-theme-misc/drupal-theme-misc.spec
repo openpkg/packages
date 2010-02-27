@@ -64,12 +64,8 @@ Source9:      http://ftp.drupal.org/files/projects/sky-%{V_theme_sky}.tar.gz
 Source10:     http://ftp.drupal.org/files/projects/zen-%{V_theme_zen}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, drupal
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, drupal
 
 %description
     This is a collection of reusable "themes" for the Drupal CMS.
@@ -170,5 +166,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

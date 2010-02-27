@@ -43,18 +43,14 @@ Source1:      mldonkey.sh
 Source2:      mldonkeyrc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ocaml, gd, png, jpeg
 PreReq:       ocaml, gd, png, jpeg
 %if "%{with_gui}" == "yes"
 BuildPreReq:  X11, ocaml-gtk, ocaml-gtk::with_gtk2 = yes
 PreReq:       X11, ocaml-gtk, ocaml-gtk::with_gtk2 = yes
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     MLdonkey is a multi-platform multi-networks Peer-to-Peer (P2P)
@@ -131,5 +127,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

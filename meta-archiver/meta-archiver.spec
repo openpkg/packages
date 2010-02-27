@@ -35,10 +35,8 @@ Version:      0
 Release:      20080101
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       gzip
 PreReq:       bzip2
 PreReq:       tar
@@ -51,8 +49,6 @@ PreReq:       cabextract
 PreReq:       lha
 PreReq:       zoo
 PreReq:       arc
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the OpenPKG Meta Package for Archiver. Installing this and its

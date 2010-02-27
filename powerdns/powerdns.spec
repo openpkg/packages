@@ -49,10 +49,8 @@ Source3:      powerdnssetup
 Patch0:       powerdns.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, boost
-PreReq:       OpenPKG, openpkg >= 20060823, boost
+BuildPreReq:  OpenPKG, openpkg >= 20100101, boost
+PreReq:       OpenPKG, openpkg >= 20100101, boost
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
@@ -71,8 +69,6 @@ PreReq:       postgresql, postgresql::with_cxx = yes
 BuildPreReq:  sqlite
 PreReq:       sqlite
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    bind
 
 %description
@@ -160,7 +156,6 @@ Conflicts:    bind
     %{l_make} %{l_mflags -O} LDADD="%{l_fsl_libs}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*  >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -217,7 +212,6 @@ Conflicts:    bind
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

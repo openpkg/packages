@@ -39,14 +39,10 @@ Source0:      http://download.openpkg.org/components/versioned/netpbm/netpbm-%{v
 Patch0:       netpbm.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, gcc, flex, m4
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, flex, m4
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  tiff, jasper, jpeg, png, zlib
 PreReq:       tiff, jasper, jpeg, png, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     NetPBM is whole bunch of utilities for primitive manipulation of
@@ -93,7 +89,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f GNUmakefile
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's;\[ -d $(PKGDIR) \];false;' \
         -e 's;mkdir;true;' \
@@ -126,5 +121,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

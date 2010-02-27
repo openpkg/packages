@@ -48,10 +48,8 @@ Source0:      http://www.apache.org/dist/xml/xalan-c/Xalan-C_%{V_dist}-src.tar.g
 Patch0:       xalan-c.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 1.2.0, autoconf, gcc >= 3.2.2, make
-PreReq:       OpenPKG, openpkg >= 1.2.0
+BuildPreReq:  OpenPKG, openpkg >= 20100101.2.0, autoconf, gcc >= 3.2.2, make
+PreReq:       OpenPKG, openpkg >= 20100101.2.0
 BuildPreReq:  xerces-c >= 2.1.0, xerces-c::with_cpp_namespace = no
 PreReq:       xerces-c >= 2.1.0, xerces-c::with_cpp_namespace = no
 %if "%{with_threads}" == "yes"
@@ -61,8 +59,6 @@ PreReq:       xerces-c::with_threads = yes
 BuildPreReq:  xerces-c::with_threads = no
 PreReq:       xerces-c::with_threads = no
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Xalan is an XSLT processor for transforming XML documents into HTML,
@@ -147,5 +143,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

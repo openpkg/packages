@@ -53,16 +53,12 @@ Source4:      http://www.cpan.org/modules/by-module/Text/Text-Aspell-%{V_aspell_
 Patch0:       aspell.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, perl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, ncurses, perl
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GNU Aspell is a Free and Open Source spell checker designed to
@@ -147,7 +143,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install GNU aspell
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -217,5 +212,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

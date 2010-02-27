@@ -39,14 +39,10 @@ Source0:      http://www.hypermail.org/dist/hypermail-%{version}.tar.gz
 Patch0:       hypermail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gdbm
 PreReq:       gdbm
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Hypermail is a program that takes a file of mail messages in
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -106,5 +101,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

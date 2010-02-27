@@ -43,14 +43,10 @@ Source0:      http://arx.googlecode.com/files/arxtools-%{V_arxtools}.tar.bz2
 Source1:      http://arx.googlecode.com/files/libarxx-%{V_libarxx}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, bzip2
 PreReq:       zlib, bzip2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ARX is an archiving file format with advanced features especially
@@ -115,7 +111,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd libarxx-%{V_libarxx}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -129,5 +124,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

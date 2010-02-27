@@ -40,12 +40,8 @@ Source1:      http://osdn.dl.sourceforge.net/sourceforge/mesa3d/MesaGLUT-%{versi
 Patch0:       mesa.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     Mesa is a full-featured 3D graphics rendering library providing the
@@ -96,7 +92,6 @@ AutoReqProv:  no
         $plat
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/GL
@@ -109,5 +104,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

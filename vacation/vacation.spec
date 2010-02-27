@@ -39,14 +39,10 @@ Source0:      http://www.linux.it/~md/software/vacation_%{version}.tar.gz
 Patch0:       vacation.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 BuildPreReq:  db, db::with_compat = yes
 PreReq:       db, db::with_compat = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the classical BSD mail auto-responder during vacation times.
@@ -70,7 +66,6 @@ AutoReqProv:  no
     %{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags} -o vacation vacation.c -ldb
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

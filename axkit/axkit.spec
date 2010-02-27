@@ -91,10 +91,8 @@ Source24:     axkit-index.xsp
 Source25:     rc.axkit
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  apache-perl, perl-apache
 PreReq:       apache-perl, perl-apache
 BuildPreReq:  perl-crypto, perl-comp, perl-ldap, perl-time
@@ -105,8 +103,6 @@ BuildPreReq:  perl-xml::with_libxml = yes
 PreReq:       perl-xml::with_libxml = yes
 BuildPreReq:  libghttp
 PreReq:       libghttp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Apache AxKit is an XML Application Server for Apache. It provides
@@ -338,7 +334,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

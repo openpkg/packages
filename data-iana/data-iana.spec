@@ -38,12 +38,8 @@ Release:      20080306
 Source0:      http://sethwklein.net/iana-etc-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gawk, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gawk, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The data-iana package provides network service ports (services) and
@@ -64,7 +60,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-iana
     %{l_shtool} install -c -m 644 \
@@ -74,5 +69,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

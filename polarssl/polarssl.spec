@@ -38,12 +38,8 @@ Release:      20091005
 Source0:      http://polarssl.org/code/releases/polarssl-%{version}-gpl.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The aim of the PolarSSL (formerly XySSL) project is to provide a
@@ -71,7 +67,6 @@ AutoReqProv:  no
         DEFINES="$DEFINES"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/polarssl \
         $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

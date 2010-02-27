@@ -70,17 +70,13 @@ Source21:     http://downloads.wordpress.org/plugin/wp-hashcash.%{V_plugin_hashc
 Patch0:       wordpress.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache, wget
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
 PreReq:       apache-php::with_sendmail = yes
 PreReq:       apache-extfwd
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     WordPress is a state-of-the-art semantic personal publishing
@@ -275,7 +271,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

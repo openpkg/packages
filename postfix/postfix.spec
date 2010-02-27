@@ -62,10 +62,8 @@ Patch2:       postfix.patch.sqlite
 Patch3:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, perl, procmail, perl-time
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl, procmail, perl-time
 BuildPreReq:  make, pcre, db
 PreReq:       make, pcre, db
 %if "%{with_fsl}" == "yes"
@@ -100,8 +98,6 @@ PreReq:       openldap, openssl
 BuildPreReq:  whoson
 PreReq:       whoson
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     MTA
 Conflicts:    exim, sendmail, ssmtp
 
@@ -246,7 +242,6 @@ Conflicts:    exim, sendmail, ssmtp
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
     %{l_shtool} subst -e "s;chown;true;" postfix-install
@@ -347,7 +342,6 @@ Conflicts:    exim, sendmail, ssmtp
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

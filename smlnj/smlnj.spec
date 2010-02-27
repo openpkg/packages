@@ -57,16 +57,12 @@ Source15:     http://smlnj.cs.uchicago.edu/dist/working/%{version}/system.tgz
 Source16:     smlnj-config.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg, gcc, make
 PreReq:       OpenPKG, openpkg
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Standard ML of New Jersey (SML/NJ) is a compiler for the Standard
@@ -113,7 +109,6 @@ AutoReqProv:  no
     #   scripts would require $RPM_BUILD_ROOT to exist already
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   make installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -163,5 +158,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

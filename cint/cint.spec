@@ -46,16 +46,12 @@ Source0:      http://download.openpkg.org/components/versioned/cint/cint-%{versi
 Patch0:       cint.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20020206, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20020206
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CINT is a C/C++ interpreter aimed at processing C/C++ scripts. CINT
@@ -98,7 +94,6 @@ AutoReqProv:  no
     find . -type d -name CVS -print | xargs rm -rf
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include/cint \
@@ -119,5 +114,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

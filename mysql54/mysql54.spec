@@ -70,10 +70,8 @@ Source4:      rc.mysql
 Patch0:       mysql54.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  zlib, readline, ncurses
 PreReq:       zlib, readline, ncurses
 %if "%{with_ssl}" == "yes"
@@ -84,8 +82,6 @@ PreReq:       openssl
 BuildPreReq:  java, JAVA-JDK, ant
 PreReq:       java, JAVA-JDK, ant
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     mysql = %{version}-%{release}
 
 %description
@@ -227,7 +223,6 @@ Provides:     mysql = %{version}-%{release}
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   patch init script
     %{l_shtool} subst %{l_value -s -a} \
@@ -330,7 +325,6 @@ Provides:     mysql = %{version}-%{release}
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
 %if "%{with_server}" == "yes"

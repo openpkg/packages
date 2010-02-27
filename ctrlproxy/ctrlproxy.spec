@@ -43,14 +43,10 @@ Source0:      http://www.ctrlproxy.org/releases/ctrlproxy-%{V_dist}.tar.gz
 Patch0:       ctrlproxy.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, gnutls, libtasn1, readline
 PreReq:       glib2, gnutls, libtasn1, readline
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CtrlProxy is an IRC client proxy which runs on a computer with a
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/ctrlproxy
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

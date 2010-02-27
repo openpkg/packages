@@ -40,14 +40,10 @@ Release:      20090401
 Source0:      http://ftp.edgewall.com/pub/trac/Trac-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, python-www, python-db, python-db::with_sqlite = yes
 PreReq:       python, python-www, python-db, python-db::with_sqlite = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Trac is an enhanced wiki and issue tracking system for software
@@ -73,7 +69,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

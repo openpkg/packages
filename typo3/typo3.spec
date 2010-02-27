@@ -42,10 +42,8 @@ Source3:      typo3-apache.conf
 Source4:      typo3-setup.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, cpio
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, cpio
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
@@ -54,8 +52,6 @@ PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_freetype = yes
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_xml = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     TYPO3 is a free Open Source content management system for enterprise
@@ -128,7 +124,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

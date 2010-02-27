@@ -39,14 +39,10 @@ Source0:      http://www.maxmind.com/download/geoip/api/mod_geoip2/mod_geoip2_%{
 Source1:      apache-geoip.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, make
-PreReq:       OpenPKG, openpkg >= 20060823, apache
+BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, make
+PreReq:       OpenPKG, openpkg >= 20100101, apache
 BuildPreReq:  geoip >= 1.4.3
 PreReq:       geoip >= 1.4.3
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the GeoIP extension module for the Apache HTTP webserver.
@@ -92,7 +88,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

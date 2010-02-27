@@ -38,13 +38,9 @@ Release:      20080101
 Source0:      http://tinyca.sm-zone.net/tinyca2-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       X11, perl, perl-gtk, perl-gtk::with_gtk2 = yes, openssl, infozip
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     TinyCA is a simple graphical user-interface written in Perl/Tk
@@ -63,7 +59,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/tinyca \
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

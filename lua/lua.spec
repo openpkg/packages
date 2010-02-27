@@ -43,16 +43,12 @@ Source1:      lua.pc
 Patch0:       lua.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline, pkgconfig
 PreReq:       readline
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Lua is a powerful light-weight programming language designed
@@ -100,7 +96,6 @@ AutoReqProv:  no
         $platform
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         INSTALL_TOP="$RPM_BUILD_ROOT%{l_prefix}" \
         INSTALL_INC="\$(INSTALL_TOP)/include/lua"
@@ -124,5 +119,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

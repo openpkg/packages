@@ -42,14 +42,10 @@ Release:      20080101
 Source0:      http://michael.toren.net/code/tcptraceroute/tcptraceroute-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040701, gcc
-PreReq:       OpenPKG, openpkg >= 20040701
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libpcap, libnet >= 1.1.2
 PreReq:       libpcap, libnet >= 1.1.2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The widespread use of firewalls on the modern Internet, many of the
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

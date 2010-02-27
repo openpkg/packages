@@ -46,14 +46,10 @@ Source2:      suphp.conf
 Patch0:       apache-suphp.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, php
 PreReq:       apache, php
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The suPHP Apache module together with suPHP itself provides an easy
@@ -97,7 +93,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install suPHP
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -122,7 +117,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

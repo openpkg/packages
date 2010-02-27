@@ -43,18 +43,14 @@ Source1:      rc.softflowd
 Source2:      fsl.softflowd
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
 BuildPreReq:  libpcap
 PreReq:       libpcap
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Softflowd is flow-based network traffic analyser capable of Cisco
@@ -127,7 +123,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -44,10 +44,8 @@ Source1:      alpine.conf
 Source2:      alpine.conf.fixed
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -56,8 +54,6 @@ PreReq:       openssl
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Alpine -- a Program for Internet News & Email -- is a tool for
@@ -127,5 +123,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

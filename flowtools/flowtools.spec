@@ -55,10 +55,8 @@ Source4:      fsl.flowtools
 Patch0:       flowtools.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, bison
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_fsl}" == "yes"
@@ -81,8 +79,6 @@ PreReq:       postgresql
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Flow-Tools is a software toolkit for collecting and processing
@@ -183,7 +179,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install flow-tools
     ( cd flow-tools-%{version}
@@ -241,7 +236,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

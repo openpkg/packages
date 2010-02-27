@@ -40,12 +40,8 @@ Source1:      rc.rabbitmq
 Source2:      rabbitmq.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, erlang
-PreReq:       OpenPKG, openpkg >= 20060823, erlang
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, erlang
+PreReq:       OpenPKG, openpkg >= 20100101, erlang
 
 %description
     The RabbitMQ server is an implementation of an AMQP (Advanced
@@ -66,7 +62,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -134,7 +129,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

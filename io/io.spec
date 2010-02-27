@@ -50,10 +50,8 @@ Source0:      http://download.github.com/stevedekorte-io-%{V_git}.tar.gz
 Patch0:       io.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, infozip
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -66,8 +64,6 @@ PreReq:       libxml
 BuildPreReq:  sqlite
 PreReq:       sqlite
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Io is a small, prototype-based programming language. The ideas
@@ -148,5 +144,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

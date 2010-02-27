@@ -39,14 +39,10 @@ Source0:      http://people.freedesktop.org/~hadess/shared-mime-info-%{version}.
 Patch0:       shared-mime-info.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libxml
 PreReq:       glib2, libxml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The shared-mime-info is the merged KDE and GNOME MIME database in
@@ -74,7 +70,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

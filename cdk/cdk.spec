@@ -42,12 +42,8 @@ Release:      20090216
 Source0:      ftp://invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20100101, ncurses
 
 %description
     The Curses Development Kit (CDK) is a C library providing 21 reusable
@@ -75,7 +71,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     touch BUGS # install requires this missing file
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -42,14 +42,10 @@ Release:      20090327
 Source0:      http://switch.dl.sourceforge.net/openjade/openjade-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20040130, sgml
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101, sgml
 BuildPreReq:  gettext, opensp
 PreReq:       gettext, opensp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OpenJade is James Clark's implementation of DSSSL -- Document
@@ -88,7 +84,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -109,7 +104,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

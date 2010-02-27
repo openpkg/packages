@@ -48,14 +48,10 @@ Source1:      rc.sge
 Patch0:       sge.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tcsh, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, tcsh, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  db, openssl
 PreReq:       db, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Sun Grid Engine (SGE) project is an Open Source community effort
@@ -142,7 +138,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -39,14 +39,10 @@ Source0:      http://augeas.net/download/augeas-%{version}.tar.gz
 Patch0:       augeas.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Augeas is a configuration editing tool. It parses configuration
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/lib*.la
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

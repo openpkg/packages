@@ -60,10 +60,8 @@ Source4:      http://pypi.python.org/packages/source/S/SQLObject/SQLObject-%{V_s
 Patch0:       python-db.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 BuildPreReq:  python-setup
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
@@ -81,8 +79,6 @@ PreReq:       mysql
 BuildPreReq:  oracle
 PreReq:       oracle
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This packages provides Python DB-API 2.0 compliant bindings to
@@ -163,7 +159,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}
 %if "%{with_sqlite}" == "yes"
@@ -212,5 +207,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

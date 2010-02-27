@@ -42,14 +42,10 @@ Release:      20080508
 Source0:      http://silvercoders.com/download/sqlsync-%{V_dist}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ODBC
 PreReq:       ODBC
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SqlSync gives the ability to compare data stored in two SQL
@@ -86,7 +82,6 @@ AutoReqProv:  no
         WITH_DOCUMENTATION=NO
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/sqlsync
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

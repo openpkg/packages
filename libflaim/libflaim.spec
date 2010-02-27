@@ -39,12 +39,8 @@ Source0:      http://forgeftp.novell.com/flaim/development/flaim/downloads/sourc
 Patch0:       libflaim.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     FLAIM is an embeddable cross-platform database engine with a C++
@@ -69,7 +65,6 @@ AutoReqProv:  no
         usegcc release all
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} \
         install_prefix=$RPM_BUILD_ROOT%{l_prefix} \
         MKDIR="%{l_shtool} mkdir" \
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

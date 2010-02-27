@@ -38,12 +38,8 @@ Release:      20100203
 Source0:      http://www.hl.id.au/projects/bdec/files/bdec-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, python
-PreReq:       OpenPKG, openpkg >= 20060823, python
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
+PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %description
     bdec is a set of tools for decoding binary files given an XML
@@ -66,7 +62,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/python setup.py build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --skip-build --root=$RPM_BUILD_ROOT --prefix=%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages/tools/release* || true
@@ -76,5 +71,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -44,14 +44,10 @@ Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/luaposix-%{V_posi
 Patch0:       lua-posix.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  lua
 PreReq:       lua
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Lua extension package for binding the POSIX API.
@@ -78,7 +74,6 @@ AutoReqProv:  no
         PREFIX="%{l_prefix}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua}
     %{l_shtool} install -c -m 644 \
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

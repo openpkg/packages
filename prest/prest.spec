@@ -38,12 +38,8 @@ Release:      20081213
 Source0:      http://www.cpan.org/authors/id/N/NO/NODINE/Text-Restructured-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     Prest is the Perl implementation of a reStructuredText parser.
@@ -63,7 +59,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg configure build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
@@ -71,5 +66,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

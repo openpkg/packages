@@ -47,10 +47,8 @@ Source1:      rc.mico
 Patch0:       mico.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -71,8 +69,6 @@ PreReq:       gtk
 BuildPreReq:  tcl
 PreReq:       tcl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The acronym MICO expands to MICO Is CORBA. The intention of this
@@ -153,7 +149,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
@@ -208,7 +203,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

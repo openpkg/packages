@@ -39,12 +39,8 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/snmpdx/snmpdx-%{version}.tar.gz
 Source1:      rc.snmpdx
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, snmp
-PreReq:       OpenPKG, openpkg >= 20060823, perl, snmp
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, snmp
+PreReq:       OpenPKG, openpkg >= 20100101, perl, snmp
 
 %description
     OSSP snmpdx is a framework for easily hooking into net-snmp's
@@ -93,7 +89,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   add snmpd(8) hook

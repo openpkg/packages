@@ -38,12 +38,8 @@ Release:      20100110
 Source0:      http://pessimization.com/software/orpie/orpie-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gsl, ncurses, ocaml, make
-PreReq:       OpenPKG, openpkg >= 20040130, gsl, ncurses
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gsl, ncurses, ocaml, make
+PreReq:       OpenPKG, openpkg >= 20100101, gsl, ncurses
 
 %description
     Orpie is a fullscreen RPN calculator for the console. Its operation
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/orpie \
@@ -98,5 +93,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

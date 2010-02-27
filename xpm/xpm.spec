@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://koala.ilog.fr/ftp/pub/xpm/xpm-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     XPM (X PixMap) is a format for storing/retrieving X pixmaps
@@ -86,7 +82,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} MAKE=%{l_make}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package (manually because Imake stuff is nasty)
     %{l_shtool} mkdir -f -p -m 755 \
@@ -106,5 +101,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

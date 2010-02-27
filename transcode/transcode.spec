@@ -38,14 +38,10 @@ Release:      20091101
 Source0:      http://download.berlios.de/tcforge/transcode-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ffmpeg, libdvdread, libmpeg2, xvid, x264, vorbis-libs, theora, faac, libxml, imagemagick, jpeg, libiconv
 PreReq:       ffmpeg, libdvdread, libmpeg2, xvid, x264, vorbis-libs, theora, faac, libxml, imagemagick, jpeg, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Transcode is a command-line utility for Video stream processing.
@@ -106,7 +102,6 @@ AutoReqProv:  no
         --without-x
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
@@ -115,5 +110,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

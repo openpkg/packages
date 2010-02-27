@@ -45,12 +45,8 @@ Source1:      ftp://ftp.franken.de/pub/crypt/cryptlib/manual.pdf
 Patch0:       cryptlib.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     CryptLib is a powerful security toolkit which allows even
@@ -87,7 +83,6 @@ AutoReqProv:  no
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -105,5 +100,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

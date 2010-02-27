@@ -39,12 +39,8 @@ Source0:      http://libbls.hellug.gr/libbls-%{version}.tar.gz
 Patch0:       libbls.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, scons, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, scons, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     libbls is a highly efficient, flexible and robust data manipulation
@@ -75,7 +71,6 @@ AutoReqProv:  no
         lib
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     scons \
         lfs=0 \
         destdir=$RPM_BUILD_ROOT \
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -40,15 +40,11 @@ Source1:      twiki-apache.conf
 Source2:      rc.twiki
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       perl, perl-www, perl-net, perl-mail, perl-crypto, perl-vcs
 PreReq:       rcs, patch, diffutils, grep
 PreReq:       apache, MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     TWiki s a flexible, powerful, and easy to use Web-based
@@ -169,7 +165,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

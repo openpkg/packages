@@ -51,12 +51,8 @@ Source4:      xinetd.amandaidx
 Source5:      xinetd.amidxtape
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tar, make, gcc, grep
-PreReq:       OpenPKG, openpkg >= 20040130, tar, xinetd, grep
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, tar, make, gcc, grep
+PreReq:       OpenPKG, openpkg >= 20100101, tar, xinetd, grep
 
 %description
     AMANDA, the Advanced Maryland Automatic Network Disk Archiver, is
@@ -144,7 +140,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
     %{l_make} %{l_mflags} install \
@@ -228,7 +223,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 = 1 ]; then

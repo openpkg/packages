@@ -399,13 +399,9 @@ Source306:    http://www.tmtdigital.com/system/files/dashplayer_v%{V_aux_dashpla
 Patch0:       drupal-module-misc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       drupal
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Drupal is a dynamic web site platform which allows an individual
@@ -1530,5 +1526,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

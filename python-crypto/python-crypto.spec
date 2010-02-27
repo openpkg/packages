@@ -44,14 +44,10 @@ Source0:      http://www.amk.ca/files/python/crypto/pycrypto-%{V_pycrypto}.tar.g
 Source1:      http://switch.dl.sourceforge.net/pyopenssl/pyOpenSSL-%{V_pyopenssl}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 BuildPreReq:  openssl
 PreReq:       openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a set of Python extension modules for cryptography.
@@ -75,7 +71,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd pycrypto-%{V_pycrypto}
       %{l_prefix}/bin/python \
           setup.py install \
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

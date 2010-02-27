@@ -38,12 +38,8 @@ Release:      20100126
 Source0:      ftp://elsie.nci.nih.gov/pub/tzdata%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     This data collection packages provides data files from Arthur David
@@ -63,7 +59,6 @@ AutoReqProv:  no
     rm -f yearistype.sh
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/data-timezone
     %{l_shtool} install -c -m 644 \
@@ -73,5 +68,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -45,16 +45,12 @@ Source3:      rc.petidomo
 Patch0:       petidomo.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, perl
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, perl
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Petidomo is a mailing list manager very similar to the popular
@@ -140,7 +136,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   add hook into MTA configuration

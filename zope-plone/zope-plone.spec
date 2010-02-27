@@ -42,14 +42,10 @@ Release:      20080101
 Source0:      http://plone.googlecode.com/files/Plone-%{V_major}-%{V_minor}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, perl
 PreReq:       python, zope
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    zope-cmf
 
 %description
@@ -71,7 +67,6 @@ Conflicts:    zope-cmf
     find CMFFormController | xargs chmod a+rx
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   set of products to install
     CMF_PRODUCTS="\
@@ -158,7 +153,6 @@ Conflicts:    zope-cmf
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

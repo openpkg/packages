@@ -41,16 +41,12 @@ Source2:      rc.viewmtn
 Patch0:       viewmtn.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       python, python-net, python-www
 PreReq:       shared-mime-info, icon-theme
 PreReq:       highlight, graphviz, fonts-free
 PreReq:       monotone, diffutils
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ViewMTN is a web interface to the Monotone distributed version
@@ -128,7 +124,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

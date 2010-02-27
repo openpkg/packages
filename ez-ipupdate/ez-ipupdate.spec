@@ -41,14 +41,10 @@ Source2:      rc.ez-ipupdate
 Patch0:       ez-ipupdate.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  getopt
 PreReq:       getopt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     A client for automaticly updating your EZ-IP.net, justlinux.com,
@@ -108,7 +104,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

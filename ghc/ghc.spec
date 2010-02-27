@@ -49,14 +49,10 @@ Source4:      http://haskell.org/ghc/dist/%{V_boot_sol}/maeder/ghc-%{V_boot_sol}
 Patch0:       ghc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl, make
-PreReq:       OpenPKG, openpkg >= 20040130, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101, gcc
 BuildPreReq:  gmp
 PreReq:       gmp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GHC is a state-of-the-art, open source, compiler and interactive
@@ -189,5 +185,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

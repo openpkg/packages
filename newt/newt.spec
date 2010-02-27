@@ -45,14 +45,10 @@ Source1:      newt.pc
 Patch0:       newt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  slang, gettext, libiconv, popt
 PreReq:       slang, gettext, libiconv, popt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Newt is a S-Lang based text terminal Widget toolkit. It was
@@ -132,5 +128,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

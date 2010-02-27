@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://gdome2.cs.unibo.it/tarball/gdome2-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libxml, libiconv, glib2
 PreReq:       libxml, libiconv, glib2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the DOM C library developped for the Gnome project. The
@@ -83,7 +79,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

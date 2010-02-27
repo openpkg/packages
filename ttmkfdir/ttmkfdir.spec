@@ -39,14 +39,10 @@ Source0:      http://people.redhat.com/yshao/ttmkfdir2.%{version}.tar.bz2
 Patch0:       ttmkfdir.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, flex
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype, zlib, getopt
 PreReq:       freetype, zlib, getopt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ttmkfdir is a small Freetype based utility which performs the same
@@ -71,7 +67,6 @@ AutoReqProv:  no
         FREETYPE_LIBDIR=%{l_prefix}/lib
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -81,5 +76,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

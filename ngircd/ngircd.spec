@@ -47,16 +47,12 @@ Source1:      rc.ngircd
 Source2:      fsl.ngircd
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, zlib
-PreReq:       OpenPKG, openpkg >= 20060823, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20100101, zlib
+PreReq:       OpenPKG, openpkg >= 20100101, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ngIRCd is an Open-Source server for the Internet Relay Chat (IRC)
@@ -90,7 +86,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/ngircd \
@@ -137,5 +132,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/mcrypt/mcrypt-%{version}.tar.gz
 Patch0:       mcrypt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
 PreReq:       libmcrypt >= 2.5.8, mhash >= 0.9.9, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mcrypt is intended to be a replacement of the old unix crypt(1).
@@ -89,7 +85,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -97,5 +92,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -49,18 +49,14 @@ Source2:      local.cf
 Source3:      fsl.spamassassin
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg >= 5.8.4, make
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg >= 5.8.4, make
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  perl-db, perl-crypto, perl-xml, perl-dns
 PreReq:       perl-db, perl-crypto, perl-xml, perl-dns
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SpamAssassin provides you with a way to reduce if not completely
@@ -100,7 +96,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install
@@ -148,7 +143,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

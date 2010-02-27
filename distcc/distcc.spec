@@ -43,16 +43,12 @@ Source1:      rc.distcc
 Patch0:       distcc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk2
 PreReq:       X11, gtk2
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     distcc is a program to distribute builds of C, C++, Objective C or
@@ -126,5 +122,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,14 +38,10 @@ Release:      20100105
 Source0:      http://www.cacti.net/downloads/spine/cacti-spine-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, libtool, autoconf, automake, config
-PreReq:       OpenPKG, openpkg >= 20060823, cacti
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake, config
+PreReq:       OpenPKG, openpkg >= 20100101, cacti
 BuildPreReq:  mysql, snmp
 PreReq:       mysql, snmp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Spine is a fast SNMP poller for the Cacti monitoring system.
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

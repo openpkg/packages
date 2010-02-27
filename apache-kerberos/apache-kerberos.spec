@@ -40,14 +40,10 @@ Source1:      apache-kerberos.conf
 Patch0:       apache-kerberos.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, KERBEROS
 PreReq:       apache, KERBEROS
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Kerberos authentication extension module for the Apache
@@ -96,7 +92,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

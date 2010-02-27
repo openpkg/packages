@@ -43,12 +43,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/saxon/saxonhe%{V_real
 Source1:      saxon.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101, java
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Saxon is an XSLT processor which implements the Version 1.0 XSLT and
@@ -69,7 +65,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/saxon
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

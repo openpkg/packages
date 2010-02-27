@@ -40,12 +40,8 @@ Source1:      rc.bitflu
 Source2:      bitflu.config
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-crypto, perl-sys, perl-util, perl-www
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-crypto, perl-sys, perl-util, perl-www
 
 %description
     Bitflu is a BitTorrent client running as a Unix daemon.
@@ -96,7 +92,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

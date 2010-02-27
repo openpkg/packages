@@ -42,17 +42,13 @@ Source0:      http://download.openpkg.org/components/versioned/frink/frink-%{ver
 Source1:      frink.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 %if "%{with_gcj}" == "yes"
 BuildPreReq:  gcc, gcc::with_java = yes
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Frink is a practical calculating tool and programming language
@@ -82,7 +78,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/frink
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

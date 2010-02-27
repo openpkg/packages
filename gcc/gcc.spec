@@ -54,10 +54,8 @@ Source0:      ftp://gcc.gnu.org/pub/gcc/releases/gcc-%{version}/gcc-%{version}.t
 Patch0:       gcc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060622, make
-PreReq:       OpenPKG, openpkg >= 20060622
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_binutils}" == "yes"
 BuildPreReq:  binutils >= 2.14
 PreReq:       binutils >= 2.14
@@ -70,8 +68,6 @@ PreReq:       mpfr, gmp
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The GNU Compiler Collection (GCC) provides a standard conforming and
@@ -245,7 +241,6 @@ AutoReqProv:  no
         $maketarget
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   fetch GNU platform triple
     triple=`./config.guess`
@@ -314,5 +309,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

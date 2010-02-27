@@ -52,18 +52,14 @@ Source3:      http://www.cpan.org/modules/by-module/DB_File/DB_File-Lock-%{V_db_
 Patch0:       perl-db.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  db >= 4.1.24
 PreReq:       db >= 4.1.24
 %if "%{with_pthreads}" == "yes"
 BuildPreReq:  db::with_pthreads = yes
 PreReq:       db::with_pthreads = yes
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various modules for using the Berkeley-DB library from within Perl:
@@ -104,7 +100,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build BerkeleyDB
@@ -142,5 +137,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -43,14 +43,10 @@ Source4:      configure.gd
 Patch0:       wml.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, perl >= 5.10, gcc, lynx
-PreReq:       OpenPKG, openpkg >= 20050615, perl >= 5.10
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= 5.10, gcc, lynx
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= 5.10
 BuildPreReq:  png, zlib, ncurses
 PreReq:       png, zlib, ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     WML is a free and extensible Webdesigner's off-line HTML generation
@@ -96,12 +92,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install prefix=$RPM_BUILD_ROOT%{l_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

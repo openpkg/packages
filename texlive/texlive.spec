@@ -48,15 +48,11 @@ Source1:      ftp://tug.org/historic/systems/texlive/%{V_base}/texlive-%{V_texmf
 Patch0:       texlive.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes, xz, flex, bison
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, xz, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       t1utils, psutils, texinfo, lcdf-typetools, dialog
 BuildPreReq:  ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite
 PreReq:       ncurses, png, zlib, t1lib, freetype, fontconfig, gd, graphite
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    tetex
 
 %description
@@ -204,5 +200,4 @@ Conflicts:    tetex
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

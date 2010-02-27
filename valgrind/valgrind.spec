@@ -43,12 +43,8 @@ Source0:      http://www.valgrind.org/downloads/valgrind-%{V_valgrind}.tar.bz2
 Source1:      ftp://ftp.SpringDaemons.com/soft/valgrind-%{V_valgrind_bsd}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Valgrind is a tool that helps you find memory management problems
@@ -94,7 +90,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     subdir="valgrind-%{V_valgrind}"
     case "%{l_platform -t}" in
         *-freebsd* )
@@ -110,5 +105,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -43,14 +43,10 @@ Source0:      http://alioth.debian.org/frs/download.php/%{V_subdir}/minicom-%{V_
 Patch0:       minicom.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, lrzsz, make
-PreReq:       OpenPKG, openpkg >= 20040130, lrzsz
+BuildPreReq:  OpenPKG, openpkg >= 20100101, lrzsz, make
+PreReq:       OpenPKG, openpkg >= 20100101, lrzsz
 BuildPreReq:  ncurses, libiconv
 PreReq:       ncurses, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Minicom is a menu driven communication program for serial line
@@ -103,7 +99,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   pre-create installation area
     %{l_shtool} mkdir -f -p -m 755 \
@@ -163,5 +158,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

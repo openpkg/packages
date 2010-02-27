@@ -49,10 +49,8 @@ Source1:      rc.freeradius
 Patch0:       freeradius.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, libtool
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, libtool
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, openssl, gdbm, readline
 PreReq:       perl, openssl, gdbm, readline
 %if "%{with_mysql}" == "yes"
@@ -71,8 +69,6 @@ PreReq:       postgresql
 BuildPreReq:  snmp
 PreReq:       snmp
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     FreeRADIUS is one of the most modular and featureful RADIUS servers
@@ -215,5 +211,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

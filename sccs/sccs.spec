@@ -44,12 +44,8 @@ Source1:      http://switch.dl.sourceforge.net/cssc/CSSC-%{V_cssc}.tar.gz
 Patch0:       sccs.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     This is the Unix Source Code Control System (SCCS). It is provided
@@ -101,7 +97,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install GNU CSSC
     (   cd CSSC-%{V_cssc}
@@ -140,5 +135,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

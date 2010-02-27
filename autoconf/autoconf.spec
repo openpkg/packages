@@ -49,12 +49,8 @@ Source2:      ftp://ftp.gnu.org/gnu/autoconf/autoconf-%{V_ancient}.tar.gz
 Patch0:       autoconf.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, m4 >= 1.4, perl, make
-PreReq:       OpenPKG, openpkg >= 20040130, m4 >= 1.4, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, m4 >= 1.4, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101, m4 >= 1.4, perl
 
 %description
     Autoconf is an extensible package of m4 macros that produce shell
@@ -145,7 +141,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   configure and build Autoconf (deprecated version)
     ( cd autoconf-%{V_ancient}
@@ -185,5 +180,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

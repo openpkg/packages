@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/libradius/libradi
 Source1:      radius.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The libradius library implements the client side of the Remote
@@ -74,7 +70,6 @@ AutoReqProv:  no
         CFLAGS="%{l_cflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT PREFIX=%{l_prefix}
     %{l_shtool} mkdir -f -p -m 755 \
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

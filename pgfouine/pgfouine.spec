@@ -43,13 +43,9 @@ Source0:      http://pgfoundry.org/frs/download.php/%{V_pgfouine_dir}/pgfouine-%
 Patch0:       pgfouine.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       php, php::with_gd = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     pgFouine is a PostgreSQL log analyzer designed to parse big log
@@ -77,7 +73,6 @@ AutoReqProv:  no
     :
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

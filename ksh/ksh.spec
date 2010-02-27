@@ -45,12 +45,8 @@ Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.rese
 Patch0:       ksh.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 Provides:     KSH
 Conflicts:    pdksh
 
@@ -107,7 +103,6 @@ Conflicts:    pdksh
     $SHELL -c './bin/package "make" CC="%{l_cc}"'
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -120,7 +115,6 @@ Conflicts:    pdksh
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

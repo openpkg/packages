@@ -42,12 +42,8 @@ Release:      20091021
 Source0:      http://pypi.python.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20060823, python >= %{V_python}
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 
 %description
     This packages provides the Python setup tools.
@@ -66,7 +62,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/python setup.py build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --skip-build \
         --root=$RPM_BUILD_ROOT \
@@ -76,5 +71,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

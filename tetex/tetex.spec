@@ -52,18 +52,14 @@ Source3:      http://download.openpkg.org/components/versioned/tetex/base-%{V_xm
 Patch0:       tetex.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, infozip, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, infozip, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  png, zlib
 PreReq:       png, zlib
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, xaw3d
 PreReq:       X11, xaw3d
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     teTeX is a complete TeX distribution for Unix compatible systems,
@@ -251,5 +247,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

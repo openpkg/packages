@@ -39,12 +39,8 @@ Source0:      http://rubyforge.iasi.roedu.net/files/flvtool2/flvtool2-%{version}
 Source1:      flvtool.1
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, ruby18
-PreReq:       OpenPKG, openpkg >= 20060823, ruby18
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ruby18
+PreReq:       OpenPKG, openpkg >= 20100101, ruby18
 
 %description
     FLVTool2 is a manipulation tool for Adobe Flash Video files (FLV).
@@ -67,7 +63,6 @@ AutoReqProv:  no
         --prefix=%{l_prefix}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ruby18 setup.rb install \
         --prefix=$RPM_BUILD_ROOT
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/flvtool2 \
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

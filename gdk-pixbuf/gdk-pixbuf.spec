@@ -43,12 +43,8 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/gdk-pixbuf/%{V_major}/gdk-pi
 Patch0:       gdk-pixbuf.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, glib, gtk, png, jpeg, tiff
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11, glib, gtk, png, jpeg, tiff
 
 %description
     The Gtk/Gdk pixel buffer library for reading images.
@@ -86,7 +82,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.la
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/gdk-pixbuf/loaders/*.a
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

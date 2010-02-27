@@ -45,12 +45,8 @@ Source1:      http://www.htmlhelp.com/tools/validator/src/lq-sp-%{V_lq_sp}.tar.g
 Source2:      http://www.htmlhelp.com/tools/validator/src/wdg-sgml-lib-%{V_wdg_sgml_lib}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20041222, make, gcc, gcc::with_cxx = yes, m4, perl
-PreReq:       OpenPKG, openpkg >= 20041222, perl, perl-www
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, m4, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www
 
 %description
     The Web Design Group HTMLHelp.com Offline Validator checks the
@@ -103,7 +99,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install WDG validator
     %{l_shtool} mkdir -f -p -m 755 \
@@ -140,5 +135,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

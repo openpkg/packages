@@ -49,18 +49,14 @@ Source3:      openvpn.conf
 Patch0:       openvpn.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  openssl, lzo >= 1.08
 PreReq:       openssl, lzo >= 1.08
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OpenVPN is a robust and highly configurable VPN (Virtual Private
@@ -143,7 +139,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   on initial install, create a sample shared key

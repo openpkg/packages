@@ -43,18 +43,14 @@ Source1:      rc.cfengine
 Source2:      fsl.cfengine
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  db, openssl, pcre
 PreReq:       db, openssl, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Cfengine is a tool for setting up and maintaining BSD and System-5-like
@@ -135,7 +131,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   generate a public/private key pair for localhost

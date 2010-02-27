@@ -74,10 +74,8 @@ Source14:     rt-mailgate.sh
 Patch0:       rt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg >= 5.8.3-20051031
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg >= 5.8.3-20051031
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 PreReq:       perl-sys, perl-util, perl-ds, perl-text, perl-apache, perl-module
 BuildPreReq:  perl-dbi, perl-dbix, perl-mail, perl-www, perl-locale, perl-devel, perl-cache
@@ -97,8 +95,6 @@ PreReq:       postgresql, perl-dbi::with_pgsql = yes
 PreReq:       oracle, perl-dbi::with_oracle = yes
 %endif
 PreReq:       MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     RT is an industrial-grade ticketing system. It lets a group of
@@ -217,7 +213,6 @@ AutoReqProv:  no
         --with-customlexdir=%{l_prefix}/etc/rt/local/po
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform common Perl prolog operations
     %{l_shtool} mkdir -f -p -m 755 ${RPM_BUILD_ROOT}%{l_prefix}/libexec/rt
@@ -374,7 +369,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

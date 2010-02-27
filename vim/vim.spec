@@ -135,10 +135,8 @@ Patch376:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.376
 Patch377:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.377
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, ncurses
-PreReq:       OpenPKG, openpkg >= 20060823, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
+PreReq:       OpenPKG, openpkg >= 20100101, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
@@ -159,8 +157,6 @@ PreReq:       tcl
 BuildPreReq:  ruby
 PreReq:       ruby
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Vim (Vi Improved) is a text editor that is upwards compatible
@@ -329,5 +325,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,12 +38,8 @@ Release:      20100130
 Source0:      ftp://ftp.eecs.harvard.edu/pub/nr/noweb-%{version}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, icon
-PreReq:       OpenPKG, openpkg >= 20040130, icon
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, icon
+PreReq:       OpenPKG, openpkg >= 20100101, icon
 
 %description
     Literate programming is the art of preparing programs for human
@@ -79,7 +75,6 @@ AutoReqProv:  no
         ELISP=%{l_prefix}/share/noweb/elisp
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man \
@@ -109,5 +104,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

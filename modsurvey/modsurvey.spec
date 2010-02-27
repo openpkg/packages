@@ -40,15 +40,11 @@ Source1:      http://www.modsurvey.org/download/tarballs/modsurvey-docs-%{versio
 Patch0:       modsurvey.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-www
 PreReq:       perl, perl-www
 PreReq:       apache, apache-perl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     mod_survey is a website survey framework for Apache. It is used
@@ -108,7 +104,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

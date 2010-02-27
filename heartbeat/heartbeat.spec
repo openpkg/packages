@@ -45,14 +45,10 @@ Source4:      rc.heartbeat
 Patch0:       heartbeat.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, python, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, perl, python
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, python, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl, python
 BuildPreReq:  libnet, libxml, uuid, glib2, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
 PreReq:       libnet, libxml, uuid, glib2, snmp, curl, openssl, gettext, libiconv, getopt, ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The heartbeat program is one of the core components of the Linux
@@ -176,5 +172,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

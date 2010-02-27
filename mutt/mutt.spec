@@ -66,10 +66,8 @@ Patch5:       mutt.patch.sidebar
 Patch6:       mutt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060622, make, perl
-PreReq:       OpenPKG, openpkg >= 20060622
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libidn, libiconv
 PreReq:       libidn, libiconv
 %if "%{with_ssl}" == "yes"
@@ -91,8 +89,6 @@ PreReq:       ncurses
 BuildPreReq:  slang
 PreReq:       slang
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Mutt is a small but very powerful text based program for reading
@@ -243,7 +239,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
     %{l_shtool} subst \
@@ -277,5 +272,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

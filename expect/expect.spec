@@ -45,12 +45,8 @@ Source1:      http://switch.dl.sourceforge.net/tcl/tcl%{V_tcl}-src.tar.gz
 Patch0:       expect.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Expect is a tool for automating interactive applications such as
@@ -102,7 +98,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd tcl%{V_tcl}/unix
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
       rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
@@ -126,5 +121,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

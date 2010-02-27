@@ -82,10 +82,8 @@ Source4:      apache.sh
 Patch0:       apache.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  apr, pcre
 PreReq:       apr, pcre
 %if "%{with_mpm_worker}" == "yes" || "%{with_mpm_event}" == "yes" || "%{with_mod_memcache}" == "yes"
@@ -105,8 +103,6 @@ PreReq:       x509
 BuildPreReq:  zlib
 PreReq:       zlib
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Apache Project is a collaborative software development effort
@@ -325,7 +321,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

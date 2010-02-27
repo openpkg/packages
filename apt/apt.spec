@@ -50,14 +50,10 @@ Source7:      apt-man.tar
 Patch0:       apt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040217, make, gcc, autoconf, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040217
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, autoconf, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, readline, libxml
 PreReq:       ncurses, readline, libxml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is Connectiva's port of the Debian's Advanced Packaging Tool
@@ -134,7 +130,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -185,5 +180,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

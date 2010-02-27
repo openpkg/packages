@@ -50,10 +50,8 @@ Source0:      http://switch.dl.sourceforge.net/boost/boost_%{V_dist}.tar.bz2
 Patch0:       boost.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
@@ -62,8 +60,6 @@ PreReq:       zlib
 BuildPreReq:  bzip2
 PreReq:       bzip2
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Boost provides peer-reviewed portable C++ class libraries, placing
@@ -132,7 +128,6 @@ AutoReqProv:  no
         stage
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ./bjam --toolset=gcc --layout=system --prefix=$RPM_BUILD_ROOT%{l_prefix} \
 %if "%{with_zlib}" == "yes"
         "-sNO_COMPRESSION=0" "-sZLIB_INCLUDE=%{l_prefix}/include" "-sZLIB_LIBPATH=%{l_prefix}/lib" \
@@ -160,5 +155,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,14 +38,10 @@ Release:      20090317
 Source0:      http://download.savannah.gnu.org/releases/rdiff-backup/rdiff-backup-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, librsync
 PreReq:       python, librsync
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     rdiff-backup is a script that backs up one directory to another. The
@@ -81,7 +77,6 @@ AutoReqProv:  no
         --librsync-dir=%{l_prefix}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -52,18 +52,14 @@ Source5:      fsl.gnats
 Patch0:       gnats.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GNU GNATS is a set of tools for tracking bugs reported by users to a
@@ -195,7 +191,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

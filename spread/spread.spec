@@ -52,10 +52,8 @@ Source3:      http://www.cpan.org/authors/id/M/MB/MBAILEY/Spread-Client-%{V_spre
 Source4:      rc.spread
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, flex, bison, sed, perl, groff
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison, sed, perl, groff
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126
@@ -64,8 +62,6 @@ PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 BuildPreReq:  java, ant
 PreReq:       java
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Spread is a group communication system that provides a number of
@@ -153,7 +149,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install Perl extension
 %if "%{with_perl}" == "yes"
@@ -204,7 +199,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

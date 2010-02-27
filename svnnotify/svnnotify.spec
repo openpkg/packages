@@ -58,10 +58,8 @@ Source6:      http://www.cpan.org/modules/by-module/SVN/SVN-Notify-Filter-Watche
 Patch0:       svnnotify.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823, subversion
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101, subversion
 BuildPreReq:  perl, perl-net, perl-xml, perl-module
 PreReq:       perl, perl-net, perl-xml, perl-module
 %if "%{with_config}" == "yes"
@@ -72,8 +70,6 @@ PreReq:       yaml, yaml::with_perl = yes
 BuildPreReq:  perl-ssh, perl-sys, rsync
 PreReq:       perl-ssh, perl-sys, rsync
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     svnnotify(1) and the underlying Perl module SVN::Notify may be used
@@ -139,7 +135,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} configure build install
 %if "%{with_config}" == "yes"
@@ -159,5 +154,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
