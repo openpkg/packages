@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Graphics
 License:      LGPL
 Version:      %{V_dist}
-Release:      20080101
+Release:      20100227
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/aa-project/aalib-%{version}.tar.gz
@@ -83,8 +83,7 @@ PreReq:       ncurses
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
