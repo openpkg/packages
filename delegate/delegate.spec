@@ -32,14 +32,13 @@ Class:        EVAL
 Group:        Network
 License:      Freely distributable via publicly accessible on-line media
 Version:      9.9.6
-Release:      20091201
+Release:      20100227
 
 #   list of sources
-Source0:      ftp://ftp:openpkg-dev%40openpkg.org@ftp.delegate.org/pub/DeleGate/delegate%{version}.tar.gz
+Source0:      http://www.delegate.org/anonftp/DeleGate/delegate%{version}.tar.gz
 Source1:      rc.delegate
 Source2:      delegated.cf
 Patch0:       delegate.patch
-%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
@@ -62,7 +61,7 @@ AutoReqProv:  no
 %track
     prog delegate = {
         version   = %{version}
-        url       = ftp://ftp.delegate.org/pub/DeleGate/
+        url       = http://www.delegate.org/anonftp/DeleGate/
         regex     = delegate(\d+\.\d+\.\d+)\.tar\.(gz|bz2)
     }
 
