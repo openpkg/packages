@@ -41,12 +41,8 @@ Source2:      socks.conf
 Source3:      rc.dante
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
      Dante is a RFC1928 (SOCKS v5) based circuit-level firewall/proxy
@@ -121,7 +117,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

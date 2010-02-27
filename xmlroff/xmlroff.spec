@@ -39,14 +39,10 @@ Source0:      http://xmlroff.org/download/xmlroff-%{version}.tar.gz
 Patch0:       xmlroff.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
 PreReq:       popt, glib2, gtk2, libxml, libxslt, freetype, fontconfig, libgnomeprint, pango, pangoxsl, cairo
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Xmlroff is an XSL formatter written in C that produces PDF and
@@ -90,7 +86,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libpangoxsl*
@@ -103,5 +98,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

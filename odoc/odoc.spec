@@ -40,12 +40,8 @@ Source1:      odoc.8
 Source2:      odoc.apache
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Odoc provides the "openpkg odoc" command, that aids in installing
@@ -61,7 +57,6 @@ AutoReqProv:  no
     #   nothing to do
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   generate temporary installation tree
     %{l_shtool} mkdir -f -p -m 755 \
@@ -83,7 +78,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

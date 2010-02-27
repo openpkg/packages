@@ -78,10 +78,8 @@ Patch6:       openssh.patch.scpbindir
 Patch7:       http://www.psc.edu/networking/projects/hpn-ssh/openssh-%{V_hpn}.diff.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 %if "%{with_pam}" == "yes"
@@ -116,8 +114,6 @@ PreReq:       tcpwrappers
 BuildPreReq:  libedit
 PreReq:       libedit
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Secure Shell (SSH) is a facility for logging into a remote machine
@@ -273,7 +269,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure of OpenSSH
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -353,7 +348,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   generate server RSA1 (SSH1) key

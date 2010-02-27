@@ -40,12 +40,8 @@ Source1:      http://swtch.com/plan9port/unix/libfmt.tgz
 Source2:      http://swtch.com/plan9port/unix/libutf.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Libregexp9 is a port of Plan 9's Unicode-capable regular expression
@@ -80,7 +76,6 @@ AutoReqProv:  no
     ar cr libregexp9.a libutf/*.o libfmt/*.o libregexp/*.o
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/regexp9 \
         $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

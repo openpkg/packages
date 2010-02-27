@@ -44,12 +44,8 @@ Source1:      rc.stun
 Patch0:       stun.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The STUN (Simple Traversal of UDP through NATs (Network Address
@@ -81,7 +77,6 @@ AutoReqProv:  no
         LDFLAGS=""
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -98,7 +93,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

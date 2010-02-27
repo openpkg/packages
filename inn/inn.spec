@@ -44,18 +44,14 @@ Source2:      fsl.inn
 Patch0:       inn.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gzip, make, perl, bison, flex
-PreReq:       OpenPKG, openpkg >= 20060823, gcc, gzip, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gzip, make, perl, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101, gcc, gzip, perl, MTA
 BuildPreReq:  db >= 4.3, openssl
 PreReq:       db >= 4.3, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     InterNetNews (INN) is a complete Usenet system. It includes innd, an
@@ -123,7 +119,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   determine current user and group
     thisuser=`%{l_shtool} echo -e '%u'`
@@ -253,7 +248,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after install, create db as restricted user

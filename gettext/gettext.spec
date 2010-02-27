@@ -39,14 +39,10 @@ Source0:      ftp://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
 Patch0:       gettext.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, automake
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, automake
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv
 PreReq:       libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Gettext is the GNU toolkit for National Language Support (NLS).
@@ -118,7 +114,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install toolkit
     %{l_make} %{l_mflags} install \
@@ -141,5 +136,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

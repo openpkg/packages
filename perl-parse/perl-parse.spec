@@ -98,14 +98,10 @@ Source27:     http://www.cpan.org/modules/by-module/Parse/Parse-Eyapp-%{V_parse_
 Source28:     http://www.cpan.org/modules/by-module/Getopt/Getopt-Flex-%{V_getopt_flex}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-module, flex
 PreReq:       perl-util, perl-module, flex
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for use with parsing algorythms:
@@ -320,7 +316,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
@@ -361,5 +356,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

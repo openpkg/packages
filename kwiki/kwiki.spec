@@ -211,16 +211,12 @@ Source105:    kwiki-spamwhitelist.pm
 Patch0:       kwiki.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130, perl, apache, rcs
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101, perl, apache, rcs
 BuildPreReq:  perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131
 PreReq:       perl-sys >= %{V_perl}-20050121, perl-parse >= %{V_perl}-20050131
 BuildPreReq:  perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
 PreReq:       perl-text, perl-mail, perl-vcs, perl-gd, perl-xml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Kwiki is perhaps the simplest to install, most modular, and easiest
@@ -872,7 +868,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

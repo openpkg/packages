@@ -37,13 +37,9 @@ Release:      20090922
 #   list of sources
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       java
-AutoReq:      no
-AutoReqProv:  no
 Provides:     JAVA-JDK
 
 %description
@@ -59,13 +55,11 @@ Provides:     JAVA-JDK
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

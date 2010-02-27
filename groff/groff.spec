@@ -39,12 +39,8 @@ Source0:      ftp://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
 Patch0:       groff.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, texinfo, grep
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     Groff (GNU Troff) is a document processor which reads plain text
@@ -87,7 +83,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -100,5 +95,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

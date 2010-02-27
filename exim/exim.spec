@@ -60,10 +60,8 @@ Source2:      exim.conf
 Source3:      aliases
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, gzip
-PreReq:       OpenPKG, openpkg >= 20060823, perl, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, gzip
+PreReq:       OpenPKG, openpkg >= 20100101, perl, gzip
 BuildPreReq:  db >= 4.1.24, libiconv
 PreReq:       db >= 4.1.24, libiconv
 %if "%{with_auth_sasl}" == "yes"
@@ -97,8 +95,6 @@ PreReq:       openssl
 BuildPreReq:  tcpwrappers
 PreReq:       tcpwrappers
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     MTA
 Conflicts:    postfix, sendmail, ssmtp
 
@@ -288,7 +284,6 @@ Conflicts:    postfix, sendmail, ssmtp
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -345,7 +340,6 @@ Conflicts:    postfix, sendmail, ssmtp
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

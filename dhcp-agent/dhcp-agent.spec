@@ -46,18 +46,14 @@ Source2:      fsl.dhcp-agent
 Patch0:       dhcp-agent.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libdnet, libpcap, guile
 PreReq:       libdnet, libpcap, guile
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     dhcp-agent is a portable UNIX Dynamic Host Configuration suite. It
@@ -108,7 +104,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_shtool} mkdir -f -p -m 755 \
@@ -149,7 +144,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

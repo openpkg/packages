@@ -43,14 +43,10 @@ Release:      20080805
 Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lrexlib-%{V_rexlib}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  lua, pcre
 PreReq:       lua, pcre
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Lua extension package for text processing with POSIX and
@@ -87,7 +83,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua} \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/regex
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

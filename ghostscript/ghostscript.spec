@@ -57,16 +57,12 @@ Source5:      http://switch.dl.sourceforge.net/ghostscript/ghostscript-fonts-oth
 Patch0:       ghostscript.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040212
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Ghostscript is an interpreter for the PostScript language, with the
@@ -151,7 +147,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f base/unix-gcc.mak
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd ghostscript-%{version}
       %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}
       %{l_make} %{l_mflags} -f base/unix-gcc.mak install DEVICE_DEVS="" \
@@ -181,5 +176,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

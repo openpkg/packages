@@ -48,18 +48,14 @@ Source1:      http://www.cpan.org/modules/by-module/MIME/MIME-Fast-%{V_perl}.tar
 Patch0:       gmime22.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libiconv, zlib
 PreReq:       glib2, libiconv, zlib
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The GMime suite provides a core library and set of utilities which
@@ -108,7 +104,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -127,5 +122,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

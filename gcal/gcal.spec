@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      ftp://ftp.gnu.org/gnu/gcal/gcal-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses
 PreReq:       ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Gcal is a program for calculating and printing calendars. Gcal
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

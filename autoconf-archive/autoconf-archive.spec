@@ -42,12 +42,8 @@ Release:      20091220
 Source0:      http://download.savannah.nongnu.org/releases/autoconf-archive/autoconf-archive-%{V_dist}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, autoconf
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, autoconf
 
 %description
     The Autoconf Macro Archive aims to provide a collection of reusable
@@ -73,7 +69,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/autoconf-archive
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

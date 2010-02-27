@@ -38,14 +38,10 @@ Release:      20091202
 Source0:      http://swfmill.org/releases/swfmill-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  jpeg, png, freetype, libxml, libxslt
 PreReq:       jpeg, png, freetype, libxml, libxslt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SWFMill is an XML to SWF and SWF to XML processor with import
@@ -74,7 +70,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

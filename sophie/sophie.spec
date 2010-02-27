@@ -47,16 +47,12 @@ Source5:      sophie.sh
 Patch0:       sophie.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, sav, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, sav
+BuildPreReq:  OpenPKG, openpkg >= 20100101, sav, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, sav
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sophie is a daemon which uses the libsavi library from Sophos
@@ -103,7 +99,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
@@ -138,5 +133,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

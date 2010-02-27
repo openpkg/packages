@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://fredrik.hubbe.net/x2vnc/x2vnc-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     This program merges the capabilities of x2x and vncviewer. It will
@@ -95,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -43,14 +43,10 @@ Release:      20090306
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/ORBit%{V_major}/%{V_major}.%{V_minor}/ORBit%{V_major}-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, make, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, make, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libidl >= 0.8.10, linc >= 1.1.0, popt
 PreReq:       glib2, libidl >= 0.8.10, linc >= 1.1.0, popt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ORBit is a CORBA 2.2-compliant Object Request Broker (ORB) featuring
@@ -89,7 +85,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/linc-cleanup-sockets
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

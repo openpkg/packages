@@ -48,18 +48,14 @@ Source1:      http://www.cpan.org/modules/by-module/Math/Math-Pari-%{V_perl}.tar
 Patch0:       pari.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gmp, readline, ncurses
 PreReq:       gmp, readline, ncurses
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PARI-GP is a software package for computer-aided number theory.
@@ -121,7 +117,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/gp
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/gp-%{V_major} \
@@ -144,5 +139,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

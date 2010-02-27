@@ -41,12 +41,8 @@ Source2:      bsapache.conf
 Source3:      bsapachectl
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
-PreReq:       OpenPKG, openpkg >= 20060823, perl, apache
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl, apache
 
 %description
     Big Sister is a clone of Sean MacGuire's Big Brother. Its primary
@@ -68,7 +64,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   patch sources
     %{l_shtool} subst \
@@ -145,7 +140,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %preun
     if [ $1 -eq 0 ]; then

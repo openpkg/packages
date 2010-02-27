@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://www.mhonarc.org/release/MHonArc/tar/MHonArc-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     MHonArc is a Perl mail-to-HTML converter. MHonArc provides HTML mail
@@ -63,7 +59,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
     %{l_prefix}/bin/perl install.me \
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

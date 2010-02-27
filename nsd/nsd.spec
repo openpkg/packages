@@ -47,18 +47,14 @@ Source5:      fsl.nsd
 Patch0:       nsd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     NSD is an authoritative only, high performance, simple name server.
@@ -106,7 +102,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   pre-create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -154,7 +149,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   update database in every case

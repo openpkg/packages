@@ -44,14 +44,10 @@ Source0:      http://www.cpan.org/modules/by-module/Wx/Wx-%{V_wx}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Wx/Wx-Perl-TreeChecker-%{V_wx_perl_treechecker}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040212, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  wx
 PreReq:       wx
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for use with wxWindows GUI:
@@ -77,7 +73,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE1}  configure build install
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

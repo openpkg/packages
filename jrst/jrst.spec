@@ -39,12 +39,8 @@ Source0:      http://labs.libre-entreprise.org/frs/download.php/724/jrst-%{versi
 Source1:      jrst.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     reStructuredText format is a document description format. Like other
@@ -71,7 +67,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jrst \
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

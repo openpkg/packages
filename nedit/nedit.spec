@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/nedit/nedit-%{version}-src.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, openmotif, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11, openmotif
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, openmotif, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11, openmotif
 
 %description
     NEdit is a multi-purpose text editor for the X Window System, which
@@ -126,5 +122,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

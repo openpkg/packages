@@ -43,12 +43,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/integrit/integrit-%{v
 Source1:      integrit.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Integrit is an alternative to file integrity verification programs
@@ -89,7 +85,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} utils
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     cd ./doc/
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -123,5 +118,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

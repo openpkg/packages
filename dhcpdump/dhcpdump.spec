@@ -38,14 +38,10 @@ Release:      20080625
 Source0:      http://www.mavetju.org/download/dhcpdump-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libpcap
 PreReq:       libpcap
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     A post-processor of tcpdump output to analyze sniffed DHCP packets.
@@ -68,7 +64,6 @@ AutoReqProv:  no
         LIBS="-lpcap"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
@@ -81,5 +76,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

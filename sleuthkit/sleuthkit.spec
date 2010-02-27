@@ -38,14 +38,10 @@ Release:      20100114
 Source0:      http://switch.dl.sourceforge.net/sleuthkit/sleuthkit-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, file
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, file
 BuildPreReq:  perl, perl-time, openssl
 PreReq:       perl, perl-time, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Sleuth Kit (previously known as TASK) is a collection of
@@ -87,7 +83,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

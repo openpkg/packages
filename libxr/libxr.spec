@@ -39,14 +39,10 @@ Source0:      http://oss.zonio.net/releases/libxr/libxr-%{version}.tar.bz2
 Patch0:       libxr.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, re2c, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, re2c, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libxml, openssl
 PreReq:       glib2, libxml, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Cross-platform XML-RPC client/server library written in C that
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

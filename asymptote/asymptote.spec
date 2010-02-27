@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/asymptote/asymptote-%{version}.sr
 Patch0:       asymptote.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130, tetex
+BuildPreReq:  OpenPKG, openpkg >= 20100101, tetex, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101, tetex
 BuildPreReq:  gc, gsl, ncurses, readline, libsigsegv
 PreReq:       gc, gsl, ncurses, readline, libsigsegv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Asymptote is a powerful descriptive vector graphics language that
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_make} %{l_mflags} install \
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -49,10 +49,8 @@ Source1:      http://switch.dl.sourceforge.net/sourceforge/libdbi-drivers/libdbi
 Patch0:       libdbi.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
@@ -65,8 +63,6 @@ PreReq:       mysql, openssl
 BuildPreReq:  postgresql, openssl
 PreReq:       postgresql, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libdbi implements a database-independent abstraction layer in C,
@@ -145,7 +141,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/libdbi
     ( cd libdbi-[0-9]*
@@ -164,5 +159,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

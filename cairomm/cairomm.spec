@@ -39,14 +39,10 @@ Source0:      http://cairographics.org/releases/cairomm-%{version}.tar.gz
 Patch0:       cairomm.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  cairo >= 1.6.0, libsigcxx >= 2.0
 PreReq:       cairo >= 1.6.0, libsigcxx >= 2.0
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CairoMM is a C++ wrapper for the Cairo graphics library. It offers
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

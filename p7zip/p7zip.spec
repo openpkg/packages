@@ -39,12 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/p7zip/p7zip_%{version}_src_all.ta
 Patch0:       p7zip.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     p7zip is the port of command line interface of the 7-Zip format
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} -f makefile
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

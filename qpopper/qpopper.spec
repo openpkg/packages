@@ -45,10 +45,8 @@ Source2:      fsl.qpopper
 Patch0:       qpopper.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
-PreReq:       OpenPKG, openpkg >= 20060823, MTA, openssl, gdbm
+BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, openssl, gdbm
+PreReq:       OpenPKG, openpkg >= 20100101, MTA, openssl, gdbm
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -57,8 +55,6 @@ PreReq:       fsl
 BuildPreReq:  PAM
 PreReq:       PAM
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     POP
 Conflicts:    teapop
 
@@ -116,7 +112,6 @@ Conflicts:    teapop
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation area
     %{l_shtool} mkdir -f -p -m 755 \
@@ -173,7 +168,6 @@ Conflicts:    teapop
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
 %if "%{with_pam}" == "yes"

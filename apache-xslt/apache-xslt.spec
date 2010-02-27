@@ -44,14 +44,10 @@ Source1:      apache-xslt.conf
 Patch0:       apache-xslt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache, apr, libxml, libxslt, pcre
 PreReq:       apache, apr, libxml, libxslt, pcre
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the XLST transformation module for the Apache HTTP
@@ -115,7 +111,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -39,12 +39,8 @@ Source0:      ftp://ftp.netsw.org/system/tools/fileutils/edit/hexer-%{version}.t
 Patch0:       hexer.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Hexer is a Vi-style hexadecimal editor for editing binary files.
@@ -92,7 +88,6 @@ AutoReqProv:  no
         TERMCAP="$termlib -lm"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_shtool} mkdir -f -p -m 755 \
@@ -109,5 +104,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

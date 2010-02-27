@@ -38,12 +38,8 @@ Release:      20090906
 Source0:      http://www.maplefish.com/todd/aft-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     AFT is a document preparation system. It is mostly free form meaning that
@@ -76,12 +72,10 @@ AutoReqProv:  no
         --prefix=%{l_prefix}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

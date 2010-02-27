@@ -83,13 +83,9 @@ Patch0:       squirrelmail.patch
 Patch1:       squirrelmail.patch.plugins
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       MTA, apache, apache-php, apache-php::with_xml = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SquirrelMail is a standards-based webmail package written in PHP. It
@@ -274,7 +270,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directory structure
     %{l_shtool} mkdir -f -p -m 755 \
@@ -439,7 +434,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %preun
     #   before erase, remove log files

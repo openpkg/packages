@@ -41,16 +41,12 @@ Release:      20080101
 Source0:      ftp://ftp.ossp.org/pkg/lib/val/val-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_ex}" == "yes"
 BuildPreReq:  ex
 PreReq:       ex
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OSSP val is a flexible name to value mapping library for ISO-C
@@ -89,12 +85,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

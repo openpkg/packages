@@ -38,14 +38,10 @@ Release:      20080522
 Source0:      http://www.akhphd.au.dk/~bertho/cvsgraph/release/cvsgraph-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gd, jpeg, png, freetype, zlib
 PreReq:       gd, jpeg, png, freetype, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CvsGraph is a utility to make a graphical representation of all
@@ -75,7 +71,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/cvsgraph \
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -50,10 +50,8 @@ Source3:      fsl.diogene87
 Patch0:       diogene87.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gettext
 PreReq:       gettext
 %if "%{with_fsl}" == "yes"
@@ -64,8 +62,6 @@ PreReq:       fsl
 BuildPreReq:  X11, gtk
 PreReq:       X11, gtk
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Diogene87 is a powerful scheduler system providing centralized
@@ -177,7 +173,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   create initial database

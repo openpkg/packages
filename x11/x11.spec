@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      rc.x11
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 Provides:     X11
 
 %description
@@ -56,7 +52,6 @@ Provides:     X11
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     x11_bindir=""
     x11_incdir=""
@@ -195,5 +190,4 @@ Provides:     X11
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

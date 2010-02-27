@@ -43,18 +43,14 @@ Source1:      apache-apreq.conf
 Patch0:       apache-apreq.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  apache
 PreReq:       apache
 %if "%{with_perl}" == "yes"
 BuildPreReq:  apache-perl, perl, perl-openpkg
 PreReq:       apache-perl, perl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libapreq is a C library with associated modules for manipulating
@@ -122,7 +118,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

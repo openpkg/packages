@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/dar/dar-%{version}.tar.gz
 Patch0:       dar.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  getopt, bzip2, zlib
 PreReq:       getopt, bzip2, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     dar(1) is a shell command that backups directory trees and files.
@@ -91,7 +87,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/dar >/dev/null 2>&1 || true
@@ -100,5 +95,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -46,14 +46,10 @@ Source1:      http://www.cpan.org/modules/by-module/Inline/Inline-CPP-%{V_inline
 Source2:      http://www.cpan.org/modules/by-module/Inline/Inline-Struct-%{V_inline_struct}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-crypto, perl-parse
 PreReq:       perl-crypto, perl-parse
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for inline programing language embedding.
@@ -86,7 +82,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 
     #   build and install Inline module
@@ -111,5 +106,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

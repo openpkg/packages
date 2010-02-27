@@ -42,14 +42,10 @@ Source3:      rc.sendfile
 Patch0:       sendfile.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline
 PreReq:       readline
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sendfile is a Unix implementation of Simple Asynchronous File
@@ -166,5 +162,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/xmlstar/xmlstarlet-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libxml, libxslt, libiconv, gcrypt, gpg-error
 PreReq:       libxml, libxslt, libiconv, gcrypt, gpg-error
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     XMLStarlet is a set of command line utilities which can be used
@@ -82,7 +78,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat1
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -46,10 +46,8 @@ Source0:      http://cairographics.org/releases/cairo-%{version}.tar.gz
 Patch0:       cairo.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
 %if "%{with_png}" == "yes"
@@ -64,8 +62,6 @@ PreReq:       zlib
 BuildPreReq:  x11, xrender
 PreReq:       x11, xrender
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Cairo is a vector graphics library designed to provide high-quality
@@ -148,7 +144,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -157,5 +152,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

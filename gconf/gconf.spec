@@ -43,14 +43,10 @@ Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/GConf/%{V_major}/GConf-%{ver
 Patch0:       gconf.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig, gcc, perl, perl-xml
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig, gcc, perl, perl-xml
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, orbit2, libxml, gettext
 PreReq:       glib2, orbit2, libxml, gettext
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GConf is a system for storing application preferences. It is
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
@@ -103,5 +98,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -40,12 +40,8 @@ Source1:      http://www.antlr.org/papers/pcctsbk.pdf
 Patch0:       pccts.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     PCCTS (Purdue Compiler-Compiler Tool Set) is recursive-descent
@@ -72,7 +68,6 @@ AutoReqProv:  no
         CC="%{l_cc}" COPT="%{l_cflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     cd pccts
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

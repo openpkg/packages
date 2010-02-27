@@ -53,17 +53,13 @@ Source3:      http://www.lemke-it.com/cegojdbc-%{V_jdbc}.jar
 Patch0:       cego.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, ncurses
 PreReq:       readline, ncurses
 %if "%{with_jdbc}" == "yes"
 PreReq:       java, JAVA-JDK
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Cego is a Relational Database Management System (RDBMS). Cego
@@ -146,7 +142,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -175,5 +170,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

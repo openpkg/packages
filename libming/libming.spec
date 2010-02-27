@@ -42,14 +42,10 @@ Release:      20100207
 Source0:      http://switch.dl.sourceforge.net/ming/ming-%{V_dist}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, freetype, giflib, png
 PreReq:       zlib, freetype, giflib, png
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libming is the most badly packaged program in the OpenPKG world.
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

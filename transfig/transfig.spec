@@ -43,14 +43,10 @@ Source0:      http://xfig.org/software/xfig/%{V_major}-alpha/transfig.%{V_major}
 Patch0:       transfig.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 BuildPreReq:  zlib, jpeg, png, xpm
 PreReq:       zlib, jpeg, png, xpm
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Transfig is a batch utility for translating Fig input format files
@@ -96,7 +92,6 @@ AutoReqProv:  no
     %{l_make} CC="%{l_cc}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   manually install package
     %{l_shtool} mkdir -f -p -m 755 \
@@ -124,5 +119,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

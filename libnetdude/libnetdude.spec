@@ -39,12 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/netdude/libnetdude-%{version}.tar
 Patch0:       libnetdude.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, libpcap, libpcapnav >= 0.5, glib, tcpdump
-PreReq:       OpenPKG, openpkg >= 20050615, libpcap, libpcapnav >= 0.5, glib, tcpdump
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, libpcapnav >= 0.5, glib, tcpdump
+PreReq:       OpenPKG, openpkg >= 20100101, libpcap, libpcapnav >= 0.5, glib, tcpdump
 
 %description
     This is the networking backend library of NetDude. It performs the
@@ -76,7 +72,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libnetdude.so*
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

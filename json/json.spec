@@ -61,12 +61,8 @@ Source10:     http://www.ietf.org/rfc/rfc4627.txt
 Patch0:       json.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg, make
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, make
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     JSON (JavaScript Object Notation) is a lightweight data-interchange
@@ -170,7 +166,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/perl-openpkg -d JavaScript-Dumper-%{V_api_pl5} configure build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd json-c-%{V_api_c}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -217,5 +212,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

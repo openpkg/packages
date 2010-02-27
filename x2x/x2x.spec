@@ -39,12 +39,8 @@ Source0:      ftp://ftp.digital.com/pub/Digital/SRC/x2x/x2x-%{version}.tar.gz
 Patch0:       x2x.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     X2X links two X displays together, simulating a multi-headed
@@ -97,5 +93,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

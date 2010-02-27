@@ -38,13 +38,9 @@ Release:      20080106
 Source0:      http://www.zope.org/Products/CMF/CMF-%{version}/CMF-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       zope
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Zope Content Management Framework (CMF) is a set of add-on
@@ -65,7 +61,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   set of products to install
     CMF_PRODUCTS="CMFCore CMFDefault CMFTopic CMFCalendar DCWorkflow"
@@ -92,7 +87,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

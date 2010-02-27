@@ -86,10 +86,8 @@ Source17:     http://www.cpan.org/authors/id/D/DC/DCONWAY/Regexp-Grammars-%{V_re
 Patch0:       perl-regex.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-module
 PreReq:       perl-module
 %if "%{with_pcre}" == "yes"
@@ -100,8 +98,6 @@ PreReq:       pcre
 BuildPreReq:  tre, pkgconfig
 PreReq:       tre, pkgconfig
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for regular expression management:
@@ -240,7 +236,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_posix}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0}  configure build install
@@ -278,5 +273,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

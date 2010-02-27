@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://arpoison.sourceforge.net/arpoison-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libnet
 PreReq:       libnet
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Arpoison constructs ARP REQUEST or ARP REPLY packets using specified
@@ -72,7 +68,6 @@ AutoReqProv:  no
         %{l_ldflags} `libnet-config --libs`
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

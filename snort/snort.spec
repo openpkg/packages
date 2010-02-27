@@ -55,10 +55,8 @@ Source6:      snort-update.sh
 Patch0:       snort.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-www, perl-sys, perl-comp
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-www, perl-sys, perl-comp
 BuildPreReq:  libpcap, libnet, pcre
 PreReq:       libpcap, libnet, pcre
 %if "%{with_fsl}" == "yes"
@@ -73,8 +71,6 @@ PreReq:       mysql
 BuildPreReq:  postgresql
 PreReq:       postgresql
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Snort is an open source network intrusion detection system,
@@ -233,7 +229,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

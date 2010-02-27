@@ -54,10 +54,8 @@ Source4:      fsl.ntp
 Patch0:       ntp.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -66,8 +64,6 @@ PreReq:       fsl
 BuildPreReq:  openssl, gcc
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Network Time Protocol (NTP) is used to synchronize the time
@@ -194,7 +190,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

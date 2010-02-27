@@ -46,14 +46,10 @@ Source0:      ftp://ftp.gnome.org/pub/gnome/sources/glib/%{V_glib2_major}/glib-%
 Patch0:       glib2.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GLib is the low-level core library that originally was split out
@@ -137,7 +133,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
@@ -153,5 +148,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

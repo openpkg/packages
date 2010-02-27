@@ -39,12 +39,8 @@ Source0:      http://www.rarlab.com/rar/unrarsrc-%{version}.tar.gz
 Patch0:       unrar.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     The unRAR utility is a program for extracting, testing and viewing the
@@ -76,7 +72,6 @@ AutoReqProv:  no
         DEFINES="$defines"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

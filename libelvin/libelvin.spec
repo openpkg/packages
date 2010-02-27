@@ -44,10 +44,8 @@ Source0:      http://elvin.dstc.com/download/files/libelvin-%{version}.tar.gz
 Patch0:       libelvin.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -56,8 +54,6 @@ PreReq:       openssl
 BuildPreReq:  libxml
 PreReq:       libxml
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the original C client library for the Elvin event routing
@@ -113,7 +109,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/nls
@@ -123,5 +118,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

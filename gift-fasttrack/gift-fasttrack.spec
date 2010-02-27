@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://download.berlios.de/gift-fasttrack/giFT-FastTrack-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, pkgconfig, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, pkgconfig, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gift
 PreReq:       gift
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     giFT is an Internet File Sharing platform consisting of a server
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

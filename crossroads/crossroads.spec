@@ -48,18 +48,14 @@ Source3:      rc.crossroads
 Patch0:       crossroads.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl
 PreReq:       perl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Crossroads is a load balance and fail over utility for TCP based
@@ -119,7 +115,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -165,5 +160,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,14 +39,10 @@ Source0:      http://download.openpkg.org/components/versioned/sam2p/sam2p-%{ver
 Patch0:       sam2p.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ghostscript, make, gcc, perl, bash
-PreReq:       OpenPKG, openpkg >= 20040130, ghostscript
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ghostscript, make, gcc, perl, bash
+PreReq:       OpenPKG, openpkg >= 20100101, ghostscript
 BuildPreReq:  jpeg, gzip, infozip
 PreReq:       jpeg, gzip, infozip
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     sam2p is a UNIX command line utility written in ANSI C++ that
@@ -86,7 +82,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -47,12 +47,8 @@ Source2:      http://www.aladdinsys.com/downloads/files/stuffit%{V_dist}linux-i3
 %NoSource     2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Stuffit is a compression technology that archives or unarchives
@@ -87,7 +83,6 @@ AutoReqProv:  no
     esac
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   construct installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -109,5 +104,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

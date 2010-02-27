@@ -43,14 +43,10 @@ Release:      20100108
 Source0:      http://www.soft-switch.org/downloads/spandsp/spandsp-%{version}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  tiff, jpeg, zlib, fftw
 PreReq:       tiff, jpeg, zlib, fftw
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SpanDSP is a library for Digital Signal Processing (DSP) as used in
@@ -81,12 +77,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

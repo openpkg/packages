@@ -39,14 +39,10 @@ Source0:      ftp://ftp.kaffe.org/pub/kaffe/v1.1.x-development/kaffe-%{version}.
 Patch0:       kaffe.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, ecj, infozip, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, ecj, infozip, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv, gmp, libffi
 PreReq:       libiconv, gmp, libffi
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Kaffe is a clean room implementation of the Java Virtual Machine
@@ -87,7 +83,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -97,5 +92,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

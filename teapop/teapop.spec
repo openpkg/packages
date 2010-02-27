@@ -43,16 +43,12 @@ Source1:      rc.teapop
 Source2:      fsl.teapop
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     POP
 Conflicts:    qpopper
 
@@ -100,7 +96,6 @@ Conflicts:    qpopper
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   installing Teapop
     DESTDIR="$RPM_BUILD_ROOT" %{l_make} %{l_mflags} install
@@ -131,5 +126,4 @@ Conflicts:    qpopper
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

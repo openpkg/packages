@@ -38,14 +38,10 @@ Release:      20090311
 Source0:      http://switch.dl.sourceforge.net/vnc-tight/tightvnc-%{version}_unixsrc.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, X11
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 BuildPreReq:  zlib, jpeg
 PreReq:       zlib, jpeg
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     TightVNC is a free remote control package derived from the popular
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} all CC="%{l_cc}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -97,5 +92,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -43,14 +43,10 @@ Source1:      sqlitedbms.conf
 Patch0:       sqlitedbms.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  sqlite >= 3.3, pcre, openssl
 PreReq:       sqlite >= 3.3, pcre, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SQLiteDBMS is a client/server Relational Database Management System
@@ -126,7 +122,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

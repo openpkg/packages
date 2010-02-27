@@ -52,10 +52,8 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/libgda/%{V_major}/libgda-%{
 Patch0:       libgda.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libxml, libxslt, perl-xml
 PreReq:       glib2, libxml, libxslt, perl-xml
 %if "%{with_sqlite}" == "yes"
@@ -86,8 +84,6 @@ PreReq:       db
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GNU Data Access (GDA) is an attempt to provide uniform access to
@@ -162,7 +158,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         mkinstalldirs="%{l_shtool} mkdir -f -p -m 755"
@@ -177,5 +172,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

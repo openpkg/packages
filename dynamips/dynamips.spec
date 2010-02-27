@@ -39,14 +39,10 @@ Source0:      http://www.ipflow.utc.fr/dynamips/dynamips-%{version}.tar.gz
 Patch0:       dynamips.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libelf, libpcap
 PreReq:       libelf, libpcap
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     DynaMIPS is a Cisco 7200 (and 3600) series hardware simulator. It
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

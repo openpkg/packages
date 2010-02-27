@@ -45,10 +45,8 @@ Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-free-%{version}.tar.g
 Patch0:       qt.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, xft, mesa, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20040130, X11, xft, mesa
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, xft, mesa, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20100101, X11, xft, mesa
 %if "%{with_pgsql}" == "yes"
 BuildPreReq:  postgresql
 PreReq:       postgresql
@@ -57,8 +55,6 @@ PreReq:       postgresql
 BuildPreReq:  mysql
 PreReq:       mysql
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Qt is a GUI (graphical user interface) software toolkit which
@@ -215,7 +211,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   calculate X11 lib directory in advance
     l_x11_libdir=`%{l_rc} --query x11_libdir`
@@ -306,5 +301,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

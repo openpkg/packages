@@ -133,10 +133,8 @@ Patch0:       http://download.suhosin.org/suhosin-patch-%{V_php_suhosin_p}.patch
 Patch1:       php.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  pcre
 PreReq:       pcre
 %if "%{with_suhosin}" == "yes" || "%{with_pecl_memcache}" == "yes"
@@ -261,8 +259,6 @@ PreReq:       tidy
 BuildPreReq:  memcached
 PreReq:       memcached
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PHP is an HTML-embedded scripting language. Much of its syntax is
@@ -591,5 +587,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

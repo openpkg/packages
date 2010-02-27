@@ -44,14 +44,10 @@ Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real}.tar.gz
 Patch0:       erlang.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, m4
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, m4
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl
 PreReq:       openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Erlang is a general-purpose programming language and runtime
@@ -82,7 +78,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
     ( cd $RPM_BUILD_ROOT%{l_prefix}/bin
       for file in erl erlc epmd run_erl to_erl dialyzer escript typer; do
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

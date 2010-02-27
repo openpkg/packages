@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://tools.openoffice.org/dmake/dmake_%{version}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Dmake is a build utility similar to GNU make or the Sun Studio
@@ -75,7 +71,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd dmake
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

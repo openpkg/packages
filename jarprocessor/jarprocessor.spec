@@ -43,12 +43,8 @@ Source0:      http://download.eclipse.org/eclipse/downloads/drops/%{V_dist}/jarp
 Source1:      jarprocessor.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, java, gcc, gcc::with_java = yes
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java, gcc, gcc::with_java = yes
 
 %description
     Eclipse JAR Processor is a stand-alone tool for optimizing JAR
@@ -67,7 +63,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/jarprocessor
@@ -80,5 +75,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

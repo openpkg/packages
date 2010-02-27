@@ -47,10 +47,8 @@ Source4:      stunnel.conf
 Patch0:       stunnel.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl
 PreReq:       openssl
 %if "%{with_fsl}" == "yes"
@@ -61,8 +59,6 @@ PreReq:       fsl
 BuildPreReq:  tcpwrappers
 PreReq:       tcpwrappers
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Stunnel program is designed to work as SSL encryption wrapper
@@ -102,7 +98,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/var/stunnel
     %{l_shtool} subst \
@@ -145,5 +140,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,12 +39,8 @@ Source0:      http://www.vanheusden.com/multitail/multitail-%{version}.tgz
 Patch0:       multitail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ncurses, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, ncurses
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, ncurses
 
 %description
     Multitail lets you view one or multiple files like the original
@@ -89,7 +85,6 @@ AutoReqProv:  no
         OPENPKG_LDFLAGS="%{l_ldflags} $libs"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -102,5 +97,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

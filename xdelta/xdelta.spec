@@ -47,12 +47,8 @@ Source1:      http://xdelta.googlecode.com/files/xdelta%{V_v3}.tar.gz
 Patch0:       xdelta.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, glib, zlib, gcc, config
-PreReq:       OpenPKG, openpkg >= 20040130, glib, zlib
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, glib, zlib, gcc, config
+PreReq:       OpenPKG, openpkg >= 20100101, glib, zlib
 
 %description
     Xdelta is a complete system for managing delta-compressed storage
@@ -100,7 +96,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd xdelta-%{V_v1}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -124,5 +119,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

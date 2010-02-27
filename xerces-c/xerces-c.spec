@@ -55,16 +55,12 @@ Patch0:       xerces-c.patch
 Patch1:       xerces-c.patch.pth
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, autoconf
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, autoconf
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_pth}" == "yes"
 BuildPreReq:  pth
 PreReq:       pth
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Xerces-C++ is a validating XML parser written in a portable subset of C++.
@@ -175,7 +171,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( XERCESCROOT=`pwd`
       export XERCESCROOT
       cd $XERCESCROOT/src/xercesc
@@ -195,5 +190,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

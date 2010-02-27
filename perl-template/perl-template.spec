@@ -48,14 +48,10 @@ Source2:      http://www.cpan.org/modules/by-module/Template/Template-Plugin-Cli
 Source3:      http://www.cpan.org/modules/by-module/Template/Template-Plugin-Number-Format-%{V_template_plugin_number_format}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-module
 PreReq:       perl-util, perl-module
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Perl modules for use with template processing:
@@ -95,7 +91,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
         -A TT_XS_ENABLE=y -A TT_XS_DEFAULT=y -A TT_DBI=n \
@@ -110,5 +105,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -49,10 +49,8 @@ Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.ta
 Patch0:       imagemagick.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, grep, sed
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, grep, sed
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
 PreReq:       tiff, jpeg, jasper, bzip2, zlib, png, freetype, fontconfig, lcms, liblqr, libxml, libiconv
 %if "%{with_perl}" == "yes"
@@ -63,8 +61,6 @@ PreReq:       perl
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ImageMagick is a robust collection of tools and libraries to read,
@@ -148,7 +144,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -175,5 +170,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

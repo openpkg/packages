@@ -44,12 +44,8 @@ Source1:      openfire.xml
 Source2:      rc.openfire
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, java, JAVA-JDK, ant
-PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, java, JAVA-JDK, ant
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     Openfire is a real-time collaboration (RTC) and instant messaging
@@ -75,7 +71,6 @@ AutoReqProv:  no
     rm -rf target/openfire/resources/nativeAuth/*
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/openfire \
@@ -110,7 +105,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

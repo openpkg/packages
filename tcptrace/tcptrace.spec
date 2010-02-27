@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://www.tcptrace.org/download/tcptrace-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libpcap
 PreReq:       libpcap
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     tcptrace(1) is a tool for analysis of TCP dump files. It can take
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -42,12 +42,8 @@ Source3:      squidalyser.passwd
 Source4:      squidalyser.apache
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, perl-db, perl-dbi::with_mysql = yes, perl-gd, perl-www
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, perl-db, perl-dbi::with_mysql = yes, perl-gd, perl-www
 
 %description
     Squidalyser is a squid traffic analyser, designed to allow per-user
@@ -74,7 +70,6 @@ AutoReqProv:  no
     #   no-op
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
     $RPM_BUILD_ROOT%{l_prefix}/share/squidalyser/icons \
     $RPM_BUILD_ROOT%{l_prefix}/share/squidalyser/cgi-bin/Squidalyser \
@@ -133,5 +128,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

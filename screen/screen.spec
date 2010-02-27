@@ -41,14 +41,10 @@ Source2:      screen-multiuser.1
 Patch0:       screen.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses
 PreReq:       ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Screen is a full-screen window manager that multiplexes a physical
@@ -95,7 +91,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_shtool} subst \
@@ -139,5 +134,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

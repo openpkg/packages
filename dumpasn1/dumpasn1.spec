@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/dumpasn1/dumpasn1
 Source1:      dumpasn1.1
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     DumpASN1 is a utility for dumping data encoded using any of the
@@ -68,7 +64,6 @@ AutoReqProv:  no
     %{l_cc} %{l_cflags -O} -o dumpasn1 dumpasn1.c
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/dumpasn1 \
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

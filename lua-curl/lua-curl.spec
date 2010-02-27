@@ -44,14 +44,10 @@ Source0:      http://luaforge.net/frs/download.php/%{V_subdir}/lua-curl_%{V_curl
 Patch0:       lua-curl.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  lua, curl
 PreReq:       lua, curl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Lua extension package for binding to the cURL library.
@@ -78,7 +74,6 @@ AutoReqProv:  no
         PREFIX="%{l_prefix}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/lua/%{V_lua} \
         $RPM_BUILD_ROOT%{l_prefix}/share/lua/doc/curl
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

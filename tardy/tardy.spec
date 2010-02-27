@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
 Patch0:       tardy.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, groff
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, groff
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The tardy program is a tar(1) post-processor. It may be used to
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/tardy_license.1
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

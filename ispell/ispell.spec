@@ -48,12 +48,8 @@ Source3:      http://download.openpkg.org/components/versioned/ispell/words-%{V_
 Patch0:       ispell.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, bison, perl
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, bison, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Ispell is a fast screen-oriented spelling checker that shows you
@@ -189,5 +185,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

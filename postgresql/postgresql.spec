@@ -81,10 +81,8 @@ Source10:     pg_passwd
 Patch0:       postgresql.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, flex, bison, gzip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison, gzip
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, zlib, openssl, getopt
 PreReq:       readline, zlib, openssl, getopt
 %if "%{with_perl}" == "yes"
@@ -115,8 +113,6 @@ PreReq:       libxml, libxslt, zlib
 BuildPreReq:  uuid
 PreReq:       uuid
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PostgreSQL is a sophisticated Object-Relational Database Management
@@ -438,7 +434,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard installation procedure
     cp /dev/null register.txt
@@ -633,7 +628,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
 %if "%{with_server}" == "yes"

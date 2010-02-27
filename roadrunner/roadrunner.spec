@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://download.openpkg.org/components/orphaned/roadrunner-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, libxml, libiconv
 PreReq:       glib2, libxml, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     RoadRunner is a complete application toolkit library implementing
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

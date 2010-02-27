@@ -38,12 +38,8 @@ Release:      20091018
 Source0:      ftp://ftp.ossp.org/pkg/tool/svs/svs-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     OSSP svs is a simple frontend to diff(1) and patch(1). It provides
@@ -68,12 +64,10 @@ AutoReqProv:  no
         --mandir=%{l_prefix}/man
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

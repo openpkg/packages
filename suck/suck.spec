@@ -39,14 +39,10 @@ Source0:      http://home.comcast.net/~bobyetman/suck-%{version}.tar.gz
 Patch0:       suck.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, gdbm
 PreReq:       openssl, gdbm
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Suck is a program used to grab news from a remote NNTP news server
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

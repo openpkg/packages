@@ -39,12 +39,8 @@ Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tgz
 Patch0:       dwdiff.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, diffutils
-PreReq:       OpenPKG, openpkg >= 20060823, diffutils
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils
+PreReq:       OpenPKG, openpkg >= 20100101, diffutils
 
 %description
     dwdiff(1) is a front-end for the diff(1) program that operates at
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

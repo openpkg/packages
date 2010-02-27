@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/spambouncer/sb-%{
 Source1:      spambouncer.rc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130, procmail
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, procmail
 
 %description
     The SpamBouncer is a set of procmail recipes, or instructions, which
@@ -66,7 +62,6 @@ AutoReqProv:  no
     rm -rf auxiliary
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/spambouncer \
         $RPM_BUILD_ROOT%{l_prefix}/share/spambouncer
@@ -79,5 +74,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

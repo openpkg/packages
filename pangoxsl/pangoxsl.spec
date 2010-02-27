@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/pangopdf/pangoxsl-%{version}.tar.
 Patch0:       pangoxsl.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, pango
 PreReq:       glib2, pango
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PangoXSL is a library that implements several of the inline
@@ -79,7 +75,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

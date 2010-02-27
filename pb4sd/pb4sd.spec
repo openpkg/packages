@@ -39,12 +39,8 @@ Source0:      pb4sd
 Source1:      rc.pb4sd
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-db, perl-sys
-PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-db, perl-sys, perl-net, POP
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-db, perl-sys
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-db, perl-sys, perl-net, POP
 
 %description
     pb4sd is a little daemon program which watches a POP/IMAP server's
@@ -59,7 +55,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
@@ -77,7 +72,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

@@ -39,16 +39,12 @@ Source0:      ftp://ftp.ossp.org/pkg/tool/flow2rrd/flow2rrd-%{version}.tar.gz
 Patch0:       flow2rrd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, perl
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       perl, perl-time, perl-text, perl-net >= 5.8.6-20041217, perl-www
 PreReq:       cfg, cfg::with_perl = yes
 PreReq:       flowtools, flowtools::with_perl = yes
 PreReq:       rrdtool, rrdtool::with_perl = yes, apache
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OSSP flow2rrd is a companion tool to the Flow-Tools toolkit for
@@ -104,7 +100,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

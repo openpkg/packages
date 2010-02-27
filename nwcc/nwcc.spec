@@ -38,12 +38,8 @@ Release:      20090305
 Source0:      http://switch.dl.sourceforge.net/nwcc/nwcc_%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, nasm, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, nasm
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, nasm, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, nasm
 
 %description
     Nils Weller's C Compiler (nwcc) is a small and portable ISO C90
@@ -68,7 +64,6 @@ AutoReqProv:  no
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's;$INSTALLDIR;$DESTDIR$INSTALLDIR;g' \
         -e 's;ln -s;ln;g' \
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

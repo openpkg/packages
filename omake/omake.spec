@@ -42,12 +42,8 @@ Release:      20080101
 Source0:      http://mojave.metaprl.org/download/omake/omake-%{V_base}-%{V_rev}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     OMake is a build system designed for scalability and portability. It
@@ -79,7 +75,6 @@ AutoReqProv:  no
         MANDIR=%{l_prefix}/man
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         INSTALL_ROOT=$RPM_BUILD_ROOT\
         PREFIX=%{l_prefix}\
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

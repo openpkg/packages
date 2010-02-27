@@ -44,10 +44,8 @@ Release:      20090708
 Source0:      http://elinks.cz/download/elinks-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  expat, zlib, bzip2, libiconv
 PreReq:       expat, zlib, bzip2, libiconv
 %if "%{with_ssl}" == "yes"
@@ -62,8 +60,6 @@ PreReq:       js
 BuildPreReq:  libidn
 PreReq:       libidn
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ELinks is an advanced and well-established feature-rich text mode
@@ -128,7 +124,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -137,5 +132,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

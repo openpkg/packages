@@ -42,14 +42,10 @@ Source3:      whitelist.recipients
 Patch0:       postgrey.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl
 PreReq:       perl, perl-sys, perl-net, perl-db, perl-dns
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Postgrey is a Postfix MTA policy server implementing Greylisting.
@@ -129,7 +125,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

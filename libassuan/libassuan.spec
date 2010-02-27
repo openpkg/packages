@@ -44,14 +44,10 @@ Source1:      ftp://ftp.gnupg.org/gcrypt/libassuan/libassuan-%{V_assuan2}.tar.bz
 Patch0:       libassuan.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  pth, gpg-error
 PreReq:       pth, gpg-error
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libassuan is the IPC library used by some GnuPG related software.
@@ -102,7 +98,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd libassuan-%{V_assuan1}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
       mv  $RPM_BUILD_ROOT%{l_prefix}/bin/libassuan-config \
@@ -131,5 +126,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

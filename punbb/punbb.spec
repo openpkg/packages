@@ -46,10 +46,8 @@ Source3:      rc.punbb
 Patch0:       punbb.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_pgsql = yes
@@ -59,8 +57,6 @@ PreReq:       apache-php::with_tokenizer = yes
 PreReq:       pcre
 PreReq:       pcre::with_utf8 = yes
 PreReq:       postgresql >= 8.2.4-20070906
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PunBB is a fast and lightweight PHP-powered discussion board.
@@ -133,7 +129,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

@@ -43,12 +43,8 @@ Release:      20090327
 Source0:      http://switch.dl.sourceforge.net/sourceforge/fann/fann-%{V_dist}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Fann is a C library implementing multilayer feedforward networks
@@ -88,7 +84,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd fann-%{V_subdir}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -98,5 +93,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

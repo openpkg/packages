@@ -45,18 +45,14 @@ Source1:      vpnc.conf
 Patch0:       vpnc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gcrypt
 PreReq:       gcrypt
 %if "%{with_hybrid}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     VPNC is a Virtual Private Network (VPN) client supposed to work with
@@ -105,7 +101,6 @@ AutoReqProv:  no
         PREFIX=%{l_prefix}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT PREFIX=%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
@@ -122,5 +117,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

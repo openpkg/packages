@@ -40,14 +40,10 @@ Source1:      poweradmin.conf
 Patch0:       poweradmin.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache, apache-php, apache-php::with_mysql = yes
 PreReq:       php, php::with_pear = yes, php::with_mysql = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This project is a web-based front-end for the PowerDNS DNS server.
@@ -70,7 +66,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     dir=$RPM_BUILD_ROOT%{l_prefix}/libexec/poweradmin
 
@@ -115,5 +110,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

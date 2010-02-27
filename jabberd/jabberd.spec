@@ -50,10 +50,8 @@ Source1:      rc.jabberd
 Patch0:       jabberd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl, udns
 PreReq:       db, expat, libiconv, libidn, gpg-error, gcrypt, libgsasl, openssl, udns
 %if "%{with_sqlite}" == "yes"
@@ -72,8 +70,6 @@ PreReq:       postgresql
 BuildPreReq:  PAM
 PreReq:       PAM
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     JabberD is the original server implementation for the Jabber instant
@@ -187,7 +183,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

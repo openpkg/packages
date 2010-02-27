@@ -43,12 +43,8 @@ Source4:      prince.sh
 Source5:      prince.txt
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, fonts-free
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, fonts-free
 
 %description
     Prince is a commercial program that converts XML and HTML into PDF
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_gzip} -d -c $source | %{l_tar} xf -
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -126,5 +121,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

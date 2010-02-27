@@ -41,15 +41,11 @@ Release:      20090928
 Source0:      http://switch.dl.sourceforge.net/freeassociation/libical-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc::with_cxx = yes
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libical is an implementation of the IETF's iCalendar Calendaring
@@ -85,12 +81,10 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

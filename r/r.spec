@@ -41,18 +41,14 @@ Release:      20091216
 Source0:      http://cran.r-project.org/src/base/R-2/R-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_fortran = yes, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_fortran = yes, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, png, jpeg, zlib, bzip2, pcre
 PreReq:       readline, png, jpeg, zlib, bzip2, pcre
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
      R is a language and environment for statistical computing and
@@ -106,7 +102,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -125,5 +120,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

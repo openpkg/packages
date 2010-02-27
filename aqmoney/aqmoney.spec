@@ -44,14 +44,10 @@ Source1:      http://switch.dl.sourceforge.net/ktoblzcheck/ktoblzcheck-%{V_ktobl
 Patch0:       aqmoney.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  aqbanking
 PreReq:       aqbanking
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     AqMoney is a command line interface for the AqBanking/AqHBCI and
@@ -116,7 +112,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install programs
     ( cd ktoblzcheck-%{V_ktoblzcheck}
@@ -154,5 +149,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

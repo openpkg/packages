@@ -60,14 +60,10 @@ Source8:      http://www.cpan.org/modules/by-module/Chart/Chart-Plot-%{V_chartpl
 Source9:      http://www.cpan.org/modules/by-module/Image/Image-Timeline-%{V_imagetimeline}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  gd >= 2.0.33
 PreReq:       gd >= 2.0.33
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various modules for using the GD library from within the Perl
@@ -151,7 +147,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
     ( cd GD-%{V_gd}
       %{l_shtool} subst \
@@ -182,5 +177,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

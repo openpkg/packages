@@ -45,12 +45,8 @@ Source4:      rc.mailman
 Patch0:       mailman.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, python
-PreReq:       OpenPKG, openpkg >= 20060823, python, MTA
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
+PreReq:       OpenPKG, openpkg >= 20100101, python, MTA
 
 %description
     Mailman is software to help manage email discussion lists, much
@@ -175,7 +171,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   add hook to MTA configuration

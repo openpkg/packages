@@ -45,10 +45,8 @@ Source0:      ftp://ftp.parrot.org/pub/parrot/releases/stable/%{version}/parrot-
 Patch0:       parrot.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, flex, bison, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc, flex, bison, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_gmp}" == "yes"
 BuildPreReq:  gmp
 PreReq:       gmp
@@ -65,8 +63,6 @@ PreReq:       openssl
 BuildPreReq:  icu
 PreReq:       icu
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Parrot is a virtual machine designed to execute bytecode for
@@ -149,5 +145,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -38,14 +38,10 @@ Release:      20090925
 Source0:      http://download.savannah.gnu.org/releases/fastjar/fastjar-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     FastJar is an attempt at creating a feature-for-feature copy of
@@ -76,7 +72,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -86,5 +81,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

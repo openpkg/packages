@@ -38,10 +38,8 @@ Release:      20080101
 %option       with_x11  no
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       automake
 PreReq:       autoconf
 PreReq:       libtool
@@ -53,8 +51,6 @@ PreReq:       gcc
 %if "%{with_x11}" == "yes"
 PreReq:       ddd
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the OpenPKG Meta Package for Development Tools. Installing

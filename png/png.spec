@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/libpng/libpng-%{versi
 Patch0:       png.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Portable Network Graphics (PNG) format is a image format with
@@ -82,7 +78,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libpng.so
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

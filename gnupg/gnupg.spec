@@ -43,10 +43,8 @@ Source0:      ftp://ftp.gnupg.org/gcrypt/gnupg/gnupg-%{version}.tar.bz2
 Patch0:       gnupg.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130, pinentry
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101, pinentry
 BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 1.0.2, gpg-error >= 1.4
 PreReq:       gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 1.0.2, gpg-error >= 1.4
 BuildPreReq:  zlib, bzip2, readline, pth, libiconv
@@ -59,8 +57,6 @@ PreReq:       curl, openssl
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GnuPG (GNU Privacy Guard) is a GNU utility for encrypting data and
@@ -190,5 +186,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

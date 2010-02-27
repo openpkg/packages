@@ -42,12 +42,8 @@ Release:      20091028
 Source0:      http://switch.dl.sourceforge.net/bashdb/bashdb-%{V_dist}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bash, diffutils
-PreReq:       OpenPKG, openpkg >= 20060823, bash, diffutils
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bash, diffutils
+PreReq:       OpenPKG, openpkg >= 20100101, bash, diffutils
 
 %description
     The Bash Debugger (bashdb) is a source-code debugger for GNU Bash
@@ -71,7 +67,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir >/dev/null 2>&1 || true
@@ -81,5 +76,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

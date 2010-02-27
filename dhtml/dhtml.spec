@@ -130,12 +130,8 @@ Source44:     http://svgweb.googlecode.com/files/svgweb-%{V_svgweb}.zip
 Source45:     dhtml.txt
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     This is a collection of CSS and JavaScript based DHTML components
@@ -415,7 +411,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/share/dhtml/prototype \
@@ -605,5 +600,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

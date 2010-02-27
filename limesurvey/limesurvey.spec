@@ -57,10 +57,8 @@ Source2:      limesurvey-setup.sh
 Source3:      rc.limesurvey
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 %if "%{with_mysql}" == "yes"
@@ -73,8 +71,6 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mbstring = yes
 PreReq:       apache-php::with_iconv = yes
 PreReq:       apache-php::with_gd = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     LimeSurvey is a Web application to create online surveys. It
@@ -160,7 +156,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

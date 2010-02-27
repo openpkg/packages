@@ -42,14 +42,10 @@ Release:      20091002
 Source0:      ftp://ftp.trolltech.com/pub/qt/source/qt-x11-opensource-src-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, freetype, fontconfig, libiconv
 PreReq:       X11, freetype, fontconfig, libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Qt is a comprehensive C++ application development framework. It
@@ -105,7 +101,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} MAKE="%{l_make} %{l_mflags}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install components
     %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
@@ -125,5 +120,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

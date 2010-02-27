@@ -46,10 +46,8 @@ Source2:      joomla-apache.conf
 Source3:      rc.joomla
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_mysql = yes
@@ -60,8 +58,6 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_mm = yes
 PreReq:       apache-php::with_sendmail = yes
 PreReq:       MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Joomla! is a popular Web-based Content Management System (CMS).
@@ -146,7 +142,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

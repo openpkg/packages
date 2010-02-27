@@ -46,10 +46,8 @@ Source3:      rc.mediawiki
 Patch0:       mediawiki.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       mysql
 PreReq:       apache
 PreReq:       apache-php
@@ -62,8 +60,6 @@ PreReq:       diffutils
 PreReq:       imagemagick
 PreReq:       memcached
 PreReq:       w3m
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     MediaWiki is the Wiki engine behind Wikipedia. It is a very powerful
@@ -131,7 +127,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

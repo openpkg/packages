@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.cs.purdue.edu/pub/RCS/rcs-%{version}.tar.Z
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, diffutils, make
-PreReq:       OpenPKG, openpkg >= 20040130, diffutils
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, diffutils, make
+PreReq:       OpenPKG, openpkg >= 20100101, diffutils
 
 %description
     The Revision Control System (RCS) manages multiple revisions
@@ -74,7 +70,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix}
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

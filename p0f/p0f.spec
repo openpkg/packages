@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://lcamtuf.coredump.cx/p0f/p0f-%{version}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130, libpcap
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, libpcap
 
 %description
     P0f is a versatile passive OS fingerprinting tool. P0f can identify
@@ -78,7 +74,6 @@ AutoReqProv:  no
         LIBS="%{l_ldflags} $libs"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/share/p0f \
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

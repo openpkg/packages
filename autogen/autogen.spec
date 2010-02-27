@@ -38,14 +38,10 @@ Release:      20091109
 Source0:      http://switch.dl.sourceforge.net/sourceforge/autogen/autogen-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, texinfo, make, gzip
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, texinfo, make, gzip
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  guile, libxml
 PreReq:       guile, libxml
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GNU AutoGen is a tool designed to simplify the creation and
@@ -87,7 +83,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/snprintfv.info
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

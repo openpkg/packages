@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://pinfo.sourceforge.net/pinfo-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, config
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, config
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses
 PreReq:       ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Pinfo is a hypertext info file viewer with a user interface
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

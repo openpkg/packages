@@ -39,14 +39,10 @@ Source0:      http://download.openpkg.org/components/derived/jitterbug/ossp-jitt
 Source1:      config.tar
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615, MTA, apache, gzip
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, MTA, apache, gzip
 BuildPreReq:  zlib
 PreReq:       zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     JitterBug is a web based bug tracking system. It was originally
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_tar} xvf %{SOURCE config.tar}
@@ -106,7 +101,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

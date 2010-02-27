@@ -40,14 +40,10 @@ Source1:      rc.htdig
 Patch0:       htdig.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, flex, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, openssl
 PreReq:       zlib, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The ht://Dig system is a complete world wide web indexing and
@@ -131,7 +127,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

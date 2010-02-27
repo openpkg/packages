@@ -46,15 +46,11 @@ Source3:      zopectl
 Source4:      zope.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python >= 2.3.3
 PreReq:       python >= 2.3.3
 BuildPreReq:  make
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Zope is the leading Open Source web application server. Zope enables
@@ -85,7 +81,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install \
@@ -139,7 +134,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   compile python modules in place after installation

@@ -53,10 +53,8 @@ Source2:      rc.bind
 Patch0:       bind.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_dnssec}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -77,8 +75,6 @@ PreReq:       ODBC
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    powerdns
 
 %description
@@ -154,7 +150,6 @@ Conflicts:    powerdns
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   perform standard install procedure
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
@@ -208,7 +203,6 @@ Conflicts:    powerdns
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ! -f $RPM_INSTALL_PREFIX/etc/bind/rndc.key ]; then

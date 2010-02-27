@@ -38,12 +38,8 @@ Release:      20100105
 Source0:      http://download.openpkg.org/components/versioned/cvs2cl/cvs2cl-%{version}.pl
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl
-PreReq:       OpenPKG, openpkg >= 20040130, perl, cvs
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl, cvs
 
 %description
     cvs2cl is a Perl script that does what you think it does: it produces a
@@ -65,7 +61,6 @@ AutoReqProv:  no
     pod2man --section=1 cvs2cl >cvs2cl.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -80,5 +75,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

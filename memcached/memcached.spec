@@ -49,14 +49,10 @@ Source4:      rc.memcached
 Patch0:       memcached.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, perl, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, perl, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libevent
 PreReq:       libevent
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Memcached is a high-performance, distributed memory object caching
@@ -140,7 +136,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install daemon
     ( cd memcached-%{V_memcached}
@@ -183,7 +178,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

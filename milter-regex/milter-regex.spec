@@ -44,18 +44,14 @@ Source2:      fsl.milter-regex
 Patch0:       milter-regex.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, byacc, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, byacc, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  milter, pcre
 PreReq:       milter, pcre
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     milter-regex is a Sendmail "milter" API based plugin that rejects or
@@ -130,7 +126,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

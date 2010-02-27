@@ -58,10 +58,8 @@ Source2:      bexec.sh
 Patch0:       bacula.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline, zlib
 PreReq:       readline, zlib
 %if "%{with_ssl}" == "yes"
@@ -96,8 +94,6 @@ PreReq:       mtx
 BuildPreReq:  python
 PreReq:       python
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Bacula is a set of computer programs that permit you (or the system
@@ -194,7 +190,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -271,7 +266,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   create initial database

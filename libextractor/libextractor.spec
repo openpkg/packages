@@ -39,14 +39,10 @@ Source0:      ftp://ftp.gnu.org/gnu/libextractor/libextractor-%{version}.tar.gz
 Source1:      libextractor.pc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gettext, libiconv, bzip2, zlib, flac
 PreReq:       gettext, libiconv, bzip2, zlib, flac
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     libextractor is a library used to extract meta-data from files of
@@ -91,7 +87,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_shtool} subst \
         -e 's;^\(dlname=.\).*\(.\);\1\2;' \
@@ -115,5 +110,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

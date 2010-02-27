@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      ftp://ftp.x.org/contrib/widgets/Xaw3d/R6.3/Xaw3d-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, binutils, bison, flex, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, binutils, bison, flex, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Xaw3d is a set of 3D widgets based on the X11R6.3 Athena Widget set,
@@ -81,7 +77,6 @@ AutoReqProv:  no
         EXTRA_DEFINES="-DARROW_SCROLLBAR -DUSEGRAY" EXTRA_INCLUDES="-I."
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/X11/Xaw3d \
         $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -95,5 +90,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

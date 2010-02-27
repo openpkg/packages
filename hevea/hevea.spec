@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://para.inria.fr/~maranget/hevea/distri/hevea-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     HEVEA is a LaTeX to HTML translator. The input language is a fairly
@@ -74,7 +70,6 @@ AutoReqProv:  no
         LIBDIR=%{l_prefix}/share/hevea
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/hevea
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

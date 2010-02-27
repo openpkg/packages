@@ -45,16 +45,12 @@ Release:      20080310
 Source0:      ftp://ftp.gtk.org/pub/gtk/v%{V_gtk_major}/gtk+-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, png, jpeg, tiff, gettext
 PreReq:       X11, png, jpeg, tiff, gettext
 BuildPreReq:  glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
 PreReq:       glib2 >= %{V_glib_major}, pango >= %{V_pango_major}, atk >= %{V_atk_major}
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Gtk+ is a multi-platform toolkit for creating graphical user
@@ -229,5 +225,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

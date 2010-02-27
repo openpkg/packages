@@ -39,14 +39,10 @@ Source0:      ftp://ftp.lexa.ru/pub/apache-rus/contrib/mod_uid-%{version}.tar.gz
 Source1:      apache-uid.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, apache, autoconf, libtool, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823, apache
+BuildPreReq:  OpenPKG, openpkg >= 20100101, apache, autoconf, libtool, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, apache
 BuildPreReq:  libopkele, sqlite, pcre, curl, tidy
 PreReq:       libopkele, sqlite, pcre, curl, tidy
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the OpenID extension module for the Apache HTTP webserver.
@@ -85,7 +81,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

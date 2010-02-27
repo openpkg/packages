@@ -57,10 +57,8 @@ Patch1:       http://web.mit.edu/kerberos/advisories/2009-001-patch.txt
 Patch2:       http://web.mit.edu/kerberos/advisories/2009-002-patch.txt
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, bison, make, sed, perl
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, make, sed, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -69,8 +67,6 @@ PreReq:       fsl
 BuildPreReq:  openldap
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     KERBEROS
 Conflicts:    heimdal
 
@@ -173,7 +169,6 @@ Conflicts:    heimdal
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install toolkit
     ( cd src
@@ -309,7 +304,6 @@ Conflicts:    heimdal
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

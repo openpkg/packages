@@ -43,10 +43,8 @@ Source0:      http://www.libgd.org/releases/gd-%{version}.tar.gz
 Patch0:       gd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  png, zlib, jpeg, freetype
 PreReq:       png, zlib, jpeg, freetype
 %if "%{with_xpm}" == "yes"
@@ -57,8 +55,6 @@ PreReq:       X11, xpm
 BuildPreReq:  fontconfig, pkgconfig
 PreReq:       fontconfig
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GD is a graphics library. It allows your code to quickly draw images
@@ -132,7 +128,6 @@ AutoReqProv:  no
     %{l_shtool} subst -e 's;/usr/bin/perl;%{l_prefix}/bin/perl;' bdftogd
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/include/entities.h
@@ -141,5 +136,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

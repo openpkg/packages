@@ -41,14 +41,10 @@ Source2:      default.mgp
 Patch0:       magicpoint.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, flex, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  X11, zlib, giflib, png, xft, fontconfig
 PreReq:       X11, zlib, giflib, png, xft, fontconfig
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Magicpoint is an X11-based presentation tool which renders
@@ -102,7 +98,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} MAKE=%{l_make}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -142,5 +137,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

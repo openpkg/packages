@@ -60,12 +60,8 @@ Source21:     http://www.insanum.com/downloads/BlosxomV2/categorytree.gz
 Patch0:       blosxom.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     Blosxom (pronounced "blossom") is a lightweight yet feature-packed
@@ -142,5 +138,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

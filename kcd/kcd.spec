@@ -38,14 +38,10 @@ Release:      20090327
 Source0:      http://switch.dl.sourceforge.net/kcd/kcd-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, zlib, libiconv, gettext
 PreReq:       ncurses, zlib, libiconv, gettext
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     kcd is a directory change utility. It helps you navigate the
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kcd \
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

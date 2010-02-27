@@ -41,12 +41,8 @@ Source2:      rc.tinyproxy
 Patch0:       tinyproxy.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, openssl, pcre, flex, bison, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, openssl, pcre
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, openssl, pcre, flex, bison, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, openssl, pcre
 
 %description
     Tinyproxy is a lightweight HTTP proxy. Designed from the ground up
@@ -126,5 +122,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -44,16 +44,12 @@ Source2:      rc.rsync
 Patch0:       rsync.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Rsync is a replacement for rcp(1) that has many more features.
@@ -138,7 +134,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

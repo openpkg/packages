@@ -39,12 +39,8 @@ Source0:      http://students.ceid.upatras.gr/~sxanth/ncc/ncc-%{version}.tar.gz
 Patch0:       ncc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, gcc, ncurses, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, gcc, ncurses
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc, ncurses, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11, gcc, ncurses
 
 %description
     NCC provides program analysis data of C source code, i.e., program
@@ -73,7 +69,6 @@ AutoReqProv:  no
         LCFLAGS="%{l_cxxflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/ncc
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -43,14 +43,10 @@ Source0:      http://www.pdflib.com/binaries/PDFlib/%{V_comp}/PDFlib-Lite-%{V_lo
 Patch0:       pdflib.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, coreutils, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, coreutils, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  png, zlib, jpeg
 PreReq:       png, zlib, jpeg
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     PDFlib is the premier software component if you want to generate PDF
@@ -96,7 +92,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -129,5 +124,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

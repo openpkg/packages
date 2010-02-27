@@ -42,14 +42,10 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/wvware/libwmf-%{versi
 Patch0:       libwmf.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
 PreReq:       X11, libxml, freetype, zlib, png, jpeg, gd, ghostscript >= 8.00
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libwmf is a library for reading vector images in Microsoft's native
@@ -101,7 +97,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtk-2.0
@@ -115,5 +110,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

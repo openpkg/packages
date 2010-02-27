@@ -39,14 +39,10 @@ Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
 Patch0:       nmap.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, make, gcc, gcc::with_cxx = yes, bison, flex
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, libpcap, openssl, getopt, pcre
 PreReq:       python, libpcap, openssl, getopt, pcre
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Nmap is a utility for network exploration or security auditing.
@@ -102,7 +98,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -115,5 +110,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

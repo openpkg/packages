@@ -44,12 +44,8 @@ Source1:      rc.dss
 %NoSource     0
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, make, gcc, sed
-PreReq:       OpenPKG, openpkg >= 20060823, perl, perl-ssl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, make, gcc, sed
+PreReq:       OpenPKG, openpkg >= 20100101, perl, perl-ssl
 
 %description
     The Darwin Streaming Server is server technology which allows you
@@ -245,7 +241,6 @@ AutoReqProv:  no
     done
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   make directory structure
     %{l_shtool} mkdir -f -p -m 755 \
@@ -314,7 +309,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after first time install, write default admin username and

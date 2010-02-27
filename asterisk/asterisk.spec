@@ -70,10 +70,8 @@ Source7:      rc.asterisk
 Patch0:       asterisk.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bison, gcc, make, grep
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, gcc, make, grep
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 BuildPreReq:  zlib, curl, openssl, ncurses, speex, popt, gmime22
 PreReq:       zlib, curl, openssl, ncurses, speex, popt, gmime22
 %if "%{with_ogg}" == "yes"
@@ -119,8 +117,6 @@ PreReq:       iksemel
 BuildPreReq:  unixodbc, sqlite, sqlite::with_odbc = yes
 PreReq:       unixodbc, sqlite, sqlite::with_odbc = yes
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Asterisk is a complete Private Branch Exchange (PBX) in software.
@@ -464,7 +460,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
 %if "%{with_dahdi}" == "yes"

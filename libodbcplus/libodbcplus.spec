@@ -43,10 +43,8 @@ Source0:      http://switch.dl.sourceforge.net/libodbcxx/libodbc++-%{version}.ta
 Patch0:       libodbcplus.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, unixodbc, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, unixodbc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, unixodbc, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, unixodbc
 %if "%{with_qt}" == "yes"
 BuildPreReq:  pkgconfig
 %if "%{with_threads}" == "yes"
@@ -57,8 +55,6 @@ BuildPreReq:  qt
 PreReq:       qt
 %endif
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Libodbc++ is a C++ class library for accessing SQL databases. It
@@ -124,7 +120,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     rm -rf $RPM_BUILD_ROOT/%{l_prefix}/share
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
@@ -133,5 +128,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

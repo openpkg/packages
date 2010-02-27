@@ -39,14 +39,10 @@ Source0:      http://download.berlios.de/jidgen/jidgen-%{version}.jar
 Source1:      jidgen.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 BuildPreReq:  commons
 PreReq:       commons
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Jidgen is an easy-to-use, but powerful Java-based ID generator. It
@@ -67,7 +63,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/jidgen
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

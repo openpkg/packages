@@ -40,12 +40,8 @@ Source1:      ftp://ftp.nessus.org/pub/nessus/nessus-%{version}/src/libnasl-%{ve
 Patch0:       nessus-libs.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libpcap, openssl, gcc, bison, make
-PreReq:       OpenPKG, openpkg >= 20040130, libpcap, openssl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libpcap, openssl, gcc, bison, make
+PreReq:       OpenPKG, openpkg >= 20100101, libpcap, openssl
 
 %description
     This is the Library package of the Nessus Security Scanner, a
@@ -122,7 +118,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install nessus-libraries
     ( cd nessus-libraries
@@ -145,5 +140,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,14 +39,10 @@ Source0:      http://www.csync.org/files/csync-%{version}.tar.gz
 Patch0:       csync.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, cmake
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, cmake
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  log4c, check, sqlite, iniparser, libsmbclient, argp
 PreReq:       log4c, check, sqlite, iniparser, libsmbclient, argp
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     csync is the most badly packaged program in the OpenPKG world.
@@ -83,7 +79,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd build
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -107,5 +102,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

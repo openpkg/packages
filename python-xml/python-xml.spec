@@ -42,14 +42,10 @@ Release:      20100117
 Source0:      http://codespeak.net/lxml/lxml-%{V_lxml}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 BuildPreReq:  libxml, libxslt
 PreReq:       libxml, libxslt
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a set of Python extension modules for XML.
@@ -67,7 +63,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd lxml-%{V_lxml}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
@@ -80,5 +75,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

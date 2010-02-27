@@ -38,14 +38,10 @@ Release:      20081015
 Source0:      http://degraaff.org/checkbot/checkbot-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-net, perl-www, perl-xml, perl-mail, perl-crypto, perl-time, perl-ssl
 PreReq:       perl, perl-net, perl-www, perl-xml, perl-mail, perl-crypto, perl-time, perl-ssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Checkbot is a tool to verify links on a set of HTML pages. Checkbot
@@ -69,7 +65,6 @@ AutoReqProv:  no
     pod2man checkbot >checkbot.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_shtool} mkdir -f -p -m 755 \
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

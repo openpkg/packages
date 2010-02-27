@@ -43,10 +43,8 @@ Source4:      rc.sympa
 Patch0:       sympa.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openssl, mhonarc
 PreReq:       openssl, mhonarc
 BuildPreReq:  perl-crypto, perl-mail, perl-util, perl-www, perl-comp
@@ -59,8 +57,6 @@ BuildPreReq:  perl-xml, perl-xml::with_libxml = yes
 PreReq:       perl-xml, perl-xml::with_libxml = yes
 PreReq:       apache, apache-fastcgi = yes
 PreReq:       MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sympa is a rich open source mailing list software. Its design highly

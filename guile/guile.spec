@@ -39,14 +39,10 @@ Source0:      ftp://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
 Patch0:       guile.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, texinfo, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, texinfo, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gmp, libtool
 PreReq:       gmp, libtool
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Guile is an interpreter for the Scheme programming language,
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libltdl*
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

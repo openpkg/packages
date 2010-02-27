@@ -44,16 +44,12 @@ Source2:      fsl.arpd
 Patch0:       arpd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, libdnet, libpcap, libevent, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823, libdnet, libpcap, libevent
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libdnet, libpcap, libevent, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, libdnet, libpcap, libevent
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Arpd is an Address Resolution Protocol (ARP) daemon which replies to
@@ -98,7 +94,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -125,7 +120,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

@@ -39,14 +39,10 @@ Source0:      http://www.tcpdump.org/release/tcpdump-%{version}.tar.gz
 Patch0:       tcpdump.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, autoconf
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, autoconf
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libpcap, openssl
 PreReq:       libpcap, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Tcpdump is a real-time network packet capturing and dumping tool.
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/sbin/tcpdump.* >/dev/null 2>&1 || true
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

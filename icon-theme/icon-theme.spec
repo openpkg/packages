@@ -50,12 +50,8 @@ Source3:      http://ftp.gnome.org/pub/gnome/sources/gnome-icon-theme/%{V_gnome_
 Source4:      http://www.xfce.org/archive/xfce-%{V_xfce_icon_theme}/src/xfce4-icon-theme-%{V_xfce_icon_theme}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, perl, perl-xml, pkgconfig, imagemagick
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, perl, perl-xml, pkgconfig, imagemagick
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     This is a bundle of icons themes following the FreeDesktop Icon
@@ -195,5 +191,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

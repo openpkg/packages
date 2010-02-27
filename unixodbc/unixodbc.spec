@@ -42,12 +42,8 @@ Release:      20100216
 Source0:      http://www.unixodbc.org/unixODBC-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 Provides:     ODBC
 Conflicts:    iodbc
 
@@ -87,7 +83,6 @@ Conflicts:    iodbc
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install toolkit
     %{l_make} %{l_mflags} install \
@@ -105,5 +100,4 @@ Conflicts:    iodbc
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -42,18 +42,14 @@ Source0:      http://switch.dl.sourceforge.net/gift/gift-%{version}.tar.bz2
 Source1:      gift.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  file
 PreReq:       file
 %if "%{with_vorbis}" == "yes"
 BuildPreReq:  vorbis-libs
 PreReq:       vorbis-libs
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     giFT is an Internet File Sharing platform consisting of a server
@@ -115,5 +111,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

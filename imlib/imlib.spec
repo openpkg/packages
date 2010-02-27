@@ -46,14 +46,10 @@ Source1:      http://switch.dl.sourceforge.net/enlightenment/imlib2-%{V_imlib2_m
 Patch0:       imlib.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib, gtk, tiff, jpeg, png, giflib, freetype
 PreReq:       glib, gtk, tiff, jpeg, png, giflib, freetype
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Imlib is an image processing library for use with Gtk. It can
@@ -129,7 +125,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd imlib2-%{V_imlib2_major}.%{V_imlib2_minor}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -144,5 +139,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

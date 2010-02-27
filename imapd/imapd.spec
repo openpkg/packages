@@ -57,10 +57,8 @@ Patch0:       imapd.patch
 Patch1:       imapd.patch.group
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, perl-openpkg, make, config
-PreReq:       OpenPKG, openpkg >= 20060823, perl, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, make, config
+PreReq:       OpenPKG, openpkg >= 20100101, perl, MTA
 BuildPreReq:  sasl, db >= 4.4, openssl, pcre
 PreReq:       sasl, db >= 4.4, openssl, pcre
 %if "%{with_fsl}" == "yes"
@@ -75,8 +73,6 @@ PreReq:       openldap >= 2.2.14
 BuildPreReq:  drac
 PreReq:       drac
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Cyrus IMAP server is an IMAP4 and POP3 daemon that differs from
@@ -259,7 +255,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install \
@@ -339,7 +334,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

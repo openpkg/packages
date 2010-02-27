@@ -48,10 +48,8 @@ Source1:      http://easyinstall.citadel.org/libcitadel-%{V_libcitadel}.tar.gz
 Patch0:       citadel.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib, ncurses, openssl, db
 PreReq:       zlib, ncurses, openssl, db
 %if "%{with_ical}" == "yes"
@@ -61,8 +59,6 @@ PreReq:       libical
 %if "%{with_ldap}" == "yes"
 PreReq:       openldap
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Since 1981, Citadel systems have brought people together like no
@@ -128,7 +124,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
@@ -162,5 +157,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

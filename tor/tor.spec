@@ -44,14 +44,10 @@ Source1:      rc.tor
 Source2:      torrc
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823, tsocks
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, tsocks
 BuildPreReq:  openssl, libevent, zlib
 PreReq:       openssl, libevent, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
    Tor is a toolset for a wide range of organizations and people
@@ -95,7 +91,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/etc/tor/torrc.sample \
@@ -120,7 +115,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

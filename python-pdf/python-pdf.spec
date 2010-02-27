@@ -44,12 +44,8 @@ Source0:      http://www.reportlab.org/ftp/ReportLab_%{V_reportlab}.tar.gz
 Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for PDF generation.
@@ -73,7 +69,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd ReportLab_%{V_reportlab}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

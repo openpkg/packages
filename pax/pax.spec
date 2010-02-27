@@ -45,12 +45,8 @@ Source1:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.rese
 Patch0:       pax.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Pax is a POSIX 1003.2 conformant replacement for tar(1) and cpio(1)
@@ -83,7 +79,6 @@ AutoReqProv:  no
     $SHELL -c './bin/package "make" CC="%{l_cc}" MAKESKIP="3d|bzip|codexlib|coshell|cpp|cs|html|mam|msgcc|probe|proto|ss|tests|tw" || true'
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -40,14 +40,10 @@ Release:      20100109
 Source0:      http://switch.dl.sourceforge.net/mixmaster/mixmaster-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, zlib, pcre, openssl
 PreReq:       ncurses, zlib, pcre, openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Mixmaster is an anonymous remailer. Remailers provide protection
@@ -80,7 +76,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O} mixmaster mpgp
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/mixmaster \
@@ -98,5 +93,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

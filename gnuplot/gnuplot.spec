@@ -42,16 +42,12 @@ Source0:      http://switch.dl.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 Patch0:       gnuplot.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses, texinfo
-PreReq:       OpenPKG, openpkg >= 20040130, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses, texinfo
+PreReq:       OpenPKG, openpkg >= 20100101, png, zlib, readline, ncurses
 %if "%{with_x11}" == "yes"
 BuildPreReq:  X11
 PreReq:       X11
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Gnuplot is a command-driven interactive function plotting program.
@@ -95,7 +91,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

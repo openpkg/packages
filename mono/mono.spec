@@ -43,14 +43,10 @@ Source0:      http://go-mono.com/sources/mono/mono-%{version}.tar.bz2
 Patch0:       mono.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, perl, bison, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, perl, bison, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2, glib2::with_threads = yes
 PreReq:       glib2, glib2::with_threads = yes
-AutoReq:      no
-AutoReqProv:  no
 Conflicts:    pnet
 
 %description
@@ -154,5 +150,4 @@ Conflicts:    pnet
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

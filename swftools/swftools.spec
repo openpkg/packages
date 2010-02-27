@@ -43,14 +43,10 @@ Source0:      http://www.swftools.org/swftools-%{V_dist}.tar.gz
 Patch0:       swftools.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  giflib, zlib, jpeg, freetype
 PreReq:       giflib, zlib, jpeg, freetype
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SWFTools is a collection of Adobe Flash (SWF) file format
@@ -82,7 +78,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -93,5 +88,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

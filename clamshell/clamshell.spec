@@ -39,16 +39,12 @@ Source0:      http://wiki.guruj.net/pages/Clamshell/_files/clamshell-%{version}.
 Source1:      clamshell.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php
 PreReq:       apache-php::with_bc = yes
 PreReq:       apache-php::with_session = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Clamshell is an OpenID server.
@@ -67,7 +63,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/clamshell \
         $RPM_BUILD_ROOT%{l_prefix}/share/clamshell \
@@ -97,7 +92,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

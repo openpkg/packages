@@ -39,12 +39,8 @@ Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
 Source1:      daemon.conf
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Daemon turns other process into daemons. There are many tasks that
@@ -71,7 +67,6 @@ AutoReqProv:  no
     %{l_prefix}/bin/pod2man daemon.c >daemon.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/daemon \
@@ -89,5 +84,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

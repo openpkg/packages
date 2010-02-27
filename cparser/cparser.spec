@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/cparser/cparser-%{version}.tar.bz
 Patch0:       cparser.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libfirm >= 1.16
 PreReq:       libfirm >= 1.16
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CParser is a recursive descent C99 parser, written in C99. It
@@ -73,7 +69,6 @@ AutoReqProv:  no
         LDFLAGS="%{l_ldflags}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -44,14 +44,10 @@ Source1:      http://diracvideo.org/download/schroedinger/schroedinger-%{V_schro
 Patch0:       dirac.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  liboil >= 0.3.16
 PreReq:       liboil >= 0.3.16
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Dirac is an advanced royalty-free video compression format designed
@@ -104,7 +100,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd dirac-%{V_dirac}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -118,5 +113,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

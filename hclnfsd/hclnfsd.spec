@@ -41,12 +41,8 @@ Source2:      rc.hclnfsd
 Patch0:       hclnfsd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gc
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gc
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     hclnfsd is the Hummingbird NFS authentication daemon. It is a
@@ -75,7 +71,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags} -f makefile $platform
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
@@ -102,7 +97,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

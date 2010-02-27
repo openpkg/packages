@@ -47,10 +47,8 @@ Source3:      fsl.milter-greylist
 Patch0:       milter-greylist.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, bison, flex, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, flex, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  milter, pcre, db
 PreReq:       milter, pcre, db
 %if "%{with_fsl}" == "yes"
@@ -65,8 +63,6 @@ PreReq:       curl
 BuildPreReq:  libspf2
 PreReq:       libspf2
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     milter-greylist is a Greylisting mail filter based on the MILTER API
@@ -164,7 +160,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

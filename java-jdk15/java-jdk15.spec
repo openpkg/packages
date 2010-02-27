@@ -71,16 +71,12 @@ Source9:      http://www.freebsdfoundation.org/downloads/java.shtml::/diablo-caf
 %NoSource     9
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       java
 %if "%{with_docs}" == "yes" || "%{with_jce}" == "yes"
 BuildPreReq:  infozip
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     JAVA-JDK
 
 %description
@@ -104,7 +100,6 @@ Provides:     JAVA-JDK
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   select vendor source
     pkgfile1=""
@@ -250,7 +245,6 @@ Provides:     JAVA-JDK
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   unconditionally (re)register

@@ -75,10 +75,8 @@ Source14:     http://www.cpan.org/modules/by-module/Math/Math-Round-%{V_math_rou
 Patch0:       perl-math.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-util, perl-parse
 PreReq:       perl-util, perl-parse
 %if "%{with_gmp}" == "yes"
@@ -89,8 +87,6 @@ PreReq:       gmp
 BuildPreReq:  gmp, mpfr
 PreReq:       gmp, mpfr
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various modules for mathematics with perl
@@ -208,7 +204,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/perl-openpkg prepare
 %if "%{with_gmp}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE0} \
@@ -246,5 +241,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

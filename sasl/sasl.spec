@@ -57,10 +57,8 @@ Source4:      sasl.pc
 Patch0:       sasl.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, groff
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, groff
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  db >= 4.1.24, openssl
 PreReq:       db >= 4.1.24, openssl
 %if "%{with_fsl}" == "yes"
@@ -95,8 +93,6 @@ PreReq:       opie
 BuildPreReq:  KERBEROS
 PreReq:       KERBEROS
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SASL is the Simple Authentication and Security Layer, a method
@@ -308,7 +304,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -410,7 +405,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

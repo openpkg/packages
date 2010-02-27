@@ -39,12 +39,8 @@ Source0:      http://download.openpkg.org/components/versioned/libnut/libnut-%{v
 Patch0:       libnut.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     NUT is a patent-free, multimedia container format originally
@@ -73,7 +69,6 @@ AutoReqProv:  no
         CC="%{l_cc} %{l_cflags -O}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

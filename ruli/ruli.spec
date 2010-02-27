@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://download.savannah.nongnu.org/releases/ruli/ruli_%{version}.orig.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  liboop
 PreReq:       liboop
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     RULI stands for Resolver User Layer Interface. It is a C library
@@ -75,7 +71,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/ruli \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

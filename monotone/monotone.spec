@@ -48,14 +48,10 @@ Source7:      monotone.man
 Patch1:       monotone.patch.rse
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, apg, diffutils, perl, perl-mail, perl-term, less
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, texinfo, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, apg, diffutils, perl, perl-mail, perl-term, less
 BuildPreReq:  boost, botan, sqlite, zlib, pcre, lua, libidn
 PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Monotone is a distributed version control system. It provides
@@ -175,7 +171,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

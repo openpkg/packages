@@ -39,12 +39,8 @@ Source0:      http://www.apache.org/dist/tomcat/tomcat-6/v%{version}/bin/apache-
 Source1:      rc.tomcat
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     Apache Jakarta Tomcat is the reference implementation of both a Java
@@ -65,7 +61,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create installation tree
     %{l_shtool} mkdir -f -p -m 755 \
@@ -134,7 +129,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

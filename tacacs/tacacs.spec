@@ -54,10 +54,8 @@ Patch0:       tacacs.patch
 Patch1:       tacacs.patch.radius
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -82,8 +80,6 @@ PreReq:       postgresql, openssl
 BuildPreReq:  libradius
 PreReq:       libradius
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is a TACACS+ authentication server, derived from the original
@@ -212,7 +208,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
 %if "%{with_pam}" == "yes"

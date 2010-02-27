@@ -55,10 +55,8 @@ Source1:      http://www.apache.org/dist/apr/apr-util-%{V_apr_util}.tar.gz
 Patch0:       apr.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, sed, make
-PreReq:       OpenPKG, openpkg >= 20040130, sed
+BuildPreReq:  OpenPKG, openpkg >= 20100101, sed, make
+PreReq:       OpenPKG, openpkg >= 20100101, sed
 BuildPreReq:  expat
 PreReq:       expat
 %if "%{with_db}" == "yes"
@@ -93,8 +91,6 @@ PreReq:       mysql
 BuildPreReq:  sqlite
 PreReq:       sqlite
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Apache Portable Runtime (APR) is a library of C data structures
@@ -206,7 +202,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd apr-%{V_apr}
       %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
@@ -223,5 +218,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

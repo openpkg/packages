@@ -48,12 +48,8 @@ Source2:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.bz2
 Source3:      http://html5lib.googlecode.com/files/html5lib-%{V_html5lib}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python >= %{V_python}, infozip
-PreReq:       OpenPKG, openpkg >= 20040130, python >= %{V_python}
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python >= %{V_python}, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, python >= %{V_python}
 
 %description
     This is a set of Python extension modules for WWW.
@@ -89,7 +85,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd web.py-%{V_webpy}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
       %{l_prefix}/bin/python \
@@ -123,5 +118,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

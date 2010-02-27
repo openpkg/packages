@@ -44,18 +44,14 @@ Source2:      fsl.drac
 Source3:      drac.h
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
 BuildPreReq:  db >= 4.2
 PreReq:       db >= 4.2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     DRAC is a daemon that dynamically updates a relay authorization
@@ -176,5 +172,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

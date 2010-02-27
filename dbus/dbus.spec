@@ -40,14 +40,10 @@ Source1:      rc.dbus
 Patch0:       dbus.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  expat
 PreReq:       expat
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     D-BUS is a message bus system, a simple way for applications to
@@ -130,7 +126,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   save status and stop service before upgrade

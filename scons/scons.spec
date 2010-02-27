@@ -38,12 +38,8 @@ Release:      20100119
 Source0:      http://switch.dl.sourceforge.net/scons/scons-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python
-PreReq:       OpenPKG, openpkg >= 20040130, python
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
+PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %description
     The scons utility builds software (or other files) by determining
@@ -63,7 +59,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst \
         -e 's;#! /usr/bin/env python;#!%{l_prefix}/bin/python;g' \
         script/scons
@@ -80,5 +75,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

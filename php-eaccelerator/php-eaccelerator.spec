@@ -47,17 +47,13 @@ Source0:      http://bart.eaccelerator.net/source/%{V_subdir}/eaccelerator-%{V_t
 Patch0:       php-eaccelerator.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, libtool, autoconf, automake
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, libtool, autoconf, automake
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  php
 PreReq:       php
 %if "%{with_apache}" == "yes"
 PreReq:       apache, apache-php
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     eAccelerator is an accelerator, optimizer and dynamic content cache
@@ -142,7 +138,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ ".$1" = .1 ]; then

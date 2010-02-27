@@ -42,14 +42,10 @@ Source0:      http://www.e-x-a.org/releases/cloudvpn-%{version}.tar.bz2
 Patch0:       cloudvpn.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, automake, autoconf
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  gcrypt, gnutls
 PreReq:       gcrypt, gnutls
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CloudVPN is a cloud virtual private network (VPN) implementation
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
@@ -92,5 +87,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

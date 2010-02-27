@@ -40,14 +40,10 @@ Release:      20081223
 Source0:      http://ftp.gnu.org/gnu/anubis/anubis-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20060823, perl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 BuildPreReq:  pcre, gnutls, libgsasl
 PreReq:       pcre, gnutls, libgsasl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     GNU Anubis is an SMTP message submission daemon. It represents an
@@ -93,7 +89,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/msg2smtp.pl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/msg2smtp
@@ -106,5 +101,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

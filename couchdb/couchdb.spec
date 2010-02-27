@@ -42,14 +42,10 @@ Source0:      http://www.apache.org/dist/couchdb/%{version}/apache-couchdb-%{ver
 Patch0:       couchdb.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  erlang, js, icu, curl
 PreReq:       erlang, js, icu, curl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Apache CouchDB is a document-oriented database that can be queried
@@ -87,7 +83,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/logrotate.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
@@ -99,5 +94,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

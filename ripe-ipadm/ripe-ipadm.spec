@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      ftp://ipadm0.eu.cw.net/ipadmin/ipadmin-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, bash, perl-net, ripe-asused
-PreReq:       OpenPKG, openpkg >= 20040130, perl, bash, perl-net, ripe-asused
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, bash, perl-net, ripe-asused
+PreReq:       OpenPKG, openpkg >= 20100101, perl, bash, perl-net, ripe-asused
 
 %description
     The ripe-ipadm consists of tools and utilities for IP network
@@ -68,7 +64,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         SHTOOL=%{l_shtool} \
         PERL=%{l_prefix}/bin/perl \
@@ -84,5 +79,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

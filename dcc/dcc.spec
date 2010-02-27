@@ -41,14 +41,10 @@ Source0:      http://www.rhyolite.com/dcc/source/dcc-%{version}.tar.Z
 Patch0:       dcc.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  milter
 PreReq:       milter
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The Distributed Checksum Clearinghouse (DCC) is an anti-spam
@@ -105,7 +101,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DCC_SUID=`%{l_shtool} echo -e '%u'` \
         DCC_OWN=`%{l_shtool} echo -e '%u'` \
@@ -116,5 +111,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

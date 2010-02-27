@@ -39,12 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/webadmin/webmin-%{ver
 Source1:      rc.webmin
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl
-PreReq:       OpenPKG, openpkg >= 20060823, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl
+PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
     Webmin is a web-based interface for system administration for Unix.
@@ -129,7 +125,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

@@ -48,18 +48,14 @@ Source2:      rc.amavisd
 Patch0:       amavisd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, sed
-PreReq:       OpenPKG, openpkg >= 20060823, spamassassin, file
+BuildPreReq:  OpenPKG, openpkg >= 20100101, sed
+PreReq:       OpenPKG, openpkg >= 20100101, spamassassin, file
 PreReq:       perl, perl-net, perl-util, perl-mail, perl-time
 PreReq:       perl-sys, perl-comp, perl-conv
 %if "%{with_milter}" == "yes"
 BuildPreReq:  milter
 PreReq:       milter
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     amavisd-new is a high-performance interface between mailer (MTA) and
@@ -183,7 +179,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

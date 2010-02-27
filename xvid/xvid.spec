@@ -42,15 +42,11 @@ Source0:      http://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
 Patch0:       xvid.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_asm}" == "yes"
 BuildPreReq:  nasm
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     XviD is a high performance and high quality MPEG-4 video decoding
@@ -89,7 +85,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd build/generic
       %{l_make} %{l_mflags} install \
           prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -101,5 +96,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

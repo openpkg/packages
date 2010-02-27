@@ -38,12 +38,8 @@ Release:      20100111
 Source0:      http://fpdownload.adobe.com/pub/flex/sdk/builds/flex3/flex_sdk_%{version}_mpl.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823, java, JAVA-JDK
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101, java, JAVA-JDK
 
 %description
     This is the Adobe Flash/Flex SDK for developing Flash/Flex
@@ -68,7 +64,6 @@ AutoReqProv:  no
     chmod a+x bin/*
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/adobeflex
@@ -87,5 +82,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

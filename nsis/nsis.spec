@@ -40,12 +40,8 @@ Source1:      http://switch.dl.sourceforge.net/sourceforge/nsis/nsis-%{version}.
 Patch0:       nsis.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, scons, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, scons, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Nullsoft Scriptable Install System (NSIS) is a professional,
@@ -124,5 +120,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

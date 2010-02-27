@@ -66,10 +66,8 @@ Source8:      http://download.openpkg.org/components/versioned/jsmin/jsmin-%{V_j
 Patch0:       js.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-openpkg
 PreReq:       perl
@@ -81,8 +79,6 @@ PreReq:       editline
 %if "%{with_jsapigen}" == "yes"
 BuildPreReq:  flex, bison
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the JavaScript (JS) reference implementation in C
@@ -293,5 +289,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

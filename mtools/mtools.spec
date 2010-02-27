@@ -42,14 +42,10 @@ Source0:      ftp://ftp.gnu.org/gnu/mtools/mtools-%{V_base}.tar.gz
 Patch0:       mtools.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, texinfo, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, texinfo, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv
 PreReq:       libiconv
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Mtools is a collection of utilities to access MS-DOS disks from Unix
@@ -84,7 +80,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         MAKEINFO=%{l_prefix}/bin/makeinfo \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -105,5 +100,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

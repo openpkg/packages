@@ -39,14 +39,10 @@ Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
 Patch0:       poppler.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823, poppler-data
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101, poppler-data
 BuildPreReq:  zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
 PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -94,7 +90,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} mkdir -f -p -m 755 \
@@ -112,5 +107,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

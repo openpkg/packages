@@ -46,18 +46,14 @@ Source0:      http://switch.dl.sourceforge.net/sourceforge/cpu/cpu-%{version}.ta
 Patch0:       cpu.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openldap, openssl
 PreReq:       openldap, openssl
 %if "%{with_crack}" == "yes"
 BuildPreReq:  cracklib
 PreReq:       cracklib
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CPU is an LDAP user management tool written in C and loosely based
@@ -98,7 +94,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man8/cpu-ldap.8
@@ -110,5 +105,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

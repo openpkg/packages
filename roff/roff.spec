@@ -38,12 +38,8 @@ Release:      20080408
 Source0:      http://switch.dl.sourceforge.net/heirloom/heirloom-doctools-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, gcc::with_cxx = yes, make, flex, bison
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make, flex, bison
+PreReq:       OpenPKG, openpkg >= 20100101
 Conflicts:    groff
 
 %description
@@ -82,7 +78,6 @@ Conflicts:    groff
         PUBDIR=%{l_prefix}/lib/roff/pub
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         ROOT=$RPM_BUILD_ROOT \
         BINDIR=%{l_prefix}/bin \
@@ -111,5 +106,4 @@ Conflicts:    groff
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

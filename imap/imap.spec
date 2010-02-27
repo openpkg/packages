@@ -50,10 +50,8 @@ Source0:      ftp://ftp.cac.washington.edu/imap/imap-%{V_real}.tar.Z
 Patch0:       imap.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_pam}" == "yes"
 BuildPreReq:  PAM
 PreReq:       PAM
@@ -62,8 +60,6 @@ PreReq:       PAM
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 %if "%{with_daemons}" == "yes"
 Conflicts:    imaputils
 %endif
@@ -119,7 +115,6 @@ Conflicts:    imaputils
         EXTRALDFLAGS="$ldflags"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/include/imap \
         $RPM_BUILD_ROOT%{l_prefix}/lib
@@ -156,5 +151,4 @@ Conflicts:    imaputils
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

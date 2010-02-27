@@ -45,10 +45,8 @@ Source2:      fsl.whoson
 Patch0:       whoson.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -57,8 +55,6 @@ PreReq:       fsl
 BuildPreReq:  perl, perl-openpkg >= 5.8.3-20040126
 PreReq:       perl, perl-openpkg >= 5.8.3-20040126
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Whoson (WHO iS ONline) is a proposed Internet protocol that
@@ -98,7 +94,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d WHOSON install
@@ -144,5 +139,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

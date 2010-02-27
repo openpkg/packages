@@ -38,13 +38,9 @@ Release:      20100214
 Source0:      http://www.jetmore.org/john/code/swaks/swaks-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       perl, perl-crypto, perl-dns, perl-mail, perl-ssl, perl-time
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SWAKS (Swiss Army Knife SMTP) is a command line SMTP testing tool,
@@ -64,7 +60,6 @@ AutoReqProv:  no
     pod2man doc/ref.pod >swaks.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -78,5 +73,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

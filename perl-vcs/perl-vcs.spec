@@ -67,14 +67,10 @@ Source12:     http://www.cpan.org/authors/id/A/AE/AECOOPER/monotone/Monotone-Aut
 Patch0:       perl-vcs.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
-PreReq:       OpenPKG, openpkg >= 20040130, perl >= %{V_perl}
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20040126
+PreReq:       OpenPKG, openpkg >= 20100101, perl >= %{V_perl}
 BuildPreReq:  perl-net
 PreReq:       perl-net
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Various modules for using the DBI API of Perl:
@@ -178,7 +174,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} subst %{l_value -s -a} \
         SVN-Look-%{V_svn_look}/lib/SVN/Look.pm
     %{l_prefix}/bin/perl-openpkg prepare
@@ -201,5 +196,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

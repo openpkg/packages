@@ -46,10 +46,8 @@ Source3:      fsl.sysmon
 Patch0:       sysmon.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, MTA, flex
-PreReq:       OpenPKG, openpkg >= 20060823, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA, flex
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 BuildPreReq:  ncurses, openssl
 PreReq:       ncurses, openssl
 %if "%{with_snmp}" == "yes"
@@ -60,8 +58,6 @@ PreReq:       snmp
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sysmon is a network monitoring tool designed to provide high
@@ -153,5 +149,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

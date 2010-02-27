@@ -60,10 +60,8 @@ Source4:      ftp://ftp.free.fr/pub/Distributions_Linux/MandrivaLinux/devel/cook
 Patch0:       urpmi.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl, perl-openpkg, cpio
-PreReq:       OpenPKG, openpkg >= 20040130, perl, coreutils, openssl
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, perl-openpkg, cpio
+PreReq:       OpenPKG, openpkg >= 20100101, perl, coreutils, openssl
 PreReq:       perl-parse, perl-crypto, perl-locale
 %if "%{with_wget}" == "yes"
 PreReq:       wget
@@ -74,8 +72,6 @@ PreReq:       openssh
 %if "%{with_rsync}" == "yes"
 PreReq:       rsync
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     URPMI is a frontend for the RedHat Package Manager (RPM).
@@ -125,7 +121,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   adjust URPMI sources
     ( cd urpmi-%{V_urpmi}
@@ -226,7 +221,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   update media information

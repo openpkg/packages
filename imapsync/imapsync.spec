@@ -38,14 +38,10 @@ Release:      20100226
 Source0:      http://www.linux-france.org/prj/imapsync/dist/imapsync-%{version}.tgz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-mail, perl-crypto, perl-time, perl-term, perl-ssl
 PreReq:       perl, perl-mail, perl-crypto, perl-time, perl-term, perl-ssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
      ImapSync is a tool allowing incremental and recursive IMAP
@@ -66,7 +62,6 @@ AutoReqProv:  no
     pod2man imapsync >imapsync.1
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -80,5 +75,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

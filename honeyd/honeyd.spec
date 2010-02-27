@@ -64,10 +64,8 @@ Source17:     http://www.monkey.org/~provos/libdnsres-%{V_libdnsres}.tar.gz
 Patch0:       honeyd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libdnet, libpcap, libevent, libedit, zlib, pcre
 PreReq:       libdnet, libpcap, libevent, libedit, zlib, pcre
 %if "%{with_fsl}" == "yes"
@@ -77,8 +75,6 @@ PreReq:       fsl
 %if "%{with_gui}" == "yes"
 PreReq:       java, JAVA-JDK
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Honeyd is a small daemon that creates virtual hosts on a network.
@@ -166,7 +162,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -232,7 +227,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

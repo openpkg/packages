@@ -39,12 +39,8 @@ Source0:      http://www.cobite.com/cvsps/cvsps-%{version}.tar.gz
 Patch0:       cvsps.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, zlib
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, zlib
+PreReq:       OpenPKG, openpkg >= 20100101, zlib
 
 %description
     CVSps is a program for generating "patchset" information from a CVS
@@ -75,7 +71,6 @@ AutoReqProv:  no
         CC="%{l_cc} %{l_cppflags}" LDFLAGS="%{l_ldflags} ${extra_libs}"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -88,5 +83,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

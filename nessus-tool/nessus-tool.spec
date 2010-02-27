@@ -48,18 +48,14 @@ Source6:      fsl.nessus
 Patch0:       nessus-tool.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, X11, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823, X11
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 BuildPreReq:  nessus-libs, glib2, gtk2, openssl
 PreReq:       nessus-libs, glib2, gtk2, openssl
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl >= 1.3.0
 PreReq:       fsl >= 1.3.0
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is the Tool package of the Nessus Security Scanner, a security
@@ -140,7 +136,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
@@ -184,7 +179,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

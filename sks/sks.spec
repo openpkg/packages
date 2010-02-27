@@ -45,14 +45,10 @@ Source6:      sks.txt
 Patch0:       sks.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, ocaml, gcc, make, perl
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, ocaml, gcc, make, perl
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 BuildPreReq:  db
 PreReq:       db
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SKS is a new OpenPGP keyserver whose goal is to provide easy
@@ -139,7 +135,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

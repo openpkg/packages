@@ -44,12 +44,8 @@ Source1:      http://freedesktop.org/~ajax/xlibs-release/libXrender-%{V_xrender}
 Patch0:       xrender.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130, X11
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101, X11
 
 %description
     Xrender is an X-Windows extension library for rendering objects.
@@ -107,7 +103,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     ( cd renderext-%{V_render}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
@@ -121,5 +116,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

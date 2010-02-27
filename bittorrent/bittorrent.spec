@@ -41,14 +41,10 @@ Source2:      apache.conf
 Patch0:       bittorrent.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  python, python-net, python-crypto
 PreReq:       python, python-net, python-crypto
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     BitTorrent is a Peer-to-Peer networking server and client.
@@ -122,7 +118,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

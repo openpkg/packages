@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/tmplusplus/TMPlusPlus_%{version}_
 Patch0:       tmpp.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  expat
 PreReq:       expat
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     TM++ is a high-performance, portable Topic Maps (TM) engine written
@@ -76,7 +72,6 @@ AutoReqProv:  no
         EXPATINC="%{l_prefix}/include"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/include/tmpp
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -46,15 +46,11 @@ Release:      20091223
 Source0:      http://viewvc.tigris.org/files/documents/%{V_subdir}/viewvc-%{V_dist}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python
-PreReq:       OpenPKG, openpkg >= 20040130, python, diffutils, rcs, enscript
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python
+PreReq:       OpenPKG, openpkg >= 20100101, python, diffutils, rcs, enscript
 %if  "%{with_cvsgraph}" == "yes"
 PreReq:       cvsgraph
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ViewVC is a browser interface for CVS and Subversion version control
@@ -93,7 +89,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/viewvc
     ( echo "%{l_prefix}/share/viewvc"
@@ -121,5 +116,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

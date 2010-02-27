@@ -39,12 +39,8 @@ Source0:      http://www.daemonology.net/bsdiff/bsdiff-%{version}.tar.gz
 Patch0:       bsdiff.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, bzip2, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, bzip2
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bzip2, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, bzip2
 
 %description
     bsdiff and bspatch are tools for building and applying patches to
@@ -70,7 +66,6 @@ AutoReqProv:  no
     %{l_cc} %{l_cppflags} %{l_cflags -O} -g -I. -o bspatch bspatch.c %{l_ldflags} -lbz2
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -83,5 +78,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

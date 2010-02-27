@@ -52,10 +52,8 @@ Source2:      rc.lighttpd
 Source3:      fsl.lighttpd
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_bzip2}" == "yes"
@@ -90,8 +88,6 @@ PreReq:       openssl
 BuildPreReq:  lua
 PreReq:       lua
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     lighttpd is a secure, fast, compliant and very flexible web-server
@@ -174,7 +170,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -216,7 +211,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

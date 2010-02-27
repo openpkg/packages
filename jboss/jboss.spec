@@ -43,12 +43,8 @@ Source1:      rc.jboss
 Source2:      jboss.sh
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 2.0.0, java, JAVA-JDK, ant
-PreReq:       OpenPKG, openpkg >= 2.0.0, java, JAVA-JDK, netcat
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101.0.0, java, JAVA-JDK, ant
+PreReq:       OpenPKG, openpkg >= 20100101.0.0, java, JAVA-JDK, netcat
 
 %description
     The JBoss/Server is the leading Open Source, standards-compliant,
@@ -71,7 +67,6 @@ AutoReqProv:  no
     sh build/build.sh
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   create install directories
     %{l_shtool} mkdir -f -p -m 755 \
@@ -136,7 +131,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

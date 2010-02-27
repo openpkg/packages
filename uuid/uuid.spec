@@ -46,10 +46,8 @@ Source0:      ftp://ftp.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
 Patch0:       uuid.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_cxx}" == "yes"
 BuildPreReq:  gcc
 %endif
@@ -65,8 +63,6 @@ PreReq:       php
 BuildPreReq:  postgresql >= 8.1.2-20060115
 PreReq:       postgresql >= 8.1.2-20060115
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     OSSP uuid is a ISO-C:1999 application programming interface (API)
@@ -125,7 +121,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 %if "%{with_perl}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d perl install
@@ -139,5 +134,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

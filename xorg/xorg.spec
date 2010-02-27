@@ -49,14 +49,10 @@ Source0:      ftp://ftp.x.org/pub/X11R%{version}/src-single/X11R%{version}-src.t
 Patch0:       xorg.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gcc, make, bison, flex
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, bison, flex
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  freetype, fontconfig, expat, zlib, png
 PreReq:       freetype, fontconfig, expat, zlib, png
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     X11 is the freely redistributable open-source implementation from
@@ -248,7 +244,6 @@ AutoReqProv:  no
         World
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install package
     ( cd xc
@@ -266,5 +261,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

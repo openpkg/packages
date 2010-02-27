@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
 Patch0:       djvulibre.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, gcc, gcc::with_cxx = yes, make
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  libiconv, jpeg, tiff, zlib
 PreReq:       libiconv, jpeg, tiff, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     DjVu is a set of compression technologies, a file format, and
@@ -91,7 +87,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
@@ -106,5 +101,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

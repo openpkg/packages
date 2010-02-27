@@ -38,14 +38,10 @@ Release:      20100110
 Source0:      http://xorg.freedesktop.org/releases/individual/lib/libXft-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender, expat
 PreReq:       X11, fontconfig >= 2.2.90, freetype >= 2.1.7, xrender, expat
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Xft is an X-Windows library that that connects X applications with
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std}
@@ -85,5 +80,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

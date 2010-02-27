@@ -38,14 +38,10 @@ Release:      20080729
 Source0:      http://switch.dl.sourceforge.net/heirloom/mailx-%{version}.tar.bz2
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, MTA
-PreReq:       OpenPKG, openpkg >= 20040130, MTA
+BuildPreReq:  OpenPKG, openpkg >= 20100101, MTA
+PreReq:       OpenPKG, openpkg >= 20100101, MTA
 BuildPreReq:  openssl
 PreReq:       openssl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Heirloom "mailx" (formerly "nail") is a mail user agent derived from
@@ -78,7 +74,6 @@ AutoReqProv:  no
         UCBINSTALL="%{l_shtool} install -c"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         PREFIX=%{l_prefix} \
         MANDIR='$(PREFIX)/man' \
@@ -102,5 +97,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

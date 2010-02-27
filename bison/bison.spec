@@ -47,12 +47,8 @@ Source1:      ftp://ftp.gnu.org/gnu/bison/bison-%{V_old}.tar.gz
 Patch0:       bison.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, m4, make
-PreReq:       OpenPKG, openpkg >= 20040212, m4
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, make
+PreReq:       OpenPKG, openpkg >= 20100101, m4
 Conflicts:    yacc
 
 %description
@@ -119,7 +115,6 @@ Conflicts:    yacc
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 %if "%{with_old}" == "yes"
     ( cd bison-%{V_old}
       %{l_make} -f Makefile %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -141,5 +136,4 @@ Conflicts:    yacc
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

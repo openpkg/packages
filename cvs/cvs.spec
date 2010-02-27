@@ -52,16 +52,12 @@ Patch0:       cvs.patch
 Patch1:       cvs.patch.rse
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, patch, zlib
-PreReq:       OpenPKG, openpkg >= 20060823, perl, patch, zlib
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, patch, zlib
+PreReq:       OpenPKG, openpkg >= 20100101, perl, patch, zlib
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     CVS is a version control system, which allows you to keep old
@@ -148,7 +144,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install CVS package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -190,7 +185,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

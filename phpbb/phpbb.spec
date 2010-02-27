@@ -41,10 +41,8 @@ Source3:      rc.phpbb
 Patch0:       phpbb.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       apache
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_zlib = yes
@@ -54,8 +52,6 @@ PreReq:       apache-php::with_sqlite = yes
 PreReq:       pcre, pcre::with_utf8 = yes
 PreReq:       sqlite
 PreReq:       imagemagick
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     phpBB is a high powered, fully scalable, and highly customizable
@@ -150,7 +146,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

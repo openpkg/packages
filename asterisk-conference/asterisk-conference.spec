@@ -39,14 +39,10 @@ Source0:      http://switch.dl.sourceforge.net/appconference/appconference-%{ver
 Patch0:       asterisk-conference.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, gcc
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  asterisk
 PreReq:       asterisk
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     This is an extension module for the Asterisk PBX which integrates
@@ -72,7 +68,6 @@ AutoReqProv:  no
         INSTALL_PREFIX=%{l_prefix}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/asterisk/modules
     %{l_shtool} install -c -m 755 \
@@ -82,5 +77,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

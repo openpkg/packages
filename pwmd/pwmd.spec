@@ -46,14 +46,10 @@ Source3:      pwmd.cfg
 Patch0:       pwmd.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, pinentry, apg, pkgconfig, automake, autoconf
-PreReq:       OpenPKG, openpkg >= 20060823, pinentry
+BuildPreReq:  OpenPKG, openpkg >= 20100101, pinentry, apg, pkgconfig, automake, autoconf
+PreReq:       OpenPKG, openpkg >= 20100101, pinentry
 BuildPreReq:  glib2, gcrypt, libassuan, gpg-error, libxml, zlib
 PreReq:       glib2, gcrypt, libassuan, gpg-error, libxml, zlib
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Password Manager Daemon (PWD) is a daemon that serves data to
@@ -122,7 +118,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install server (daemon)
     ( cd pwmd-%{V_pwmd}
@@ -166,7 +161,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

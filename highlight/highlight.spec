@@ -43,12 +43,8 @@ Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.gz
 Source1:      rse.style
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
     Highlight is a utility for applying syntax highlighting to a myriad
@@ -71,7 +67,6 @@ AutoReqProv:  no
         conf_dir=%{l_prefix}/etc/highlight/
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         INSTALL_DATA="%{l_shtool} install -m 644 -c" \
         INSTALL_PROGRAM="%{l_shtool} install -m 755 -c" \
@@ -94,5 +89,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

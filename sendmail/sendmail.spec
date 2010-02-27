@@ -53,10 +53,8 @@ Source4:      rc.sendmail
 Patch0:       sendmail.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, m4, gcc, make
-PreReq:       OpenPKG, openpkg >= 20060823, m4, make, perl, procmail
+BuildPreReq:  OpenPKG, openpkg >= 20100101, m4, gcc, make
+PreReq:       OpenPKG, openpkg >= 20100101, m4, make, perl, procmail
 BuildPreReq:  db >= 4.1.25
 PreReq:       db >= 4.1.25
 %if "%{with_fsl}" == "yes"
@@ -79,8 +77,6 @@ PreReq:       openldap, openssl
 BuildPreReq:  mysql
 PreReq:       mysql
 %endif
-AutoReq:      no
-AutoReqProv:  no
 Provides:     MTA
 Conflicts:    exim, postfix, ssmtp
 
@@ -220,7 +216,6 @@ Conflicts:    exim, postfix, ssmtp
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   manually create filesystem hierarchy, because Sendmail's
     #   install target doesn't properly create it itself.
@@ -337,7 +332,6 @@ Conflicts:    exim, postfix, ssmtp
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %pre
     #   before upgrade, save status and stop service

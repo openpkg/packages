@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://www.lichteblau.com/download/ldapvi-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  openldap, openssl, glib2, popt, ncurses
 PreReq:       openldap, openssl, glib2, popt, ncurses
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     LDAPvi allows retrieving LDAP database records, edit them in LDIF
@@ -77,7 +73,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
@@ -90,5 +85,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

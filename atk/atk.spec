@@ -44,14 +44,10 @@ Source0:      http://ftp.gnome.org/pub/GNOME/sources/atk/%{V_atk_major}/atk-%{ve
 Patch0:       atk.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  X11, glib2 >= %{V_glib_major}
 PreReq:       X11, glib2 >= %{V_glib_major}
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     The ATK library provides a set of interfaces for accessibility. By
@@ -99,7 +95,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -110,5 +105,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

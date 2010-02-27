@@ -41,10 +41,8 @@ Source2:      svnweb.yaml
 Patch0:       svnweb.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  perl, perl-parse, perl-text, perl-mail, perl-locale, perl-time, perl-util, perl-ds, perl-www, perl-template
 PreReq:       perl, perl-parse, perl-text, perl-mail, perl-locale, perl-time, perl-util, perl-ds, perl-www, perl-template
 BuildPreReq:  yaml, yaml::with_perl = yes
@@ -52,8 +50,6 @@ PreReq:       yaml, yaml::with_perl = yes
 BuildPreReq:  subversion, subversion::with_perl = yes
 PreReq:       subversion, subversion::with_perl = yes
 PreReq:       apache, apache-perl, apache-apreq, apache-apreq::with_perl = yes
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SVN::Web provides a full-featured and theme-able Web interface to
@@ -74,7 +70,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/svnweb \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d
@@ -101,7 +96,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

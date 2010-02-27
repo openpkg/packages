@@ -38,12 +38,8 @@ Release:      20080101
 Source0:      http://switch.dl.sourceforge.net/sourceforge/sodipodi/sodipodi-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
-PreReq:       OpenPKG, openpkg >= 20040130, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
+PreReq:       OpenPKG, openpkg >= 20100101, gtk2, xft, gettext, libart, libxml, libiconv, freetype, zlib
 
 %description
     Sodipodi is a general purpose vector drawing application similar to
@@ -94,7 +90,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/applications
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -39,12 +39,8 @@ Source0:      http://switch.dl.sourceforge.net/linkchecker/LinkChecker-%{version
 Patch0:       linkchecker.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, python, python-net, gcc
-PreReq:       OpenPKG, openpkg >= 20040130, python, python-net
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, python, python-net, gcc
+PreReq:       OpenPKG, openpkg >= 20100101, python, python-net
 
 %description
     LinkChecker checks your HTML documents for broken links.
@@ -63,7 +59,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_prefix}/bin/python setup.py install --root=$RPM_BUILD_ROOT --prefix=%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/{de,fr}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
@@ -74,5 +69,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

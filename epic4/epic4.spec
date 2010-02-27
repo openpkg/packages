@@ -47,16 +47,12 @@ Source1:      ftp://ftp.epicsol.org/pub/ircii/EPIC4-PRODUCTION/epic4-help-%{V_ep
 Patch0:       epic4.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040701
-PreReq:       OpenPKG, openpkg >= 20040701
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     EPIC4 is a new direction in ircII development. No longer is EPIC
@@ -102,7 +98,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install installhelp \
         DESTDIR=$RPM_BUILD_ROOT \
         INSTALL_PROGRAM="%{l_shtool} install -c -m 755" \
@@ -112,5 +107,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

@@ -47,12 +47,8 @@ Source2:      http://www.lcdf.org/type/Autofont-%{V_autofont}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/fontools/fontools-%{V_fontools}.zip
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, tetex, perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
-PreReq:       OpenPKG, openpkg >= 20040130, tetex, perl
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, tetex, perl, perl-openpkg, infozip, gcc, gcc::with_cxx = yes
+PreReq:       OpenPKG, openpkg >= 20100101, tetex, perl
 
 %description
     The LCDF Typetools package contains several command-line programs
@@ -126,7 +122,6 @@ AutoReqProv:  no
     ) || exit $?
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install LCDF TypeTools
     ( cd lcdf-typetools-%{V_typetools}
@@ -167,7 +162,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   update TeX hashes

@@ -38,12 +38,8 @@ Release:      20091224
 Source0:      http://switch.dl.sourceforge.net/sourceforge/lgames/lbreakout2-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, X11, sdl >= 1.2.5, png, zlib, make
-PreReq:       OpenPKG, openpkg >= 20040130, X11, sdl >= 1.2.5, png, zlib
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, X11, sdl >= 1.2.5, png, zlib, make
+PreReq:       OpenPKG, openpkg >= 20100101, X11, sdl >= 1.2.5, png, zlib
 
 %description
     LBreakout2 is a nice breakout-style arcade game in the manner of
@@ -86,7 +82,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     mv $RPM_BUILD_ROOT%{l_prefix}/bin/lbreakout2 \
        $RPM_BUILD_ROOT%{l_prefix}/bin/lbreakout
@@ -96,5 +91,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

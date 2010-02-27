@@ -40,14 +40,10 @@ Source1:      rc.bird
 Patch0:       bird.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, make, flex, bison, m4
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, flex, bison, m4
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  readline
 PreReq:       readline
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     BIRD is an IPv4/IPv6 capable Internet routing daemon supporting
@@ -113,5 +109,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

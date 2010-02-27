@@ -51,14 +51,10 @@ Source4:      syslog-ng.conf
 Patch0:       syslog-ng.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, flex, gcc, pkgconfig
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, flex, gcc, pkgconfig
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  glib2
 PreReq:       glib2
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     syslog-ng is a syslogd(8) replacement, but with new functionality
@@ -161,7 +157,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     #   after upgrade, restart service

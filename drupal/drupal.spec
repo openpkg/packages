@@ -56,10 +56,8 @@ Source4:      rc.drupal
 Patch0:       drupal.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, infozip
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip
+PreReq:       OpenPKG, openpkg >= 20100101
 PreReq:       pcre, pcre::with_utf8
 PreReq:       apache
 PreReq:       apache::with_mod_deflate = yes
@@ -82,8 +80,6 @@ PreReq:       apache-php::with_pgsql = yes
 PreReq:       dcron
 %endif
 PreReq:       MTA
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Drupal is a dynamic web site platform which allows an individual
@@ -202,7 +198,6 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
 %post
     if [ $1 -eq 1 ]; then

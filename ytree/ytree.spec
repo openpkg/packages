@@ -39,14 +39,10 @@ Source0:      http://www.han.de/~werner/ytree-%{version}.tar.gz
 Patch0:       ytree.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  ncurses, readline
 PreReq:       ncurses, readline
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     ytree(1) is a full-screen filesystem tree and archive format manager
@@ -91,7 +87,6 @@ AutoReqProv:  no
         LDFLAGS="$LDFLAGS"
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
@@ -107,5 +102,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

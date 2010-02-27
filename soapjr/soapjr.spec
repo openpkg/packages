@@ -43,14 +43,10 @@ Source0:      http://download.openpkg.org/components/versioned/soapjr/soapjr-%{V
 Source1:      http://www.cpan.org/authors/id/R/RO/ROBMAN/SOAPjr-%{V_perl}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl-openpkg
-PreReq:       OpenPKG, openpkg >= 20060823
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl-openpkg
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  json, perl
 PreReq:       json, perl
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     SOAPjr (SOAP Junior) gets the benefits of SOAP without the bloat and
@@ -75,7 +71,6 @@ AutoReqProv:  no
 %build
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
     #   install SOAPjr/JavaScript
     %{l_shtool} mkdir -f -p -m 755 \
@@ -104,5 +99,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

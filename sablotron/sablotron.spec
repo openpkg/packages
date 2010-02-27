@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://download-1.gingerall.cz/download/sablot/Sablot-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040130, make, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20040130
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, perl
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  expat
 PreReq:       expat
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Sablotron is a XSLT, DOM and XPath processor. Sablotron is a fast,
@@ -81,7 +77,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
         BUILD_APIDOCS="no"
@@ -91,5 +86,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

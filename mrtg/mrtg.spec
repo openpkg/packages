@@ -40,12 +40,8 @@ Source1:      mrtg.cfg
 Source2:      rc.mrtg
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20060823, perl, zlib, gd, png
-PreReq:       OpenPKG, openpkg >= 20060823, perl, zlib, gd, png, snmp
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, perl, zlib, gd, png
+PreReq:       OpenPKG, openpkg >= 20100101, perl, zlib, gd, png, snmp
 
 %description
     The Multi Router Traffic Grapher (MRTG) is a tool to monitor the traffic
@@ -78,7 +74,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -105,5 +100,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

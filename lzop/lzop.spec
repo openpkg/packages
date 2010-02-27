@@ -38,14 +38,10 @@ Release:      20080101
 Source0:      http://www.lzop.org/download/lzop-%{version}.tar.gz
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20050615, make
-PreReq:       OpenPKG, openpkg >= 20050615
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  lzo >= 1.08-20021122
 PreReq:       lzo >= 1.08-20021122
-AutoReq:      no
-AutoReqProv:  no
 
 %description
     Lzop is a gzip-like compression tool based on the LZO library.
@@ -71,7 +67,6 @@ AutoReqProv:  no
     %{l_make} %{l_mflags -O}
 
 %install
-    rm -rf $RPM_BUILD_ROOT
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
@@ -81,5 +76,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 

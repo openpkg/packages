@@ -50,12 +50,8 @@ Source2:      ftp://invisible-island.net/reflex/reflex-%{V_reflex}.tgz
 Patch0:       flex.patch
 
 #   build information
-Prefix:       %{l_prefix}
-BuildRoot:    %{l_buildroot}
-BuildPreReq:  OpenPKG, openpkg >= 20040212, bison, make
-PreReq:       OpenPKG, openpkg >= 20040212, m4
-AutoReq:      no
-AutoReqProv:  no
+BuildPreReq:  OpenPKG, openpkg >= 20100101, bison, make
+PreReq:       OpenPKG, openpkg >= 20100101, m4
 
 %description
     Flex is a tool for generating scanners: programs which recognize
@@ -135,7 +131,6 @@ AutoReqProv:  no
 %endif
 
 %install
-    rm -rf $RPM_BUILD_ROOT
 
 %if "%{with_old}" == "yes"
     #   install Flex (old version)
@@ -177,5 +172,4 @@ AutoReqProv:  no
 %files -f files
 
 %clean
-    rm -rf $RPM_BUILD_ROOT
 
