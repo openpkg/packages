@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Cryptography
 License:      MIT subject to US EAR
 Version:      %{V_major}.%{V_minor}
-Release:      20090409
+Release:      20100227
 
 #   package options
 %option       with_fsl     yes
@@ -90,7 +90,8 @@ Conflicts:    heimdal
     %{l_tar} xf %{SOURCE krb5-%{version}-signed.tar}
     %{l_gzip} -d -c krb5-%{version}.tar.gz | ( cd .. && %{l_tar} xf - ) || exit $?
     %patch -p0
-    %patch -p1 -P 1 2
+    %patch -p1 -P 1
+    %patch -p1 -P 2
 
 %build
     #   configure toolkit
