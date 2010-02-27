@@ -24,7 +24,7 @@
 #   package information
 Name:         aica
 Summary:      Certification Authority and PKI Tools
-URL:          http://mars.elcom.nitech.ac.jp/security
+URL:          http://www-ailab.elcom.nitech.ac.jp/security/
 Vendor:       Akira Iwata Laboratory
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -32,13 +32,12 @@ Class:        EVAL
 Group:        Security
 License:      AiCrypto
 Version:      0.81
-Release:      20080101
+Release:      20100227
 
 #   list of sources
-Source0:      http://mars.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
+Source0:      http://www-ailab.elcom.nitech.ac.jp/security/AiCA-%{version}.tar.gz
 Source1:      aica.cnf
 Patch0:       aica.patch
-%NoSource     0
 
 #   build information
 Prefix:       %{l_prefix}
@@ -50,14 +49,13 @@ AutoReqProv:  no
 
 %description
     Certification Authority Tools
-
     This product includes software developed by Akira Iwata Laboratory,
     Nagoya Institute of Technology in Japan (http://mars.elcom.nitech.ac.jp/)
 
 %track
     prog aica = {
         version   = %{version}
-        url       = http://mars.elcom.nitech.ac.jp/security/
+        url       = http://www-ailab.elcom.nitech.ac.jp/security/download.html
         regex     = AiCA-(__VER__)\.tar\.gz
     }
 
