@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20091016
+Release:      20100227
 
 #   package options
 %option       with_x11  yes
@@ -78,7 +78,10 @@ PreReq:       X11, xpm, openmotif
 
 %prep
     %setup -q -n xpdf-%{V_base}
-    %patch -p1 -P 0 1 2 3
+    %patch -p1 -P 0
+    %patch -p1 -P 1
+    %patch -p1 -P 2
+    %patch -p1 -P 3
 
 %build
     CC="%{l_cc}" \
