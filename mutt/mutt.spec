@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      %{V_mutt}
-Release:      20100121
+Release:      20100227
 
 #   build options
 %option       with_pop       yes
