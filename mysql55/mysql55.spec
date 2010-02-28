@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   5.5
-%define       V_minor   1
+%define       V_minor   2
 %define       V_mysql   %{V_major}.%{V_minor}-m2
 %define       V_opkg    %{V_major}.%{V_minor}
 %define       V_jdbc    5.1.10
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100117
+Release:      20100228
 
 #   package options
 %option       with_server      yes
