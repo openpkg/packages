@@ -10,6 +10,18 @@ Index: ctalk-0.0.96/ctpp/Makefile.in
  LIBTOOL = @LIBTOOL@
  LIB_MAJOR_VERSION = @LIB_MAJOR_VERSION@
  LIB_MINOR_VERSION = @LIB_MINOR_VERSION@
+Index: ctalk-0.0.96/lib/x11ksym.c
+--- ctalk-0.0.96/lib/x11ksym.c.orig	2010-02-27 16:37:35.000000000 +0100
++++ ctalk-0.0.96/lib/x11ksym.c	2010-02-28 10:21:09.000000000 +0100
+@@ -208,6 +208,8 @@
+ 
+ #else /* ! defined (DJGPP) && ! defined (WITHOUT_X11) */
+ 
++#define ERROR -1
++
+ int ascii_shift_keysym (unsigned long int keysym) {return ERROR;}
+ int ascii_ctrl_keysym (unsigned long int keysym) {return ERROR;}
+ int get_x11_keysym (int keycode, int shift_state, int keypress) {return ERROR;}
 Index: ctalk-0.0.96/ctpp/builtins.c
 --- ctalk-0.0.96/ctpp/builtins.c.orig	2008-06-20 18:38:31 +0200
 +++ ctalk-0.0.96/ctpp/builtins.c	2008-07-05 10:03:08 +0200
