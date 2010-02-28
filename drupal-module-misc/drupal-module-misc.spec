@@ -61,7 +61,7 @@
 %define       V_module_diff                6.x-2.0
 %define       V_module_download_count      6.x-1.3
 %define       V_module_email_registration  6.x-1.3
-%define       V_module_epublish            6.x-1.4
+%define       V_module_epublish            6.x-1.5
 %define       V_module_event               6.x-2.x-dev
 %define       V_module_exhibit             6.x-1.0-beta1
 %define       V_module_extlink             6.x-1.9
@@ -128,7 +128,7 @@
 %define       V_module_nodehierarchy       6.x-1.3
 %define       V_module_nodeupdates         6.x-1.1
 %define       V_module_pagestyle           6.x-1.7
-%define       V_module_pathauto            6.x-1.2
+%define       V_module_pathauto            6.x-1.3
 %define       V_module_pathfilter          6.x-1.0
 %define       V_module_persistent_login    6.x-1.4
 %define       V_module_pingback            6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100226
+Release:      20100228
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
@@ -1512,7 +1512,8 @@ PreReq:       drupal
 
     #   avoid copying unnecessary text files
     find . -name "*.orig" -print | xargs rm -f
-    rm -rf "sites/all/modules/tinytinymce/README IMPORTANT.txt"
+    rm -f "sites/all/modules/tinytinymce/README IMPORTANT.txt"
+    rm -f sites/all/modules/schema/translations/Kopie*
 
     #   install all files (and strip down installation afterwards)
     cp -rp * \
