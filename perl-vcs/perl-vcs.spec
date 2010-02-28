@@ -35,7 +35,7 @@
 %define       V_text_diff       1.37
 %define       V_text_patch      1.4
 %define       V_svn_look        0.15
-%define       V_mtn_automate    0.04
+%define       V_mtn_automate    0.07
 
 #   package information
 Name:         perl-vcs
@@ -48,7 +48,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20091025
+Release:      20100228
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Algorithm/Algorithm-Diff-%{V_algorithm_diff}.tar.gz
