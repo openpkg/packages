@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      Artistic
-Version:      0.003040
-Release:      20081213
+Version:      0.003041
+Release:      20100302
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/N/NO/NODINE/Text-Restructured-%{version}.tar.gz
