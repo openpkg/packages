@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_pygments      1.2.2
+%define       V_pygments      1.3
 
 #   package information
 Name:         python-text
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100105
+Release:      20100302
 
 #   list of sources
 Source0:      http://pypi.python.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
