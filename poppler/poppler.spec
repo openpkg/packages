@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      0.13.0
-Release:      20100126
+Version:      0.13.1
+Release:      20100303
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.gz
@@ -73,7 +73,7 @@ PreReq:       zlib, png, jpeg, openjpeg, cairo, freetype, fontconfig, lcms
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-zlib \
-        --enable-png \
+        --enable-libpng \
         --enable-libjpeg \
         --enable-libopenjpeg \
         --enable-splash-output \
