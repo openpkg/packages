@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      5.0
-Release:      20100217
+Release:      20100303
 
 #   list of sources
 Source0:      http://www.xs4all.nl/~waterlan/dos2unix/dos2unix-%{V_dos2unix}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
     prog dos2unix:dos2unix = {
         version   = %{V_dos2unix}
         url       = http://www.xs4all.nl/~waterlan/dos2unix.html
-        regex     = dos2unix-(__VER__)\.tar\.gz
+        regex     = dos2unix-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
     prog dos2unix:unix2dos = {
         version   = %{V_unix2dos}
