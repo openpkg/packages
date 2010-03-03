@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Terminal
 License:      GPL
-Version:      0.7.6
-Release:      20090619
+Version:      0.8.0
+Release:      20100303
 
 #   package options
 %option       with_x11  no
