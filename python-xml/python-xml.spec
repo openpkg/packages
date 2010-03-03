@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        2.5
-%define       V_lxml          2.2.5
+%define       V_lxml          2.2.6
 
 #   package information
 Name:         python-xml
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20100301
+Release:      20100303
 
 #   list of sources
 Source0:      http://codespeak.net/lxml/lxml-%{V_lxml}.tgz
