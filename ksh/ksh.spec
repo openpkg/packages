@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_pkg   20100202
-%define       V_ksh   2010-02-02
-%define       V_init  2010-02-02
+%define       V_pkg   20100301
+%define       V_ksh   2010-03-01
+%define       V_init  2010-03-01
 
 #   package information
 Name:         ksh
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Shell
 License:      CPL
 Version:      %{V_pkg}
-Release:      20100209
+Release:      20100303
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-ksh.%{V_ksh}.tgz
