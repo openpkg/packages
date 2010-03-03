@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Security
 License:      Artistic
-Version:      2.8.15
-Release:      20091121
+Version:      2.8.16
+Release:      20100303
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/cracklib/cracklib-%{version}.tar.gz
