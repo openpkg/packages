@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
-Version:      6.15
-Release:      20091218
+Version:      6.16
+Release:      20100304
 
 #   package options
 %option       with_mysql   yes
