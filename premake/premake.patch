@@ -1,23 +1,25 @@
 Index: build/gmake.unix/Premake4.make
---- build/gmake.unix/Premake4.make.orig	2009-06-22 01:17:29 +0200
-+++ build/gmake.unix/Premake4.make	2009-06-22 19:44:58 +0200
+--- build/gmake.unix/Premake4.make.orig	2010-03-03 16:44:18.000000000 +0100
++++ build/gmake.unix/Premake4.make	2010-03-04 17:15:04.000000000 +0100
 @@ -28,8 +28,8 @@
-   CPPFLAGS  += -MMD $(DEFINES) $(INCLUDES)
+   CPPFLAGS  += -MMD -MP $(DEFINES) $(INCLUDES)
    CFLAGS    += $(CPPFLAGS) $(ARCH) -Wall -Os
    CXXFLAGS  += $(CFLAGS) 
--  LDFLAGS   += -s
+-  LDFLAGS   += -s -rdynamic
 -  LIBS      += -lm -ldl
 +  LDFLAGS   += 
 +  LIBS      += -lm
    RESFLAGS  += $(DEFINES) $(INCLUDES) 
    LDDEPS    += 
-   LINKCMD    = $(CC) -o $(TARGET) $(LDFLAGS) $(OBJECTS) $(RESOURCES) $(ARCH) $(LIBS)
-@@ -51,7 +51,7 @@
+   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(LDFLAGS) $(RESOURCES) $(ARCH) $(LIBS)
+@@ -50,8 +50,8 @@
+   CPPFLAGS  += -MMD -MP $(DEFINES) $(INCLUDES)
    CFLAGS    += $(CPPFLAGS) $(ARCH) -Wall -g
    CXXFLAGS  += $(CFLAGS) 
-   LDFLAGS   += 
+-  LDFLAGS   += -rdynamic
 -  LIBS      += -lm -ldl
++  LDFLAGS   +=
 +  LIBS      += -lm
    RESFLAGS  += $(DEFINES) $(INCLUDES) 
    LDDEPS    += 
-   LINKCMD    = $(CC) -o $(TARGET) $(LDFLAGS) $(OBJECTS) $(RESOURCES) $(ARCH) $(LIBS)
+   LINKCMD    = $(CC) -o $(TARGET) $(OBJECTS) $(LDFLAGS) $(RESOURCES) $(ARCH) $(LIBS)
