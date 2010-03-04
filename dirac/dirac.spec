@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dirac         1.0.2
-%define       V_schroedinger  1.0.8
+%define       V_schroedinger  1.0.9
 
 #   package information
 Name:         dirac
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MPL, MIT
 Version:      %{V_dirac}
-Release:      20100105
+Release:      20100304
 
 #   list of sources
 Source0:      http://diracvideo.org/download/dirac-research/dirac-%{V_dirac}.tar.gz
@@ -46,8 +46,8 @@ Patch0:       dirac.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  liboil >= 0.3.16
-PreReq:       liboil >= 0.3.16
+BuildPreReq:  orc
+PreReq:       orc
 
 %description
     Dirac is an advanced royalty-free video compression format designed
