@@ -38,6 +38,7 @@
 %define       V_java_jyaml          1.3
 %define       V_php_syck            0.9.3
 %define       V_php_yaml            0.6.3
+%define       V_php_spyc            0.4.5
 
 #   package information
 Name:         yaml
@@ -74,8 +75,9 @@ Source11:     http://switch.dl.sourceforge.net/jyaml/jyaml-src-%{V_java_jyaml}.t
 Source12:     http://www.cpan.org/authors/id/E/EI/EIDOLON/YAML-Object-%{V_perl_yaml_object}.tar.gz
 Source13:     http://pecl.php.net/get/syck-%{V_php_syck}.tgz
 Source14:     http://pecl.php.net/get/yaml-%{V_php_yaml}.tgz
-Source15:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
-Source16:     yaml.yml
+Source15:     http://spyc.googlecode.com/files/spyc-%{V_php_spyc}.zip
+Source16:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
+Source17:     yaml.yml
 Patch0:       yaml.patch
 
 #   build information
@@ -189,6 +191,11 @@ PreReq:       java, JAVA-JDK
         url       = http://pecl.php.net/package/yaml
         regex     = yaml-(__VER__)\.tgz
     }
+    prog yaml:PHP-spyc = {
+        version   = %{V_php_spyc}
+        url       = http://spyc.googlecode.com/files/
+        regex     = spyc-(__VER__)\.zip
+    }
 
 %prep
     %setup -q -c
@@ -206,6 +213,7 @@ PreReq:       java, JAVA-JDK
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
     %setup -q -T -D -a 14
+    %setup -q -T -D -a 15
     %patch -p0
 
 %build
@@ -303,6 +311,12 @@ PreReq:       java, JAVA-JDK
     ) || exit $?
     ( cd yaml-%{V_php_yaml}
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
+    ) || exit $?
+    ( cd spyc-%{V_php_spyc}
+      %{l_shtool} mkdir -f -p -m 755 \
+          $RPM_BUILD_ROOT%{l_prefix}/share/yaml
+      %{l_shtool} install -c -m 644 \
+          spyc.php $RPM_BUILD_ROOT%{l_prefix}/share/yaml/
     ) || exit $?
 %endif
 
