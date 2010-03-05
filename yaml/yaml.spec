@@ -37,6 +37,7 @@
 %define       V_java_jvyaml         0.2.1
 %define       V_java_jyaml          1.3
 %define       V_php_syck            0.9.3
+%define       V_php_yaml            0.6.3
 
 #   package information
 Name:         yaml
@@ -49,7 +50,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20100117
+Release:      20100305
 
 #   package options
 %option       with_perl   no
@@ -72,8 +73,9 @@ Source10:     https://jvyaml.dev.java.net/files/documents/5215/41455/jvyaml-src-
 Source11:     http://switch.dl.sourceforge.net/jyaml/jyaml-src-%{V_java_jyaml}.tgz
 Source12:     http://www.cpan.org/authors/id/E/EI/EIDOLON/YAML-Object-%{V_perl_yaml_object}.tar.gz
 Source13:     http://pecl.php.net/get/syck-%{V_php_syck}.tgz
-Source14:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
-Source15:     yaml.yml
+Source14:     http://pecl.php.net/get/yaml-%{V_php_yaml}.tgz
+Source15:     http://yaml.org/spec/history/%{V_yaml_spec}/%{V_yaml_spec}.pdf
+Source16:     yaml.yml
 Patch0:       yaml.patch
 
 #   build information
@@ -182,6 +184,11 @@ PreReq:       java, JAVA-JDK
         url       = http://pecl.php.net/package/syck
         regex     = syck-(__VER__)\.tgz
     }
+    prog yaml:PHP-YAML = {
+        version   = %{V_php_yaml}
+        url       = http://pecl.php.net/package/yaml
+        regex     = yaml-(__VER__)\.tgz
+    }
 
 %prep
     %setup -q -c
@@ -198,6 +205,7 @@ PreReq:       java, JAVA-JDK
     %setup -q -T -D -a 11
     %setup -q -T -D -a 12
     %setup -q -T -D -a 13
+    %setup -q -T -D -a 14
     %patch -p0
 
 %build
@@ -231,6 +239,17 @@ PreReq:       java, JAVA-JDK
       LDFLAGS="-L`pwd`/../syck-%{V_libsyck}/lib" \
       ./configure \
           --with-syck=`pwd`/../syck-%{V_libsyck}
+      %{l_make} %{l_mflags}
+    ) || exit $?
+    ( cd yaml-%{V_php_yaml}
+      %{l_prefix}/bin/phpize
+      CC="%{l_cc}" \
+      CFLAGS="%{l_cflags -O}" \
+      CPPFLAGS="-I`pwd`/../yaml-%{V_libyaml}/include" \
+      LDFLAGS="-L`pwd`/../yaml-%{V_libyaml}/src/.libs" \
+      ./configure \
+          --with-yaml=`pwd`/../yaml-%{V_libyaml}
+      %{l_make} %{l_mflags}
     ) || exit $?
 %endif
 
@@ -280,6 +299,9 @@ PreReq:       java, JAVA-JDK
     #   install PHP API
 %if "%{with_php}" == "yes"
     ( cd syck-%{V_php_syck}
+      %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
+    ) || exit $?
+    ( cd yaml-%{V_php_yaml}
       %{l_make} %{l_mflags} install INSTALL_ROOT=$RPM_BUILD_ROOT
     ) || exit $?
 %endif
