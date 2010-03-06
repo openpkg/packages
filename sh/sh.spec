@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Shell
 License:      BSD/CDDL
 Version:      050706
-Release:      20080101
+Release:      20100306
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/heirloom/heirloom-sh-%{version}.tar.bz2
+Patch0:       sh.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
@@ -61,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n heirloom-sh-%{version}
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
