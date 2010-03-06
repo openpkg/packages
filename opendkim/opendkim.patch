@@ -1,8 +1,8 @@
 Index: configure
---- configure.orig	2009-08-14 18:44:47 +0200
-+++ configure	2009-08-25 08:49:00 +0200
-@@ -22774,7 +22774,7 @@
- then
+--- configure.orig	2010-03-05 01:28:25.000000000 +0100
++++ configure	2010-03-06 09:24:29.000000000 +0100
+@@ -15890,7 +15890,7 @@
+ 	milterdirs="/usr/local /opt/local /usr"
  	for d in $milterdirs
  	do
 -		if test -f $d/include/libmilter/mfapi.h
@@ -10,7 +10,7 @@ Index: configure
  		then
  			milterpath=$d
  			break
-@@ -22796,7 +22796,7 @@
+@@ -15914,7 +15914,7 @@
     { (exit 1); exit 1; }; }
  		;;
  	*/*)
@@ -20,26 +20,26 @@ Index: configure
  			{ { $as_echo "$as_me:$LINENO: error: milter includes not found at $milterpath" >&5
  $as_echo "$as_me: error: milter includes not found at $milterpath" >&2;}
 Index: opendkim/opendkim.c
---- opendkim/opendkim.c.orig	2009-08-13 07:11:07 +0200
-+++ opendkim/opendkim.c	2009-08-25 08:49:21 +0200
-@@ -64,7 +64,7 @@
+--- opendkim/opendkim.c.orig	2010-03-01 19:24:34.000000000 +0100
++++ opendkim/opendkim.c	2010-03-06 09:24:29.000000000 +0100
+@@ -69,7 +69,7 @@
  #endif /* ! _PATH_SENDMAIL */
  
  /* libmilter includes */
 -#include "libmilter/mfapi.h"
 +#include "milter/mfapi.h"
  
- /* libopendkim includes */
- #include <dkim.h>
+ #ifdef USE_LUA
+ /* LUA includes */
 Index: opendkim/opendkim.h
---- opendkim/opendkim.h.orig	2009-07-23 20:05:39 +0200
-+++ opendkim/opendkim.h	2009-08-25 08:49:15 +0200
+--- opendkim/opendkim.h.orig	2010-02-24 00:57:16.000000000 +0100
++++ opendkim/opendkim.h	2010-03-06 09:27:07.000000000 +0100
 @@ -23,7 +23,7 @@
- #include <stdbool.h>
  
  /* libmilter */
--#include <libmilter/mfapi.h>
-+#include <milter/mfapi.h>
+ #ifdef DKIMF_MILTER_PROTOTYPES
+-# include <libmilter/mfapi.h>
++# include <milter/mfapi.h>
+ #endif /* DKIMF_MILTER_PROTOTYPES */
  
  /* libopendkim */
- #include <dkim.h>
