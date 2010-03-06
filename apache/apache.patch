@@ -1,6 +1,6 @@
 Index: build/config_vars.sh.in
---- build/config_vars.sh.in.orig	2008-02-05 00:00:07 +0100
-+++ build/config_vars.sh.in	2009-10-04 19:02:09 +0200
+--- build/config_vars.sh.in.orig	2008-02-05 00:00:07.000000000 +0100
++++ build/config_vars.sh.in	2010-03-06 09:23:16.000000000 +0100
 @@ -35,7 +35,7 @@
     APU_CONFIG=@APU_CONFIG@
  fi
@@ -11,8 +11,8 @@ Index: build/config_vars.sh.in
  APU_INCLUDEDIR="`${APU_CONFIG} --includedir`"
  
 Index: config.layout
---- config.layout.orig	2004-11-21 19:50:36 +0100
-+++ config.layout	2009-10-04 19:02:09 +0200
+--- config.layout.orig	2004-11-21 19:50:36.000000000 +0100
++++ config.layout	2010-03-06 09:23:16.000000000 +0100
 @@ -50,7 +50,7 @@
      iconsdir:      ${datadir}/icons
      htdocsdir:     ${datadir}/htdocs
@@ -23,10 +23,10 @@ Index: config.layout
      localstatedir: ${prefix}/var+
      runtimedir:    ${localstatedir}/run
 Index: configure
---- configure.orig	2009-09-24 01:29:56 +0200
-+++ configure	2009-10-04 19:02:09 +0200
-@@ -3849,6 +3849,11 @@
-   as_fn_error "APR not found.  Please read the documentation." "$LINENO" 5
+--- configure.orig	2010-03-02 06:34:50.000000000 +0100
++++ configure	2010-03-06 09:23:16.000000000 +0100
+@@ -3603,6 +3603,11 @@
+    { (exit 1); exit 1; }; }
  fi
  
 +if test "x${USE_BUNDLED_APR}" != "x" ; then
@@ -37,8 +37,8 @@ Index: configure
  if test "$apr_found" = "reconfig"; then
  
    # save our work to this point; this allows the sub-package to use it
-@@ -4201,6 +4206,11 @@
-   as_fn_error "APR-util not found.  Please read the documentation." "$LINENO" 5
+@@ -3963,6 +3968,11 @@
+    { (exit 1); exit 1; }; }
  fi
  
 +if test "x${USE_BUNDLED_APR}" != "x" ; then
@@ -50,34 +50,19 @@ Index: configure
  case ${apr_found}.${apu_found} in
  reconfig.yes)
 Index: docs/conf/mime.types
---- docs/conf/mime.types.orig	2009-08-28 16:37:37 +0200
-+++ docs/conf/mime.types	2009-10-04 19:02:09 +0200
-@@ -98,6 +98,7 @@
+--- docs/conf/mime.types.orig	2010-01-06 00:40:54.000000000 +0100
++++ docs/conf/mime.types	2010-03-06 09:25:36.000000000 +0100
+@@ -103,6 +103,7 @@
  application/mbox				mbox
- application/media_control+xml
+ # application/media_control+xml
  application/mediaservercontrol+xml		mscml
 +application/metalink+xml			metalink
- application/mikey
- application/moss-keys
- application/moss-signature
-@@ -547,6 +548,14 @@
- application/vnd.oasis.opendocument.text-template	ott
- application/vnd.oasis.opendocument.text-web		oth
- application/vnd.obn
-+application/vnd.openxmlformats-officedocument.presentationml.presentation	pptx
-+application/vnd.openxmlformats-officedocument.presentationml.slide		sldx
-+application/vnd.openxmlformats-officedocument.presentationml.slideshow		ppsx
-+application/vnd.openxmlformats-officedocument.presentationml.template		potx
-+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet		xlsx
-+application/vnd.openxmlformats-officedocument.spreadsheetml.template		xltx
-+application/vnd.openxmlformats-officedocument.wordprocessingml.document		docx
-+application/vnd.openxmlformats-officedocument.wordprocessingml.template		dotx
- application/vnd.olpc-sugar			xo
- application/vnd.oma-scws-config
- application/vnd.oma-scws-http-request
+ # application/mikey
+ # application/moss-keys
+ # application/moss-signature
 Index: docs/docroot/index.html
---- docs/docroot/index.html.orig	2004-11-20 21:16:24 +0100
-+++ docs/docroot/index.html	2009-10-04 19:02:09 +0200
+--- docs/docroot/index.html.orig	2004-11-20 21:16:24.000000000 +0100
++++ docs/docroot/index.html	2010-03-06 09:23:16.000000000 +0100
 @@ -1 +1,7 @@
 -<html><body><h1>It works!</h1></body></html>
 \ No newline at end of file
@@ -89,8 +74,8 @@ Index: docs/docroot/index.html
 +  </body>
 +</html>
 Index: modules/generators/mod_autoindex.c
---- modules/generators/mod_autoindex.c.orig	2009-08-28 16:37:37 +0200
-+++ modules/generators/mod_autoindex.c	2009-10-04 19:03:01 +0200
+--- modules/generators/mod_autoindex.c.orig	2009-08-28 16:37:37.000000000 +0200
++++ modules/generators/mod_autoindex.c	2010-03-06 09:23:16.000000000 +0100
 @@ -1573,17 +1573,17 @@
  
              ++cols;
@@ -139,8 +124,8 @@ Index: modules/generators/mod_autoindex.c
              ap_rputs("</td></tr>\n", r);
          }
 Index: server/Makefile.in
---- server/Makefile.in.orig	2006-03-09 22:29:55 +0100
-+++ server/Makefile.in	2009-10-04 19:02:09 +0200
+--- server/Makefile.in.orig	2006-03-09 22:29:55.000000000 +0100
++++ server/Makefile.in	2010-03-06 09:23:16.000000000 +0100
 @@ -56,7 +56,8 @@
  	tmp=export_files_unsorted.txt; \
  	rm -f $$tmp && touch $$tmp; \
@@ -152,8 +137,8 @@ Index: server/Makefile.in
  	for dir in $(EXPORT_DIRS_APR); do \
  	    (ls $$dir/ap[ru].h $$dir/ap[ru]_*.h >> $$tmp 2>/dev/null); \
 Index: support/Makefile.in
---- support/Makefile.in.orig	2005-07-07 01:15:34 +0200
-+++ support/Makefile.in	2009-10-04 19:02:09 +0200
+--- support/Makefile.in.orig	2005-07-07 01:15:34.000000000 +0200
++++ support/Makefile.in	2010-03-06 09:23:16.000000000 +0100
 @@ -22,12 +22,6 @@
  	        chmod 755 $(DESTDIR)$(sbindir)/$$i; \
  	    fi ; \
@@ -168,8 +153,8 @@ Index: support/Makefile.in
  htpasswd_OBJECTS = htpasswd.lo
  htpasswd: $(htpasswd_OBJECTS)
 Index: support/apachectl.in
---- support/apachectl.in.orig	2006-07-12 05:38:44 +0200
-+++ support/apachectl.in	2009-10-04 19:02:09 +0200
+--- support/apachectl.in.orig	2006-07-12 05:38:44.000000000 +0200
++++ support/apachectl.in	2010-03-06 09:23:16.000000000 +0100
 @@ -43,11 +43,6 @@
  # the path to your httpd binary, including options if necessary
  HTTPD='@exp_sbindir@/@progname@'
@@ -183,8 +168,8 @@ Index: support/apachectl.in
  # url given on the command line.  Designed for lynx, however other
  # programs may work.  
 Index: support/apxs.in
---- support/apxs.in.orig	2006-07-12 05:38:44 +0200
-+++ support/apxs.in	2009-10-04 19:02:09 +0200
+--- support/apxs.in.orig	2006-07-12 05:38:44.000000000 +0200
++++ support/apxs.in	2010-03-06 09:23:16.000000000 +0100
 @@ -190,9 +190,6 @@
  my $httpd = get_vars("sbindir") . "/" . get_vars("progname");
  $httpd = eval qq("$httpd");
