@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg 20091216
-%define       V_dist 2009.12.16
+%define       V_opkg 20100214
+%define       V_dist 2010.02.14
 
 #   package information
 Name:         autoconf-archive
 Summary:      Autoconf Macro Archive
-URL:          http://www.nongnu.org/autoconf-archive/
+URL:          http://www.gnu.org/software/autoconf-archive/
 Vendor:       Peter Simons et al.
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20091220
+Release:      20100306
 
 #   list of sources
 Source0:      http://download.savannah.nongnu.org/releases/autoconf-archive/autoconf-archive-%{V_dist}.tar.bz2
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, autoconf
 %track
     prog autoconf-archive = {
         version   = %{V_dist}
-        url       = http://www.nongnu.org/autoconf-archive/
+        url       = http://nongnu.askapache.com/autoconf-archive/
         regex     = autoconf-archive-(__VER__)\.tar\.bz2
     }
 
