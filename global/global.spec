@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Development
 License:      GPL
-Version:      5.7.7
-Release:      20091220
+Version:      5.8.1
+Release:      20100306
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/global/global-%{version}.tar.gz
