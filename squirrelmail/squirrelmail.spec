@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_squirrelmail        1.4.19
+%define       V_squirrelmail        1.4.20
 %define       V_locale              1.4.18-20090526
 %define       V_plugin_compat       2.0.14-1.0
 %define       V_plugin_logger       1.4.0-1.0.6
@@ -50,7 +50,7 @@ Class:        EVAL
 Group:        Mail
 License:      GPL
 Version:      %{V_squirrelmail}
-Release:      20100110
+Release:      20100307
 
 #   package options
 %option       with_plugins  no
