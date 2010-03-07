@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      BSD
-Version:      1.6.2
-Release:      20100226
+Version:      1.6.3
+Release:      20100307
 
 #   list of sources
 Source0:      http://www.pell.portland.or.us/~orc/Code/discount/discount-%{version}.tar.gz
