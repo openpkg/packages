@@ -1,6 +1,6 @@
 Index: session.c
---- session.c.orig	2009-08-20 08:20:50 +0200
-+++ session.c	2009-10-02 13:12:14 +0200
+--- session.c.orig	2010-03-07 13:05:17.000000000 +0100
++++ session.c	2010-03-08 20:59:33.000000000 +0100
 @@ -101,6 +101,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -781,6 +785,20 @@
+@@ -784,6 +788,20 @@
  do_exec(Session *s, const char *command)
  {
  	int ret;
@@ -33,7 +33,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -817,6 +835,8 @@
+@@ -822,6 +840,8 @@
  		ret = do_exec_no_pty(s, command);
  
  	original_command = NULL;

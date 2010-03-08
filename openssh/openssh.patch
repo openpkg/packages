@@ -1,9 +1,9 @@
 Index: Makefile.in
---- Makefile.in.orig	2009-08-28 02:47:38 +0200
-+++ Makefile.in	2009-10-02 13:09:48 +0200
-@@ -234,7 +234,7 @@
+--- Makefile.in.orig	2010-02-24 08:18:51.000000000 +0100
++++ Makefile.in	2010-03-08 20:55:13.000000000 +0100
+@@ -238,7 +238,7 @@
+ 	$(AUTORECONF)
  	-rm -rf autom4te.cache
- 	(cd scard && $(MAKE) -f Makefile.in distprep)
  
 -install: $(CONFIGFILES) ssh_prng_cmds.out $(MANPAGES) $(TARGETS) install-files install-sysconf host-key check-config
 +install: $(CONFIGFILES) ssh_prng_cmds.out $(MANPAGES) $(TARGETS) install-files install-sysconf host-key
@@ -11,8 +11,8 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) ssh_prng_cmds.out $(MANPAGES) $(TARGETS) install-files
  
 Index: auth-pam.h
---- auth-pam.h.orig	2004-09-11 14:17:26 +0200
-+++ auth-pam.h	2009-10-02 13:09:48 +0200
+--- auth-pam.h.orig	2004-09-11 14:17:26.000000000 +0200
++++ auth-pam.h	2010-03-08 20:55:13.000000000 +0100
 @@ -28,7 +28,7 @@
  #ifdef USE_PAM
  
@@ -23,10 +23,10 @@ Index: auth-pam.h
  
  void start_pam(Authctxt *);
 Index: version.h
---- version.h.orig	2009-07-05 23:13:04 +0200
-+++ version.h	2009-10-02 13:09:48 +0200
+--- version.h.orig	2010-03-07 23:03:34.000000000 +0100
++++ version.h	2010-03-08 20:55:13.000000000 +0100
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_5.3"
+ #define SSH_VERSION	"OpenSSH_5.4"
  
  #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE

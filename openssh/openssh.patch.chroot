@@ -1,6 +1,6 @@
 Index: scp.c
---- scp.c.orig	2008-11-03 09:23:45 +0100
-+++ scp.c	2009-10-02 13:10:45 +0200
+--- scp.c.orig	2010-01-08 08:53:43.000000000 +0100
++++ scp.c	2010-03-08 20:57:26.000000000 +0100
 @@ -140,6 +140,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -13,7 +13,7 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -323,7 +328,11 @@
+@@ -326,7 +331,11 @@
  	addargs(&args, "-oClearAllForwardings yes");
  
  	fflag = tflag = 0;
@@ -25,7 +25,7 @@ Index: scp.c
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -384,6 +393,11 @@
+@@ -389,6 +398,11 @@
  			setmode(0, O_BINARY);
  #endif
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -399,6 +413,19 @@
+@@ -404,6 +418,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,9 +58,9 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2009-08-20 08:20:50 +0200
-+++ session.c	2009-10-02 13:10:45 +0200
-@@ -1532,6 +1532,25 @@
+--- session.c.orig	2010-03-07 13:05:17.000000000 +0100
++++ session.c	2010-03-08 20:57:26.000000000 +0100
+@@ -1561,6 +1561,25 @@
  			free(tmp);
  			free(chroot_path);
  		}
@@ -84,12 +84,12 @@ Index: session.c
 +		}
 +# endif /* USE_CHROOT */
  
- #ifdef HAVE_SETPCRED
- 		if (setpcred(pw->pw_name, (char **)NULL) == -1)
+ #ifdef HAVE_LOGIN_CAP
+ 		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2009-08-28 02:43:13 +0200
-+++ sftp-server.c	2009-10-02 13:10:45 +0200
-@@ -1387,6 +1387,38 @@
+--- sftp-server.c.orig	2010-01-13 12:44:06.000000000 +0100
++++ sftp-server.c	2010-03-08 20:58:11.000000000 +0100
+@@ -1442,6 +1442,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
  
@@ -125,6 +125,6 @@ Index: sftp-server.c
 +}
 +#endif /* USE_CHROOT */
 +
- 	in = dup(STDIN_FILENO);
- 	out = dup(STDOUT_FILENO);
+ 	in = STDIN_FILENO;
+ 	out = STDOUT_FILENO;
  
