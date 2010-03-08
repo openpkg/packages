@@ -51,7 +51,7 @@
 %define       V_module_condition           6.x-2.5
 %define       V_module_contemplate         6.x-1.1
 %define       V_module_countdowntimer      6.x-2.21
-%define       V_module_css_injector        6.x-1.3
+%define       V_module_css_injector        6.x-1.4
 %define       V_module_custom_breadcrumbs  6.x-1.5
 %define       V_module_daily               6.x-1.1
 %define       V_module_date                6.x-2.4
@@ -157,7 +157,7 @@
 %define       V_module_supernav            6.x-1.0
 %define       V_module_switchtheme         6.x-1.1
 %define       V_module_table_altrow        6.x-1.1
-%define       V_module_tableofcontents     6.x-3.3
+%define       V_module_tableofcontents     6.x-3.4
 %define       V_module_tabs                6.x-1.3
 %define       V_module_tagadelic           6.x-1.2
 %define       V_module_tagtool             6.x-1.0
@@ -216,7 +216,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_drupal}
-Release:      20100305
+Release:      20100308
 
 #   list of sources
 Source0:      http://ftp.drupal.org/files/projects/acl-%{V_module_acl}.tar.gz
