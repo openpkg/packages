@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.0.14
-Release:      20100117
+Version:      2.0.15
+Release:      20100309
 
 #   package options
 %option       with_curl  yes
@@ -45,8 +45,8 @@ Patch0:       gnupg.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make
 PreReq:       OpenPKG, openpkg >= 20100101, pinentry
-BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 1.0.2, gpg-error >= 1.4
-PreReq:       gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 1.0.2, gpg-error >= 1.4
+BuildPreReq:  gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.4
+PreReq:       gcrypt >= 1.2.3, libksba >= 1.0.2, libassuan >= 2.0.0, gpg-error >= 1.4
 BuildPreReq:  zlib, bzip2, readline, pth, libiconv
 PreReq:       zlib, bzip2, readline, pth, libiconv
 %if "%{with_curl}" == "yes"
@@ -80,12 +80,6 @@ PreReq:       openldap, openssl
     %{l_shtool} subst \
         -e 's;PRINTABLE_OS_NAME;"%{l_openpkg_release}";g' \
         g10/armor.c
-    %{l_shtool} subst \
-        -e 's;libassuan-config;libassuan1-config;g' \
-        configure
-    %{l_shtool} subst \
-        -e 's;<assuan\.h>;<assuan1.h>;g' \
-        */*.[ch]
 
 %build
     #   configure program
