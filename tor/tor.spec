@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist  0.2.2.9-alpha
-%define       V_opkg  0.2.2.9
+%define       V_dist  0.2.2.10-alpha
+%define       V_opkg  0.2.2.10
 
 #   package information
 Name:         tor
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Network
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20100223
+Release:      20100309
 
 #   list of sources
 Source0:      http://www.torproject.org/dist/tor-%{V_dist}.tar.gz
@@ -87,7 +87,8 @@ PreReq:       openssl, libevent, zlib
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-ssl-dir=%{l_prefix} \
-        --with-libevent-dir=%{l_prefix}
+        --with-libevent-dir=%{l_prefix} \
+        --disable-asciidoc
     %{l_make} %{l_mflags -O}
 
 %install
