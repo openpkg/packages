@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_here  20100301
-%define       V_init  2010-03-01
-%define       V_base  2010-03-01
+%define       V_here  20100309
+%define       V_init  2010-03-09
+%define       V_base  2010-03-09
 
 #   package information
 Name:         nmake
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Building
 License:      CPL
 Version:      %{V_here}
-Release:      20100303
+Release:      20100310
 
 #   list of sources
 Source0:      http://I%20accept%20www.opensource.org%2flicenses%2fcpl:.@www.research.att.com/~gsf/download/tgz/ast-base.%{V_base}.tgz
