@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      GPL
-Version:      1.17
-Release:      20080623
+Version:      1.19
+Release:      20100310
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/tardy/tardy-%{version}.tar.gz
-Patch0:       tardy.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, gcc::with_cxx = yes, groff
@@ -62,28 +61,31 @@ PreReq:       zlib
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;^$(CXX);	$(CXX);' \
         -e 's;^  *;	;' \
         Makefile.in
 
 %build
-    CC="%{l_cc} %{l_cppflags} %{l_ldflags}" \
-    CXX="%{l_cxx} %{l_cppflags} %{l_ldflags}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CC="%{l_cc} %{l_cppflags} -I`pwd` %{l_ldflags}" \
+    CXX="%{l_cxx} %{l_cppflags} -I`pwd` %{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags} -I`pwd`" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/tardy_license.1
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    %{l_shtool} install -c -s -m 755 \
+        bin/tardy $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        man1/tardy.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
