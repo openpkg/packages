@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.8.8
-%define       V_dist  1-8-8
+%define       V_opkg  3.1
+%define       V_dist  3-1
 
 #   package information
 Name:         matrixssl
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        SSL
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100107
+Release:      20100310
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/matrixssl/matrixssl-%{V_dist}-open.tgz
-Patch0:       matrixssl.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -59,13 +58,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q -n matrixssl-%{V_dist}-open
-    %patch -p0
 
 %build
-    cd src
     %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        libmatrixsslstatic.a
+        CC="%{l_cc}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -73,9 +69,9 @@ PreReq:       OpenPKG, openpkg >= 20100101
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/share/matrixssl
     %{l_shtool} install -c -m 644 \
-        src/libmatrixsslstatic.a $RPM_BUILD_ROOT%{l_prefix}/lib/libmatrixssl.a
+        libmatrixssl.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        *.h $RPM_BUILD_ROOT%{l_prefix}/include/
+        matrixssl/*.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
         doc/*.pdf $RPM_BUILD_ROOT%{l_prefix}/share/matrixssl/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
