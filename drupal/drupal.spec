@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      6.16
-Release:      20100304
+Release:      20100311
 
 #   package options
 %option       with_mysql   yes
