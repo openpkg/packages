@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      BSD
-Version:      1.1
-Release:      20091105
+Version:      1.2
+Release:      20100311
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/tmux/tmux-%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       tmux.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  libevent
+PreReq:       libevent
 
 %description
     TMUX is a "terminal multiplexer", it enables a number of terminals
