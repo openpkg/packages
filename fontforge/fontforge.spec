@@ -1,0 +1,106 @@
+##
+##  fontforge.spec -- OpenPKG RPM Package Specification
+##  Copyright (c) 2000-2010 OpenPKG Foundation e.V. <http://openpkg.net/>
+##
+##  Permission to use, copy, modify, and distribute this software for
+##  any purpose with or without fee is hereby granted, provided that
+##  the above copyright notice and this permission notice appear in all
+##  copies.
+##
+##  THIS SOFTWARE IS PROVIDED ``AS IS'' AND ANY EXPRESSED OR IMPLIED
+##  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+##  MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+##  IN NO EVENT SHALL THE AUTHORS AND COPYRIGHT HOLDERS AND THEIR
+##  CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+##  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+##  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF
+##  USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+##  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+##  OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT
+##  OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+##  SUCH DAMAGE.
+##
+
+#   package version
+%define       V_fontforge 20090923
+%define       V_freetype  2.3.12
+
+#   package information
+Name:         fontforge
+Summary:      Font Editor
+URL:          http://fontforge.sourceforge.net/
+Vendor:       Francois Pinard
+Packager:     OpenPKG Foundation e.V.
+Distribution: OpenPKG Community
+Class:        EVAL
+Group:        Graphics
+License:      GPL
+Version:      20090923
+Release:      20100312
+
+#   list of sources
+Source0:      http://switch.dl.sourceforge.net/fontforge/fontforge_full-%{V_fontforge}.tar.bz2
+Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
+
+#   build information
+BuildPreReq:  OpenPKG, openpkg >= 20100101, config
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  jpeg, tiff, giflib, libiconv, freetype
+PreReq:       jpeg, tiff, giflib, libiconv, freetype
+
+%description
+    An outline font editor that lets you create your own postscript,
+    truetype, opentype, cid-keyed, multi-master, cff, svg and bitmap
+    (bdf, FON, NFNT) fonts, or edit existing ones. Also lets you convert
+    one format to another. FontForge has support for many Macintosh font
+    formats, too.
+
+%track
+    prog fontforge:fontforge = {
+        version   = %{V_fontforge}
+        url       = http://sourceforge.net/projects/fontforge/files/
+        regex     = fontforge_full-(__VER__)\.tar\.bz2
+    }
+    prog fontforge:freetype = {
+        version   = %{V_freetype}
+        url       = http://savannah.nongnu.org/download/freetype/
+        regex     = freetype-(\d+\.\d+(\.\d+)?)\.tar\.gz
+    }
+
+%prep
+    %setup -q
+    %setup -q -T -D -a 1
+
+%build
+    ( echo "ac_cv_lib_png_png_create_read_struct=no"
+      echo "ac_cv_lib_png12_png_create_read_struct=no"
+    ) >config.cache
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags tiff .}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --cache-file=./config.cache \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --with-freetype-src=`pwd`/freetype-%{V_freetype} \
+        --with-static-imagelibs \
+        --enable-type3 \
+        --with-cairo \
+        --with-pango \
+        --without-x \
+        --without-python \
+        --disable-pyextension \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
+
+%install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share >/dev/null 2>&1 || true
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+
+%files -f files
+
+%clean
+
