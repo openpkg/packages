@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      1.0.0
-Release:      20080204
+Version:      1.0.1rc1
+Release:      20100312
 
 #   list of sources
 Source0:      http://download.berlios.de/rsstool/rsstool-%{version}-src.tar.gz
+Patch0:       rsstool.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
@@ -57,6 +58,7 @@ PreReq:       libxml
 
 %prep
     %setup -q -n rsstool-%{version}-src
+    %patch -p0
 
 %build
     cd src

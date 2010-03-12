@@ -1,0 +1,11 @@
+Index: src/misc/misc.h
+--- src/misc/misc.h.orig	2010-01-28 07:59:09.000000000 +0100
++++ src/misc/misc.h	2010-03-12 09:58:39.000000000 +0100
+@@ -22,6 +22,7 @@
+ #ifndef MISC_H
+ #define MISC_H
+ 
++#include <time.h>
+ 
+ #ifndef MAX
+ #define MAX(a,b) ((a) > (b) ? (a) : (b))
