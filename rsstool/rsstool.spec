@@ -41,8 +41,8 @@ Patch0:       rsstool.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  libxml
-PreReq:       libxml
+BuildPreReq:  libxml, curl
+PreReq:       libxml, curl
 
 %description
     rsstool is a small tool for reading, parsing, merging and writing
