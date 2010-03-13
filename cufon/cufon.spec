@@ -70,9 +70,11 @@ PreReq:       fontforge
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cufon \
-        $RPM_BUILD_ROOT%{l_prefix}/share/cufon
+        $RPM_BUILD_ROOT%{l_prefix}/share/cufon/fonts
     %{l_shtool} install -c -m 644 \
         js/cufon.js $RPM_BUILD_ROOT%{l_prefix}/share/cufon/
+    %{l_shtool} install -c -m 644 \
+        fonts/Vegur.font.js $RPM_BUILD_ROOT%{l_prefix}/share/cufon/fonts/Vegur.cufon.js
     %{l_shtool} install -c -m 644 \
         generate/lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/cufon/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
