@@ -134,3 +134,8 @@
     Publisher: GUST e-foundry
     Author:    URW++ Design and Development GmbH & GUST e-foundry
 
+  o Font:      Komika
+    Homepage:  http://www.dafont.com/komika-hands.font
+    Publisher: Apostrophic Labs
+    Author:    Apostrophic Labs
+
