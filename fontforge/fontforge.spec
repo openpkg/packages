@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      20090923
-Release:      20100312
+Release:      20100313
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/fontforge/fontforge_full-%{V_fontforge}.tar.bz2
 Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
+Patch0:       fontforge.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, config
@@ -70,13 +71,21 @@ PreReq:       jpeg, tiff, giflib, libiconv, freetype
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
 
 %build
+    %{l_shtool} subst \
+        -e 's;/usr/local;%{l_prefix};g' \
+        -e 's;/usr/pkg;%{l_prefix};g' \
+        -e 's;/usr/X11R6;%{l_prefix};g' \
+        configure
     ( echo "ac_cv_lib_png_png_create_read_struct=no"
       echo "ac_cv_lib_png12_png_create_read_struct=no"
+      echo "ac_cv_lib_pthread_pthread_create=no"
+      echo "ac_cv_header_pthread_h=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags}" \
     CPPFLAGS="%{l_cppflags tiff .}" \
     LDFLAGS="%{l_ldflags}" \
     ./configure \
@@ -86,8 +95,9 @@ PreReq:       jpeg, tiff, giflib, libiconv, freetype
         --with-freetype-src=`pwd`/freetype-%{V_freetype} \
         --with-static-imagelibs \
         --enable-type3 \
-        --with-cairo \
-        --with-pango \
+        --enable-double \
+        --without-cairo \
+        --without-pango \
         --without-x \
         --without-python \
         --disable-pyextension \

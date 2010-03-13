@@ -1,0 +1,35 @@
+Index: gutils/gioftp.c
+--- gutils/gioftp.c.orig	2009-02-22 18:26:06.000000000 +0100
++++ gutils/gioftp.c	2010-03-13 11:53:00.000000000 +0100
+@@ -602,7 +602,9 @@
+     } else {
+ 	ftp = gcalloc(1,sizeof(struct ftpconnectiondata));
+ 	gc->connectiondata = (struct gio_connectiondata *) ftp;
++#ifdef HAVE_PTHREAD_H
+ 	pthread_mutex_lock(&stdfuncs->hostacccess_mutex);
++#endif
+ 	for ( had=(struct ftphostaccessdata *) (addr->had); had!=NULL &&
+ 		(had->port!=port || had->protocol_index!=ftp_protocol_index);
+ 		had=had->next );
+@@ -612,7 +614,9 @@
+ 	    had->protocol_index = ftp_protocol_index;
+ 	    had->tzoff = -9999;
+ 	}
++#ifdef HAVE_PTHREAD_H
+ 	pthread_mutex_unlock(&stdfuncs->hostacccess_mutex);
++#endif
+ 	ftp->ctl = ctl = socket(PF_INET,SOCK_STREAM,IPPROTO_TCP);
+ 	setnopipe(ctl);
+ 	locaddr = addr->addr;
+Index: configure
+--- configure.orig	2009-09-23 19:55:22.000000000 -0400
++++ configure	2009-09-28 18:28:15.000000000 -0400
+@@ -22843,7 +22843,7 @@
+   LDFLAGS="$LDFLAGS $gww_archlist"
+ fi
+ 
+-CFLAGS_NOOPT=`echo $CFLAGS | sed -e s/-O2// | sed -e s/-O//`
++CFLAGS_NOOPT=`echo $CFLAGS | sed -e s/-O[0-9]*//g`
+ 
+ cp $ac_confdir/Makefile.dynamic.in $ac_confdir/Makefile.in
+ cp $ac_confdir/Unicode/Makefile.dynamic.in $ac_confdir/Unicode/Makefile.in
