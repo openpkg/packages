@@ -370,6 +370,7 @@ PreReq:       memcached
         --libdir=%{l_prefix}/lib/php \
         --disable-all \
         --enable-pdo \
+        --enable-filter \
         --with-pcre-regex=%{l_prefix} \
 %if "%{with_suhosin}" == "yes"
         --enable-suhosin \
