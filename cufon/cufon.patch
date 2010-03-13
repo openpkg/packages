@@ -33,3 +33,19 @@ Index: generate/convert.php
  
  		$options = array(
  			'family' => '',
+Index: js/cufon.js
+--- js/cufon.js.orig	2010-03-13 09:31:38.000000000 +0100
++++ js/cufon.js	2010-03-13 14:19:15.000000000 +0100
+@@ -754,6 +754,12 @@
+ 		return api.set('fontFamily', '"' + family + '"');
+ 	};
+ 
++	api.lookupFont = function(family, style, weight) {
++        if (fonts[family])
++			return fonts[family].get(style, weight);
++		return null;
++	}
++
+ 	api.replace = function(elements, options, ignoreHistory) {
+ 		options = merge(defaultOptions, options);
+ 		if (!options.engine) return api; // there's no browser support so we'll just stop here
