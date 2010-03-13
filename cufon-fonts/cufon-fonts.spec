@@ -88,6 +88,19 @@ PreReq:       OpenPKG, openpkg >= 20100101
         Lido/LidoSTFBoldItalic.otf:LidoSTF-BoldItalic.cufon.js \
         Lido/LidoSTFCond.otf:LidoSTFCond-Regular.cufon.js \
         Lido/LidoSTFCondBold.otf:LidoSTFCond-Bold.cufon.js \
+        Komika/KOMTITP_.ttf:KomikaTitle-Bold.cufon.js \
+        Komika/KOMTITBR.ttf:KomikaTitle-BoldReverse.cufon.js \
+        Komika/KOMTXT__.ttf:KomikaText-Regular.cufon.js \
+        Komika/KOMTXTB_.ttf:KomikaText-Bold.cufon.js \
+        Komika/KOMTXTI_.ttf:KomikaText-Italic.cufon.js \
+        Komika/KOMTXTBI.ttf:KomikaText-BoldItalic.cufon.js \
+        Komika/KOMIKAH_.ttf:KomikaHands-Regular.cufon.js \
+        Komika/KOMIKAHB.ttf:KomikaHands-Bold.cufon.js \
+        Komika/KOMIKHI_.ttf:KomikaHands-Italic.cufon.js \
+        Komika/KOMIKHBI.ttf:KomikaHands-BoldItalic.cufon.js \
+        Komika/KMKDSP__.ttf:KomikaDisplay-Regular.cufon.js \
+        Komika/KMKDSPB_.ttf:KomikaDisplay-Bold.cufon.js \
+        Komika/KMKDSPT_.ttf:KomikaDisplay-Condensed.cufon.js \
     ; do
         ttf=`echo "$spec" | sed -e 's;:.*$;;'`
         js=`echo "$spec" | sed -e 's;^.*:;;'`
