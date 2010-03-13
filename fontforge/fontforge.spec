@@ -93,13 +93,17 @@ PreReq:       jpeg, tiff, giflib, libiconv, freetype
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-freetype-src=`pwd`/freetype-%{V_freetype} \
+        --without-freetype-bytecode \
         --with-static-imagelibs \
+        --enable-devicetables \
+        --enable-gb12345 \
         --enable-type3 \
         --enable-double \
         --without-cairo \
         --without-pango \
         --without-x \
         --without-python \
+        --without-iconv \
         --disable-pyextension \
         --disable-shared
     %{l_make} %{l_mflags -O}
