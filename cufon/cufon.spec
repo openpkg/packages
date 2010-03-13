@@ -40,12 +40,18 @@ Patch0:       cufon.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
-PreReq:       OpenPKG, openpkg >= 20100101, php, fontforge
+PreReq:       OpenPKG, openpkg >= 20100101
+PreReq:       php
+PreReq:       php::with_xml = yes
+PreReq:       php::with_simplexml = yes
+PreReq:       php::with_mbstring = yes
+PreReq:       php::with_json = yes
+PreReq:       fontforge
 
 %description
     Cufon allows rendering TTF and OTF fonts on webpages. It consists of
-    two parts: a font generator which covnerts fonts to a proprietary
-    format a rendering engine written in JavaScript.
+    two parts: a font generator which converts fonts to a proprietary
+    JSON-encoded format, and a rendering engine written in JavaScript.
 
 %track
     prog cufon = {
