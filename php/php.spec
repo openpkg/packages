@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      PHP
 Version:      %{V_php}
-Release:      20100305
+Release:      20100313
 
 #   package options
 %option       with_suhosin              no
