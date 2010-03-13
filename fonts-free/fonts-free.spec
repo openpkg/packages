@@ -454,7 +454,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     #   install font: Komika
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Komika
-    cp KOM*.ttf \
+    cp K*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Komika/
 
     #   hook into fontconfig(1)
