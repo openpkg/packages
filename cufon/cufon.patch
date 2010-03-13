@@ -1,0 +1,35 @@
+Index: generate/convert.php
+--- generate/convert.php.orig	2010-03-13 09:31:38.000000000 +0100
++++ generate/convert.php	2010-03-13 09:41:24.000000000 +0100
+@@ -1,3 +1,4 @@
++#!@l_prefix@/bin/php
+ <?php
+ 
+ function usage()
+@@ -56,14 +57,14 @@
+ 
+ Sample usage:
+ 
+-php convert.php Amaze/*.ttf -u "U+??" > Amaze.font.js
++cufon Amaze/*.ttf -u "U+??" > Amaze.font.js
+ 
+ EOT;
+ }
+ 
+-set_include_path(get_include_path() . PATH_SEPARATOR . dirname(__FILE__));
++set_include_path("@l_prefix@/lib/cufon");
+ 
+-require 'lib/Cufon.php';
++require 'Cufon.php';
+ 
+ $filters = array(
+ 	'family' => array(
+@@ -151,7 +152,7 @@
+ {
+ 	case 'cli':
+ 
+-		$fontforge = trim(`which fontforge`);
++		$fontforge = "@l_prefix@/bin/fontforge";
+ 
+ 		$options = array(
+ 			'family' => '',
