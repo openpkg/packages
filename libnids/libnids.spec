@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Network
 License:      GPL
-Version:      1.23
-Release:      20080224
+Version:      1.24
+Release:      20100314
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/sourceforge/libnids/libnids-%{version}.tar.gz
+Patch0:       libnids.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc, config, pkgconfig
@@ -58,6 +59,7 @@ PreReq:       glib2, libnet, libpcap
 
 %prep
     %setup -q
+    %patch -p0
     %{l_prefix}/bin/config install .
 
 %build
