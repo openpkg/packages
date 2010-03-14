@@ -1,6 +1,6 @@
 Index: auth1.c
 --- auth1.c.orig	2009-03-08 01:40:28.000000000 +0100
-+++ auth1.c	2010-03-08 20:55:56.000000000 +0100
++++ auth1.c	2010-03-13 21:56:43.000000000 +0100
 @@ -40,6 +40,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -50,7 +50,7 @@ Index: auth1.c
  
 Index: auth2.c
 --- auth2.c.orig	2009-06-22 08:11:07.000000000 +0200
-+++ auth2.c	2010-03-08 20:55:56.000000000 +0100
++++ auth2.c	2010-03-13 21:56:43.000000000 +0100
 @@ -49,6 +49,9 @@
  #include "dispatch.h"
  #include "pathnames.h"
@@ -100,7 +100,7 @@ Index: auth2.c
  		authctxt->pw = PRIVSEP(getpwnamallow(user));
 Index: servconf.c
 --- servconf.c.orig	2010-03-04 11:53:35.000000000 +0100
-+++ servconf.c	2010-03-08 20:56:36.000000000 +0100
++++ servconf.c	2010-03-13 21:57:05.000000000 +0100
 @@ -131,6 +131,9 @@
  	options->zero_knowledge_password_authentication = -1;
  	options->revoked_keys_file = NULL;
@@ -111,16 +111,16 @@ Index: servconf.c
  }
  
  void
-@@ -312,6 +315,9 @@
+@@ -311,6 +314,9 @@
+ 	sUsePrivilegeSeparation, sAllowAgentForwarding,
  	sZeroKnowledgePasswordAuthentication, sHostCertificate,
  	sRevokedKeys, sTrustedUserCAKeys,
- 	sDeprecated, sUnsupported
 +#ifdef USE_ALIAS
 +	sAlias,
 +#endif
+ 	sDeprecated, sUnsupported
  } ServerOpCodes;
  
- #define SSHCFG_GLOBAL	0x01	/* allowed in main section of sshd_config */
 @@ -432,6 +438,9 @@
  	{ "hostcertificate", sHostCertificate, SSHCFG_GLOBAL },
  	{ "revokedkeys", sRevokedKeys, SSHCFG_ALL },
@@ -160,7 +160,7 @@ Index: servconf.c
  		    filename, linenum, arg);
 Index: servconf.h
 --- servconf.h.orig	2010-03-04 11:53:35.000000000 +0100
-+++ servconf.h	2010-03-08 20:57:00.000000000 +0100
++++ servconf.h	2010-03-13 21:56:43.000000000 +0100
 @@ -156,6 +156,14 @@
  	char   *chroot_directory;
  	char   *revoked_keys_file;
@@ -178,7 +178,7 @@ Index: servconf.h
  void	 initialize_server_options(ServerOptions *);
 Index: sshd_config.5
 --- sshd_config.5.orig	2010-03-05 00:41:45.000000000 +0100
-+++ sshd_config.5	2010-03-08 20:55:56.000000000 +0100
++++ sshd_config.5	2010-03-13 21:56:43.000000000 +0100
 @@ -104,6 +104,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
