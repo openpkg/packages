@@ -52,6 +52,7 @@
 %define       V_komikatitle   20041019
 %define       V_komikadisplay 20041019
 %define       V_komikaposter  20041019
+%define       V_graublau      20091207
 
 #   package information
 Name:         fonts-free
@@ -64,7 +65,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100313
+Release:      20100314
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -97,8 +98,9 @@ Source26:     http://download.openpkg.org/components/versioned/fonts-free/Komika
 Source27:     http://download.openpkg.org/components/versioned/fonts-free/KomikaTitle-%{V_komikatitle}.zip
 Source28:     http://download.openpkg.org/components/versioned/fonts-free/KomikaDisplay-%{V_komikadisplay}.zip
 Source29:     http://download.openpkg.org/components/versioned/fonts-free/KomikaPoster-%{V_komikaposter}.zip
-Source30:     fonts-free.txt
-Source31:     fonts-free.conf
+Source30:     http://download.openpkg.org/components/versioned/fonts-free/GraublauSansWeb-%{V_graublau}.zip
+Source31:     fonts-free.txt
+Source32:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
@@ -244,6 +246,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = KomikaHands-(__VER__)\.zip
     }
+    prog fonts-free:graublau = {
+        version   = %{V_graublau}
+        url       = http://download.openpkg.org/components/versioned/fonts-free/
+        regex     = GraublauSansWeb-(__VER__)\.zip
+    }
 
 %prep
     (
@@ -275,6 +282,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE27}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE28}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE29}
+    %{l_prefix}/bin/unzip -q -o -x %{SOURCE30}
 
 %build
 
@@ -456,6 +464,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Komika
     cp K*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Komika/
+
+    #   install font: Graublau
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Graublau
+    cp Graublau*.otf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Graublau/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
