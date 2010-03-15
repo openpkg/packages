@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      0.46
-Release:      20100118
+Version:      0.47
+Release:      20100315
 
 #   package options
 %option       with_rse  yes
@@ -79,6 +79,10 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
 
 %build
     #   configure program
+    %{l_shtool} subst \
+        -e 's;-Wall -W -Wno-unused;;' \
+        -e 's;-ansi -pedantic;;' \
+        configure
     libs=""
     case "%{l_platform -t}" in
         *-linux* ) libs="$libs -ldl" ;;

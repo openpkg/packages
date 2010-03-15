@@ -70,8 +70,8 @@
 
 ===================================================================
 Index: cmd_diff_log.cc
---- cmd_diff_log.cc	fa9767c8d7388519dbccf9896ebf03749acf005a
-+++ cmd_diff_log.cc	2390ea33202fd23561f954c2f57a16d0d0c9aec5
+--- cmd_diff_log.cc	37b1cfffa001ccc5b813fe6f0e84dc6a5dc3996e
++++ cmd_diff_log.cc	4d6a26b3146f903df899a4777f8f556c7e5704e4
 @@ -99,6 +99,27 @@ print_indented_set(ostream & os,
                     set<file_path> const & s,
                     size_t max_cols)
@@ -224,7 +224,7 @@ Index: cmd_diff_log.cc
  }
  
  
-@@ -1049,7 +1112,11 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1048,7 +1111,11 @@ CMD(log, "log", "", CMD_REF(informative)
            else
              {
                out << string(65, '-') << '\n';
@@ -236,7 +236,7 @@ Index: cmd_diff_log.cc
  
                changes_summary csum;
  
-@@ -1064,12 +1131,23 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1063,12 +1130,23 @@ CMD(log, "log", "", CMD_REF(informative)
  
                for (set<revision_id>::const_iterator anc = ancestors.begin();
                     anc != ancestors.end(); ++anc)
@@ -260,7 +260,7 @@ Index: cmd_diff_log.cc
  
                if (!app.opts.no_files && !csum.cs.empty())
                  {
-@@ -1079,16 +1157,26 @@ CMD(log, "log", "", CMD_REF(informative)
+@@ -1078,16 +1156,26 @@ CMD(log, "log", "", CMD_REF(informative)
                  }
  
                log_certs(certs, out, changelog_name, _("ChangeLog: "), true);
@@ -289,9 +289,9 @@ Index: cmd_diff_log.cc
            if (next > 0)
 ===================================================================
 Index: cmd_netsync.cc
---- cmd_netsync.cc	352b0957e54298dfa1de185aaa125f105204c762
-+++ cmd_netsync.cc	e0229d34a274b2a129665141d1e672e4bda692c9
-@@ -505,7 +505,11 @@ CMD(pull, "pull", "", CMD_REF(network),
+--- cmd_netsync.cc	e70435eb00dcd606984f40ca8b4a53996985fc72
++++ cmd_netsync.cc	182df7fa258a5858106a8eb038fe4f84083e813b
+@@ -519,7 +519,11 @@ CMD(pull, "pull", "", CMD_REF(network),
                                   args, info, false);
  
    if (!keys.have_signing_key())
@@ -303,7 +303,7 @@ Index: cmd_netsync.cc
  
    run_netsync_protocol(app, app.opts, app.lua, project, keys,
                         client_voice, sink_role, info);
-@@ -684,9 +688,16 @@ CMD(clone, "clone", "", CMD_REF(network)
+@@ -698,9 +702,16 @@ CMD(clone, "clone", "", CMD_REF(network)
  
    // paths.cc's idea of the current workspace root is wrong at this point
    if (internal_db)
@@ -320,7 +320,7 @@ Index: cmd_netsync.cc
  
    // this is actually stupid, but app.opts.branch must be set here
    // otherwise it will not be written into _MTN/options, in case
-@@ -711,7 +722,11 @@ CMD(clone, "clone", "", CMD_REF(network)
+@@ -725,7 +736,11 @@ CMD(clone, "clone", "", CMD_REF(network)
                                 info, true, true, false);
  
    if (!keys.have_signing_key())
@@ -334,8 +334,8 @@ Index: cmd_netsync.cc
    change_current_working_dir(start_dir);
 ===================================================================
 Index: cmd_ws_commit.cc
---- cmd_ws_commit.cc	76029d05da2d497248cbf30c84814b7ac96e685b
-+++ cmd_ws_commit.cc	067a63c21fc1f04be3f676ff8b53c57000d929b2
+--- cmd_ws_commit.cc	8f12395a73d4c2fbd19e4eac883b719e581d0ae7
++++ cmd_ws_commit.cc	490bc6a101d7de1b85203d5c3a135fafbbff59a4
 @@ -94,7 +94,14 @@ revision_summary(revision_t const & rev,
  
        for (set<file_path>::const_iterator i = cs.dirs_added.begin();
@@ -439,8 +439,8 @@ Index: file_io.cc
  void
 ===================================================================
 Index: lua_hooks.cc
---- lua_hooks.cc	91186ecf4c978d1c000103fafbc841bec2c20f85
-+++ lua_hooks.cc	2d49a0a7335002a42240e226116a630cbdf6bce7
+--- lua_hooks.cc	d4f06492ebfd19893156cf0021b7afef29009332
++++ lua_hooks.cc	1041f875567d43f4afd0c5e68c10f96ebecfd219
 @@ -224,7 +224,11 @@ lua_hooks::load_rcfiles(options & opts)
          {
            load_rcfile(opts.conf_dir / "monotonerc", false);
@@ -485,9 +485,9 @@ Index: luaext_platform.cc
  // fill-column: 76
 ===================================================================
 Index: merge_roster.cc
---- merge_roster.cc	e54910bfbd63ee800962d313e433fc79ad3534c1
-+++ merge_roster.cc	81da5df67cdc3f82ab59cfad104bba6174b7aa28
-@@ -723,6 +723,20 @@ roster_merge(roster_t const & left_paren
+--- merge_roster.cc	9c8e34b5521bde6f9a38f2996ce0edf51273e98d
++++ merge_roster.cc	e653e463f7351026b9c90f32962e44f6f316a77c
+@@ -724,6 +724,20 @@ roster_merge(roster_t const & left_paren
            result.roster.detach_node(n->self);
            result.invalid_name_conflicts.push_back(conflict);
          }
@@ -612,9 +612,9 @@ Index: migrate_work.cc
      {
 ===================================================================
 Index: options_list.hh
---- options_list.hh	85e9dc9fe8a836c20eed806b14253ca0a557c199
-+++ options_list.hh	5eed6a378ddc6255c071817213c3d72a97525d0a
-@@ -323,6 +323,24 @@ OPTION(diff_options, with_header, false,
+--- options_list.hh	521e90001833b8023276b7cedd0ed4b3253c1fd4
++++ options_list.hh	e58b1dbae2c4089d3fbfed73f5a9981b9fd02b1e
+@@ -331,6 +331,24 @@ OPTION(diff_options, with_header, false,
    without_header = false;
  }
  #endif
@@ -714,8 +714,8 @@ Index: paths.hh
  // fill-column: 76
 ===================================================================
 Index: std_hooks.lua
---- std_hooks.lua	6fb838946693648f5dc043c7b20bdc95604b92b3
-+++ std_hooks.lua	0bf58fb5f2eaf70ecd1c5ffb98e34aa3b4213e92
+--- std_hooks.lua	8d713fef5bf9921b78ac24e07f6d837524e35e9a
++++ std_hooks.lua	1c5fe914add9d8608b50cab633592ad5165688f3
 @@ -304,6 +304,15 @@ function edit_comment(basetext, user_log
     if user_log_message == "" or string.sub(user_log_message, -1) ~= "\n" then
        tmp:write("\n")
@@ -732,9 +732,9 @@ Index: std_hooks.lua
     tmp:write(basetext)
     io.close(tmp)
  
-@@ -1399,3 +1408,267 @@ end
-       return push_hook_functions(notifier)
-    end
+@@ -1442,3 +1451,267 @@ end
+ 
+    return false
  end
 +
 +--  #if defined(RSE) /* extra-command */
@@ -1002,8 +1002,8 @@ Index: std_hooks.lua
 +
 ===================================================================
 Index: unit-tests/merge_roster.cc
---- unit-tests/merge_roster.cc	1853c103dd728750136e85ab5e97f72104fc0d7f
-+++ unit-tests/merge_roster.cc	c4e4b238de545a1b99328548aed099306b085deb
+--- unit-tests/merge_roster.cc	fd6d157c77b4f168bdc1ed29940beea69707e1a3
++++ unit-tests/merge_roster.cc	8ff5b6ffeab2c6b0f3a00e89e2f6c05c6de7f2ce
 @@ -945,7 +945,12 @@ struct simple_invalid_name_conflict : pu
        I(!result.is_clean());
        invalid_name_conflict const & c = idx(result.invalid_name_conflicts, 0);
@@ -1035,8 +1035,8 @@ Index: unit-tests/paths.cc
    UNIT_TEST_CHECK(bookkeeping_path(bp.as_internal(),
 ===================================================================
 Index: work.cc
---- work.cc	4624f09640eefc22a17df1a54d3c5b3350a8b83f
-+++ work.cc	017018d86cc5916295ee0709938bd9686e060722
+--- work.cc	4a27d0c0133f6cc04b06944afe080400095676e2
++++ work.cc	b7d8a57ea2935bc09f2e2358fa96685dee44737b
 @@ -60,42 +60,66 @@ get_revision_path(bookkeeping_path & m_p
  static void
  get_revision_path(bookkeeping_path & m_path)
@@ -1182,7 +1182,7 @@ Index: work.cc
  }
  
  static inline bookkeeping_path
-@@ -1968,9 +2022,15 @@ workspace::perform_pivot_root(database &
+@@ -1974,9 +2028,15 @@ workspace::perform_pivot_root(database &
    E(is_dir_t(old_roster.get_node(new_root)), origin::user,
      F("proposed new root directory '%s' is not a directory") % new_root);
    {
