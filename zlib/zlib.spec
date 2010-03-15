@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      MIT
-Version:      1.2.3
-Release:      20080101
+Version:      1.2.4
+Release:      20100315
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz
