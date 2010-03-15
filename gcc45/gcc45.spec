@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20100312
+Release:      20100315
 
 #   package options
 %option       with_binutils  yes
