@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      BSD
-Version:      0.6.3
-Release:      20090608
+Version:      0.6.4
+Release:      20100317
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/optipng/optipng-%{version}.tar.gz
@@ -60,9 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
-    cd src
-    %{l_make} %{l_mflags -O} -f scripts/gcc.mak \
-        CC="%{l_cc} %{l_cflags -O}" LDFLAGS=""
+    CC="%{l_cc} %{l_cflags -O}" ./configure
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
