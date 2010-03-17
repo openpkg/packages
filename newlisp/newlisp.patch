@@ -1,7 +1,7 @@
-Index: Makefile
---- Makefile.orig	2009-06-22 02:48:53 +0200
-+++ Makefile	2009-06-22 19:43:39 +0200
-@@ -291,7 +291,7 @@
+Index: makefile_original_install
+--- makefile_original_install.orig	2010-03-17 14:08:00.000000000 +0100
++++ makefile_original_install	2010-03-17 20:05:52.000000000 +0100
+@@ -33,7 +33,7 @@
  	-install -d $(datadir)/doc/newlisp
  	-rm $(bindir)/newlisp
  	-install -m 755  newlisp $(bindir)/newlisp-$(VERSION)
