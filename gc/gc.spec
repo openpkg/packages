@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20091224
+Release:      20100317
 
 #   list of sources
 Source0:      http://www.hpl.hp.com/personal/Hans_Boehm/gc/gc_source/gc-%{V_dist}.tar.gz
@@ -79,11 +79,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include
-    %{l_shtool} install -c -m 644 \
-        include/gc.h include/gc_cpp.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man3
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/gc/gc.man \
