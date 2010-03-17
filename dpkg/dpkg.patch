@@ -1,20 +1,20 @@
 Index: lib/dpkg/dpkg-db.h
---- lib/dpkg/dpkg-db.h.orig	2009-07-08 11:06:36 +0200
-+++ lib/dpkg/dpkg-db.h	2009-07-09 11:29:46 +0200
-@@ -29,6 +29,7 @@
+--- lib/dpkg/dpkg-db.h.orig	2010-03-12 00:34:03.000000000 +0100
++++ lib/dpkg/dpkg-db.h	2010-03-17 20:01:16.000000000 +0100
+@@ -26,6 +26,7 @@
  
- #include <sys/types.h>
+ #include <stdbool.h>
  #include <stdio.h>
 +#include <stdarg.h>
  
- struct versionrevision {
-   unsigned long epoch;
+ #include <dpkg/macros.h>
+ #include <dpkg/varbuf.h>
 Index: lib/dpkg/tarfn.c
---- lib/dpkg/tarfn.c.orig	2009-07-08 11:06:36 +0200
-+++ lib/dpkg/tarfn.c	2009-07-09 11:29:46 +0200
-@@ -66,7 +66,9 @@
- 	int	len;
- 	char *	str;
+--- lib/dpkg/tarfn.c.orig	2010-03-11 08:51:36.000000000 +0100
++++ lib/dpkg/tarfn.c	2010-03-17 20:01:16.000000000 +0100
+@@ -80,7 +80,9 @@
+ 	int len;
+ 	char *str;
  
 -	len = strnlen(s, size);
 +	len = strlen(s);
@@ -24,19 +24,10 @@ Index: lib/dpkg/tarfn.c
  	memcpy(str, s, len);
  	str[len] = '\0';
 Index: man/Makefile.in
---- man/Makefile.in.orig	2009-07-08 11:28:41 +0200
-+++ man/Makefile.in	2009-07-09 11:29:46 +0200
-@@ -197,7 +197,7 @@
- top_srcdir = @top_srcdir@
- 
- # Extract the list of languages from the po4a config file.
--LINGUAS = `sed -ne 's/^.*\[po4a_langs\] \(.*\)$$/\1/p' $(srcdir)/po/po4a.cfg`
-+LINGUAS =
- dist_man_MANS = deb-control.5 deb-version.5 deb-shlibs.5 \
- 	deb-substvars.5 deb-symbols.5 deb-triggers.5 deb-old.5 \
- 	deb-override.5 deb.5 dpkg-architecture.1 dpkg-buildpackage.1 \
-@@ -523,7 +523,7 @@
- all-local: all-local-@USE_NLS@
+--- man/Makefile.in.orig	2010-03-12 02:58:22.000000000 +0100
++++ man/Makefile.in	2010-03-17 20:10:24.000000000 +0100
+@@ -579,7 +579,7 @@
+ all-local: all-local-@USE_PO4A@
  
  all-local-no:
 -all-local-yes: man.stamp
@@ -44,17 +35,27 @@ Index: man/Makefile.in
  
  # FIXME: Use a stamp file until po4a supports them internally.
  man.stamp:
-Index: scripts/Makefile.in
---- scripts/Makefile.in.orig	2009-07-08 11:28:41 +0200
-+++ scripts/Makefile.in	2009-07-09 11:29:46 +0200
-@@ -739,8 +739,8 @@
- 	$(INSTALL_SCRIPT) install-info $(DESTDIR)$(sbindir)
+@@ -600,7 +600,7 @@
+ 	$(PO4A) $(PO4A_BUILD_OPTS) --force po/po4a.cfg
  
- install-data-local:
--	$(mkdir_p) $(DESTDIR)$(sysconfdir)/alternatives
--	$(INSTALL_DATA) $(srcdir)/README.alternatives $(DESTDIR)$(sysconfdir)/alternatives/README
-+	$(mkdir_p) $(DESTDIR)$(sysconfdir)/dpkg/alternatives
-+	$(INSTALL_DATA) $(srcdir)/README.alternatives $(DESTDIR)$(sysconfdir)/dpkg/alternatives/README
+ # If the user has not defined it let's use the default.
+-LINGUAS ?= $(LINGUAS_DIST)
++LINGUAS =
+ 
+ install-data-local: install-data-local-@USE_PO4A@
+ 
+Index: scripts/Makefile.in
+--- scripts/Makefile.in.orig	2010-03-12 02:58:22.000000000 +0100
++++ scripts/Makefile.in	2010-03-17 20:11:17.000000000 +0100
+@@ -930,9 +930,9 @@
+ @BUILD_POD_DOC_TRUE@	    test -s $(DESTDIR)$(man3dir)/$$name.3 || \
+ @BUILD_POD_DOC_TRUE@		rm -f $(DESTDIR)$(man3dir)/$$name.3; \
+ @BUILD_POD_DOC_TRUE@	done
+-@WITH_UPDATE_ALTERNATIVES_TRUE@	$(mkdir_p) $(DESTDIR)$(sysconfdir)/alternatives
++@WITH_UPDATE_ALTERNATIVES_TRUE@	$(mkdir_p) $(DESTDIR)$(sysconfdir)/dpkg/alternatives
+ @WITH_UPDATE_ALTERNATIVES_TRUE@	$(mkdir_p) $(DESTDIR)$(admindir)/alternatives
+-@WITH_UPDATE_ALTERNATIVES_TRUE@	$(INSTALL_DATA) $(srcdir)/README.alternatives $(DESTDIR)$(sysconfdir)/alternatives/README
++@WITH_UPDATE_ALTERNATIVES_TRUE@	$(INSTALL_DATA) $(srcdir)/README.alternatives $(DESTDIR)$(sysconfdir)/dpkg/alternatives/README
  
  # Ideally we'd use 'sed -i', but unfortunately that's not portable.
  install-data-hook:
