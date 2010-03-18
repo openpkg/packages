@@ -1,0 +1,55 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.redis -- Run-Commands
+##
+
+%config
+    redis_enable="$openpkg_rc_def"
+    redis_log_prolog="true"
+    redis_log_epilog="true"
+    redis_log_numfiles="10"
+    redis_log_minsize="1M"
+    redis_log_complevel="9"
+
+%common
+    redis_logfile="@l_prefix@/var/redis/log/redis.log"
+    redis_pidfile="@l_prefix@/var/redis/run/redis.pid"
+    redis_signal () {
+        [ -f $redis_pidfile ] && kill -$1 `cat $redis_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    redis_usable="unknown"
+    redis_active="no"
+    rcService redis enable yes && \
+        redis_signal 0 && redis_active="yes"
+    echo "redis_enable=\"$redis_enable\""
+    echo "redis_usable=\"$redis_usable\""
+    echo "redis_active=\"$redis_active\""
+
+%start -u @l_rusr@
+    rcService redis enable yes || exit 0
+    rcService redis active yes && exit 0
+    @l_prefix@/bin/redis-server @l_prefix@/etc/redis/redis.conf
+
+%stop -u @l_rusr@
+    rcService redis enable yes || exit 0
+    rcService redis active no  && exit 0
+    redis_signal TERM
+    sleep 2
+    rm -f $redis_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService redis enable yes || exit 0
+    rcService redis active no  && exit 0
+    rc redis stop start
+
+%daily -u @l_rusr@
+    rcService redis enable yes || exit 0
+    shtool rotate -f \
+        -n ${redis_log_numfiles} -s ${redis_log_minsize} -d \
+        -z ${redis_log_complevel} -m 664 -o @l_susr@ -g @l_mgrp@ \
+        -P "${redis_log_prolog}" \
+        -E "${redis_log_epilog}; rc redis restart" \
+        $redis_logfile
+
