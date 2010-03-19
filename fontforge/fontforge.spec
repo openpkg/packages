@@ -22,7 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge 20090923
+%define       V_snapshot  20100319
+%define       V_release   20090923
 %define       V_freetype  2.3.12
 
 #   package information
@@ -35,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      20090923
-Release:      20100313
+Version:      %{V_snapshot}
+Release:      20100319
 
 #   list of sources
-Source0:      http://switch.dl.sourceforge.net/fontforge/fontforge_full-%{V_fontforge}.tar.bz2
+Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz
 Source1:      http://download.savannah.gnu.org/releases/freetype/freetype-%{V_freetype}.tar.gz
 Patch0:       fontforge.patch
 
@@ -57,8 +58,13 @@ PreReq:       jpeg, tiff, giflib, libiconv, freetype
     formats, too.
 
 %track
-    prog fontforge:fontforge = {
-        version   = %{V_fontforge}
+    prog fontforge:fontforge-snapshot = {
+        version   = %{V_snapshot}
+        url       = http://download.openpkg.org/components/versioned/fontforge/
+        regex     = fontforge-(__VER__)\.tar\.gz
+    }
+    prog fontforge:fontforge-release = {
+        version   = %{V_release}
         url       = http://sourceforge.net/projects/fontforge/files/
         regex     = fontforge_full-(__VER__)\.tar\.bz2
     }
@@ -69,15 +75,17 @@ PreReq:       jpeg, tiff, giflib, libiconv, freetype
     }
 
 %prep
-    %setup -q
-    %setup -q -T -D -a 1
+    %setup -q -n fontforge
+    %setup -q -n fontforge -T -D -a 1
     %patch -p0
+    find . -name CVS -type d -print | xargs rm -rf
 
 %build
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         -e 's;/usr/pkg;%{l_prefix};g' \
         -e 's;/usr/X11R6;%{l_prefix};g' \
+        -e 's;-O2;;' \
         configure
     ( echo "ac_cv_lib_png_png_create_read_struct=no"
       echo "ac_cv_lib_png12_png_create_read_struct=no"

@@ -21,18 +21,6 @@ Index: gutils/gioftp.c
  	ftp->ctl = ctl = socket(PF_INET,SOCK_STREAM,IPPROTO_TCP);
  	setnopipe(ctl);
  	locaddr = addr->addr;
-Index: configure
---- configure.orig	2009-09-23 19:55:22.000000000 -0400
-+++ configure	2009-09-28 18:28:15.000000000 -0400
-@@ -22843,7 +22843,7 @@
-   LDFLAGS="$LDFLAGS $gww_archlist"
- fi
- 
--CFLAGS_NOOPT=`echo $CFLAGS | sed -e s/-O2// | sed -e s/-O//`
-+CFLAGS_NOOPT=`echo $CFLAGS | sed -e s/-O[0-9]*//g`
- 
- cp $ac_confdir/Makefile.dynamic.in $ac_confdir/Makefile.in
- cp $ac_confdir/Unicode/Makefile.dynamic.in $ac_confdir/Unicode/Makefile.in
 Index: inc/utype.h
 --- inc/utype.h.orig	2009-01-30 07:54:49.000000000 +1100
 +++ inc/utype.h	2009-07-25 03:24:27.000000000 +1000
