@@ -24,7 +24,7 @@
 #   package versions
 %define       V_opkg  0.0.96a.20100316
 %define       V_ctalk 0.0.96a-20100316
-%define       V_ctpp  1.0.55
+%define       V_ctpp  1.0.56
 
 #   package information
 Name:         ctalk
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100317
+Release:      20100319
 
 #   list of sources
 Source0:      http://www.ctalklang.org/files/ctalk-%{V_ctalk}.tar.gz
