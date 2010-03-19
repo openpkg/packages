@@ -38,8 +38,10 @@ Release:      20100319
 Source0:      http://switch.dl.sourceforge.net/fonttools/fonttools-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, python
-PreReq:       OpenPKG, openpkg >= 20100101, python
+BuildPreReq:  OpenPKG, openpkg >= 20100101
+PreReq:       OpenPKG, openpkg >= 20100101
+BuildPreReq:  python, python-math
+PreReq:       python, python-math
 
 %description
     TTX is a tool to convert OpenType and TrueType fonts to and from
