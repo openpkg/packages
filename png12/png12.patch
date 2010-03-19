@@ -1,0 +1,37 @@
+Index: pngconf.h
+--- pngconf.h.orig	2010-02-25 12:55:51.000000000 +0100
++++ pngconf.h	2010-03-19 08:52:29.000000000 +0100
+@@ -367,9 +367,9 @@
+ #      ifdef _SETJMP_H
+        /* If you encounter a compiler error here, see the explanation
+         * near the end of INSTALL.
+-        */
+            __pngconf.h__ in libpng already includes setjmp.h;
+            __dont__ include it again.;
++        */
+ #      endif
+ #    endif /* __linux__ */
+ #  endif /* PNG_SKIP_SETJMP_CHECK */
+Index: scripts/libpng-config.in
+--- scripts/libpng-config.in.orig	2010-02-25 12:55:53.000000000 +0100
++++ scripts/libpng-config.in	2010-03-19 08:52:29.000000000 +0100
+@@ -16,8 +16,8 @@
+ exec_prefix="@exec_prefix@"
+ libdir="@libdir@"
+ includedir="@includedir@/libpng@PNGLIB_MAJOR@@PNGLIB_MINOR@"
+-libs="-lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@"
+-all_libs="-lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@ @LIBS@"
++libs="-lpng"
++all_libs="-lpng12 -lz @LIBS@"
+ I_opts="-I${includedir}"
+ L_opts="-L${libdir}"
+ R_opts=""
+Index: scripts/libpng.pc.in
+--- scripts/libpng.pc.in.orig	2010-02-25 12:55:53.000000000 +0100
++++ scripts/libpng.pc.in	2010-03-19 08:52:56.000000000 +0100
+@@ -7,4 +7,5 @@
+ Description: Loads and saves PNG files
+ Version: 1.2.43
+ Libs: -L${libdir} -lpng12
++Libs.private: -lz @LIBS@
+ Cflags: -I${includedir}
