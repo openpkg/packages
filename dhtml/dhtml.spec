@@ -29,7 +29,7 @@
 %define       V_mktree                   20051017
 %define       V_dol                      20050215
 %define       V_ie7                      0_9
-%define       V_tinymce                  3_2_7
+%define       V_tinymce                  3_3_1
 %define       V_os3grid                  0.6
 %define       V_toolman                  0.2
 %define       V_behaviour                1.1
@@ -65,7 +65,7 @@
 %define       V_excanvas                 20090130
 %define       V_oat                      2.8
 %define       V_extjs                    3.1.1
-%define       V_raphael                  1.3.1
+%define       V_raphael                  1.3.2
 %define       V_svgweb                   2009-11-23-Gelatinous-Cube
 
 #   package information
@@ -79,7 +79,7 @@ Class:        BASE
 Group:        HTML
 License:      Open Source
 Version:      0
-Release:      20100312
+Release:      20100319
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dhtml/prototype-%{V_prototype}.js
