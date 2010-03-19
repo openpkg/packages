@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_opkg       20100319
+%define       V_woffcode   20091004
+%define       V_wofftools  20100319
+
 #   package information
 Name:         woff
 Summary:      WOFF Font Format Tools
@@ -31,18 +36,19 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MPL/GPL
-Version:      20091004
-Release:      20100314
+Version:      %{V_opkg}
+Release:      20100319
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/woff/woff-code-%{version}.zip
+Source0:      http://download.openpkg.org/components/versioned/woff/woff-code-%{V_woffcode}.zip
+Source1:      http://download.openpkg.org/components/versioned/woff/wofftools-%{V_wofftools}.tar.gz
 Patch0:       woff.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
-BuildPreReq:  zlib
-PreReq:       zlib
+BuildPreReq:  zlib, python, fonttools
+PreReq:       zlib, python, fonttools
 
 %description
     This is a small utility to convert existing TrueType/OpenType fonts
@@ -50,14 +56,20 @@ PreReq:       zlib
     (WOFF) format.
 
 %track
-    prog woff = {
-        version   = %{version}
+    prog woff:woffcode = {
+        version   = %{V_woffcode}
         url       = http://download.openpkg.org/components/versioned/woff/
         regex     = woff-code-(__VER__)\.zip
+    }
+    prog woff:wofftools = {
+        version   = %{V_wofftools}
+        url       = http://download.openpkg.org/components/versioned/woff/
+        regex     = wofftools-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
+    %setup -q -c -T -D -a 1
     %patch -p0
 
 %build
@@ -65,6 +77,9 @@ PreReq:       zlib
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags}" \
         LDFLAGS="%{l_ldflags}"
+    ( cd wofftools
+      %{l_prefix}/bin/python setup.py build
+    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -73,6 +88,11 @@ PreReq:       zlib
         sfnt2woff $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
         woff2sfnt $RPM_BUILD_ROOT%{l_prefix}/bin/
+    ( cd wofftools
+      %{l_prefix}/bin/python setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
