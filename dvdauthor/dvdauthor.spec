@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.6.14
-Release:      20090809
+Version:      0.6.18
+Release:      20100319
 
 #   list of sources
 Source0:      http://switch.dl.sourceforge.net/dvdauthor/dvdauthor-%{version}.tar.gz
