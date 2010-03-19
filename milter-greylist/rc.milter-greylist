@@ -34,7 +34,7 @@
     rcService milter-greylist enable yes || exit 0
     rcService milter-greylist active yes && exit 0
     rm -f $milter_greylist_socket >/dev/null 2>&2 || true
-    @l_prefix@/sbin/milter-greylist $milter_greylist_flags
+    (umask 002; @l_prefix@/sbin/milter-greylist $milter_greylist_flags)
 
 %stop -u @l_susr@
     rcService milter-greylist enable yes || exit 0
