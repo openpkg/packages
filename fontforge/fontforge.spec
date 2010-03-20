@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_snapshot}
-Release:      20100319
+Release:      20100320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fontforge/fontforge-%{V_snapshot}.tar.gz

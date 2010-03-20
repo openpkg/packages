@@ -33,3 +33,14 @@ Index: inc/utype.h
  #define ____L	0x1
  #define ____U	0x2
  #define ____TITLE	0x4
+Index: fontforge/splinechar.c
+--- fontforge/splinechar.c.orig	2010-02-04 18:42:37.000000000 +0100
++++ fontforge/splinechar.c	2010-03-20 10:23:36.000000000 +0100
+@@ -250,6 +250,7 @@
+ 	    if ( sp->next==NULL )
+ 	break;
+ 	    sp = sp->next->to;
++            if (rsp->next != NULL)
+ 	    rsp = rsp->next->to;
+ 	}
+     }
