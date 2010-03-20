@@ -144,3 +144,8 @@
     Publisher: Georg Seifert
     Author:    Georg Seifert
 
+  o Font:      M+ Outline
+    Homepage:  http://mplus-fonts.sourceforge.jp/
+    Publisher: Coji Morishita
+    Author:    Coji Morishita
+

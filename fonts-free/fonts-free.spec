@@ -53,6 +53,7 @@
 %define       V_komikadisplay 20041019
 %define       V_komikaposter  20041019
 %define       V_graublau      20091207
+%define       V_mplusoutline  TESTFLIGHT-029
 
 #   package information
 Name:         fonts-free
@@ -65,7 +66,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      0
-Release:      20100314
+Release:      20100320
 
 #   list of sources
 Source0:      http://fedorahosted.org/releases/l/i/liberation-fonts/liberation-fonts-ttf-%{V_liberation}.tar.gz
@@ -99,8 +100,10 @@ Source27:     http://download.openpkg.org/components/versioned/fonts-free/Komika
 Source28:     http://download.openpkg.org/components/versioned/fonts-free/KomikaDisplay-%{V_komikadisplay}.zip
 Source29:     http://download.openpkg.org/components/versioned/fonts-free/KomikaPoster-%{V_komikaposter}.zip
 Source30:     http://download.openpkg.org/components/versioned/fonts-free/GraublauSansWeb-%{V_graublau}.zip
-Source31:     fonts-free.txt
-Source32:     fonts-free.conf
+Source31:     http://switch.dl.sourceforge.net/dejavu/dejavu-lgc-fonts-ttf-%{V_dejavu}.tar.bz2
+Source32:     http://iij.dl.sourceforge.jp/mplus-fonts/6650/mplus-%{V_mplusoutline}.tar.gz
+Source33:     fonts-free.txt
+Source34:     fonts-free.conf
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, infozip, cabextract, xz
@@ -251,6 +254,11 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         url       = http://download.openpkg.org/components/versioned/fonts-free/
         regex     = GraublauSansWeb-(__VER__)\.zip
     }
+    prog fonts-free:mplusoutline = {
+        version   = %{V_mplusoutline}
+        url       = http://sourceforge.jp/projects/mplus-fonts/releases/
+        regex     = mplus-(__VER__)\.tar\.gz
+    }
 
 %prep
     (
@@ -283,6 +291,8 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE28}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE29}
     %{l_prefix}/bin/unzip -q -o -x %{SOURCE30}
+    %setup -q -T -D -a 31
+    %setup -q -T -D -a 32
 
 %build
 
@@ -310,6 +320,7 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/DejaVu
     cp  dejavu-fonts-ttf-*/ttf/DejaVu*.ttf \
+        dejavu-lgc-fonts-ttf-*/ttf/DejaVu*.ttf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/DejaVu/
 
     #   install font: Cardo
@@ -470,6 +481,12 @@ PreReq:       OpenPKG, openpkg >= 20100101, fontconfig
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Graublau
     cp Graublau*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/Graublau/
+
+    #   install font: M+ Outline
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/M+Outline
+    cp mplus-*/*.ttf \
+        $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/M+Outline/
 
     #   hook into fontconfig(1)
     %{l_shtool} mkdir -f -p -m 755 \
