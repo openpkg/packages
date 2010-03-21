@@ -1,6 +1,6 @@
 Index: libpwmd-6.0.2/src/libpwmd.c
 --- libpwmd-6.0.2/src/libpwmd.c.orig	2009-05-09 22:28:18.000000000 +0200
-+++ libpwmd-6.0.2/src/libpwmd.c	2010-03-01 20:11:12.000000000 +0100
++++ libpwmd-6.0.2/src/libpwmd.c	2010-03-21 09:25:14.000000000 +0100
 @@ -57,6 +57,8 @@
  #include "ssh.h"
  #endif
@@ -12,7 +12,7 @@ Index: libpwmd-6.0.2/src/libpwmd.c
  static gpg_error_t set_pinentry_retry(pwm_t *pwm);
 Index: libpwmd-6.0.2/src/pinentry.c
 --- libpwmd-6.0.2/src/pinentry.c.orig	2009-05-08 01:37:29.000000000 +0200
-+++ libpwmd-6.0.2/src/pinentry.c	2010-03-01 20:11:12.000000000 +0100
++++ libpwmd-6.0.2/src/pinentry.c	2010-03-21 09:25:14.000000000 +0100
 @@ -29,6 +29,8 @@
  #include <crack.h>
  #endif
@@ -22,16 +22,21 @@ Index: libpwmd-6.0.2/src/pinentry.c
  static pwm_t *gpwm;
  static int gelapsed, gtimeout;
  static gpg_error_t grc;
-Index: pwmd-2.8/src/Makefile.am
---- pwmd-2.8/src/Makefile.am.orig	2010-02-20 01:23:22.000000000 +0100
-+++ pwmd-2.8/src/Makefile.am	2010-03-01 20:16:34.000000000 +0100
-@@ -4,7 +4,8 @@
+Index: pwmd-2.9/src/Makefile.am
+--- pwmd-2.9/src/Makefile.am.orig	2010-03-20 00:12:23.000000000 +0100
++++ pwmd-2.9/src/Makefile.am	2010-03-21 09:25:44.000000000 +0100
+@@ -4,11 +4,12 @@
  pwmd_SOURCES = pwmd.c pwmd.h xml.c xml.h pwmd_error.c pwmd_error.h commands.c \
  	       commands.h common.h cache.c cache.h gettext.h misc.c misc.h \
  	       status.c status.h lock.h rcfile.c rcfile.h
 -pwmd_LDFLAGS = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
-+pwmd_LDFLAGS = 
++pwmd_LDFLAGS =
 +pwmd_LDADD = @XML_LIBS@ @GLIB_LIBS@ @LIBGCRYPT_LIBS@ @GPG_ERROR_LIBS@ \
- 	       @PTH_LDFLAGS@ @PTH_LIBS@ @LIBASSUAN_LIBS@
+ 	       @PTH_LDFLAGS@ @PTH_LIBS@
  pwmd_CFLAGS = -DLOCALEDIR=\"${prefix}/share/locale\" @XML_CPPFLAGS@ \
- 	      @GLIB_CFLAGS@ @LIBGCRYPT_CFLAGS@ @GPG_ERROR_CFLAGS@ \
+ 	      @GLIB_CFLAGS@ @LIBGCRYPT_CFLAGS@ @GPG_ERROR_CFLAGS@ @PTH_CFLAGS@
+-pwmd_LDADD = ${top_builddir}/assuan/src/libassuan-pth.a
++pwmd_LDADD += ${top_builddir}/assuan/src/libassuan-pth.a
+ 
+ if NEED_GETOPT_LONG
+ pwmd_SOURCES += getopt_long.c getopt_long.h
