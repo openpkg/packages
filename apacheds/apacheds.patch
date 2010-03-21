@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2009-08-18 11:32:24 +0200
-+++ conf/server.xml	2009-08-19 20:20:22 +0200
+--- conf/server.xml.orig	2010-03-20 12:52:32.000000000 +0100
++++ conf/server.xml	2010-03-21 09:23:48.000000000 +0100
 @@ -146,8 +146,8 @@
    <!--  missing  atou=users,dc=example,dc=com
    <changePasswordServer id="changePasswordServer">
@@ -50,9 +50,9 @@ Index: conf/server.xml
              maxSizeLimit="1000">
      <transports>
 -      <tcpTransport address="0.0.0.0" port="10389" nbThreads="8" backLog="50" enableSSL="false"/>
--      <tcpTransport address="localhost" port="10686" enableSSL="true"/>
+-      <tcpTransport address="localhost" port="10636" enableSSL="true"/>
 +      <tcpTransport address="127.0.0.1" port="10389" nbThreads="8" backLog="50" enableSSL="false"/>
-+      <tcpTransport address="127.0.0.1" port="10686" enableSSL="true"/>
++      <tcpTransport address="127.0.0.1" port="10636" enableSSL="true"/>
      </transports>
  
      <directoryService>#directoryService</directoryService>
