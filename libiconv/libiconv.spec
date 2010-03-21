@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Charset
 License:      LGPL
 Version:      1.13.1
-Release:      20090701
+Release:      20100321
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
@@ -57,10 +57,13 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    ( echo "am_cv_func_iconv=no"
+    ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     GREP="grep" \
     ./configure \
+        --cache-file=config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --disable-nls \
