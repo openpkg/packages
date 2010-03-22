@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.9
-%define       V_dist 0_9
+%define       V_opkg 0.10
+%define       V_dist 0_10
 
 #   package information
 Name:         pdfresurrect
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_opkg}
-Release:      20091115
+Release:      20100322
 
 #   list of sources
 Source0:      http://www.757labs.com/projects/pdfresurrect/releases/pdfresurrect-v%{V_dist}.tar.gz
