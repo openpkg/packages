@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_tarball 1.5.14a
+%define       V_subdir  1.5.14
+
 #   package information
 Name:         waf
 Summary:      Build System
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT-style
-Version:      1.5.14
-Release:      20100308
+Version:      %{V_tarball}
+Release:      20100322
 
 #   list of sources
-Source0:      http://waf.googlecode.com/files/waf-%{version}.tar.bz2
+Source0:      http://waf.googlecode.com/files/waf-%{V_tarball}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, python
@@ -48,13 +52,13 @@ PreReq:       OpenPKG, openpkg >= 20100101, python
 
 %track
     prog waf = {
-        version   = %{version}
+        version   = %{V_tarball}
         url       = http://code.google.com/p/waf/downloads/list
         regex     = waf-(__VER__)\.tar\.bz2
     }
 
 %prep
-    %setup -q
+    %setup -q -n waf-%{V_subdir}
 
 %build
     %{l_prefix}/bin/python waf-light --make-waf
