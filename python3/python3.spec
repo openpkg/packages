@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.1.1
-Release:      20090817
+Version:      3.1.2
+Release:      20100322
 
 #   package options
 %option       with_readline      no
