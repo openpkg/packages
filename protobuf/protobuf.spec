@@ -32,7 +32,10 @@ Class:        EVAL
 Group:        RPC
 License:      BSD
 Version:      2.3.0
-Release:      20100109
+Release:      20100322
+
+#   package options
+%option       with_java  no
 
 #   list of sources
 Source0:      http://protobuf.googlecode.com/files/protobuf-%{version}.tar.bz2
@@ -42,6 +45,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 BuildPreReq:  zlib
 PreReq:       zlib
+%if "%{with_java}" == "yes"
+BuildPreReq:  java, JAVA-JDK
+PreReq:       java, JAVA-JDK
+%endif
 
 %description
     Protocol Buffers are a way of encoding structured data in an
@@ -70,9 +77,21 @@ PreReq:       zlib
         --disable-shared \
         --with-zlib
     %{l_make} %{l_mflags -O}
+%if "%{with_java}" == "yes"
+    ( cd java
+      ../src/protoc --java_out=src/main/java -I../src ../src/google/protobuf/descriptor.proto
+      mkdir obj
+      javac -d obj src/main/java/com/google/protobuf/*.java
+      jar cf protobuf.jar -C obj .
+    ) || exit $?
+%endif
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+%if "%{with_java}" == "yes"
+    %{l_shtool} install -c -m 644 java/protobuf.jar \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/
+%endif
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
