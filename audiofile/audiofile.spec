@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Audio
 License:      LGPL
-Version:      0.2.6
-Release:      20080101
+Version:      0.2.7
+Release:      20100322
 
 #   list of sources
 Source0:      http://www.68k.org/~michael/audiofile/audiofile-%{version}.tar.gz
-Patch0:       audiofile.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, make, gcc
@@ -58,7 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20100101
 
 %prep
     %setup -q
-    %patch -p0
     chmod a+x install-sh
 
 %build
