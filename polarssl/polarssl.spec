@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
-Version:      0.12.1
-Release:      20091005
+Version:      0.13.0
+Release:      20100322
 
 #   list of sources
 Source0:      http://polarssl.org/code/releases/polarssl-%{version}-gpl.tgz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc
+BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, cmake
 PreReq:       OpenPKG, openpkg >= 20100101
 
 %description
@@ -57,14 +57,16 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %setup -q
 
 %build
+    cmake \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        .
     cd library
-    DEFINES="-DHAVE_LONGLONG"
-    case "%{l_platform -t}" in
-        x86-* ) DEFINES="-DHAVE_RDTSC -DHAVE_SSE2" ;;
-    esac
-    %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}" \
-        DEFINES="$DEFINES"
+    %{l_make} %{l_mflags}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
