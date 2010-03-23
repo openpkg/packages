@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  7.2
 %define       V_vs  72
-%define       V_pl  403
+%define       V_pl  407
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20100320
+Release:      20100323
 
 #   package options
 %option       with_x11        no
@@ -60,6 +60,10 @@ Patch4:       ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.301-400.gz
 Patch401:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.401
 Patch402:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.402
 Patch403:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.403
+Patch404:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.404
+Patch405:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.405
+Patch406:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.406
+Patch407:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.407
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, ncurses
