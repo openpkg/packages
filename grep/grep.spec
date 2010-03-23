@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Searching
 License:      GPL
-Version:      2.5.4
-Release:      20090211
+Version:      2.6
+Release:      20100323
 
 #   list of sources
-Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.bz2
+Source0:      ftp://ftp.gnu.org/gnu/grep/grep-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101, gcc, make, texinfo
