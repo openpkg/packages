@@ -1,7 +1,7 @@
 Index: bus/Makefile.in
---- bus/Makefile.in.orig	2009-07-14 21:43:06 +0200
-+++ bus/Makefile.in	2010-01-05 16:19:40 +0100
-@@ -351,8 +351,8 @@
+--- bus/Makefile.in.orig	2010-02-02 16:32:08 +0100
++++ bus/Makefile.in	2010-02-03 09:35:36 +0100
+@@ -355,8 +355,8 @@
  PATH_SEPARATOR = @PATH_SEPARATOR@
  PIC_CFLAGS = @PIC_CFLAGS@
  PIC_LDFLAGS = @PIC_LDFLAGS@
@@ -12,9 +12,9 @@ Index: bus/Makefile.in
  PKG_CONFIG = @PKG_CONFIG@
  RANLIB = @RANLIB@
  R_DYNAMIC_LDFLAG = @R_DYNAMIC_LDFLAG@
-@@ -500,7 +500,7 @@
- 	$(DBUS_BUS_LIBS)				\
- 	$(top_builddir)/dbus/libdbus-convenience.la
+@@ -504,7 +504,7 @@
+ 	$(top_builddir)/dbus/libdbus-convenience.la	\
+ 	$(DBUS_BUS_LIBS)
  
 -dbus_daemon_LDFLAGS = @R_DYNAMIC_LDFLAG@ @SECTION_LDFLAGS@ @PIE_LDFLAGS@
 +dbus_daemon_LDFLAGS = @R_DYNAMIC_LDFLAG@ @SECTION_LDFLAGS@
@@ -22,8 +22,8 @@ Index: bus/Makefile.in
  	$(XML_SOURCES)				\
  	config-parser-common.c			\
 Index: dbus/dbus-internals.c
---- dbus/dbus-internals.c.orig	2009-07-14 21:39:47 +0200
-+++ dbus/dbus-internals.c	2010-01-05 16:18:36 +0100
+--- dbus/dbus-internals.c.orig	2010-02-01 23:28:05 +0100
++++ dbus/dbus-internals.c	2010-02-03 09:35:36 +0100
 @@ -516,6 +516,14 @@
    uuid->as_uint32s[DBUS_UUID_LENGTH_WORDS - 1] = DBUS_UINT32_TO_BE (now);
    
@@ -40,8 +40,8 @@ Index: dbus/dbus-internals.c
  
  /**
 Index: dbus/dbus-sysdeps-util-unix.c
---- dbus/dbus-sysdeps-util-unix.c.orig	2009-07-14 21:39:47 +0200
-+++ dbus/dbus-sysdeps-util-unix.c	2010-01-05 16:18:36 +0100
+--- dbus/dbus-sysdeps-util-unix.c.orig	2010-02-01 23:28:05 +0100
++++ dbus/dbus-sysdeps-util-unix.c	2010-02-03 09:35:36 +0100
 @@ -31,6 +31,7 @@
  #include "dbus-test.h"
  
@@ -50,7 +50,7 @@ Index: dbus/dbus-sysdeps-util-unix.c
  #include <stdlib.h>
  #include <string.h>
  #include <signal.h>
-@@ -728,6 +729,8 @@
+@@ -574,6 +575,8 @@
  #   else
  #       if defined(NAME_MAX)
  	 name_max = NAME_MAX;
