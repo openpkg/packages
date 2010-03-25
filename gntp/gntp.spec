@@ -22,14 +22,14 @@
 ##
 
 #   package version
-%define       V_opkg   20100316
-%define       V_dist   c033cf6
-%define       V_commit c033cf662341b73d974ee051534b9f5f0d1a53fb
+%define       V_opkg   20100325
+%define       V_dist   c749919
+%define       V_commit c74991961b29be5aa87eda282541ec6b6e637aca
 
 #   package information
 Name:         gntp
 Summary:      Growl Notification Transport Protocol (GNTP)
-URL:          http://download.github.com/psinnott-gntp-send-c033cf6.tar.gz
+URL:          http://github.com/psinnott/gntp-send
 Vendor:       Peter Sinnott
 Packager:     OpenPKG Foundation e.V.
 Distribution: OpenPKG Community
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Charset
 License:      GPL
 Version:      %{V_opkg}
-Release:      20100318
+Release:      20100325
 
 #   list of sources
 Source0:      http://download.github.com/psinnott-gntp-send-%{V_dist}.tar.gz
