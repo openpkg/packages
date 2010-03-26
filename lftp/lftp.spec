@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      4.0.5
-Release:      20091222
+Version:      4.0.6
+Release:      20100326
 
 #   list of sources
 Source0:      http://ftp.yars.free.net/pub/source/lftp/lftp-%{version}.tar.bz2
@@ -72,7 +72,6 @@ PreReq:       readline, libiconv, openssl, ncurses
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/lftp \
-        --without-included-readline \
         --with-openssl=%{l_prefix} \
         --without-gnutls
     %{l_make} %{l_mflags -O}
