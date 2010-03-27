@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.2.5
-Release:      20100318
+Version:      1.2.6
+Release:      20100327
 
 #   list of sources
 Source0:      http://redis.googlecode.com/files/redis-%{version}.tar.gz
