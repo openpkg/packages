@@ -1,6 +1,6 @@
 Index: src/compile
---- src/compile.orig	2010-01-06 05:46:19 +0100
-+++ src/compile	2010-01-10 14:55:31 +0100
+--- src/compile.orig	2010-03-23 14:33:55.000000000 +0100
++++ src/compile	2010-03-27 19:50:11.000000000 +0100
 @@ -10,18 +10,9 @@
  # I don't like -fpic much except in dynamic libraries.
  
@@ -10,7 +10,7 @@ Index: src/compile
  eval $CC $CFLAGS -c $SRC1
  eval $CC $C2FLAGS -c $SRC2
  
--ar rs gjrand.a *.o
+-ar rcs gjrand.a *.o
 +ar rc libgjrand.a *.o
  
 -# dynamic link
