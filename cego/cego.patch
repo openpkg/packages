@@ -1,6 +1,32 @@
+Index: base/src/Makefile.in
+--- base/src/Makefile.in.orig	2010-02-21 20:17:47.000000000 +0100
++++ base/src/Makefile.in	2010-03-28 16:07:16.000000000 +0200
+@@ -84,7 +84,6 @@
+ 	$(INSTALL_DATA) Base64Coder.h $(DESTDIR)$(INCLUDEPREFIX)
+ 	if [ -f regex.o ]; then $(INSTALL_DATA) regex.h $(DESTDIR)$(INCLUDEPREFIX); fi
+ 	$(INSTALL_DATA) libBase.a $(DESTDIR)$(LIBPREFIX)
+-	$(INSTALL_DATA) libBase.so.1 $(DESTDIR)$(LIBPREFIX)
+ 	$(RANLIB) $(DESTDIR)$(LIBPREFIX)/libBase.a
+ 
+ clean:
+@@ -98,7 +97,6 @@
+ #################
+ 
+ libbase: $(OBJECTS)
+-	$(CC) $(LDFLAGS) $(SHLIBOPT) -o libBase.so.1 $(OBJECTS)
+ 	$(AR) -r libBase.a $(OBJECTS)
+ 	$(RANLIB) libBase.a
+ 
+@@ -133,4 +131,4 @@
+ CommandExecuter.o: CommandExecuter.cc CommandExecuter.h
+ Sleeper.o: Sleeper.cc Sleeper.h
+ Process.o: Process.cc Process.h
+-Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
+\ No newline at end of file
++Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
 Index: cego/src/CegoClient.cc
---- cego/src/CegoClient.cc.orig	2009-07-09 13:45:43 +0200
-+++ cego/src/CegoClient.cc	2010-01-29 08:13:55 +0100
+--- cego/src/CegoClient.cc.orig	2010-02-28 14:33:59.000000000 +0100
++++ cego/src/CegoClient.cc	2010-03-28 16:07:16.000000000 +0200
 @@ -33,6 +33,7 @@
  //
  ///////////////////////////////////////////////////////////////////////////////
@@ -9,3 +35,65 @@ Index: cego/src/CegoClient.cc
  #include <locale.h>
  #include <stdlib.h>
  #include <stdio.h>
+Index: cego/src/Makefile.in
+--- cego/src/Makefile.in.orig	2010-03-12 13:19:16.000000000 +0100
++++ cego/src/Makefile.in	2010-03-28 16:11:15.000000000 +0200
+@@ -21,7 +21,7 @@
+ # LDFLAGS = -static-libgcc
+ LDFLAGS = -L$(LIBDIR) @LDFLAGS@
+ # CFLAGS = -I$(INCDIR) @LDFLAGS@
+-CFLAGS = -I$(INCDIR) -fPIC -O3 @CFLAGS@ @CPPFLAGS@
++CFLAGS = -I$(INCDIR) -fPIC @CFLAGS@ @CPPFLAGS@
+ RANLIB = @RANLIB@
+ CGSHLIBOPT = @CGSHLIBOPT@
+ WPSHLIBOPT = @WPSHLIBOPT@
+@@ -56,10 +56,8 @@
+ 	$(STRIP) cgblow
+ 	$(INSTALL_PROGRAM) cgblow $(DESTDIR)$(BINDIR)
+ 	$(INSTALL_DATA) libcego.a $(DESTDIR)$(LIBDIR)
+-	$(INSTALL_DATA) libcego.so.1 $(DESTDIR)$(LIBDIR)
+ 	$(RANLIB) $(DESTDIR)$(LIBDIR)/libcego.a
+ 	$(INSTALL_DATA) libcgwrap.a $(DESTDIR)$(LIBDIR)
+-	$(INSTALL_DATA) libcgwrap.so.1 $(DESTDIR)$(LIBDIR)
+ 	$(RANLIB) $(DESTDIR)$(LIBDIR)/libcgwrap.a
+ 	$(INSTALL_DATA) CegoDbHandler.h $(DESTDIR)$(INCDIR)
+ 	$(INSTALL_DATA) CegoField.h $(DESTDIR)$(INCDIR)
+@@ -226,12 +224,10 @@
+ 	$(CC) $(LDFLAGS) -o cgwtest cgwtest.o libcgwrap.a libcego.a $(LIBS) -lstdc++
+ 
+ libcego.a: $(LIBOBJECTS)
+-	$(CC) $(LDFLAGS) $(CGSHLIBOPT) -o libcego.so.1 $(LIBOBJECTS)
+ 	$(AR) -r libcego.a $(LIBOBJECTS)
+ 	$(RANLIB) libcego.a
+ 
+ libcgwrap.a: $(CGWRAPOBJECTS)
+-	$(CC) $(LDFLAGS) $(WPSHLIBOPT) -o libcgwrap.so.1 $(CGWRAPOBJECTS)	
+ 	$(AR) -r libcgwrap.a $(CGWRAPOBJECTS)
+ 	$(RANLIB) libcgwrap.a
+ 
+@@ -359,4 +355,4 @@
+ CegoXMLSpace.o: CegoXMLSpace.cc CegoXMLSpace.h
+ CegoXPorter.o: CegoXPorter.cc CegoXPorter.h
+ CegoModule.o: CegoModule.cc CegoModule.h
+-cgwrap.o: cgwrap.cc
+\ No newline at end of file
++cgwrap.o: cgwrap.cc
+Index: xml/src/Makefile.in
+--- xml/src/Makefile.in.orig	2010-02-21 20:50:09.000000000 +0100
++++ xml/src/Makefile.in	2010-03-28 16:07:16.000000000 +0200
+@@ -49,7 +49,6 @@
+ 	$(INSTALL_DATA) XMLInStream.h $(DESTDIR)$(INCLUDEPREFIX)
+ 	$(INSTALL_DATA) XMLOutStream.h $(DESTDIR)$(INCLUDEPREFIX)
+ 	$(INSTALL_DATA) libXML.a $(DESTDIR)$(LIBPREFIX)
+-	$(INSTALL_DATA) libXML.so.1 $(DESTDIR)$(LIBPREFIX)
+ 	$(RANLIB) $(DESTDIR)$(LIBPREFIX)/libXML.a
+ 
+ #################
+@@ -57,7 +56,6 @@
+ #################
+ 
+ libXML: $(OBJECTS)
+-	$(CC) $(LDFLAGS) $(SHLIBOPT) -o libXML.so.1 $(OBJECTS)
+ 	$(AR) -r libXML.a $(OBJECTS)
+ 	$(RANLIB) libXML.a
+ 
