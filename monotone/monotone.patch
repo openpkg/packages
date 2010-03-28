@@ -1,0 +1,15 @@
+Index: contrib/monotone.bash_completion
+--- contrib/monotone.bash_completion.orig	2009-11-12 10:56:01.000000000 +0100
++++ contrib/monotone.bash_completion	2010-03-28 16:09:33.000000000 +0200
+@@ -78,7 +78,10 @@
+     fi
+ 
+     cur=${COMP_WORDS[COMP_CWORD]}
+-    prev=${COMP_WORDS[COMP_CWORD-1]}
++    prev=""
++    if (( $COMP_CWORD >= 1 )) ; then
++        prev=${COMP_WORDS[COMP_CWORD-1]}
++    fi
+ 
+     case $cur in
+ 	*/a:!(*/[[:alpha:]]:*) | *=a:!(*/[[:alpha:]]:*) | a:!(*/[[:alpha:]]:*) )

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.47
-Release:      20100315
+Release:      20100328
 
 #   package options
 %option       with_rse  yes
@@ -45,6 +45,7 @@ Source4:      monotone-colorize.pl
 Source5:      monotone-colorize.bashrc
 Source6:      monotone.bashrc
 Source7:      monotone.man
+Patch0:       monotone.patch
 Patch1:       monotone.patch.rse
 
 #   build information
@@ -73,6 +74,7 @@ PreReq:       boost, botan, sqlite, zlib, pcre, lua, libidn
 
 %prep
     %setup -q
+    %patch -p0 -P 0
 %if "%{with_rse}" == "yes"
     %patch -p0 -P 1
 %endif
