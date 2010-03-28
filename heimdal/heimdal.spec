@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD
-Version:      1.3.1
-Release:      20091121
+Version:      1.3.2
+Release:      20100328
 
 #   package options
 %option       with_fsl     yes
@@ -225,12 +225,8 @@ Conflicts:    kerberos
 %endif
 
     #   provide path compatibility to MIT Kerberos
-    %{l_shtool} mkln -s \
-        $RPM_BUILD_ROOT%{l_prefix}/include/heimdal \
-        $RPM_BUILD_ROOT%{l_prefix}/include/kerberos
-    %{l_shtool} mkln -s \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/heimdal \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos
+    ln -s heimdal $RPM_BUILD_ROOT%{l_prefix}/include/kerberos
+    ln -s heimdal $RPM_BUILD_ROOT%{l_prefix}/lib/kerberos
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
