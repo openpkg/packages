@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.43.0
-Release:      20090526
+Version:      0.44.0
+Release:      20100328
 
 #   list of sources
 Source0:      http://www.csync.org/files/csync-%{version}.tar.gz
