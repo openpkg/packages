@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic/GPL
 Version:      2.2.0
-Release:      20100328
+Release:      20100329
 
 #   package options
 %option       with_gmp     yes
@@ -97,8 +97,8 @@ PreReq:       icu
         --linkflags="%{l_ldflags}" \
         --ld="%{l_cc}" \
         --ldflags="%{l_ldflags}" \
-        --lex="flex" \
-        --yacc="bison -y" \
+        --lex="%{l_prefix}/bin/flex" \
+        --yacc="%{l_prefix}/bin/bison -y" \
         --make="%{l_make}" \
         --libs="" \
         --jitcapable \
