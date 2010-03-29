@@ -45,7 +45,7 @@ PreReq:       bash, screen, vim, less, tree
 PreReq:       recode, par, boxes, aspell
 
 #   essentials for Calculation & Cryptography
-PreReq:       openssl, bc, uuid
+PreReq:       openssl, bc, uuid, apg
 
 #   essentials for File Manipulation
 PreReq:       file, atool, libarchive, tar, cpio, gzip, bzip2, xz, infozip
