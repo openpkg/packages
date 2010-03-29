@@ -50,6 +50,9 @@ PreReq:       openssl, bc, uuid, apg
 #   essentials for File Manipulation
 PreReq:       file, atool, libarchive, tar, cpio, gzip, bzip2, xz, infozip
 
+#   essentials for File Patching
+PreReq:       svs, patch, patchutils, diffutils, diffstat, bsdiff, xdelta
+
 #   essentials for Networking
 PreReq:       openssh, rsync, curl, socat, w3m, lftp
 
@@ -61,9 +64,6 @@ PreReq:       sudo
 
 #   essentials for Compilation & Debugging
 PreReq:       binutils, gcc, gdb, make
-
-#   essentials for Source Patching
-PreReq:       svs, patch, patchutils, diffutils, diffstat
 
 #   essentials for Source Version Control
 PreReq:       cvs, subversion, monotone, git
