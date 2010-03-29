@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        System
 License:      OpenPKG
 Version:      0
-Release:      20091224
+Release:      20100329
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20100101
@@ -41,9 +41,10 @@ Provides:     binutils = %{version}
 Provides:     gcc = %{version}
 
 %description
-    This package is a cruel hack until GNU binutils and GNU gcc really
-    support Darwin / Mac OS X: it proxies the Darwin occtools and gcc
-    tools as the OpenPKG "binutils" and "gcc" virtual packages.
+    This package is a cruel hack until upstream GNU binutils and GNU
+    gcc really support Darwin / Mac OS X out of the box: it proxies the
+    Darwin occtools and gcc tools as the OpenPKG "binutils" and "gcc"
+    virtual packages.
 
 %track
     prog openpkg-darwin = {
