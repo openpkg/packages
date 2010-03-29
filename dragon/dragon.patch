@@ -22,3 +22,29 @@ Index: dragon/src/Makefile.in
  LDFLAGS = -L$(LIBPREFIX) @LDFLAGS@ 
  
  .SUFFIXES: .cc .o
+Index: base/src/Makefile.in
+--- base/src/Makefile.in.orig	2010-02-21 20:17:47.000000000 +0100
++++ base/src/Makefile.in	2010-03-28 16:07:16.000000000 +0200
+@@ -84,7 +84,6 @@
+ 	$(INSTALL_DATA) Base64Coder.h $(DESTDIR)$(INCLUDEPREFIX)
+ 	if [ -f regex.o ]; then $(INSTALL_DATA) regex.h $(DESTDIR)$(INCLUDEPREFIX); fi
+ 	$(INSTALL_DATA) libBase.a $(DESTDIR)$(LIBPREFIX)
+-	$(INSTALL_DATA) libBase.so.1 $(DESTDIR)$(LIBPREFIX)
+ 	$(RANLIB) $(DESTDIR)$(LIBPREFIX)/libBase.a
+ 
+ clean:
+@@ -98,7 +97,6 @@
+ #################
+ 
+ libbase: $(OBJECTS)
+-	$(CC) $(LDFLAGS) $(SHLIBOPT) -o libBase.so.1 $(OBJECTS)
+ 	$(AR) -r libBase.a $(OBJECTS)
+ 	$(RANLIB) libBase.a
+ 
+@@ -133,4 +131,4 @@
+ CommandExecuter.o: CommandExecuter.cc CommandExecuter.h
+ Sleeper.o: Sleeper.cc Sleeper.h
+ Process.o: Process.cc Process.h
+-Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
+\ No newline at end of file
++Base64Coder.o: Base64Coder.cc Base64Coder.h base64.c
