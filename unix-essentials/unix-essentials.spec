@@ -60,7 +60,7 @@ PreReq:       sed, gawk, perl
 PreReq:       sudo
 
 #   essentials for Compilation & Debugging
-PreReq:       binutils, gcc, gdb
+PreReq:       binutils, gcc, gdb, make
 
 #   essentials for Source Patching
 PreReq:       svs, patch, patchutils, diffutils, diffstat
