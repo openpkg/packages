@@ -40,7 +40,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20100129
+Release:      20100329
 
 #   package options
 %option       with_fsl      yes
@@ -159,6 +159,11 @@ Provides:     subversion = %{version}-%{release}
         -e '/^<Layout apr>/,/<\/Layout>/{ s!\(^[ 	]*prefix:\).*$!\1 %{l_prefix}!; s!\(^[ 	]*sysconfdir:\).*$!\1 %{l_prefix}/etc/subversion!; }' \
         apr/config.layout \
         apr-util/config.layout
+
+    #   patch: force APR to use own UUID generator to avoid conflicts between OS and OSSP uuid
+    %{l_shtool} subst \
+        -e 's;osuuid="1";osuuid="0";' \
+        apr/configure
 
 %build
     #   configure package
