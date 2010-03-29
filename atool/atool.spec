@@ -32,14 +32,14 @@ Class:        BASE
 Group:        Archiver
 License:      GPL
 Version:      0.37.0
-Release:      20090815
+Release:      20100329
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/atool/atool-%{version}.tar.gz
 Patch0:       atool.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20100101, make
+BuildPreReq:  OpenPKG, openpkg >= 20100101, make, sed
 PreReq:       OpenPKG, openpkg >= 20100101, perl
 
 %description
