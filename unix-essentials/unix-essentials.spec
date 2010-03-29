@@ -54,7 +54,7 @@ PreReq:       file, atool, libarchive, tar, cpio, gzip, bzip2, xz, infozip
 PreReq:       openssh, rsync, curl, socat, w3m, lftp
 
 #   essentials for Scripting
-PreReq:       sed, awk, perl
+PreReq:       sed, gawk, perl
 
 #   essentials for System Integration
 PreReq:       sudo
