@@ -39,6 +39,7 @@ BuildPreReq:  OpenPKG, openpkg >= 20100101
 PreReq:       OpenPKG, openpkg >= 20100101
 Provides:     binutils = %{version}
 Provides:     gcc = %{version}
+Provides:     gcc::with_cxx = yes
 
 %description
     This package is a cruel hack until upstream GNU binutils and GNU
