@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20090830
+Release:      20100329
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
@@ -67,6 +67,10 @@ PreReq:       OpenPKG, openpkg >= 20100101
     %patch -p0
 
 %build
+    opts=""
+    case "%{l_platform -p}" in
+        *-macosx* ) opts="--disable-assembler" ;;
+    esac
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     ./configure \
@@ -75,7 +79,8 @@ PreReq:       OpenPKG, openpkg >= 20100101
         --without-libiconv-prefix \
         --without-libintl-prefix \
         --disable-nls \
-        --disable-shared
+        --disable-shared \
+        $opts
     %{l_make} %{l_mflags}
 
 %install
